@@ -162,7 +162,7 @@ export default function AnswerIndexView({
   }, [data.rankings]);
 
   function copyPageUrl() {
-    const url = `https://jasonzhu.ai/${lang}/answer-index/${data.slug}`;
+    const url = `https://jasonzhu.ai/${lang}/geo/payments-mor`;
     navigator.clipboard?.writeText(url);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);

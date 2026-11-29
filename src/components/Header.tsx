@@ -20,6 +20,7 @@ export default function Header({ lang, dict }: HeaderProps) {
     { href: `/${lang}/blog`, label: dict.nav.blog },
     { href: `/${lang}/news`, label: dict.nav.news },
     { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
+    { href: `/${lang}/research`, label: dict.nav.research },
     { href: `/${lang}/tools`, label: dict.nav.tools },
     { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
     { href: `/${lang}/services`, label: dict.nav.services },
@@ -40,7 +41,7 @@ export default function Header({ lang, dict }: HeaderProps) {
     <header className="border-b border-gray-100 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
-          <Link href={`/${lang}`} className="flex items-center gap-2.5">
+          <Link href={`/${lang}`} className="flex items-center gap-2.5 shrink-0">
             <Image
               src="/avatar.jpg"
               alt="Jason Zhu"
@@ -54,12 +55,12 @@ export default function Header({ lang, dict }: HeaderProps) {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors relative ${
+                className={`px-2.5 xl:px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors relative ${
                   pathname.startsWith(item.match ?? item.href)
                     ? "text-[var(--primary)] bg-blue-50"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"

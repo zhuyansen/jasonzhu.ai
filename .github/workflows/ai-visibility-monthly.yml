@@ -1,6 +1,6 @@
 # 每月自动跑两张独立英文 AI 推荐月榜：
-#   1. 出海收款 / MoR 平台（/research/ai-visibility/payments-mor）：10 题 × 4 引擎 × 3 轮 = 120 条回答（约 $0.55）
-#   2. 中国出海 AI 工具（/research/ai-visibility/china-ai-global）：20 题 × 4 引擎 × 3 轮 = 240 条回答（约 $1.10）
+#   1. 出海收款 / MoR 平台（/geo/payments-mor）：10 题 × 4 引擎 × 3 轮 = 120 条回答（约 $0.55）
+#   2. 中国出海 AI 工具（/geo/china-ai-global）：20 题 × 4 引擎 × 3 轮 = 240 条回答（约 $1.10）
 #
 # 四引擎覆盖（对齐 daydream 4–5 引擎标准 + Marc Moeller Google AI Mode 离线向量 vs Perplexity 实时检索差异）：
 #   chatgpt（网页界面）、gemini_app（Gemini App）、ai_mode（Google AI Mode）、perplexity（Perplexity 实时检索）
@@ -152,8 +152,8 @@ jobs:
                   f"<p><b>{b['title_zh']}</b><br/>"
                   f"样本：{m['total_answers']} 条 / {m['rounds']} 轮 / 引擎：{', '.join(m['engines'])}<br/>"
                   f"Top 3：{top3}<br/>"
-                  f"<a href='https://jasonzhu.ai/zh/research/ai-visibility/{b['id']}'>查看中文页</a> · "
-                  f"<a href='https://jasonzhu.ai/en/research/ai-visibility/{b['id']}'>View EN</a></p>"
+                  f"<a href='https://jasonzhu.ai/zh/geo/{b['id']}'>查看中文页</a> · "
+                  f"<a href='https://jasonzhu.ai/en/geo/{b['id']}'>View EN</a></p>"
               )
           req = urllib.request.Request(
               "https://api.resend.com/emails",

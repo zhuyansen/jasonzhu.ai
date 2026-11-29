@@ -5,7 +5,7 @@ import { getAllPosts } from "@/lib/mdx";
 import { runAiReadinessScan } from "@/lib/ai-readiness-scanner";
 import { rateLimit } from "@/lib/rate-limit";
 import rawLeaderboard from "@/generated/ai-visibility-leaderboard.json";
-import type { LeaderboardData } from "@/app/[lang]/research/ai-visibility/LeaderboardClient";
+import type { LeaderboardData } from "@/app/[lang]/geo/LeaderboardClient";
 
 export const dynamic = "force-dynamic";
 
@@ -224,7 +224,7 @@ async function executeTool(
           })),
           categoryNote: table.category_note[lang],
           interactiveUrl: `${SITE_URL}/${lang}/go-global/payments?who=${encodeURIComponent(who)}&sell=${encodeURIComponent(sell)}`,
-          monthlyAiVisibilityUrl: `${SITE_URL}/${lang}/research/ai-visibility/payments-mor`,
+          monthlyAiVisibilityUrl: `${SITE_URL}/${lang}/geo/payments-mor`,
         },
       };
     }
@@ -269,8 +269,8 @@ async function executeTool(
             firstMentionPct: r.first_mention_rate_pct,
             byEngine: r.by_engine,
           })),
-          pageUrlEn: `${SITE_URL}/en/research/ai-visibility/${board.id}`,
-          pageUrlZh: `${SITE_URL}/zh/research/ai-visibility/${board.id}`,
+          pageUrlEn: `${SITE_URL}/en/geo/${board.id}`,
+          pageUrlZh: `${SITE_URL}/zh/geo/${board.id}`,
           csvUrl: `${SITE_URL}${board.csv_path}`,
         },
       };

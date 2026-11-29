@@ -111,6 +111,31 @@ export default async function HtmlSitemapPage({
             </Link>
           </li>
           <li>
+            <Link href={`/${lang}/research`} className="text-[var(--primary)] hover:underline font-medium">
+              {isZh ? "学术工作论文与开源数据集 (/research)" : "Research, Papers & Open Datasets (/research)"}
+            </Link>
+          </li>
+          <li>
+            <Link href={`/${lang}/geo`} className="text-[var(--primary)] hover:underline font-medium">
+              {isZh ? "Jason Zhu GEO · 月度 AI 推荐与可读性榜 (/geo)" : "Jason Zhu GEO · Monthly AI Indices (/geo)"}
+            </Link>
+          </li>
+          <li>
+            <Link href={`/${lang}/geo/payments-mor`} className="text-[var(--primary)] hover:underline">
+              {isZh ? "AI 收款与 MoR 推荐月榜 (/geo/payments-mor)" : "AI SaaS Payments & MoR Answer Index"}
+            </Link>
+          </li>
+          <li>
+            <Link href={`/${lang}/geo/china-ai-global`} className="text-[var(--primary)] hover:underline">
+              {isZh ? "中国出海 AI 工具推荐月榜 (/geo/china-ai-global)" : "China-Originated Global AI Tools Index"}
+            </Link>
+          </li>
+          <li>
+            <Link href={`/${lang}/geo/ai-readiness-100`} className="text-[var(--primary)] hover:underline">
+              {isZh ? "Top 100 AI SaaS 可读性月榜 (/geo/ai-readiness-100)" : "Top 100 AI SaaS Readiness Index"}
+            </Link>
+          </li>
+          <li>
             <Link href={`/${lang}/prompts/claude-opus-5-5`} className="text-[var(--primary)] hover:underline">
               {isZh ? "Claude 5.5 提示词库" : "Claude 5.5 Prompts Library"}
             </Link>

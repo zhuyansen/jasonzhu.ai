@@ -7,7 +7,7 @@
   "endpoint": "https://jasonzhu.ai/api/mcp",
   "documentationUrl": "https://jasonzhu.ai/agents.md",
   "iconUrl": "https://jasonzhu.ai/favicon.ico",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "serverInfo": {
     "name": "jasonzhu-ai",
     "title": "JasonZhu.AI MCP Server",
@@ -33,7 +33,7 @@
     "required": false,
     "schemes": []
   },
-  "instructions": "Connect directly via MCP Streamable HTTP at https://jasonzhu.ai/api/mcp (no authentication required; e.g. `claude mcp add --transport http jasonzhu https://jasonzhu.ai/api/mcp`). In Chrome 149+, pages also register browser-side WebMCP tools via document.modelContext. Plain HTTPS endpoints: https://jasonzhu.ai/llms.txt, https://jasonzhu.ai/agents.md, https://jasonzhu.ai/data/payment-guard.json, https://jasonzhu.ai/data/ai-visibility/payments-mor.csv, and https://jasonzhu.ai/data/ai-visibility/china-ai-global.csv.",
+  "instructions": "Connect directly via MCP Streamable HTTP at https://jasonzhu.ai/api/mcp (no authentication required; e.g. `claude mcp add --transport http jasonzhu https://jasonzhu.ai/api/mcp`). In Chrome 149+, pages also register browser-side WebMCP tools via document.modelContext. Plain HTTPS endpoints: https://jasonzhu.ai/llms.txt, https://jasonzhu.ai/agents.md, https://jasonzhu.ai/en/geo, https://jasonzhu.ai/data/payment-guard.json, https://jasonzhu.ai/data/ai-visibility/payments-mor.csv, https://jasonzhu.ai/data/ai-visibility/china-ai-global.csv, and https://jasonzhu.ai/data/ai-visibility/ai-readiness-100.csv.",
   "tools": [
     {
       "name": "recommend_payment_mor",

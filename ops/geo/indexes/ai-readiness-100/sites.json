@@ -1,0 +1,144 @@
+{
+  "slug": "ai-readiness-100",
+  "title": {
+    "en": "Top 100 AI SaaS & Dev Tools AI Readiness Index",
+    "zh": "Top 100 知名 AI SaaS 与独立开发工具「AI 可读性」月榜"
+  },
+  "subtitle": {
+    "en": "Live 26-check HTTP audit of 100 AI products, payment platforms, dev infra, MCP directories, and GEO vendors — separating 22 core AI-search signals from 4 experimental agent protocols.",
+    "zh": "26 项真实 HTTP 并发实测 100 个知名 AI 产品、收款平台、开发基础设施、MCP 目录与 GEO 工具站，拆出「22 项核心基础分」与「4 项实验标准（llms.txt / WebMCP / MCP Card）」。"
+  },
+  "categories": [
+    {
+      "id": "ai-apps",
+      "label": { "en": "AI Apps & Coding Agents", "zh": "AI 应用与编程 Agent" }
+    },
+    {
+      "id": "payments-mor",
+      "label": { "en": "Payments, MoR & Fintech", "zh": "收款、MoR 与金融基建" }
+    },
+    {
+      "id": "dev-infra",
+      "label": { "en": "Dev Infra, Cloud & DB", "zh": "开发基建、云与数据库" }
+    },
+    {
+      "id": "ai-infra",
+      "label": { "en": "AI APIs, Models & Agents", "zh": "模型 API 与 Agent 框架" }
+    },
+    {
+      "id": "mcp-directories",
+      "label": { "en": "MCP, Skills & AI Directories", "zh": "MCP、Skills 与 AI 目录站" }
+    },
+    {
+      "id": "geo-seo",
+      "label": { "en": "GEO, SEO & Growth Tools", "zh": "GEO / SEO 与增长工具" }
+    }
+  ],
+  "sites": [
+    { "name": "OpenAI", "domain": "openai.com", "category": "ai-apps", "x": "@OpenAI" },
+    { "name": "Anthropic", "domain": "anthropic.com", "category": "ai-apps", "x": "@AnthropicAI" },
+    { "name": "Claude", "domain": "claude.ai", "category": "ai-apps", "x": "@claudeai" },
+    { "name": "Cursor", "domain": "cursor.com", "category": "ai-apps", "x": "@cursor_ai" },
+    { "name": "Windsurf", "domain": "windsurf.com", "category": "ai-apps", "x": "@windsurf_ai" },
+    { "name": "Perplexity", "domain": "perplexity.ai", "category": "ai-apps", "x": "@perplexity_ai" },
+    { "name": "Midjourney", "domain": "midjourney.com", "category": "ai-apps", "x": "@midjourney" },
+    { "name": "ElevenLabs", "domain": "elevenlabs.io", "category": "ai-apps", "x": "@elevenlabsio" },
+    { "name": "Runway", "domain": "runwayml.com", "category": "ai-apps", "x": "@runwayml" },
+    { "name": "v0 by Vercel", "domain": "v0.dev", "category": "ai-apps", "x": "@v0" },
+    { "name": "Lovable", "domain": "lovable.dev", "category": "ai-apps", "x": "@lovable_dev" },
+    { "name": "Bolt.new", "domain": "bolt.new", "category": "ai-apps", "x": "@boltdotnew" },
+    { "name": "Replit", "domain": "replit.com", "category": "ai-apps", "x": "@Replit" },
+    { "name": "Linear", "domain": "linear.app", "category": "ai-apps", "x": "@linear" },
+    { "name": "Notion", "domain": "notion.so", "category": "ai-apps", "x": "@NotionHQ" },
+    { "name": "Figma", "domain": "figma.com", "category": "ai-apps", "x": "@figma" },
+    { "name": "Loom", "domain": "loom.com", "category": "ai-apps", "x": "@loom" },
+    { "name": "Gamma", "domain": "gamma.app", "category": "ai-apps", "x": "@MeetGamma" },
+    { "name": "HeyGen", "domain": "heygen.com", "category": "ai-apps", "x": "@HeyGen_Official" },
+    { "name": "Descript", "domain": "descript.com", "category": "ai-apps", "x": "@DescriptApp" },
+
+    { "name": "Stripe", "domain": "stripe.com", "category": "payments-mor", "x": "@stripe" },
+    { "name": "Paddle", "domain": "paddle.com", "category": "payments-mor", "x": "@PaddleHQ" },
+    { "name": "Lemon Squeezy", "domain": "lemonsqueezy.com", "category": "payments-mor", "x": "@lmsqueezy" },
+    { "name": "Polar", "domain": "polar.sh", "category": "payments-mor", "x": "@polar_sh" },
+    { "name": "Creem", "domain": "creem.io", "category": "payments-mor", "x": "@Creem_io" },
+    { "name": "Dodo Payments", "domain": "dodopayments.com", "category": "payments-mor", "x": "@dodopayments" },
+    { "name": "Gumroad", "domain": "gumroad.com", "category": "payments-mor", "x": "@gumroad" },
+    { "name": "FastSpring", "domain": "fastspring.com", "category": "payments-mor", "x": "@fastspring" },
+    { "name": "Whop", "domain": "whop.com", "category": "payments-mor", "x": "@whop" },
+    { "name": "Waffo", "domain": "waffo.com", "category": "payments-mor", "x": "" },
+    { "name": "Airwallex", "domain": "airwallex.com", "category": "payments-mor", "x": "@airwallex" },
+    { "name": "Wise", "domain": "wise.com", "category": "payments-mor", "x": "@Wise" },
+    { "name": "Mercury", "domain": "mercury.com", "category": "payments-mor", "x": "@mercury" },
+    { "name": "Chargebee", "domain": "chargebee.com", "category": "payments-mor", "x": "@chargebee" },
+    { "name": "PayPro Global", "domain": "payproglobal.com", "category": "payments-mor", "x": "@PayProGlobal" },
+
+    { "name": "Vercel", "domain": "vercel.com", "category": "dev-infra", "x": "@vercel" },
+    { "name": "Cloudflare", "domain": "cloudflare.com", "category": "dev-infra", "x": "@Cloudflare" },
+    { "name": "Supabase", "domain": "supabase.com", "category": "dev-infra", "x": "@supabase" },
+    { "name": "Neon", "domain": "neon.tech", "category": "dev-infra", "x": "@neondatabase" },
+    { "name": "Railway", "domain": "railway.com", "category": "dev-infra", "x": "@Railway" },
+    { "name": "Fly.io", "domain": "fly.io", "category": "dev-infra", "x": "@flydotio" },
+    { "name": "Render", "domain": "render.com", "category": "dev-infra", "x": "@render" },
+    { "name": "Netlify", "domain": "netlify.com", "category": "dev-infra", "x": "@Netlify" },
+    { "name": "Turso", "domain": "turso.tech", "category": "dev-infra", "x": "@tursodatabase" },
+    { "name": "Upstash", "domain": "upstash.com", "category": "dev-infra", "x": "@upstash" },
+    { "name": "PlanetScale", "domain": "planetscale.com", "category": "dev-infra", "x": "@planetscale" },
+    { "name": "Convex", "domain": "convex.dev", "category": "dev-infra", "x": "@convex_dev" },
+    { "name": "Clerk", "domain": "clerk.com", "category": "dev-infra", "x": "@ClerkDev" },
+    { "name": "Resend", "domain": "resend.com", "category": "dev-infra", "x": "@resend" },
+    { "name": "PostHog", "domain": "posthog.com", "category": "dev-infra", "x": "@posthog" },
+    { "name": "Sentry", "domain": "sentry.io", "category": "dev-infra", "x": "@getsentry" },
+    { "name": "Axiom", "domain": "axiom.co", "category": "dev-infra", "x": "@axiomfm" },
+    { "name": "Mintlify", "domain": "mintlify.com", "category": "dev-infra", "x": "@mintlify" },
+
+    { "name": "Hugging Face", "domain": "huggingface.co", "category": "ai-infra", "x": "@huggingface" },
+    { "name": "Replicate", "domain": "replicate.com", "category": "ai-infra", "x": "@replicate" },
+    { "name": "Together AI", "domain": "together.ai", "category": "ai-infra", "x": "@togethercompute" },
+    { "name": "Groq", "domain": "groq.com", "category": "ai-infra", "x": "@GroqInc" },
+    { "name": "Fireworks AI", "domain": "fireworks.ai", "category": "ai-infra", "x": "@FireworksAI_HQ" },
+    { "name": "OpenRouter", "domain": "openrouter.ai", "category": "ai-infra", "x": "@OpenRouterAI" },
+    { "name": "fal.ai", "domain": "fal.ai", "category": "ai-infra", "x": "@fal" },
+    { "name": "Deepgram", "domain": "deepgram.com", "category": "ai-infra", "x": "@DeepgramAI" },
+    { "name": "Pinecone", "domain": "pinecone.io", "category": "ai-infra", "x": "@pinecone" },
+    { "name": "Weaviate", "domain": "weaviate.io", "category": "ai-infra", "x": "@weaviate_io" },
+    { "name": "Qdrant", "domain": "qdrant.tech", "category": "ai-infra", "x": "@qdrant_engine" },
+    { "name": "LangChain", "domain": "langchain.com", "category": "ai-infra", "x": "@LangChainAI" },
+    { "name": "LlamaIndex", "domain": "llamaindex.ai", "category": "ai-infra", "x": "@llama_index" },
+    { "name": "Dify", "domain": "dify.ai", "category": "ai-infra", "x": "@dify_ai" },
+    { "name": "n8n", "domain": "n8n.io", "category": "ai-infra", "x": "@n8n_io" },
+    { "name": "Browserbase", "domain": "browserbase.com", "category": "ai-infra", "x": "@browserbasehq" },
+    { "name": "Firecrawl", "domain": "firecrawl.dev", "category": "ai-infra", "x": "@firecrawl_dev" },
+    { "name": "E2B", "domain": "e2b.dev", "category": "ai-infra", "x": "@e2b_dev" },
+
+    { "name": "Model Context Protocol", "domain": "modelcontextprotocol.io", "category": "mcp-directories", "x": "" },
+    { "name": "Smithery", "domain": "smithery.ai", "category": "mcp-directories", "x": "@Smithery_ai" },
+    { "name": "Glama", "domain": "glama.ai", "category": "mcp-directories", "x": "@glama_ai" },
+    { "name": "MCP.so", "domain": "mcp.so", "category": "mcp-directories", "x": "" },
+    { "name": "PulseMCP", "domain": "pulsemcp.com", "category": "mcp-directories", "x": "@pulsemcp" },
+    { "name": "Composio", "domain": "composio.dev", "category": "mcp-directories", "x": "@composiohq" },
+    { "name": "Skills.sh", "domain": "skills.sh", "category": "mcp-directories", "x": "" },
+    { "name": "MCP Servers", "domain": "mcpservers.org", "category": "mcp-directories", "x": "" },
+    { "name": "Product Hunt", "domain": "producthunt.com", "category": "mcp-directories", "x": "@ProductHunt" },
+    { "name": "There's An AI For That", "domain": "theresanaiforthat.com", "category": "mcp-directories", "x": "@TAAFT_AI" },
+    { "name": "Futurepedia", "domain": "futurepedia.io", "category": "mcp-directories", "x": "@futurepedia_io" },
+    { "name": "AlternativeTo", "domain": "alternativeto.net", "category": "mcp-directories", "x": "@AlternativeTo" },
+    { "name": "G2", "domain": "g2.com", "category": "mcp-directories", "x": "@G2dotcom" },
+    { "name": "Capterra", "domain": "capterra.com", "category": "mcp-directories", "x": "@Capterra" },
+
+    { "name": "Ahrefs", "domain": "ahrefs.com", "category": "geo-seo", "x": "@ahrefs" },
+    { "name": "Semrush", "domain": "semrush.com", "category": "geo-seo", "x": "@semrush" },
+    { "name": "Moz", "domain": "moz.com", "category": "geo-seo", "x": "@Moz" },
+    { "name": "Screaming Frog", "domain": "screamingfrog.co.uk", "category": "geo-seo", "x": "@screamingfrog" },
+    { "name": "Surfer SEO", "domain": "surferseo.com", "category": "geo-seo", "x": "@surfer_seo" },
+    { "name": "Profound", "domain": "tryprofound.com", "category": "geo-seo", "x": "@tryprofound" },
+    { "name": "Peec AI", "domain": "peec.ai", "category": "geo-seo", "x": "@peec_ai" },
+    { "name": "Otterly.AI", "domain": "otterly.ai", "category": "geo-seo", "x": "@otterlyai" },
+    { "name": "AEO Engine", "domain": "aeoengine.ai", "category": "geo-seo", "x": "" },
+    { "name": "Scrunch AI", "domain": "scrunchai.com", "category": "geo-seo", "x": "@scrunchai" },
+    { "name": "DataForSEO", "domain": "dataforseo.com", "category": "geo-seo", "x": "@dataforseo" },
+    { "name": "Plausible", "domain": "plausible.io", "category": "geo-seo", "x": "@PlausibleHQ" },
+    { "name": "Fathom", "domain": "fathom.video", "category": "geo-seo", "x": "@fathomvideo" },
+    { "name": "beehiiv", "domain": "beehiiv.com", "category": "geo-seo", "x": "@beehiiv" },
+    { "name": "Similarweb", "domain": "similarweb.com", "category": "geo-seo", "x": "@Similarweb" }
+  ]
+}

@@ -10,9 +10,9 @@ export default function Footer({ lang, dict }: FooterProps) {
   return (
     <footer className="border-t border-gray-100 bg-gray-50 mt-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="sm:col-span-2 md:col-span-1">
             <Link href={`/${lang}`} className="text-lg font-bold text-gray-900">
               Jason<span className="text-[var(--primary)]">Zhu</span>.AI
             </Link>
@@ -27,15 +27,24 @@ export default function Footer({ lang, dict }: FooterProps) {
             <ul className="space-y-2">
               <li><Link href={`/${lang}/blog`} className="text-sm text-gray-500 hover:text-gray-900">{dict.nav.blog}</Link></li>
               <li><Link href={`/${lang}/news`} className="text-sm text-gray-500 hover:text-gray-900">{dict.nav.news}</Link></li>
-              <li><Link href={`/${lang}/go-global`} className="text-sm text-gray-500 hover:text-gray-900">{dict.nav.goGlobal}</Link></li>
-              <li><Link href={`/${lang}/go-global/weekly`} className="text-sm text-gray-500 hover:text-gray-900">{dict.nav.weekly}</Link></li>
               <li><Link href={`/${lang}/tools`} className="text-sm text-gray-500 hover:text-gray-900">{dict.nav.tools}</Link></li>
               <li><Link href={`/${lang}/prompts/claude-opus-5-5`} className="text-sm text-gray-500 hover:text-gray-900">{lang === "zh" ? "Claude 5.5 提示词库" : "Claude 5.5 Prompts"}</Link></li>
               <li><Link href={`/${lang}/prompts/chatgpt-images-2-6`} className="text-sm text-gray-500 hover:text-gray-900">{lang === "zh" ? "ChatGPT Images 2.6 提示词" : "ChatGPT Images 2.6 Prompts"}</Link></li>
               <li><Link href={`/${lang}/prompts/gemini-4`} className="text-sm text-gray-500 hover:text-gray-900">{lang === "zh" ? "Gemini 4 提示词" : "Gemini 4 Prompts"}</Link></li>
               <li><Link href={`/${lang}/backlink-spam-list`} className="text-sm text-gray-500 hover:text-gray-900">{lang === "zh" ? "垃圾外链来源库" : "Backlink spam list"}</Link></li>
-              <li><a href="https://agentskillshub.top" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-gray-900">Agent Skills Hub</a></li>
-              <li><a href="https://gosaillab.com" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-gray-900">GoSail Lab</a></li>
+            </ul>
+          </div>
+
+          {/* Go Global & Research */}
+          <div>
+            <h2 className="text-sm font-semibold text-gray-900 mb-3">{dict.footer.goGlobalAndResearch}</h2>
+            <ul className="space-y-2">
+              <li><Link href={`/${lang}/go-global`} className="text-sm text-gray-700 font-medium hover:text-[var(--primary)]">{lang === "zh" ? "出海专题与路线图" : "Go Global Roadmap"}</Link></li>
+              <li><Link href={`/${lang}/research`} className="text-sm text-gray-700 font-medium hover:text-[var(--primary)]">{lang === "zh" ? "研究与开源数据集" : "Research & Datasets"}</Link></li>
+              <li><Link href={`/${lang}/geo`} className="text-sm text-gray-700 font-medium hover:text-[var(--primary)]">{lang === "zh" ? "Jason Zhu GEO 月榜" : "Jason Zhu GEO Hub"}</Link></li>
+              <li><Link href={`/${lang}/go-global/payments`} className="text-sm text-gray-500 hover:text-gray-900">{lang === "zh" ? "跨境收款 / MoR 选择器" : "Payments / MoR Picker"}</Link></li>
+              <li><Link href={`/${lang}/go-global/ai-readiness`} className="text-sm text-gray-500 hover:text-gray-900">{lang === "zh" ? "AI 就绪度体检" : "AI Readiness Audit"}</Link></li>
+              <li><Link href={`/${lang}/go-global/weekly`} className="text-sm text-gray-500 hover:text-gray-900">{dict.nav.weekly}</Link></li>
             </ul>
           </div>
 
@@ -46,6 +55,7 @@ export default function Footer({ lang, dict }: FooterProps) {
               <li><Link href={`/${lang}/services`} className="text-sm text-gray-500 hover:text-gray-900">{dict.footer.training}</Link></li>
               <li><Link href={`/${lang}/services`} className="text-sm text-gray-500 hover:text-gray-900">{dict.footer.mcn}</Link></li>
               <li><Link href={`/${lang}/services`} className="text-sm text-gray-500 hover:text-gray-900">{dict.footer.dev}</Link></li>
+              <li><Link href={`/${lang}/club`} className="text-sm text-gray-500 hover:text-gray-900">GoSail Club</Link></li>
             </ul>
           </div>
 
@@ -76,6 +86,8 @@ export default function Footer({ lang, dict }: FooterProps) {
               <li>
                 <Link href={`/${lang}/about`} className="text-sm text-gray-500 hover:text-gray-900">{dict.footer.aboutMe}</Link>
               </li>
+              <li><a href="https://agentskillshub.top" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-gray-900">Agent Skills Hub</a></li>
+              <li><a href="https://gosaillab.com" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-gray-900">GoSail Lab</a></li>
             </ul>
           </div>
         </div>

@@ -163,11 +163,11 @@ export default async function ResearchPage({
           </Link>
 
           <Link
-            href={`/${lang}/research/ai-visibility/payments-mor`}
+            href={`/${lang}/geo/payments-mor`}
             className="block p-6 rounded-xl border border-gray-200 bg-white shadow-sm hover:border-blue-300 transition-colors"
           >
             <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
-              <span>{isEn ? "2026-11 · 10 prompts · 10 payment / MoR platforms" : "2026-11 · 10 道买方题 · 10 家收款 / MoR 平台"}</span>
+              <span>{isEn ? "2026-11 · 20 prompts · 4 engines · 151 live answers" : "2026-11 · 20 道买方题 · 4 大引擎 · 151 份实测回答"}</span>
               <span>·</span>
               <span>CSV</span>
               <span>·</span>
@@ -175,21 +175,47 @@ export default async function ResearchPage({
             </div>
             <h3 className="text-lg font-bold text-gray-900 leading-snug mb-2">
               {isEn
-                ? "Indie & AI SaaS Payments / MoR AI Visibility Index"
+                ? "AI SaaS Payments & MoR Answer Index (Jason Zhu GEO)"
                 : "独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜"}
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               {isEn
-                ? "Multi-round AI recommendation rates, Wilson 95% confidence intervals, and official-domain citation shares across Stripe, Paddle, Creem, Dodo Payments, Polar, Waffo, and more."
-                : "基于固定英文收款采购题库多轮采样，量化 Creem、Paddle、Dodo Payments、Stripe、Polar、Waffo 等平台在 AI 回答中的真实推荐率与官网直引率。"}
+                ? "Live ChatGPT, Perplexity, Gemini, and Google AI Mode recommendations across Paddle, Stripe, Lemon Squeezy, Polar, Creem, and Dodo Payments — overlaid with 200k real checkout links and $20 fee data."
+                : "基于 20 道海外英文收款采购题四引擎多轮采样，量化 Paddle、Stripe、Lemon Squeezy、Polar、Creem、Dodo Payments 的真实推荐率，叠加 20 万条收款链接与 $20 实测费率对照。"}
             </p>
             <span className="inline-block mt-3 text-sm font-medium text-blue-700">
-              {isEn ? "Open payments leaderboard →" : "查看收款平台月榜 →"}
+              {isEn ? "Open payments index →" : "查看收款平台月榜 →"}
             </span>
           </Link>
 
           <Link
-            href={`/${lang}/research/ai-visibility/china-ai-global`}
+            href={`/${lang}/geo/ai-readiness-100`}
+            className="block p-6 rounded-xl border border-gray-200 bg-white shadow-sm hover:border-blue-300 transition-colors"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
+              <span>{isEn ? "2026-11 · 100 third-party domains · 26 live HTTP checks" : "2026-11 · 100 个第三方域名 · 26 项真实 HTTP 探测"}</span>
+              <span>·</span>
+              <span>CSV</span>
+              <span>·</span>
+              <span className="font-mono text-emerald-700">CC-BY-4.0</span>
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 leading-snug mb-2">
+              {isEn
+                ? "Top 100 AI SaaS & Dev Tools AI Readiness Index"
+                : "Top 100 AI SaaS 与开发工具「AI 可读性」实测月榜"}
+            </h3>
+            <p className="text-sm text-gray-600 leading-relaxed">
+              {isEn
+                ? "100% third-party benchmark across AI apps, payment/MoR platforms, dev infra, AI infra, MCP directories, and GEO tools — measuring crawler access, no-JS HTML, Schema, /llms.txt, and WebMCP."
+                : "100% 第三方站点横向实测：覆盖头部 AI 产品、MoR 收款、开发基建、MCP 目录与 GEO 工具站，直观暴露 AI 爬虫封禁、WAF 拦人、无 JS 空白页与 /llms.txt 普及率反差。"}
+            </p>
+            <span className="inline-block mt-3 text-sm font-medium text-blue-700">
+              {isEn ? "Open Top 100 readiness index →" : "查看 Top 100 可读性月榜 →"}
+            </span>
+          </Link>
+
+          <Link
+            href={`/${lang}/geo/china-ai-global`}
             className="block p-6 rounded-xl border border-gray-200 bg-white shadow-sm hover:border-blue-300 transition-colors"
           >
             <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
@@ -210,8 +236,13 @@ export default async function ResearchPage({
                 : "跨 AI 视频、编程 Agent、设计与搜索 4 大赛道，量化中国出海 AI 工具对比欧美老牌在海外英文 AI 搜索回答中的真实提及率与官网直引率。"}
             </p>
             <span className="inline-block mt-3 text-sm font-medium text-blue-700">
-              {isEn ? "Open global AI tools leaderboard →" : "查看出海 AI 工具月榜 →"}
+              {isEn ? "Open global AI tools index →" : "查看出海 AI 工具月榜 →"}
             </span>
+          </Link>
+        </div>
+        <div className="mt-4 text-xs text-gray-500">
+          <Link href={`/${lang}/geo`} className="font-medium text-emerald-700 hover:underline">
+            {isEn ? "Browse all monthly benchmarks in Jason Zhu GEO Hub →" : "进入 Jason Zhu GEO 总览页查看全部月度榜单与免费诊断工具 →"}
           </Link>
         </div>
       </section>

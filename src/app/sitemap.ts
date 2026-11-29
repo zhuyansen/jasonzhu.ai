@@ -47,10 +47,10 @@ const STATIC_PATHS = [
   "/research/indie-saas-payments-mor-shift-2026",
   "/research/ai-agent-skills-mcp-supply-chain-security-2026",
   "/research/ai-crawlers", // AI 爬虫与 AI 引用公开数据（2026-11-26 起，每月更新；中英文都是完整内容）
-  "/research/ai-visibility", // 月度英文 AI 推荐榜总览
-  "/research/ai-visibility/payments-mor", // 独立专页：独立开发/AI SaaS 收款与 MoR 平台 AI 推荐月榜
-  "/research/ai-visibility/china-ai-global", // 独立专页：中国出海 AI 工具英文 AI 搜索推荐月榜
-  "/answer-index/ai-saas-payments-mor", // AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（Answer Index #1 · 20题×4引擎）
+  "/geo", // Jason Zhu GEO 总览：月度 AI 推荐榜与 Top 100 AI 可读性实测
+  "/geo/payments-mor", // AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（20题×4引擎 + 20万真实收款链接）
+  "/geo/china-ai-global", // 中国出海 AI 工具英文 AI 搜索推荐月榜
+  "/geo/ai-readiness-100", // Top 100 AI SaaS & 开发工具 AI 可读性月榜（26项实测）
   "/contact",
   "/sitemap-html",
   "/privacy",

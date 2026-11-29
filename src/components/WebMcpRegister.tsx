@@ -187,15 +187,15 @@ const BASE_TOOLS: ModelContextTool[] = [
         leftOut,
         categoryNote: table.category_note[lang],
         interactiveUrl: `https://jasonzhu.ai/${lang}/go-global/payments?who=${encodeURIComponent(who)}&sell=${encodeURIComponent(sell)}`,
-        monthlyAiVisibilityUrl: `https://jasonzhu.ai/${lang}/research/ai-visibility/payments-mor`,
+        monthlyAiVisibilityUrl: `https://jasonzhu.ai/${lang}/geo/payments-mor`,
       };
     },
   },
   {
     name: "get_going_global_guides",
-    title: "Get Going-Global Playbooks & Monthly AI Visibility Indices",
+    title: "Get Going-Global Playbooks & Jason Zhu GEO Monthly Indices",
     description:
-      "Return key entry points for JasonZhu.AI's Going-Global Hub (company registration, cross-border payment selector, 26-check AI Readiness Clinic, monthly AI Visibility Indices, and GoSail Club).",
+      "Return key entry points for JasonZhu.AI's Going-Global Hub (company registration, cross-border payment selector, 26-check AI Readiness Clinic, Jason Zhu GEO monthly indices, Open Research, and GoSail Club).",
     inputSchema: {
       type: "object",
       properties: {
@@ -215,10 +215,13 @@ const BASE_TOOLS: ModelContextTool[] = [
       const lang: Lang = input.lang === "en" ? "en" : "zh";
       return {
         hub: `https://jasonzhu.ai/${lang}/go-global`,
+        research: `https://jasonzhu.ai/${lang}/research`,
+        geoHub: `https://jasonzhu.ai/${lang}/geo`,
         paymentSelector: `https://jasonzhu.ai/${lang}/go-global/payments`,
         aiReadinessClinic: `https://jasonzhu.ai/${lang}/go-global/ai-readiness`,
-        paymentsAiVisibilityIndex: `https://jasonzhu.ai/${lang}/research/ai-visibility/payments-mor`,
-        chinaAiToolsVisibilityIndex: `https://jasonzhu.ai/${lang}/research/ai-visibility/china-ai-global`,
+        paymentsAiVisibilityIndex: `https://jasonzhu.ai/${lang}/geo/payments-mor`,
+        chinaAiToolsVisibilityIndex: `https://jasonzhu.ai/${lang}/geo/china-ai-global`,
+        aiReadiness100Index: `https://jasonzhu.ai/${lang}/geo/ai-readiness-100`,
         openAccountGuide: `https://jasonzhu.ai/${lang}/go-global/open-account`,
         club: `https://jasonzhu.ai/${lang}/club`,
         services: `https://jasonzhu.ai/${lang}/services`,

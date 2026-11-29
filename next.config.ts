@@ -53,6 +53,12 @@ const nextConfig: NextConfig = {
     return [
       // 选品周报 10-17 挪进出海专题：旧地址永久跳到 /go-global/weekly（周报各期仍在 /blog/<slug>）
       { source: "/:lang(zh|en)/weekly", destination: "/:lang/go-global/weekly", permanent: true },
+      // 2026-11-29 统一 GEO 榜单矩阵至 /:lang/geo（旧 /research/ai-visibility* 与 /answer-index* 301 合并权重）
+      { source: "/:lang(zh|en)/research/ai-visibility", destination: "/:lang/geo", statusCode: 301 },
+      { source: "/:lang(zh|en)/research/ai-visibility/:board", destination: "/:lang/geo/:board", statusCode: 301 },
+      { source: "/:lang(zh|en)/answer-index", destination: "/:lang/geo", statusCode: 301 },
+      { source: "/:lang(zh|en)/answer-index/ai-saas-payments-mor", destination: "/:lang/geo/payments-mor", statusCode: 301 },
+      { source: "/:lang(zh|en)/answer-index/ai-readiness-100", destination: "/:lang/geo/ai-readiness-100", statusCode: 301 },
       // lead magnet PDF 2026-10-31 起改成订阅后邮件发 7 天限时链接（文件在 /downloads/，middleware 校验签名），旧直链跳回订阅页
       { source: "/handbook.pdf", destination: "/zh/handbook", permanent: false },
       { source: "/ai-free-learning-guide.pdf", destination: "/zh/ai-learning-guide", permanent: false },

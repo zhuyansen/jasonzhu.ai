@@ -298,15 +298,35 @@ export default async function AiReadinessPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mb-6 flex justify-center">
+      <div className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-gray-500">
         <Link
-          href={`/${lang}/answer-index/ai-saas-payments-mor`}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-900 transition-colors"
+          href={`/${lang}/geo`}
+          className="inline-flex items-center gap-1 hover:text-gray-900 transition-colors"
+        >
+          <span>{isZh ? "Jason Zhu GEO 实证月榜" : "Jason Zhu GEO"}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <span className="text-gray-300" aria-hidden="true">·</span>
+        <Link
+          href={`/${lang}/geo/payments-mor`}
+          className="inline-flex items-center gap-1 hover:text-gray-900 transition-colors"
         >
           <span>
             {isZh
-              ? "最新：2026-11 AI SaaS 收款与 MoR 平台英文 AI 推荐月榜已发布"
-              : "New: The November 2026 AI SaaS Payments & MoR Answer Index is live."}
+              ? "月榜 #1：AI 收款与 MoR 推荐榜"
+              : "Index #1: Payments & MoR Answer Index"}
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <span className="text-gray-300" aria-hidden="true">·</span>
+        <Link
+          href={`/${lang}/geo/ai-readiness-100`}
+          className="inline-flex items-center gap-1 hover:text-gray-900 transition-colors"
+        >
+          <span>
+            {isZh
+              ? "月榜 #2：Top 100 AI SaaS 可读性实测"
+              : "Index #2: Top 100 AI SaaS Readiness"}
           </span>
           <span aria-hidden="true">→</span>
         </Link>
@@ -455,7 +475,7 @@ export default async function AiReadinessPage({
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
           <Link
-            href={`/${lang}/answer-index/ai-saas-payments-mor`}
+            href={`/${lang}/geo/payments-mor`}
             className="rounded-xl border border-gray-200 bg-gray-50/40 p-3.5 hover:border-emerald-300 transition-colors"
           >
             <p className="font-semibold text-gray-900 text-xs">

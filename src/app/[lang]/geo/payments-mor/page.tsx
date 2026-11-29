@@ -5,7 +5,12 @@ import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import indexData from "@/data/indexes/payments-mor-2026-11.json";
 import AnswerIndexView, { type AnswerIndexData } from "./AnswerIndexView";
 
-const PATH = "/answer-index/ai-saas-payments-mor";
+const PATH = "/geo/payments-mor";
+const CSV_PATH = "/data/ai-visibility/payments-mor.csv";
+
+export async function generateStaticParams() {
+  return [{ lang: "zh" }, { lang: "en" }];
+}
 
 export async function generateMetadata({
   params,
@@ -20,8 +25,8 @@ export async function generateMetadata({
   return withSocialCards(
     {
       title: isZh
-        ? `独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（${data.issue}）`
-        : `AI SaaS Payments & MoR Answer Index (${data.issue}) — ChatGPT, Perplexity, Gemini & AI Mode`,
+        ? `独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（${data.issue}）— Jason Zhu GEO`
+        : `AI SaaS Payments & MoR Answer Index (${data.issue}) — Jason Zhu GEO`,
       description: isZh
         ? `${data.methodology.total_valid_answers} 份实时英文 AI 回答实测：Stripe、Paddle、Lemon Squeezy、Polar、Creem、Dodo Payments 在四大 AI 中的推荐率，叠加 20 万条真实收款链接与 $20 实测费率对比。`
         : `${data.methodology.total_valid_answers} live AI answers across ChatGPT, Perplexity, Gemini, and Google AI Mode ranking Stripe, Paddle, Lemon Squeezy, Polar, Creem, and Dodo Payments — compared with 200k real checkout links and $20 subscription fees.`,
@@ -38,7 +43,7 @@ export async function generateMetadata({
   );
 }
 
-export default async function PaymentsMorAnswerIndexPage({
+export default async function PaymentsMorGeoPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
@@ -65,6 +70,16 @@ export default async function PaymentsMorAnswerIndexPage({
           "@id": PERSON_ID,
           name: AUTHOR_NAME,
         },
+        distribution: [
+          {
+            "@type": "DataDownload",
+            encodingFormat: "text/csv",
+            contentUrl: `${SITE_URL}${CSV_PATH}`,
+            name: isZh
+              ? `AI SaaS 收款与 MoR 推荐月榜（${data.issue} CSV）`
+              : `AI SaaS Payments & MoR Answer Index (${data.issue} CSV)`,
+          },
+        ],
         variableMeasured: [
           "AI Presence % across ChatGPT, Perplexity, Gemini, and Google AI Mode",
           "AI Shortlisted Recommendation %",
@@ -85,13 +100,13 @@ export default async function PaymentsMorAnswerIndexPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: isZh ? "出海专题" : "Going Global",
-            item: `${SITE_URL}/${lang}/go-global`,
+            name: "Jason Zhu GEO",
+            item: `${SITE_URL}/${lang}/geo`,
           },
           {
             "@type": "ListItem",
             position: 3,
-            name: isZh ? "AI 收款与 MoR 推荐月榜" : "AI SaaS Payments & MoR Answer Index",
+            name: isZh ? "AI 收款与 MoR 推荐月榜" : "Payments & MoR Answer Index",
             item: `${SITE_URL}/${lang}${PATH}`,
           },
         ],
@@ -106,33 +121,40 @@ export default async function PaymentsMorAnswerIndexPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 极简面包屑 */}
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-gray-400">
-        <ol className="flex items-center gap-1 flex-wrap">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="mb-6 text-xs text-gray-500 flex items-center justify-between flex-wrap gap-2">
+        <ol className="flex items-center gap-1.5 flex-wrap">
           <li>
-            <Link href={`/${lang}`} className="hover:text-gray-600">
+            <Link href={`/${lang}`} className="hover:text-gray-900">
               {isZh ? "首页" : "Home"}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href={`/${lang}/go-global`} className="hover:text-gray-600">
-              {isZh ? "出海专题" : "Going global"}
+            <Link href={`/${lang}/geo`} className="hover:text-gray-900">
+              Jason Zhu GEO
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="text-gray-600">
-            {isZh ? `Answer Index · ${data.issue}` : `Answer Index · ${data.issue}`}
+          <li className="text-gray-700 font-medium">
+            {isZh ? `收款与 MoR 月榜 · ${data.issue}` : `Payments & MoR · ${data.issue}`}
           </li>
         </ol>
+        <a
+          href={CSV_PATH}
+          download
+          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300"
+        >
+          {isZh ? "下载原始 CSV (CC BY 4.0) ↓" : "Download CSV (CC BY 4.0) ↓"}
+        </a>
       </nav>
 
-      {/* 极简标题区 */}
+      {/* Header */}
       <header className="mb-10">
         <p className="text-xs font-medium uppercase tracking-wider text-emerald-700 mb-2">
           {isZh
-            ? `AI 推荐月榜 · 第 1 期（${data.issue}）`
-            : `Monthly Answer Index · Issue #1 (${data.issue})`}
+            ? `Jason Zhu GEO · 月榜 #1（${data.issue}）`
+            : `Jason Zhu GEO · Index #1 (${data.issue})`}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-3">
           {data.title[lang]}
@@ -143,6 +165,37 @@ export default async function PaymentsMorAnswerIndexPage({
       </header>
 
       <AnswerIndexView data={data} lang={lang} />
+
+      {/* Sibling GEO Indices */}
+      <section className="mt-12 pt-6 border-t border-gray-200">
+        <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
+          {isZh ? "Jason Zhu GEO 其他月度实证榜单" : "More Jason Zhu GEO Monthly Indices"}
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <Link
+            href={`/${lang}/geo/ai-readiness-100`}
+            className="block rounded-xl border border-gray-200 bg-white p-4 hover:border-emerald-300 transition-colors"
+          >
+            <div className="font-semibold text-sm text-gray-900">
+              {isZh ? "月榜 #2：Top 100 AI SaaS 可读性实测" : "Index #2: Top 100 AI SaaS Readiness"}
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {isZh ? "100 个第三方知名域名 · 26 项真实 HTTP 探测" : "100 third-party domains · 26 live HTTP checks"}
+            </div>
+          </Link>
+          <Link
+            href={`/${lang}/geo/china-ai-global`}
+            className="block rounded-xl border border-gray-200 bg-white p-4 hover:border-emerald-300 transition-colors"
+          >
+            <div className="font-semibold text-sm text-gray-900">
+              {isZh ? "月榜 #3：中国出海 AI 工具英文推荐榜" : "Index #3: China-Originated Global AI Tools"}
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {isZh ? "20 道英文买方题 · 24 款中外 AI 产品对照" : "20 English prompts · 24 Chinese vs Western AI tools"}
+            </div>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

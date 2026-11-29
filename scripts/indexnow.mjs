@@ -102,9 +102,18 @@ function urlsForFile(file) {
   const work = file.match(/^public\/data\/(opus-prompts|image-prompts|gemini-prompts)\/(\d{15,})\.json$/);
   if (work) return both(`${PROMPT_LIBS[work[1]]}/${work[2]}`).filter((u) => !SKIPPED_PROMPT_URLS.has(u));
 
-  // AI Visibility 月榜数据更新
+  // GEO 月榜数据更新
   if (file === "src/generated/ai-visibility-leaderboard.json")
-    return [...both("/research/ai-visibility"), ...both("/research")];
+    return [
+      ...both("/geo"),
+      ...both("/geo/payments-mor"),
+      ...both("/geo/china-ai-global"),
+      ...both("/research"),
+    ];
+  if (file.startsWith("src/data/indexes/payments-mor"))
+    return [...both("/geo/payments-mor"), ...both("/geo")];
+  if (file.startsWith("src/data/indexes/ai-readiness-100"))
+    return [...both("/geo/ai-readiness-100"), ...both("/geo")];
 
   // 出海专题指南数据文件（src/lib/guides/<slug>.ts 或 src/lib/guides/en/<slug>.ts）
   const guide = file.match(/^src\/lib\/guides\/(?:en\/)?([a-z0-9-]+)\.ts$/);
@@ -113,15 +122,18 @@ function urlsForFile(file) {
   if (file === "src/lib/go-global.ts" || file === "src/lib/go-global-guides.ts")
     return both("/go-global");
 
-  // 核心静态/专题路由页面（research / go-global / tools / contact / services / about / handbook / ai-learning-guide / backlink-spam-list / club）
+  // 核心静态/专题路由页面（geo / research / go-global / tools / contact / services / about / handbook / ai-learning-guide / backlink-spam-list / club）
   const appPage = file.match(
-    /^src\/app\/\[lang\]\/(research|go-global|tools|contact|services|about|handbook|ai-learning-guide|backlink-spam-list|club)(?:\/(.*))?\/[^/]+\.tsx?$/
+    /^src\/app\/\[lang\]\/(geo|research|go-global|tools|contact|services|about|handbook|ai-learning-guide|backlink-spam-list|club)(?:\/(.*))?\/[^/]+\.tsx?$/
   );
   if (appPage) {
     const [, section, subpath] = appPage;
     if (subpath && subpath.includes("[")) return both(`/${section}`);
     const route = subpath ? `/${section}/${subpath}` : `/${section}`;
-    const parent = subpath && (section === "research" || section === "go-global") ? both(`/${section}`) : [];
+    const parent =
+      subpath && (section === "geo" || section === "research" || section === "go-global")
+        ? both(`/${section}`)
+        : [];
     return [...both(route), ...parent];
   }
   return [];

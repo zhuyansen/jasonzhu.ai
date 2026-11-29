@@ -1,0 +1,361 @@
+#!/usr/bin/env node
+/**
+ * Top 100 AI SaaS & Dev Tools AI Readiness Index Runner (0 LLM cost).
+ * Reuses src/lib/ai-readiness-scanner.ts directly via Node 25 native TypeScript stripping.
+ *
+ * Usage:
+ *   node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs \
+ *     --config ops/geo/indexes/ai-readiness-100/sites.json \
+ *     --issue 2026-11 \
+ *     --concurrency 8 \
+ *     --out-json src/data/indexes/ai-readiness-100-2026-11.json \
+ *     --out-csv ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-11.csv
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { runAiReadinessScan, CHECK_CATALOG } from "../../../../src/lib/ai-readiness-scanner.ts";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../../..");
+
+function parseArgs(argv) {
+  const args = {
+    config: "ops/geo/indexes/ai-readiness-100/sites.json",
+    issue: "2026-11",
+    concurrency: 8,
+    limit: 0,
+    outJson: "src/data/indexes/ai-readiness-100-2026-11.json",
+    outCsv: "ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-11.csv",
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    const v = argv[i + 1];
+    if (k === "--config" && v) { args.config = v; i++; }
+    else if (k === "--issue" && v) { args.issue = v; i++; }
+    else if (k === "--concurrency" && v) { args.concurrency = Math.max(1, Number(v) || 8); i++; }
+    else if (k === "--limit" && v) { args.limit = Math.max(0, Number(v) || 0); i++; }
+    else if (k === "--out-json" && v) { args.outJson = v; i++; }
+    else if (k === "--out-csv" && v) { args.outCsv = v; i++; }
+  }
+  return args;
+}
+
+function getCheckStatus(report, key) {
+  for (const cat of report.categories || []) {
+    for (const chk of cat.checks || []) {
+      if (chk.key === key) return chk.status;
+    }
+  }
+  return "failed";
+}
+
+function getCatScore(report, key) {
+  const cat = (report.categories || []).find((c) => c.key === key);
+  return cat ? cat.earned : 0;
+}
+
+async function scanOneWithRetry(site, idx, total) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const report = await Promise.race([
+        runAiReadinessScan(site.domain),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Global site scan timeout (28s)")), 28_000)
+        ),
+      ]);
+      const allChecks = report.categories.flatMap((c) => c.checks);
+      const passedCount = allChecks.filter((c) => c.status === "passed").length;
+      const partialCount = allChecks.filter((c) => c.status === "partial").length;
+      const failedCount = allChecks.filter((c) => c.status === "failed").length;
+
+      const aiCrawlersStatus = getCheckStatus(report, "crawl_permission.ai_crawlers");
+      const botDetectionStatus = getCheckStatus(report, "crawl_permission.bot_detection");
+      const noJsStatus = getCheckStatus(report, "readability.no_js");
+      const jsonLdStatus = getCheckStatus(report, "structured_meaning.json_ld");
+      const llmsStatus = getCheckStatus(report, "agent_native.llms_txt");
+      const mdNegStatus = getCheckStatus(report, "agent_native.markdown_negotiation");
+      const webmcpStatus = getCheckStatus(report, "agent_interaction.webmcp_tools");
+      const mcpCardStatus = getCheckStatus(report, "agent_interaction.mcp_server_card");
+
+      const row = {
+        name: site.name,
+        domain: report.domain || site.domain,
+        category: site.category,
+        x: site.x || "",
+        status: "ok",
+        score: report.score,
+        core_score: report.coreScore ?? report.score,
+        core_earned: report.coreEarned ?? 0,
+        core_max: report.coreMax ?? 83,
+        experimental_earned: report.experimentalEarned ?? 0,
+        experimental_max: report.experimentalMax ?? 17,
+        grade: report.grade,
+        passed_checks: passedCount,
+        partial_checks: partialCount,
+        failed_checks: failedCount,
+        failed_keys: report.failedKeys || [],
+        categories: {
+          crawl_permission: getCatScore(report, "crawl_permission"),
+          readability: getCatScore(report, "readability"),
+          findability: getCatScore(report, "findability"),
+          structured_meaning: getCatScore(report, "structured_meaning"),
+          commercial_legibility: getCatScore(report, "commercial_legibility"),
+          agent_native: getCatScore(report, "agent_native"),
+          agent_interaction: getCatScore(report, "agent_interaction"),
+        },
+        signals: {
+          ai_crawlers: aiCrawlersStatus,
+          bot_detection: botDetectionStatus,
+          no_js: noJsStatus,
+          json_ld: jsonLdStatus,
+          llms_txt: llmsStatus,
+          markdown_negotiation: mdNegStatus,
+          webmcp_tools: webmcpStatus,
+          mcp_server_card: mcpCardStatus,
+        },
+      };
+      console.error(
+        `[${String(idx + 1).padStart(3)}/${total}] ${row.domain.padEnd(24)} total=${String(row.score).padStart(3)} core=${String(row.core_score).padStart(3)} exp=${String(row.experimental_earned).padStart(2)}/17 (${row.grade}) bots=${aiCrawlersStatus} llms=${llmsStatus} webmcp=${webmcpStatus}`
+      );
+      return row;
+    } catch (err) {
+      lastErr = err instanceof Error ? err.message : String(err);
+      if (attempt === 1) {
+        await new Promise((r) => setTimeout(r, 800));
+      }
+    }
+  }
+  console.error(`[${String(idx + 1).padStart(3)}/${total}] ${site.domain.padEnd(24)} FAILED: ${lastErr}`);
+  return {
+    name: site.name,
+    domain: site.domain,
+    category: site.category,
+    x: site.x || "",
+    status: "error",
+    error: lastErr || "Scan failed",
+    score: 0,
+    core_score: 0,
+    core_earned: 0,
+    core_max: 83,
+    experimental_earned: 0,
+    experimental_max: 17,
+    grade: "F",
+    passed_checks: 0,
+    partial_checks: 0,
+    failed_checks: 26,
+    failed_keys: [],
+    categories: {
+      crawl_permission: 0,
+      readability: 0,
+      findability: 0,
+      structured_meaning: 0,
+      commercial_legibility: 0,
+      agent_native: 0,
+      agent_interaction: 0,
+    },
+    signals: {
+      ai_crawlers: "failed",
+      bot_detection: "failed",
+      no_js: "failed",
+      json_ld: "failed",
+      llms_txt: "failed",
+      markdown_negotiation: "failed",
+      webmcp_tools: "failed",
+      mcp_server_card: "failed",
+    },
+  };
+}
+
+async function runPool(items, concurrency, fn) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  async function worker() {
+    while (true) {
+      const idx = cursor++;
+      if (idx >= items.length) break;
+      results[idx] = await fn(items[idx], idx, items.length);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
+  return results;
+}
+
+function csvEscape(val) {
+  const s = String(val ?? "");
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const cfgPath = path.resolve(REPO_ROOT, args.config);
+  const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+  const sites = args.limit > 0 ? cfg.sites.slice(0, args.limit) : cfg.sites;
+
+  const startedAt = Date.now();
+  console.error(`Scanning ${sites.length} sites with concurrency=${args.concurrency} (0 LLM cost)...`);
+  const rows = await runPool(sites, args.concurrency, scanOneWithRetry);
+
+  const okRows = rows.filter((r) => r.status === "ok");
+  // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
+  rows.sort((a, b) => {
+    if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
+    return (
+      b.score - a.score ||
+      b.core_score - a.core_score ||
+      b.passed_checks - a.passed_checks ||
+      a.domain.localeCompare(b.domain)
+    );
+  });
+
+  const ranked = rows.map((r, i) => ({ rank: i + 1, ...r }));
+  const n = okRows.length || 1;
+
+  const avgTotal = Number((okRows.reduce((s, r) => s + r.score, 0) / n).toFixed(1));
+  const avgCore = Number((okRows.reduce((s, r) => s + r.core_score, 0) / n).toFixed(1));
+  const avgExp = Number((okRows.reduce((s, r) => s + r.experimental_earned, 0) / n).toFixed(1));
+  const gradeACount = okRows.filter((r) => r.score >= 85).length;
+
+  const pct = (count) => Number(((count / n) * 100).toFixed(1));
+  const signalStats = {
+    ai_crawlers_blocked_count: okRows.filter((r) => r.signals.ai_crawlers === "failed").length,
+    ai_crawlers_partial_count: okRows.filter((r) => r.signals.ai_crawlers === "partial").length,
+    waf_blocked_count: okRows.filter((r) => r.signals.bot_detection === "failed").length,
+    no_js_failed_count: okRows.filter((r) => r.signals.no_js === "failed").length,
+    json_ld_passed_count: okRows.filter((r) => r.signals.json_ld === "passed").length,
+    llms_txt_passed_count: okRows.filter((r) => r.signals.llms_txt === "passed").length,
+    markdown_neg_passed_count: okRows.filter((r) => r.signals.markdown_negotiation === "passed").length,
+    webmcp_passed_count: okRows.filter((r) => r.signals.webmcp_tools === "passed").length,
+    mcp_card_passed_count: okRows.filter((r) => r.signals.mcp_server_card === "passed").length,
+  };
+
+  // Top failed checks across okRows
+  const failCounter = {};
+  for (const r of okRows) {
+    for (const k of r.failed_keys) {
+      failCounter[k] = (failCounter[k] || 0) + 1;
+    }
+  }
+  const topFailedChecks = Object.entries(failCounter)
+    .map(([key, count]) => {
+      const meta = CHECK_CATALOG[key];
+      return {
+        key,
+        level: meta?.level ?? 0,
+        max_score: meta?.maxScore ?? 0,
+        title: meta?.title ?? { en: key, zh: key },
+        fail_count: count,
+        fail_pct: pct(count),
+      };
+    })
+    .sort((a, b) => b.fail_count - a.fail_count || b.max_score - a.max_score)
+    .slice(0, 10);
+
+  // Per-category summary
+  const categorySummary = cfg.categories.map((cat) => {
+    const sub = okRows.filter((r) => r.category === cat.id);
+    const sn = sub.length || 1;
+    const topSite = [...sub].sort((a, b) => b.score - a.score || b.core_score - a.core_score)[0];
+    return {
+      id: cat.id,
+      label: cat.label,
+      count: sub.length,
+      avg_score: Number((sub.reduce((s, r) => s + r.score, 0) / sn).toFixed(1)),
+      avg_core_score: Number((sub.reduce((s, r) => s + r.core_score, 0) / sn).toFixed(1)),
+      llms_txt_pct: Number(((sub.filter((r) => r.signals.llms_txt === "passed").length / sn) * 100).toFixed(1)),
+      ai_bots_blocked_pct: Number(((sub.filter((r) => r.signals.ai_crawlers === "failed").length / sn) * 100).toFixed(1)),
+      top_domain: topSite?.domain ?? "",
+      top_score: topSite?.score ?? 0,
+    };
+  });
+
+  const now = new Date();
+  const cstDate = new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
+
+  const report = {
+    slug: cfg.slug,
+    issue: args.issue,
+    date: cstDate,
+    title: cfg.title,
+    subtitle: cfg.subtitle,
+    methodology: {
+      total_sites_attempted: sites.length,
+      total_sites_ok: okRows.length,
+      errors: rows.length - okRows.length,
+      checks_total: 26,
+      core_checks: 22,
+      experimental_checks: 4,
+      elapsed_sec: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
+      llm_cost_usd: 0,
+    },
+    summary: {
+      avg_score: avgTotal,
+      avg_core_score: avgCore,
+      avg_experimental: avgExp,
+      grade_a_count: gradeACount,
+      grade_a_pct: pct(gradeACount),
+      ai_crawlers_blocked_pct: pct(signalStats.ai_crawlers_blocked_count),
+      waf_blocked_pct: pct(signalStats.waf_blocked_count),
+      no_js_failed_pct: pct(signalStats.no_js_failed_count),
+      json_ld_passed_pct: pct(signalStats.json_ld_passed_count),
+      llms_txt_passed_pct: pct(signalStats.llms_txt_passed_count),
+      markdown_neg_passed_pct: pct(signalStats.markdown_neg_passed_count),
+      webmcp_passed_pct: pct(signalStats.webmcp_passed_count),
+      mcp_card_passed_pct: pct(signalStats.mcp_card_passed_count),
+      counts: signalStats,
+    },
+    categories: categorySummary,
+    top_failed_checks: topFailedChecks,
+    rankings: ranked,
+  };
+
+  const outJsonPath = path.resolve(REPO_ROOT, args.outJson);
+  fs.mkdirSync(path.dirname(outJsonPath), { recursive: true });
+  fs.writeFileSync(outJsonPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+
+  const outCsvPath = path.resolve(REPO_ROOT, args.outCsv);
+  fs.mkdirSync(path.dirname(outCsvPath), { recursive: true });
+  const headers = [
+    "rank", "name", "domain", "category", "status", "total_score", "core_score",
+    "experimental_earned", "grade", "passed_checks", "partial_checks", "failed_checks",
+    "crawl_permission", "readability", "findability", "structured_meaning",
+    "commercial_legibility", "agent_native", "agent_interaction",
+    "ai_crawlers", "bot_detection", "no_js", "json_ld", "llms_txt",
+    "markdown_negotiation", "webmcp_tools", "mcp_server_card"
+  ];
+  const csvLines = [headers.join(",")];
+  for (const r of ranked) {
+    csvLines.push([
+      r.rank, r.name, r.domain, r.category, r.status, r.score, r.core_score,
+      r.experimental_earned, r.grade, r.passed_checks, r.partial_checks, r.failed_checks,
+      r.categories.crawl_permission, r.categories.readability, r.categories.findability,
+      r.categories.structured_meaning, r.categories.commercial_legibility,
+      r.categories.agent_native, r.categories.agent_interaction,
+      r.signals.ai_crawlers, r.signals.bot_detection, r.signals.no_js, r.signals.json_ld,
+      r.signals.llms_txt, r.signals.markdown_negotiation, r.signals.webmcp_tools,
+      r.signals.mcp_server_card
+    ].map(csvEscape).join(","));
+  }
+  fs.writeFileSync(outCsvPath, csvLines.join("\n") + "\n", "utf8");
+
+  console.log(`\n=== ${cfg.slug} (${args.issue}) ===`);
+  console.log(`Scanned: ${okRows.length}/${sites.length} OK in ${report.methodology.elapsed_sec}s (LLM cost: $0.00)`);
+  console.log(`Avg Total: ${avgTotal}/100 | Avg Core: ${avgCore}/100 | Grade A (>=85): ${gradeACount}/${okRows.length} (${pct(gradeACount)}%)`);
+  console.log(`llms.txt: ${signalStats.llms_txt_passed_count} (${pct(signalStats.llms_txt_passed_count)}%) | WebMCP: ${signalStats.webmcp_passed_count} (${pct(signalStats.webmcp_passed_count)}%) | MCP Card: ${signalStats.mcp_card_passed_count} (${pct(signalStats.mcp_card_passed_count)}%)`);
+  console.log(`AI Bots Blocked: ${signalStats.ai_crawlers_blocked_count} (${pct(signalStats.ai_crawlers_blocked_count)}%) | WAF Blocked: ${signalStats.waf_blocked_count} (${pct(signalStats.waf_blocked_count)}%) | No-JS Fail: ${signalStats.no_js_failed_count} (${pct(signalStats.no_js_failed_count)}%)`);
+  console.log("\nTop 15:");
+  for (const r of ranked.slice(0, 15)) {
+    console.log(`  #${String(r.rank).padStart(2)} ${r.name.padEnd(22)} ${r.domain.padEnd(24)} total=${String(r.score).padStart(3)} core=${String(r.core_score).padStart(3)} exp=${String(r.experimental_earned).padStart(2)}/17 (${r.grade})`);
+  }
+  console.log("\nBottom 10 (OK scans):");
+  const okRanked = ranked.filter((r) => r.status === "ok");
+  for (const r of okRanked.slice(-10)) {
+    console.log(`  #${String(r.rank).padStart(2)} ${r.name.padEnd(22)} ${r.domain.padEnd(24)} total=${String(r.score).padStart(3)} core=${String(r.core_score).padStart(3)} bots=${r.signals.ai_crawlers} waf=${r.signals.bot_detection} nojs=${r.signals.no_js}`);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

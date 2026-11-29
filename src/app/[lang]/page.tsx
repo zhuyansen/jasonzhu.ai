@@ -52,19 +52,20 @@ export default async function HomePage({
               <p className="mt-3 text-gray-600 text-base leading-relaxed">
                 {dict.home.siteDesc}
               </p>
-              {lang === "zh" && (
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-gray-500">
-                  <Link href="/zh/go-global/payments" className="hover:text-[var(--primary)] transition-colors">
-                    跨境收款 / MoR 选择器 →
-                  </Link>
-                  <Link href="/zh/go-global/ai-readiness" className="hover:text-[var(--primary)] transition-colors">
-                    AI 就绪度 &amp; GEO 急诊室 →
-                  </Link>
-                  <Link href="/zh/research/ai-visibility" className="hover:text-[var(--primary)] transition-colors">
-                    月度 AI 推荐榜 →
-                  </Link>
-                </div>
-              )}
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-gray-600">
+                <Link href={`/${lang}/go-global`} className="hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh" ? "出海专题路线图 →" : "Go Global Roadmap →"}
+                </Link>
+                <Link href={`/${lang}/research`} className="hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh" ? "论文与开源研究 →" : "Research & Datasets →"}
+                </Link>
+                <Link href={`/${lang}/geo`} className="hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh" ? "Jason Zhu GEO 月榜 →" : "Jason Zhu GEO Hub →"}
+                </Link>
+                <Link href={`/${lang}/go-global/ai-readiness`} className="hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh" ? "AI 网站诊断 →" : "AI Readiness Audit →"}
+                </Link>
+              </div>
             </div>
 
             {/* Right: 1 primary CTA card + 2 quiet text rows */}
@@ -156,7 +157,10 @@ export default async function HomePage({
               ，前搜广推与知识图谱算法工程师，现在全职做独立开发出海、X 增长和 GEO 实战研究。这个站上的每一份数据与教程都来自第一手实操——花了多少钱、踩了什么坑、真实转化与引用率是多少，全部透明写明。
             </p>
             <p>
-              三条核心主线：<strong className="text-gray-900">独立开发者出海</strong>
+              三条核心主线：
+              <Link href="/zh/go-global" className="font-semibold text-gray-900 hover:text-[var(--primary)] hover:underline">
+                独立开发者出海专题
+              </Link>
               （
               <Link href="/zh/go-global/payments" className="text-[var(--primary)] hover:underline">
                 9 家跨境收款/MoR 净到手实测
@@ -166,31 +170,42 @@ export default async function HomePage({
               <Link href="/zh/handbook" className="text-[var(--primary)] hover:underline">
                 14 天 X 平台写作与变现闭环手册
               </Link>
-              、GoSail Lab MCN 商单方法论）、<strong className="text-gray-900">GEO 与 AI 可见度</strong>
+              、GoSail Lab MCN 商单方法论）、
+              <Link href="/zh/geo" className="font-semibold text-gray-900 hover:text-[var(--primary)] hover:underline">
+                Jason Zhu GEO 与 AI 可见度
+              </Link>
               （
               <Link href="/zh/go-global/ai-readiness" className="text-[var(--primary)] hover:underline">
                 26 项 AI 就绪度体检
               </Link>
               、
-              <Link href="/zh/research/ai-visibility" className="text-[var(--primary)] hover:underline">
+              <Link href="/zh/geo/payments-mor" className="text-[var(--primary)] hover:underline">
                 月度 4 引擎 AI 推荐榜
               </Link>
-              与 WebMCP/MCP 实操）。每天另有一份{" "}
+              与{" "}
+              <Link href="/zh/research" className="text-[var(--primary)] hover:underline">
+                实证工作论文与开源数据集
+              </Link>
+              ）。每天另有一份{" "}
               <Link href="/zh/news" className="text-[var(--primary)] hover:underline">
                 AI 快讯
               </Link>
               追踪行业关键动态。
             </p>
             <p>
-              第一次来？想出海先查{" "}
-              <Link href="/zh/go-global/payments" className="text-[var(--primary)] hover:underline">
-                出海收款选择器
+              第一次来？想系统出海先看{" "}
+              <Link href="/zh/go-global" className="text-[var(--primary)] hover:underline">
+                出海专题路线图
               </Link>
-              ；想做 X 增长直接领{" "}
-              <Link href="/zh/handbook" className="text-[var(--primary)] hover:underline">
-                AIP 实战手册
+              ；看原始数据和论文直接进{" "}
+              <Link href="/zh/research" className="text-[var(--primary)] hover:underline">
+                开源研究页
               </Link>
-              ；想测网站在 ChatGPT / Perplexity / Google AI 里的可见度，直接跑一次{" "}
+              ；想测网站在 ChatGPT / Perplexity / Google AI 里的可见度，直接进{" "}
+              <Link href="/zh/geo" className="text-[var(--primary)] hover:underline">
+                Jason Zhu GEO 月榜
+              </Link>
+              或跑一次{" "}
               <Link href="/zh/go-global/ai-readiness" className="text-[var(--primary)] hover:underline">
                 AI 就绪度体检
               </Link>
@@ -201,29 +216,106 @@ export default async function HomePage({
           <div className="text-sm text-gray-600 leading-7 space-y-3">
             <p>
               I&apos;m <strong className="text-gray-900">Jason Zhu</strong>, a
-              former AI algorithm engineer, now writing about AI full-time and
-              running enterprise AI training. Every tutorial here comes from
-              first-hand practice — real costs, real pitfalls, real numbers.
+              former search, recommendation, and knowledge-graph algorithm
+              engineer, now writing about AI, going global, and GEO full-time.
+              Every benchmark and tutorial here comes from first-hand practice —
+              real costs, real pitfalls, and open datasets.
             </p>
             <p>
-              Three tracks: <strong className="text-gray-900">hands-on AI</strong>{" "}
-              (deep tutorials on Claude Code, Cursor, agents, plus a{" "}
-              <Link href={`/${lang}/blog/ai-free-learning-hub`} className="text-[var(--primary)] hover:underline">
-                map of free AI courses across 10 platforms
+              Three tracks:{" "}
+              <Link href={`/${lang}/go-global`} className="font-semibold text-gray-900 hover:text-[var(--primary)] hover:underline">
+                indie founders going global
+              </Link>{" "}
+              (cross-border MoR payments, UK/US company setup, technical SEO),{" "}
+              <Link href={`/${lang}/geo`} className="font-semibold text-gray-900 hover:text-[var(--primary)] hover:underline">
+                Jason Zhu GEO &amp; AI visibility
+              </Link>{" "}
+              (monthly 4-engine AI Answer Indices, Top 100 AI Readiness audit,
+              and a free{" "}
+              <Link href={`/${lang}/go-global/ai-readiness`} className="text-[var(--primary)] hover:underline">
+                26-check AI Readiness tool
               </Link>
-              ), <strong className="text-gray-900">indie founders going global</strong>{" "}
-              (UK company registration and compliance, fully documented), and{" "}
-              <strong className="text-gray-900">creator monetization</strong>. Plus a
-              daily <Link href={`/${lang}/news`} className="text-[var(--primary)] hover:underline">AI news digest</Link>.
+              ), and{" "}
+              <Link href={`/${lang}/research`} className="font-semibold text-gray-900 hover:text-[var(--primary)] hover:underline">
+                open empirical research
+              </Link>{" "}
+              (working papers &amp; CC-BY-4.0 datasets on Zenodo and SSRN). Plus
+              a daily{" "}
+              <Link href={`/${lang}/news`} className="text-[var(--primary)] hover:underline">
+                AI news digest
+              </Link>
+              .
             </p>
           </div>
         )}
       </section>
 
-      {/* Projects */}
+      {/* Projects & Core Hubs */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <h2 className="text-xl font-bold text-gray-900 mb-6">{dict.home.myProjects}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* 出海专题首页与开源研究页：站内两大旗舰内容枢纽，首页下方并排直达 */}
+          <Link
+            href={`/${lang}/go-global`}
+            className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+          >
+            <IconBox>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.5 4-5.5 4-9s-1.5-6.5-4-9m0 18c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9M3.5 9h17M3.5 15h17" />
+              </svg>
+            </IconBox>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                {dict.home.goGlobalTitle}
+              </h3>
+              <p className="text-xs text-gray-500 mt-0.5 truncate">
+                {dict.home.goGlobalDesc}
+              </p>
+            </div>
+            <span className="text-xs text-gray-400 shrink-0">→</span>
+          </Link>
+          <Link
+            href={`/${lang}/research`}
+            className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+          >
+            <IconBox>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6M7 4h7l5 5v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1z" />
+              </svg>
+            </IconBox>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                {dict.home.researchTitle}
+              </h3>
+              <p className="text-xs text-gray-500 mt-0.5 truncate">
+                {dict.home.researchDesc}
+              </p>
+            </div>
+            <span className="text-xs text-gray-400 shrink-0">→</span>
+          </Link>
+          <Link
+            href={`/${lang}/geo`}
+            className="group md:col-span-2 flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+          >
+            <IconBox>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 19h16M7 15v-4m5 4V7m5 8v-6" />
+              </svg>
+            </IconBox>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                {lang === "zh"
+                  ? "Jason Zhu GEO · 月度 AI 推荐榜与 Top 100 AI 可读性实测"
+                  : "Jason Zhu GEO · Monthly AI Answer Indices & Top 100 AI Readiness"}
+              </h3>
+              <p className="text-xs text-gray-500 mt-0.5 truncate">
+                {lang === "zh"
+                  ? "四大 AI 引擎收款/MoR 推荐月榜（151 份实测）、中国出海 AI 工具月榜与 Top 100 AI SaaS 可读性实测，全量公开 CSV。"
+                  : "4-engine AI SaaS Payments & MoR Answer Index (151 live answers), China-Originated AI Tools Index, and Top 100 AI Readiness audit — open CC BY 4.0 CSVs."}
+              </p>
+            </div>
+            <span className="text-xs text-gray-400 shrink-0">→</span>
+          </Link>
           <a
             href="https://agentskillshub.top"
             target="_blank"
@@ -266,26 +358,6 @@ export default async function HomePage({
             </div>
             <span className="text-xs text-gray-400 shrink-0">→</span>
           </a>
-          {/* 研究页（两篇工作论文 + 数据集，挂 Zenodo DOI）以前只从联系页进，爬虫要走 3–5 层；首页直接链过去（2026-11-26） */}
-          <Link
-            href={`/${lang}/research`}
-            className="group md:col-span-2 flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
-          >
-            <IconBox>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6M7 4h7l5 5v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1z" />
-              </svg>
-            </IconBox>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
-                {dict.home.researchTitle}
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5 truncate">
-                {dict.home.researchDesc}
-              </p>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">→</span>
-          </Link>
         </div>
       </section>
 
