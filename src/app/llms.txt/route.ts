@@ -114,12 +114,16 @@ export async function GET(request: Request) {
     "",
   ];
 
-  return new Response(lines.join("\n"), {
-    headers: {
-      "Content-Type": wantsMarkdown
-        ? "text/markdown; charset=utf-8"
-        : "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
-    },
-  });
+  const body = lines.join("\n");
+  const headers: Record<string, string> = {
+    "Content-Type": wantsMarkdown
+      ? "text/markdown; charset=utf-8"
+      : "text/plain; charset=utf-8",
+    "Cache-Control": "public, max-age=3600, s-maxage=3600",
+    "Vary": "Accept",
+  };
+  if (wantsMarkdown) {
+    headers["X-Markdown-Tokens"] = String(Math.max(1, Math.ceil(body.length / 4)));
+  }
+  return new Response(body, { headers });
 }

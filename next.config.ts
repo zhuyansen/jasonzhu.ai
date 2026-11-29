@@ -74,6 +74,34 @@ const nextConfig: NextConfig = {
       ...promptDetailRedirects(),
     ];
   },
+  async rewrites() {
+    // Agent-native Markdown content negotiation on /zh & /zh/blog/* (2026-11-29).
+    // Runs at the Vercel routing layer (0 Middleware invocations for normal HTML traffic).
+    // Deliberately skips /en and frozen /zh/blog/video-to-live-photo to preserve GEO experiment controls.
+    const wantsMarkdown = [
+      {
+        type: "header" as const,
+        key: "accept",
+        value: ".*[tT][eE][xX][tT]/[mM][aA][rR][kK][dD][oO][wW][nN].*",
+      },
+    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/zh",
+          has: wantsMarkdown,
+          destination: "/llms.txt?format=markdown",
+        },
+        {
+          source: "/zh/blog/:slug((?!video-to-live-photo$)[^/]+)",
+          has: wantsMarkdown,
+          destination: "/api/md/zh/blog/:slug",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {
