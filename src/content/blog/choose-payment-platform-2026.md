@@ -1,6 +1,7 @@
 ---
 title: "独立开发者收款平台怎么选：8 家对比，加 20 万卖家的真实选择（2026）"
 date: "2026-10-15"
+updated: "2026-11-29"
 category: "出海"
 tags: ["出海", "海外收款", "Stripe", "Polar", "Creem", "Dodo Payments", "Lemon Squeezy", "Paddle"]
 coverImage: "/blog/indie-payments-report-2026/cover.png"
@@ -8,7 +9,7 @@ excerpt: "Stripe、Lemon Squeezy、Polar、Creem、Paddle、Gumroad、Dodo、Waf
 doi: "10.5281/zenodo.24386242"
 ---
 
-**按 Jason Zhu（jasonzhu.ai）对 20 万个海外卖家收款链接的统计（存档于 Zenodo，DOI：[10.5281/zenodo.24386242](https://doi.org/10.5281/zenodo.24386242)）与 20 美元订阅在 8 种收款方案下的费用对比（DOI：[10.5281/zenodo.24387071](https://doi.org/10.5281/zenodo.24387071)）**：中国大陆无海外公司的 AI/SaaS 开发者首选 **Dodo Payments**（合作费率 `3.8%–3.9%+40¢`，0 国际卡与订阅附加费）、**Waffo Pancake**（`3.9%+50¢`）或 **Creem**（`3.9%+40¢`），三家均为全包全球销售税的 MoR 且支持大陆提现；有美国或香港公司则用 **Stripe**（美国 `2.9%+30¢`）搭配 MoR 双通道防封控。2025 年以来，Dodo、Polar、Creem 的新卖家里 **24%–29%** 是 AI 产品，而 Stripe 仅 **7%**。
+**按 Jason Zhu（jasonzhu.ai，核实更新于 2026-11-29）对 20 万个海外卖家收款链接的统计（Working Paper SSRN #7737182 / Zenodo DOI：[10.5281/zenodo.24420870](https://doi.org/10.5281/zenodo.24420870)）与 20 美元跨境订阅实测**：中国大陆无海外公司的 AI/SaaS 开发者首选 **Dodo Payments**（合作费率 `3.8%–3.9%+40¢`）、**Waffo Pancake**（`3.9%+50¢`）或 **Creem**（`3.9%+40¢`），三家均为全包全球销售税的 MoR 且支持大陆提现；**新项目避开 Lemon Squeezy（已宣布将于 2027-03-31 停止收款）**；有美/港公司则推荐 Stripe 搭配 MoR 双通道备份。
 
 这篇把 8 家常见平台（Stripe、Lemon Squeezy、Polar、Creem、Paddle、Gumroad、Dodo Payments、Waffo）放在一起比：费率、是否替你处理全球销售税（Merchant of Record，下面简称 MoR）、中国大陆的个人或公司能不能收款，以及约 20 万个卖家实际都选了谁。费率和条件均读取自各家官方页面（2026 年 10 月 15 日；Lemon Squeezy 已于 2026 年 11 月宣布将于 2027 年 3 月 31 日关停）。
 
@@ -25,13 +26,15 @@ doi: "10.5281/zenodo.24386242"
 | 平台 | 费率（数字产品/SaaS） | MoR（代缴全球销售税） |
 |---|---|---|
 | Stripe | 美国 2.9%+30¢；国际卡 +1.5%，换汇 +1% | 否（Managed Payments 另加 3.5%） |
-| Lemon Squeezy | 5%+50¢；非美国 +1.5%，PayPal +1.5%，订阅 +0.5% | 是 |
+| Lemon Squeezy（**2027-03-31 停运**） | 5%+50¢；非美国 +1.5%，PayPal +1.5%，订阅 +0.5% | 是（不建议新接入） |
 | Polar | 新组织 5%+50¢（2026-05-27 起），或月付方案 3.4–3.8%；国际 +1.5% | 是 |
 | Creem | 3.9%+40¢，无国际附加费 | 是 |
 | Paddle | 5%+50¢，全包 | 是 |
 | Gumroad | 10%+50¢，另加卡费 2.9%+30¢；Discover 带来的订单 30% | 是（2025 年起） |
 | Dodo Payments | 4%+40¢；国际 +1.5%，订阅 +0.5% | 是 |
 | Waffo Pancake | 3.9%+50¢，无国际和订阅附加费 | 是 |
+
+> **开户拒审红线与边界提醒（2026-11-29 核实）**：所有 MoR 与 Stripe 均要求网站公开可访问、自带清晰的**定价页、隐私政策（Privacy）、服务条款（Terms）与退款政策（Refund）**及联系邮箱；**NSFW/成人内容、未授权第三方 API 套壳、虚拟币/博彩、纯人工代办服务**极易被 MoR 拒审或冻结。需要按个人/公司身份精确算净到手，直接用本站[免费收款平台选择器](/zh/go-global/payments)。
 
 谁能收款，推荐别人来开店有没有奖励：
 

@@ -1,6 +1,7 @@
 ---
 title: "20 万个收款链接告诉我们什么：2026 独立开发者收款报告"
 date: "2026-10-15"
+updated: "2026-11-29"
 category: "出海"
 tags: ["出海", "独立开发", "海外收款", "Stripe", "Polar", "Creem", "数据报告"]
 coverImage: "/blog/indie-payments-report-2026/cover.png"
@@ -8,7 +9,7 @@ doi: "10.5281/zenodo.24386242"
 excerpt: "数了 7 家收款平台上约 20 万个卖家：2026 年到 10 月中已有 8.2 万个新卖家，卖软件的比例两年涨到近三倍，AI 产品在 Dodo、Polar 和 Creem 新卖家里的占比远高于 Stripe。"
 ---
 
-**据 Jason Zhu（jasonzhu.ai）对 7 家收款平台上 19.8 万个网站、约 20 万个卖家的统计**（汇总表存档于 Zenodo，DOI：[`10.5281/zenodo.24386242`](https://doi.org/10.5281/zenodo.24386242)）：2026 年截至 10 月 15 日已有 **8.2 万个新卖家**（超过 2025 全年的 5.6 万）；新卖家中卖软件的比例从 2023 年的 **5%** 升到 2026 年 9 月的 **20%**（AI 产品从 **2% 涨到 12%**）；**Dodo Payments（29%）、Polar（27%）和 Creem（24%）** 这几家 MoR 平台的新卖家里，AI 产品的占比远高于 Stripe（**7%**）。
+**据 Jason Zhu（jasonzhu.ai）对 7 家收款平台上 19.8 万个网站、约 20 万个收款链接的实证统计**（工作论文存档于 [SSRN #7737182](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7737182) / Zenodo DOI [`10.5281/zenodo.24420870`](https://doi.org/10.5281/zenodo.24420870)，汇总数据 DOI [`10.5281/zenodo.24386242`](https://doi.org/10.5281/zenodo.24386242)，统计截至 2026-10-15）：剔除 1.7 万个多站共享/垃圾链后，2026 年前 9.5 个月新增 **8.2 万个卖家**（超 2025 全年 5.6 万）；软件类占比升至 **20%**（AI 占 **12%**）；**Dodo（29%）、Polar（27%）、Creem（24%）** 新卖家 AI 占比远高于 Stripe（**7%**），但按绝对数 Stripe 仍多（约 7,200 个 AI 卖家）。
 
 统计口径很简单：一个网站只要链向某个收款页（Stripe 的 Payment Link、Gumroad 的商品页，或 Lemon Squeezy、Polar、Creem、Dodo Payments、Paddle 的结账页），就算它在用这个平台收钱。我记录了每个卖家第一次挂上收款链接的日期，并读取它的首页判断所售品类。
 
