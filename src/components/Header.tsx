@@ -16,14 +16,14 @@ export default function Header({ lang, dict }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const navItems: { href: string; label: string; badge?: string; match?: string }[] = [
+  const navItems: { href: string; label: string; match?: string }[] = [
     { href: `/${lang}/blog`, label: dict.nav.blog },
-    { href: `/${lang}/news`, label: dict.nav.news, badge: "Beta" },
-    { href: `/${lang}/go-global`, label: dict.nav.goGlobal, badge: "New" },
+    { href: `/${lang}/news`, label: dict.nav.news },
+    { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
     { href: `/${lang}/tools`, label: dict.nav.tools },
-    { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts, badge: "New" },
+    { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
     { href: `/${lang}/services`, label: dict.nav.services },
-    { href: `/${lang}/club`, label: "⛵ GoSail Club" },
+    { href: `/${lang}/club`, label: "GoSail Club" },
     { href: `/${lang}/about`, label: dict.nav.about },
   ];
 
@@ -66,11 +66,6 @@ export default function Header({ lang, dict }: HeaderProps) {
                 }`}
               >
                 {item.label}
-                {item.badge && (
-                  <span className="ml-1 px-1.5 py-0.5 text-[10px] font-semibold leading-none bg-orange-100 text-orange-600 rounded-full align-top">
-                    {item.badge}
-                  </span>
-                )}
               </Link>
             ))}
             {/* 语言切换（放前面、样式弱化，跟登录按钮拉开视觉层级，防误点） */}
@@ -126,11 +121,6 @@ export default function Header({ lang, dict }: HeaderProps) {
                 }`}
               >
                 {item.label}
-                {item.badge && (
-                  <span className="ml-1 px-1.5 py-0.5 text-[10px] font-semibold leading-none bg-orange-100 text-orange-600 rounded-full">
-                    {item.badge}
-                  </span>
-                )}
               </Link>
             ))}
           </nav>

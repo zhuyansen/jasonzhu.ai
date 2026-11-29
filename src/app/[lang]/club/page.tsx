@@ -15,11 +15,11 @@ export async function generateMetadata({
   const isZh = lang !== "en";
   return withSocialCards({
     title: isZh
-      ? "GoSail Club 启航会 — AI 出海实战社群"
-      : "GoSail Club — AI Going-Global Community",
+      ? "GoSail Club 启航会 — AI 出海、X 增长与 GEO 实战社群"
+      : "GoSail Club — Go-Global, X Growth & GEO Community",
     description: isZh
-      ? "Jason Zhu 发起的 AI 出海实战社群：出海资源库、闭门案例拆解、结构化资源对接、1v1 出海陪跑。从内容读者到出海合伙人，三层会员体系。"
-      : "Jason Zhu's hands-on community for AI builders going global: resource library, closed-door case studies, structured matchmaking, and 1-on-1 advisory.",
+      ? "Jason Zhu 发起的 AI 出海实战社群：X 增长与一键分发 Skill、288K AgentSkillsHub Pro 深搜、GEO 与出海收款一手数据、500 粉直通 GoSail Lab 商单。"
+      : "Jason Zhu's hands-on community for AI builders going global: X growth skills, 288K AgentSkillsHub Pro search, first-hand GEO/payment benchmarks, and GoSail Lab sponsorships.",
     alternates: {
       canonical: `${SITE_URL}/${lang}/club`,
       languages: {

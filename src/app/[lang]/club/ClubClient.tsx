@@ -13,10 +13,136 @@ interface Props {
   initialRef?: string;
 }
 
-// 实际扣费金额（早鸟 ¥199 / 原价 ¥365）由 /api/checkout/xunhupay/create 按日期算好返回，
-// 这里不重复算，避免渲染期调 Date.now() 违反 react-hooks/purity。
+type IconKey =
+  | "radar"
+  | "share"
+  | "search"
+  | "book"
+  | "mic"
+  | "briefcase"
+  | "layers"
+  | "stethoscope"
+  | "users"
+  | "chart"
+  | "building"
+  | "check";
 
-const TIERS = [
+function LinearIcon({ name, className = "w-4 h-4" }: { name: IconKey; className?: string }) {
+  const props = {
+    className,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.75,
+    viewBox: "0 0 24 24",
+    "aria-hidden": true as const,
+  };
+  switch (name) {
+    case "radar":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
+          <path strokeLinecap="round" d="M12 12l5-5" />
+        </svg>
+      );
+    case "share":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...props}>
+          <circle cx="11" cy="11" r="7" />
+          <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
+        </svg>
+      );
+    case "book":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H20v17H6.5A2.5 2.5 0 004 22V5.5zM4 18.5A2.5 2.5 0 016.5 16H20" />
+        </svg>
+      );
+    case "mic":
+      return (
+        <svg {...props}>
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path strokeLinecap="round" d="M5 11a7 7 0 0014 0M12 18v3m-3 0h6" />
+        </svg>
+      );
+    case "briefcase":
+      return (
+        <svg {...props}>
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path strokeLinecap="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18" />
+        </svg>
+      );
+    case "layers":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l9 4.5-9 4.5-9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" />
+        </svg>
+      );
+    case "stethoscope":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      );
+    case "users":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M17 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M10 11a4 4 0 100-8 4 4 0 000 8zm11 9v-1a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+      );
+    case "chart":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 20h16M7 16v-5m5 5V6m5 10v-8" />
+        </svg>
+      );
+    case "building":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 21h16M6 21V5a1 1 0 011-1h10a1 1 0 011 1v16M9 8h2m2 0h2M9 12h2m2 0h2M9 16h2m2 0h2" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      );
+  }
+}
+
+interface TierItem {
+  icon: IconKey;
+  title: string;
+  desc: string;
+  tag: string | null;
+}
+
+const TIERS: Array<{
+  id: string;
+  nameZh: string;
+  nameEn: string;
+  priceZh: string;
+  priceEn: string;
+  earlyBird: string | null;
+  period: string;
+  periodEn: string;
+  limitZh: string;
+  limitEn: string;
+  featured: boolean;
+  forZh: string;
+  forEn: string;
+  itemsZh: TierItem[];
+  itemsEn: TierItem[];
+  gateZh: string;
+  gateEn: string;
+}> = [
   {
     id: "l1",
     nameZh: "启航版",
@@ -24,27 +150,31 @@ const TIERS = [
     priceZh: "¥365",
     priceEn: "¥365",
     earlyBird: null,
-    period: "/年（下一年续费 ¥99）",
-    limitZh: "一天一块钱 · 首期招募进行中",
+    period: "/年（续费 ¥99/年）",
+    periodEn: "/yr (renews at ¥99/yr)",
+    limitZh: "一天一块钱 · 接 1 单即回本",
+    limitEn: "Less than $0.15/day · pays for itself on deal #1",
     featured: true,
-    forZh: "X 涨粉创作者 / FDE 交付工程师（一天一块钱）",
+    forZh: "想靠 X 增长、GEO 与 AI 工具跑出第一笔海外收入的 Builder",
+    forEn: "Indie builders shipping global products and growing on X + GEO",
     itemsZh: [
-      { icon: "🔍", title: "AgentSkillsHub Pro 三件套", desc: "全库深度搜索（FDE 驻场交付工程师首选）+ 社区精选榜 + 每周 Top3 解读", tag: "FDE" },
-      { icon: "🔧", title: "内容一键分发 Skill", desc: "写一次，公众号/小红书/X 三平台同步发", tag: "涨粉" },
-      { icon: "🔥", title: "X 热点雷达 Skill", desc: "捕捉热点 → 生成推文 → 发布，全自动涨粉引擎", tag: "涨粉" },
-      { icon: "📖", title: "AIP 出海手册会员版", desc: "105 页，1000+ 人实战验证，持续更新", tag: null },
-      { icon: "🎙", title: "半月度闭门讨论会", desc: "第一手实操 + 专属会员群，内容不对外", tag: null },
-      { icon: "🚀", title: "MCN 签约直通车", desc: "500 粉进 GoSail Lab（已执行 campaign 15+），开启你的第一个商单", tag: "涨粉" },
+      { icon: "radar", title: "X 热点雷达 Skill", desc: "自动抓海外热点 → 结合个人视角起草推文 → 持续稳定日更", tag: "X 增长" },
+      { icon: "share", title: "三平台一键分发 Skill", desc: "一次写作，自动适配 X / 公众号 / 小红书同步发", tag: "X 增长" },
+      { icon: "search", title: "AgentSkillsHub Pro 全库深搜", desc: "28.8 万开源 Skills & MCP 深度检索 + 安全精选榜，少造轮子", tag: "出海工具" },
+      { icon: "book", title: "AIP 出海实战手册会员版", desc: "105 页持续更新，覆盖 X 冷启动、收款/主体与 GEO 实操", tag: "GEO & 出海" },
+      { icon: "mic", title: "半月度闭门拆解 + 会员群", desc: "只拆真实后台数据：流量来源、AI 引用率、转化与踩坑复盘", tag: null },
+      { icon: "briefcase", title: "GoSail Lab 商单直通车", desc: "X 达 500 粉即可对接出海 AI 产品推广商单（已执行 15+ 期）", tag: "变现" },
     ],
     itemsEn: [
-      { icon: "🔍", title: "SkillsHub Pro Suite", desc: "Deep search + curated ranking + weekly Top3", tag: "FDE" },
-      { icon: "🔧", title: "One-click distribution", desc: "WeChat / RedNote / X, one write, three posts", tag: "Growth" },
-      { icon: "🔥", title: "X hot-topic radar skill", desc: "Auto growth engine — trend to tweet to post", tag: "Growth" },
-      { icon: "📖", title: "AIP handbook, member edition", desc: "105 pages, 1,000+ users, updated regularly", tag: null },
-      { icon: "🎙", title: "Bi-weekly closed-door sessions", desc: "First-hand playbooks + member group", tag: null },
-      { icon: "🚀", title: "MCN fast track", desc: "500 followers → GoSail Lab, land your first deal", tag: "Growth" },
+      { icon: "radar", title: "X Trend Radar Skill", desc: "Track breaking AI topics and draft on-voice tweets daily", tag: "X Growth" },
+      { icon: "share", title: "Multi-Platform Distribution Skill", desc: "Write once and ship to X, WeChat, and RedNote", tag: "X Growth" },
+      { icon: "search", title: "AgentSkillsHub Pro Search", desc: "Deep-search 288K audited skills & MCP servers without reinventing the wheel", tag: "Tools" },
+      { icon: "book", title: "AIP Go-Global Playbook (Member Ed.)", desc: "105 continuously updated pages on X growth, payments, and GEO", tag: "GEO" },
+      { icon: "mic", title: "Bi-Weekly Closed-Door Teardowns", desc: "Real traffic, AI citation, and conversion numbers — no theory fluff", tag: null },
+      { icon: "briefcase", title: "GoSail Lab Sponsorship Fast-Track", desc: "500+ X followers unlocks paid AI product campaigns (15+ executed)", tag: "Monetize" },
     ],
     gateZh: "开放加入，无需审核 · GitHub 权限自动开通",
+    gateEn: "Open enrollment · Instant GitHub access",
   },
   {
     id: "l2",
@@ -54,26 +184,85 @@ const TIERS = [
     priceEn: "¥2,999",
     earlyBird: null,
     period: "/年",
+    periodEn: "/yr",
     limitZh: "VIP 小群限 50 人 · 审核制",
+    limitEn: "Capped at 50 builders · Reviewed",
     featured: false,
-    forZh: "已有产品/收入，要资源和信息差的你",
+    forZh: "已有上线产品或稳定流量，要 1v1 站点诊断与渠道加速的创始人",
+    forEn: "Founders with live products seeking 1-on-1 audits and distribution",
     itemsZh: [
-      { icon: "✨", title: "启航版全部权益", desc: "六件套工具与手册全部保留", tag: null },
-      { icon: "👥", title: "VIP 小群", desc: "限 50 人，全员实名背景，深度交流", tag: null },
-      { icon: "🤝", title: "结构化资源对接", desc: "需求/能力入库撮合，精准牵线", tag: null },
-      { icon: "📊", title: "季度线上私享会", desc: "真实数据闭门讲，同行拿不到的一手信息", tag: null },
+      { icon: "layers", title: "启航版全部工具与资料", desc: "X 增长 Skill、AgentSkillsHub Pro 与手册全部包含", tag: null },
+      { icon: "stethoscope", title: "1 次 1v1 站点全量诊断改版", desc: "由 Jason 亲自过一遍你的 SEO / GEO / WebMCP / 定价页，直接出改版清单", tag: "核心交付" },
+      { icon: "users", title: "50 人实名 Builder 小群 + 资源撮合", desc: "需求与渠道入库撮合，优先接入 GoSail 联运与互推位", tag: "渠道" },
+      { icon: "chart", title: "季度真实数据闭门私享会", desc: "同行拿不到的一手出海收款、GEO 实测与商业化复盘", tag: null },
     ],
     itemsEn: [
-      { icon: "✨", title: "Everything in Starter", desc: "All six tools and the handbook", tag: null },
-      { icon: "👥", title: "VIP group", desc: "Capped at 50, verified real profiles", tag: null },
-      { icon: "🤝", title: "Structured matchmaking", desc: "Needs/skills indexed and matched", tag: null },
-      { icon: "📊", title: "Quarterly private session", desc: "Closed-door, real data", tag: null },
+      { icon: "layers", title: "Everything in Starter", desc: "All growth skills, Pro search, and playbooks included", tag: null },
+      { icon: "stethoscope", title: "1-on-1 Full Site & GEO Audit", desc: "Actionable SEO, GEO, WebMCP, and pricing-page tear-down by Jason", tag: "Deliverable" },
+      { icon: "users", title: "50-Member Verified Builder Circle", desc: "Structured matchmaking plus priority GoSail distribution", tag: "Network" },
+      { icon: "chart", title: "Quarterly Real-Data Private Sessions", desc: "Closed-door revenue, payment, and GEO benchmark briefings", tag: null },
     ],
-    gateZh: "审核制：有上线产品或真实业务",
+    gateZh: "审核制：需有上线产品、真实业务或清晰出海计划",
+    gateEn: "Reviewed: live product or active go-global business required",
   },
 ];
 
-export default function ClubClient({ lang, initialEmail = "", suggestedGithub = "", isLoggedIn = false, isMember = false, initialRef = "" }: Props) {
+const DELIVERABLE_PILLARS_ZH = [
+  {
+    icon: "radar" as IconKey,
+    eyebrow: "01 · X 增长流水线",
+    title: "把日更涨粉变成可复用工作流",
+    desc: "告别对着空白框发呆。直接拿走 X 热点雷达与三平台一键分发 Skill，配合 14 天冷启动手册，把内容产出和 500 粉起号跑成流水线。",
+    tags: ["X 热点雷达", "一键分发", "105 页手册"],
+  },
+  {
+    icon: "search" as IconKey,
+    eyebrow: "02 · 出海基建与 GEO",
+    title: "拿一手实测数据，绕开信息差大坑",
+    desc: "跨境收款/MoR、海外公司注册、AI 时代 SEO/GEO 与 AgentSkillsHub Pro 全库深搜直接打包，只给跑出真实数字的打法，不讲二手理论。",
+    tags: ["GEO 优化", "收款/主体", "288K Skills 深搜"],
+  },
+  {
+    icon: "briefcase" as IconKey,
+    eyebrow: "03 · 第一笔海外变现",
+    title: "500 粉直通商单，打通收入闭环",
+    desc: "不画“年入百万”大饼。X 粉丝到 500 即可对接 GoSail Lab 出海 AI 品牌商单（已落地 15+ 期），先拿到第一笔真实回款。",
+    tags: ["GoSail Lab MCN", "500 粉门槛", "首单变现"],
+  },
+];
+
+const DELIVERABLE_PILLARS_EN = [
+  {
+    icon: "radar" as IconKey,
+    eyebrow: "01 · X Growth Pipeline",
+    title: "Turn daily X publishing into a repeatable system",
+    desc: "Skip the blank page. Install the X Trend Radar and multi-platform publishing skills with the 14-day cold-start handbook.",
+    tags: ["X Trend Radar", "Cross-Post Skill", "105-Page Handbook"],
+  },
+  {
+    icon: "search" as IconKey,
+    eyebrow: "02 · Go-Global & GEO",
+    title: "First-hand benchmarks instead of recycled advice",
+    desc: "Cross-border payment/MoR data, company setup logs, GEO playbooks, and AgentSkillsHub Pro deep search across 288K audited repos.",
+    tags: ["GEO Audits", "Payments & MoR", "288K Skills Search"],
+  },
+  {
+    icon: "briefcase" as IconKey,
+    eyebrow: "03 · First Dollar Online",
+    title: "Unlock paid AI sponsorships from 500 followers",
+    desc: "No hype promises. Reach 500 followers on X and access GoSail Lab campaigns (15+ executed) to earn back your membership fast.",
+    tags: ["GoSail Lab MCN", "500+ Followers", "Paid Campaigns"],
+  },
+];
+
+export default function ClubClient({
+  lang,
+  initialEmail = "",
+  suggestedGithub = "",
+  isLoggedIn = false,
+  isMember = false,
+  initialRef = "",
+}: Props) {
   const isZh = lang === "zh";
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -140,46 +329,53 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
     }
   }
 
+  const pillars = isZh ? DELIVERABLE_PILLARS_ZH : DELIVERABLE_PILLARS_EN;
+
   return (
     <div>
-      {/* Hero */}
-      <section className="border-b border-gray-100 bg-gradient-to-b from-blue-50/50 to-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
-          <span className="inline-block px-4 py-1.5 bg-blue-50 text-[var(--primary)] text-xs font-semibold rounded-full mb-6 tracking-wide">
-            {isZh ? "GoSail Club · 首期招募" : "GoSail Club · Founding Cohort"}
-          </span>
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+      {/* Hero — calm, high-craft typography & single primary CTA */}
+      <section className="border-b border-gray-100 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)] mb-4">
+            {isZh ? "GoSail Club · 出海 · X 增长 · GEO 实战社群" : "GoSail Club · Go-Global · X Growth · GEO"}
+          </p>
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 mb-5">
             {isZh ? (
               <>
-                GoSail Club <span className="text-[var(--primary)]">启航会</span>
+                别人教你用 AI 做一个站，
+                <br className="hidden sm:inline" />
+                这里直接给你<span className="text-[var(--primary)]">海外流量与首单工具链</span>
               </>
             ) : (
-              "GoSail Club"
+              <>
+                Tools &amp; Playbooks for Your{" "}
+                <span className="text-[var(--primary)]">First Global Revenue</span>
+              </>
             )}
           </h1>
-          <p className="text-gray-500 text-base md:text-lg max-w-2xl mx-auto mb-10">
+          <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
             {isZh
-              ? "两类人在这里：想靠 AI 在 X 上涨粉变现的创作者，想用 AI Skills 更快帮客户交付的 FDE / 技术顾问。不卖梦想，只给能直接用的工具和打法。"
-              : "Built for two kinds of builders: creators growing on X with AI, and FDEs shipping client work faster with AI skills. No hype — just tools you can use today."}
+              ? "只服务认真做出海的独立开发者与 AI 创作者。不讲零基础扫盲、不卖焦虑，直接交付能跑起来的 X 增长 Skill、一手 GEO/收款数据，以及 500 粉可接的真实商单通道。"
+              : "Built exclusively for indie builders and AI creators going global. No hype, no beginner fluff — just working X growth skills, first-hand GEO/payment benchmarks, and real sponsorship deals."}
           </p>
           {/* 真实数据，不注水 */}
-          <div className="flex flex-wrap justify-center gap-8 md:gap-14 mb-10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto py-6 mb-10 border-y border-gray-100">
             {[
-              [isZh ? "4,500+" : "4,500+", isZh ? "邮件订阅者" : "subscribers"],
-              ["94", isZh ? "篇双语实操长文" : "bilingual guides"],
-              [isZh ? "日更" : "Daily", isZh ? "AI 快讯（86 期+）" : "AI digest"],
-              ["68.7%", isZh ? "X 训练营打卡成功率" : "bootcamp completion"],
+              ["4,500+", isZh ? "邮件订阅者" : "Subscribers"],
+              ["15+", isZh ? "GoSail Lab 已落地商单" : "Campaigns shipped"],
+              ["68.7%", isZh ? "X 训练营完课打卡率" : "X bootcamp completion"],
+              ["288K+", isZh ? "安全审计开源 Skills" : "Audited AI skills"],
             ].map(([n, l]) => (
               <div key={l} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-gray-900">{n}</div>
-                <div className="text-xs text-gray-400 mt-1">{l}</div>
+                <div className="text-2xl font-bold text-gray-900 tabular-nums">{n}</div>
+                <div className="text-xs text-gray-500 mt-1">{l}</div>
               </div>
             ))}
           </div>
           {isMember ? (
             <a
               href={`/${lang}/dashboard`}
-              className="inline-block px-10 py-3.5 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity"
+              className="inline-block px-8 py-3.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition-colors"
             >
               {isZh ? "去会员中心 →" : "Go to Dashboard →"}
             </a>
@@ -187,11 +383,11 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
             <>
               <button
                 onClick={() => setCheckoutOpen(true)}
-                className="px-10 py-3.5 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity"
+                className="px-8 py-3.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition-colors cursor-pointer"
               >
-                {isZh ? "申请加入 →" : "Apply →"}
+                {isZh ? "加入启航版 · ¥365/年 →" : "Join Starter · ¥365/yr →"}
               </button>
-              <p className="text-sm text-gray-400 mt-4">
+              <p className="text-xs text-gray-400 mt-4">
                 {isZh ? "已有兑换码？" : "Have a redemption code? "}
                 <a href={`/${lang}/club/activate`} className="text-[var(--primary)] hover:underline font-medium">
                   {isZh ? "去激活 →" : "Activate →"}
@@ -202,109 +398,106 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
         </div>
       </section>
 
-      {/* 谁适合：聚焦两类核心人群 */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-        <h2 className="text-2xl font-bold text-gray-900 text-center mb-2">
-          {isZh ? "谁应该在这里" : "Who is this for"}
-        </h2>
-        <p className="text-sm text-gray-400 text-center mb-10">
-          {isZh ? "两类人，两套打法" : "Two personas, two playbooks"}
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <div className="border border-gray-100 rounded-2xl p-7 hover:border-blue-200 hover:shadow-sm transition-all">
-            <div className="text-3xl mb-3">🐦</div>
-            <h3 className="text-base font-bold text-gray-900 mb-2">
-              {isZh ? "想靠 X 涨粉变现的创作者" : "Creators growing on X"}
-            </h3>
-            <p className="text-sm text-gray-500 leading-relaxed mb-4">
-              {isZh
-                ? "内容创作者、独立开发者、想做个人品牌出海的人——一天一条推文，AI 帮你追热点、写初稿、跨平台分发，把涨粉这件事变成流水线。"
-                : "Creators and indie builders going global — AI tracks trends, drafts posts, and cross-posts for you. Growth on autopilot."}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {[isZh ? "X 热点雷达" : "Trend radar", isZh ? "一键跨平台分发" : "One-click distribution", "MCN"].map((tag) => (
-                <span key={tag} className="text-[11px] px-2 py-1 bg-blue-50 text-[var(--primary)] rounded-md font-medium">{tag}</span>
-              ))}
+      {/* 核心交付：按「结果设计」收拢为 3 大模块 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            {isZh ? "进群直接拿走三套现成交付" : "Three Concrete Deliverables"}
+          </h2>
+          <p className="text-sm text-gray-500">
+            {isZh
+              ? "围绕「出海基建、X 增长、GEO 可见度」三条主线，砍掉凑数权益"
+              : "Focused strictly on go-global infrastructure, X growth, and GEO visibility"}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {pillars.map((p) => (
+            <div
+              key={p.title}
+              className="bg-gray-50/70 border border-gray-200/70 rounded-2xl p-6 flex flex-col"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <span className="w-9 h-9 rounded-lg bg-white border border-gray-200/80 text-gray-800 flex items-center justify-center">
+                  <LinearIcon name={p.icon} className="w-4 h-4" />
+                </span>
+                <span className="text-[11px] font-medium text-gray-400">{p.eyebrow}</span>
+              </div>
+              <h3 className="text-base font-bold text-gray-900 mb-2">{p.title}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-1">{p.desc}</p>
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-gray-200/60">
+                {p.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] px-2 py-0.5 bg-white border border-gray-200/70 text-gray-600 rounded-md font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="border border-gray-100 rounded-2xl p-7 hover:border-blue-200 hover:shadow-sm transition-all">
-            <div className="text-3xl mb-3">🛠️</div>
-            <h3 className="text-base font-bold text-gray-900 mb-2">
-              {isZh ? "FDE / AI 交付工程师" : "FDEs & AI delivery engineers"}
-            </h3>
-            <p className="text-sm text-gray-500 leading-relaxed mb-4">
-              {isZh
-                ? "驻场交付工程师、技术顾问、自由职业者——客户随口一个需求，AgentSkillsHub 全库深度搜索直接给你能用的 Skill，比自己现搜快得多。"
-                : "Forward-deployed engineers and consultants — deep-search the whole AgentSkillsHub library for a ready-to-use skill, instead of building from scratch."}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {[isZh ? "全库深度搜索" : "Deep search", isZh ? "社区精选榜" : "Curated ranking", "Top3"].map((tag) => (
-                <span key={tag} className="text-[11px] px-2 py-1 bg-blue-50 text-[var(--primary)] rounded-md font-medium">{tag}</span>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* 定价 */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-        <h2 className="text-2xl font-bold text-gray-900 text-center mb-2">
-          {isZh ? "会员方案" : "Membership"}
-        </h2>
-        <p className="text-sm text-gray-400 text-center mb-10">
-          {isZh ? "按你的出海阶段选，随时可升级" : "Pick by stage, upgrade anytime"}
-        </p>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-gray-100">
+        <div className="text-center max-w-xl mx-auto mb-10">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            {isZh ? "会员方案" : "Membership"}
+          </h2>
+          <p className="text-sm text-gray-500">
+            {isZh ? "按你当前的出海阶段选，随时可补差价升级" : "Pick by stage, upgrade anytime"}
+          </p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch max-w-5xl mx-auto">
           {TIERS.map((t) => (
             <div
               key={t.id}
-              className={`relative flex flex-col rounded-2xl p-8 border ${
+              className={`relative flex flex-col rounded-2xl p-8 bg-white border ${
                 t.featured
-                  ? "border-[var(--primary)] shadow-lg shadow-blue-100"
-                  : "border-gray-200"
+                  ? "border-gray-900 shadow-sm"
+                  : "border-gray-200/80"
               }`}
             >
-              {t.featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-[var(--primary)] text-white text-xs font-semibold rounded-full">
-                  {isZh ? "推荐" : "Popular"}
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-semibold text-gray-500 tracking-widest uppercase">
+                  {isZh ? t.nameZh : t.nameEn}
                 </span>
-              )}
-              <div className="text-xs font-semibold text-gray-400 tracking-widest uppercase mb-2">
-                {isZh ? t.nameZh : t.nameEn}
-              </div>
-              <div className="mb-1">
-                {t.earlyBird ? (
-                  <div className="flex items-baseline gap-2 flex-wrap">
-                    <span className="text-3xl font-bold text-gray-900">{t.earlyBird}</span>
-                    <span className="text-lg text-gray-300 line-through">{t.priceZh}</span>
-                    <span className="text-sm text-gray-400">{t.period}</span>
-                  </div>
-                ) : (
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-gray-900">{t.priceZh}</span>
-                    <span className="text-sm text-gray-400">{t.period}</span>
-                  </div>
+                {t.featured && (
+                  <span className="px-2.5 py-0.5 bg-gray-900 text-white text-[11px] font-medium rounded-md">
+                    {isZh ? "主力推荐" : "Most Popular"}
+                  </span>
                 )}
               </div>
-              <div className="text-xs text-[var(--primary)] font-medium mb-3">{t.limitZh}</div>
-              <div className="text-xs text-gray-400 mb-6 pb-6 border-b border-gray-100">
-                {isZh ? `适合：${t.forZh}` : ""}
+              <div className="mb-1">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-3xl font-bold text-gray-900 tabular-nums">
+                    {isZh ? t.priceZh : t.priceEn}
+                  </span>
+                  <span className="text-sm text-gray-400">
+                    {isZh ? t.period : t.periodEn}
+                  </span>
+                </div>
+              </div>
+              <div className="text-xs text-[var(--primary)] font-medium mb-3">
+                {isZh ? t.limitZh : t.limitEn}
+              </div>
+              <div className="text-xs text-gray-500 mb-6 pb-6 border-b border-gray-100">
+                {isZh ? `适合：${t.forZh}` : `For: ${t.forEn}`}
               </div>
               <ul className="space-y-4 mb-7 flex-1">
                 {(isZh ? t.itemsZh : t.itemsEn).map((item) => (
                   <li key={item.title} className="flex items-start gap-3">
-                    <span
-                      className={`shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-sm ${
-                        t.featured ? "bg-blue-50" : "bg-gray-50"
-                      }`}
-                    >
-                      {item.icon}
+                    <span className="shrink-0 w-7 h-7 rounded-lg bg-gray-50 border border-gray-200/70 text-gray-700 flex items-center justify-center mt-0.5">
+                      <LinearIcon name={item.icon} className="w-3.5 h-3.5" />
                     </span>
-                    <div className="min-w-0 pt-0.5">
+                    <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-sm font-semibold text-gray-900 leading-snug">{item.title}</span>
                         {item.tag && (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-blue-50 text-[var(--primary)] rounded font-medium shrink-0">{item.tag}</span>
+                          <span className="text-[10px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded font-medium shrink-0">
+                            {item.tag}
+                          </span>
                         )}
                       </div>
                       <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{item.desc}</div>
@@ -312,12 +505,14 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
                   </li>
                 ))}
               </ul>
-              <div className="text-xs text-center text-gray-400 mb-4 py-2 bg-gray-50 rounded-lg">{isZh ? t.gateZh : ""}</div>
+              <div className="text-xs text-center text-gray-500 mb-4 py-2 bg-gray-50 rounded-lg">
+                {isZh ? t.gateZh : t.gateEn}
+              </div>
               {t.id === "l1" ? (
                 isMember ? (
                   <a
                     href={`/${lang}/dashboard`}
-                    className="block w-full py-3 rounded-xl text-sm font-semibold text-center bg-[var(--primary)] text-white hover:opacity-90 transition-all"
+                    className="block w-full py-3 rounded-xl text-sm font-semibold text-center bg-gray-900 text-white hover:bg-gray-800 transition-colors"
                   >
                     {isZh ? "已是会员 · 去会员中心 →" : "Already a member · Dashboard →"}
                   </a>
@@ -325,7 +520,7 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
                   <>
                     <button
                       onClick={() => setCheckoutOpen(true)}
-                      className="w-full py-3 rounded-xl text-sm font-semibold text-center bg-[var(--primary)] text-white hover:opacity-90 transition-all"
+                      className="w-full py-3 rounded-xl text-sm font-semibold text-center bg-gray-900 text-white hover:bg-gray-800 transition-colors cursor-pointer"
                     >
                       {isZh ? "立即加入 · ¥365/年 →" : "Join now · ¥365/yr →"}
                     </button>
@@ -340,11 +535,7 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
               ) : (
                 <button
                   onClick={() => scrollToApply(t.id)}
-                  className={`w-full py-3 rounded-xl text-sm font-semibold transition-all ${
-                    t.featured
-                      ? "bg-[var(--primary)] text-white hover:opacity-90"
-                      : "border border-gray-200 text-gray-700 hover:border-[var(--primary)] hover:text-[var(--primary)]"
-                  }`}
+                  className="w-full py-3 rounded-xl text-sm font-semibold border border-gray-300 text-gray-800 hover:border-gray-900 hover:text-gray-900 transition-colors cursor-pointer"
                 >
                   {isZh ? `申请${t.nameZh}` : `Apply ${t.nameEn}`}
                 </button>
@@ -352,13 +543,18 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
             </div>
           ))}
         </div>
-        {/* 企业锚点 */}
-        <div className="mt-6 border border-dashed border-gray-200 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-sm text-gray-500">
-            {isZh
-              ? "🏢 企业 AI 培训 / 出海咨询（¥30,000 起）——面向团队与公司的定制服务"
-              : "🏢 Enterprise AI training & consulting (from ¥30,000)"}
-          </p>
+        {/* 企业锚点 — solid subtle surface, no dashed border or emoji */}
+        <div className="mt-6 max-w-5xl mx-auto border border-gray-200/80 bg-gray-50/60 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-sm text-gray-600">
+            <span className="w-8 h-8 rounded-lg bg-white border border-gray-200/80 text-gray-700 flex items-center justify-center shrink-0">
+              <LinearIcon name="building" className="w-4 h-4" />
+            </span>
+            <span>
+              {isZh
+                ? "企业 AI 培训 / 出海与 GEO 顾问（¥30,000 起）——面向团队与公司的定制服务"
+                : "Enterprise AI training, go-global & GEO advisory (from ¥30,000)"}
+            </span>
+          </div>
           <a
             href={`/${lang}/services`}
             className="text-sm text-[var(--primary)] font-medium hover:underline whitespace-nowrap"
@@ -369,22 +565,24 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
       </section>
 
       {/* 申请表单 */}
-      <section id="apply" className="bg-gray-50 border-t border-gray-100">
+      <section id="apply" className="bg-gray-50/70 border-t border-gray-100">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-14">
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-2">
             {isZh ? "申请加入" : "Apply to join"}
           </h2>
-          <p className="text-sm text-gray-400 text-center mb-8">
+          <p className="text-sm text-gray-500 text-center mb-8">
             {isZh
               ? "启航版开放加入；进阶版 3 个工作日内审核回复"
               : "Starter is open; Pro reviewed within 3 business days"}
           </p>
 
           {status === "success" ? (
-            <div className="bg-white border border-green-200 rounded-2xl p-10 text-center">
-              <div className="text-4xl mb-4">🎉</div>
+            <div className="bg-white border border-gray-200 rounded-2xl p-10 text-center">
+              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <LinearIcon name="check" className="w-6 h-6" />
+              </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">
-                {isZh ? "申请已提交！" : "Application submitted!"}
+                {isZh ? "申请已提交" : "Application submitted"}
               </h3>
               <p className="text-sm text-gray-500">
                 {isZh
@@ -397,35 +595,36 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="bg-white border border-gray-100 rounded-2xl p-7 space-y-5">
+            <form onSubmit={handleSubmit} className="bg-white border border-gray-200/80 rounded-2xl p-7 space-y-5">
               {/* honeypot */}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label htmlFor="club-name" className="block text-sm font-medium text-gray-700 mb-1.5">
                     {isZh ? "姓名 / 昵称" : "Name"} <span className="text-red-500">*</span>
                   </label>
-                  <input name="name" required maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "社群中如何称呼你" : "Your name"} />
+                  <input id="club-name" name="name" required maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "社群中如何称呼你" : "Your name"} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label htmlFor="club-wechat" className="block text-sm font-medium text-gray-700 mb-1.5">
                     {isZh ? "微信号" : "WeChat"} <span className="text-red-500">*</span>
                   </label>
-                  <input name="wechat" required maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "审核通过后联系你" : "WeChat ID"} />
+                  <input id="club-wechat" name="wechat" required maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "审核通过后联系你" : "WeChat ID"} />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label htmlFor="club-email" className="block text-sm font-medium text-gray-700 mb-1.5">
                     {isZh ? "邮箱" : "Email"} <span className="text-red-500">*</span>
                   </label>
-                  <input name="email" type="email" required className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder="you@example.com" />
+                  <input id="club-email" name="email" type="email" required className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder="you@example.com" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label htmlFor="club-tier" className="block text-sm font-medium text-gray-700 mb-1.5">
                     {isZh ? "意向方案" : "Tier"} <span className="text-red-500">*</span>
                   </label>
                   <select
+                    id="club-tier"
                     name="tier"
                     required
                     value={selectedTier}
@@ -438,36 +637,36 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="club-role" className="block text-sm font-medium text-gray-700 mb-1.5">
                   {isZh ? "你的角色" : "Role"}
                 </label>
-                <select name="role" className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none bg-white" defaultValue="">
+                <select id="club-role" name="role" className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none bg-white" defaultValue="">
                   <option value="" disabled>{isZh ? "选择最匹配的" : "Select"}</option>
-                  <option value="creator">{isZh ? "内容创作者 · 想涨粉/变现" : "Creator — growing on X"}</option>
-                  <option value="fde">{isZh ? "FDE / AI 交付工程师" : "FDE / AI delivery engineer"}</option>
                   <option value="founder">{isZh ? "AI 产品创始人 / 独立开发者" : "Founder / indie dev"}</option>
-                  <option value="growth">{isZh ? "海外增长 / BD" : "Growth / BD"}</option>
+                  <option value="creator">{isZh ? "X 平台创作者 · 想涨粉/接商单" : "Creator — growing on X"}</option>
+                  <option value="growth">{isZh ? "海外增长 / SEO & GEO 负责人" : "Growth / SEO & GEO"}</option>
+                  <option value="fde">{isZh ? "FDE / AI 交付工程师" : "FDE / AI delivery engineer"}</option>
                   <option value="ecosystem">{isZh ? "出海生态服务方" : "Ecosystem"}</option>
                   <option value="other">{isZh ? "其他" : "Other"}</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="club-project" className="block text-sm font-medium text-gray-700 mb-1.5">
                   {isZh ? "你在做什么（进阶版必填）" : "What are you building"}
                 </label>
-                <textarea name="project" maxLength={2000} rows={3} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none resize-y" placeholder={isZh ? "产品/业务、目标市场、当前阶段。申请启航版可简写。" : "Product, market, stage"} />
+                <textarea id="club-project" name="project" maxLength={2000} rows={3} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none resize-y" placeholder={isZh ? "产品/站点链接、目标市场、当前阶段。申请启航版可简写。" : "Product, market, stage"} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  {isZh ? "最想对接的资源" : "What do you need"}
+                <label htmlFor="club-needs" className="block text-sm font-medium text-gray-700 mb-1.5">
+                  {isZh ? "最想解决的卡点" : "What do you need"}
                 </label>
-                <textarea name="needs" maxLength={2000} rows={2} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none resize-y" placeholder={isZh ? "例：北美分销渠道 / 出海支付方案 / AI 工作流改造…" : "e.g. distribution, payments, AI workflows…"} />
+                <textarea id="club-needs" name="needs" maxLength={2000} rows={2} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none resize-y" placeholder={isZh ? "例：X 账号冷启动 / SEO 与 GEO 获客 / 出海收款方案…" : "e.g. X growth, GEO acquisition, cross-border payments…"} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="club-referral" className="block text-sm font-medium text-gray-700 mb-1.5">
                   {isZh ? "推荐人（可选，加速审核）" : "Referral (optional)"}
                 </label>
-                <input name="referral" maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "现有成员姓名或微信" : "Member name"} />
+                <input id="club-referral" name="referral" maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "现有成员姓名或微信" : "Member name"} />
               </div>
               {status === "error" && (
                 <p className="text-sm text-red-500 text-center">{errorMsg}</p>
@@ -475,7 +674,7 @@ export default function ClubClient({ lang, initialEmail = "", suggestedGithub = 
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full py-3.5 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full py-3.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {status === "loading"
                   ? isZh ? "提交中…" : "Submitting…"

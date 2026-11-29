@@ -71,7 +71,7 @@ function buildSiteJsonLd(lang: Locale) {
     name: "JasonZhu.AI",
     url: `${SITE_URL}/${lang}`,
     description: isZh
-      ? "AI 工具评测、实战教程、行业洞察与出海增长策略，附独立开发者收款数据和 AI Agent Skills 安全审计。"
+      ? "专注独立开发者 AI 出海（跨境收款/MoR 实测、海外公司）、X 增长变现与 GEO 优化的一手实战站，附开源工具与月度 AI 推荐榜。"
       : "Hands-on AI tool reviews, tutorials, indie SaaS payment data, and open-source AI agent skills security audits.",
     author: person,
     publisher: person,
@@ -94,11 +94,11 @@ function buildSiteJsonLd(lang: Locale) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: isZh
-      ? "GoSail Club 启航会 & 企业 AI 实战培训"
+      ? "GoSail Club 启航会 · AI 出海、X 增长与 GEO 实战社群"
       : "GoSail Club Community & Enterprise AI Training",
     provider: person,
     description: isZh
-      ? "AI 出海实战社群（GoSail Club）、企业 AI 培训、MCN 合作与跨境出海技术咨询服务。"
+      ? "AI 出海、X 增长变现与 GEO 实战社群（GoSail Club），以及企业 AI 培训、GoSail Lab MCN 商单合作与跨境出海技术咨询。"
       : "Going-global indie SaaS community (GoSail Club), enterprise AI workflow training (Claude Code & Cursor), MCN partnerships, and cross-border technical consulting.",
     offers: {
       "@type": "Offer",
@@ -133,15 +133,26 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     icons: { icon: "/favicon.ico" },
     title: {
       default: isZh
-        ? "JasonZhu.AI - AI应用与实践 | AI工具评测、教程、出海增长"
+        ? "JasonZhu.AI — AI 出海实战、X 增长与 GEO 优化"
         : "JasonZhu.AI — AI Tools, Tutorials & Indie SaaS Growth",
       template: "%s | JasonZhu.AI",
     },
     description: isZh
-      ? "前AI算法工程师 Jason Zhu 的个人网站。分享AI工具评测、实战教程、行业洞察与出海增长策略，提供企业AI培训、MCN合作与技术咨询服务。涵盖Claude Code、Cursor等主流AI工具深度解析。"
+      ? "前搜广推算法工程师 Jason Zhu 的 AI 出海实战站。专注独立开发者出海（跨境收款/MoR 实测、海外公司）、X 平台增长变现与 AI 时代 GEO 优化，附开源工具与月度 AI 推荐榜。"
       : "Jason Zhu's site for hands-on AI tool reviews (Claude Code, Cursor), indie SaaS payment benchmarks, agent security audits, and going-global playbooks.",
     keywords: isZh
-      ? ["AI", "人工智能", "AI工具", "AI培训", "AI教程", "Claude Code", "Cursor", "AI出海", "Jason Zhu"]
+      ? [
+          "AI出海",
+          "独立开发者出海",
+          "X增长",
+          "Twitter增长",
+          "GEO",
+          "GEO优化",
+          "AI搜索优化",
+          "跨境收款",
+          "MoR",
+          "Jason Zhu",
+        ]
       : ["AI", "artificial intelligence", "AI tools", "AI training", "Claude Code", "Cursor", "Jason Zhu"],
     authors: [{ name: "Jason Zhu" }],
     alternates: {
@@ -158,16 +169,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       alternateLocale: isZh ? "en_US" : "zh_CN",
       siteName: "JasonZhu.AI",
       url: `${SITE_URL}/${lang}`,
-      title: isZh ? "JasonZhu.AI - AI应用与实践" : "JasonZhu.AI - AI Applications & Practice",
+      title: isZh ? "JasonZhu.AI — AI 出海实战、X 增长与 GEO 优化" : "JasonZhu.AI - AI Applications & Practice",
       description: isZh
-        ? "前AI算法工程师 Jason Zhu 的个人网站。分享AI工具评测、实战教程、行业洞察与出海增长策略。"
+        ? "专注独立开发者出海（跨境收款/MoR 实测、海外公司）、X 平台增长变现与 AI 时代 GEO 优化的一手实战站。"
         : "Jason Zhu's personal site — AI tool reviews, tutorials, insights, and enterprise AI consulting.",
       images: [
         {
           url: `${SITE_URL}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: "JasonZhu.AI - AI Applications & Practice",
+          alt: isZh ? "JasonZhu.AI — AI 出海实战、X 增长与 GEO 优化" : "JasonZhu.AI - AI Applications & Practice",
         },
       ],
     },
@@ -175,9 +186,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       card: "summary_large_image",
       site: "@GoSailGlobal",
       creator: "@GoSailGlobal",
-      title: isZh ? "JasonZhu.AI - AI应用与实践" : "JasonZhu.AI - AI Applications & Practice",
+      title: isZh ? "JasonZhu.AI — AI 出海实战、X 增长与 GEO 优化" : "JasonZhu.AI - AI Applications & Practice",
       description: isZh
-        ? "前AI算法工程师 Jason Zhu 的个人网站。AI工具评测、教程与出海增长。"
+        ? "独立开发者 AI 出海、X 增长变现与 GEO 优化一手实战站，附开源工具与月度 AI 推荐榜。"
         : "Jason Zhu's personal site — AI tool reviews, tutorials & growth strategies.",
       images: [`${SITE_URL}/og-image.png`],
     },
