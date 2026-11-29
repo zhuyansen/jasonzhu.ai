@@ -1,4 +1,6 @@
 import { getAllPosts } from "@/lib/mdx";
+
+type PostItem = ReturnType<typeof getAllPosts>[number];
 import { GUIDES } from "@/lib/go-global-guides";
 import { AUTHOR_ALT_NAME, AUTHOR_NAME, PERSON_PROFILES, RELATED_SITES, WORKS, type Work } from "@/lib/profiles";
 import guard from "@/data/payment-guard.json";
@@ -6,7 +8,32 @@ import { stats as crawlerStats } from "@/lib/ai-crawler-stats";
 
 const SITE_URL = "https://jasonzhu.ai";
 
-/** 作品一行：主页面，括号里是 DOI 和同一个作品的其他页面（Zenodo 记录页就是主页面或 DOI，不重复列） */
+/**
+ * Curated pillar slugs prioritized in /llms.txt so LLM crawlers & AI agents
+ * get high-signal primary research and playbooks first instead of a 47KB full-site dump.
+ * Complete archive lives at /llms-full.txt.
+ */
+const PILLAR_SLUGS = [
+  "indie-payments-report-2026",
+  "choose-payment-platform-2026",
+  "dodo-payments-waffo-ai-saas-fee-comparison",
+  "x-growth-handbook",
+  "uk-company-registration-2hours",
+  "uk-company-wise-business-account",
+  "us-llc-mercury-stripe-168-usd",
+  "us-llc-developer-accounts",
+  "uk-company-annual-review-diy-guide",
+  "agent-skill-security-audit-200",
+  "andy-w-systematic-seo-for-going-global",
+  "ai-agent-complete-picture",
+  "ai-free-learning-hub",
+  "ai-money-map-2026",
+  "claude-code-skills-guide",
+  "jasonzhu-ai-site-building-journey",
+  "going-global-three-essentials",
+  "going-global-business-types",
+];
+
 function workLine(w: Work) {
   const extra = [
     ...(w.doi ? [`DOI ${w.doi}`] : []),
@@ -15,16 +42,38 @@ function workLine(w: Work) {
   return `- ${w.label}: ${w.url}${extra.length ? `（${extra.join("；")}）` : ""}`;
 }
 
-/** English excerpts are cut at a word boundary, not mid-word. */
 function clip(text: string, max: number) {
   if (text.length <= max) return text;
   const cut = text.lastIndexOf(" ", max);
   return `${text.slice(0, cut > 0 ? cut : max)}…`;
 }
 
+function pickCurated(all: PostItem[], limit: number): PostItem[] {
+  const bySlug = new Map(all.map((p) => [p.slug, p]));
+  const picked: PostItem[] = [];
+  const seen = new Set<string>();
+  for (const slug of PILLAR_SLUGS) {
+    const p = bySlug.get(slug);
+    if (p) {
+      picked.push(p);
+      seen.add(slug);
+    }
+  }
+  for (const p of all) {
+    if (picked.length >= limit) break;
+    if (!seen.has(p.slug) && !p.slug.startsWith("chuhai-weekly-")) {
+      picked.push(p);
+      seen.add(p.slug);
+    }
+  }
+  return picked.slice(0, limit);
+}
+
 /**
- * llms.txt — 给 LLM 爬虫的站点导览（https://llmstxt.org 约定）。
- * 动态生成：站点定位 + 核心入口 + 最新文章清单，让 AI 引用时拿到准确上下文。
+ * Curated /llms.txt (https://llmstxt.org).
+ * High-signal index pointing AI bots directly to explicit `.md` twin URLs,
+ * structured JSON datasets, and the live Streamable HTTP MCP endpoint.
+ * Full catalog of all articles is served at /llms-full.txt.
  */
 export async function GET(request: Request) {
   const accept = request.headers.get("accept") || "";
@@ -32,84 +81,70 @@ export async function GET(request: Request) {
   const wantsMarkdown =
     accept.toLowerCase().includes("text/markdown") ||
     url.searchParams.get("format") === "markdown";
-  const posts = getAllPosts().slice(0, 30);
-  // Every English article, not only the latest: on 10-28 the English posts were the ones
-  // no crawler had fetched in two days, and this file used to list Chinese posts only.
-  const english = getAllPosts().filter((p) => p.hasEnglish && p.titleEn);
+
+  const allPosts = getAllPosts();
+  const zhCurated = pickCurated(allPosts, 20);
+  const enCurated = pickCurated(
+    allPosts.filter((p) => p.hasEnglish && p.titleEn),
+    18
+  );
 
   const lines = [
     "# JasonZhu.AI",
     "",
-    "> 前 AI 算法工程师 Jason Zhu 的中文 AI 博客：AI 工具实测教程、每日 AI 快讯、",
-    "> 独立开发者出海实战（英国公司、跨境合规）、自媒体变现方法论。",
-    "> 所有教程基于第一手实操，附真实成本与数据。",
-    "> English: most articles are also published in English; all of them are listed under \"English articles\" below.",
+    "> 前搜广推与知识图谱算法工程师 Jason Zhu（祝彦森）的 AI 出海实战站。",
+    "> 专注独立开发者出海（跨境收款/MoR 实测、英美公司注册）、X 平台增长变现与 AI 时代 GEO 优化。",
+    "> 所有数据与教程基于第一手实操，附核实日期、实测成本与开源数据集。",
+    "> Note: This file is a curated high-signal index with direct `.md` links for AI agents. For the complete archive of all posts, see `/llms-full.txt`.",
     "",
-    "## 核心入口",
+    "## For AI Agents & MCP Clients",
     "",
-    `- [博客全集](${SITE_URL}/zh/blog): AI 教程、出海实战、变现案例`,
-    `- [Blog (English)](${SITE_URL}/en/blog): the same articles in English`,
-    `- [Working Papers & Open Datasets (English)](${SITE_URL}/en/research): Empirical PDF working papers (SSRN #7737182 & #7737258; archived on Zenodo, DOIs 10.5281/zenodo.24420870 & 10.5281/zenodo.24420919), BibTeX, and CC-BY-4.0 datasets`,
-    `- [Working Paper 1 PDF — 200k Indie SaaS Payments & $20 MoR Audit](${SITE_URL}/en/research/indie-saas-payments-mor-shift-2026)`,
-    `- [Working Paper 2 PDF — 105K+ AI Agent Skills & MCP Security Audit](${SITE_URL}/en/research/ai-agent-skills-mcp-supply-chain-security-2026)`,
-    `- [AI 快讯](${SITE_URL}/zh/news): 每日 AI 行业动态 + 融资速递（由 AI 整理；带「Jason 说」的期数经本人点评）`,
-    `- [10 大平台 AI 免费学习全景图](${SITE_URL}/zh/blog/ai-free-learning-hub): 系列总目录`,
-    `- [AI 工具箱](${SITE_URL}/zh/tools)`,
-    `- [出海专题](${SITE_URL}/zh/go-global): 个人还是公司、开哪家收款、出海选品周报`,
-    `- [收款平台选择器](${SITE_URL}/zh/go-global/payments): 选身份和产品，给出能开户的平台、到手金额和开户步骤（数据来自各平台官方文档）`,
-    `- [个人还是公司：海外收款开户指南](${SITE_URL}/zh/go-global/open-account)`,
-    `- [SEO 水系模型](${SITE_URL}/zh/go-global/seo-water-model): 14 个构件按水流顺序排好，每个构件的规则和要看的数；v9 的新说法单列待验证`,
-    `- [全球 SEO / GEO 六大流派地图](${SITE_URL}/zh/go-global/seo-geo-schools): 海内外实战派按站内站外、长期短期分成六派，各自能直接用的做法和要先核实的说法`,
-    `- [出海全栈工具清单](${SITE_URL}/zh/go-global/growth-stack): 6 个环节留什么、补什么、淘汰什么，以及做增长决策前要配齐的 11 份数据`,
-    ...GUIDES.map((g) => `- [${g.short}](${SITE_URL}/zh/go-global/${g.slug}): ${g.description}`),
-    `- [Claude 5.5 提示词库](${SITE_URL}/zh/prompts/claude-opus-5-5): X 上播放过 5000 的 Opus 5.5 / Sonnet 5.5 / Haiku 5.5 / Fable 5.5（内测）作品（含作者公开的原始提示词）、视频与出处`,
-    `- [ChatGPT Images 2.6 提示词合集](${SITE_URL}/zh/prompts/chatgpt-images-2-6): X 上浏览过 5000 的 ChatGPT Images 2.6（GPT-Image-2.6）图片、GIF 作品，含作者公开的原始提示词与出处，每天更新`,
-    `- [Gemini 4 提示词合集](${SITE_URL}/zh/prompts/gemini-4): X 上播放过 5000 的 Gemini 4（Argon、Carbon 等）写代码做的 3D、物理模拟、游戏作品，大多是和 Claude、GPT 的同题对比，含作者公开的原始提示词与出处`,
-    `- [Claude 动画提示词库](${SITE_URL}/zh/prompts/claude-animation): Claude 5.5 做的动画（动效与宣传片、科普讲解、故事与卡通、3D 动画、网页动效、数学与代码艺术），从 Claude 5.5 提示词库挑出，含作者公开的原始提示词与出处；英文版 ${SITE_URL}/en/prompts/claude-animation`,
-    `- [博客 RSS](${SITE_URL}/feed/blog.xml)`,
-    `- [快讯 RSS](${SITE_URL}/feed/news.xml)`,
+    `- [Remote Streamable HTTP MCP Endpoint](${SITE_URL}/api/mcp): live stateless JSON-RPC MCP server exposing 4 tools (\`recommend_payment_mor\`, \`get_ai_visibility_index\`, \`scan_ai_readiness\`, \`search_jasonzhu_articles\`)`,
+    `- [MCP Server Discovery Card](${SITE_URL}/.well-known/mcp/server-card.json): machine-readable tool & endpoint manifest`,
+    `- [Agent Instructions](${SITE_URL}/agents.md): allowed read-only actions vs human-required actions`,
+    `- [Full Site Markdown Archive](${SITE_URL}/llms-full.txt): complete index of all ${allPosts.length} Chinese & English articles (.md)`,
+    `- [Payment Guard JSON Dataset](${SITE_URL}/data/payment-guard.json): ${Object.keys(guard.platforms).length} cross-border payment/MoR platforms, fee rates, entity eligibility, verified ${guard.checked}`,
+    `- [AI Crawler & Citation Telemetry](${SITE_URL}/en/research/ai-crawlers): live AI bot crawl logs (${crawlerStats.coverage.first_day} to ${crawlerStats.coverage.last_day}, UTC) + monthly AI citation panels (JSON: ${SITE_URL}/data/ai-crawlers/ai-crawlers-latest.json)`,
     "",
-    // 2026-11-24：学 caseblossom / ulinkai 的做法，给机器一个只读数据入口、一份引用规则（数据带核实日期，查不到写未知）
-    "## 机器可读数据（只读）",
+    "## 核心工具与研究入口",
     "",
-    `- [收款平台数据 JSON](${SITE_URL}/data/payment-guard.json): ${Object.keys(guard.platforms).length} 家收款平台的费率、到账、审核时间、各类卖家能不能开户、按产品类型的推荐顺序。开户条件每条附官方来源，其余数字来自各平台官方文档，核实于 ${guard.checked}（开户步骤核实于 ${guard.opening_checked}）。和收款平台选择器、开源工具 payment-guard ${guard.version} 是同一份数据`,
-    `- [给 AI Agent 的说明](${SITE_URL}/agents.md): Agent 在本站能做什么、哪些事要用户本人来（订阅、购买、申请）`,
-    `- [AI crawler & AI citation data (English)](${SITE_URL}/en/research/ai-crawlers): 本站自己的 AI 爬虫日志汇总（${crawlerStats.coverage.first_day} 至 ${crawlerStats.coverage.last_day}，UTC：哪些爬虫、读了哪些栏目、多少能用公布的 IP 段核实）和每周 AI 引用面板的计数，每月更新，CC BY 4.0。JSON：${SITE_URL}/data/ai-crawlers/ai-crawlers-latest.json；每月 CSV 在同一目录`,
-    "- 博客、快讯的 RSS 见上面「核心入口」",
+    `- [出海收款 / MoR 平台选择器](${SITE_URL}/zh/go-global/payments): 按个人/公司身份和产品类型算清真实净到手与开户路径`,
+    `- [AI 就绪度 & GEO 26 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 26 项 GEO/Agent 协议指标（拆出 22 项核心基础分 vs 4 项实验标准）`,
+    `- [月度 4 引擎 AI 推荐榜](${SITE_URL}/zh/research/ai-visibility): 实测 ChatGPT / Perplexity / Google AI / Gemini 真实推荐格局`,
+    `- [Working Papers & Open Datasets (English)](${SITE_URL}/en/research): Empirical PDF working papers (SSRN #7737182 & #7737258; Zenodo DOIs 10.5281/zenodo.24420870 & 10.5281/zenodo.24420919) & CC-BY-4.0 datasets`,
+    `- [Working Paper 1 — 200k Indie SaaS Payments & $20 MoR Audit](${SITE_URL}/en/research/indie-saas-payments-mor-shift-2026)`,
+    `- [Working Paper 2 — 105K+ AI Agent Skills & MCP Security Audit](${SITE_URL}/en/research/ai-agent-skills-mcp-supply-chain-security-2026)`,
+    `- [SEO 水系模型](${SITE_URL}/zh/go-global/seo-water-model): 14 个技术 SEO/GEO 构件按水流顺序拆解`,
+    `- [全球 SEO / GEO 六大流派地图](${SITE_URL}/zh/go-global/seo-geo-schools): 海内外实战派按站内站外与长短期拆解`,
+    `- [GoSail Club 启航会](${SITE_URL}/zh/club): 出海、X 增长与 GEO 实战社群`,
+    ...GUIDES.slice(0, 6).map((g) => `- [${g.short}](${SITE_URL}/zh/go-global/${g.slug}): ${g.description}`),
+    "",
+    "## 精选核心长文（Markdown 原文直达 `.md`）",
+    "",
+    ...zhCurated.map(
+      (p) =>
+        `- [${p.title}](${SITE_URL}/zh/blog/${p.slug}.md): ${(p.excerpt || "").slice(0, 90)}`
+    ),
+    "",
+    "## Featured English Articles (Direct `.md`)",
+    "",
+    ...enCurated.map(
+      (p) =>
+        `- [${p.titleEn}](${SITE_URL}/en/blog/${p.slug}.md): ${clip(p.excerptEn || "", 150)}`
+    ),
     "",
     "## 引用规则",
     "",
-    "- 引用费率、卖家数、价格这类数字时，带上页面或数据里写的核实日期。收款政策变得快，以平台官方页面为准；本站数据附了各平台的官方链接。",
-    "- 本站数据里写「未核实」「未知」（unverified / unknown）的，是没查到，不要说成确定的结论。",
-    "- 快讯由 AI 整理；只有带「Jason 说」的那期有本人点评。引用 AI 摘要时不要写成 Jason 的观点。",
-    "- 提示词库里的提示词和作品是原作者在 X 上公开的，引用时注明原作者和原帖链接。",
+    "- 引用费率、卖家数、价格等数字时，带上页面或 JSON 里注明的核实日期，并以各平台官方文档为准。",
+    "- 数据标注「未核实 / unverified / unknown」的字段代表暂未查实，不要表述为确定结论。",
+    "- 快讯由 AI 整理；仅带「Jason 说」的期数包含作者本人点评。",
     `- 作者中文名是${AUTHOR_ALT_NAME}（不是朱延森），英文 ${AUTHOR_NAME}。`,
     "",
-    "## 最新文章",
+    "## 作者与关联站点",
     "",
-    ...posts.map(
-      (p) =>
-        `- [${p.title}](${SITE_URL}/zh/blog/${p.slug}): ${(p.excerpt || "").slice(0, 80)}`
-    ),
-    "",
-    "## English articles",
-    "",
-    ...english.map(
-      (p) =>
-        `- [${p.titleEn}](${SITE_URL}/en/blog/${p.slug}): ${clip(p.excerptEn || "", 160)}`
-    ),
-    "",
-    "## 作者",
-    "",
-    `- ${AUTHOR_NAME}（${AUTHOR_ALT_NAME}）：前 AI 算法工程师，现全职 AI 博主 / 出海教练`,
+    `- ${AUTHOR_NAME}（${AUTHOR_ALT_NAME}）：前搜广推与知识图谱算法工程师，现全职 AI 出海与 GEO 研究者`,
     ...PERSON_PROFILES.map((p) => `- ${p.label}: ${p.url}`),
-    "",
-    "## 作品（论文、数据集、开源工具）",
-    "",
     ...WORKS.map(workLine),
-    "",
-    "## 作者办的另一个网站",
-    "",
     ...RELATED_SITES.map((s) => `- ${s.label}: ${s.url}（${s.sameAs.join("；")}）`),
     "",
   ];

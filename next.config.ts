@@ -87,6 +87,11 @@ const nextConfig: NextConfig = {
     ];
     return {
       beforeFiles: [
+        // Explicit .md twin URLs (Google docs .md.txt / Joker log pattern: AI bots & Googlebot fetch .md directly from llms.txt)
+        {
+          source: "/:lang(zh|en)/blog/:slug.md",
+          destination: "/api/md/:lang/blog/:slug",
+        },
         {
           source: "/zh",
           has: wantsMarkdown,

@@ -59,6 +59,7 @@ export async function GET(
       "Vary": "Accept",
       "X-Markdown-Tokens": approxTokens,
       "X-Canonical-URL": canonicalUrl,
+      "Link": `<${canonicalUrl}>; rel="canonical"`,
     },
   });
 }
