@@ -1865,36 +1865,110 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </div>
               )}
 
-              {/* 轻量掉分邮件提醒 */}
-              <div className="pt-4 border-t border-gray-100">
+              {/* 体检 → 定向修复 → 14 天复测闭环 */}
+              <div className="pt-5 border-t border-gray-100 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-gray-900">
+                      {isZh
+                        ? "14 天复测闭环（体检 → 定向修复 → 复诊看涨分）"
+                        : "14-Day Re-Check Loop (Audit → Targeted Fix → Verify Delta)"}
+                    </p>
+                    <p className="text-xs text-gray-500 mt-0.5">
+                      {isZh
+                        ? "按 Google 官方原则，改完已有页面后留出 14 天抓取与重排周期，再用同一域名复诊即可自动对比前后分差。"
+                        : "After updating existing URLs (without faking dates), allow 14 days for recrawl and re-run this exact check to measure real score gains."}
+                    </p>
+                  </div>
+                  <a
+                    href={(() => {
+                      const d = new Date(Date.now() + 14 * 86400_000);
+                      const ymd = d.toISOString().slice(0, 10).replace(/-/g, "");
+                      const ics = [
+                        "BEGIN:VCALENDAR",
+                        "VERSION:2.0",
+                        "BEGIN:VEVENT",
+                        `DTSTART;VALUE=DATE:${ymd}`,
+                        `DTEND;VALUE=DATE:${ymd}`,
+                        `SUMMARY:AI Readiness 14-Day Re-check: ${report.domain} (Baseline ${report.score}/100)`,
+                        `DESCRIPTION:Re-scan ${report.domain} at ${shareUrl} to verify score improvement after fixes.`,
+                        `URL:${shareUrl}`,
+                        "END:VEVENT",
+                        "END:VCALENDAR",
+                      ].join("\r\n");
+                      return `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
+                    })()}
+                    download={`ai-readiness-14d-recheck-${report.domain}.ics`}
+                    className="text-xs font-medium text-gray-700 underline underline-offset-4 hover:text-gray-900 whitespace-nowrap"
+                  >
+                    {isZh ? "下载 14 天日历提醒 (.ics)" : "Add 14-day calendar reminder (.ics)"}
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div className="rounded-xl border border-gray-200 bg-gray-50/70 px-3.5 py-2.5">
+                    <span className="font-mono text-[11px] text-gray-400">STEP 1</span>
+                    <p className="font-semibold text-gray-900 mt-0.5">
+                      {isZh ? `今日基线：${report.score} 分` : `Today's baseline: ${report.score}/100`}
+                    </p>
+                    <p className="text-gray-500 mt-0.5">
+                      {isZh
+                        ? `已记录 ${reportStats.failedCount} 项待修缺口`
+                        : `${reportStats.failedCount} open gaps logged`}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-gray-200 bg-gray-50/70 px-3.5 py-2.5">
+                    <span className="font-mono text-[11px] text-gray-400">STEP 2</span>
+                    <p className="font-semibold text-gray-900 mt-0.5">
+                      {isZh ? "定向修已有页面" : "Patch existing URLs"}
+                    </p>
+                    <p className="text-gray-500 mt-0.5">
+                      {isZh
+                        ? "复制上方修复 Prompt，不造重复页"
+                        : "Use the fix prompt above, no spam pages"}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-gray-200 bg-gray-50/70 px-3.5 py-2.5">
+                    <span className="font-mono text-[11px] text-gray-400">STEP 3</span>
+                    <p className="font-semibold text-gray-900 mt-0.5">
+                      {isZh ? "14 天后自动对比分差" : "Verify 14-day score delta"}
+                    </p>
+                    <p className="text-gray-500 mt-0.5">
+                      {isZh
+                        ? "复诊直接显示 +X 分与已修项"
+                        : "Re-scan shows +pts delta & fixed checks"}
+                    </p>
+                  </div>
+                </div>
+
                 <form
                   onSubmit={handleMonitorSubmit}
                   className="flex flex-col sm:flex-row sm:items-center gap-2.5"
                 >
                   <label className="text-xs text-gray-600 sm:mr-2 whitespace-nowrap">
-                    {isZh ? "发版掉分邮件提醒：" : "Score drop alerts:"}
+                    {isZh ? "预约 14 天复测与掉分提醒：" : "Schedule 14-day re-check:"}
                   </label>
                   <input
                     type="email"
                     required
                     value={monitorEmail}
                     onChange={(e) => setMonitorEmail(e.target.value)}
-                    placeholder={isZh ? "输入你的邮箱，分值波动时通知" : "you@company.com"}
+                    placeholder={isZh ? "输入邮箱，保存当前基线并预约 14 天复测" : "you@company.com"}
                     disabled={monitorSubmitting}
                     className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={monitorSubmitting}
-                    className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                    className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-50 cursor-pointer whitespace-nowrap"
                   >
                     {monitorSubmitting
                       ? isZh
                         ? "保存中..."
                         : "Saving..."
                       : isZh
-                      ? "开启提醒"
-                      : "Notify me"}
+                      ? "开启 14 天复测"
+                      : "Start 14-day loop"}
                   </button>
                 </form>
                 {monitorMsg && (

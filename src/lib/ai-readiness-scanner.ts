@@ -544,7 +544,7 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
   // 1.4 Content Signals declared (3 pts)
   const hasContentSignal =
     /content-signal\s*:\s*[^\r\n]*(ai-train|ai-input|search)\s*=/i.test(robotsText) ||
-    Boolean(homeRes.headers["content-signal"] || homeRes.headers["x-Robots-tag"]?.includes("ai-"));
+    Boolean(homeRes.headers["content-signal"] || homeRes.headers["x-robots-tag"]?.includes("ai-"));
   checks.push({
     key: "crawl_permission.content_signals",
     categoryKey: "crawl_permission",
@@ -777,25 +777,48 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
         },
   });
 
-  // 3.5 Clean HTTPS homepage (2 pts)
-  const cleanHttps = homeRes.status === 200 && homeRes.finalUrl.startsWith("https://");
+  // 3.5 Clean HTTPS homepage & Snippet Eligibility (no noindex / nosnippet / max-snippet:0) (2 pts)
+  const xRobotsTag = (homeRes.headers["x-robots-tag"] || "").toLowerCase();
+  const robotsMetaMatches = Array.from(
+    html.matchAll(/<meta[^>]+name=["'](?:robots|googlebot)["'][^>]*>/gi)
+  ).map((m) => m[0].toLowerCase());
+  const robotsDirectives = [xRobotsTag, ...robotsMetaMatches].join(" ");
+  const blockedDirectives: string[] = [];
+  if (/\bnoindex\b/i.test(robotsDirectives)) blockedDirectives.push("noindex");
+  if (/\bnosnippet\b/i.test(robotsDirectives)) blockedDirectives.push("nosnippet");
+  if (/\bmax-snippet\s*:\s*0\b/i.test(robotsDirectives)) blockedDirectives.push("max-snippet:0");
+
+  const httpsOk = homeRes.status === 200 && homeRes.finalUrl.startsWith("https://");
+  const snippetEligible = blockedDirectives.length === 0;
+  const cleanHttpsAndSnippet = httpsOk && snippetEligible;
   checks.push({
     key: "findability.https",
     categoryKey: "findability",
-    title: { zh: "干净的 HTTPS 规范首页", en: "Clean HTTPS homepage" },
-    whyItMatters: {
-      zh: "HTTPS 与 200 响应是所有搜索引擎与 AI 抓取器信任的底线。",
-      en: "A clean HTTPS 200 response on the root domain is baseline hygiene.",
+    title: {
+      zh: "干净的 HTTPS 首页且允许展示摘要（无 noindex / nosnippet）",
+      en: "Clean HTTPS homepage & snippet eligibility (no noindex / nosnippet)",
     },
-    status: cleanHttps ? "passed" : "failed",
-    score: cleanHttps ? 2 : 0,
+    whyItMatters: {
+      zh: "Google 2026-11-24 官方《Attribution and Factuality》文档明文要求：页面必须返回 HTTPS 200、可被收录且允许展示摘要；一旦误配 noindex、nosnippet 或 max-snippet:0，将直接丧失 AI Overviews 与 AI Mode 佐证链接资格。",
+      en: "Per Google's Nov 24, 2026 Attribution & Factuality doc, only indexed HTTPS pages eligible for Search snippets can be linked in AI Overviews and AI Mode. Setting noindex, nosnippet, or max-snippet:0 disqualifies the page.",
+    },
+    status: cleanHttpsAndSnippet ? "passed" : "failed",
+    score: cleanHttpsAndSnippet ? 2 : 0,
     maxScore: 2,
-    detail: cleanHttps ? `HTTPS 200 (${homeRes.finalUrl})` : `Status=${homeRes.status}, URL=${homeRes.finalUrl}`,
-    prompt: cleanHttps
+    detail: cleanHttpsAndSnippet
+      ? `HTTPS 200 (${homeRes.finalUrl})，允许收录与展示摘要（无 noindex / nosnippet / max-snippet:0）`
+      : !httpsOk
+      ? `Status=${homeRes.status}, URL=${homeRes.finalUrl}`
+      : `检测到一票否决摘要/收录指令：${blockedDirectives.join(", ")}（将丧失 Google AI 引用资格）`,
+    prompt: cleanHttpsAndSnippet
       ? null
       : {
-          zh: `确保 https://${domain}/ 正常返回 HTTP 200 且 SSL 证书有效。`,
-          en: `Ensure https://${domain}/ resolves cleanly with HTTP 200 over HTTPS.`,
+          zh: !httpsOk
+            ? `确保 https://${domain}/ 正常返回 HTTP 200 且 SSL 证书有效。`
+            : `立即移除页面 <meta name="robots"> / <meta name="googlebot"> 或 HTTP X-Robots-Tag 响应头中的 ${blockedDirectives.join(" / ")}，确保页面允许被索引并展示正常摘要（参考 Google 官方 gen-ai-attribution-factuality 要求）。`,
+          en: !httpsOk
+            ? `Ensure https://${domain}/ resolves cleanly with HTTP 200 over HTTPS.`
+            : `Remove ${blockedDirectives.join(" / ")} from <meta name="robots"> and HTTP X-Robots-Tag headers so Google Search and AI Overviews can index and snippet this page.`,
         },
   });
 

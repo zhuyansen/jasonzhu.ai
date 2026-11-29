@@ -136,14 +136,25 @@ export async function POST(request: NextRequest) {
 
       const domain = normalizeAndValidateDomain(rawDomain);
       const leadSource = `ai-clinic:${domain}:${score}`;
+      const recheckDateObj = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+      const recheckDueAt = recheckDateObj.toISOString();
+      const recheckDateStr = recheckDueAt.slice(0, 10);
 
-      // 1) KV 备份线索 + 监控哈希
+      // 1) KV 备份线索 + 14 天复测监控哈希
       await backupLead(rawEmail, leadSource);
       await kvCommand([
         "HSET",
         "ai_clinic_monitors",
         `${domain}:${rawEmail}`,
-        JSON.stringify({ domain, email: rawEmail, score, grade, lang, ts: new Date().toISOString() }),
+        JSON.stringify({
+          domain,
+          email: rawEmail,
+          score,
+          grade,
+          lang,
+          recheckDueAt,
+          ts: new Date().toISOString(),
+        }),
       ]);
 
       // 2) Supabase 写入 ai_readiness_monitors + subscribers + 更新最近一条体检记录
@@ -188,10 +199,11 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({
         success: true,
+        recheckDate: recheckDateStr,
         message:
           lang === "en"
-            ? `Monitoring enabled for ${domain}! We'll alert ${rawEmail} if your AI Readiness score drops.`
-            : `已为 ${domain} 开启 AI 可见度掉分守护与复诊档案（绑定邮箱：${rawEmail}）！`,
+            ? `14-day re-check scheduled for ${domain} (baseline ${score}/100 → target re-check ${recheckDateStr}, bound to ${rawEmail}).`
+            : `已为 ${domain} 建立「14 天复测档案」（当前基线 ${score} 分 → 预约复测日 ${recheckDateStr}，绑定邮箱：${rawEmail}）！`,
       });
     }
 
