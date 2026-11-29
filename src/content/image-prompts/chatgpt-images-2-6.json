@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-11-28T01:29:44.422Z",
- "statsCheckedAt": "2026-11-28T01:29:44.422Z",
+ "updatedAt": "2026-11-29T01:27:35.414Z",
+ "statsCheckedAt": "2026-11-29T01:27:35.414Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -2176,6 +2176,71 @@
      "width": 1080,
      "height": 1080,
      "durationSec": 9
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126295921642397833",
+   "url": "https://x.com/Just_sharon7/status/2126295921642397833",
+   "author": {
+    "handle": "Just_sharon7",
+    "name": "Sharon Riley"
+   },
+   "postedAt": "2026-11-27T12:43:47.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "三组照片配九宫格复古手绘双联海报",
+    "en": "Three diptych posters pairing photos with 3x3 sketch grids"
+   },
+   "summary": {
+    "zh": "将上传照片制作成上下分栏的 3:4 竖版双联海报，上半部分保留原图，下半部分提取主体转化为九宫格复古手绘插画，使用 TapNow 上的 GPT Image 2.6 生成。",
+    "en": "A 3:4 vertical diptych poster pairing an uploaded photo on top with nine vintage-style hand-drawn miniature illustrations below, created with GPT Image 2.6 on TapNow."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Just_sharon7/status/2126295921642397833",
+    "text": "Transform the uploaded photograph into a 3:4 vertical diptych art poster with two stacked sections.\n\nUpper Half: Preserve the original photograph's authentic photographic appearance, composition, colors, lighting, and natural atmosphere.\n\nLower Half: Use a warm off-white paper background featuring a 3×3 grid of Japanese-inspired vintage hand-drawn illustrations. Extract the main subjects, objects, natural textures, and distinctive visual elements from the photograph, transforming them into nine unique, playful miniature illustrations.\n\nUse free-flowing black ink outlines, a limited flat color palette, organic color shapes, and subtle paper grain to create an authentic handcrafted aesthetic.\n\nMaintain generous artistic negative space around the central nine-panel grid. Incorporate slender English typography, microtext, delicate lines, and geometric symbols along the left and right sides.\n\nThe overall composition should reflect a clean, sophisticated Swiss editorial design combined with nostalgic Japanese retro illustration, balancing playful visual storytelling with minimalist graphic aesthetics."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26439,
+    "likes": 171,
+    "replies": 38,
+    "reposts": 10,
+    "bookmarks": 8,
+    "checkedAt": "2026-11-29T01:27:35.414Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYId88QWEAA3kE-.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYId8-BXIAAYEIP.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYId88PXUAAIwCo.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -7209,6 +7274,144 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 50
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126130876665012704",
+   "url": "https://x.com/DeepBlueX0/status/2126130876665012704",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-11-27T01:47:57.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "zh",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "以角色姓名文字构筑的极简肖像海报",
+    "en": "Typographic character portraits built from repeated names"
+   },
+   "summary": {
+    "zh": "一组 9:16 竖版极简文字艺术肖像，仅用角色名字中的文字与字母笔画构建热门虚构女性角色的造型与五官，通过 GPT Image 2.6 生成。",
+    "en": "A series of 9:16 vertical typographic portraits of popular fictional female characters constructed solely from the letters and characters of their names, generated using GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2126130876665012704",
+    "text": "熱門虛構女性角色 × Glyph-based Portrait × 字形構築 × 極簡文字藝術。\n\n每張獨立隨機抽取一位不同的熱門成年虛構女性角色，從角色代表色中選擇一色作為主墨色。\n\n提取角色最具辨識度的髮型、五官神態與標誌性造型，將其轉譯為高度概括的字形結構。\n\n以角色名稱中的文字及字母作為唯一的人物造型單元，利用字形自身的曲線、筆畫、轉折與內部留白構築人物。\n\n透過字形的尺度、旋轉、排列與方向變化，使每組文字直接承擔相應的人物造型功能。所有人物細節均源於可辨識的字形，字形之外保持純淨紙白。\n\n保留足以辨認角色的核心特徵，兼具文字可讀性、造型趣味與藝術抽象感。\n\n近白紙底，以纖細字體排出完整角色名及對應作品名稱。自由探索字體、字形組合、人物視角與構圖。\n\n9:16直式獨立單圖，每張分別生成，不自動裁切。\n左下深藍色實心圓點，後接極細字體「DeepBlue」。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6145,
+    "likes": 169,
+    "replies": 5,
+    "reposts": 17,
+    "bookmarks": 130,
+    "checkedAt": "2026-11-29T01:27:35.414Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYGImymbQAA4G0a.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYGImyqbIAA6UuK.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYGImyobcAALX6t.jpg",
+     "width": 940,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYGImynaoAADfsh.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126253744048554148",
+   "url": "https://x.com/DeepBlueX0/status/2126253744048554148",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-11-27T09:56:11.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "zh",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "棱镜虹彩光影与残像风动漫角色肖像",
+    "en": "Anime heroines in prismatic rainbow light and afterimages"
+   },
+   "summary": {
+    "zh": "一组 9:16 竖版实验光学艺术肖像，将热门虚构女性角色的轮廓融入光线折射、棱镜色散与半透明光谱残像中，通过 GPT Image 2.6 生成。",
+    "en": "A series of 9:16 vertical portraits of popular fictional female characters featuring prismatic light dispersion and spectral afterimages, generated using GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2126253744048554148",
+    "text": "熱門虛構女性角色 × Prismatic Dispersion × 光譜殘像 × 實驗性光學藝術。\n\n每張獨立隨機抽取一位熱門成年虛構女性角色，保留其標誌性造型、代表色與人物氣質。\n\n將角色轉化為一幅具有光學色散特徵的藝術肖像，使人物局部輪廓在光線折射、色彩分離與透明疊影中逐漸消融。\n\n從清晰的人物形態自然過渡至細膩的光譜色帶、半透明殘像與柔和光暈，使角色彷彿由光線重新構成。\n\n根據角色自身的色彩與造型特徵，自由設計光譜的方向、密度、透明度及空間關係。\n\n以精緻纖細的字體排版角色名稱及其對應的作品、企劃或品牌名稱，讓文字與光學構成自然融合。\n\n自由變化背景、人物姿態、光學機制與構圖。純淨通透，大面積留白，具有實驗攝影與當代光學藝術的美感。\n\n9:16直式獨立單圖，每張分別生成，不自動裁切。\n左下深藍色實心圓點，後接極細字體「DeepBlue」。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5702,
+    "likes": 154,
+    "replies": 7,
+    "reposts": 10,
+    "bookmarks": 102,
+    "checkedAt": "2026-11-29T01:27:35.414Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYH4gLvbgAExdIK.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYH4gLvbIAAs7mn.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYH4gLuaAAIgvrW.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYH4gLwacAAGX3c.jpg",
+     "width": 941,
+     "height": 1672
     }
    ],
    "evidence": {

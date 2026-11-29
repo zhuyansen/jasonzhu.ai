@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-11-28T01:36:26.687Z",
- "statsCheckedAt": "2026-11-28T01:32:05.719Z",
+ "updatedAt": "2026-11-29T01:39:09.299Z",
+ "statsCheckedAt": "2026-11-29T01:29:18.780Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -351,6 +351,123 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 226
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126265633151353004",
+   "url": "https://x.com/sonuv_dev/status/2126265633151353004",
+   "author": {
+    "handle": "sonuv_dev",
+    "name": "sou | Ai & Tech"
+   },
+   "postedAt": "2026-11-27T10:43:25.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "physics",
+   "title": {
+    "zh": "交互式磁性奇点实验室",
+    "en": "Interactive magnetic singularity lab"
+   },
+   "summary": {
+    "zh": "作者只给 Gemini 4 Neon 一条基于 Three.js 自由发挥的指令，模型就在单个 HTML 文件中构建了可交互的磁奇点实验室 FERRO-08，包含 600 个液态金属液滴、4 种物理机制和音频响应着色器。",
+    "en": "The creator gave Gemini 4 Neon an open-ended Three.js instruction and it built FERRO-08, an interactive single-HTML magnetic singularity lab with 600 droplets and audio-reactive shaders."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 296224,
+    "likes": 185,
+    "replies": 15,
+    "reposts": 22,
+    "bookmarks": 5,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2115193549310578688/vid/avc1/960x720/0U1DnNKUidFYlGOr.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115193549310578688/img/AIxjiyZUYsgMWj3i.jpg",
+     "width": 1080,
+     "height": 810,
+     "durationSec": 35
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126184852148138338",
+   "url": "https://x.com/teddyaisi/status/2126184852148138338",
+   "author": {
+    "handle": "teddyaisi",
+    "name": "Teddy"
+   },
+   "postedAt": "2026-11-27T05:22:26.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "日式恐怖夜间末班车短片",
+    "en": "J-Horror MiniDV train short film"
+   },
+   "summary": {
+    "zh": "作者用纯 Three.js 代码迭代 23 轮制作了 45 秒 2K 60fps 日式恐怖短片，其中 GPT Astra 6.2 编写全部代码，Gemini 4 Neon 与 Claude Opus 5.5 负责视觉评审，ElevenLabs 生成配乐与音效。",
+    "en": "A 45-second 2K 60fps Three.js short built over 23 iterations: GPT Astra 6.2 wrote the code, Gemini 4 Neon and Claude Opus 5.5 ran critiques, and ElevenLabs generated the audio."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "GPT Astra 6.2",
+    "Claude Opus 5.5",
+    "ElevenLabs",
+    "FFmpeg",
+    "Codex",
+    "Fable"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 274406,
+    "likes": 693,
+    "replies": 68,
+    "reposts": 55,
+    "bookmarks": 662,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126179747235524608/vid/avc1/1280x720/Ki7vlm_4LV8HzT24.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126179747235524608/img/VnBHx2T2sfwed7QE.jpg",
+     "width": 2560,
+     "height": 1440,
+     "durationSec": 45
     }
    ],
    "evidence": {
@@ -2211,6 +2328,58 @@
    }
   },
   {
+   "id": "2126206684221841801",
+   "url": "https://x.com/kiyoshi_shin/status/2126206684221841801",
+   "author": {
+    "handle": "kiyoshi_shin",
+    "name": "新清士@AIコンテンツ開発者"
+   },
+   "postedAt": "2026-11-27T06:49:11.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "钢笔画风格图像重绘工具",
+    "en": "Pen-drawing style image converter tool"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 制作了一个图像重绘工具，可通过模拟笔触将图片绘制为钢笔素描风格，并支持导出透明背景的 PNG 图片。",
+    "en": "The creator used Gemini 4 Neon to build a program that redraws images in a pen-drawing style with stroke simulation and transparent PNG export."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 103615,
+    "likes": 702,
+    "replies": 11,
+    "reposts": 86,
+    "bookmarks": 503,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126205538765811712/vid/avc1/1280x720/f8EY9qxIdSwp942L.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126205538765811712/img/G-Ebhjw51LcQxDtF.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 21
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123168299890704735",
    "url": "https://x.com/kimmonismus/status/2123168299890704735",
    "author": {
@@ -2378,6 +2547,63 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126145225965863286",
+   "url": "https://x.com/majidmanzarpour/status/2126145225965863286",
+   "author": {
+    "handle": "majidmanzarpour",
+    "name": "Majid Manzarpour"
+   },
+   "postedAt": "2026-11-27T02:44:58.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "二十种三维游戏法术特效演示",
+    "en": "Twenty 3D game spell VFX effects"
+   },
+   "summary": {
+    "zh": "作者用 Gemini 4 Neon 以纯 Three.js 代码制作了 20 种游戏法术特效，并结合 Customuse 和 Tripo AI 的模型以及 ElevenLabs 的音效。",
+    "en": "The creator tested Gemini 4 Neon by building 20 game VFX spells in Three.js code alongside 3D models from Customuse and Tripo AI and audio from ElevenLabs."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "Customuse",
+    "Tripo AI",
+    "ElevenLabs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 96633,
+    "likes": 1626,
+    "replies": 82,
+    "reposts": 118,
+    "bookmarks": 1267,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126145009820811264/vid/avc1/1108x720/H0lqpPVUYi2nmbw7.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126145009820811264/img/SMkrlXKafnP6VJgb.jpg",
+     "width": 3024,
+     "height": 1964,
+     "durationSec": 158
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -6478,6 +6704,63 @@
    }
   },
   {
+   "id": "2126374228475723924",
+   "url": "https://x.com/0xRhinoX/status/2126374228475723924",
+   "author": {
+    "handle": "0xRhinoX",
+    "name": "Rhino"
+   },
+   "postedAt": "2026-11-27T17:54:56.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "1940 年代潜水头盔 3D 建模",
+    "en": "1940s diving helmet 3D model"
+   },
+   "summary": {
+    "zh": "作者用相同的参考图和提示词对比了 Claude Opus 5.6 与 Gemini 4 Neon 在 Blender 中雕刻 1940 年代潜水头盔的效果，前者保留了精细结构，后者则严重变形。",
+    "en": "The creator compared Claude Opus 5.6 and Gemini 4 Neon in Blender using the same reference and prompt to sculpt a 1940s diving helmet. Opus 5.6 preserved fine details, while Gemini 4 Neon failed."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43285,
+    "likes": 223,
+    "replies": 16,
+    "reposts": 10,
+    "bookmarks": 296,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126343422474596352/vid/avc1/720x802/P6O1Gh01xf1Z2cB6.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126343422474596352/img/5jPUMbSr-5vDTS9w.jpg",
+     "width": 1080,
+     "height": 1204,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123565303384932712",
    "url": "https://x.com/illscience/status/2123565303384932712",
    "author": {
@@ -6887,6 +7170,60 @@
    }
   },
   {
+   "id": "2126178640488730692",
+   "url": "https://x.com/ZryMiller/status/2126178640488730692",
+   "author": {
+    "handle": "ZryMiller",
+    "name": "Zach"
+   },
+   "postedAt": "2026-11-27T04:57:45.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "et",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "mechanics",
+   "title": {
+    "zh": "V8 发动机拆解演示",
+    "en": "V8 engine teardown"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中调用自制 Markdown 技能并经多轮评审修正，让 Gemini 4 Neon 耗时 2 小时 35 分钟、花费 56.55 美元完成了 V8 发动机拆解演示。",
+    "en": "Using a custom markdown agent skill in Antigravity and multiple review rounds, the creator had Gemini 4 Neon generate a V8 engine teardown in 2 hours and 35 minutes for $56.55."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 39753,
+    "likes": 840,
+    "replies": 40,
+    "reposts": 42,
+    "bookmarks": 319,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126178392664068096/vid/avc1/720x900/EtKEacKsnesXI0iA.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126178392664068096/img/7WrgC0KtYOihwfXH.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119927838321328577",
    "url": "https://x.com/noclipepe/status/2119927838321328577",
    "author": {
@@ -7106,6 +7443,68 @@
      "width": 720,
      "height": 1280,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126387773015810285",
+   "url": "https://x.com/0xOrionVega/status/2126387773015810285",
+   "author": {
+    "handle": "0xOrionVega",
+    "name": "Orion"
+   },
+   "postedAt": "2026-11-27T18:48:46.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "1650 年瘟疫医生面具 3D 模型",
+    "en": "1650 plague doctor mask 3D model"
+   },
+   "summary": {
+    "zh": "对比了 Gemini 4 Neon 与 Opus 5.6 根据参考图在 Blender 中制作 1650 年鸟嘴医生面具模型的效果，认为 Opus 5.6 保留了细节，而 Gemini 4 Neon 表现不佳。",
+    "en": "Compared Gemini 4 Neon and Opus 5.6 modeling a 1650 plague doctor mask in Blender from a reference image, concluding Opus 5.6 kept the details while Gemini 4 Neon failed."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/0xOrionVega/status/2126387776581144797",
+    "text": "Model a 17th century plague doctor mask in Blender from the reference image. Leather head and hood, long stitched beak with rivets, round brass goggles with dark glass, wide brim hat with a leather band and buckle. Match the reference as closely as you can, realistic materials, studio lighting, render two angles."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Opus 5.6",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 38870,
+    "likes": 281,
+    "replies": 18,
+    "reposts": 21,
+    "bookmarks": 344,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126343646152642560/vid/avc1/720x770/z8jKUOLIbyuNydvX.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126343646152642560/img/OFwEGUs3rNmlRi0J.jpg",
+     "width": 1080,
+     "height": 1156,
+     "durationSec": 20
     }
    ],
    "evidence": {
@@ -8409,6 +8808,60 @@
    }
   },
   {
+   "id": "2126204647845335270",
+   "url": "https://x.com/Saboo_Shubham_/status/2126204647845335270",
+   "author": {
+    "handle": "Saboo_Shubham_",
+    "name": "Shubham Saboo"
+   },
+   "postedAt": "2026-11-27T06:41:05.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "带文字与动画效果的预告视频",
+    "en": "Teaser video with text and animations"
+   },
+   "summary": {
+    "zh": "在 Antigravity 中向 Gemini 4 Neon 输入两条提示词，生成了包含文字、动画和背景音乐的完整预告片视频。",
+    "en": "Created an edited teaser video with text, animations, and background music using two prompts in Gemini 4 Neon within Antigravity."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 31176,
+    "likes": 413,
+    "replies": 78,
+    "reposts": 20,
+    "bookmarks": 295,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126204593000636416/vid/avc1/1280x720/tX0VzRaOsNBJM613.mp4?tag=16",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126204593000636416/img/91vSauJ-iiKhEmEO.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 34
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110073840424358377",
    "url": "https://x.com/Da7_Tech/status/2110073840424358377",
    "author": {
@@ -9018,6 +9471,56 @@
    }
   },
   {
+   "id": "2126259162061631516",
+   "url": "https://x.com/shenfanlaogou/status/2126259162061631516",
+   "author": {
+    "handle": "shenfanlaogou",
+    "name": "神烦老狗"
+   },
+   "postedAt": "2026-11-27T10:17:42.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "动效制作展示",
+    "en": "Motion graphics demonstration"
+   },
+   "summary": {
+    "zh": "在发布的哔哩哔哩视频中展示了使用 Gemini 4 Neon 制作的动效。",
+    "en": "Shared a Bilibili video demonstrating motion graphics and animation effects made with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 28954,
+    "likes": 106,
+    "replies": 10,
+    "reposts": 6,
+    "bookmarks": 123,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYH8-upbwAAeB11.jpg",
+     "width": 4096,
+     "height": 2120
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118415577299460432",
    "url": "https://x.com/0xRhinoX/status/2118415577299460432",
    "author": {
@@ -9463,6 +9966,58 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126186809902440836",
+   "url": "https://x.com/aniketjart/status/2126186809902440836",
+   "author": {
+    "handle": "aniketjart",
+    "name": "Aniket J"
+   },
+   "postedAt": "2026-11-27T05:30:12.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "other",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "龙珠红绸军同人游戏演示片段",
+    "en": "Dragon Ball Red Ribbon fan game clip"
+   },
+   "summary": {
+    "zh": "《龙珠：红缎带军团》同人游戏的进度演示视频，由 Gemini 4 Neon 录制。作者表示七成时间用于修复动画 3D 模型，另有两张地图正在制作中。",
+    "en": "Progression clip for a Dragon Ball: Red Ribbon fan game, recorded with Gemini 4 Neon. The creator spent 70% of the time fixing 3D models for animations and has two more maps in progress."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 27286,
+    "likes": 498,
+    "replies": 19,
+    "reposts": 40,
+    "bookmarks": 209,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126184564901199872/vid/avc1/960x720/ouLTR3E20K6AmdA2.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126184564901199872/img/MfDM1-XP1V6_fbcl.jpg",
+     "width": 960,
+     "height": 720,
+     "durationSec": 40
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -10557,6 +11112,67 @@
    }
   },
   {
+   "id": "2126275772466000281",
+   "url": "https://x.com/thebuggeddev/status/2126275772466000281",
+   "author": {
+    "handle": "thebuggeddev",
+    "name": "The Bugged Dev"
+   },
+   "postedAt": "2026-11-27T11:23:43.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "逼真的 3D 枪械模型",
+    "en": "Realistic 3D gun model"
+   },
+   "summary": {
+    "zh": "在 Antigravity 中结合 Three.js 和 bpy 使用 Gemini 4 Neon 制作了 3D 枪械模型，过程包括用 ChatGPT 结合参考图生成提示词以及迭代材质和光照。",
+    "en": "Built a 3D gun model using Gemini 4 Neon in Antigravity with Three.js and bpy, generating prompts via ChatGPT from image references and iterating on materials and lighting."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Antigravity",
+    "Opus 5.6",
+    "ChatGPT",
+    "Blender",
+    "Three.js",
+    "bpy"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24339,
+    "likes": 384,
+    "replies": 19,
+    "reposts": 15,
+    "bookmarks": 263,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126275262186950656/vid/avc1/1106x720/apuOEHwYSnS2s10K.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126275262186950656/img/ZewNf0MIji7gBM7L.jpg",
+     "width": 2828,
+     "height": 1840,
+     "durationSec": 68
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124352577852821919",
    "url": "https://x.com/chasen_liao/status/2124352577852821919",
    "author": {
@@ -10961,6 +11577,60 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 86
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126400569577525646",
+   "url": "https://x.com/xikhar/status/2126400569577525646",
+   "author": {
+    "handle": "xikhar",
+    "name": "Shikhar"
+   },
+   "postedAt": "2026-11-27T19:39:37.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "《渴望冒险》3D 场景",
+    "en": "Yearning for Adventure 3D scene"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 和 Three.js 制作了名为“Yearning for Adventure”的 3D 场景，并介绍了使用子智能体集群和迭代的常规工作流。",
+    "en": "Created a 3D scene titled \"Yearning for Adventure\" using Gemini 4 Neon and Three.js, describing a general workflow of subagent swarms and iteration."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 22443,
+    "likes": 305,
+    "replies": 24,
+    "reposts": 12,
+    "bookmarks": 188,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126398811530784768/vid/avc1/1280x720/53qToCXEjKEHl-rN.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126398811530784768/img/0Wz9H-z4iAsfsjy4.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 45
     }
    ],
    "evidence": {
@@ -11487,6 +12157,61 @@
      "width": 1280,
      "height": 1568,
      "durationSec": 16
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126375249201783194",
+   "url": "https://x.com/trondw/status/2126375249201783194",
+   "author": {
+    "handle": "trondw",
+    "name": "Trond Wuellner"
+   },
+   "postedAt": "2026-11-27T17:59:00.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 胶片相机收藏建模",
+    "en": "3D film camera collection"
+   },
+   "summary": {
+    "zh": "在 Antigravity 中使用 Gemini 4 Neon 和 Three.js 经过约三天迭代，将胶片相机藏品重制为 3D 资产，并公开了制作流程、技能配置与代码。",
+    "en": "Recreated a film camera collection as 3D assets in Three.js using Gemini 4 Neon in Antigravity over roughly three days, sharing the process, skills, and code."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20034,
+    "likes": 423,
+    "replies": 31,
+    "reposts": 27,
+    "bookmarks": 310,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126373244697743360/vid/avc1/1280x720/n-uZr1lEGmoRhXor.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126373244697743360/img/FQ7CUbODrxifURCl.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 385
     }
    ],
    "evidence": {
@@ -12176,6 +12901,76 @@
      "width": 3840,
      "height": 2160,
      "durationSec": 63
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126383425858789528",
+   "url": "https://x.com/_philschmid/status/2126383425858789528",
+   "author": {
+    "handle": "_philschmid",
+    "name": "Philipp Schmid"
+   },
+   "postedAt": "2026-11-27T18:31:29.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "svg",
+   "title": {
+    "zh": "确定性 Python 代码生成海报",
+    "en": "Deterministic Python code-generated posters"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 和 @fofrAI 的技能，通过确定性 Python 代码直接生成海报，未使用任何图像模型。",
+    "en": "Code-to-poster output created with Gemini 4 Neon in deterministic Python without image models, using a skill credited to @fofrAI."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18507,
+    "likes": 501,
+    "replies": 52,
+    "reposts": 19,
+    "bookmarks": 211,
+    "checkedAt": "2026-11-29T01:29:18.780Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYJte65XkAImY0x.jpg",
+     "width": 1600,
+     "height": 2400
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYJuE-DX0AEti7d.jpg",
+     "width": 1600,
+     "height": 2400
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYJuGSEWkAA_2M-.jpg",
+     "width": 1600,
+     "height": 2400
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYJuHpyXwAACAIo.jpg",
+     "width": 1600,
+     "height": 2400
     }
    ],
    "evidence": {

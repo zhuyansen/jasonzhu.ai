@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-11-28T01:17:14.539Z",
- "statsCheckedAt": "2026-11-28T01:17:14.539Z",
+ "updatedAt": "2026-11-29T01:17:14.924Z",
+ "statsCheckedAt": "2026-11-29T01:17:14.924Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -7060,6 +7060,56 @@
    }
   },
   {
+   "id": "2126281185588555807",
+   "url": "https://x.com/Viniai_/status/2126281185588555807",
+   "author": {
+    "handle": "Viniai_",
+    "name": "Vini"
+   },
+   "postedAt": "2026-11-27T11:45:13.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "洪水前的诺亚与霸王龙",
+    "en": "Noah and the T-Rex Before the Flood"
+   },
+   "summary": {
+    "zh": "创作者利用 Opus 5.5 与 Seedance 2.5，配合分镜脚本提示词生成的 AI 短片，讲述洪水前诺亚与霸王龙及恐龙蛋的故事。",
+    "en": "An AI short film showing Noah and a T-Rex with an egg before the flood, generated using Opus 5.5 and Seedance 2.5 from a detailed multi-clip prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 394669,
+    "likes": 3411,
+    "replies": 199,
+    "reposts": 381,
+    "bookmarks": 1061,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126281131792429056/img/Z2XsGuyR1nWqChby.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126281131792429056/vid/avc1/1080x608/yqFNsiyM59A3065D.mp4?tag=16",
+    "width": 1080,
+    "height": 608,
+    "durationSec": 48
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119907318729245180",
    "url": "https://x.com/EnvolDev/status/2119907318729245180",
    "author": {
@@ -10530,6 +10580,63 @@
    }
   },
   {
+   "id": "2126184852148138338",
+   "url": "https://x.com/teddyaisi/status/2126184852148138338",
+   "author": {
+    "handle": "teddyaisi",
+    "name": "Teddy"
+   },
+   "postedAt": "2026-11-27T05:22:26.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "日式恐怖DV风格Three.js短片",
+    "en": "J-Horror MiniDV Three.js short film"
+   },
+   "summary": {
+    "zh": "一段 45 秒的日式恐怖 MiniDV 风格短片，完全由纯 Three.js 代码生成。经过 23 轮迭代，由 GPT Astra 6.2 编写代码，Opus 5.5 与 Gemini 4 Neon 负责视觉审校，ElevenLabs 生成配乐与音效。",
+    "en": "A 45-second J-Horror MiniDV short rendered in pure Three.js code across 23 iterations using GPT Astra 6.2 for coding, Opus 5.5 and Gemini 4 Neon for visual critique, and ElevenLabs for audio."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "GPT Astra 6.2",
+    "Gemini 4 Neon",
+    "ElevenLabs",
+    "FFmpeg",
+    "Codex"
+   ],
+   "resources": [
+    "https://github.com/wheresryan22/anatomy"
+   ],
+   "stats": {
+    "views": 274254,
+    "likes": 693,
+    "replies": 68,
+    "reposts": 55,
+    "bookmarks": 661,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126179747235524608/img/VnBHx2T2sfwed7QE.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126179747235524608/vid/avc1/1280x720/Ki7vlm_4LV8HzT24.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102950788641501367",
    "url": "https://x.com/gmi_cloud/status/2102950788641501367",
    "author": {
@@ -13855,6 +13962,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 78
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126470165609222301",
+   "url": "https://x.com/xikhar/status/2126470165609222301",
+   "author": {
+    "handle": "xikhar",
+    "name": "Shikhar"
+   },
+   "postedAt": "2026-11-28T00:16:10.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "折纸铁轨3D场景",
+    "en": "Papercraft rails 3D scene"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5、Three.js 以及作者开源的 papercraft 技能构建的纸艺风格铁道三维场景。",
+    "en": "A papercraft-styled Three.js rail scene built with Opus 5.5 and the creator's open-source papercraft skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 209281,
+    "likes": 3768,
+    "replies": 120,
+    "reposts": 219,
+    "bookmarks": 3720,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126467337272655872/img/SEIzJRspFFTEgEWF.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126467337272655872/vid/avc1/1280x720/Yea2vMa7ilqpvk3X.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 39
    },
    "evidence": {
     "via": "daily",
@@ -18026,6 +18183,59 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126307553269469189",
+   "url": "https://x.com/Stefan_3D_AI/status/2126307553269469189",
+   "author": {
+    "handle": "Stefan_3D_AI",
+    "name": "Stefan 3D AI"
+   },
+   "postedAt": "2026-11-27T13:30:00.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "虚幻引擎AI构建MMORPG世界",
+    "en": "AI-built MMORPG world in Unreal Engine"
+   },
+   "summary": {
+    "zh": "在虚幻引擎 5.9 中耗时一周打造的 MMORPG 游戏世界，由 Claude Fable 5.2 主导构建，Opus 5.5 协助简单任务、ChatGPT 提供参考意见，并结合了 Tripo 生成的 119 个 3D 模型。",
+    "en": "An MMORPG world built in Unreal Engine 5.9 over a week using Claude Fable 5.2, Opus 5.5 helpers, ChatGPT for second opinions, and 119 3D models from Tripo."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Fable 5.2",
+    "ChatGPT",
+    "Unreal Engine 5.9",
+    "Tripo"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 164065,
+    "likes": 644,
+    "replies": 123,
+    "reposts": 37,
+    "bookmarks": 320,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126285702489059328/img/0CUUUL-pk_vsKQ7J.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126285702489059328/vid/avc1/1280x720/n9FS89UOEL-q37Vv.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 34
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -31171,6 +31381,56 @@
    }
   },
   {
+   "id": "2126333232564109668",
+   "url": "https://x.com/Octoberry/status/2126333232564109668",
+   "author": {
+    "handle": "Octoberry",
+    "name": "O🌷"
+   },
+   "postedAt": "2026-11-27T15:12:02.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "AI模型能力对比演示",
+    "en": "Model capability comparison video"
+   },
+   "summary": {
+    "zh": "一条模型对比帖，展示了使用未公开的同一提示词测试 Opus 5.5 与 Gemini Neon 的生成效果。",
+    "en": "A comparison showing Opus 5.5 and Gemini Neon outputs generated from the same undisclosed prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 95547,
+    "likes": 322,
+    "replies": 105,
+    "reposts": 12,
+    "bookmarks": 173,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126331559758176256/img/mhooWnjLd-42S4TK.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126331559758176256/vid/avc1/720x810/0s-0WX7rloCz3aqT.mp4",
+    "width": 720,
+    "height": 810,
+    "durationSec": 58
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2115421296662036905",
    "url": "https://x.com/nakazakifam/status/2115421296662036905",
    "author": {
@@ -41579,6 +41839,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126385819086729300",
+   "url": "https://x.com/thegreatest_sv/status/2126385819086729300",
+   "author": {
+    "handle": "thegreatest_sv",
+    "name": "kiosa"
+   },
+   "postedAt": "2026-11-27T18:41:00.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "腰椎生物力学运动动画",
+    "en": "Lumbar spine kinematics biomechanics animation"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的腰椎运动学动画，展示了椎骨刚体倾斜、椎间盘楔形变化、关节突开合、肌肉拉伸及前屈时椎间盘压力变化。",
+    "en": "An animation of a lumbar spine with kinematic vertebrae, disc wedging, facet movement, muscle stretching, and changing disc pressure, created with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 69183,
+    "likes": 978,
+    "replies": 98,
+    "reposts": 117,
+    "bookmarks": 1270,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126331816281792512/img/oPCs3dLn3QzvEcZr.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126331816281792512/vid/avc1/720x900/UYihrCeMiozRa_y6.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -56596,6 +56904,54 @@
     "width": 720,
     "height": 1280,
     "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126300067372077073",
+   "url": "https://x.com/NicoGarcia_IA/status/2126300067372077073",
+   "author": {
+    "handle": "NicoGarcia_IA",
+    "name": "Nico Garcia | Ingeniero de IA"
+   },
+   "postedAt": "2026-11-27T13:00:15.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "es",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "可拆解3D机械章鱼动画",
+    "en": "Detachable 3D robot octopus animation"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 根据一张照片生成超过 2600 行代码制作的 25 秒 3D 可拆装机械章鱼动画，包含 202 个关节。",
+    "en": "A 25-second 3D animation of a disassembling and reassembling robot octopus with 202 joints, generated by Claude Opus 5.5 in over 2,600 lines of code from a photo."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 48614,
+    "likes": 499,
+    "replies": 25,
+    "reposts": 61,
+    "bookmarks": 250,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126300024921616384/img/Ukz9LuoHVP4ZZMI4.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126300024921616384/vid/avc1/1280x720/lPABh-JtShWoDCn3.mp4?tag=16",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 25
    },
    "evidence": {
     "via": "daily",
@@ -88053,6 +88409,63 @@
    }
   },
   {
+   "id": "2126400348701278436",
+   "url": "https://x.com/Lummox_eth/status/2126400348701278436",
+   "author": {
+    "handle": "Lummox_eth",
+    "name": "Lummox"
+   },
+   "postedAt": "2026-11-27T19:38:44.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "AI模型挖掘机拆楼模拟对比",
+    "en": "Excavator building demolition comparison"
+   },
+   "summary": {
+    "zh": "对比 GPT-6.2 Astra、GPT-6 Astra、Fable 5.2 和 Opus 5.5 四个模型执行挖掘机拆楼任务的效果、耗时与成本。",
+    "en": "A comparison of four AI models—GPT-6.2 Astra, GPT-6 Astra, Fable 5.2, and Opus 5.5—tasked with demolishing a building with an excavator, noting their time and cost."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/Lummox_eth/status/2126400348701278436",
+    "text": "demolish a building with an excavator"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.2 Astra",
+    "GPT-6 Astra",
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24197,
+    "likes": 100,
+    "replies": 18,
+    "reposts": 5,
+    "bookmarks": 66,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126400281214693376/img/6uAx13BMnKnEgDS5.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126400281214693376/vid/avc1/720x720/RLa69DDFFVbJQwhN.mp4",
+    "width": 720,
+    "height": 720,
+    "durationSec": 10
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113695392705523855",
    "url": "https://x.com/sarpstar/status/2113695392705523855",
    "author": {
@@ -95886,6 +96299,57 @@
     "width": 1280,
     "height": 720,
     "durationSec": 85
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126309843879305353",
+   "url": "https://x.com/Pumpnasterr/status/2126309843879305353",
+   "author": {
+    "handle": "Pumpnasterr",
+    "name": "Abbi"
+   },
+   "postedAt": "2026-11-27T13:39:06.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "AI编写代码与3D资产制作的游戏",
+    "en": "3D game built with AI coding and meshes"
+   },
+   "summary": {
+    "zh": "一款免费 PvPvE 英雄乱斗游戏，使用 Tripo 生成角色基础网格、武器和部分动画，并用 Opus 5.5 配合 Spawn 完成编程。",
+    "en": "A free-to-play PvPvE hero brawler game built with Tripo for 3D character meshes, weapons, and animations, and Opus 5.5 with Spawn for the code."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Tripo",
+    "Spawn"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20948,
+    "likes": 338,
+    "replies": 67,
+    "reposts": 22,
+    "bookmarks": 135,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126016044951109633/img/KaV7fGtrkPEv1Xcq.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126016044951109633/vid/avc1/1280x720/4--HSx5tBmNG52Xr.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 67
    },
    "evidence": {
     "via": "daily",
@@ -105599,6 +106063,54 @@
    }
   },
   {
+   "id": "2126321083116925366",
+   "url": "https://x.com/gabriell_lab/status/2126321083116925366",
+   "author": {
+    "handle": "gabriell_lab",
+    "name": "Gabriel"
+   },
+   "postedAt": "2026-11-27T14:23:46.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "弹弓式拖放删除文件交互动效",
+    "en": "Slingshot file deletion UI animation"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 制作的交互原型，将文件像弹弓一样拉回并投向废纸篓，带有虚线瞄准弧线、命中高亮和从程序坞反弹的效果。",
+    "en": "A desktop interaction prototype built with Opus 5.5 where files are pulled back like a slingshot and launched into the Trash with an aiming arc and Dock bounce physics."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 17776,
+    "likes": 364,
+    "replies": 34,
+    "reposts": 12,
+    "bookmarks": 117,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126320822058962944/img/gz_xBM0_Ul5GZN9D.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126320822058962944/vid/avc1/960x720/_Kap_kHGAxk7gmHD.mp4",
+    "width": 960,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103555549929566323",
    "url": "https://x.com/DavidKPiano/status/2103555549929566323",
    "author": {
@@ -105798,6 +106310,56 @@
     "width": 1920,
     "height": 720,
     "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126133948459933802",
+   "url": "https://x.com/Viniai_/status/2126133948459933802",
+   "author": {
+    "handle": "Viniai_",
+    "name": "Vini"
+   },
+   "postedAt": "2026-11-27T02:00:09.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "河狸和企鹅大战白头鹰",
+    "en": "Beaver and Penguin vs the Bald Eagle"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 和 Seedance 2.5 制作的 28 秒 3D 动画喜剧短片，讲述河狸和企鹅用弹弓和火箭对抗白头鹰的故事。",
+    "en": "A 28-second 3D animated comedy video about a beaver and a penguin fighting a bald eagle, created using Opus 5.5 with Seedance 2.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17703,
+    "likes": 330,
+    "replies": 92,
+    "reposts": 33,
+    "bookmarks": 129,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126133924464390144/img/Vx401RG31CF0AhPt.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126133924464390144/vid/avc1/1280x720/4IQgfNOc6ahQ14bt.mp4?tag=16",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 28
    },
    "evidence": {
     "via": "daily",
@@ -107008,6 +107570,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 38
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126465601811911023",
+   "url": "https://x.com/ziwenxu_/status/2126465601811911023",
+   "author": {
+    "handle": "ziwenxu_",
+    "name": "Ziwen"
+   },
+   "postedAt": "2026-11-27T23:58:01.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "1:1旧金山开放世界游戏城市巡礼",
+    "en": "1:1 scale San Francisco city game flythrough"
+   },
+   "summary": {
+    "zh": "作者历时三个月使用 Opus 5.5 和 Fable 5.2 代理开发的 1:1 比例旧金山题材游戏《Earth Online》，最初基于 Three.js 构建并自研引擎，后全部重写为 Rust。",
+    "en": "A 1:1 scale San Francisco game called Earth Online with a custom engine, built over three months using Opus 5.5 and Fable 5.2 agents, initially in Three.js and converted to Rust."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Fable 5.2",
+    "Three.js",
+    "Rust"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17377,
+    "likes": 316,
+    "replies": 38,
+    "reposts": 27,
+    "bookmarks": 233,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126461332304097280/img/2iZOIZNaTvdhJ-X0.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126461332304097280/vid/avc1/1246x720/pRZOdMObRuPytCRV.mp4",
+    "width": 1246,
+    "height": 720,
+    "durationSec": 501
    },
    "evidence": {
     "via": "daily",
@@ -113276,6 +113890,57 @@
     "width": 720,
     "height": 910,
     "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126141458763665525",
+   "url": "https://x.com/JamesMalsawm/status/2126141458763665525",
+   "author": {
+    "handle": "JamesMalsawm",
+    "name": "James Malsawm"
+   },
+   "postedAt": "2026-11-27T02:30:00.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "互动WebGPU体验模型对比",
+    "en": "Interactive WebGPU experience model comparison"
+   },
+   "summary": {
+    "zh": "对比 Claude Opus 5.5 与 Gemini 4 Neon 从零构建同一个交互式 WebGPU 体验的成果，并列出了两者的费用与耗时。",
+    "en": "A comparison of an interactive WebGPU experience built from scratch by Claude Opus 5.5 and Gemini 4 Neon, listing cost and time for each."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Neon",
+    "WebGPU"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15323,
+    "likes": 114,
+    "replies": 21,
+    "reposts": 5,
+    "bookmarks": 27,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2125979325615009792/img/ckJUz8ICznZVWCt4.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2125979325615009792/vid/avc1/2160x720/7wQovsjIdrjVypR7.mp4",
+    "width": 2160,
+    "height": 720,
+    "durationSec": 12
    },
    "evidence": {
     "via": "daily",
@@ -125430,6 +126095,56 @@
    }
   },
   {
+   "id": "2126130203936293083",
+   "url": "https://x.com/itsshara_ai/status/2126130203936293083",
+   "author": {
+    "handle": "itsshara_ai",
+    "name": "Shara"
+   },
+   "postedAt": "2026-11-27T01:45:16.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "鸭子武术擂台喜剧短片",
+    "en": "Duck kung-fu tournament comedy short"
+   },
+   "summary": {
+    "zh": "一段以卡通动物为主角的 3D 武侠喜剧动画视频，作者通过多段式详细提示词结合 Opus 5.5 与 Seedance 2.5 生成。",
+    "en": "A 3D animated martial-arts comedy video featuring cartoon animals, made with Opus 5.5 and Seedance 2.5 from a detailed multi-clip prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12207,
+    "likes": 305,
+    "replies": 113,
+    "reposts": 27,
+    "bookmarks": 81,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126130136558993408/img/dQPCkb_raJbqZJTb.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126130136558993408/vid/avc1/636x358/PylRKlv1yBfqxjPq.mp4?tag=16",
+    "width": 636,
+    "height": 358,
+    "durationSec": 160
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116919129974411584",
    "url": "https://x.com/notjazii/status/2116919129974411584",
    "author": {
@@ -126968,6 +127683,57 @@
     "width": 720,
     "height": 720,
     "durationSec": 81
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126241762511577116",
+   "url": "https://x.com/Nkondo_funtech/status/2126241762511577116",
+   "author": {
+    "handle": "Nkondo_funtech",
+    "name": "近藤尚幸 Naoyuki Kondou"
+   },
+   "postedAt": "2026-11-27T09:08:34.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "逼真3D涩谷十字路口场景",
+    "en": "Photorealistic 3D Shibuya Scramble Crossing"
+   },
+   "summary": {
+    "zh": "使用 Blender 制作的制作中涩谷十字路口 3D 场景，其中工作量小但关键的部分由 Fable 5.2 完成，工作量大的部分使用 Claude Opus 5.5。",
+    "en": "A work-in-progress 3D scene of Shibuya Scramble Crossing made in Blender, using Fable 5.2 for small critical parts and Claude Opus 5.5 for high-effort parts."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11903,
+    "likes": 262,
+    "replies": 6,
+    "reposts": 9,
+    "bookmarks": 141,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126241386534219776/img/j4MkIRdixBSiPP2A.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126241386534219776/vid/avc1/1280x720/ErDj036HztlyoiVP.mp4?tag=14",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -130252,6 +131018,56 @@
    }
   },
   {
+   "id": "2126310824922710094",
+   "url": "https://x.com/whothefukboris/status/2126310824922710094",
+   "author": {
+    "handle": "whothefukboris",
+    "name": "Boris"
+   },
+   "postedAt": "2026-11-27T13:43:00.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "一键生成的3D动画短片",
+    "en": "One-click 3D animated short"
+   },
+   "summary": {
+    "zh": "作者使用自己开发的 Astrion 工具配合 Claude Opus 5.5 一键生成的 3D 动画视频，未经过手动剪辑或使用其他 AI。",
+    "en": "A 3D animated video generated in one click using the creator's Astrion tool powered solely by Claude Opus 5.5, without manual editing or other AI."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astrion"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11216,
+    "likes": 151,
+    "replies": 14,
+    "reposts": 9,
+    "bookmarks": 188,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126195291409862656/img/aHKGUM2dx-6wWp1f.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126195291409862656/vid/avc1/720x1280/d3kO7aMaWGJpv3l4.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 55
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125313222488252689",
    "url": "https://x.com/vib3coded/status/2125313222488252689",
    "author": {
@@ -131481,6 +132297,61 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126260319714705431",
+   "url": "https://x.com/KanaWorks_AI/status/2126260319714705431",
+   "author": {
+    "handle": "KanaWorks_AI",
+    "name": "KANA｜東京AI映像"
+   },
+   "postedAt": "2026-11-27T10:22:18.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Blender 木雕羊 3D 雕塑",
+    "en": "Wood-carved sheep 3D sculpture in Blender"
+   },
+   "summary": {
+    "zh": "作者通过一句话提示词让 Claude Opus 5.5 在 Blender 中用 815 刀从木块雕出的一刀雕风格 2027 年生肖羊作品。",
+    "en": "A Hida ittobori-style wooden sheep for the 2027 zodiac, carved from a block in Blender across 815 cuts by Claude Opus 5.5 from a one-line prompt."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/KanaWorks_AI/status/2126260319714705431",
+    "text": "一刀彫の羊を彫って"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10917,
+    "likes": 158,
+    "replies": 2,
+    "reposts": 11,
+    "bookmarks": 75,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126259842340024320/img/pHMD4g1EBvol0292.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126259842340024320/vid/avc1/1280x720/sFuXZINBG3Mvy_Uv.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -139428,6 +140299,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 36
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126289355954426274",
+   "url": "https://x.com/theaidesk_/status/2126289355954426274",
+   "author": {
+    "handle": "theaidesk_",
+    "name": "AI Desk"
+   },
+   "postedAt": "2026-11-27T12:17:41.000Z",
+   "addedAt": "2026-11-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "不同模型同场景渲染效果对比",
+    "en": "Scene rendering comparison between models"
+   },
+   "summary": {
+    "zh": "同一场景分别使用 Claude Opus 5.5 与 Opus 5.6 制作的效果对比，展示两者在细节上的差异。",
+    "en": "A visual comparison of the same scene rendered with Claude Opus 5.5 versus Opus 5.6, highlighting differences in detail."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9138,
+    "likes": 104,
+    "replies": 23,
+    "reposts": 1,
+    "bookmarks": 10,
+    "checkedAt": "2026-11-29T01:17:14.924Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126286979172028416/img/lVFiIVn7yMhDPMw9.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126286979172028416/vid/avc1/974x720/kXdZT04fAouH2Wca.mp4?tag=29",
+    "width": 974,
+    "height": 720,
+    "durationSec": 10
    },
    "evidence": {
     "via": "daily",
