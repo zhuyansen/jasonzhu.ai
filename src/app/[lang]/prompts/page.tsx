@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description,
     alternates: {
       canonical: `${SITE_URL}/${lang}/prompts`,
-      languages: { zh: `${SITE_URL}/zh/prompts`, en: `${SITE_URL}/en/prompts`, "x-default": `${SITE_URL}/zh/prompts` },
+      languages: { zh: `${SITE_URL}/zh/prompts`, en: `${SITE_URL}/en/prompts`, "x-default": `${SITE_URL}/en/prompts` },
     },
   }, rawLang);
 }
