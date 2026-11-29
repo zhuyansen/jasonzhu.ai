@@ -28,6 +28,7 @@ const STATIC_PATHS = [
   "/go-global/seo-water-model", // SEO 水系模型（2026-11-21 从出海专题首页拆出）
   "/go-global/seo-geo-schools", // SEO / GEO 六大流派地图（同上）
   "/go-global/growth-stack", // 出海全栈工具清单 + 11 份数据（同上）
+  "/go-global/agent-protocol-stack", // 六层 Agent 友好协议栈（L1–L6）工程哲学（2026-11-29）
   "/services",
   "/about",
   "/handbook",

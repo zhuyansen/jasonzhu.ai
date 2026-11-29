@@ -945,7 +945,7 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
           <p className="mb-3 text-sm font-semibold text-gray-900">
             {isZh ? "按市场：买家怎么付钱、要交的税、流量怎么变现" : "By market: how buyers pay, the tax due, earning from traffic"}
           </p>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className={`grid gap-3 ${isZh ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
             <Card
               href={`/${lang}${GO_GLOBAL}/local-payments`}
               title={isZh ? "各市场的买家怎么付钱" : "How buyers pay, by market"}
@@ -1073,7 +1073,7 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
         {/* 流派地图、水系模型、工具清单 2026-11-21 起各自一页；卡片保留旧锚点 id，旧链接点进来落在入口上 */}
         <div className="mb-3">
           <p className="mb-3 text-sm font-semibold text-gray-900">
-            {isZh ? "SEO 和 GEO 的三份长资料（各自单独一页）" : "Three long reads on SEO and GEO (one page each)"}
+            {isZh ? "SEO、GEO 与 Agent 协议的四份长资料（各自单独一页）" : "Three long reads on SEO and GEO (one page each)"}
           </p>
           <div className="grid gap-3 md:grid-cols-3">
             <div id="seo-water-model-v8" className="scroll-mt-24">
@@ -1113,6 +1113,15 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
                 }
               />
             </div>
+            {isZh && (
+              <div id="agent-protocol-stack" className="scroll-mt-24">
+                <Card
+                  href={`/zh${GO_GLOBAL}/agent-protocol-stack`}
+                  title="六层 Agent 友好协议栈（L1–L6）的工程哲学"
+                  body="L0 IndexNow → L1 访问发现 → L2 Markdown 低 Token → L3 语义实体与佐证 → L4 WebMCP 免 Flag → L5 远程 MCP → L6 前沿生态观察位（A2A / x402 / Web Bot Auth），附双站实测与 5 条避坑。"
+                />
+              </div>
+            )}
           </div>
         </div>
         <GeoNewSite l={l} isZh={isZh} />
