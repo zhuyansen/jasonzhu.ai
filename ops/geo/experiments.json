@@ -96,6 +96,10 @@
     {
       "date": "2026-11-27",
       "note": "不是实验，只改周报的算法（不改题、不改页面）：几个实验同时跑时防止互相串。(1) 每个对照实验加一张只算「引用对应页面」的表：题目自己的目标页被引用才算，目标页冻结，别的实验改别的页影响不到它；基线没有「中英文版都算」那一列时两期都用 page_cited（GIGALinks 的 11-17 基线就是这样）。(2) 加一行「跟别的实验串没串」：这个实验的题，回答引用了别的实验处理组目标页的次数；11-23 回放 GIGALinks 处理组 0/119、对照组 0/71。(3) 估计波动（MDE 里的 v）时把所有实验的处理组都排除，以前只排除本实验的。起因：周报只看「引用本站」，CE-GAD 11-27 改的 /go-global、/go-global/payments 和 GIGALinks 处理组的收款、注册公司题同话题，bluf 改的学习、提示词页和 GIGALinks 对照组同话题。"
+    },
+    {
+      "date": "2026-11-29",
+      "note": "实体图谱 v2.6 补（本站页面 0 变更，冻结页 0 变更）：11-29 OpenSEO 实体检查报出三处，Jason 同意改。ASH 两处上线（ASH f1f9734、3468e96，部署运行 46276155226）：/ai-info/ 的 Agent Skills Hub 机构 sameAs 补成首页那 9 个，/about/ 也写上这 9 个；两篇博客中英 4 页补 BlogPosting，作者引用本站 #person。本站这处没上线：全站 JSON-LD 里的 ASH 节点只写引用（@id、name、url、founder），它在 [lang] layout 里，会动到 src/lib/frozen-pages.ts 的 32 个冻结页，所以放在分支 entity/gigalinks-frozen-fixes（5bf76ed），合并那天另记一条。"
     }
   ],
   "experiments": [
