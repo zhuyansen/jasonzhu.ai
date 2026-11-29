@@ -39,7 +39,7 @@ excerpt: "2026 年 2 月 1 日起英国 Companies House 官网注册费由 £50 
 ## 适用边界：哪些人适合 / 不适合注册英国公司？
 
 - **适合**：已跑通海外产品原型、需要 **英区 Stripe + Wise Business** 收美元/英镑、预算有限且愿意自己花 2–3 小时处理官网注册与年度零申报的独立开发者。
-- **不适合**：月营收不到 \$500 还在验证 MVP 的开发者（直接先用 [Dodo Payments / Waffo / Creem 等 MoR 平台](/zh/go-global/payments) 个人身份收款即可，零公司维护成本）；或完全不想碰 Confirmation Statement 年审、ICO 数据保护费（£52/年）和税务申报的团队。
+- **不适合**：月营收不到 $500 还在验证 MVP 的开发者（直接先用 [Dodo Payments / Waffo / Creem 等 MoR 平台](/zh/go-global/payments) 个人身份收款即可，零公司维护成本）；或完全不想碰 Confirmation Statement 年审、ICO 数据保护费（£52/年）和税务申报的团队。
 
 ## 注意事项
 
