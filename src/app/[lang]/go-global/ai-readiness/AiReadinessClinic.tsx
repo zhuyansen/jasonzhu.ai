@@ -1529,6 +1529,70 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           </section>
 
           {/* ═══════════════════════════════════════════════════════════════════
+              4.5 L6 前沿生态观察位（0 分 · 不计入总分，生态成熟后再接入）
+              ═══════════════════════════════════════════════════════════════════ */}
+          {report.l6FrontierSignals && report.l6FrontierSignals.length > 0 && (
+            <section className="rounded-2xl border border-gray-200 bg-white p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-base font-bold text-gray-900">
+                    {isZh
+                      ? "L6 前沿生态观察位（A2A / x402 / Web Bot Auth）"
+                      : "L6 Frontier Watchlist (A2A / x402 / Web Bot Auth)"}
+                  </h3>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {isZh
+                      ? "以下 3 项为未来第 6 层（协作、微支付与加密身份）演进协议：已接入实时探针追踪，当前均记 0 分、不扣核心基础分，待生态成熟后再按需接入。"
+                      : "Emerging Layer-6 standards for agent collaboration, micropayments, and cryptographic bot auth. Probed live at 0 pts (never penalizes your score); adopt once ecosystem demand matures."}
+                  </p>
+                </div>
+                <span className="inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-600">
+                  {isZh ? "0 分 · 观察期不扣分" : "0 pts · Watchlist Only"}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {report.l6FrontierSignals.map((sig) => (
+                  <div
+                    key={sig.id}
+                    className="rounded-xl border border-gray-200 bg-gray-50/60 p-4 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-sm font-semibold text-gray-900 leading-snug">
+                          {sig.name[lang]}
+                        </p>
+                        <span
+                          className={`flex-none rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                            sig.detected
+                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                              : "border-gray-200 bg-white text-gray-500"
+                          }`}
+                        >
+                          {sig.detected
+                            ? isZh
+                              ? "已检测到"
+                              : "Detected"
+                            : isZh
+                            ? "观察期"
+                            : "Watchlist"}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-mono text-gray-400">{sig.spec}</p>
+                      <p className="text-xs font-mono text-gray-700 bg-white border border-gray-200 rounded-lg px-2.5 py-1.5">
+                        {sig.evidence[lang]}
+                      </p>
+                    </div>
+                    <p className="text-xs text-gray-600 leading-relaxed border-t border-gray-200/80 pt-2.5">
+                      {sig.whenToAdopt[lang]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* ═══════════════════════════════════════════════════════════════════
               5. AI 实际读到的首页首段内容（直观呈现，零黑话）
               ═══════════════════════════════════════════════════════════════════ */}
           {report.leadChunkPreview && (

@@ -81,6 +81,16 @@ export interface LeadChunkPreview {
   hasStructuredTable: boolean;
 }
 
+/** L6 前沿生态观察位（0 分，不计入总分，仅提前探测与追踪行业演进） */
+export interface L6FrontierSignal {
+  id: "a2a" | "x402" | "web_bot_auth";
+  name: { zh: string; en: string };
+  spec: string;
+  detected: boolean;
+  evidence: { zh: string; en: string };
+  whenToAdopt: { zh: string; en: string };
+}
+
 export interface ScanReport {
   domain: string;
   finalUrl: string;
@@ -99,6 +109,7 @@ export interface ScanReport {
   stages?: GeoStageScore[];
   l1ToL4Signals?: L1ToL4Signal[];
   leadChunkPreview?: LeadChunkPreview;
+  l6FrontierSignals?: L6FrontierSignal[];
   passedKeys: string[];
   failedKeys: string[];
   combinedPrompt: { zh: string; en: string };
@@ -406,15 +417,17 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
   const domain = normalizeAndValidateDomain(rawDomain);
   const baseUrl = `https://${domain}`;
 
-  // 第一波并发请求：首页、robots.txt、404 探测、llms.txt、MCP Server Card、Markdown 协商
+  // 第一波并发请求：首页、robots.txt、404 探测、llms.txt、MCP Server Card、Markdown 协商 + L6 前沿协议探测
   const randSlug = `/__ai_clinic_404_${Date.now().toString(36)}__`;
-  const [homeRes, robotsRes, notFoundRes, llmsRes, mcpRes, mdRes] = await Promise.all([
+  const [homeRes, robotsRes, notFoundRes, llmsRes, mcpRes, mdRes, a2aRes, botAuthRes] = await Promise.all([
     safeFetch(`${baseUrl}/`),
     safeFetch(`${baseUrl}/robots.txt`),
     safeFetch(`${baseUrl}${randSlug}`),
     safeFetch(`${baseUrl}/llms.txt`),
     safeFetch(`${baseUrl}/.well-known/mcp/server-card.json`),
     safeFetch(`${baseUrl}/`, { Accept: "text/markdown, text/plain;q=0.9" }),
+    safeFetch(`${baseUrl}/.well-known/agent-card.json`),
+    safeFetch(`${baseUrl}/.well-known/http-message-signatures-directory`),
   ]);
 
   if (homeRes.status === 0) {
@@ -1530,6 +1543,112 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
           )
           .join("\n\n");
 
+  // ═══════════════════════════════════════════════════════════════════════
+  // L6 前沿生态观察位（0 分 · 不扣总分，提前占位追踪 A2A / x402 / Web Bot Auth）
+  // ═══════════════════════════════════════════════════════════════════════
+  let a2aDetected = false;
+  let a2aName = "";
+  if (a2aRes.status === 200 && !(a2aRes.headers["content-type"] || "").toLowerCase().includes("text/html")) {
+    try {
+      const a2aJson = JSON.parse(a2aRes.text) as Record<string, unknown> | null;
+      if (a2aJson && typeof a2aJson === "object" && Boolean(a2aJson["name"]) && Boolean(a2aJson["url"] || a2aJson["skills"])) {
+        a2aDetected = true;
+        a2aName = String(a2aJson["name"]);
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
+
+  const x402HeaderFound = Boolean(
+    homeRes.status === 402 ||
+      homeRes.headers["payment-required"] ||
+      homeRes.headers["x-payment"] ||
+      homeRes.headers["x-payment-response"]
+  );
+  const x402ManifestFound =
+    /\bx402\b/i.test(mcpRes.text || "") || /\bx402\b/i.test(llmsRes.text || "");
+  const x402Detected = x402HeaderFound || x402ManifestFound;
+
+  const botAuthDirOk =
+    botAuthRes.status === 200 &&
+    !(botAuthRes.headers["content-type"] || "").toLowerCase().includes("text/html") &&
+    /keys/i.test(botAuthRes.text || "");
+  const botAuthHeaderOk = Boolean(
+    homeRes.headers["accept-signature"] ||
+      homeRes.headers["signature-input"] ||
+      robotsRes.headers["accept-signature"]
+  );
+  const botAuthDetected = botAuthDirOk || botAuthHeaderOk;
+
+  const l6FrontierSignals: L6FrontierSignal[] = [
+    {
+      id: "a2a",
+      name: { zh: "A2A Agent Card（多 Agent 协作发现）", en: "A2A Agent Card (Multi-Agent Discovery)" },
+      spec: "/.well-known/agent-card.json · Agent2Agent",
+      detected: a2aDetected,
+      evidence: a2aDetected
+        ? {
+            zh: `检测到合法 A2A Agent Card（name="${a2aName}"）`,
+            en: `Valid A2A Agent Card detected (name="${a2aName}")`,
+          }
+        : {
+            zh: `未部署（/.well-known/agent-card.json 返回 HTTP ${a2aRes.status || 0}）`,
+            en: `Not deployed (/.well-known/agent-card.json returned HTTP ${a2aRes.status || 0})`,
+          },
+      whenToAdopt: {
+        zh: "生态成熟后再接：适合需要对外承接异步多 Agent 协作任务的 SaaS/企业服务；纯内容站或工具目录站现阶段有 L5 远程 MCP 即可，无需提前发空卡片。",
+        en: "Wait until ecosystem matures: built for multi-agent async task delegation. Content sites & directories are better served by L5 Remote MCP today.",
+      },
+    },
+    {
+      id: "x402",
+      name: { zh: "x402 微支付协议（HTTP 402 Agent 按次结算）", en: "x402 Micropayments (HTTP 402 Agent Billing)" },
+      spec: "HTTP 402 · Payment-Required / x402",
+      detected: x402Detected,
+      evidence: x402Detected
+        ? {
+            zh: x402HeaderFound
+              ? "检测到 HTTP 402 / Payment-Required 响应头"
+              : "在 MCP Server Card 或 llms.txt 中检测到 x402 结算声明",
+            en: x402HeaderFound
+              ? "Detected HTTP 402 / Payment-Required header"
+              : "Detected x402 settlement declaration in MCP card or llms.txt",
+          }
+        : {
+            zh: "未检测到 HTTP 402 结算头或 x402 声明",
+            en: "No HTTP 402 payment header or x402 declaration detected",
+          },
+      whenToAdopt: {
+        zh: "生态成熟后再接：当高价值 API（如深度安全审计、实时数据查询）出现真实 Agent 自动按次付费需求时，最值得接入的变现协议。",
+        en: "Wait until real paid-agent demand emerges: ideal for pay-per-call high-value APIs (deep audits, real-time datasets) without subscription friction.",
+      },
+    },
+    {
+      id: "web_bot_auth",
+      name: { zh: "Web Bot Auth（RFC 9421 爬虫加密签名核验）", en: "Web Bot Auth (RFC 9421 Cryptographic Bot Auth)" },
+      spec: "RFC 9421 · Signature-Input / Key Directory",
+      detected: botAuthDetected,
+      evidence: botAuthDetected
+        ? {
+            zh: botAuthDirOk
+              ? "检测到 /.well-known/http-message-signatures-directory 签名密钥目录"
+              : "检测到 Accept-Signature / Signature-Input 加密核验响应头",
+            en: botAuthDirOk
+              ? "Detected /.well-known/http-message-signatures-directory"
+              : "Detected Accept-Signature / Signature-Input header",
+          }
+        : {
+            zh: "未检测到 RFC 9421 签名头或密钥目录",
+            en: "No RFC 9421 signature headers or key directory detected",
+          },
+      whenToAdopt: {
+        zh: "生态成熟后再接：用于替代易伪造的 User-Agent 核验 AI 爬虫真实身份；目前边缘用官方 IP CIDR 核验已足够准确，待大厂全面切签名后再接入。",
+        en: "Wait for broader crawler adoption: replaces spoofable User-Agent checks with HTTP message signatures. Official IP CIDR checks remain sufficient today.",
+      },
+    },
+  ];
+
   return {
     domain,
     finalUrl: homeRes.finalUrl || baseUrl,
@@ -1546,6 +1665,7 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     stages,
     l1ToL4Signals,
     leadChunkPreview,
+    l6FrontierSignals,
     passedKeys,
     failedKeys,
     combinedPrompt: {
