@@ -360,7 +360,10 @@ export default async function AgentProtocolStackPage({
                   ，AI 概览与 AI Mode 按四步选来源：① 核心搜索排名 → ② Query Fan-Out 并发拆分子查询 → ③ 答案生成后找能「佐证每条论断」的页面挂链 → ④ 平衡相关性、质量与来源多样性。并且明确强调：<strong>页面必须允许展示摘要（不能误加 <code>nosnippet</code>）</strong>，且<strong>内容没有实质变化时不要假装改日期</strong>。
                 </li>
                 <li><strong>首段前 50 词 BLUF + 自带品牌主语</strong>：约 1/3 的 AI 引用落在页面前 50 词。每篇核心长文首段直接给「实测口径 + 硬数字 + 核实日期」，并在每个 H2 结论句里显式写出品牌/站点名（防「语料被抽走却没点你名字」），同时补全适用边界与拒审条件来接住 Query Fan-Out 子查询。</li>
-                <li><strong>站外多源共现决定最终推荐率</strong>：行业大样本统计显示域名权重（DR/AS）与 AI 引用几乎零相关，大模型真正看重的是<strong>跨源交叉印证</strong>——把一手开放数据集（Zenodo DOI / SSRN）、开源工具（GitHub Awesome 列表）、技术解读（Dev.to / Hashnode 设好规范来源避免原文归属错位）和社区实证（IndieHackers / X）打通，让全网都在同一语境下指向你的实体。</li>
+                <li><strong>双轨检索 + 跨源交叉验证</strong>：AI 回答并不是只抓 Google 前十，还会直接 <code>site:</code> 行业头部权威官网，并并发读取上百个页面做交叉核验。所以除了传统排名，你必须通过一手数据集（Zenodo DOI / SSRN）、开源目录（GitHub Awesome）、技术解读（Dev.to / Hashnode 设好 <code>canonical_url</code>）与社区实证（YouTube / Reddit / IndieHackers / X）形成多源一致印证。</li>
+                <li><strong>实体专有词密度（Entity Density）</strong>：写给 AI 和人看的好内容遵循「<strong>通俗句式 + 专业实体词</strong>」——句子不要拗口，但名词必须精确到行业专有实体（例如写清 <code>Merchant of Record</code>、<code>RFC 9421</code>、<code>Stripe Radar</code> 而非笼统大白话），显著拉高向量检索相关度。</li>
+                <li><strong>品牌官方事实母本（Single Source of Truth）保证叙事一致</strong>：为每个产品维护一份固定口径的事实知识库（如 <code>/ai-info/</code>），确保官网、文档、GitHub README、红人 Brief、广告落地页的定位与核心数据口径完全一致，避免 AI 交叉验证时发现定位打架而降权。</li>
+                <li><strong>引用源溯源纠偏两步法（Citation-Source Remediation）</strong>：AI 提到你却把定位说偏、甚至说坏话，比不出现更糟。用固定商业问题集定期自检，一旦发现描述失真，先点开 AI 引用的具体来源：① <strong>能直接改的源头</strong>（自家旧文、GitHub、目录页、Dev.to）直接改源头；② <strong>改不了的第三方源头</strong>（过时测评或论坛旧帖），用更高密度、口径一致的新内外实证去覆盖纠偏。</li>
               </>
             ) : (
               <>
@@ -371,7 +374,10 @@ export default async function AgentProtocolStackPage({
                   confirms four steps (core ranking → query fan-out → post-generation claim corroboration → relevance/quality/diversity balance), requires snippet eligibility (no <code>nosnippet</code>), and explicitly warns against faking page dates without substantive edits.
                 </li>
                 <li><strong>Lead-50-word BLUF with brand self-attribution</strong>: Put verifiable scope, numbers, verification date, and your brand name in the opening 50 words so passage extraction never strips attribution; include explicit eligibility boundaries to win fan-out sub-queries.</li>
-                <li><strong>Off-site multi-source co-citation drives recommendations</strong>: Anchor your entity across Zenodo/SSRN DOIs, Wikidata, GitHub Awesome lists, Dev.to/Hashnode (with proper canonicalization so syndication never steals attribution), IndieHackers, and X.</li>
+                <li><strong>Dual-track retrieval &amp; cross-source verification</strong>: Models do not only read Google&apos;s top 10 — they directly query known vertical authorities and cross-check dozens of pages. Anchor your entity across Zenodo/SSRN DOIs, Wikidata, GitHub Awesome lists, Dev.to/Hashnode (with canonical tags), YouTube, Reddit, IndieHackers, and X.</li>
+                <li><strong>High entity density in plain prose</strong>: Keep sentences clear and readable while using precise domain-specific entity nouns (e.g., <code>Merchant of Record</code>, <code>RFC 9421</code>, exact product SKUs) rather than vague adjectives to maximize vector relevance.</li>
+                <li><strong>Brand fact sheet (Single Source of Truth)</strong>: Maintain one canonical positioning &amp; stats sheet (such as <code>/ai-info/</code>) so your website, README, ads, and creator briefs never contradict each other during LLM cross-verification.</li>
+                <li><strong>Two-step citation-source remediation</strong>: Being misdescribed in AI answers is worse than being omitted. Track fixed buyer prompts, inspect the exact cited URLs when answers drift, edit sources you control directly, and outweigh outdated third-party pages with consistent new evidence.</li>
               </>
             )}
           </ul>
@@ -456,6 +462,50 @@ export default async function AgentProtocolStackPage({
             </>
           )}
         </ol>
+      </section>
+
+      {/* 五、面向老板与企业团队的 GEO 商业翻译与跨部门协同 */}
+      <section className="mb-10">
+        <div className={BOX}>
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-600 mb-1">
+            {isZh ? "组织与商业交付层 · 给老板和团队的翻译" : "Organizational & Commercial Delivery"}
+          </p>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            {isZh ? "五、给企业和决策者讲清 GEO：只解决「被发现」与「被信任」两件事" : "5. The Executive Translation: Only Two Business Outcomes Matter"}
+          </h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">
+            {isZh
+              ? "把整套六层协议栈讲给老板、CMO 或业务负责人时，不需要堆砌 MCP、Query Fan-Out 或 JSON-LD 术语。正如「英文SEO实战派」John JP 与 SaaS GEO 顾问 Span 所总结的，GEO 在商业层面归根结底只服务两个目标："
+              : "When aligning founders, CMOs, or cross-functional teams, skip protocol jargon. Every layer of the stack exists to serve just two commercial outcomes:"}
+          </p>
+          <div className="grid gap-3 md:grid-cols-2 mb-3">
+            <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-4">
+              <p className="text-sm font-bold text-gray-900 mb-1">
+                {isZh ? "① 被目标客户发现（进 Shortlist）" : "1. Get Discovered (Enter the Shortlist)"}
+              </p>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {isZh
+                  ? "买家在 ChatGPT、Perplexity、Claude 或 Google AI Mode 里问选型问题时，你的产品能进入候选名单（L0–L2 打通抓取，L3 接住 Fan-Out 子查询，L4–L5 承接 Agent 直接调用）。"
+                  : "When buyers ask ChatGPT, Perplexity, Claude, or Google AI Mode for vendor shortlists, your product shows up consistently."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-4">
+              <p className="text-sm font-bold text-gray-900 mb-1">
+                {isZh ? "② 被客户信任（说得对、站在你这边）" : "2. Earn Trust (Described Accurately)"}
+              </p>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {isZh
+                  ? "客户下单前去问 AI「这家靠不靠谱、适合谁」时，AI 给出的事实准确、站内外叙事一致、有第三方独立证据佐证——绝不因为过时旧帖或部门口径打架而掉单。"
+                  : "When prospects vet your brand before buying, AI answers match your positioning and cite verifiable third-party proof."}
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-gray-500 leading-relaxed">
+            {isZh
+              ? "落地纪律：GEO 不是 SEO 部门闭门造车的孤岛，必须让产品、技术、内容、红人、广告和 PR 共用同一份品牌事实母本，并用「固定问题集 + 14 天复测 + 单变量 A/B 实验」向团队证明真实增量。"
+              : "Operating cadence: align product, engineering, content, creator partnerships, ads, and PR around one brand fact sheet, and prove impact via fixed prompt baselines, 14-day re-checks, and single-variable A/B tests."}
+          </p>
+        </div>
       </section>
 
       {/* 行动入口：立刻测一遍自己的站 */}

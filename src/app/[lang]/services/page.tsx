@@ -56,7 +56,7 @@ export default async function ServicesPage({
             </div>
             <p className="text-xs text-gray-500">
               {isZh
-                ? "企业培训 / KOL 合作 / 技术咨询，工作日通常当天回复"
+                ? "企业培训 / GEO 咨询（解决「被目标客户发现」与「被客户信任」两件事）/ KOL 合作，工作日通常当天回复"
                 : "Training, partnerships, consulting — usually respond within 1 business day"}
             </p>
           </div>

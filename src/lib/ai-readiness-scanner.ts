@@ -285,6 +285,7 @@ interface HttpResp {
   status: number;
   headers: Record<string, string>;
   text: string;
+  ttfbMs: number;
   error?: string;
 }
 
@@ -297,6 +298,7 @@ async function safeFetch(
   timeoutMs = 7000,
   maxBytes = 1_500_000
 ): Promise<HttpResp> {
+  const startedAt = Date.now();
   try {
     const res = await fetch(url, {
       method: "GET",
@@ -309,6 +311,7 @@ async function safeFetch(
       },
       signal: AbortSignal.timeout(timeoutMs),
     });
+    const ttfbMs = Date.now() - startedAt;
     const headers: Record<string, string> = {};
     res.headers.forEach((v, k) => {
       headers[k.toLowerCase()] = v;
@@ -322,6 +325,7 @@ async function safeFetch(
       status: res.status,
       headers,
       text,
+      ttfbMs,
     };
   } catch (e) {
     return {
@@ -330,6 +334,7 @@ async function safeFetch(
       status: 0,
       headers: {},
       text: "",
+      ttfbMs: Date.now() - startedAt,
       error: e instanceof Error ? e.message : String(e),
     };
   }
@@ -531,7 +536,12 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     status: !wafBlocked && homeRes.status === 200 ? "passed" : "failed",
     score: !wafBlocked && homeRes.status === 200 ? 6 : 0,
     maxScore: 6,
-    detail: !wafBlocked && homeRes.status === 200 ? "服务端直连 HTTP 200，无验证码拦截" : `触发拦截或非 200 状态（HTTP ${homeRes.status}）`,
+    detail:
+      !wafBlocked && homeRes.status === 200
+        ? homeRes.ttfbMs > 2000
+          ? `服务端直连 HTTP 200，无验证码拦截 · ⚠️ TTFB ${homeRes.ttfbMs}ms（>2000ms，AI 爬虫易提前放弃抓取，建议加边缘缓存或精简首屏）`
+          : `服务端直连 HTTP 200，无验证码拦截 · TTFB ${homeRes.ttfbMs}ms`
+        : `触发拦截或非 200 状态（HTTP ${homeRes.status} · TTFB ${homeRes.ttfbMs}ms）`,
     prompt:
       !wafBlocked && homeRes.status === 200
         ? null

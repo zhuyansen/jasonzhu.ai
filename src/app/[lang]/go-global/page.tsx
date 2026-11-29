@@ -1097,7 +1097,7 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
                 body={
                   isZh
                     ? `${SEO_SCHOOLS_MAP.schools.reduce((n, s) => n + s.people.length, 0)} 位海内外实战派，按站内还是站外、长期还是短期放进四象限：每一派的核心主张、能直接拿来用的做法，以及哪些说法要先核实。`
-                    : `${SEO_SCHOOLS_MAP.schools.reduce((n, s) => n + s.people.length, 0)} practitioners placed by on-site vs off-site and long-term vs short-term: each school's core claim, what you can borrow, and which claims to check first.`
+                    : `39 practitioners placed by on-site vs off-site and long-term vs short-term: each school's core claim, what you can borrow, and which claims to check first.`
                 }
               />
             </div>
