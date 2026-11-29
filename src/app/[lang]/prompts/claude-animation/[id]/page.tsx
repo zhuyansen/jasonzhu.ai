@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     // what ranks for "Claude animation prompts"; its detail pages stay out of the sitemap.
     alternates: {
       canonical: `${SITE_URL}/${lang}/${base}/${id}`,
-      languages: { zh: `${SITE_URL}/zh/${base}/${id}`, en: `${SITE_URL}/en/${base}/${id}`, "x-default": `${SITE_URL}/zh/${base}/${id}` },
+      languages: { zh: `${SITE_URL}/zh/${base}/${id}`, en: `${SITE_URL}/en/${base}/${id}`, "x-default": `${SITE_URL}/en/${base}/${id}` },
     },
     openGraph: { type: "article", title, description, url: `${SITE_URL}/${lang}/${PATH}/${id}`, images: image ? [{ url: image }] : undefined },
   }, rawLang);

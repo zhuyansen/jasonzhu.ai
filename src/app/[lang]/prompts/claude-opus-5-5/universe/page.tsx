@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description,
     alternates: {
       canonical: `${SITE_URL}/${isZh ? "zh" : "en"}/${PATH}`,
-      languages: { zh: `${SITE_URL}/zh/${PATH}`, en: `${SITE_URL}/en/${PATH}`, "x-default": `${SITE_URL}/zh/${PATH}` },
+      languages: { zh: `${SITE_URL}/zh/${PATH}`, en: `${SITE_URL}/en/${PATH}`, "x-default": `${SITE_URL}/en/${PATH}` },
     },
     openGraph: { type: "website", title, description, url: `${SITE_URL}/${isZh ? "zh" : "en"}/${PATH}` },
   }, rawLang);
