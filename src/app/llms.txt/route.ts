@@ -111,6 +111,7 @@ export async function GET(request: Request) {
     `- [出海收款 / MoR 平台选择器](${SITE_URL}/zh/go-global/payments): 按个人/公司身份和产品类型算清真实净到手与开户路径`,
     `- [AI 就绪度 & GEO 26 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 26 项 GEO/Agent 协议指标（拆出 22 项核心基础分 vs 4 项实验标准）`,
     `- [月度 4 引擎 AI 推荐榜](${SITE_URL}/zh/research/ai-visibility): 实测 ChatGPT / Perplexity / Google AI / Gemini 真实推荐格局`,
+    `- [AI SaaS Payments & MoR Answer Index (2026-11)](${SITE_URL}/en/answer-index/ai-saas-payments-mor): 151 live 4-engine AI answers across 20 real founder prompts overlaid with 200k checkout links & $20 fee data; 中文版 ${SITE_URL}/zh/answer-index/ai-saas-payments-mor`,
     `- [Working Papers & Open Datasets (English)](${SITE_URL}/en/research): Empirical PDF working papers (SSRN #7737182 & #7737258; Zenodo DOIs 10.5281/zenodo.24420870 & 10.5281/zenodo.24420919) & CC-BY-4.0 datasets`,
     `- [Working Paper 1 — 200k Indie SaaS Payments & $20 MoR Audit](${SITE_URL}/en/research/indie-saas-payments-mor-shift-2026)`,
     `- [Working Paper 2 — 105K+ AI Agent Skills & MCP Security Audit](${SITE_URL}/en/research/ai-agent-skills-mcp-supply-chain-security-2026)`,

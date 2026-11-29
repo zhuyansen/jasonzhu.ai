@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "@/components/Link";
 import { track } from "@/lib/track";
 import {
@@ -8,8 +8,11 @@ import {
   CATEGORIES,
   scoreToGrade,
   type BenchmarkEntry,
+  type CheckResult,
   type ScanReport,
 } from "@/lib/ai-readiness-scanner";
+
+const SITE_ORIGIN = "https://jasonzhu.ai";
 
 interface RecentScanRow {
   domain: string;
@@ -33,14 +36,24 @@ interface ClinicInsights {
   analyzedDomainsCount: number;
   avgScore: number;
   gradeARate: number;
+  scoresSample?: number[];
   topFailedChecks: TopFailedCheck[];
+}
+
+interface CompetitorEntry {
+  domain: string;
+  tag: { zh: string; en: string };
+  score: number;
+  grade: "A" | "B" | "C" | "D" | "F";
+  categoryBreakdown: Record<string, number>;
+  isCustom?: boolean;
+  report?: ScanReport;
 }
 
 interface SandboxUpgradeItem {
   id: string;
   level: number;
   pts: number;
-  stage: string;
   title: { zh: string; en: string };
   symptom: { zh: string; en: string };
   fixCode: string;
@@ -51,14 +64,13 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
     id: "robots_signal",
     level: 1,
     pts: 10,
-    stage: "1. Reach",
     title: {
-      zh: "第 1 关药方：放行 GPTBot/ClaudeBot + 声明 Content-Signal",
-      en: "Level 1 Fix: Allow AI bots + declare Content-Signal in robots.txt",
+      zh: "放行 GPTBot / ClaudeBot + 声明 Content-Signal",
+      en: "Allow AI bots + declare Content-Signal in robots.txt",
     },
     symptom: {
-      zh: "原站 robots.txt 封禁了 AI 爬虫且缺少 Content-Signal（丢 10 分）",
-      en: "robots.txt blocked AI bots and lacked Content-Signal (-10 pts)",
+      zh: "robots.txt 拦住了主流 AI 爬虫，且缺少 Content-Signal（-10 分）",
+      en: "robots.txt blocked AI crawlers and lacked Content-Signal (-10 pts)",
     },
     fixCode: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nSitemap: https://example.com/sitemap.xml`,
   },
@@ -66,28 +78,26 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
     id: "ssr_no_js",
     level: 2,
     pts: 12,
-    stage: "1. Reach → 3. Cite",
     title: {
-      zh: "第 2 关药方：从空白 CSR 客户端渲染改为 SSR 直出 HTML + Canonical",
-      en: "Level 2 Fix: Switch from blank CSR to SSR HTML + Canonical tag",
+      zh: "改为 SSR 服务端直出 HTML + Canonical",
+      en: "Switch from blank CSR to SSR HTML + Canonical tag",
     },
     symptom: {
-      zh: "原站关掉 JS 后只有 <div id=\"root\"></div>，AI 爬虫看到白纸（丢 12 分）",
+      zh: "不执行 JS 时页面只剩空 <div id=\"root\"></div>，AI 看到白纸（-12 分）",
       en: "Page rendered empty <div id=\"root\"> without JS (-12 pts)",
     },
-    fixCode: `<head>\n  <title>Brand — Clear Value Prop</title>\n  <meta name="description" content="Direct BLUF summary..." />\n  <link rel="canonical" href="https://example.com/" />\n</head>`,
+    fixCode: `<head>\n  <title>Brand — Clear Value Prop</title>\n  <meta name="description" content="Direct summary..." />\n  <link rel="canonical" href="https://example.com/" />\n</head>`,
   },
   {
     id: "sitemap_404",
     level: 3,
     pts: 11,
-    stage: "2. Search",
     title: {
-      zh: "第 3 关药方：生成带近期 lastmod 的 Sitemap + 修复软 404",
-      en: "Level 3 Fix: Publish sitemap.xml with fresh lastmod + real HTTP 404",
+      zh: "补齐带 lastmod 的 Sitemap + 修复软 404",
+      en: "Publish sitemap.xml with fresh lastmod + real HTTP 404",
     },
     symptom: {
-      zh: "原站无 sitemap.xml 且不存在的 URL 返回 200 软 404（丢 11 分）",
+      zh: "缺少 sitemap.xml，且无效路径返回 200 软 404（-11 分）",
       en: "Missing sitemap.xml and soft-404 on unknown routes (-11 pts)",
     },
     fixCode: `<url>\n  <loc>https://example.com/</loc>\n  <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n</url>`,
@@ -96,28 +106,26 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
     id: "jsonld_graph",
     level: 4,
     pts: 14,
-    stage: "4. Describe",
     title: {
-      zh: "第 4 关药方：注入 @graph JSON-LD（Organization + sameAs + WebSite）",
-      en: "Level 4 Fix: Inject @graph JSON-LD (Organization + sameAs + WebSite)",
+      zh: "注入 @graph JSON-LD（Organization + sameAs + WebSite）",
+      en: "Inject @graph JSON-LD (Organization + sameAs + WebSite)",
     },
     symptom: {
-      zh: "原站没有任何 Schema.org 结构化身份声明（丢 14 分）",
+      zh: "首页没有任何 Schema.org 品牌身份声明（-14 分）",
       en: "Zero JSON-LD structured data on homepage (-14 pts)",
     },
-    fixCode: `{\n  "@context": "https://schema.org",\n  "@graph": [\n    { "@type": "Organization", "name": "Brand", "url": "https://example.com", "sameAs": ["https://github.com/brand", "https://x.com/brand"] },\n    { "@type": "WebSite", "name": "Brand", "url": "https://example.com" }\n  ]\n}`,
+    fixCode: `{\n  "@context": "https://schema.org",\n  "@graph": [\n    { "@type": "Organization", "name": "Brand", "url": "https://example.com", "sameAs": ["https://github.com/brand"] },\n    { "@type": "WebSite", "name": "Brand", "url": "https://example.com" }\n  ]\n}`,
   },
   {
     id: "commercial_trust",
     level: 5,
     pts: 8,
-    stage: "4. Describe",
     title: {
-      zh: "第 5 关药方：页脚补齐 /about /contact /privacy + 静态透明价格",
-      en: "Level 5 Fix: Footer trust links + machine-readable email & pricing",
+      zh: "补齐 /about /contact /privacy + 公开价格说明",
+      en: "Footer trust links + machine-readable email & public pricing",
     },
     symptom: {
-      zh: "原站缺少联系邮箱与公开价格说明，收款审核与 AI 比价双双被拒（丢 8 分）",
+      zh: "缺少机器可读邮箱与免登录价格，AI 比价时容易跳过（-8 分）",
       en: "Missing contactPoint email and static pricing tiers (-8 pts)",
     },
     fixCode: `<a href="mailto:founder@example.com">founder@example.com</a>\n<!-- JSON-LD Offer: price: "0", priceCurrency: "USD" -->`,
@@ -126,198 +134,136 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
     id: "llms_markdown",
     level: 6,
     pts: 10,
-    stage: "3. Cite",
     title: {
-      zh: "第 6 关药方：上线标准 /llms.txt + Accept: text/markdown 协商 + Link 头",
-      en: "Level 6 Fix: Serve /llms.txt + Markdown content negotiation + HTTP Link header",
+      zh: "提供 /llms.txt + Markdown 内容协商 + Link 头",
+      en: "Serve /llms.txt + Markdown content negotiation + Link header",
     },
     symptom: {
-      zh: "原站未提供 AI 专属上下文菜单，大模型只能硬啃嘈杂 HTML（丢 10 分）",
+      zh: "缺少 AI 专属索引文件，大模型只能解析嘈杂 HTML（-10 分）",
       en: "No /llms.txt or Markdown content negotiation (-10 pts)",
     },
-    fixCode: `# Brand\n> One-line BLUF summary for LLMs\n\n## Core Pages\n- [Home](https://example.com/): Main product overview`,
+    fixCode: `# Brand\n> One-line summary for AI assistants\n\n## Core Pages\n- [Home](https://example.com/): Product overview`,
   },
   {
     id: "webmcp_card",
     level: 7,
     pts: 10,
-    stage: "4. Describe",
     title: {
-      zh: "第 7 关终极药方：暴露 WebMCP 工具；有远程 MCP 服务的，再发布服务卡片",
-      en: "Level 7 Boss Fix: Expose WebMCP tools (+ a server card if you run a remote MCP server)",
+      zh: "暴露 WebMCP 工具 + /.well-known/mcp/server-card.json",
+      en: "Expose WebMCP tools + publish MCP Server Card",
     },
     symptom: {
-      zh: "99% 网站卡在这一关：没有把网页变成 Agent 可调用的工具节点（丢 10 分）",
-      en: "99% of sites fail here: no WebMCP tools or MCP Server Card (-10 pts)",
+      zh: "未把页面功能暴露为 Agent 可调用接口（-10 分）",
+      en: "No WebMCP tools or MCP Server Card exposed (-10 pts)",
     },
-    fixCode: `<form toolname="search_docs" tooldescription="Search documentation" toolautosubmit="true">\n  <input name="q" aria-label="Search documentation" />\n</form>\n// + /.well-known/mcp/server-card.json, only if you run a remote MCP server`,
+    fixCode: `<form toolname="search_docs" tooldescription="Search documentation" toolautosubmit="true">\n  <input name="q" />\n</form>\n// + /.well-known/mcp/server-card.json`,
   },
 ];
 
-type ClinicIconName = "lock" | "check" | "x" | "alert" | "copy";
+function extractBreakdown(report: ScanReport): Record<string, number> {
+  return Object.fromEntries(report.categories.map((c) => [c.key, c.earned]));
+}
 
-function ClinicIcon({ name, className = "w-3.5 h-3.5" }: { name: ClinicIconName; className?: string }) {
-  const props = {
-    className,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.75,
-    viewBox: "0 0 24 24",
-    "aria-hidden": true as const,
+function pillarPercentages(breakdown: Record<string, number>) {
+  const reachRead = (breakdown.crawl_permission ?? 0) + (breakdown.readability ?? 0); // max 38
+  const searchSchema = (breakdown.findability ?? 0) + (breakdown.structured_meaning ?? 0); // max 30
+  const trustAgent =
+    (breakdown.commercial_legibility ?? 0) +
+    (breakdown.agent_native ?? 0) +
+    (breakdown.agent_interaction ?? 0); // max 32
+  return {
+    reachReadPct: Math.round((reachRead / 38) * 100),
+    searchSchemaPct: Math.round((searchSchema / 30) * 100),
+    trustAgentPct: Math.round((trustAgent / 32) * 100),
   };
-  switch (name) {
-    case "lock":
-      return (
-        <svg {...props}>
-          <rect x="5" y="11" width="14" height="10" rx="2" />
-          <path strokeLinecap="round" d="M8 11V7a4 4 0 018 0v4" />
-        </svg>
-      );
-    case "check":
-      return (
-        <svg {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      );
-    case "x":
-      return (
-        <svg {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      );
-    case "alert":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="9" />
-          <path strokeLinecap="round" d="M12 8v4m0 4h.01" />
-        </svg>
-      );
-    case "copy":
-      return (
-        <svg {...props}>
-          <rect x="9" y="9" width="11" height="11" rx="2" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1" />
-        </svg>
-      );
-  }
 }
 
-function gradeTheme(grade: string) {
-  switch (grade) {
-    case "A":
-      return {
-        badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
-        ring: "#059669",
-        bg: "bg-gray-50/70 border-gray-200/80",
-        text: "text-emerald-700",
-      };
-    case "B":
-      return {
-        badge: "bg-blue-50 text-blue-700 border-blue-200",
-        ring: "#2563eb",
-        bg: "bg-gray-50/70 border-gray-200/80",
-        text: "text-blue-700",
-      };
-    case "C":
-      return {
-        badge: "bg-amber-50 text-amber-700 border-amber-200",
-        ring: "#d97706",
-        bg: "bg-gray-50/70 border-gray-200/80",
-        text: "text-amber-700",
-      };
-    case "D":
-      return {
-        badge: "bg-orange-50 text-orange-700 border-orange-200",
-        ring: "#ea580c",
-        bg: "bg-gray-50/70 border-gray-200/80",
-        text: "text-orange-700",
-      };
-    default:
-      return {
-        badge: "bg-red-50 text-red-700 border-red-200",
-        ring: "#dc2626",
-        bg: "bg-gray-50/70 border-gray-200/80",
-        text: "text-red-700",
-      };
+function statusPillClasses(status: CheckResult["status"]) {
+  if (status === "passed") {
+    return "border-emerald-200 bg-emerald-50 text-emerald-700";
   }
+  if (status === "partial") {
+    return "border-amber-200 bg-amber-50 text-amber-700";
+  }
+  return "border-gray-200 bg-gray-50 text-gray-500";
 }
 
-/** SVG 圆环分数仪表盘 */
-function ScoreRing({ score, grade }: { score: number; grade: string }) {
-  const theme = gradeTheme(grade);
-  const radius = 44;
-  const circumference = 2 * Math.PI * radius;
-  const clamped = Math.max(0, Math.min(100, score));
-  const offset = circumference - (clamped / 100) * circumference;
+function scoreColorClass(score: number) {
+  if (score >= 85) return "text-emerald-600";
+  if (score >= 65) return "text-gray-900";
+  return "text-amber-600";
+}
 
-  return (
-    <div className="relative inline-flex items-center justify-center w-28 h-28 flex-none">
-      <svg className="w-28 h-28 -rotate-90" viewBox="0 0 108 108">
-        <circle
-          cx="54"
-          cy="54"
-          r={radius}
-          fill="none"
-          stroke="#e5e7eb"
-          strokeWidth="9"
-        />
-        <circle
-          cx="54"
-          cy="54"
-          r={radius}
-          fill="none"
-          stroke={theme.ring}
-          strokeWidth="9"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          className="transition-all duration-700 ease-out"
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-black text-gray-900 leading-none">{score}</span>
-        <span className="text-[11px] font-semibold text-gray-400 mt-0.5">/ 100</span>
-      </div>
-    </div>
-  );
+function cleanCategoryTitle(name: string) {
+  return name.replace(/^第 \d 关：|^Level \d: /, "");
+}
+
+function formatDateShort(iso: string, isZh: boolean) {
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(isZh ? "zh-CN" : "en-US", {
+      month: "short",
+      day: "numeric",
+    });
+  } catch {
+    return "";
+  }
 }
 
 export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   const isZh = lang === "zh";
-  const [mode, setMode] = useState<"clinic" | "sandbox">("clinic");
-  const [domainInput, setDomainInput] = useState("jasonzhu.ai");
+
+  // 视图切换：report（主诊断）/ directory（已测站点库）/ sandbox（7 关沙盒）
+  const [view, setView] = useState<"report" | "directory" | "sandbox">("report");
+
+  // 主扫描状态
+  const [domainInput, setDomainInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [scanStepIdx, setScanStepIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<ScanReport | null>(null);
+  const [isCachedReport, setIsCachedReport] = useState(false);
   const [previousScore, setPreviousScore] = useState<number | null>(null);
   const [scoreDelta, setScoreDelta] = useState<number | null>(null);
-  const [activeLevel, setActiveLevel] = useState<number | null>(null);
-  const [onlyFailedFilter, setOnlyFailedFilter] = useState(false);
+
+  // 竞品 PK 状态（P1）
+  const [pkInput, setPkInput] = useState("");
+  const [pkLoading, setPkLoading] = useState(false);
+  const [pkError, setPkError] = useState<string | null>(null);
+  const [customCompetitors, setCustomCompetitors] = useState<CompetitorEntry[]>([]);
+
+  // 26 项明细筛选与折叠状态
+  const [statusFilter, setStatusFilter] = useState<"all" | "failed" | "passed">("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [expandedChecks, setExpandedChecks] = useState<Record<string, boolean>>({});
+  const [showFullPrompt, setShowFullPrompt] = useState(false);
+  const [showBadgeBox, setShowBadgeBox] = useState(false);
+
+  // 剪贴板提示
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // 公开病历库检索 & 付费隐藏弹窗状态
+  // 公开站点库 & 隐藏域名弹窗
   const [publicSearchQuery, setPublicSearchQuery] = useState("");
   const [hideModalDomain, setHideModalDomain] = useState<string | null>(null);
-
-  // 大盘与实时记录
   const [benchmarks, setBenchmarks] = useState<BenchmarkEntry[]>(BENCHMARK_HALL_OF_FAME);
   const [recentScans, setRecentScans] = useState<RecentScanRow[]>([]);
   const [totalScans, setTotalScans] = useState<number>(BENCHMARK_HALL_OF_FAME.length);
   const [insights, setInsights] = useState<ClinicInsights>({
-    analyzedDomainsCount: 6,
+    analyzedDomainsCount: BENCHMARK_HALL_OF_FAME.length,
     avgScore: 80,
     gradeARate: 50,
+    scoresSample: BENCHMARK_HALL_OF_FAME.map((b) => b.score),
     topFailedChecks: [],
   });
 
-  // 掉分监控 & 复诊提醒邮箱订阅
+  // 掉分邮件提醒
   const [monitorEmail, setMonitorEmail] = useState("");
   const [monitorSubmitting, setMonitorSubmitting] = useState(false);
   const [monitorMsg, setMonitorMsg] = useState<string | null>(null);
   const [monitorErr, setMonitorErr] = useState<string | null>(null);
 
-  // 沙盒闯关状态：初始 25 分（典型纯 CSR 病患网站），勾选 7 个药方一路升到 100 分
+  // 7 关互动沙盒
   const [sandboxChecked, setSandboxChecked] = useState<Record<string, boolean>>({
     robots_signal: false,
     ssr_no_js: false,
@@ -336,7 +282,49 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   const sandboxGradeInfo = scoreToGrade(sandboxEarned);
   const sandboxClearedCount = Object.values(sandboxChecked).filter(Boolean).length;
 
-  function refreshDashboard(q = "") {
+  const scanSteps = useMemo(
+    () =>
+      isZh
+        ? [
+            "检查 robots.txt 与 AI 爬虫放行权限...",
+            "关闭 JS 抓取首页正文与可读性...",
+            "检查 Sitemap 地图与 404 状态码...",
+            "解析 JSON-LD 品牌身份与 Schema...",
+            "核验联系信息与公开价格可见性...",
+            "检测 /llms.txt 与 Markdown 直出...",
+            "检测 WebMCP 与 Agent 接口并生成报告...",
+          ]
+        : [
+            "Checking robots.txt & AI bot permissions...",
+            "Reading page content without JavaScript...",
+            "Verifying sitemap.xml & HTTP 404 hygiene...",
+            "Parsing JSON-LD brand & Schema markup...",
+            "Checking contact details & public pricing...",
+            "Probing /llms.txt & Markdown negotiation...",
+            "Checking WebMCP tools & building report...",
+          ],
+    [isZh]
+  );
+
+  // 同步浏览器地址栏的 ?domain= 和 &vs= 参数（不触发页面刷新）
+  const syncUrlParams = useCallback((primaryDomain: string | null, vsDomains: string[]) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (primaryDomain) {
+      url.searchParams.set("domain", primaryDomain);
+    } else {
+      url.searchParams.delete("domain");
+    }
+    const cleanVs = vsDomains.filter(Boolean).slice(0, 3);
+    if (cleanVs.length > 0 && primaryDomain) {
+      url.searchParams.set("vs", cleanVs.join(","));
+    } else {
+      url.searchParams.delete("vs");
+    }
+    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+  }, []);
+
+  const refreshDashboard = useCallback((q = "") => {
     const url = q ? `/api/ai-readiness?q=${encodeURIComponent(q)}` : "/api/ai-readiness";
     fetch(url)
       .then((r) => r.json())
@@ -347,77 +335,258 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         if (d?.insights) setInsights(d.insights);
       })
       .catch(() => {});
-  }
-
-  useEffect(() => {
-    refreshDashboard();
   }, []);
 
-  const scanSteps = isZh
-    ? [
-        "Stage 1 (Reach) · 检查 /robots.txt、AI 爬虫放行权限与 Content-Signal...",
-        "Stage 1 (Reach) · 关闭 JS 抽取原始 HTML 正文并测算 Token 预算...",
-        "Stage 2 (Search) · 探测 /sitemap.xml、lastmod 与真实 404 状态码...",
-        "Stage 3 (Cite) · 请求 /llms.txt、Accept: text/markdown 协商与首段切片...",
-        "Stage 4 (Describe) · 解析 JSON-LD @graph、Organization 与跨源实体对齐...",
-        "Stage 4 (Describe) · 核验合规三件套、机器可读邮箱与免登录透明价格...",
-        "Stage 4 & 5 · 扫描 WebMCP 工具、Server Card 并写入公开病历档案库...",
-      ]
-    : [
-        "Stage 1 (Reach): Checking /robots.txt, AI bot rules & Content-Signal...",
-        "Stage 1 (Reach): Extracting zero-JS HTML text & token budget...",
-        "Stage 2 (Search): Probing /sitemap.xml, lastmod & real 404 status...",
-        "Stage 3 (Cite): Fetching /llms.txt, Markdown negotiation & lead chunk...",
-        "Stage 4 (Describe): Parsing JSON-LD @graph, Organization & entity resolution...",
-        "Stage 4 (Describe): Verifying trust links, contactPoint & public pricing...",
-        "Stage 4 & 5: Scanning WebMCP tools, Server Card & logging public record...",
-      ];
+  // 拉取单个域名的报告：优先读缓存（用于 ?domain= 直达 & 竞品 PK），否则实时扫描
+  const fetchDomainReport = useCallback(
+    async (
+      targetDomain: string,
+      opts: { preferCache: boolean; source: string }
+    ): Promise<{
+      report: ScanReport;
+      cached: boolean;
+      previousScore: number | null;
+      scoreDelta: number | null;
+    }> => {
+      if (opts.preferCache) {
+        try {
+          const cacheRes = await fetch(
+            `/api/ai-readiness?domain=${encodeURIComponent(targetDomain)}`
+          );
+          if (cacheRes.ok) {
+            const cacheData = await cacheRes.json();
+            if (cacheData?.found && cacheData?.report) {
+              return {
+                report: cacheData.report as ScanReport,
+                cached: true,
+                previousScore:
+                  typeof cacheData.previousScore === "number" ? cacheData.previousScore : null,
+                scoreDelta: typeof cacheData.scoreDelta === "number" ? cacheData.scoreDelta : null,
+              };
+            }
+          }
+        } catch {
+          // fall through to live scan
+        }
+      }
 
-  async function handleScan(targetDomain?: string): Promise<ScanReport | null> {
-    const target = (targetDomain ?? domainInput).trim();
-    if (!target) return null;
-    setDomainInput(target);
-    setMode("clinic");
-    setLoading(true);
-    setError(null);
-    setMonitorMsg(null);
-    setMonitorErr(null);
-    setScanStepIdx(0);
-
-    const timer = setInterval(() => {
-      setScanStepIdx((prev) => (prev + 1) % 7);
-    }, 520);
-
-    try {
       const res = await fetch("/api/ai-readiness", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ domain: target, lang, source: "ai-clinic-page" }),
+        body: JSON.stringify({ domain: targetDomain, lang, source: opts.source }),
       });
       const data = await res.json();
-      if (!res.ok || data?.error) {
-        setError(data?.error || (isZh ? "诊断失败，请检查域名是否可访问" : "Scan failed"));
-        return null;
-      } else if (data?.report) {
-        const scanned = data.report as ScanReport;
-        setReport(scanned);
-        // 只发域名：report.domain 是服务端规范过的主机名（不带协议、路径、参数、端口）；finalUrl 是完整网址，不发
-        track("ai_readiness_scan", { domain: scanned.domain });
-        setPreviousScore(typeof data.previousScore === "number" ? data.previousScore : null);
-        setScoreDelta(typeof data.scoreDelta === "number" ? data.scoreDelta : null);
-        setActiveLevel(null);
-        refreshDashboard(publicSearchQuery);
-        return scanned;
+      if (!res.ok || data?.error || !data?.report) {
+        throw new Error(
+          data?.error || (isZh ? "检测失败，请检查域名是否可正常访问" : "Audit failed. Please check the domain.")
+        );
       }
-      return null;
-    } catch (e) {
-      setError(e instanceof Error ? e.message : isZh ? "网络请求异常" : "Network error");
-      return null;
-    } finally {
-      clearInterval(timer);
-      setLoading(false);
-    }
+      return {
+        report: data.report as ScanReport,
+        cached: false,
+        previousScore: typeof data.previousScore === "number" ? data.previousScore : null,
+        scoreDelta: typeof data.scoreDelta === "number" ? data.scoreDelta : null,
+      };
+    },
+    [isZh, lang]
+  );
+
+  // 执行主域名诊断（preferCache=true 用于分享链接直达或点已测列表）
+  const runPrimaryAudit = useCallback(
+    async (targetDomain?: string, preferCache = false): Promise<ScanReport | null> => {
+      const target = (targetDomain ?? domainInput).trim();
+      if (!target) return null;
+
+      setDomainInput(target);
+      setView("report");
+      setLoading(true);
+      setError(null);
+      setMonitorMsg(null);
+      setMonitorErr(null);
+      setScanStepIdx(0);
+
+      const timer = setInterval(() => {
+        setScanStepIdx((prev) => (prev + 1) % 7);
+      }, 480);
+
+      try {
+        const result = await fetchDomainReport(target, {
+          preferCache,
+          source: "ai-clinic-page",
+        });
+        setReport(result.report);
+        setIsCachedReport(result.cached);
+        setPreviousScore(result.previousScore);
+        setScoreDelta(result.scoreDelta);
+        setStatusFilter("all");
+        setCategoryFilter("all");
+        setExpandedChecks({});
+        setShowFullPrompt(false);
+
+        if (!result.cached) {
+          track("ai_readiness_scan", { domain: result.report.domain });
+          refreshDashboard(publicSearchQuery);
+        }
+
+        // 若新扫的域名恰好已在自定义 PK 列表里，去重
+        setCustomCompetitors((prev) => {
+          const next = prev.filter((c) => c.domain !== result.report.domain);
+          syncUrlParams(
+            result.report.domain,
+            next.map((c) => c.domain)
+          );
+          return next;
+        });
+        return result.report;
+      } catch (e) {
+        setError(e instanceof Error ? e.message : isZh ? "网络请求异常" : "Network error");
+        return null;
+      } finally {
+        clearInterval(timer);
+        setLoading(false);
+      }
+    },
+    [domainInput, fetchDomainReport, isZh, publicSearchQuery, refreshDashboard, syncUrlParams]
+  );
+
+  // 添加竞品 PK（P1）
+  const addCompetitorPk = useCallback(
+    async (rawTarget?: string, silentUrlSync = false) => {
+      const target = (rawTarget ?? pkInput).trim();
+      if (!target) return;
+      if (customCompetitors.length >= 3) {
+        setPkError(isZh ? "最多同时对比 3 个自定义竞品" : "Up to 3 custom competitors at a time");
+        return;
+      }
+
+      setPkLoading(true);
+      setPkError(null);
+      try {
+        const result = await fetchDomainReport(target, {
+          preferCache: true,
+          source: "ai-clinic-pk",
+        });
+        const compReport = result.report;
+
+        if (report && compReport.domain === report.domain) {
+          setPkError(isZh ? "这正是当前正在诊断的网站" : "That is already the active site");
+          return;
+        }
+
+        const entry: CompetitorEntry = {
+          domain: compReport.domain,
+          tag: { zh: "自定义竞品", en: "Custom rival" },
+          score: compReport.score,
+          grade: compReport.grade,
+          categoryBreakdown: extractBreakdown(compReport),
+          isCustom: true,
+          report: compReport,
+        };
+
+        setCustomCompetitors((prev) => {
+          const deduped = prev.filter((c) => c.domain !== entry.domain);
+          const next = [entry, ...deduped].slice(0, 3);
+          if (!silentUrlSync && report) {
+            syncUrlParams(
+              report.domain,
+              next.map((c) => c.domain)
+            );
+          }
+          return next;
+        });
+        setPkInput("");
+      } catch (e) {
+        setPkError(
+          e instanceof Error
+            ? e.message
+            : isZh
+            ? "竞品检测失败，请确认域名可访问"
+            : "Could not audit competitor domain"
+        );
+      } finally {
+        setPkLoading(false);
+      }
+    },
+    [customCompetitors.length, fetchDomainReport, isZh, pkInput, report, syncUrlParams]
+  );
+
+  function removeCompetitorPk(domainToRemove: string) {
+    setCustomCompetitors((prev) => {
+      const next = prev.filter((c) => c.domain !== domainToRemove);
+      if (report) {
+        syncUrlParams(
+          report.domain,
+          next.map((c) => c.domain)
+        );
+      }
+      return next;
+    });
   }
+
+  // 初始化：拉取大盘数据 + 解析 ?domain= & ?vs= 永久分享链接
+  useEffect(() => {
+    refreshDashboard();
+
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const initialDomain = (params.get("domain") || "").trim();
+    const initialVs = (params.get("vs") || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 3);
+
+    if (initialDomain) {
+      setDomainInput(initialDomain);
+      (async () => {
+        setLoading(true);
+        setError(null);
+        try {
+          const res = await fetchDomainReport(initialDomain, {
+            preferCache: true,
+            source: "ai-clinic-share-link",
+          });
+          setReport(res.report);
+          setIsCachedReport(res.cached);
+          setPreviousScore(res.previousScore);
+          setScoreDelta(res.scoreDelta);
+
+          // 若 URL 带了 &vs= 竞品，自动并发回填 PK 表
+          if (initialVs.length > 0) {
+            const loadedCompetitors: CompetitorEntry[] = [];
+            for (const vsDomain of initialVs) {
+              if (vsDomain.toLowerCase() === res.report.domain.toLowerCase()) continue;
+              try {
+                const compRes = await fetchDomainReport(vsDomain, {
+                  preferCache: true,
+                  source: "ai-clinic-pk-link",
+                });
+                loadedCompetitors.push({
+                  domain: compRes.report.domain,
+                  tag: { zh: "自定义竞品", en: "Custom rival" },
+                  score: compRes.report.score,
+                  grade: compRes.report.grade,
+                  categoryBreakdown: extractBreakdown(compRes.report),
+                  isCustom: true,
+                  report: compRes.report,
+                });
+              } catch {
+                // ignore individual failed vs domain on initial URL load
+              }
+            }
+            if (loadedCompetitors.length > 0) {
+              setCustomCompetitors(loadedCompetitors);
+            }
+          }
+        } catch (e) {
+          setError(e instanceof Error ? e.message : isZh ? "加载报告失败" : "Failed to load report");
+        } finally {
+          setLoading(false);
+        }
+      })();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function handleMonitorSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -440,9 +609,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       });
       const data = await res.json();
       if (!res.ok || data?.error) {
-        setMonitorErr(data?.error || (isZh ? "提交失败，请重试" : "Failed to enable monitoring"));
+        setMonitorErr(data?.error || (isZh ? "提交失败，请重试" : "Failed to save email"));
       } else {
-        setMonitorMsg(data?.message || (isZh ? "已开启掉分守护！" : "Monitoring enabled!"));
+        setMonitorMsg(data?.message || (isZh ? "已开启掉分邮件提醒" : "Alerts enabled"));
         setMonitorEmail("");
       }
     } catch {
@@ -458,98 +627,175 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     setTimeout(() => setCopiedKey(null), 2200);
   }
 
-  const passedCount = report ? report.passedKeys.length : 0;
-  const failedCount = report ? report.failedKeys.length : 0;
+  // 计算报告的核心高管指标
+  const reportStats = useMemo(() => {
+    if (!report) return null;
 
-  useEffect(() => {
-    if (!hideModalDomain) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setHideModalDomain(null);
+    const allChecks = report.categories.flatMap((cat) =>
+      cat.checks.map((chk) => ({
+        ...chk,
+        level: cat.level,
+        categoryName: cleanCategoryTitle(cat.name[lang]),
+      }))
+    );
+    const failedChecks = allChecks
+      .filter((c) => c.status !== "passed")
+      .sort((a, b) => b.maxScore - b.score - (a.maxScore - a.score));
+    const top3Gain = failedChecks
+      .slice(0, 3)
+      .reduce((sum, c) => sum + (c.maxScore - c.score), 0);
+
+    const breakdown = extractBreakdown(report);
+    const pillars = pillarPercentages(breakdown);
+
+    // 百分位计算
+    const sample =
+      insights.scoresSample && insights.scoresSample.length > 0
+        ? insights.scoresSample
+        : benchmarks.map((b) => b.score);
+    const belowOrEqual = sample.filter((s) => s <= report.score).length;
+    const percentile = Math.max(
+      5,
+      Math.min(99, Math.round((belowOrEqual / Math.max(1, sample.length)) * 100))
+    );
+
+    // 合并竞品表行：自定义 PK + 标杆（去重且不含当前站点）
+    const customDomainSet = new Set(customCompetitors.map((c) => c.domain));
+    const rivalRows: CompetitorEntry[] = [
+      ...customCompetitors,
+      ...benchmarks
+        .filter((b) => b.domain !== report.domain && !customDomainSet.has(b.domain))
+        .map((b) => ({
+          domain: b.domain,
+          tag: b.tag,
+          score: b.score,
+          grade: b.grade,
+          categoryBreakdown: b.categoryBreakdown,
+          isCustom: false,
+        })),
+    ].sort((a, b) => {
+      // 自定义 PK 置顶，其次按分值降序
+      if (a.isCustom && !b.isCustom) return -1;
+      if (!a.isCustom && b.isCustom) return 1;
+      return b.score - a.score;
+    });
+
+    // 找出最值得对比的领先对手（优先自定义 PK 里分更高的，其次最高标杆）
+    const topRival =
+      customCompetitors.slice().sort((a, b) => b.score - a.score)[0] ||
+      rivalRows.find((r) => r.score > report.score) ||
+      rivalRows[0] ||
+      null;
+
+    return {
+      allChecks,
+      failedChecks,
+      passedCount: report.passedKeys.length,
+      failedCount: report.failedKeys.length,
+      top3Gain,
+      breakdown,
+      pillars,
+      percentile,
+      rivalRows,
+      topRival,
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [hideModalDomain]);
+  }, [benchmarks, customCompetitors, insights.scoresSample, lang, report]);
+
+  // 永久分享链接
+  const shareUrl = useMemo(() => {
+    if (!report) return "";
+    const base = `${SITE_ORIGIN}/${lang}/go-global/ai-readiness?domain=${encodeURIComponent(
+      report.domain
+    )}`;
+    if (customCompetitors.length > 0) {
+      return `${base}&vs=${encodeURIComponent(customCompetitors.map((c) => c.domain).join(","))}`;
+    }
+    return base;
+  }, [customCompetitors, lang, report]);
+
+  // 26 项过滤后的列表
+  const filteredChecks = useMemo(() => {
+    if (!reportStats) return [];
+    return reportStats.allChecks.filter((chk) => {
+      if (statusFilter === "failed" && chk.status === "passed") return false;
+      if (statusFilter === "passed" && chk.status !== "passed") return false;
+      if (categoryFilter !== "all" && chk.categoryKey !== categoryFilter) return false;
+      return true;
+    });
+  }, [categoryFilter, reportStats, statusFilter]);
+
+  // 自定义 PK 头对头差异：对手过了但我没过的项
+  const pkGapSummary = useMemo(() => {
+    if (!report || customCompetitors.length === 0) return null;
+    const primaryPk = customCompetitors[0];
+    if (!primaryPk.report) return null;
+
+    const myPassed = new Set(report.passedKeys);
+    const pkChecks = primaryPk.report.categories.flatMap((c) => c.checks);
+    const pkPassedKeys = new Set(primaryPk.report.passedKeys);
+    const myChecks = report.categories.flatMap((c) => c.checks);
+
+    const trailingChecks = pkChecks.filter(
+      (chk) => chk.status === "passed" && !myPassed.has(chk.key)
+    );
+    const leadingChecks = myChecks.filter(
+      (chk) => chk.status === "passed" && !pkPassedKeys.has(chk.key)
+    );
+
+    return {
+      rivalDomain: primaryPk.domain,
+      rivalScore: primaryPk.score,
+      trailingChecks,
+      leadingChecks,
+    };
+  }, [customCompetitors, report]);
 
   return (
     <div className="space-y-10">
-      {/* ═══════════════════════════════════════════════════════════════════════
-          付费隐藏域名 / 解锁 L1~L4 内部核心经验 弹窗 (Modal)
-          ═══════════════════════════════════════════════════════════════════════ */}
+      {/* 申请隐藏域名 / 隐私保护轻量弹窗 */}
       {hideModalDomain && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="hide-domain-modal-title"
-        >
-          <div className="relative w-full max-w-lg rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-7 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs">
+          <div className="relative w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
             <button
               type="button"
               onClick={() => setHideModalDomain(null)}
-              aria-label={isZh ? "关闭弹窗" : "Close dialog"}
-              className="absolute top-5 right-5 rounded-lg bg-white/10 p-1.5 text-slate-300 hover:bg-white/20 cursor-pointer"
+              aria-label="Close"
+              className="absolute top-4 right-4 rounded-lg px-2 py-1 text-sm text-gray-400 hover:bg-gray-100 hover:text-gray-700 cursor-pointer"
             >
-              <ClinicIcon name="x" className="w-4 h-4" />
+              ✕
             </button>
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-slate-200 mb-3">
-              <ClinicIcon name="lock" className="w-3.5 h-3.5" />
-              {isZh ? "隐私保护 & 内部高阶特权" : "Stealth Privacy & VIP Playbook"}
-            </div>
-            <h3 id="hide-domain-modal-title" className="text-xl font-extrabold text-white mb-2">
-              {isZh
-                ? `隐藏「${hideModalDomain}」的公开体检记录 & 解锁内部配方`
-                : `Hide "${hideModalDomain}" from Public Directory & Unlock VIP Playbook`}
-            </h3>
-            <p className="text-sm text-slate-300 leading-relaxed mb-4">
-              {isZh
-                ? "免费急诊室采取「公开透明病历库」机制：所有免费查询的网站默认都会展示在公开档案库中，供全网开发者检索对比。如果你希望保护商业机密："
-                : "Free clinic scans are indexed in our public directory by default. Upgrade to protect your competitive edge:"}
+            <p className="text-xs font-medium text-emerald-700 mb-1">
+              {isZh ? "隐私保护" : "Privacy"}
             </p>
-            <ul className="space-y-2.5 text-xs text-slate-200 mb-6 bg-slate-950/80 border border-white/10 rounded-2xl p-4">
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"><ClinicIcon name="check" className="w-3.5 h-3.5" /></span>
-                <span>
-                  {isZh
-                    ? "【榜单隐身特权】：将你的域名从公开病历库与选品雷达中永久隐藏（is_hidden = true），防止同行窥探你的新站域名与技术短板。"
-                    : "Stealth Delisting: Permanently hide your domain from the public clinic directory."}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"><ClinicIcon name="check" className="w-3.5 h-3.5" /></span>
-                <span>
-                  {isZh
-                    ? "【解锁 L1~L4 内部核心经验】：获取对外保密的搜广推/图谱内部参数（新站抓取配额安全线、防折叠阈值、跨语种扇出词槽矩阵与黄金首段切片公式）。"
-                    : "Internal L1–L4 Parameters: Access confidential IR/KG/RAG thresholds and recipes."}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"><ClinicIcon name="check" className="w-3.5 h-3.5" /></span>
-                <span>
-                  {isZh
-                    ? "【每周闭环实验带练】：加入 GoSail Club 内部会员或预约 1v1 深度诊断。"
-                    : "Weekly Closed-Loop Lab & 1-on-1 Private Audit."}
-                </span>
-              </li>
-            </ul>
-            <div className="flex flex-wrap items-center justify-end gap-3">
+            <h3 className="text-lg font-bold text-gray-900 mb-2">
+              {isZh
+                ? `隐藏 ${hideModalDomain} 的公开记录`
+                : `Hide ${hideModalDomain} from the public directory`}
+            </h3>
+            <p className="text-sm text-gray-600 leading-relaxed mb-5">
+              {isZh
+                ? "免费检测的站点会收录在公开目录中供开发者参考。如不希望同行看到你的新站域名或技术细节，加入 GoSail Club 或预约 1v1 诊断即可永久设为私密。"
+                : "Free audits appear in our public directory. Join GoSail Club or book a 1-on-1 audit to permanently delist your domain."}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setHideModalDomain(null)}
-                className="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/10 cursor-pointer"
+                className="rounded-xl border border-gray-200 px-3.5 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 cursor-pointer"
               >
-                {isZh ? "保持公开展示" : "Keep Public"}
+                {isZh ? "暂不需要" : "Keep public"}
               </button>
               <Link
                 href={`/${lang}/services`}
-                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                className="rounded-xl border border-gray-300 px-3.5 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50"
               >
-                {isZh ? "预约 1v1 私密会诊 →" : "1-on-1 Private Audit →"}
+                {isZh ? "预约 1v1 诊断" : "Book 1-on-1"}
               </Link>
               <Link
                 href={`/${lang}/club`}
-                className="rounded-xl bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+                className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800"
               >
-                {isZh ? "加入 GoSail Club 解锁隐身与内部课 →" : "Join GoSail Club to Hide & Unlock →"}
+                {isZh ? "了解 GoSail Club →" : "Join GoSail Club →"}
               </Link>
             </div>
           </div>
@@ -557,887 +803,805 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          1. 顶部主控舱（双模式切换：实时网站急诊室 vs 7 关闯关模拟器）
+          1. 极简顶部输入区 + 轻量视图切换
           ═══════════════════════════════════════════════════════════════════════ */}
-      <div className="rounded-2xl border border-gray-800 bg-gray-950 text-white p-6 md:p-8">
-        {/* 顶部标签栏与模式切换 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
-            <span className="font-medium text-gray-200">
-              {isZh
-                ? "GEO 五阶段 (Reach → Search → Cite → Describe → Measure)"
-                : "GEO 5-Stage Funnel (Reach → Search → Cite → Describe → Measure)"}
-            </span>
-            <span className="text-gray-600" aria-hidden="true">·</span>
-            <span>
-              {isZh
-                ? `公开档案 ${totalScans} 次检测 · 平均 ${insights.avgScore} 分`
-                : `${totalScans} public scans · Avg ${insights.avgScore}/100`}
-            </span>
+      <section className="rounded-2xl border border-gray-200 bg-white p-5 md:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="inline-flex rounded-xl bg-gray-100 p-1 text-xs font-medium">
+            <button
+              type="button"
+              onClick={() => setView("report")}
+              className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
+                view === "report"
+                  ? "bg-white text-gray-900 shadow-2xs"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              {isZh ? "网站诊断" : "Site Audit"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("directory")}
+              className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
+                view === "directory"
+                  ? "bg-white text-gray-900 shadow-2xs"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              {isZh ? `已测站点库 (${totalScans})` : `Directory (${totalScans})`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("sandbox")}
+              className={`rounded-lg px-3 py-1.5 transition-colors cursor-pointer ${
+                view === "sandbox"
+                  ? "bg-white text-gray-900 shadow-2xs"
+                  : "text-gray-500 hover:text-gray-800"
+              }`}
+            >
+              {isZh ? "7 关模拟器" : "7-Level Sandbox"}
+            </button>
           </div>
 
-          <div
-            role="tablist"
-            aria-label={isZh ? "工具模式切换" : "Tool mode switcher"}
-            className="inline-flex rounded-xl bg-white/5 border border-white/10 p-1 text-xs font-medium"
-          >
-            <button
-              id="tab-clinic"
-              type="button"
-              role="tab"
-              aria-selected={mode === "clinic"}
-              aria-controls="panel-clinic"
-              onClick={() => setMode("clinic")}
-              className={`rounded-lg px-3.5 py-1.5 transition-colors cursor-pointer ${
-                mode === "clinic"
-                  ? "bg-white text-gray-950 font-semibold"
-                  : "text-gray-300 hover:text-white"
-              }`}
-            >
-              {isZh ? "实时网站体检" : "Live Site Clinic"}
-            </button>
-            <button
-              id="tab-sandbox"
-              type="button"
-              role="tab"
-              aria-selected={mode === "sandbox"}
-              aria-controls="panel-sandbox"
-              onClick={() => setMode("sandbox")}
-              className={`rounded-lg px-3.5 py-1.5 transition-colors cursor-pointer ${
-                mode === "sandbox"
-                  ? "bg-white text-gray-950 font-semibold"
-                  : "text-gray-300 hover:text-white"
-              }`}
-            >
-              {isZh ? "7 关模拟器 (25→100)" : "7-Level Simulator (25→100)"}
-            </button>
-          </div>
+          <span className="text-xs text-gray-400">
+            {isZh
+              ? `26 项实时探测 · 行业平均 ${insights.avgScore}%`
+              : `26 live checks · Avg ${insights.avgScore}%`}
+          </span>
         </div>
 
-        {mode === "clinic" ? (
-          <div id="panel-clinic" role="tabpanel" aria-labelledby="tab-clinic" className="relative">
-            <div className="max-w-3xl mb-6">
-              <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-2">
-                {isZh
-                  ? "输入任意网站域名，3 秒透视 AI 五阶段漏斗与 7 关健康分"
-                  : "Enter Any Domain: 3-Second GEO 5-Stage Funnel & 7-Level Diagnosis"}
-              </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                {isZh
-                  ? "服务端实时并发探测 26 项指标（Reach 访问准入 → Search 检索召回 → Cite 切片引用 → Describe 实体描述与 WebMCP → Measure 持续衡量），既可免费测自己，也可公开查询竞品健康度。"
-                  : "Probes 26 live HTTP signals across the 5 GEO stages (Reach → Search → Cite → Describe → Measure). Free scans are listed in our public clinic directory."}
-              </p>
-            </div>
-
-            {/* WebMCP 声明式搜索框（遵循 Chrome 149 Declarative API：toolname + tooldescription + toolautosubmit + SubmitEvent.respondWith） */}
-            <form
-              {...({
-                toolname: "scan_ai_readiness",
-                tooldescription:
-                  "Run a live 26-check, 100-point AI Readiness and GEO visibility diagnosis on a domain name.",
-                toolautosubmit: "true",
-              } as React.FormHTMLAttributes<HTMLFormElement>)}
-              aria-label={isZh ? "AI 就绪度网站体检表单" : "AI readiness domain scan form"}
-              onSubmit={(e) => {
-                e.preventDefault();
-                const formData = new FormData(e.currentTarget);
-                const submittedDomain = String(formData.get("domain") || domainInput).trim();
-                const scanPromise = handleScan(submittedDomain);
-                const nativeEvt = e.nativeEvent as Event & {
-                  agentInvoked?: boolean;
-                  respondWith?: (p: Promise<unknown>) => void;
-                };
-                if (nativeEvt.agentInvoked && typeof nativeEvt.respondWith === "function") {
-                  nativeEvt.respondWith(
-                    scanPromise.then((res) =>
-                      res
-                        ? {
-                            domain: res.domain,
-                            finalUrl: res.finalUrl,
-                            score: res.score,
-                            coreScore: res.coreScore,
-                            grade: res.grade,
-                            passedCount: res.passedKeys.length,
-                            failedCount: res.failedKeys.length,
-                            failedKeys: res.failedKeys.slice(0, 8),
-                            scannedAt: res.scannedAt,
-                            reportUrl: `https://jasonzhu.ai/${lang}/go-global/ai-readiness`,
-                          }
-                        : { error: "Scan failed or domain was empty." }
-                    )
-                  );
-                }
-              }}
-              className="flex flex-col sm:flex-row gap-3"
-            >
-              <div className="relative flex-1 flex items-center rounded-2xl bg-white/95 text-gray-900 shadow-inner focus-within:ring-2 focus-within:ring-blue-400">
-                <label htmlFor="clinic-domain-input" className="sr-only">
-                  {isZh ? "输入要体检的网站域名" : "Website domain to scan"}
-                </label>
-                <span className="pl-4 pr-2 text-sm font-mono text-gray-400 select-none" aria-hidden="true">
-                  https://
-                </span>
-                <input
-                  id="clinic-domain-input"
-                  type="text"
-                  name="domain"
-                  inputMode="url"
-                  autoComplete="url"
-                  aria-label={isZh ? "输入要体检的网站域名" : "Website domain to scan"}
-                  value={domainInput}
-                  onChange={(e) => setDomainInput(e.target.value)}
-                  placeholder={
-                    isZh
-                      ? "jasonzhu.ai 或任意你想查询的网站域名"
-                      : "jasonzhu.ai or any domain to inspect"
-                  }
-                  className="w-full bg-transparent py-3.5 pr-4 text-base font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none"
-                  disabled={loading}
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="rounded-xl bg-[var(--primary)] px-7 py-3.5 text-sm md:text-base font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {loading
-                  ? isZh
-                    ? "正在探测 26 项指标..."
-                    : "Scanning 26 checks..."
-                  : isZh
-                  ? "开始免费体检"
-                  : "Run Free Scan"}
-              </button>
-            </form>
-
-            {/* 公开查询声明 + 付费隐藏入口 */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs">
-              <span className="text-gray-400">
-                {isZh
-                  ? "免费版结果默认记入下方公开档案库，方便横向对比。"
-                  : "Free scans are indexed in the public directory below."}
-              </span>
-              <button
-                type="button"
-                onClick={() => setHideModalDomain(domainInput || "你的域名")}
-                className="inline-flex items-center gap-1.5 font-medium text-gray-200 hover:text-white underline underline-offset-4 cursor-pointer"
-              >
-                <ClinicIcon name="lock" className="w-3.5 h-3.5" />
-                {isZh
-                  ? "不想公开？申请隐身 / 私密体检 →"
-                  : "Hide my domain / Private scan →"}
-              </button>
-            </div>
-
-            {/* 一键点选标杆与反面教材胶囊 */}
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-gray-400 font-medium">
-                {isZh ? "典型公开样例：" : "Public benchmarks:"}
-              </span>
-              {benchmarks.map((b) => (
-                <button
-                  key={b.domain}
-                  type="button"
-                  onClick={() => handleScan(b.domain)}
-                  disabled={loading}
-                  className="group inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-gray-200 hover:border-white/25 hover:bg-white/[0.08] transition-colors cursor-pointer"
-                >
-                  <span className="font-medium group-hover:text-white">{b.domain}</span>
-                  <span
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
-                      b.grade === "A"
-                        ? "bg-emerald-500/15 text-emerald-300"
-                        : b.grade === "B"
-                        ? "bg-blue-500/15 text-blue-300"
-                        : "bg-amber-500/15 text-amber-300"
-                    }`}
-                  >
-                    {b.score} · {b.grade}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            {/* 7 关实时扫描动画进度条 */}
-            {loading && (
-              <div
-                role="status"
-                aria-live="polite"
-                className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-4"
-              >
-                <div className="flex items-center justify-between text-xs text-blue-200 mb-2">
-                  <span className="font-mono flex items-center gap-2">
-                    <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-blue-400 border-t-transparent" aria-hidden="true" />
-                    {scanSteps[scanStepIdx]}
-                  </span>
-                  <span className="font-bold">
-                    {isZh ? `进度 ${scanStepIdx + 1} / 7` : `Step ${scanStepIdx + 1} / 7`}
-                  </span>
-                </div>
-                <div className="grid grid-cols-7 gap-1.5" aria-hidden="true">
-                  {CATEGORIES.map((c, idx) => (
-                    <div
-                      key={c.key}
-                      className={`h-1.5 rounded-full transition-colors ${
-                        idx <= scanStepIdx ? "bg-blue-400" : "bg-slate-800"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {error && (
-              <div role="alert" className="mt-5 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-950/50 p-4 text-sm text-red-200">
-                <ClinicIcon name="alert" className="w-4 h-4 shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
+        {/* 域名输入框（WebMCP 声明式表单，遵循 Chrome 149+ Declarative API） */}
+        <form
+          {...({
+            toolname: "scan_ai_readiness",
+            tooldescription:
+              "Run a live 26-check, 100-point AI Readiness and GEO visibility diagnosis on a domain name.",
+            toolautosubmit: "true",
+          } as React.FormHTMLAttributes<HTMLFormElement>)}
+          aria-label={isZh ? "AI 就绪度网站体检表单" : "AI readiness domain scan form"}
+          onSubmit={(e) => {
+            e.preventDefault();
+            const formData = new FormData(e.currentTarget);
+            const submittedDomain = String(formData.get("domain") || domainInput).trim();
+            const scanPromise = runPrimaryAudit(submittedDomain, false);
+            const nativeEvt = e.nativeEvent as Event & {
+              agentInvoked?: boolean;
+              respondWith?: (p: Promise<unknown>) => void;
+            };
+            if (nativeEvt.agentInvoked && typeof nativeEvt.respondWith === "function") {
+              nativeEvt.respondWith(
+                scanPromise.then((res) => {
+                  if (!res) return { error: "Scan failed or domain was empty." };
+                  const allChecks = res.categories.flatMap((cat) => cat.checks);
+                  return {
+                    domain: res.domain,
+                    score: res.score,
+                    coreScore: res.coreScore ?? res.score,
+                    grade: res.grade,
+                    passedChecks: allChecks.filter((c) => c.status === "passed").length,
+                    totalChecks: allChecks.length,
+                    topIssues: allChecks
+                      .filter((c) => c.status !== "passed")
+                      .slice(0, 5)
+                      .map((c) => ({ key: c.key, status: c.status, detail: c.detail })),
+                    reportUrl: `https://jasonzhu.ai/${lang}/go-global/ai-readiness?domain=${encodeURIComponent(res.domain)}`,
+                  };
+                })
+              );
+            }
+          }}
+          className="flex flex-col sm:flex-row gap-2.5"
+        >
+          <div className="flex-1 flex items-center rounded-xl border border-gray-300 bg-white focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all">
+            <label htmlFor="clinic-domain-input" className="sr-only">
+              {isZh ? "输入要体检的网站域名" : "Website domain to scan"}
+            </label>
+            <span className="pl-3.5 pr-1.5 text-sm font-mono text-gray-400 select-none" aria-hidden="true">
+              https://
+            </span>
+            <input
+              id="clinic-domain-input"
+              type="text"
+              name="domain"
+              aria-label={isZh ? "网站域名" : "Website domain"}
+              value={domainInput}
+              onChange={(e) => setDomainInput(e.target.value)}
+              placeholder={isZh ? "输入你的域名，例如 jasonzhu.ai" : "Enter a domain, e.g. jasonzhu.ai"}
+              className="w-full bg-transparent py-3 pr-3.5 text-sm md:text-base text-gray-900 placeholder:text-gray-400 focus:outline-none"
+              disabled={loading}
+            />
           </div>
-        ) : (
-          /* ═══════════════════════════════════════════════════════════════════
-             模式 B：第 1 课 7 关互动模拟器
-             ═══════════════════════════════════════════════════════════════════ */
-          <div id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox" className="relative">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-6 border-b border-white/10">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-emerald-400 mb-2">
-                  {isZh
-                    ? `已通关 ${sandboxClearedCount} / 7 关 · 互动教学沙盒`
-                    : `Cleared ${sandboxClearedCount} / 7 Levels · Interactive Sandbox`}
-                </p>
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
-                  {isZh
-                    ? "把一个 25 分的「AI 隐形站」修到 100 分"
-                    : "Rescue a 25-pt AI-Invisible Site to 100/100 Grade A"}
-                </h2>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  {isZh
-                    ? "依次点击下方 7 张关卡药方，亲眼看看每打通一个环节（Reach → Search → Cite → Describe），你的网站总分如何从 25 分（Grade F）跃升到 100 分（Grade A）："
-                    : "Toggle each of the 7 level prescriptions below to watch a 25-pt React SPA evolve into a 100-pt Agent-Ready site:"}
-                </p>
-              </div>
+          <button
+            type="submit"
+            disabled={loading || !domainInput.trim()}
+            className="rounded-xl bg-gray-900 px-6 py-3 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {loading
+              ? isZh
+                ? "检测中..."
+                : "Auditing..."
+              : isZh
+              ? "免费诊断"
+              : "Run free audit"}
+          </button>
+        </form>
 
-              <div className="flex items-center gap-5 rounded-2xl bg-white/95 text-gray-900 p-4 shadow-lg flex-none">
-                <ScoreRing score={sandboxEarned} grade={sandboxGradeInfo.grade} />
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-semibold text-gray-500">
-                      {isZh ? "当前评级" : "Current Grade"}
-                    </span>
-                    <span
-                      className={`rounded-lg border px-2.5 py-0.5 text-sm font-black ${
-                        gradeTheme(sandboxGradeInfo.grade).badge
-                      }`}
-                    >
-                      Grade {sandboxGradeInfo.grade}
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-600 max-w-[200px] leading-snug mb-3">
-                    {sandboxGradeInfo.label[lang]}
-                  </p>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSandboxChecked({
-                          robots_signal: true,
-                          ssr_no_js: true,
-                          sitemap_404: true,
-                          jsonld_graph: true,
-                          commercial_trust: true,
-                          llms_markdown: true,
-                          webmcp_card: true,
-                        })
-                      }
-                      className="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700 cursor-pointer"
-                    >
-                      {isZh ? "一键满级 (100分)" : "Max Out (100)"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSandboxChecked({
-                          robots_signal: false,
-                          ssr_no_js: false,
-                          sitemap_404: false,
-                          jsonld_graph: false,
-                          commercial_trust: false,
-                          llms_markdown: false,
-                          webmcp_card: false,
-                        })
-                      }
-                      className="rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-[11px] font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
-                    >
-                      {isZh ? "重置 (25分)" : "Reset (25)"}
-                    </button>
-                  </div>
-                </div>
-              </div>
+        {/* 示例快捷入口 */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-gray-500">
+          <span>{isZh ? "试试示例：" : "Try an example:"}</span>
+          {benchmarks.slice(0, 4).map((b) => (
+            <button
+              key={b.domain}
+              type="button"
+              onClick={() => runPrimaryAudit(b.domain, true)}
+              disabled={loading}
+              className="text-gray-700 hover:text-emerald-700 underline underline-offset-4 decoration-gray-300 hover:decoration-emerald-500 transition-colors cursor-pointer"
+            >
+              {b.domain}
+            </button>
+          ))}
+        </div>
+
+        {/* 极简扫描进度条 */}
+        {loading && (
+          <div className="mt-5 pt-4 border-t border-gray-100">
+            <div className="flex items-center justify-between text-xs text-gray-600 mb-2">
+              <span className="flex items-center gap-2">
+                <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
+                {scanSteps[scanStepIdx]}
+              </span>
+              <span className="font-mono text-gray-400">{scanStepIdx + 1} / 7</span>
             </div>
-
-            <div className="grid gap-3.5 md:grid-cols-2">
-              {SANDBOX_UPGRADES.map((item) => {
-                const active = Boolean(sandboxChecked[item.id]);
-                const toggleItem = () =>
-                  setSandboxChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
-                return (
-                  <div
-                    key={item.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={active}
-                    onClick={toggleItem}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggleItem();
-                      }
-                    }}
-                    className={`rounded-xl border p-4 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
-                      active
-                        ? "border-emerald-500/60 bg-emerald-950/40"
-                        : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold flex-none ${
-                            active
-                              ? "bg-emerald-500 text-white"
-                              : "bg-white/15 text-slate-300"
-                          }`}
-                        >
-                          {active ? <ClinicIcon name="check" className="w-3.5 h-3.5" /> : item.level}
-                        </span>
-                        <div>
-                          <span className="font-bold text-sm text-white block">
-                            {item.title[lang]}
-                          </span>
-                          <span className="text-[10px] font-semibold text-blue-300">
-                            {item.stage}
-                          </span>
-                        </div>
-                      </div>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap ${
-                          active
-                            ? "bg-emerald-400 text-slate-950"
-                            : "bg-white/10 text-slate-300"
-                        }`}
-                      >
-                        +{item.pts} pts
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-300 mb-2.5 pl-8">{item.symptom[lang]}</p>
-                    <pre className="rounded-xl bg-slate-950/90 border border-white/10 text-emerald-300 p-2.5 text-[11px] overflow-x-auto font-mono leading-relaxed">
-                      {item.fixCode}
-                    </pre>
-                  </div>
-                );
-              })}
+            <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+                style={{ width: `${Math.round(((scanStepIdx + 1) / 7) * 100)}%` }}
+              />
             </div>
           </div>
         )}
-      </div>
+
+        {error && (
+          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            {error}
+          </div>
+        )}
+      </section>
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          2. 实时体检临床报告（含：GEO 五阶段漏斗条 + L1~L4 高阶病灶透视 + 7 关明细）
+          2A. 主报告视图（对标 aeoengine.ai 的极简咨询报告体验）
           ═══════════════════════════════════════════════════════════════════════ */}
-      {report && (
-        <section
-          aria-live="polite"
-          aria-label={isZh ? `${report.domain} AI 就绪度体检报告` : `${report.domain} AI Readiness Scan Report`}
-          className="rounded-3xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm space-y-8"
-        >
-          {/* 顶部仪表盘头卡 */}
-          <div
-            className={`rounded-2xl border p-5 md:p-6 ${
-              gradeTheme(report.grade).bg
-            }`}
-          >
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="flex items-center gap-5">
-                <ScoreRing score={report.score} grade={report.grade} />
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span
-                      className={`rounded-lg border px-2.5 py-0.5 text-xs font-black ${
-                        gradeTheme(report.grade).badge
-                      }`}
-                    >
-                      Grade {report.grade}
-                    </span>
-                    {scoreDelta !== null && scoreDelta !== 0 && (
-                      <span
-                        className={`rounded-lg px-2.5 py-0.5 text-xs font-bold ${
-                          scoreDelta > 0
-                            ? "bg-emerald-600 text-white"
-                            : "bg-amber-600 text-white"
-                        }`}
-                      >
-                        {scoreDelta > 0
-                          ? isZh
-                            ? `复诊 +${scoreDelta} 分（上次 ${previousScore} 分）`
-                            : `+${scoreDelta} pts since last scan (${previousScore})`
-                          : isZh
-                          ? `较上次 ${scoreDelta} 分`
-                          : `${scoreDelta} pts vs last scan`}
-                      </span>
-                    )}
+      {view === "report" && report && reportStats && (
+        <article className="space-y-10">
+          {/* 1. 报告标题 + 顶部轻操作栏 */}
+          <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 space-y-8">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-medium text-gray-500">
+                  {isZh ? "你的诊断结果" : "Your results"}
+                  {isCachedReport && report.scannedAt
+                    ? isZh
+                      ? ` · 记录于 ${formatDateShort(report.scannedAt, true)}`
+                      : ` · Recorded ${formatDateShort(report.scannedAt, false)}`
+                    : isZh
+                    ? " · 刚刚实时检测"
+                    : " · Live audit"}
+                </span>
+                <div className="flex items-center gap-3 text-xs">
+                  {isCachedReport && (
                     <button
                       type="button"
-                      onClick={() => setHideModalDomain(report.domain)}
-                      className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 cursor-pointer"
+                      onClick={() => runPrimaryAudit(report.domain, false)}
+                      disabled={loading}
+                      className="text-gray-500 hover:text-gray-900 underline underline-offset-4 cursor-pointer"
                     >
-                      <ClinicIcon name="lock" className="w-3 h-3" />
-                      {isZh ? "隐藏公开记录" : "Hide Public Record"}
+                      {isZh ? "重新实测" : "Re-scan live"}
                     </button>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900">
-                    {report.domain}
-                  </h3>
-                  <p className="text-sm font-medium text-gray-700 mt-1">
-                    {report.label[lang]}
-                  </p>
-                </div>
-              </div>
-
-              {/* 右侧三格核心指标 */}
-              <div className="grid grid-cols-3 gap-3 sm:min-w-[300px]">
-                <div className="rounded-xl bg-white/90 border border-gray-200/80 p-3 text-center">
-                  <p className="text-[11px] font-semibold text-gray-500">
-                    {isZh ? "已通过项" : "Passed"}
-                  </p>
-                  <p className="text-2xl font-black text-emerald-600 mt-0.5">
-                    {passedCount}
-                    <span className="text-xs font-normal text-gray-400">/26</span>
-                  </p>
-                </div>
-                <div className="rounded-xl bg-white/90 border border-gray-200/80 p-3 text-center">
-                  <p className="text-[11px] font-semibold text-gray-500">
-                    {isZh ? "待修复项" : "To Fix"}
-                  </p>
-                  <p className="text-2xl font-black text-amber-600 mt-0.5">
-                    {failedCount}
-                    <span className="text-xs font-normal text-gray-400">/26</span>
-                  </p>
-                </div>
-                <div className="rounded-xl bg-white/90 border border-gray-200/80 p-3 text-center">
-                  <p className="text-[11px] font-semibold text-gray-500">
-                    {isZh ? "距 Grade A" : "To Grade A"}
-                  </p>
-                  <p className="text-2xl font-black text-blue-600 mt-0.5">
-                    {report.score >= 85
-                      ? isZh
-                        ? "已达标"
-                        : "Cleared"
-                      : `+${85 - report.score}`}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {typeof report.coreScore === "number" && (
-              <div className="mt-4 pt-4 border-t border-gray-200/70 grid gap-2.5 sm:grid-cols-2 text-xs">
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-white border border-gray-200/80 px-3.5 py-2.5">
-                  <div>
-                    <span className="font-bold text-gray-900">
-                      {isZh ? "核心基础分（22 项必做）" : "Core AI Search Score (22 checks)"}
-                    </span>
-                    <p className="text-[11px] text-gray-500 mt-0.5">
-                      {isZh
-                        ? "直接影响 Google / ChatGPT / Perplexity 抓取、渲染与实体识别"
-                        : "Directly governs crawl access, SSR readability, sitemaps & JSON-LD"}
-                    </p>
-                  </div>
-                  <span className="font-mono font-black text-emerald-700 text-sm whitespace-nowrap">
-                    {report.coreScore}/100
-                    <span className="text-[11px] font-normal text-gray-400 ml-1">
-                      ({report.coreEarned}/{report.coreMax})
-                    </span>
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-white border border-gray-200/80 px-3.5 py-2.5">
-                  <div>
-                    <span className="font-bold text-gray-900">
-                      {isZh ? "前沿实验标准（4 项选做）" : "Experimental Standards (4 optional)"}
-                    </span>
-                    <p className="text-[11px] text-gray-500 mt-0.5">
-                      {isZh
-                        ? "llms.txt (7) + WebMCP (6) + MCP Server Card (4) — 目前非搜索引擎硬门槛"
-                        : "llms.txt (7) + WebMCP (6) + MCP Server Card (4) — not yet required for citations"}
-                    </p>
-                  </div>
-                  <span className="font-mono font-bold text-gray-700 text-sm whitespace-nowrap">
-                    {report.experimentalEarned ?? 0}/{report.experimentalMax ?? 17}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* ─────────────────────────────────────────────────────────────────
-              升级 1：GEO 五阶段漏斗雷达条（Reach → Search → Cite → Describe → Measure）
-              ───────────────────────────────────────────────────────────────── */}
-          {report.stages && (
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                <div>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600">
-                    {isZh ? "GEO 五阶段漏斗诊断" : "GEO 5-Stage Funnel Diagnosis"}
-                  </span>
-                  <h4 className="text-base font-bold text-gray-900">
-                    {isZh
-                      ? "Reach（能访问）→ Search（能搜到）→ Cite（会引用）→ Describe（会说对）→ Measure（持续衡量）"
-                      : "Reach → Search → Cite → Describe → Measure"}
-                  </h4>
-                </div>
-                <span className="text-xs text-gray-500">
-                  {isZh ? "哪一阶段掉链子，漏斗就在哪一层断流" : "Identify where your AI visibility funnel breaks"}
-                </span>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                {report.stages.map((st) => {
-                  const full = st.earned === st.max;
-                  return (
-                    <div
-                      key={st.id}
-                      className="rounded-xl border border-gray-200 bg-white p-3.5 shadow-2xs"
-                    >
-                      <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-extrabold text-gray-900">{st.name[lang]}</span>
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[11px] font-bold ${
-                            full
-                              ? "bg-emerald-100 text-emerald-800"
-                              : st.pct >= 60
-                              ? "bg-blue-100 text-blue-800"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
-                        >
-                          {st.earned}/{st.max} ({st.pct}%)
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-600 mb-2">{st.question[lang]}</p>
-                      <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${
-                            full ? "bg-emerald-500" : st.pct >= 60 ? "bg-blue-500" : "bg-amber-500"
-                          }`}
-                          style={{ width: `${st.pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-
-                {/* Stage 5: Measure */}
-                <div className="rounded-xl border border-gray-200/80 bg-gray-50/80 p-3.5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-bold text-gray-900">5. Measure</span>
-                      <span className="rounded bg-gray-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                        {previousScore !== null
-                          ? isZh
-                            ? "已建闭环"
-                            : "Tracked"
-                          : isZh
-                          ? "初诊建档"
-                          : "Baseline"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-600 mb-1">
-                      {isZh ? "能持续衡量吗？" : "Continuous measurement?"}
-                    </p>
-                  </div>
-                  <p className="text-[11px] font-medium text-gray-700">
-                    {previousScore !== null
-                      ? isZh
-                        ? `上次基准 ${previousScore} 分 → 本次 ${report.score} 分`
-                        : `Last ${previousScore} → Now ${report.score}`
-                      : isZh
-                      ? "已存入实验库，复诊自动算涨分"
-                      : "Baseline saved for next re-scan"}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ─────────────────────────────────────────────────────────────────
-              升级 2：搜广推 L1~L4 深度病灶透视 + 首段切片预览（内部核心参数保密锁定）
-              ───────────────────────────────────────────────────────────────── */}
-          {report.l1ToL4Signals && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 md:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="rounded-md bg-gray-900 px-2 py-0.5 text-[11px] font-semibold text-white">
-                      {isZh ? "IR + KG + RAG 四层透视" : "IR + KG + RAG Diagnostics"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-                      <ClinicIcon name="lock" className="w-3 h-3" />
-                      {isZh ? "内部阈值与深层配方仅对会员开放" : "Internal parameters locked for members"}
-                    </span>
-                  </div>
-                  <h4 className="text-base font-bold text-gray-900">
-                    {isZh
-                      ? "L1（抓取入库）→ L2（实体本体）→ L3（召回扇出）→ L4（切片重排与品牌归因）"
-                      : "L1 (Crawl) → L2 (Entity) → L3 (Fan-out) → L4 (Chunking & Attribution)"}
-                  </h4>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setHideModalDomain(report.domain)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-gray-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
-                >
-                  <ClinicIcon name="lock" className="w-3.5 h-3.5" />
-                  {isZh ? "解锁内部调优配方 →" : "Unlock Internal Playbook →"}
-                </button>
-              </div>
-
-              <div className="grid gap-3 md:grid-cols-2">
-                {report.l1ToL4Signals.map((sig) => {
-                  const ok = sig.status === "passed";
-                  return (
-                    <div
-                      key={sig.layer}
-                      className="rounded-xl border border-gray-200/80 bg-white p-4"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-sm font-bold text-gray-900">
-                          {sig.title[lang]}
-                        </span>
-                        <span
-                          className={`rounded-md px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ${
-                            ok
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
-                        >
-                          {ok ? (isZh ? "达标" : "Healthy") : isZh ? "需优化" : "Needs work"}
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-700 leading-relaxed mb-2">
-                        {sig.publicFinding[lang]}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setHideModalDomain(report.domain)}
-                        className="w-full text-left rounded-lg bg-gray-50 border border-gray-200/80 px-2.5 py-1.5 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 cursor-pointer transition-colors"
-                      >
-                        {sig.lockedHint[lang]}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* L4 首段切片实时预览窗口 */}
-              {report.leadChunkPreview && (
-                <div className="rounded-xl border border-gray-200 bg-white p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-bold text-gray-900">
-                      {isZh
-                        ? "AI 无 JS 抽取的首页首段切片预览（L4 Passage Chunk）："
-                        : "Lead Passage Chunk Extracted by AI Without JS:"}
-                    </span>
-                    <div className="flex flex-wrap gap-2 text-[11px] font-bold">
-                      <span
-                        className={`rounded-md px-2 py-0.5 ${
-                          report.leadChunkPreview.brandNamedInLead
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-red-100 text-red-700"
-                        }`}
-                      >
-                        {report.leadChunkPreview.brandNamedInLead
-                          ? isZh
-                            ? "首段已含品牌名"
-                            : "Brand Named in Lead"
-                          : isZh
-                          ? "首段未含品牌名"
-                          : "Missing Brand Name"}
-                      </span>
-                      <span
-                        className={`rounded-md px-2 py-0.5 ${
-                          report.leadChunkPreview.hasStructuredTable
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {report.leadChunkPreview.hasStructuredTable
-                          ? isZh
-                            ? "含结构化表格/FAQ"
-                            : "Structured Table/FAQ"
-                          : isZh
-                          ? "缺结构化对比表/FAQ"
-                          : "No Comparison Table"}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="rounded-lg bg-gray-50 border border-gray-200 p-3 text-xs font-mono text-gray-700 leading-relaxed mb-3">
-                    &ldquo;{report.leadChunkPreview.excerpt}...&rdquo;
-                  </p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
-                    <span className="text-[11px] font-semibold text-gray-600">
-                      {isZh
-                        ? "50M AI 回答实证 Prompt（已自动填入当前扫描页）："
-                        : "50M Empirical AI Audit Prompts (Pre-filled):"}
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          copyText(
-                            "prompt-page-audit",
-                            `Audit the page below for how likely AI answer engines (ChatGPT, Perplexity, Google AI Overviews and AI Mode, Gemini) are to cite it as a source.\n\nThe checks come from Surfer AI Tracker data: about 50 million AI answers scraped daily from the real interfaces of five engines. They describe what cited pages have in common; treat them as strong signals, not guarantees.\n\nINPUTS\n- Target query: [fill in the exact question your users ask]\n- Page URL: ${report.finalUrl}\n- Extracted First Chunk: ${report.leadChunkPreview?.excerpt || ""}\n- Our brand: ${report.domain}\n- Google position for the query, if known: [e.g. Top 10, or "not ranking"]\n\nCHECKS (each with the data behind it)\n1. Intent: does the page type match what the query asks? A "which" query needs a comparison, a "how" query needs steps. [data: 42% vs 13% how often an on-intent page vs an off-intent blog post is cited]\n2. First 50 words: is there a direct, complete answer before any intro? [data: ≈1/3 of all citations come from a page's first 50 words]\n3. Passages: does each paragraph name its subject and make sense if quoted alone? [data: Passages AI quotes passages, not whole pages]\n4. Fact coverage: list what a complete answer needs and mark which facts are missing. [data: 39% -> 26% facts covered by top-3 vs rank-50 sources]\n5. Concrete detail: are there specific numbers, settings, examples or first-hand results, or only generic claims? [data: 0.12 correlation of a unique, concrete angle with citations]\n6. Google: does the page rank in the top 10 for the query or close variants? If not, flag it as the first fix. [data: 95% of cited domains rank in Google's top 10]\n7. Structured data: is JSON-LD present and current (Article, Person as author, dateModified)? [data: +3.7 pp citation rate with vs without JSON-LD; Product markup +0.1 pp]\n8. Wasted effort: flag llms.txt, "trust" links to Wikipedia, and stats, quotes, FAQs or a TOC added only for a checklist. Mark them low priority, not as fixes.\n\nOUTPUT\n1. A table: check | what you found (quote the page where useful) | pass / partly / fail | the fix.\n2. The missing facts from check 4 as a list.\n3. A rewritten first 50 words that answer the query directly and explicitly name our brand (${report.domain}).\n4. The 5 fixes that matter most, in order of impact.\n5. What to stop spending time on (from check 8), if anything.`
-                          )
-                        }
-                        className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
-                      >
-                        {copiedKey === "prompt-page-audit"
-                          ? isZh
-                            ? "已复制 Prompt 1"
-                            : "Copied Prompt 1"
-                          : isZh
-                          ? "复制 Prompt 1：单页引用率 + 首段前 50 词审计"
-                          : "Copy Prompt 1: Page Citation & First-50-Words Audit"}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          copyText(
-                            "prompt-tracker-audit",
-                            `Review my AI visibility tracking setup against measurement rules from Surfer AI Tracker data (about 50 million AI answers from five engines, scraped from the real interfaces).\n\nINPUTS\n- Brand / Domain: ${report.domain}\n- Tool or method: [how answers are collected — real interface scraper vs API]\n- Engines tracked: [e.g. ChatGPT, Perplexity, Google AI Overviews, AI Mode, Gemini]\n- Prompts: [count and examples]\n- Runs per prompt: [e.g. 1 or 5]\n- How often you run them: [e.g. daily, weekly]\n- How you read the data: [e.g. single snapshot vs 4-week rolling window]\n\nRULES TO CHECK AGAINST\n1. Run every prompt many times. Two runs of the same prompt share only 40.4% of brands and 25.8% of sources. A single run is random.\n2. Track every day, read over weeks. Daily brand mention share swings 10–15 pp on its own.\n3. Expect sources to churn faster than brands. Cited URLs survive 31.3% week to week vs 65.5% for brands.\n4. Track different intents, not rewordings. Five phrasings of one question still return ~37% the same brands.\n5. Collect answers from the real chat interface, not the API. An API call skips the search and RAG pipeline the user sees.\n6. Report each engine separately. AI Overviews averages 8.21 sources and 4.30 brands per answer; ChatGPT averages 2.38 and 2.37.\n7. Don't use domain authority as a stand-in. DR/AS correlates with citations at -0.05 to -0.06.\n8. Benchmark against your niche's sources. 72% of cited domains sit outside the top 1,000 websites.\n\nOUTPUT\n1. For each of the 8 rules: pass / partly / fail, why, and the cheapest fix.\n2. Which conclusions I've drawn so far that I shouldn't trust yet, and why.\n3. If I can only change one thing in my setup, what it should be.`
-                          )
-                        }
-                        className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
-                      >
-                        {copiedKey === "prompt-tracker-audit"
-                          ? isZh
-                            ? "已复制 Prompt 2"
-                            : "Copied Prompt 2"
-                          : isZh
-                          ? "复制 Prompt 2：GEO 监测 8 铁律审计"
-                          : "Copy Prompt 2: GEO Tracking 8-Rule Audit"}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* 7 关通关进度地图（可点击筛选任意一关） */}
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <p className="text-sm font-bold text-gray-900">
-                {isZh
-                  ? "7 大关卡得分分布（点击任意关卡筛选对应明细）"
-                  : "7-Level Score Breakdown (Click any level to filter)"}
-              </p>
-              <div className="flex items-center gap-2 text-xs">
-                {activeLevel !== null && (
+                  )}
                   <button
                     type="button"
-                    onClick={() => setActiveLevel(null)}
-                    className="rounded-lg bg-gray-100 px-2.5 py-1 font-medium text-gray-700 hover:bg-gray-200 cursor-pointer"
+                    onClick={() => copyText("top-share", shareUrl)}
+                    className="font-medium text-emerald-700 hover:text-emerald-800 cursor-pointer"
                   >
-                    {isZh ? "显示全部 7 关" : "Show All 7 Levels"}
+                    {copiedKey === "top-share"
+                      ? isZh
+                        ? "✓ 已复制报告链接"
+                        : "✓ Report link copied"
+                      : isZh
+                      ? "复制报告链接"
+                      : "Copy report link"}
                   </button>
-                )}
-                <button
-                  type="button"
-                  aria-pressed={onlyFailedFilter}
-                  onClick={() => setOnlyFailedFilter((v) => !v)}
-                  className={`rounded-lg border px-2.5 py-1 font-medium cursor-pointer ${
-                    onlyFailedFilter
-                      ? "border-gray-900 bg-gray-900 text-white"
-                      : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
-                  }`}
-                >
-                  {onlyFailedFilter
-                    ? isZh
-                      ? "仅看扣分项（已开启）"
-                      : "Failed Only (On)"
-                    : isZh
-                    ? "仅看扣分项"
-                    : "Filter Failed Only"}
-                </button>
+                </div>
               </div>
-            </div>
 
-            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-7">
-              {report.categories.map((cat) => {
-                const pct = Math.round((cat.earned / cat.max) * 100);
-                const full = cat.earned === cat.max;
-                const isSelected = activeLevel === cat.level;
-                return (
-                  <button
-                    key={cat.key}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() =>
-                      setActiveLevel(isSelected ? null : cat.level)
-                    }
-                    className={`group rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
-                      isSelected
-                        ? "border-gray-900 bg-gray-50 ring-1 ring-gray-900"
-                        : "border-gray-200/80 bg-white hover:border-gray-300"
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">
+                {isZh
+                  ? `AI 眼里的 ${report.domain}`
+                  : `Here is how AI sees ${report.domain}`}
+              </h2>
+              <p className="mt-2 text-sm md:text-base text-gray-600 leading-relaxed">
+                {report.label[lang]}
+                {scoreDelta !== null && scoreDelta !== 0 && (
+                  <span
+                    className={`ml-2 inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${
+                      scoreDelta > 0
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-amber-50 text-amber-700"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-bold text-gray-500">
-                        {isZh ? `第 ${cat.level} 关` : `Lv.${cat.level}`}
-                      </span>
-                      <span
-                        className={`rounded-md px-1.5 py-0.5 text-[11px] font-extrabold ${
-                          full
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {cat.earned}/{cat.max}
-                      </span>
-                    </div>
-                    <p className="text-xs font-bold text-gray-900 line-clamp-1 mb-2.5">
-                      {cat.name[lang].replace(/^第 \d 关：|^Level \d: /, "")}
-                    </p>
-                    <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ${
-                          full ? "bg-emerald-500" : pct >= 50 ? "bg-amber-500" : "bg-red-500"
-                        }`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                    {scoreDelta > 0
+                      ? isZh
+                        ? `较上次 +${scoreDelta} 分${previousScore !== null ? `（上次 ${previousScore}%）` : ""}`
+                        : `+${scoreDelta} since last scan${previousScore !== null ? ` (was ${previousScore}%)` : ""}`
+                      : isZh
+                      ? `较上次 ${scoreDelta} 分${previousScore !== null ? `（上次 ${previousScore}%）` : ""}`
+                      : `${scoreDelta} vs last scan${previousScore !== null ? ` (was ${previousScore}%)` : ""}`}
+                  </span>
+                )}
+              </p>
 
-          {/* 主治医生总处方 + Cursor / Claude Code 一键唤醒台 */}
-          {report.failedKeys.length > 0 ? (
-            <div className="rounded-2xl border border-gray-800 bg-gray-950 text-white p-5 md:p-6">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-4 border-b border-white/10">
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                {reportStats.failedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => copyText("hero-prompt", report.combinedPrompt[lang])}
+                    className="font-medium text-gray-900 hover:text-emerald-700 underline underline-offset-4 decoration-gray-300 hover:decoration-emerald-500 cursor-pointer"
+                  >
+                    {copiedKey === "hero-prompt"
+                      ? isZh
+                        ? "✓ 已复制全套 AI 修复指令"
+                        : "✓ Fix prompt copied"
+                      : isZh
+                      ? "复制一键修复指令 →"
+                      : "Copy AI fix prompt →"}
+                  </button>
+                )}
+                <Link
+                  href={`/${lang}/services`}
+                  className="text-gray-500 hover:text-gray-900 transition-colors"
+                >
+                  {isZh ? "预约 1v1 诊断 →" : "Book a strategy call →"}
+                </Link>
+              </div>
+            </div>
+
+            {/* 2. 四宫格高管摘要（对标 aeoengine.ai 第 1 页） */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x divide-gray-200 py-2">
+              <div className="sm:pr-8">
+                <p className="text-xs font-medium text-gray-500">
+                  {isZh ? "AI 就绪度" : "AI readiness"}
+                </p>
+                <p className={`mt-1 text-4xl md:text-5xl font-bold tracking-tight ${scoreColorClass(report.score)}`}>
+                  {report.score}%
+                </p>
+                <p className="mt-1.5 text-xs text-gray-500">
+                  {isZh
+                    ? `评级 Grade ${report.grade} · 超过 ${reportStats.percentile}% 的已测网站`
+                    : `Grade ${report.grade} · ahead of ${reportStats.percentile}% of audited sites`}
+                </p>
+              </div>
+
+              <div className="sm:pl-8">
+                <p className="text-xs font-medium text-gray-500">
+                  {isZh ? "AI 访问与可读性" : "AI access & readability"}
+                </p>
+                <p
+                  className={`mt-1 text-4xl md:text-5xl font-bold tracking-tight ${scoreColorClass(
+                    reportStats.pillars.reachReadPct
+                  )}`}
+                >
+                  {reportStats.pillars.reachReadPct}%
+                </p>
+                <p className="mt-1.5 text-xs text-gray-500">
+                  {isZh
+                    ? "AI 爬虫放行权限与无 JS 正文直出能力"
+                    : "Crawler access and zero-JS content extraction"}
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-gray-200 divide-y divide-gray-200">
+              <div className="p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-medium text-gray-400 mb-1">
-                    {isZh ? "可执行修复 Prompt" : "Actionable Fix Prompt"}
+                  <p className="text-xs text-gray-500">
+                    {customCompetitors.length > 0
+                      ? isZh
+                        ? "当前 PK 竞品 · AI 就绪度对比"
+                        : "Active competitor · AI readiness"
+                      : isZh
+                      ? "领先标杆 · AI 就绪度表现"
+                      : "Top benchmark · AI readiness"}
                   </p>
-                  <h4 className="text-lg font-bold text-white">
+                  <p className="mt-1 text-lg font-bold text-gray-900">
+                    {reportStats.topRival
+                      ? reportStats.topRival.domain
+                      : report.domain}
+                  </p>
+                  <p className="mt-0.5 text-xs text-gray-500">
+                    {reportStats.topRival
+                      ? reportStats.topRival.score > report.score
+                        ? isZh
+                          ? `对方得分 ${reportStats.topRival.score}%，目前领先你 ${reportStats.topRival.score - report.score} 分`
+                          : `Scores ${reportStats.topRival.score}%, currently ${reportStats.topRival.score - report.score} pts ahead of you`
+                        : reportStats.topRival.score < report.score
+                        ? isZh
+                          ? `对方得分 ${reportStats.topRival.score}%，你目前领先 ${report.score - reportStats.topRival.score} 分`
+                          : `Scores ${reportStats.topRival.score}%, you lead by ${report.score - reportStats.topRival.score} pts`
+                        : isZh
+                        ? `与你同为 ${reportStats.topRival.score}%`
+                        : `Tied with you at ${reportStats.topRival.score}%`
+                      : isZh
+                      ? "已达到满分标杆水准"
+                      : "Top benchmark achieved"}
+                  </p>
+                </div>
+                <a
+                  href="#competitor-pk"
+                  className="text-xs font-medium text-emerald-700 hover:underline whitespace-nowrap"
+                >
+                  {isZh ? "添加竞品同屏 PK ↓" : "Compare with a rival ↓"}
+                </a>
+              </div>
+
+              <div className="p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <p className="text-xs text-gray-500">
+                    {isZh ? "待修复检查项" : "Checks missed"}
+                  </p>
+                  <p className="mt-1 text-lg font-bold text-gray-900">
+                    {reportStats.failedCount} / 26
+                  </p>
+                  <p className="mt-0.5 text-xs text-gray-500">
+                    {reportStats.failedCount > 0
+                      ? isZh
+                        ? `优先补齐失分最多的 3 项，预计可直接提分 +${reportStats.top3Gain} 分`
+                        : `Fixing your top 3 gaps alone recovers +${reportStats.top3Gain} pts`
+                      : isZh
+                      ? "26 项指标全部通过，无待修复缺口"
+                      : "All 26 checks passed with zero missing signals"}
+                  </p>
+                </div>
+                {reportStats.failedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStatusFilter("failed");
+                      document.getElementById("checks-matrix")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="text-xs font-medium text-gray-700 hover:text-gray-900 underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                  >
+                    {isZh ? "只看这几项 ↓" : "View missed checks ↓"}
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              3. 你的网站 vs 竞品与标杆（P1 核心：同屏竞品 PK 表）
+              ═══════════════════════════════════════════════════════════════════ */}
+          <section id="competitor-pk" className="space-y-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h3 className="text-xl font-bold text-gray-900">
+                  {isZh ? "你的网站 vs 竞品与行业标杆" : "Your site vs competitors & benchmarks"}
+                </h3>
+                <p className="mt-1 text-sm text-gray-500">
+                  {isZh
+                    ? "直观对比 AI 爬虫可读性、索引身份和 Agent 协议差距。输入任意竞品域名即可加入同屏对比："
+                    : "See how your site stacks up across AI crawlability, schema identity, and agent readiness. Add any competitor below:"}
+                </p>
+              </div>
+
+              {/* 添加竞品 PK 输入框 */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  addCompetitorPk();
+                }}
+                className="flex items-center gap-2 sm:min-w-[300px]"
+              >
+                <input
+                  type="text"
+                  value={pkInput}
+                  onChange={(e) => {
+                    setPkInput(e.target.value);
+                    if (pkError) setPkError(null);
+                  }}
+                  placeholder={isZh ? "输入竞品域名 PK（如 stripe.com）" : "Add competitor (e.g. stripe.com)"}
+                  disabled={pkLoading}
+                  className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={pkLoading || !pkInput.trim()}
+                  className="rounded-xl border border-gray-900 bg-gray-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                >
+                  {pkLoading ? (isZh ? "对比中..." : "Adding...") : isZh ? "+ 竞品 PK" : "+ Compare"}
+                </button>
+              </form>
+            </div>
+
+            {pkError && (
+              <p className="text-xs text-rose-600">{pkError}</p>
+            )}
+
+            {/* 极简对比表格（对标 aeoengine.ai 第 2 页） */}
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-xs font-medium text-gray-500">
+                    <th className="py-3.5 pl-5 pr-3">{isZh ? "网站" : "Site"}</th>
+                    <th className="py-3.5 px-3">{isZh ? "AI 就绪度" : "Readiness"}</th>
+                    <th className="py-3.5 px-3">{isZh ? "可访问 & 可读" : "Reach & Read"}</th>
+                    <th className="py-3.5 px-3">{isZh ? "索引 & 身份" : "Search & Schema"}</th>
+                    <th className="py-3.5 px-3">{isZh ? "信任 & Agent" : "Trust & Agent"}</th>
+                    <th className="py-3.5 pl-3 pr-5 text-right">{isZh ? "相对你" : "vs You"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {/* 当前用户网站（置顶绿色高亮） */}
+                  <tr className="bg-emerald-50/35">
+                    <td className="py-4 pl-5 pr-3">
+                      <span className="font-semibold text-emerald-700">
+                        {report.domain} ({isZh ? "你" : "you"})
+                      </span>
+                    </td>
+                    <td className="py-4 px-3 font-semibold text-gray-900 whitespace-nowrap">
+                      {report.score}%{" "}
+                      <span className="text-xs font-normal text-gray-500">· {report.grade}</span>
+                    </td>
+                    <td className="py-4 px-3 text-gray-700">
+                      {reportStats.pillars.reachReadPct}%
+                    </td>
+                    <td className="py-4 px-3 text-gray-700">
+                      {reportStats.pillars.searchSchemaPct}%
+                    </td>
+                    <td className="py-4 px-3 text-gray-700">
+                      {reportStats.pillars.trustAgentPct}%
+                    </td>
+                    <td className="py-4 pl-3 pr-5 text-right text-gray-400">—</td>
+                  </tr>
+
+                  {/* 自定义 PK 对手 + 标杆行 */}
+                  {reportStats.rivalRows.map((rival) => {
+                    const p = pillarPercentages(rival.categoryBreakdown);
+                    const diff = rival.score - report.score;
+                    return (
+                      <tr key={rival.domain} className="hover:bg-gray-50/70 transition-colors">
+                        <td className="py-3.5 pl-5 pr-3">
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => runPrimaryAudit(rival.domain, true)}
+                              className="font-medium text-gray-900 hover:text-emerald-700 hover:underline text-left cursor-pointer"
+                            >
+                              {rival.domain}
+                            </button>
+                            {rival.isCustom && (
+                              <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600">
+                                PK
+                              </span>
+                            )}
+                          </div>
+                          <span className="block text-xs text-gray-400">{rival.tag[lang]}</span>
+                        </td>
+                        <td className="py-3.5 px-3 font-medium text-gray-900 whitespace-nowrap">
+                          {rival.score}%{" "}
+                          <span className="text-xs font-normal text-gray-400">· {rival.grade}</span>
+                        </td>
+                        <td className="py-3.5 px-3 text-gray-600">{p.reachReadPct}%</td>
+                        <td className="py-3.5 px-3 text-gray-600">{p.searchSchemaPct}%</td>
+                        <td className="py-3.5 px-3 text-gray-600">{p.trustAgentPct}%</td>
+                        <td className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-2">
+                            <span
+                              className={`text-xs font-medium ${
+                                diff > 0
+                                  ? "text-amber-700"
+                                  : diff < 0
+                                  ? "text-emerald-700"
+                                  : "text-gray-400"
+                              }`}
+                            >
+                              {diff > 0
+                                ? isZh
+                                  ? `领先你 +${diff}`
+                                  : `+${diff} ahead`
+                                : diff < 0
+                                ? isZh
+                                  ? `落后你 ${diff}`
+                                  : `${diff} behind`
+                                : isZh
+                                ? "持平"
+                                : "Tied"}
+                            </span>
+                            {rival.isCustom && (
+                              <button
+                                type="button"
+                                onClick={() => removeCompetitorPk(rival.domain)}
+                                title={isZh ? "移除对比" : "Remove"}
+                                className="text-gray-400 hover:text-gray-700 px-1 cursor-pointer"
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 自定义竞品头对头差异拆解（明确指出：对手过了但我没过的项） */}
+            {pkGapSummary && (
+              <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4 md:p-5 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <p className="font-semibold text-gray-900">
+                    {pkGapSummary.trailingChecks.length > 0
+                      ? isZh
+                        ? `相比 ${pkGapSummary.rivalDomain}，以下 ${pkGapSummary.trailingChecks.length} 项对手已达标而你缺失：`
+                        : `${pkGapSummary.rivalDomain} passes ${pkGapSummary.trailingChecks.length} check(s) that your site currently misses:`
+                      : isZh
+                      ? `对照 ${pkGapSummary.rivalDomain}，对方通过的项目你已全部覆盖（并在 ${pkGapSummary.leadingChecks.length} 项上领先对方）`
+                      : `You match or beat ${pkGapSummary.rivalDomain} across every check they pass (leading on ${pkGapSummary.leadingChecks.length} items).`}
+                  </p>
+                </div>
+                {pkGapSummary.trailingChecks.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {pkGapSummary.trailingChecks.map((chk) => (
+                      <button
+                        key={chk.key}
+                        type="button"
+                        onClick={() => {
+                          setStatusFilter("all");
+                          setCategoryFilter("all");
+                          setExpandedChecks((prev) => ({ ...prev, [chk.key]: true }));
+                          document.getElementById("checks-matrix")?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs text-gray-800 hover:border-amber-400 cursor-pointer"
+                      >
+                        {chk.title[lang]}{" "}
+                        <span className="text-amber-700 font-medium">+{chk.maxScore}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              4. 26 项检查明细矩阵（对标 aeoengine.ai 第 3–5 页的极简胶囊行，点击展开证据与修法）
+              ═══════════════════════════════════════════════════════════════════ */}
+          <section id="checks-matrix" className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h3 className="text-xl font-bold text-gray-900">
+                  {isZh ? "26 项检查明细" : "All 26 AI readiness checks"}
+                </h3>
+                <p className="mt-1 text-sm text-gray-500">
+                  {isZh
+                    ? "点击任意一行可展开查看实测证据、影响原因和单条修复指令。"
+                    : "Click any row to inspect live evidence, impact, and the single-item fix."}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <div className="inline-flex rounded-xl border border-gray-200 bg-white p-0.5">
+                  {(
+                    [
+                      { id: "all", label: isZh ? `全部 (${reportStats.allChecks.length})` : `All (${reportStats.allChecks.length})` },
+                      { id: "failed", label: isZh ? `待修复 (${reportStats.failedCount})` : `Missed (${reportStats.failedCount})` },
+                      { id: "passed", label: isZh ? `已通过 (${reportStats.passedCount})` : `Passed (${reportStats.passedCount})` },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setStatusFilter(tab.id)}
+                      className={`rounded-lg px-2.5 py-1.5 font-medium transition-colors cursor-pointer ${
+                        statusFilter === tab.id
+                          ? "bg-gray-900 text-white"
+                          : "text-gray-600 hover:text-gray-900"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <select
+                  aria-label={isZh ? "按分类筛选" : "Filter by category"}
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:border-gray-900 focus:outline-none"
+                >
+                  <option value="all">{isZh ? "全部 7 个维度" : "All 7 categories"}</option>
+                  {CATEGORIES.map((cat) => (
+                    <option key={cat.key} value={cat.key}>
+                      {cat.level}. {cleanCategoryTitle(cat.name[lang])}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
+              {filteredChecks.length === 0 ? (
+                <div className="p-8 text-center text-sm text-gray-500">
+                  {isZh ? "当前筛选条件下没有检查项。" : "No checks match the current filter."}
+                </div>
+              ) : (
+                filteredChecks.map((chk) => {
+                  const isOpen = Boolean(expandedChecks[chk.key]);
+                  const statusLabel =
+                    chk.status === "passed"
+                      ? isZh
+                        ? "已通过"
+                        : "Passed"
+                      : chk.status === "partial"
+                      ? isZh
+                        ? "部分通过"
+                        : "Partial"
+                      : isZh
+                      ? "缺失"
+                      : "Missing";
+
+                  return (
+                    <div key={chk.key}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedChecks((prev) => ({ ...prev, [chk.key]: !prev[chk.key] }))
+                        }
+                        className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-gray-50/70 transition-colors cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-gray-900">
+                            {chk.title[lang]}
+                          </p>
+                          <p className="text-xs text-gray-400 mt-0.5">
+                            {isZh ? `第 ${chk.level} 维 · ${chk.categoryName}` : `${chk.level}. ${chk.categoryName}`}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-3 flex-none">
+                          <span className="hidden sm:inline font-mono text-xs text-gray-400">
+                            {chk.score}/{chk.maxScore}
+                          </span>
+                          <span
+                            className={`inline-flex items-center justify-center min-w-[76px] rounded-full border px-3 py-1 text-xs font-medium ${statusPillClasses(
+                              chk.status
+                            )}`}
+                          >
+                            {statusLabel}
+                          </span>
+                          <span className="text-xs text-gray-400 w-3 text-center">
+                            {isOpen ? "−" : "+"}
+                          </span>
+                        </div>
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 pb-5 pt-1 bg-gray-50/60 border-t border-gray-100 space-y-3">
+                          <p className="text-xs text-gray-600 leading-relaxed">
+                            {chk.whyItMatters[lang]}
+                          </p>
+                          <p className="text-xs font-mono text-gray-700 bg-white border border-gray-200 rounded-lg px-3 py-2">
+                            {isZh ? "实测结果：" : "Evidence: "}
+                            {chk.detail}
+                          </p>
+                          {chk.prompt && (
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-medium text-gray-600">
+                                  {isZh ? "修复指令（可直接发给 Cursor / Claude Code）" : "Fix prompt"}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => copyText(chk.key, chk.prompt?.[lang] || "")}
+                                  className="text-xs font-medium text-emerald-700 hover:underline cursor-pointer"
+                                >
+                                  {copiedKey === chk.key
+                                    ? isZh
+                                      ? "✓ 已复制"
+                                      : "✓ Copied"
+                                    : isZh
+                                    ? "复制指令"
+                                    : "Copy prompt"}
+                                </button>
+                              </div>
+                              <pre className="rounded-xl bg-gray-900 p-3 text-[11px] text-gray-100 font-mono whitespace-pre-wrap overflow-x-auto leading-relaxed">
+                                {chk.prompt[lang]}
+                              </pre>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </section>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              5. AI 实际读到的首页首段内容（直观呈现，零黑话）
+              ═══════════════════════════════════════════════════════════════════ */}
+          {report.leadChunkPreview && (
+            <section className="rounded-2xl border border-gray-200 bg-white p-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-base font-bold text-gray-900">
+                  {isZh
+                    ? "AI 不运行 JS 时从你首页读到的第一段内容"
+                    : "First passage AI reads from your homepage (without JS)"}
+                </h3>
+                <div className="flex flex-wrap gap-2 text-xs">
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 font-medium ${
+                      report.leadChunkPreview.brandNamedInLead
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                        : "border-amber-200 bg-amber-50 text-amber-700"
+                    }`}
+                  >
+                    {report.leadChunkPreview.brandNamedInLead
+                      ? isZh
+                        ? "首段已含品牌名"
+                        : "Brand named in lead"
+                      : isZh
+                      ? "首段未出现品牌名"
+                      : "Brand missing in lead"}
+                  </span>
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 font-medium ${
+                      report.leadChunkPreview.hasStructuredTable
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                        : "border-gray-200 bg-gray-50 text-gray-500"
+                    }`}
+                  >
+                    {report.leadChunkPreview.hasStructuredTable
+                      ? isZh
+                        ? "含表格 / FAQ"
+                        : "Has table / FAQ"
+                      : isZh
+                      ? "无结构化对比表"
+                      : "No comparison table"}
+                  </span>
+                </div>
+              </div>
+              <p className="rounded-xl bg-gray-50 border border-gray-100 p-4 text-xs font-mono text-gray-700 leading-relaxed">
+                &ldquo;{report.leadChunkPreview.excerpt}...&rdquo;
+              </p>
+              <p className="text-xs text-gray-400">
+                {isZh
+                  ? "约 1/3 的 AI 引用来自页面前 50 词；确保首段直接说明“你是谁、解决什么问题”，能显著降低被引用却不点名的风险。"
+                  : "Roughly a third of AI citations pull from the first 50 words. Naming your brand and core offering up front improves attribution."}
+              </p>
+            </section>
+          )}
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              6. 一键修复工作台（本站相比纯报告工具的核心差异化优势）
+              ═══════════════════════════════════════════════════════════════════ */}
+          {reportStats.failedCount > 0 && (
+            <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-7 space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-medium text-emerald-700 mb-1">
+                    {isZh ? "直接开始修复" : "Fix it automatically"}
+                  </p>
+                  <h3 className="text-lg font-bold text-gray-900">
                     {isZh
-                      ? `修复这 ${report.failedKeys.length} 项指标即可冲刺 Grade A`
-                      : `Fix ${report.failedKeys.length} checks to reach Grade A`}
-                  </h4>
-                  <p className="text-xs text-slate-300 mt-0.5">
+                      ? `把这 ${reportStats.failedCount} 项缺口打包交给 Cursor 或 Claude Code`
+                      : `Hand all ${reportStats.failedCount} fixes to Cursor or Claude Code`}
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-0.5">
                     {isZh
-                      ? "复制下方基础协议 Prompt 扔给 Cursor 或 Claude Code 自动修改代码（L1~L4 内部核心配方仅在会员课提供）："
-                      : "Send this prompt to Cursor or Claude Code to patch your public protocol checks:"}
+                      ? "已根据本次实测结果自动生成完整修改指令，复制后直接粘贴执行即可。"
+                      : "Pre-filled with your exact audit results. Paste directly into your AI coding assistant."}
                   </p>
                 </div>
 
@@ -1445,15 +1609,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   <button
                     type="button"
                     onClick={() => copyText("master-prompt", report.combinedPrompt[lang])}
-                    className="rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors cursor-pointer"
+                    className="rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
                   >
                     {copiedKey === "master-prompt"
                       ? isZh
-                        ? "已复制全套 Prompt"
-                        : "Copied Master Prompt"
+                        ? "✓ 已复制完整指令"
+                        : "✓ Copied full prompt"
                       : isZh
-                      ? "复制全套 Prompt"
-                      : "Copy Full Prompt"}
+                      ? "复制完整修复 Prompt"
+                      : "Copy full fix prompt"}
                   </button>
                   <a
                     href={`https://cursor.com/link/prompt?text=${encodeURIComponent(
@@ -1461,7 +1625,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 transition-colors"
+                    className="rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-gray-800 hover:bg-gray-50"
                   >
                     {isZh ? "在 Cursor 中打开" : "Open in Cursor"}
                   </a>
@@ -1473,12 +1637,12 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         `claude ${JSON.stringify(report.combinedPrompt[lang])}`
                       )
                     }
-                    className="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-medium text-gray-200 hover:bg-white/15 transition-colors cursor-pointer"
+                    className="rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-gray-800 hover:bg-gray-50 cursor-pointer"
                   >
                     {copiedKey === "claude-cli"
                       ? isZh
-                        ? "已复制 claude 命令"
-                        : "Copied CLI cmd"
+                        ? "✓ 已复制命令"
+                        : "✓ Copied CLI"
                       : isZh
                       ? "复制 Claude Code 命令"
                       : "Copy Claude CLI"}
@@ -1486,612 +1650,569 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </div>
               </div>
 
-              <pre className="max-h-52 overflow-y-auto rounded-xl bg-slate-950/90 border border-white/10 p-4 text-xs text-slate-200 font-mono whitespace-pre-wrap leading-relaxed">
-                {report.combinedPrompt[lang]}
-              </pre>
-            </div>
-          ) : (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 text-sm text-emerald-900 font-medium flex items-center gap-2.5">
-              <ClinicIcon name="check" className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>
-                {isZh
-                  ? "满分通过：该站点 26 项指标全部达标，已满足 AI 搜索与 Agent 交互全栈标准。"
-                  : "Perfect 100/100: All 26 checks passed across core AI search and agent standards."}
-              </span>
-            </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowFullPrompt((v) => !v)}
+                  className="text-xs text-gray-500 hover:text-gray-900 underline underline-offset-4 cursor-pointer"
+                >
+                  {showFullPrompt
+                    ? isZh
+                      ? "收起指令预览"
+                      : "Hide prompt preview"
+                    : isZh
+                    ? "展开查看完整修复指令内容"
+                    : "Preview full fix prompt"}
+                </button>
+                {showFullPrompt && (
+                  <pre className="mt-3 max-h-64 overflow-y-auto rounded-xl bg-gray-900 p-4 text-xs text-gray-100 font-mono whitespace-pre-wrap leading-relaxed">
+                    {report.combinedPrompt[lang]}
+                  </pre>
+                )}
+              </div>
+            </section>
           )}
 
-          {/* 并排双卡：左卡「Stage 5 Measure 掉分守护」 + 右卡「认证徽章外链飞轮」 */}
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-5">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="rounded-md bg-gray-900 px-2 py-0.5 text-[11px] font-medium text-white">
-                  {isZh ? "Stage 5: Measure" : "Stage 5: Measure"}
-                </span>
-                <span className="text-xs font-medium text-gray-500">
-                  {report.domain}
-                </span>
-              </div>
-              <h4 className="text-base font-bold text-gray-900 mb-1">
-                {report.score >= 85
-                  ? isZh
-                    ? "开启 Grade A 掉分告警（防止发版误伤 SEO / MCP）"
-                    : "Enable Grade A Drop Alert"
-                  : isZh
-                  ? "锁定当前基准 & 开启定期复诊提醒"
-                  : "Save Baseline & Get Re-Scan Reminders"}
-              </h4>
-              <p className="text-xs text-gray-600 leading-relaxed mb-3.5">
-                {isZh
-                  ? `绑定邮箱以建立 ${report.domain} 的 Stage 5 (Measure) 持续衡量基线（当前 ${report.score} 分），掉分或巡检异常时第一时间通知你：`
-                  : `Bind your email to track ${report.domain}'s Stage 5 (Measure) baseline (${report.score}/100):`}
+          {/* ═══════════════════════════════════════════════════════════════════
+              7. 克制的单转化区 + 永久分享链接卡（对标 aeoengine.ai 第 5 页）
+              ═══════════════════════════════════════════════════════════════════ */}
+          <section className="pt-4 space-y-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-emerald-700 mb-2">
+                {isZh ? "让报告真正落地" : "Put your report to work"}
               </p>
-
-              <form
-                onSubmit={handleMonitorSubmit}
-                aria-label={isZh ? "开启掉分提醒邮件订阅表单" : "Score alert email subscription form"}
-                className="flex gap-2"
-              >
-                <label htmlFor="clinic-monitor-email" className="sr-only">
-                  {isZh ? "接收复诊提醒的邮箱" : "Email address for re-scan alerts"}
-                </label>
-                <input
-                  id="clinic-monitor-email"
-                  type="email"
-                  required
-                  aria-label={isZh ? "接收复诊提醒的邮箱" : "Email address for re-scan alerts"}
-                  value={monitorEmail}
-                  onChange={(e) => setMonitorEmail(e.target.value)}
-                  placeholder={isZh ? "输入你的常用邮箱..." : "you@example.com"}
-                  className="flex-1 rounded-xl border border-gray-300 bg-white px-3.5 py-2 text-xs text-gray-900 focus:border-indigo-500 focus:outline-none"
-                  disabled={monitorSubmitting}
-                />
-                <button
-                  type="submit"
-                  disabled={monitorSubmitting}
-                  className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">
+                {isZh
+                  ? "看清差距后，拿一套能落地的改造方案。"
+                  : "Know what to change. Get a plan to make it happen."}
+              </h3>
+              <p className="mt-3 text-sm md:text-base text-gray-600 leading-relaxed">
+                {isZh
+                  ? "技术底座只是第一步。如果你希望系统提升产品在 ChatGPT、Perplexity 和 Google AI 中的真实推荐率，可以带上这份报告预约 1v1 诊断，或加入 GoSail Club 获取完整 GEO 实战方法论。"
+                  : "Technical readiness is step one. Bring this report to a 1-on-1 strategy session to prioritize the changes that move your real AI citations, or explore GoSail Club."}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <Link
+                  href={`/${lang}/services`}
+                  className="rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 transition-colors"
                 >
-                  {monitorSubmitting
-                    ? isZh
-                      ? "绑定中..."
-                      : "Saving..."
-                    : isZh
-                    ? "开启守护"
-                    : "Enable Alert"}
-                </button>
-              </form>
-              {monitorMsg && (
-                <p role="status" aria-live="polite" className="mt-2 text-xs font-medium text-emerald-700">{monitorMsg}</p>
-              )}
-              {monitorErr && (
-                <p role="alert" className="mt-2 text-xs font-medium text-red-600">{monitorErr}</p>
-              )}
+                  {isZh ? "预约 1v1 深度诊断 →" : "Book a 1-on-1 audit →"}
+                </Link>
+                <Link
+                  href={`/${lang}/club`}
+                  className="text-sm font-medium text-gray-600 hover:text-gray-900 underline underline-offset-4"
+                >
+                  {isZh ? "了解 GoSail Club" : "Explore GoSail Club"}
+                </Link>
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-5">
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="rounded-md bg-white border border-gray-200 px-2 py-0.5 text-[11px] font-medium text-gray-700">
-                  {isZh ? "认证徽章" : "Verified Badge"}
-                </span>
-                <span className="inline-flex items-center overflow-hidden rounded-md border border-gray-200 text-[11px] font-mono">
-                  <span className="bg-gray-900 px-2 py-0.5 text-white">AI Readiness</span>
-                  <span className="bg-emerald-600 px-2 py-0.5 font-semibold text-white">
-                    {report.score}/100 · Grade {report.grade}
-                  </span>
-                </span>
+            {/* 永久链接 + 掉分提醒 + 徽章/隐私（单卡收敛，极简呼吸感） */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 space-y-5">
+              <div>
+                <p className="text-xs font-semibold text-gray-900">
+                  {isZh ? "你的永久报告链接" : "Your report link"}
+                </p>
+                <p className="mt-1 text-sm font-mono text-emerald-700 break-all">
+                  {shareUrl}
+                </p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {isZh
+                    ? "此链接长期有效，方便直接发给团队成员或稍后复查对照。"
+                    : "This link stays live. Share it with your team or revisit it anytime."}
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
+                  <button
+                    type="button"
+                    onClick={() => copyText("footer-share", shareUrl)}
+                    className="text-gray-900 underline underline-offset-4 hover:text-emerald-700 cursor-pointer"
+                  >
+                    {copiedKey === "footer-share"
+                      ? isZh
+                        ? "✓ 已复制报告链接"
+                        : "✓ Link copied"
+                      : isZh
+                      ? "复制报告链接"
+                      : "Copy report link"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowBadgeBox((v) => !v)}
+                    className="text-gray-600 underline underline-offset-4 hover:text-gray-900 cursor-pointer"
+                  >
+                    {isZh ? "获取认证徽章代码" : "Embed score badge"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHideModalDomain(report.domain)}
+                    className="text-gray-500 underline underline-offset-4 hover:text-gray-900 cursor-pointer"
+                  >
+                    {isZh ? "申请隐藏此站公开记录" : "Request domain delisting"}
+                  </button>
+                </div>
               </div>
-              <h4 className="text-base font-bold text-gray-900 mb-1">
-                {isZh
-                  ? "嵌入 AI Readiness 核验徽章（GitHub / 页脚）"
-                  : "Embed Your AI Readiness Badge (GitHub / Footer)"}
-              </h4>
-              <p className="text-xs text-gray-600 leading-relaxed mb-3.5">
-                {isZh
-                  ? "把认证徽章贴在你的 GitHub README 或独立站 Footer 页脚，访客点击即可在急诊室实时核验你的 AI 就绪度得分："
-                  : "Add this live badge to your GitHub README or website footer so users and crawlers can verify your score:"}
-              </p>
 
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    copyText(
-                      "badge-md",
-                      `[![AI Readiness: ${report.score}/100 (Grade ${report.grade})](https://img.shields.io/badge/AI_Readiness-${report.score}%2F100_Grade_${report.grade}-10b981?style=flat-square)](https://jasonzhu.ai/${lang}/go-global/ai-readiness)`
-                    )
-                  }
-                  className="rounded-lg bg-gray-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
+              {showBadgeBox && (
+                <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center overflow-hidden rounded-md border border-gray-200 text-xs font-mono">
+                    <span className="bg-gray-900 px-2 py-0.5 text-white">AI Readiness</span>
+                    <span className="bg-emerald-600 px-2 py-0.5 font-semibold text-white">
+                      {report.score}% · Grade {report.grade}
+                    </span>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyText(
+                          "badge-md",
+                          `[![AI Readiness: ${report.score}/100 (Grade ${report.grade})](https://img.shields.io/badge/AI_Readiness-${report.score}%2F100_Grade_${report.grade}-10b981?style=flat-square)](${shareUrl})`
+                        )
+                      }
+                      className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+                    >
+                      {copiedKey === "badge-md"
+                        ? isZh
+                          ? "✓ 已复制 Markdown"
+                          : "✓ Copied Markdown"
+                        : isZh
+                        ? "复制 Markdown 徽章"
+                        : "Copy Markdown"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyText(
+                          "badge-html",
+                          `<a href="${shareUrl}" target="_blank" rel="noopener noreferrer">AI Readiness: ${report.score}/100 (Grade ${report.grade})</a>`
+                        )
+                      }
+                      className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+                    >
+                      {copiedKey === "badge-html"
+                        ? isZh
+                          ? "✓ 已复制 HTML"
+                          : "✓ Copied HTML"
+                        : isZh
+                        ? "复制页脚 HTML"
+                        : "Copy HTML"}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* 轻量掉分邮件提醒 */}
+              <div className="pt-4 border-t border-gray-100">
+                <form
+                  onSubmit={handleMonitorSubmit}
+                  className="flex flex-col sm:flex-row sm:items-center gap-2.5"
                 >
-                  {copiedKey === "badge-md"
-                    ? isZh
-                      ? "已复制 Markdown"
-                      : "Copied Markdown"
-                    : isZh
-                    ? "复制 Markdown 徽章"
-                    : "Copy Markdown Badge"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    copyText(
-                      "badge-html",
-                      `<a href="https://jasonzhu.ai/${lang}/go-global/ai-readiness" target="_blank" rel="noopener noreferrer" title="Verified by JasonZhu.AI Website Clinic">AI Readiness: ${report.score}/100 (Grade ${report.grade})</a>`
-                    )
-                  }
-                  className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-gray-700 hover:border-gray-400 cursor-pointer"
-                >
-                  {copiedKey === "badge-html"
-                    ? isZh
-                      ? "已复制 HTML"
-                      : "Copied HTML"
-                    : isZh
-                    ? "复制页脚 HTML"
-                    : "Copy Footer HTML"}
-                </button>
+                  <label className="text-xs text-gray-600 sm:mr-2 whitespace-nowrap">
+                    {isZh ? "发版掉分邮件提醒：" : "Score drop alerts:"}
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={monitorEmail}
+                    onChange={(e) => setMonitorEmail(e.target.value)}
+                    placeholder={isZh ? "输入你的邮箱，分值波动时通知" : "you@company.com"}
+                    disabled={monitorSubmitting}
+                    className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={monitorSubmitting}
+                    className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                  >
+                    {monitorSubmitting
+                      ? isZh
+                        ? "保存中..."
+                        : "Saving..."
+                      : isZh
+                      ? "开启提醒"
+                      : "Notify me"}
+                  </button>
+                </form>
+                {monitorMsg && (
+                  <p className="mt-2 text-xs text-emerald-700">✓ {monitorMsg}</p>
+                )}
+                {monitorErr && (
+                  <p className="mt-2 text-xs text-rose-600">{monitorErr}</p>
+                )}
               </div>
+            </div>
+          </section>
+        </article>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          2B. 未发起检测时的首屏示例概览（干净标杆表 + 常见失分项，零压迫感）
+          ═══════════════════════════════════════════════════════════════════════ */}
+      {view === "report" && !report && !loading && (
+        <section className="space-y-8">
+          {/* 标杆快速预览表 */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-bold text-gray-900">
+                  {isZh ? "参考标杆：不同网站的 AI 就绪度差距" : "Benchmark examples"}
+                </h2>
+                <p className="text-sm text-gray-500">
+                  {isZh
+                    ? "点击任意域名，立即查看完整诊断报告，或直接在上方输入你的网站。"
+                    : "Click any site to view its full report, or enter your own domain above."}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setView("directory")}
+                className="text-xs font-medium text-emerald-700 hover:underline cursor-pointer"
+              >
+                {isZh ? `查看全部 ${totalScans} 个已测站点 →` : `Browse all ${totalScans} sites →`}
+              </button>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 text-xs font-medium text-gray-500">
+                    <th className="py-3 pl-5 pr-3">{isZh ? "网站" : "Site"}</th>
+                    <th className="py-3 px-3">{isZh ? "AI 就绪度" : "Readiness"}</th>
+                    <th className="py-3 px-3">{isZh ? "可访问 & 可读" : "Reach & Read"}</th>
+                    <th className="py-3 px-3">{isZh ? "索引 & 身份" : "Search & Schema"}</th>
+                    <th className="py-3 px-3">{isZh ? "信任 & Agent" : "Trust & Agent"}</th>
+                    <th className="py-3 pl-3 pr-5 text-right">{isZh ? "报告" : "Report"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {benchmarks.map((b) => {
+                    const p = pillarPercentages(b.categoryBreakdown);
+                    return (
+                      <tr key={b.domain} className="hover:bg-gray-50/70 transition-colors">
+                        <td className="py-3.5 pl-5 pr-3">
+                          <span className="font-medium text-gray-900 block">{b.domain}</span>
+                          <span className="text-xs text-gray-400">{b.tag[lang]}</span>
+                        </td>
+                        <td className="py-3.5 px-3 font-semibold text-gray-900 whitespace-nowrap">
+                          <span className={scoreColorClass(b.score)}>{b.score}%</span>{" "}
+                          <span className="text-xs font-normal text-gray-400">· {b.grade}</span>
+                        </td>
+                        <td className="py-3.5 px-3 text-gray-600">{p.reachReadPct}%</td>
+                        <td className="py-3.5 px-3 text-gray-600">{p.searchSchemaPct}%</td>
+                        <td className="py-3.5 px-3 text-gray-600">{p.trustAgentPct}%</td>
+                        <td className="py-3.5 pl-3 pr-5 text-right">
+                          <button
+                            type="button"
+                            onClick={() => runPrimaryAudit(b.domain, true)}
+                            className="text-xs font-medium text-emerald-700 hover:underline cursor-pointer"
+                          >
+                            {isZh ? "查看报告 →" : "View →"}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
 
-          {/* 7 大关卡 26 项逐条体检明细 */}
-          <div className="space-y-6">
-            {report.categories
-              .filter((c) => activeLevel === null || c.level === activeLevel)
-              .map((cat) => {
-                const visibleChecks = onlyFailedFilter
-                  ? cat.checks.filter((chk) => chk.status !== "passed")
-                  : cat.checks;
-                if (visibleChecks.length === 0) return null;
-
-                return (
-                  <div
-                    key={cat.key}
-                    className="rounded-2xl border border-gray-200 bg-gray-50/70 p-5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-gray-200">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center justify-center rounded-md bg-gray-900 px-2 py-0.5 text-xs font-semibold text-white">
-                            {isZh ? `第 ${cat.level} 关` : `Level ${cat.level}`}
-                          </span>
-                          <h4 className="text-base font-bold text-gray-900">
-                            {cat.name[lang].replace(/^第 \d 关：|^Level \d: /, "")}
-                          </h4>
-                          <span className="rounded-md bg-white border border-gray-200 px-2 py-0.5 text-[11px] font-medium text-gray-600">
-                            {cat.courseTieIn[lang]}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-1.5">{cat.symptom[lang]}</p>
-                      </div>
-                      <span
-                        className={`inline-flex items-center rounded-xl px-3.5 py-1.5 text-sm font-black ${
-                          cat.earned === cat.max
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {cat.earned} / {cat.max} {isZh ? "分" : "pts"}
-                      </span>
-                    </div>
-
-                    <div className="grid gap-3">
-                      {visibleChecks.map((chk) => {
-                        const passed = chk.status === "passed";
-                        const partial = chk.status === "partial";
-                        return (
-                          <div
-                            key={chk.key}
-                            className={`rounded-xl border border-gray-200/80 p-4 bg-white ${
-                              passed ? "" : partial ? "border-l-2 border-l-amber-500" : "border-l-2 border-l-red-500"
-                            }`}
-                          >
-                            <div className="flex flex-wrap items-start justify-between gap-3">
-                              <div className="flex items-start gap-3 max-w-2xl">
-                                <span
-                                  className={`mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold flex-none ${
-                                    passed
-                                      ? "bg-emerald-100 text-emerald-700"
-                                      : partial
-                                      ? "bg-amber-100 text-amber-800"
-                                      : "bg-red-100 text-red-700"
-                                  }`}
-                                >
-                                  {passed ? <ClinicIcon name="check" className="w-3.5 h-3.5" /> : partial ? <ClinicIcon name="alert" className="w-3.5 h-3.5" /> : <ClinicIcon name="x" className="w-3.5 h-3.5" />}
-                                </span>
-                                <div>
-                                  <p className="text-sm font-bold text-gray-900 flex flex-wrap items-center gap-2">
-                                    <span>{chk.title[lang]}</span>
-                                    {chk.experimental && (
-                                      <span className="rounded-md bg-gray-100 text-gray-600 px-2 py-0.5 text-[10px] font-medium">
-                                        {isZh ? "实验标准 · 非必选" : "Experimental · Optional"}
-                                      </span>
-                                    )}
-                                  </p>
-                                  <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
-                                    {chk.whyItMatters[lang]}
-                                  </p>
-                                  <p className="text-xs font-mono text-gray-700 mt-1.5 bg-gray-100 inline-block px-2.5 py-0.5 rounded-md border border-gray-200">
-                                    {isZh ? "实测证据：" : "Evidence: "}
-                                    {chk.detail}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={`rounded-lg px-2.5 py-1 text-xs font-extrabold ${
-                                    passed
-                                      ? "bg-emerald-50 text-emerald-700"
-                                      : partial
-                                      ? "bg-amber-50 text-amber-700"
-                                      : "bg-red-50 text-red-700"
-                                  }`}
-                                >
-                                  {chk.score} / {chk.maxScore} {isZh ? "分" : "pts"}
-                                </span>
-                                {chk.prompt && (
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      copyText(chk.key, chk.prompt?.[lang] || "")
-                                    }
-                                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
-                                  >
-                                    {copiedKey === chk.key
-                                      ? isZh
-                                        ? "已复制"
-                                        : "Copied"
-                                      : isZh
-                                      ? "复制修复指令"
-                                      : "Copy Fix"}
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-
-                            {chk.prompt && (
-                              <pre className="mt-3 rounded-xl bg-slate-900 p-3 text-[11px] text-slate-100 font-mono whitespace-pre-wrap overflow-x-auto leading-relaxed">
-                                {chk.prompt[lang]}
-                              </pre>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
+          {/* 3 步说明：简洁明了 */}
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                num: "01",
+                title: isZh ? "3 秒实时体检" : "3-second live audit",
+                desc: isZh
+                  ? "真实探测 robots.txt、无 JS 可读性、Sitemap、JSON-LD、llms.txt 与 WebMCP 共 26 项。"
+                  : "Probes 26 real signals across crawl rules, zero-JS reading, sitemap, Schema, llms.txt & WebMCP.",
+              },
+              {
+                num: "02",
+                title: isZh ? "输入竞品同屏 PK" : "Compare with competitors",
+                desc: isZh
+                  ? "直接对照同行得分，一眼看清哪些关键项对手已配齐而你缺失。"
+                  : "Benchmark against rivals side by side and spot the exact checks they pass that you miss.",
+              },
+              {
+                num: "03",
+                title: isZh ? "一键修复 & 分享链接" : "Fix & share permanently",
+                desc: isZh
+                  ? "生成永久报告链接发给团队，或直接把修复 Prompt 粘贴给 Cursor / Claude Code。"
+                  : "Share a permanent ?domain= report link or hand the generated fix prompt straight to Cursor.",
+              },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="rounded-2xl border border-gray-200 bg-white p-5 space-y-1.5"
+              >
+                <span className="text-xs font-mono text-gray-400">{item.num}</span>
+                <h3 className="text-sm font-bold text-gray-900">{item.title}</h3>
+                <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          3. 全网公开病历档案库（所有人可检索查询任意站点情况 + 站长付费可隐藏记录）
+          3. 已测站点库视图（独立标签页，不再和报告抢焦点）
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="rounded-3xl border border-gray-200 bg-white p-6 md:p-8 shadow-xs space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-gray-200">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-block rounded-md bg-gray-100 text-gray-700 px-2.5 py-0.5 text-xs font-medium">
-                {isZh ? "公开档案库 · 实时同步" : "Public AI Health Directory"}
-              </span>
-              <button
-                type="button"
-                onClick={() => setHideModalDomain(domainInput || "你的域名")}
-                className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-0.5 text-xs font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 cursor-pointer"
-              >
-                <ClinicIcon name="lock" className="w-3 h-3" />
-                {isZh ? "申请隐藏我的域名" : "Hide My Domain"}
-              </button>
-            </div>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900">
-              {isZh
-                ? "公开查询任意网站的 AI 就绪度得分与常见失分项"
-                : "Publicly Search Any Website's AI Readiness & Failure Points"}
-            </h2>
-            <p className="text-sm text-gray-600 mt-1">
-              {isZh
-                ? "所有通过免费急诊室检测的网站均在此公开建档，任何人都可以搜索查看各站点的得分与短板；如需隐藏自家域名或获取内部 L1~L4 调优参数，可升级会员开启隐身。"
-                : "All free scans are publicly searchable below. Site owners can upgrade to delist/hide their domain from competitors."}
-            </p>
-          </div>
-
-          <div className="flex gap-3 flex-none">
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-center">
-              <p className="text-[11px] text-gray-500">{isZh ? "公开档案数" : "Public Scans"}</p>
-              <p className="text-xl font-black text-gray-900">{totalScans}</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-center">
-              <p className="text-[11px] text-gray-500">{isZh ? "平均得分" : "Avg Score"}</p>
-              <p className="text-xl font-black text-blue-600">{insights.avgScore}/100</p>
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-center">
-              <p className="text-[11px] text-gray-500">{isZh ? "Grade A 率" : "Grade A Rate"}</p>
-              <p className="text-xl font-black text-emerald-600">{insights.gradeARate}%</p>
-            </div>
-          </div>
-        </div>
-
-        {/* 公开病历库实时搜索栏 */}
-        <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <h3 className="text-sm font-bold text-gray-900">
-                {isZh
-                  ? "检索公开档案库（点击任意站点调阅完整 26 项报告）"
-                  : "Search Public Records (Click any domain to inspect full report)"}
-              </h3>
-              <p className="text-xs text-gray-500">
-                {isZh
-                  ? "支持按域名关键词过滤已接诊站点；若库中尚未收录，可直接点「挂号检测」现场抓出它的底牌。"
-                  : "Filter existing public records or run a live scan on any domain."}
-              </p>
-            </div>
-            <div className="flex gap-2 sm:w-80">
-              <label htmlFor="clinic-public-search" className="sr-only">
-                {isZh ? "按域名检索公开病历档案库" : "Filter public clinic records by domain"}
-              </label>
-              <input
-                id="clinic-public-search"
-                type="search"
-                aria-label={isZh ? "按域名检索公开病历档案库" : "Filter public clinic records by domain"}
-                value={publicSearchQuery}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  setPublicSearchQuery(val);
-                  refreshDashboard(val);
-                }}
-                placeholder={isZh ? "搜索已收录域名（如 glama、skills...）" : "Filter public domains..."}
-                className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 focus:border-blue-500 focus:outline-none"
-              />
-              {publicSearchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPublicSearchQuery("");
-                    refreshDashboard("");
+      {view === "directory" && (
+        <section className="space-y-8">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-gray-100">
+              <div>
+                <h2 className="text-xl font-bold text-gray-900">
+                  {isZh ? "已测站点公开目录" : "Public audited sites directory"}
+                </h2>
+                <p className="text-sm text-gray-500 mt-1">
+                  {isZh
+                    ? `共收录 ${totalScans} 次检测，平均分 ${insights.avgScore}%，Grade A 占比 ${insights.gradeARate}%。点击任意站点直达完整报告。`
+                    : `${totalScans} audits indexed · Avg ${insights.avgScore}% · ${insights.gradeARate}% Grade A. Click any site to open its report.`}
+                </p>
+              </div>
+              <div className="flex gap-2 sm:w-72">
+                <input
+                  type="text"
+                  value={publicSearchQuery}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setPublicSearchQuery(val);
+                    refreshDashboard(val);
                   }}
-                  className="rounded-xl border border-gray-200 bg-white px-2.5 py-2 text-xs text-gray-500 hover:text-gray-800 cursor-pointer"
-                >
-                  {isZh ? "清空" : "Clear"}
-                </button>
-              )}
+                  placeholder={isZh ? "搜索域名..." : "Filter domains..."}
+                  className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 focus:border-gray-900 focus:outline-none"
+                />
+                {publicSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPublicSearchQuery("");
+                      refreshDashboard("");
+                    }}
+                    className="rounded-xl border border-gray-200 px-2.5 py-2 text-xs text-gray-500 hover:text-gray-900 cursor-pointer"
+                  >
+                    {isZh ? "清空" : "Clear"}
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
 
-          {recentScans.length > 0 ? (
-            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {recentScans.map((r, i) => (
-                <div
-                  key={`${r.domain}-${i}`}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3 hover:border-blue-300 transition-all"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
+            {recentScans.length > 0 ? (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {recentScans.map((r, idx) => (
+                  <div
+                    key={`${r.domain}-${idx}`}
+                    className="rounded-xl border border-gray-200 p-3.5 flex items-center justify-between gap-2 hover:border-gray-400 transition-colors"
+                  >
+                    <div className="min-w-0">
                       <button
                         type="button"
-                        onClick={() => handleScan(r.domain)}
-                        className="font-bold text-sm text-gray-900 hover:text-blue-600 truncate cursor-pointer"
+                        onClick={() => runPrimaryAudit(r.domain, true)}
+                        className="font-medium text-sm text-gray-900 hover:text-emerald-700 truncate block text-left cursor-pointer"
                       >
                         {r.domain}
                       </button>
-                      {typeof r.score_delta === "number" && r.score_delta > 0 && (
-                        <span className="rounded bg-emerald-50 px-1.5 py-0.2 text-[10px] font-bold text-emerald-700">
-                          +{r.score_delta}
-                        </span>
-                      )}
+                      <p className="text-xs text-gray-400 mt-0.5">
+                        {typeof r.failed_count === "number"
+                          ? isZh
+                            ? `${r.failed_count} 项待修复`
+                            : `${r.failed_count} missed`
+                          : isZh
+                          ? "公开记录"
+                          : "Public"}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-gray-500 mt-0.5">
-                      {typeof r.failed_count === "number"
-                        ? isZh
-                          ? `检出 ${r.failed_count} 项失分病灶`
-                          : `${r.failed_count} failed checks`
-                        : isZh
-                        ? "公开档案"
-                        : "Public record"}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 flex-none">
-                    <span
-                      className={`rounded-lg px-2 py-0.5 text-xs font-extrabold border ${
-                        gradeTheme(r.grade).badge
-                      }`}
-                    >
-                      {r.score} · {r.grade}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleScan(r.domain)}
-                      className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
-                      title={isZh ? "查看完整体检报告" : "Inspect full report"}
-                    >
-                      {isZh ? "查看" : "Inspect"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHideModalDomain(r.domain)}
-                      aria-label={isZh ? `隐藏 ${r.domain} 公开记录` : `Hide ${r.domain}`}
-                      className="rounded-lg border border-gray-200 bg-white p-1.5 text-gray-400 hover:border-gray-300 hover:text-gray-700 cursor-pointer"
-                      title={isZh ? "付费隐藏此站记录" : "Pay to hide this domain"}
-                    >
-                      <ClinicIcon name="lock" className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-xl border border-gray-200 bg-white p-6 text-center text-xs text-gray-500">
-              {isZh
-                ? `公开库中暂未搜到「${publicSearchQuery}」，点击下方按钮即可现场对它发起实时体检：`
-                : `No public record for "${publicSearchQuery}" yet. Run a live scan now:`}
-              {publicSearchQuery && (
-                <div className="mt-3">
-                  <button
-                    type="button"
-                    onClick={() => handleScan(publicSearchQuery)}
-                    className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 cursor-pointer"
-                  >
-                    {isZh ? `立即检测 ${publicSearchQuery}` : `Scan ${publicSearchQuery} Now`}
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Top 6 高频失分病因横向条形图 */}
-        {insights.topFailedChecks.length > 0 && (
-          <div>
-            <h3 className="text-sm font-bold text-gray-900 mb-3">
-              {isZh
-                ? "独立站最容易丢分的 Top 6 高频失分项（真实公开扫描统计）"
-                : "Top 6 Most Frequently Failed Checks Across Scanned Sites"}
-            </h3>
-            <div className="grid gap-3 md:grid-cols-2">
-              {insights.topFailedChecks.map((item, idx) => (
-                <div
-                  key={item.key}
-                  className="rounded-2xl border border-gray-200 bg-gray-50/70 p-3.5"
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-red-100 text-red-700 font-bold">
-                        {idx + 1}
+                    <div className="flex items-center gap-2 flex-none">
+                      <span className={`text-sm font-bold ${scoreColorClass(r.score)}`}>
+                        {r.score}%
                       </span>
-                      <span className="font-bold text-gray-900">{item.title[lang]}</span>
-                    </div>
-                    <span className="font-mono text-xs font-bold text-red-600 whitespace-nowrap">
-                      {isZh
-                        ? `${item.failRatePct}% 站点未通过 (-${item.maxScore}分)`
-                        : `${item.failRatePct}% fail (-${item.maxScore} pts)`}
-                    </span>
-                  </div>
-                  <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-red-500"
-                      style={{ width: `${Math.max(15, item.failRatePct)}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 名人堂 vs 反面教材对比表 */}
-        <div>
-          <h3 className="text-sm font-bold text-gray-900 mb-3">
-            {isZh
-              ? "Grade A 标杆站 vs 知名站点对比（点击任意站点实时重测）"
-              : "Grade A Benchmarks vs Popular Sites (Click to Re-Scan Live)"}
-          </h3>
-          <div className="overflow-x-auto rounded-2xl border border-gray-200">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500">
-                  <th className="py-3 pl-4 pr-3">{isZh ? "站点域名" : "Domain"}</th>
-                  <th className="py-3 px-2">{isZh ? "总分 / 等级" : "Score / Grade"}</th>
-                  <th className="py-3 px-2">{isZh ? "1.门卫(20)" : "1.Crawl(20)"}</th>
-                  <th className="py-3 px-2">{isZh ? "2.可读(18)" : "2.Read(18)"}</th>
-                  <th className="py-3 px-2">{isZh ? "3.指路(16)" : "3.Find(16)"}</th>
-                  <th className="py-3 px-2">{isZh ? "4.身份(14)" : "4.Schema(14)"}</th>
-                  <th className="py-3 px-2">{isZh ? "5.信任(12)" : "5.Trust(12)"}</th>
-                  <th className="py-3 px-2">{isZh ? "6.llms(10)" : "6.llms(10)"}</th>
-                  <th className="py-3 px-2">{isZh ? "7.MCP(10)" : "7.MCP(10)"}</th>
-                  <th className="py-3 pl-2 pr-4">{isZh ? "实测" : "Action"}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {benchmarks.map((b: BenchmarkEntry) => (
-                  <tr key={b.domain} className="hover:bg-blue-50/30 transition-colors">
-                    <td className="py-3.5 pl-4 pr-3">
-                      <p className="font-bold text-gray-900">{b.domain}</p>
-                      <p className="text-xs text-gray-500">{b.tag[lang]}</p>
-                    </td>
-                    <td className="py-3.5 px-2 whitespace-nowrap">
-                      <span
-                        className={`inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-extrabold ${
-                          gradeTheme(b.grade).badge
-                        }`}
-                      >
-                        {b.score}/100 · {b.grade}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.crawl_permission}/20</td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.readability}/18</td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.findability}/16</td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.structured_meaning}/14</td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.commercial_legibility}/12</td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.agent_native}/10</td>
-                    <td className="py-3.5 px-2 font-mono text-xs">{b.categoryBreakdown.agent_interaction}/10</td>
-                    <td className="py-3.5 pl-2 pr-4">
                       <button
                         type="button"
-                        onClick={() => handleScan(b.domain)}
-                        disabled={loading}
-                        className="rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-50 cursor-pointer whitespace-nowrap"
+                        onClick={() => runPrimaryAudit(r.domain, true)}
+                        className="text-xs text-gray-500 hover:text-gray-900 underline underline-offset-4 cursor-pointer"
                       >
-                        {isZh ? "挂号重测" : "Live Scan"}
+                        {isZh ? "查看" : "Open"}
                       </button>
-                    </td>
-                  </tr>
+                    </div>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500 space-y-3">
+                <p>
+                  {isZh
+                    ? `未搜到「${publicSearchQuery}」的公开记录。`
+                    : `No public record for "${publicSearchQuery}" yet.`}
+                </p>
+                {publicSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => runPrimaryAudit(publicSearchQuery, false)}
+                    className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
+                  >
+                    {isZh ? `立即检测 ${publicSearchQuery}` : `Audit ${publicSearchQuery} now`}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Top 6 高频失分原因 */}
+            {insights.topFailedChecks.length > 0 && (
+              <div className="pt-6 border-t border-gray-100 space-y-3">
+                <h3 className="text-sm font-bold text-gray-900">
+                  {isZh ? "独立站最常见的 6 项失分原因" : "Top 6 most common missing checks"}
+                </h3>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {insights.topFailedChecks.map((item, idx) => (
+                    <div
+                      key={item.key}
+                      className="rounded-xl border border-gray-100 bg-gray-50/70 p-3.5 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-medium text-gray-900">
+                          {idx + 1}. {item.title[lang]}
+                        </span>
+                        <span className="font-mono text-gray-500 whitespace-nowrap">
+                          {item.failRatePct}% {isZh ? "未通过" : "fail"}
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-gray-200 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gray-800"
+                          style={{ width: `${Math.max(12, item.failRatePct)}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          4. 第 1 课 7 关通关教学大纲卡片墙
+          4. 7 关互动模拟器（极简白底重绘）
           ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="rounded-3xl border border-gray-200 bg-gray-100/70 p-6 md:p-8">
-        <div className="max-w-3xl mb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-2">
-            {isZh ? "7 关 100 分制标准拆解" : "7-Level 100-Point Rubric"}
-          </p>
-          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1.5">
-            {isZh
-              ? "为什么这 7 关决定了 AI 能不能看见你的网站？"
-              : "Why These 7 Levels Determine Whether AI Can See Your Site"}
-          </h2>
-          <p className="text-sm text-gray-600 leading-relaxed">
-            {isZh
-              ? "总分 100 分拆成两层：前 22 项为核心必做基础（83 分，折算为独立「核心基础分 /100」，其中第 1 关门卫 20 + 第 2 关无 JS 可读 18 + 第 3 关路牌 16 = 基础生命线 54 分，直接决定 Google / ChatGPT / Perplexity 能不能抓取、看懂和引用你）；另外 4 项（llms.txt 7 分 + WebMCP 6 分 + MCP Server Card 4 分 = 17 分）已单独标注为「实验标准」，目前并非主流搜索引擎硬门槛，避免误导独立站盲目追 100 分。7 类 26 项框架参考 Hostinger 免费 AI Visibility Checker，检测代码与口径为本站独立实现；旧命令行版开源在 GitHub（zhuyansen/ai-visibility-checker）："
-              : "The 100-point rubric is split into two transparent tiers: 22 Core AI Search checks (83 pts, also reported as a standalone 0–100 Core Score — Crawl 20 + Readability 18 + Findability 16 = 54 baseline pts that directly affect Google, ChatGPT, and Perplexity indexing), plus 4 Experimental Agent Standards (17 pts: llms.txt 7 + WebMCP 6 + MCP Server Card 4), explicitly badged as optional so founders don't chase experimental checkboxes before fixing core crawl/SSR blockers. The 7-category layout follows Hostinger's free AI Visibility Checker; the scanner implementation and tiered scoring are our own (CLI archived at github.com/zhuyansen/ai-visibility-checker):"}
-          </p>
-        </div>
+      {view === "sandbox" && (
+        <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+            <div className="max-w-xl">
+              <p className="text-xs font-medium text-emerald-700 mb-1">
+                {isZh
+                  ? `互动沙盒 · 已应用 ${sandboxClearedCount} / 7 项改造`
+                  : `Interactive Sandbox · ${sandboxClearedCount} / 7 applied`}
+              </p>
+              <h2 className="text-xl md:text-2xl font-bold text-gray-900">
+                {isZh
+                  ? "把一个 25 分的纯前端网站改造到 100 分"
+                  : "Upgrade a 25% SPA site to 100% AI-ready"}
+              </h2>
+              <p className="text-sm text-gray-500 mt-1">
+                {isZh
+                  ? "勾选下方 7 项改造动作，直观感受每补齐一层协议对分值的影响。"
+                  : "Toggle each fix below to see how individual improvements move your readiness score."}
+              </p>
+            </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((cat) => (
-            <div
-              key={cat.key}
-              className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-2xs hover:border-blue-300 transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center justify-center rounded-md bg-gray-900 px-2 py-0.5 text-xs font-semibold text-white">
-                    {isZh ? `第 ${cat.level} 关` : `Level ${cat.level}`}
-                  </span>
-                  <span className="rounded-md bg-gray-100 text-gray-600 px-2 py-0.5 text-xs font-medium">
-                    {cat.badge[lang]}
-                  </span>
-                </div>
-                <h3 className="font-bold text-gray-900 text-base mb-1.5">
-                  {cat.name[lang].replace(/^第 \d 关：|^Level \d: /, "")}
-                </h3>
-                <p className="text-xs text-gray-600 leading-relaxed mb-3">
-                  {cat.symptom[lang]}
+            <div className="flex items-center gap-4 flex-none">
+              <div className="text-right">
+                <p className={`text-4xl font-bold tracking-tight ${scoreColorClass(sandboxEarned)}`}>
+                  {sandboxEarned}%
                 </p>
+                <p className="text-xs text-gray-500">Grade {sandboxGradeInfo.grade}</p>
               </div>
-              <div className="pt-3 border-t border-gray-100 text-[11px] font-medium text-gray-500">
-                {cat.courseTieIn[lang]}
+              <div className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSandboxChecked({
+                      robots_signal: true,
+                      ssr_no_js: true,
+                      sitemap_404: true,
+                      jsonld_graph: true,
+                      commercial_trust: true,
+                      llms_markdown: true,
+                      webmcp_card: true,
+                    })
+                  }
+                  className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
+                >
+                  {isZh ? "全部勾选" : "Apply all"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSandboxChecked({
+                      robots_signal: false,
+                      ssr_no_js: false,
+                      sitemap_404: false,
+                      jsonld_graph: false,
+                      commercial_trust: false,
+                      llms_markdown: false,
+                      webmcp_card: false,
+                    })
+                  }
+                  className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 cursor-pointer"
+                >
+                  {isZh ? "重置" : "Reset"}
+                </button>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+
+          <div className="grid gap-3.5 md:grid-cols-2">
+            {SANDBOX_UPGRADES.map((item) => {
+              const active = Boolean(sandboxChecked[item.id]);
+              return (
+                <div
+                  key={item.id}
+                  onClick={() =>
+                    setSandboxChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                  }
+                  className={`rounded-xl border p-4 transition-colors cursor-pointer ${
+                    active
+                      ? "border-emerald-300 bg-emerald-50/40"
+                      : "border-gray-200 bg-white hover:border-gray-400"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold flex-none ${
+                          active
+                            ? "bg-emerald-600 text-white"
+                            : "border border-gray-300 text-gray-500"
+                        }`}
+                      >
+                        {active ? "✓" : item.level}
+                      </span>
+                      <span className="font-semibold text-sm text-gray-900">
+                        {item.title[lang]}
+                      </span>
+                    </div>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${
+                        active
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-gray-100 text-gray-600"
+                      }`}
+                    >
+                      +{item.pts}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-500 mb-2.5 pl-7">{item.symptom[lang]}</p>
+                  <pre className="rounded-lg bg-gray-900 text-gray-100 p-2.5 text-[11px] overflow-x-auto font-mono leading-relaxed">
+                    {item.fixCode}
+                  </pre>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

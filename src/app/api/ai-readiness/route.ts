@@ -245,6 +245,59 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  const rawDomain = (request.nextUrl.searchParams.get("domain") || "").trim();
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // 分支 1：按 ?domain= 读取最新公开缓存报告（用于永久分享链接 & 竞品 PK 极速回显）
+  // ─────────────────────────────────────────────────────────────────────────
+  if (rawDomain) {
+    let normalizedDomain: string;
+    try {
+      normalizedDomain = normalizeAndValidateDomain(rawDomain);
+    } catch (e) {
+      return NextResponse.json(
+        { found: false, error: e instanceof Error ? e.message : "Invalid domain" },
+        { status: 400 }
+      );
+    }
+
+    try {
+      const supabase = getSupabase();
+      const { data, error } = await supabase
+        .from("ai_readiness_scans")
+        .select("domain, score, grade, previous_score, score_delta, results, is_hidden, created_at")
+        .eq("domain", normalizedDomain)
+        .or("is_hidden.is.null,is_hidden.eq.false")
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const row = data[0];
+        const savedReport = row.results as ScanReport | null;
+        if (
+          !row.is_hidden &&
+          savedReport &&
+          typeof savedReport === "object" &&
+          Array.isArray(savedReport.categories) &&
+          savedReport.categories.length > 0
+        ) {
+          return NextResponse.json({
+            found: true,
+            cached: true,
+            report: savedReport,
+            previousScore: typeof row.previous_score === "number" ? row.previous_score : null,
+            scoreDelta: typeof row.score_delta === "number" ? row.score_delta : null,
+            scannedAt: row.created_at || savedReport.scannedAt,
+          });
+        }
+      }
+    } catch {
+      // fall through to found: false so client triggers live scan
+    }
+
+    return NextResponse.json({ found: false, domain: normalizedDomain });
+  }
+
   const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
 
   let recentScans: Array<{
@@ -258,6 +311,7 @@ export async function GET(request: NextRequest) {
   let totalScans = BENCHMARK_HALL_OF_FAME.length;
   let avgScore = 78;
   let gradeARate = 50;
+  let scoresSample: number[] = BENCHMARK_HALL_OF_FAME.map((b) => b.score);
 
   const failCounter: Record<string, number> = {};
   let analyzedDomainsCount = 0;
@@ -342,9 +396,10 @@ export async function GET(request: NextRequest) {
       }));
 
       analyzedDomainsCount = uniqueRows.length;
-      const sumScore = uniqueRows.reduce((s, r) => s + (Number(r.score) || 0), 0);
+      scoresSample = uniqueRows.map((r) => Number(r.score) || 0);
+      const sumScore = scoresSample.reduce((s, n) => s + n, 0);
       avgScore = Math.round(sumScore / analyzedDomainsCount);
-      const gradeACount = uniqueRows.filter((r) => Number(r.score) >= 85).length;
+      const gradeACount = scoresSample.filter((s) => s >= 85).length;
       gradeARate = Math.round((gradeACount / analyzedDomainsCount) * 100);
 
       for (const r of uniqueRows) {
@@ -386,6 +441,7 @@ export async function GET(request: NextRequest) {
       analyzedDomainsCount,
       avgScore,
       gradeARate,
+      scoresSample,
       topFailedChecks,
     },
   });

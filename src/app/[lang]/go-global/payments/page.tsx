@@ -418,6 +418,10 @@ export default async function PaymentsPage({ params }: { params: Promise<{ lang:
           <Link href={`/${lang}/blog/china-individual-payment-zpay`} className="text-blue-600 hover:underline">
             {isZh ? "国内个人无执照收款实测（ZPay）" : "China domestic RMB payment guide (ZPay)"}
           </Link>
+          {isZh ? "；" : "; "}
+          <Link href={`/${lang}/answer-index/ai-saas-payments-mor`} className="text-emerald-700 font-medium hover:underline">
+            {isZh ? "2026-11 四大 AI 收款与 MoR 推荐月榜" : "2026-11 AI SaaS Payments & MoR Answer Index"}
+          </Link>
         </p>
       </section>
     </div>

@@ -292,195 +292,155 @@ export default async function AiReadinessPage({
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      <div className="mb-6 flex justify-center">
+        <Link
+          href={`/${lang}/answer-index/ai-saas-payments-mor`}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-900 transition-colors"
+        >
+          <span>
+            {isZh
+              ? "最新：2026-11 AI SaaS 收款与 MoR 平台英文 AI 推荐月榜已发布"
+              : "New: The November 2026 AI SaaS Payments & MoR Answer Index is live."}
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+
       <GoGlobalBreadcrumb
         lang={lang}
-        here={isZh ? "AI 网站急诊室（第 1 课闯关游戏）" : "AI Website Clinic (Course 1 Game)"}
+        here={isZh ? "AI 网站诊断" : "AI Readiness Audit"}
         path="/ai-readiness"
       />
 
-      {/* 页面主标题区 */}
+      {/* 极简结果导向标题区 */}
       <header className="mb-8">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-800">
-            {isZh ? "GEO 五阶段：Reach → Search → Cite → Describe → Measure" : "GEO 5 Stages: Reach → Search → Cite → Describe → Measure"}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-            {isZh ? "22 项核心必做 + 4 项实验标准分层计分" : "22 Core Checks + 4 Experimental Standards"}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
-            {isZh ? "🔒 支持付费隐藏网站记录" : "🔒 Paid Stealth Delisting Available"}
-          </span>
-        </div>
-
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
+        <p className="text-xs font-medium uppercase tracking-wider text-gray-500 mb-2">
           {isZh
-            ? "AI 网站急诊室：闯过这 7 关，打通 Reach → Search → Cite → Describe → Measure"
-            : "AI Website Clinic: Clear 7 Levels Across Reach → Search → Cite → Describe → Measure"}
+            ? "免费 AI 网站诊断 · 22 项核心基础 + 4 项实验标准 · 3 秒出结果"
+            : "Free AI Readiness Audit · 22 Core + 4 Experimental Checks · Live in 3s"}
+        </p>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-3">
+          {isZh ? "看看 AI 是如何读取你的网站的" : "See how AI reads your website"}
         </h1>
-        <p className="text-gray-600 leading-relaxed max-w-3xl">
+        <p className="text-base text-gray-600 leading-relaxed max-w-2xl">
           {isZh
-            ? "GEO 其实就五阶段：1. Reach（AI 能访问吗？）→ 2. Search（AI 能搜到吗？）→ 3. Cite（AI 会引用吗？）→ 4. Describe（AI 会把我们说对吗？）→ 5. Measure（能持续衡量吗？）。在下方输入任意域名即可免费公开体检，报告会自动区分「22 项核心基础分」与「4 项前沿实验标准（llms.txt / WebMCP / MCP Server Card）」，并生成一键可贴进 Cursor / Claude Code 的修复处方。"
-            : "GEO boils down to 5 stages: 1. Reach → 2. Search → 3. Cite → 4. Describe → 5. Measure. Enter any domain below for a free live HTTP scan that cleanly separates 22 core AI-search checks from 4 optional experimental agent protocols (llms.txt, WebMCP, MCP Server Card) and generates ready-to-paste Cursor / Claude Code fix prompts."}
+            ? "输入域名，实时检测 ChatGPT、Perplexity、Gemini 等 AI 爬虫能否访问、读懂并引用你的网站，支持竞品同屏 PK、生成永久报告链接和 Cursor / Claude Code 修复指令。"
+            : "Check whether ChatGPT, Perplexity, and Gemini crawlers can reach, read, and cite your site — compare with competitors, share a permanent report link, and copy a ready-to-paste fix prompt."}
         </p>
       </header>
 
       <AiReadinessClinic lang={lang} />
 
-      {/* 适用场景（角色 + 场景 + 预期产出） */}
-      <section className="mt-12">
-        <div className="mb-5">
-          <span className="inline-block rounded-full bg-emerald-100 text-emerald-800 px-3 py-0.5 text-xs font-bold mb-2">
-            {isZh ? "适用场景 · Use Cases" : "Use Cases"}
-          </span>
-          <h2 className="text-xl md:text-2xl font-extrabold text-gray-900">
-            {isZh ? "谁最适合用 AI 网站急诊室？能直接拿到什么结果？" : "Who Is This Built For & What Do You Walk Away With?"}
-          </h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {USE_CASES.map((uc) => (
-            <div
-              key={uc.role.en}
-              className="rounded-2xl border border-gray-200 bg-white p-5 flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-xs font-bold text-blue-700 uppercase tracking-wide mb-1.5">
-                  {uc.role[lang]}
-                </p>
-                <p className="text-sm font-semibold text-gray-900 mb-2 leading-snug">
-                  {uc.scenario[lang]}
-                </p>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {uc.output[lang]}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3 步上手流程 */}
-      <section className="mt-10 rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
-        <span className="inline-block rounded-full bg-blue-100 text-blue-800 px-3 py-0.5 text-xs font-bold mb-2">
-          {isZh ? "3 步上手" : "How It Works in 3 Steps"}
-        </span>
-        <h2 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-5">
-          {isZh ? "从第一次体检到验证涨分，10 分钟跑完闭环" : "From First Scan to Verified Score Delta in 10 Minutes"}
-        </h2>
-        <div className="grid gap-5 md:grid-cols-3">
-          {HOW_TO_STEPS.map((s) => (
-            <div key={s.step} className="rounded-2xl bg-gray-50 border border-gray-200/80 p-5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-xs font-black text-white mb-3">
-                {s.step}
-              </span>
-              <h3 className="text-sm font-bold text-gray-900 mb-1.5 leading-snug">
-                {s.title[lang]}
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {s.desc[lang]}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════════
-          升级 3：搜广推（IR + KG + RAG + 实验科学）× 公域 SEO/GEO L1~L4 四周闭环实验映射表
-          （严格保护内部核心参数与阈值经验，仅展示架构映射，核心配方加密锁定）
-          ═══════════════════════════════════════════════════════════════════════ */}
-      <section className="mt-12 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white p-6 md:p-8 shadow-xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-white/10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3 py-1 text-xs font-bold text-amber-300 mb-2.5">
+      {/* 进阶技术参考：默认折叠，不打断主阅读流 */}
+      <details className="mt-12 group rounded-2xl border border-gray-200 bg-white">
+        <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none select-none">
+          <div>
+            <p className="text-sm font-semibold text-gray-900">
               {isZh
-                ? "检索系统 (IR) + 知识图谱 (KG) + 推荐重排 (RAG) + 实验科学"
-                : "IR + Knowledge Graph + RAG Reranking + Experimental Science"}
-            </div>
-            <h2 className="text-xl md:text-2xl font-extrabold text-white mb-2">
+                ? "进阶原理：这 26 项检测如何对应检索（IR）、图谱（KG）与 RAG 底层架构？"
+                : "Under the hood: How these 26 checks map to IR, Knowledge Graph & RAG"}
+            </p>
+            <p className="text-xs text-gray-500 mt-0.5">
               {isZh
-                ? "🎓 从第 1 课通关到 L1~L4 四周闭环实验：用搜广推母语重构公域 GEO"
-                : "🎓 L1–L4 Closed-Loop Curriculum: Re-Mapping Public SEO/GEO with IR, KG & RAG"}
-            </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              {isZh
-                ? "在上方急诊室拿到 85+ 分（Grade A）只是完成了公开协议层的地基。真正决定你的网站能否在公域被召回、被重排选中并准确点名的，是下面这 4 个模块（每周跑一个闭环实验，核心内部参数与实战阈值仅在 GoSail Club 内部公开）："
-                : "Scoring 85+ (Grade A) above clears the public HTTP protocol layer. Mastering public retrieval, reranking, and brand attribution requires our 4-module weekly closed-loop experiments (confidential parameters available exclusively inside GoSail Club):"}
+                ? "适合想深入了解 GEO L1–L4 底层机制与适用场景的开发者展开查阅"
+                : "Expand for the L1–L4 technical architecture & 3-step workflow"}
             </p>
           </div>
+          <span className="text-xs font-medium text-gray-500 group-open:hidden whitespace-nowrap">
+            {isZh ? "展开 +" : "Expand +"}
+          </span>
+          <span className="text-xs font-medium text-gray-500 hidden group-open:inline whitespace-nowrap">
+            {isZh ? "收起 −" : "Collapse −"}
+          </span>
+        </summary>
 
-          <Link
-            href={`/${lang}/club`}
-            className="rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-3 text-xs font-black text-slate-950 shadow-lg hover:from-amber-300 hover:to-amber-400 whitespace-nowrap flex-none"
-          >
-            {isZh ? "🔒 加入内部会员解锁 L1~L4 实验参数 →" : "🔒 Join Club to Unlock L1–L4 Lab →"}
-          </Link>
-        </div>
+        <div className="px-6 pb-6 pt-3 border-t border-gray-100 space-y-6">
+          <div className="grid gap-3 md:grid-cols-3">
+            {USE_CASES.map((uc) => (
+              <div key={uc.role.en} className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">
+                <p className="text-xs font-semibold text-gray-900 mb-1">{uc.role[lang]}</p>
+                <p className="text-xs text-gray-600 leading-relaxed">{uc.output[lang]}</p>
+              </div>
+            ))}
+          </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/60">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-white/10 bg-white/5 text-xs font-bold text-slate-300">
-                <th className="py-3.5 pl-4 pr-3">{isZh ? "公域 SEO / GEO 环节" : "Public SEO / GEO Layer"}</th>
-                <th className="py-3.5 px-3">{isZh ? "站长圈常说的黑话" : "Webmaster Jargon"}</th>
-                <th className="py-3.5 px-3">{isZh ? "翻译成搜广推 / 图谱母语" : "IR / KG / RAG Architecture"}</th>
-                <th className="py-3.5 pl-3 pr-4">{isZh ? "内部闭环实验 & 踩坑阈值（保密）" : "Confidential Lab & Thresholds"}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10">
-              {L1_TO_L4_CURRICULUM.map((row) => (
-                <tr key={row.layer} className="hover:bg-white/5 transition-colors">
-                  <td className="py-4 pl-4 pr-3 align-top">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="rounded-lg bg-blue-600 px-2 py-0.5 text-xs font-extrabold text-white">
-                        {row.layer}
-                      </span>
-                      <span className="text-[11px] font-semibold text-blue-300">
-                        {row.stage}
-                      </span>
-                    </div>
-                    <p className="font-bold text-white text-sm">{row.title[lang]}</p>
-                  </td>
-                  <td className="py-4 px-3 align-top text-xs text-slate-300 leading-relaxed">
-                    {row.jargon[lang]}
-                  </td>
-                  <td className="py-4 px-3 align-top text-xs font-semibold text-emerald-300 leading-relaxed">
-                    {row.irMotherTongue[lang]}
-                  </td>
-                  <td className="py-4 pl-3 pr-4 align-top">
-                    <Link
-                      href={`/${lang}/club`}
-                      className="block rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs text-amber-200 hover:bg-amber-500/20 transition-colors leading-relaxed"
-                    >
-                      {row.lockedSecret[lang]}
-                    </Link>
-                  </td>
+          <div className="grid gap-3 md:grid-cols-3">
+            {HOW_TO_STEPS.map((s) => (
+              <div key={s.step} className="rounded-xl border border-gray-200 bg-white p-4">
+                <p className="text-xs font-mono font-semibold text-emerald-700 mb-1">
+                  STEP {s.step}
+                </p>
+                <p className="text-xs font-semibold text-gray-900 mb-1">{s.title[lang]}</p>
+                <p className="text-xs text-gray-500 leading-relaxed">{s.desc[lang]}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-xs font-medium text-gray-500">
+                  <th className="py-3 pr-4">{isZh ? "层级" : "Layer"}</th>
+                  <th className="py-3 px-3">{isZh ? "常见说法" : "Common Terms"}</th>
+                  <th className="py-3 px-3">{isZh ? "底层机制（IR / KG / RAG）" : "Underlying Mechanism"}</th>
+                  <th className="py-3 pl-3">{isZh ? "进阶实战" : "Deep Dive"}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {L1_TO_L4_CURRICULUM.map((row) => (
+                  <tr key={row.layer}>
+                    <td className="py-3.5 pr-4 align-top whitespace-nowrap">
+                      <span className="font-semibold text-gray-900">{row.layer}</span>
+                      <span className="block text-xs text-gray-500">{row.stage}</span>
+                    </td>
+                    <td className="py-3.5 px-3 align-top text-xs text-gray-600 leading-relaxed">
+                      {row.jargon[lang]}
+                    </td>
+                    <td className="py-3.5 px-3 align-top text-xs text-gray-800 leading-relaxed">
+                      {row.irMotherTongue[lang]}
+                    </td>
+                    <td className="py-3.5 pl-3 align-top">
+                      <Link
+                        href={`/${lang}/club`}
+                        className="text-xs text-emerald-700 hover:underline leading-relaxed"
+                      >
+                        {row.lockedSecret[lang]} →
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-400 leading-relaxed">
+            {isZh
+              ? "评分维度参考 Hostinger AI Visibility Checker 的 7 类 26 项（总分 100 分，拆出 22 项核心基础分与 4 项实验标准）；检测引擎与文案为本站独立实现，CLI 版开源在 GitHub（zhuyansen/ai-visibility-checker）。"
+              : "The 7-category, 26-check rubric (100 pts, separating 22 core checks from 4 experimental standards) follows Hostinger's AI Visibility Checker; scanner and copy are independently built, with the CLI open-sourced at github.com/zhuyansen/ai-visibility-checker."}
+          </p>
         </div>
-      </section>
+      </details>
 
-      {/* 常见问题 FAQ（与上方 FAQPage JSON-LD 一致） */}
-      <section id="faq" className="mt-12 rounded-3xl border border-gray-200 bg-white p-6 md:p-8">
-        <span className="inline-block rounded-full bg-gray-100 text-gray-700 px-3 py-0.5 text-xs font-bold mb-2">
-          FAQ
-        </span>
-        <h2 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-5">
-          {isZh ? "常见问题：计分口径、实验标准与排障" : "Frequently Asked Questions"}
+      {/* 常见问题 FAQ（与上方 FAQPage JSON-LD 一致，极简白底折叠） */}
+      <section id="faq" className="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
+        <h2 className="text-base font-bold text-gray-900 mb-3">
+          {isZh ? "常见问题" : "Frequently Asked Questions"}
         </h2>
-        <div className="divide-y divide-gray-200">
+        <div className="divide-y divide-gray-100">
           {CLINIC_FAQ.map((item) => (
-            <details key={item.q.en} className="group py-4">
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-gray-900 text-sm md:text-base">
+            <details key={item.q.en} className="group py-3.5">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-medium text-gray-900 text-sm">
                 <span>{item.q[lang]}</span>
-                <span className="text-gray-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                <span className="text-gray-400 group-open:rotate-45 transition-transform text-base leading-none">
+                  +
+                </span>
               </summary>
-              <p className="mt-2.5 text-sm text-gray-600 leading-relaxed pr-6">
+              <p className="mt-2 text-xs text-gray-600 leading-relaxed pr-6">
                 {item.a[lang]}
               </p>
             </details>
@@ -489,53 +449,53 @@ export default async function AiReadinessPage({
       </section>
 
       {/* 相关出海工具与实证研究内链 */}
-      <section className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-5 md:p-6">
-        <h2 className="text-base font-bold text-gray-900 mb-3">
-          {isZh ? "下一步：配合这些免费工具与实证数据一起用" : "Next Steps: Related Free Tools & Research"}
+      <section className="mt-8 rounded-2xl border border-gray-200 bg-white p-5">
+        <h2 className="text-sm font-semibold text-gray-900 mb-3">
+          {isZh ? "相关研究与免费工具" : "Related Research & Free Tools"}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
           <Link
-            href={`/${lang}/research/ai-crawlers`}
-            className="rounded-xl border border-gray-200 bg-white p-3.5 hover:border-blue-300 transition-colors"
+            href={`/${lang}/answer-index/ai-saas-payments-mor`}
+            className="rounded-xl border border-gray-200 bg-gray-50/40 p-3.5 hover:border-emerald-300 transition-colors"
           >
-            <p className="font-semibold text-gray-900">
+            <p className="font-semibold text-gray-900 text-xs">
+              {isZh ? "AI 收款与 MoR 推荐月榜" : "Payments & MoR Answer Index"}
+            </p>
+            <p className="text-xs text-gray-500 mt-1">
+              {isZh ? "四大 AI 实时推荐率 × 20 万真实卖家" : "4-engine AI picks vs. 200k real sellers"}
+            </p>
+          </Link>
+          <Link
+            href={`/${lang}/research/ai-crawlers`}
+            className="rounded-xl border border-gray-200 bg-gray-50/40 p-3.5 hover:border-gray-300 transition-colors"
+          >
+            <p className="font-semibold text-gray-900 text-xs">
               {isZh ? "AI 爬虫实测数据" : "AI Crawler Empirical Data"}
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              {isZh ? "看各大 AI 爬虫真实抓取与引用行为" : "Real crawl vs. citation logs across major AI bots"}
+              {isZh ? "看各大 AI 爬虫真实抓取与引用行为" : "Real crawl vs. citation logs across AI bots"}
             </p>
           </Link>
           <Link
             href={`/${lang}/go-global/payments`}
-            className="rounded-xl border border-gray-200 bg-white p-3.5 hover:border-blue-300 transition-colors"
+            className="rounded-xl border border-gray-200 bg-gray-50/40 p-3.5 hover:border-gray-300 transition-colors"
           >
-            <p className="font-semibold text-gray-900">
+            <p className="font-semibold text-gray-900 text-xs">
               {isZh ? "海外收款平台选择器" : "Payment Platform Picker"}
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              {isZh ? "按主体与费率对比 Stripe / Paddle / Creem / Dodo" : "Compare MoR & gateway fees, rules, and pre-checks"}
-            </p>
-          </Link>
-          <Link
-            href={`/${lang}/tools`}
-            className="rounded-xl border border-gray-200 bg-white p-3.5 hover:border-blue-300 transition-colors"
-          >
-            <p className="font-semibold text-gray-900">
-              {isZh ? "出海自研工具与精选库" : "Open-Source & Curated Tools"}
-            </p>
-            <p className="text-xs text-gray-500 mt-1">
-              {isZh ? "new-term-radar、backlink-guard、payment-guard 等" : "new-term-radar, backlink-guard, payment-guard & more"}
+              {isZh ? "按主体与费率对比 Stripe / Paddle / Creem / Dodo" : "Compare MoR & gateway fees and rules"}
             </p>
           </Link>
           <Link
             href={`/${lang}/go-global`}
-            className="rounded-xl border border-gray-200 bg-white p-3.5 hover:border-blue-300 transition-colors"
+            className="rounded-xl border border-gray-200 bg-gray-50/40 p-3.5 hover:border-gray-300 transition-colors"
           >
-            <p className="font-semibold text-gray-900">
+            <p className="font-semibold text-gray-900 text-xs">
               {isZh ? "独立开发出海总指南" : "Go-Global Master Guide"}
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              {isZh ? "从选品、建站、SEO/GEO 到收款开户全路线" : "End-to-end roadmap from idea and SEO/GEO to payments"}
+              {isZh ? "从选品、建站、SEO/GEO 到收款开户全路线" : "End-to-end roadmap from SEO/GEO to payments"}
             </p>
           </Link>
         </div>

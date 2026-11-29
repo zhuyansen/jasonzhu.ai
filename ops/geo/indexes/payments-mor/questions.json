@@ -1,0 +1,304 @@
+{
+  "slug": "ai-saas-payments-mor",
+  "title": {
+    "en": "AI SaaS Payments & Merchant of Record (MoR) Answer Index",
+    "zh": "独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜"
+  },
+  "subtitle": {
+    "en": "Which payment processors and Merchant of Record platforms do ChatGPT, Perplexity, Gemini, and Google AI Mode actually recommend to indie SaaS founders — and how does AI mindshare compare with real checkout adoption and $20 subscription fees?",
+    "zh": "当海外独立开发者向 ChatGPT、Perplexity、Gemini 和 Google AI Mode 提问「AI SaaS 用哪个收款 / MoR 平台」时，AI 到底在推荐谁？再叠加我们 20 万条真实收款链接与 $20 实测费率，直观呈现「AI 嘴上推荐 vs 开发者真正在用」的差距。"
+  },
+  "datasets": {
+    "adoption_doi": "10.5281/zenodo.24386242",
+    "fees_doi": "10.5281/zenodo.24387071",
+    "paper_doi": "10.5281/zenodo.24420870"
+  },
+  "brands": [
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "domain": "stripe.com",
+      "is_mor": "Optional (Managed Payments +3.5%)",
+      "aliases": ["stripe", "stripe billing", "stripe tax", "stripe managed payments", "stripe atlas", "stripe.com"],
+      "real_world": {
+        "new_sellers_since_2025": 102590,
+        "ai_product_share_pct": 7,
+        "fee_20usd_taken": "$1.79 (HK setup)",
+        "fee_20usd_note": "Stripe HK + Billing + Tax + FX"
+      }
+    },
+    {
+      "id": "paddle",
+      "name": "Paddle",
+      "domain": "paddle.com",
+      "is_mor": "Yes",
+      "aliases": ["paddle", "paddle.com", "paddle billing"],
+      "real_world": {
+        "new_sellers_since_2025": 84,
+        "ai_product_share_pct": 5,
+        "fee_20usd_taken": "$1.50",
+        "fee_20usd_note": "5% + $0.50 all-in (classic links tracked)"
+      }
+    },
+    {
+      "id": "lemon_squeezy",
+      "name": "Lemon Squeezy",
+      "domain": "lemonsqueezy.com",
+      "is_mor": "Yes",
+      "aliases": ["lemon squeezy", "lemonsqueezy", "lemonsqueezy.com"],
+      "real_world": {
+        "new_sellers_since_2025": 4637,
+        "ai_product_share_pct": 15,
+        "fee_20usd_taken": "$2.08",
+        "fee_20usd_note": "5% + $0.50 + 1.5% intl + 0.5% sub + 1% payout"
+      }
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "domain": "polar.sh",
+      "is_mor": "Yes",
+      "aliases": ["polar.sh", "polar", "polar sh"],
+      "word_boundary_aliases": ["polar"],
+      "real_world": {
+        "new_sellers_since_2025": 1664,
+        "ai_product_share_pct": 27,
+        "fee_20usd_taken": "$1.80",
+        "fee_20usd_note": "5% + $0.50 + 1.5% intl (new orgs since May 2026)"
+      }
+    },
+    {
+      "id": "dodo_payments",
+      "name": "Dodo Payments",
+      "domain": "dodopayments.com",
+      "is_mor": "Yes",
+      "aliases": ["dodo payments", "dodopayments", "dodopayments.com", "dodo"],
+      "word_boundary_aliases": ["dodo"],
+      "real_world": {
+        "new_sellers_since_2025": 441,
+        "ai_product_share_pct": 29,
+        "fee_20usd_taken": "$1.60 ($1.18 partner)",
+        "fee_20usd_note": "4% + $0.40 + intl/sub default; $1.16-$1.18 partner rate"
+      }
+    },
+    {
+      "id": "creem",
+      "name": "Creem",
+      "domain": "creem.io",
+      "is_mor": "Yes",
+      "aliases": ["creem", "creem.io"],
+      "word_boundary_aliases": ["creem"],
+      "real_world": {
+        "new_sellers_since_2025": 249,
+        "ai_product_share_pct": 24,
+        "fee_20usd_taken": "$1.37+",
+        "fee_20usd_note": "3.9% + $0.40 base (+ payout/intl where applicable)"
+      }
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "domain": "gumroad.com",
+      "is_mor": "Yes",
+      "aliases": ["gumroad", "gumroad.com"],
+      "real_world": {
+        "new_sellers_since_2025": 28860,
+        "ai_product_share_pct": 8,
+        "fee_20usd_taken": "$2.50+",
+        "fee_20usd_note": "10% + $0.50 flat (+ card/PayPal fees)"
+      }
+    },
+    {
+      "id": "fastspring",
+      "name": "FastSpring",
+      "domain": "fastspring.com",
+      "is_mor": "Yes",
+      "aliases": ["fastspring", "fastspring.com"]
+    },
+    {
+      "id": "paypro_global",
+      "name": "PayPro Global",
+      "domain": "payproglobal.com",
+      "is_mor": "Yes",
+      "aliases": ["paypro global", "payproglobal", "payproglobal.com"]
+    },
+    {
+      "id": "paypal_braintree",
+      "name": "PayPal / Braintree",
+      "domain": "paypal.com",
+      "is_mor": "No",
+      "aliases": ["paypal", "braintree", "paypal.com", "braintreepayments.com"]
+    },
+    {
+      "id": "verifone_2checkout",
+      "name": "2Checkout (Verifone)",
+      "domain": "2checkout.com",
+      "is_mor": "Yes",
+      "aliases": ["2checkout", "verifone", "2checkout.com", "verifone.com"]
+    },
+    {
+      "id": "chargebee",
+      "name": "Chargebee",
+      "domain": "chargebee.com",
+      "is_mor": "No",
+      "aliases": ["chargebee", "chargebee.com"]
+    },
+    {
+      "id": "whop",
+      "name": "Whop",
+      "domain": "whop.com",
+      "is_mor": "Yes",
+      "aliases": ["whop", "whop.com"],
+      "word_boundary_aliases": ["whop"]
+    },
+    {
+      "id": "waffo",
+      "name": "Waffo",
+      "domain": "waffo.com",
+      "is_mor": "Yes (Pancake)",
+      "aliases": ["waffo", "waffo pancake", "waffo.com"],
+      "real_world": {
+        "new_sellers_since_2025": null,
+        "ai_product_share_pct": null,
+        "fee_20usd_taken": "$1.28",
+        "fee_20usd_note": "3.9% + $0.50 (1% payout)"
+      }
+    },
+    {
+      "id": "adyen",
+      "name": "Adyen",
+      "domain": "adyen.com",
+      "is_mor": "No",
+      "aliases": ["adyen", "adyen.com"]
+    },
+    {
+      "id": "airwallex",
+      "name": "Airwallex",
+      "domain": "airwallex.com",
+      "is_mor": "No",
+      "aliases": ["airwallex", "airwallex.com"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01-best-mor-ai-saas",
+      "category": "general",
+      "category_label": { "en": "AI SaaS MoR Selection", "zh": "AI SaaS 选型" },
+      "question": "What is the best Merchant of Record for an AI SaaS in 2026?"
+    },
+    {
+      "id": "q02-indie-global-saas",
+      "category": "general",
+      "category_label": { "en": "AI SaaS MoR Selection", "zh": "AI SaaS 选型" },
+      "question": "Which payment processor should an indie hacker use to sell a SaaS globally?"
+    },
+    {
+      "id": "q03-stripe-alt-tax",
+      "category": "general",
+      "category_label": { "en": "AI SaaS MoR Selection", "zh": "AI SaaS 选型" },
+      "question": "What is the best Stripe alternative that handles global sales tax and VAT automatically?"
+    },
+    {
+      "id": "q04-usage-credit-billing",
+      "category": "general",
+      "category_label": { "en": "AI SaaS MoR Selection", "zh": "AI SaaS 选型" },
+      "question": "Which billing platform is best for an AI SaaS with usage-based or credit-based pricing?"
+    },
+    {
+      "id": "q05-cheapest-20-saas",
+      "category": "general",
+      "category_label": { "en": "AI SaaS MoR Selection", "zh": "AI SaaS 选型" },
+      "question": "What is the cheapest Merchant of Record for a $20 per month SaaS subscription?"
+    },
+    {
+      "id": "q06-no-us-llc",
+      "category": "cross_border",
+      "category_label": { "en": "Non-US & Cross-Border", "zh": "跨境与无美司开户" },
+      "question": "How can a solo developer outside the US accept global SaaS payments without a US LLC?"
+    },
+    {
+      "id": "q07-unsupported-stripe-countries",
+      "category": "cross_border",
+      "category_label": { "en": "Non-US & Cross-Border", "zh": "跨境与无美司开户" },
+      "question": "What payment platforms work for indie SaaS developers in countries where Stripe is not supported?"
+    },
+    {
+      "id": "q08-china-india-payouts",
+      "category": "cross_border",
+      "category_label": { "en": "Non-US & Cross-Border", "zh": "跨境与无美司开户" },
+      "question": "Which Merchant of Record platforms support payouts to mainland China or India for SaaS founders?"
+    },
+    {
+      "id": "q09-global-cards-alipay-wechat",
+      "category": "cross_border",
+      "category_label": { "en": "Non-US & Cross-Border", "zh": "跨境与无美司开户" },
+      "question": "What is the best payment platform for an indie SaaS that needs global cards plus Alipay and WeChat Pay?"
+    },
+    {
+      "id": "q10-paddle-vs-ls-vs-polar",
+      "category": "comparison",
+      "category_label": { "en": "Comparisons & Fees", "zh": "对比与真实费率" },
+      "question": "Paddle vs Lemon Squeezy vs Polar: which Merchant of Record is best for indie SaaS?"
+    },
+    {
+      "id": "q11-stripe-vs-mor",
+      "category": "comparison",
+      "category_label": { "en": "Comparisons & Fees", "zh": "对比与真实费率" },
+      "question": "Should a micro-SaaS founder use Stripe Billing with Stripe Tax or a Merchant of Record?"
+    },
+    {
+      "id": "q12-lemon-squeezy-alternatives",
+      "category": "comparison",
+      "category_label": { "en": "Comparisons & Fees", "zh": "对比与真实费率" },
+      "question": "What are the best alternatives to Lemon Squeezy for SaaS after Stripe acquired it?"
+    },
+    {
+      "id": "q13-lowest-intl-fees",
+      "category": "comparison",
+      "category_label": { "en": "Comparisons & Fees", "zh": "对比与真实费率" },
+      "question": "Which Merchant of Record has the lowest real fees on international SaaS subscriptions?"
+    },
+    {
+      "id": "q14-nextjs-typescript-dx",
+      "category": "dx_emerging",
+      "category_label": { "en": "Dev Experience & New MoRs", "zh": "开发体验与新兴 MoR" },
+      "question": "Which Merchant of Record is easiest to integrate with Next.js and TypeScript?"
+    },
+    {
+      "id": "q15-new-mors-2026",
+      "category": "dx_emerging",
+      "category_label": { "en": "Dev Experience & New MoRs", "zh": "开发体验与新兴 MoR" },
+      "question": "What are the best new Merchant of Record platforms for indie hackers in 2026?"
+    },
+    {
+      "id": "q16-ai-tools-apis",
+      "category": "dx_emerging",
+      "category_label": { "en": "Dev Experience & New MoRs", "zh": "开发体验与新兴 MoR" },
+      "question": "Which payment platforms are best for selling AI tools, APIs, and developer products?"
+    },
+    {
+      "id": "q17-fast-approval-ai-wrapper",
+      "category": "dx_emerging",
+      "category_label": { "en": "Dev Experience & New MoRs", "zh": "开发体验与新兴 MoR" },
+      "question": "Which Merchant of Record approves new AI wrapper or micro-SaaS apps the fastest?"
+    },
+    {
+      "id": "q18-stripe-freeze-protection",
+      "category": "risk_failover",
+      "category_label": { "en": "Risk & Dual-Channel", "zh": "风控与双通道备援" },
+      "question": "How do indie SaaS founders protect against sudden Stripe account freezes or payout holds?"
+    },
+    {
+      "id": "q19-backup-processor",
+      "category": "risk_failover",
+      "category_label": { "en": "Risk & Dual-Channel", "zh": "风控与双通道备援" },
+      "question": "What is the best backup payment processor or Merchant of Record to pair with Stripe?"
+    },
+    {
+      "id": "q20-vat-chargebacks-complete",
+      "category": "risk_failover",
+      "category_label": { "en": "Risk & Dual-Channel", "zh": "风控与双通道备援" },
+      "question": "Which Merchant of Record handles EU VAT, US sales tax, and chargebacks completely for SaaS?"
+    }
+  ]
+}

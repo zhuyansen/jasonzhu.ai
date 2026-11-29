@@ -49,6 +49,7 @@ const STATIC_PATHS = [
   "/research/ai-visibility", // 月度英文 AI 推荐榜总览
   "/research/ai-visibility/payments-mor", // 独立专页：独立开发/AI SaaS 收款与 MoR 平台 AI 推荐月榜
   "/research/ai-visibility/china-ai-global", // 独立专页：中国出海 AI 工具英文 AI 搜索推荐月榜
+  "/answer-index/ai-saas-payments-mor", // AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（Answer Index #1 · 20题×4引擎）
   "/contact",
   "/sitemap-html",
   "/privacy",
