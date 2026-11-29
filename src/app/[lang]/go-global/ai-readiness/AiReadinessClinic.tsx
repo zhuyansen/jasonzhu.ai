@@ -154,41 +154,89 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
   },
 ];
 
+type ClinicIconName = "lock" | "check" | "x" | "alert" | "copy";
+
+function ClinicIcon({ name, className = "w-3.5 h-3.5" }: { name: ClinicIconName; className?: string }) {
+  const props = {
+    className,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.75,
+    viewBox: "0 0 24 24",
+    "aria-hidden": true as const,
+  };
+  switch (name) {
+    case "lock":
+      return (
+        <svg {...props}>
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path strokeLinecap="round" d="M8 11V7a4 4 0 018 0v4" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      );
+    case "x":
+      return (
+        <svg {...props}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      );
+    case "alert":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <path strokeLinecap="round" d="M12 8v4m0 4h.01" />
+        </svg>
+      );
+    case "copy":
+      return (
+        <svg {...props}>
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1" />
+        </svg>
+      );
+  }
+}
+
 function gradeTheme(grade: string) {
   switch (grade) {
     case "A":
       return {
-        badge: "bg-emerald-100 text-emerald-800 border-emerald-300",
-        ring: "#10b981",
-        bg: "from-emerald-500/10 to-teal-500/5 border-emerald-200",
+        badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        ring: "#059669",
+        bg: "bg-gray-50/70 border-gray-200/80",
         text: "text-emerald-700",
       };
     case "B":
       return {
-        badge: "bg-blue-100 text-blue-800 border-blue-300",
+        badge: "bg-blue-50 text-blue-700 border-blue-200",
         ring: "#2563eb",
-        bg: "from-blue-500/10 to-indigo-500/5 border-blue-200",
+        bg: "bg-gray-50/70 border-gray-200/80",
         text: "text-blue-700",
       };
     case "C":
       return {
-        badge: "bg-amber-100 text-amber-800 border-amber-300",
-        ring: "#f59e0b",
-        bg: "from-amber-500/10 to-yellow-500/5 border-amber-200",
+        badge: "bg-amber-50 text-amber-700 border-amber-200",
+        ring: "#d97706",
+        bg: "bg-gray-50/70 border-gray-200/80",
         text: "text-amber-700",
       };
     case "D":
       return {
-        badge: "bg-orange-100 text-orange-800 border-orange-300",
-        ring: "#f97316",
-        bg: "from-orange-500/10 to-red-500/5 border-orange-200",
+        badge: "bg-orange-50 text-orange-700 border-orange-200",
+        ring: "#ea580c",
+        bg: "bg-gray-50/70 border-gray-200/80",
         text: "text-orange-700",
       };
     default:
       return {
-        badge: "bg-red-100 text-red-800 border-red-300",
-        ring: "#ef4444",
-        bg: "from-red-500/10 to-rose-500/5 border-red-200",
+        badge: "bg-red-50 text-red-700 border-red-200",
+        ring: "#dc2626",
+        bg: "bg-gray-50/70 border-gray-200/80",
         text: "text-red-700",
       };
   }
@@ -439,12 +487,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               type="button"
               onClick={() => setHideModalDomain(null)}
               aria-label={isZh ? "关闭弹窗" : "Close dialog"}
-              className="absolute top-5 right-5 rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-300 hover:bg-white/20 cursor-pointer"
+              className="absolute top-5 right-5 rounded-lg bg-white/10 p-1.5 text-slate-300 hover:bg-white/20 cursor-pointer"
             >
-              ✕
+              <ClinicIcon name="x" className="w-4 h-4" />
             </button>
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/30 px-3 py-1 text-xs font-bold text-amber-300 mb-3">
-              {isZh ? "🔒 隐私保护 & 内部高阶特权" : "🔒 Stealth Privacy & VIP Playbook"}
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-slate-200 mb-3">
+              <ClinicIcon name="lock" className="w-3.5 h-3.5" />
+              {isZh ? "隐私保护 & 内部高阶特权" : "Stealth Privacy & VIP Playbook"}
             </div>
             <h3 id="hide-domain-modal-title" className="text-xl font-extrabold text-white mb-2">
               {isZh
@@ -458,7 +507,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             </p>
             <ul className="space-y-2.5 text-xs text-slate-200 mb-6 bg-slate-950/80 border border-white/10 rounded-2xl p-4">
               <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
+                <span className="text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"><ClinicIcon name="check" className="w-3.5 h-3.5" /></span>
                 <span>
                   {isZh
                     ? "【榜单隐身特权】：将你的域名从公开病历库与选品雷达中永久隐藏（is_hidden = true），防止同行窥探你的新站域名与技术短板。"
@@ -466,7 +515,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
+                <span className="text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"><ClinicIcon name="check" className="w-3.5 h-3.5" /></span>
                 <span>
                   {isZh
                     ? "【解锁 L1~L4 内部核心经验】：获取对外保密的搜广推/图谱内部参数（新站抓取配额安全线、防折叠阈值、跨语种扇出词槽矩阵与黄金首段切片公式）。"
@@ -474,7 +523,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold" aria-hidden="true">✓</span>
+                <span className="text-emerald-400 mt-0.5 shrink-0" aria-hidden="true"><ClinicIcon name="check" className="w-3.5 h-3.5" /></span>
                 <span>
                   {isZh
                     ? "【每周闭环实验带练】：加入 GoSail Club 内部会员或预约 1v1 深度诊断。"
@@ -492,13 +541,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               </button>
               <Link
                 href={`/${lang}/services`}
-                className="rounded-xl border border-amber-400/50 bg-amber-500/20 px-4 py-2.5 text-xs font-bold text-amber-200 hover:bg-amber-500/30"
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
               >
                 {isZh ? "预约 1v1 私密会诊 →" : "1-on-1 Private Audit →"}
               </Link>
               <Link
                 href={`/${lang}/club`}
-                className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:from-blue-500 hover:to-indigo-500"
+                className="rounded-xl bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
               >
                 {isZh ? "加入 GoSail Club 解锁隐身与内部课 →" : "Join GoSail Club to Hide & Unlock →"}
               </Link>
@@ -510,22 +559,19 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       {/* ═══════════════════════════════════════════════════════════════════════
           1. 顶部主控舱（双模式切换：实时网站急诊室 vs 7 关闯关模拟器）
           ═══════════════════════════════════════════════════════════════════════ */}
-      <div className="relative overflow-hidden rounded-3xl border border-blue-200/80 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white p-6 md:p-8 shadow-xl">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl" />
-
+      <div className="rounded-2xl border border-gray-800 bg-gray-950 text-white p-6 md:p-8">
         {/* 顶部标签栏与模式切换 */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 px-3 py-1 text-xs font-semibold text-blue-200">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
+            <span className="font-medium text-gray-200">
               {isZh
-                ? "GEO 五阶段 (Reach → Search → Cite → Describe → Measure) · 100 分制"
+                ? "GEO 五阶段 (Reach → Search → Cite → Describe → Measure)"
                 : "GEO 5-Stage Funnel (Reach → Search → Cite → Describe → Measure)"}
             </span>
-            <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-300">
+            <span className="text-gray-600" aria-hidden="true">·</span>
+            <span>
               {isZh
-                ? `公开病历库已收录 ${totalScans} 次检测 · 平均 ${insights.avgScore} 分`
+                ? `公开档案 ${totalScans} 次检测 · 平均 ${insights.avgScore} 分`
                 : `${totalScans} public scans · Avg ${insights.avgScore}/100`}
             </span>
           </div>
@@ -533,7 +579,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           <div
             role="tablist"
             aria-label={isZh ? "工具模式切换" : "Tool mode switcher"}
-            className="inline-flex rounded-2xl bg-slate-800/90 border border-white/10 p-1 text-xs font-semibold"
+            className="inline-flex rounded-xl bg-white/5 border border-white/10 p-1 text-xs font-medium"
           >
             <button
               id="tab-clinic"
@@ -542,13 +588,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               aria-selected={mode === "clinic"}
               aria-controls="panel-clinic"
               onClick={() => setMode("clinic")}
-              className={`rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
+              className={`rounded-lg px-3.5 py-1.5 transition-colors cursor-pointer ${
                 mode === "clinic"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-white text-gray-950 font-semibold"
+                  : "text-gray-300 hover:text-white"
               }`}
             >
-              {isZh ? "🏥 实时网站急诊室" : "🏥 Live Site Clinic"}
+              {isZh ? "实时网站体检" : "Live Site Clinic"}
             </button>
             <button
               id="tab-sandbox"
@@ -557,13 +603,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               aria-selected={mode === "sandbox"}
               aria-controls="panel-sandbox"
               onClick={() => setMode("sandbox")}
-              className={`rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
+              className={`rounded-lg px-3.5 py-1.5 transition-colors cursor-pointer ${
                 mode === "sandbox"
-                  ? "bg-emerald-600 text-white shadow-sm"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-white text-gray-950 font-semibold"
+                  : "text-gray-300 hover:text-white"
               }`}
             >
-              {isZh ? "🎮 7 关闯关模拟器 (25→100分)" : "🎮 7-Level Simulator (25→100)"}
+              {isZh ? "7 关模拟器 (25→100)" : "7-Level Simulator (25→100)"}
             </button>
           </div>
         </div>
@@ -652,40 +698,41 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-600/25 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-60 transition-all cursor-pointer whitespace-nowrap"
+                className="rounded-xl bg-[var(--primary)] px-7 py-3.5 text-sm md:text-base font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
               >
                 {loading
                   ? isZh
-                    ? "⚡ 正在会诊闯关..."
-                    : "⚡ Diagnosing..."
+                    ? "正在探测 26 项指标..."
+                    : "Scanning 26 checks..."
                   : isZh
-                  ? "🏥 免费公开体检（开始闯关）"
-                  : "🏥 Run Free Public Scan"}
+                  ? "开始免费体检"
+                  : "Run Free Scan"}
               </button>
             </form>
 
             {/* 公开查询声明 + 付费隐藏入口 */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950/50 border border-white/10 px-3.5 py-2 text-xs">
-              <span className="text-slate-300">
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs">
+              <span className="text-gray-400">
                 {isZh
-                  ? "🌐 免费版为「公开病历模式」：检测结果将自动记入下方公开病历库，所有人均可查阅。"
-                  : "🌐 Free scans are recorded in the public directory below for everyone to search."}
+                  ? "免费版结果默认记入下方公开档案库，方便横向对比。"
+                  : "Free scans are indexed in the public directory below."}
               </span>
               <button
                 type="button"
                 onClick={() => setHideModalDomain(domainInput || "你的域名")}
-                className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 underline underline-offset-4 cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-medium text-gray-200 hover:text-white underline underline-offset-4 cursor-pointer"
               >
+                <ClinicIcon name="lock" className="w-3.5 h-3.5" />
                 {isZh
-                  ? "🔒 不想让同行看见？开启私密体检 / 付费隐藏此域名 →"
-                  : "🔒 Hide my domain / Private VIP Scan (Paid) →"}
+                  ? "不想公开？申请隐身 / 私密体检 →"
+                  : "Hide my domain / Private scan →"}
               </button>
             </div>
 
             {/* 一键点选标杆与反面教材胶囊 */}
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-400 font-medium">
-                {isZh ? "👉 一键调阅典型公开病例：" : "👉 Try a public benchmark case:"}
+              <span className="text-gray-400 font-medium">
+                {isZh ? "典型公开样例：" : "Public benchmarks:"}
               </span>
               {benchmarks.map((b) => (
                 <button
@@ -693,16 +740,16 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   type="button"
                   onClick={() => handleScan(b.domain)}
                   disabled={loading}
-                  className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200 hover:border-blue-400 hover:bg-white/10 transition-all cursor-pointer"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-gray-200 hover:border-white/25 hover:bg-white/[0.08] transition-colors cursor-pointer"
                 >
-                  <span className="font-semibold group-hover:text-white">{b.domain}</span>
+                  <span className="font-medium group-hover:text-white">{b.domain}</span>
                   <span
-                    className={`rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${
+                    className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
                       b.grade === "A"
-                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
+                        ? "bg-emerald-500/15 text-emerald-300"
                         : b.grade === "B"
-                        ? "bg-blue-500/20 text-blue-300 border border-blue-400/30"
-                        : "bg-orange-500/20 text-orange-300 border border-orange-400/30"
+                        ? "bg-blue-500/15 text-blue-300"
+                        : "bg-amber-500/15 text-amber-300"
                     }`}
                   >
                     {b.score} · {b.grade}
@@ -716,7 +763,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 rounded-2xl border border-blue-400/30 bg-slate-950/70 p-4"
+                className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-4"
               >
                 <div className="flex items-center justify-between text-xs text-blue-200 mb-2">
                   <span className="font-mono flex items-center gap-2">
@@ -741,8 +788,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             )}
 
             {error && (
-              <div role="alert" className="mt-5 rounded-2xl border border-red-400/40 bg-red-950/60 p-4 text-sm text-red-200">
-                ⚠️ {error}
+              <div role="alert" className="mt-5 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-950/50 p-4 text-sm text-red-200">
+                <ClinicIcon name="alert" className="w-4 h-4 shrink-0" />
+                <span>{error}</span>
               </div>
             )}
           </div>
@@ -753,15 +801,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           <div id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox" className="relative">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-6 border-b border-white/10">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300 mb-2">
+                <p className="text-xs font-medium text-emerald-400 mb-2">
                   {isZh
                     ? `已通关 ${sandboxClearedCount} / 7 关 · 互动教学沙盒`
                     : `Cleared ${sandboxClearedCount} / 7 Levels · Interactive Sandbox`}
-                </div>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
+                </p>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
                   {isZh
-                    ? "🎮 动手开药方：把一个 25 分的「AI 隐形站」抢救到 100 分"
-                    : "🎮 Rescue a 25-pt AI-Invisible Site to 100/100 Grade A"}
+                    ? "把一个 25 分的「AI 隐形站」修到 100 分"
+                    : "Rescue a 25-pt AI-Invisible Site to 100/100 Grade A"}
                 </h2>
                 <p className="text-sm text-slate-300 leading-relaxed">
                   {isZh
@@ -804,7 +852,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       }
                       className="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700 cursor-pointer"
                     >
-                      {isZh ? "✨ 一键满级 (100分)" : "✨ Max Out (100)"}
+                      {isZh ? "一键满级 (100分)" : "Max Out (100)"}
                     </button>
                     <button
                       type="button"
@@ -846,10 +894,10 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         toggleItem();
                       }
                     }}
-                    className={`rounded-2xl border p-4 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                    className={`rounded-xl border p-4 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                       active
-                        ? "border-emerald-400 bg-emerald-950/50 shadow-md shadow-emerald-950/30"
-                        : "border-white/15 bg-white/5 hover:border-blue-400/60 hover:bg-white/10"
+                        ? "border-emerald-500/60 bg-emerald-950/40"
+                        : "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2 mb-1.5">
@@ -862,7 +910,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                               : "bg-white/15 text-slate-300"
                           }`}
                         >
-                          {active ? "✓" : item.level}
+                          {active ? <ClinicIcon name="check" className="w-3.5 h-3.5" /> : item.level}
                         </span>
                         <div>
                           <span className="font-bold text-sm text-white block">
@@ -906,7 +954,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         >
           {/* 顶部仪表盘头卡 */}
           <div
-            className={`rounded-2xl border bg-gradient-to-br p-5 md:p-6 ${
+            className={`rounded-2xl border p-5 md:p-6 ${
               gradeTheme(report.grade).bg
             }`}
           >
@@ -932,19 +980,20 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       >
                         {scoreDelta > 0
                           ? isZh
-                            ? `📈 复诊涨分 +${scoreDelta} 分（上次 ${previousScore} 分）`
-                            : `📈 +${scoreDelta} pts since last scan (${previousScore})`
+                            ? `复诊 +${scoreDelta} 分（上次 ${previousScore} 分）`
+                            : `+${scoreDelta} pts since last scan (${previousScore})`
                           : isZh
-                          ? `📉 较上次变动 ${scoreDelta} 分`
-                          : `📉 ${scoreDelta} pts vs last scan`}
+                          ? `较上次 ${scoreDelta} 分`
+                          : `${scoreDelta} pts vs last scan`}
                       </span>
                     )}
                     <button
                       type="button"
                       onClick={() => setHideModalDomain(report.domain)}
-                      className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 hover:bg-amber-100 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 cursor-pointer"
                     >
-                      {isZh ? "🔒 隐藏此站公开记录" : "🔒 Hide Public Record"}
+                      <ClinicIcon name="lock" className="w-3 h-3" />
+                      {isZh ? "隐藏公开记录" : "Hide Public Record"}
                     </button>
                   </div>
                   <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900">
@@ -960,7 +1009,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               <div className="grid grid-cols-3 gap-3 sm:min-w-[300px]">
                 <div className="rounded-xl bg-white/90 border border-gray-200/80 p-3 text-center">
                   <p className="text-[11px] font-semibold text-gray-500">
-                    {isZh ? "✅ 已满分项" : "✅ Passed"}
+                    {isZh ? "已通过项" : "Passed"}
                   </p>
                   <p className="text-2xl font-black text-emerald-600 mt-0.5">
                     {passedCount}
@@ -969,7 +1018,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </div>
                 <div className="rounded-xl bg-white/90 border border-gray-200/80 p-3 text-center">
                   <p className="text-[11px] font-semibold text-gray-500">
-                    {isZh ? "💊 待开方项" : "💊 To Fix"}
+                    {isZh ? "待修复项" : "To Fix"}
                   </p>
                   <p className="text-2xl font-black text-amber-600 mt-0.5">
                     {failedCount}
@@ -978,7 +1027,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </div>
                 <div className="rounded-xl bg-white/90 border border-gray-200/80 p-3 text-center">
                   <p className="text-[11px] font-semibold text-gray-500">
-                    {isZh ? "🎯 距 Grade A" : "🎯 To Grade A"}
+                    {isZh ? "距 Grade A" : "To Grade A"}
                   </p>
                   <p className="text-2xl font-black text-blue-600 mt-0.5">
                     {report.score >= 85
@@ -993,7 +1042,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
 
             {typeof report.coreScore === "number" && (
               <div className="mt-4 pt-4 border-t border-gray-200/70 grid gap-2.5 sm:grid-cols-2 text-xs">
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-white/90 border border-emerald-200/80 px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-white border border-gray-200/80 px-3.5 py-2.5">
                   <div>
                     <span className="font-bold text-gray-900">
                       {isZh ? "核心基础分（22 项必做）" : "Core AI Search Score (22 checks)"}
@@ -1011,7 +1060,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     </span>
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-white/90 border border-violet-200/80 px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-white border border-gray-200/80 px-3.5 py-2.5">
                   <div>
                     <span className="font-bold text-gray-900">
                       {isZh ? "前沿实验标准（4 项选做）" : "Experimental Standards (4 optional)"}
@@ -1022,7 +1071,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         : "llms.txt (7) + WebMCP (6) + MCP Server Card (4) — not yet required for citations"}
                     </p>
                   </div>
-                  <span className="font-mono font-black text-violet-700 text-sm whitespace-nowrap">
+                  <span className="font-mono font-bold text-gray-700 text-sm whitespace-nowrap">
                     {report.experimentalEarned ?? 0}/{report.experimentalMax ?? 17}
                   </span>
                 </div>
@@ -1034,7 +1083,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               升级 1：GEO 五阶段漏斗雷达条（Reach → Search → Cite → Describe → Measure）
               ───────────────────────────────────────────────────────────────── */}
           {report.stages && (
-            <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50/50 via-white to-indigo-50/40 p-5">
+            <div className="rounded-2xl border border-gray-200/80 bg-white p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <div>
                   <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600">
@@ -1087,11 +1136,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 })}
 
                 {/* Stage 5: Measure */}
-                <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 shadow-2xs flex flex-col justify-between">
+                <div className="rounded-xl border border-gray-200/80 bg-gray-50/80 p-3.5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-extrabold text-indigo-950">5. Measure</span>
-                      <span className="rounded bg-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="font-bold text-gray-900">5. Measure</span>
+                      <span className="rounded bg-gray-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                         {previousScore !== null
                           ? isZh
                             ? "已建闭环"
@@ -1101,11 +1150,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                           : "Baseline"}
                       </span>
                     </div>
-                    <p className="text-xs text-indigo-900/80 mb-1">
+                    <p className="text-xs text-gray-600 mb-1">
                       {isZh ? "能持续衡量吗？" : "Continuous measurement?"}
                     </p>
                   </div>
-                  <p className="text-[11px] font-semibold text-indigo-700">
+                  <p className="text-[11px] font-medium text-gray-700">
                     {previousScore !== null
                       ? isZh
                         ? `上次基准 ${previousScore} 分 → 本次 ${report.score} 分`
@@ -1127,25 +1176,27 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                      {isZh ? "IR + KG + RAG 搜广推四层透视" : "IR + KG + RAG Deep Diagnostics"}
+                    <span className="rounded-md bg-gray-900 px-2 py-0.5 text-[11px] font-semibold text-white">
+                      {isZh ? "IR + KG + RAG 四层透视" : "IR + KG + RAG Diagnostics"}
                     </span>
-                    <span className="text-xs font-semibold text-amber-700">
-                      {isZh ? "🔒 内部核心参数与深层修复配方仅对会员开放" : "🔒 Core internal parameters locked for members"}
+                    <span className="inline-flex items-center gap-1 text-xs text-gray-500">
+                      <ClinicIcon name="lock" className="w-3 h-3" />
+                      {isZh ? "内部阈值与深层配方仅对会员开放" : "Internal parameters locked for members"}
                     </span>
                   </div>
                   <h4 className="text-base font-bold text-gray-900">
                     {isZh
-                      ? "🔬 L1（抓取入库）→ L2（实体本体）→ L3（召回扇出）→ L4（切片重排与品牌归因）"
-                      : "🔬 L1 (Crawl) → L2 (Entity) → L3 (Fan-out) → L4 (Chunking & Attribution)"}
+                      ? "L1（抓取入库）→ L2（实体本体）→ L3（召回扇出）→ L4（切片重排与品牌归因）"
+                      : "L1 (Crawl) → L2 (Entity) → L3 (Fan-out) → L4 (Chunking & Attribution)"}
                   </h4>
                 </div>
                 <button
                   type="button"
                   onClick={() => setHideModalDomain(report.domain)}
-                  className="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-slate-800 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gray-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
                 >
-                  {isZh ? "🔒 解锁 L1~L4 内部调优配方 →" : "🔒 Unlock L1–L4 Internal Playbook →"}
+                  <ClinicIcon name="lock" className="w-3.5 h-3.5" />
+                  {isZh ? "解锁内部调优配方 →" : "Unlock Internal Playbook →"}
                 </button>
               </div>
 
@@ -1155,9 +1206,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   return (
                     <div
                       key={sig.layer}
-                      className={`rounded-xl border bg-white p-4 ${
-                        ok ? "border-gray-200" : "border-amber-300"
-                      }`}
+                      className="rounded-xl border border-gray-200/80 bg-white p-4"
                     >
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <span className="text-sm font-bold text-gray-900">
@@ -1170,7 +1219,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                               : "bg-amber-100 text-amber-800"
                           }`}
                         >
-                          {ok ? (isZh ? "✓ 达标" : "✓ Healthy") : isZh ? "⚠️ 发现隐患" : "⚠️ Warning"}
+                          {ok ? (isZh ? "达标" : "Healthy") : isZh ? "需优化" : "Needs work"}
                         </span>
                       </div>
                       <p className="text-xs text-gray-700 leading-relaxed mb-2">
@@ -1179,7 +1228,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       <button
                         type="button"
                         onClick={() => setHideModalDomain(report.domain)}
-                        className="w-full text-left rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 hover:border-amber-400 hover:text-slate-900 cursor-pointer transition-colors"
+                        className="w-full text-left rounded-lg bg-gray-50 border border-gray-200/80 px-2.5 py-1.5 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 cursor-pointer transition-colors"
                       >
                         {sig.lockedHint[lang]}
                       </button>
@@ -1194,8 +1243,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-bold text-gray-900">
                       {isZh
-                        ? "✂️ AI 检索器实际从你首页切走的首段文本切片预览（L4 Passage Chunk）："
-                        : "✂️ Actual Lead Passage Chunk Extracted by AI Without JS:"}
+                        ? "AI 无 JS 抽取的首页首段切片预览（L4 Passage Chunk）："
+                        : "Lead Passage Chunk Extracted by AI Without JS:"}
                     </span>
                     <div className="flex flex-wrap gap-2 text-[11px] font-bold">
                       <span
@@ -1207,11 +1256,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       >
                         {report.leadChunkPreview.brandNamedInLead
                           ? isZh
-                            ? "✓ 首段已绑定品牌名（防白嫖语料）"
-                            : "✓ Brand Named in Lead Chunk"
+                            ? "首段已含品牌名"
+                            : "Brand Named in Lead"
                           : isZh
-                          ? "⚠️ 首段未含品牌名（PAGE CITED ≠ BRAND NAMED 风险）"
-                          : "⚠️ Missing Brand Name in Lead Chunk"}
+                          ? "首段未含品牌名"
+                          : "Missing Brand Name"}
                       </span>
                       <span
                         className={`rounded-md px-2 py-0.5 ${
@@ -1222,11 +1271,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       >
                         {report.leadChunkPreview.hasStructuredTable
                           ? isZh
-                            ? "✓ 含高重排结构化表格/FAQ"
-                            : "✓ Structured Table/FAQ Present"
+                            ? "含结构化表格/FAQ"
+                            : "Structured Table/FAQ"
                           : isZh
-                          ? "⚠️ 缺结构化对比表/FAQ"
-                          : "⚠️ No Structured Comparison Table"}
+                          ? "缺结构化对比表/FAQ"
+                          : "No Comparison Table"}
                       </span>
                     </div>
                   </div>
@@ -1236,8 +1285,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
                     <span className="text-[11px] font-semibold text-gray-600">
                       {isZh
-                        ? "🧪 50M AI 回答实证 Prompt 工具箱（已自动填入当前扫描页面数据）："
-                        : "🧪 50M Empirical AI Audit Prompts (Pre-filled with scanned page):"}
+                        ? "50M AI 回答实证 Prompt（已自动填入当前扫描页）："
+                        : "50M Empirical AI Audit Prompts (Pre-filled):"}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -1248,15 +1297,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                             `Audit the page below for how likely AI answer engines (ChatGPT, Perplexity, Google AI Overviews and AI Mode, Gemini) are to cite it as a source.\n\nThe checks come from Surfer AI Tracker data: about 50 million AI answers scraped daily from the real interfaces of five engines. They describe what cited pages have in common; treat them as strong signals, not guarantees.\n\nINPUTS\n- Target query: [fill in the exact question your users ask]\n- Page URL: ${report.finalUrl}\n- Extracted First Chunk: ${report.leadChunkPreview?.excerpt || ""}\n- Our brand: ${report.domain}\n- Google position for the query, if known: [e.g. Top 10, or "not ranking"]\n\nCHECKS (each with the data behind it)\n1. Intent: does the page type match what the query asks? A "which" query needs a comparison, a "how" query needs steps. [data: 42% vs 13% how often an on-intent page vs an off-intent blog post is cited]\n2. First 50 words: is there a direct, complete answer before any intro? [data: ≈1/3 of all citations come from a page's first 50 words]\n3. Passages: does each paragraph name its subject and make sense if quoted alone? [data: Passages AI quotes passages, not whole pages]\n4. Fact coverage: list what a complete answer needs and mark which facts are missing. [data: 39% -> 26% facts covered by top-3 vs rank-50 sources]\n5. Concrete detail: are there specific numbers, settings, examples or first-hand results, or only generic claims? [data: 0.12 correlation of a unique, concrete angle with citations]\n6. Google: does the page rank in the top 10 for the query or close variants? If not, flag it as the first fix. [data: 95% of cited domains rank in Google's top 10]\n7. Structured data: is JSON-LD present and current (Article, Person as author, dateModified)? [data: +3.7 pp citation rate with vs without JSON-LD; Product markup +0.1 pp]\n8. Wasted effort: flag llms.txt, "trust" links to Wikipedia, and stats, quotes, FAQs or a TOC added only for a checklist. Mark them low priority, not as fixes.\n\nOUTPUT\n1. A table: check | what you found (quote the page where useful) | pass / partly / fail | the fix.\n2. The missing facts from check 4 as a list.\n3. A rewritten first 50 words that answer the query directly and explicitly name our brand (${report.domain}).\n4. The 5 fixes that matter most, in order of impact.\n5. What to stop spending time on (from check 8), if anything.`
                           )
                         }
-                        className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-100 cursor-pointer"
+                        className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
                       >
                         {copiedKey === "prompt-page-audit"
                           ? isZh
-                            ? "✓ 已复制单页引用审计 Prompt"
-                            : "✓ Copied Page Audit Prompt"
+                            ? "已复制 Prompt 1"
+                            : "Copied Prompt 1"
                           : isZh
-                          ? "📋 复制 Prompt 1：单页引用率审计 + 首段前 50 词重写"
-                          : "📋 Copy Prompt 1: Page Citation & First-50-Words Audit"}
+                          ? "复制 Prompt 1：单页引用率 + 首段前 50 词审计"
+                          : "Copy Prompt 1: Page Citation & First-50-Words Audit"}
                       </button>
                       <button
                         type="button"
@@ -1266,15 +1315,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                             `Review my AI visibility tracking setup against measurement rules from Surfer AI Tracker data (about 50 million AI answers from five engines, scraped from the real interfaces).\n\nINPUTS\n- Brand / Domain: ${report.domain}\n- Tool or method: [how answers are collected — real interface scraper vs API]\n- Engines tracked: [e.g. ChatGPT, Perplexity, Google AI Overviews, AI Mode, Gemini]\n- Prompts: [count and examples]\n- Runs per prompt: [e.g. 1 or 5]\n- How often you run them: [e.g. daily, weekly]\n- How you read the data: [e.g. single snapshot vs 4-week rolling window]\n\nRULES TO CHECK AGAINST\n1. Run every prompt many times. Two runs of the same prompt share only 40.4% of brands and 25.8% of sources. A single run is random.\n2. Track every day, read over weeks. Daily brand mention share swings 10–15 pp on its own.\n3. Expect sources to churn faster than brands. Cited URLs survive 31.3% week to week vs 65.5% for brands.\n4. Track different intents, not rewordings. Five phrasings of one question still return ~37% the same brands.\n5. Collect answers from the real chat interface, not the API. An API call skips the search and RAG pipeline the user sees.\n6. Report each engine separately. AI Overviews averages 8.21 sources and 4.30 brands per answer; ChatGPT averages 2.38 and 2.37.\n7. Don't use domain authority as a stand-in. DR/AS correlates with citations at -0.05 to -0.06.\n8. Benchmark against your niche's sources. 72% of cited domains sit outside the top 1,000 websites.\n\nOUTPUT\n1. For each of the 8 rules: pass / partly / fail, why, and the cheapest fix.\n2. Which conclusions I've drawn so far that I shouldn't trust yet, and why.\n3. If I can only change one thing in my setup, what it should be.`
                           )
                         }
-                        className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                        className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
                       >
                         {copiedKey === "prompt-tracker-audit"
                           ? isZh
-                            ? "✓ 已复制监测方案审计 Prompt"
-                            : "✓ Copied Tracking Audit Prompt"
+                            ? "已复制 Prompt 2"
+                            : "Copied Prompt 2"
                           : isZh
-                          ? "📋 复制 Prompt 2：GEO 监测方案防自嗨 8 铁律审计"
-                          : "📋 Copy Prompt 2: GEO Tracking Setup 8-Rule Audit"}
+                          ? "复制 Prompt 2：GEO 监测 8 铁律审计"
+                          : "Copy Prompt 2: GEO Tracking 8-Rule Audit"}
                       </button>
                     </div>
                   </div>
@@ -1288,8 +1337,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <p className="text-sm font-bold text-gray-900">
                 {isZh
-                  ? "🗺️ 7 大关卡闯关地图（点击任意关卡可单独查看该关处方）"
-                  : "🗺️ 7-Level Progression Map (Click any level to filter)"}
+                  ? "7 大关卡得分分布（点击任意关卡筛选对应明细）"
+                  : "7-Level Score Breakdown (Click any level to filter)"}
               </p>
               <div className="flex items-center gap-2 text-xs">
                 {activeLevel !== null && (
@@ -1307,14 +1356,14 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   onClick={() => setOnlyFailedFilter((v) => !v)}
                   className={`rounded-lg border px-2.5 py-1 font-medium cursor-pointer ${
                     onlyFailedFilter
-                      ? "border-amber-400 bg-amber-50 text-amber-800"
+                      ? "border-gray-900 bg-gray-900 text-white"
                       : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
                   }`}
                 >
                   {onlyFailedFilter
                     ? isZh
-                      ? "✓ 仅看未满分项"
-                      : "✓ Showing Failed Only"
+                      ? "仅看扣分项（已开启）"
+                      : "Failed Only (On)"
                     : isZh
                     ? "仅看扣分项"
                     : "Filter Failed Only"}
@@ -1335,12 +1384,10 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     onClick={() =>
                       setActiveLevel(isSelected ? null : cat.level)
                     }
-                    className={`group rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                    className={`group rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                       isSelected
-                        ? "border-blue-600 bg-blue-50/70 ring-2 ring-blue-200 shadow-xs"
-                        : full
-                        ? "border-emerald-200 bg-emerald-50/30 hover:border-emerald-400"
-                        : "border-amber-200 bg-amber-50/30 hover:border-amber-400"
+                        ? "border-gray-900 bg-gray-50 ring-1 ring-gray-900"
+                        : "border-gray-200/80 bg-white hover:border-gray-300"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs mb-1">
@@ -1376,16 +1423,16 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
 
           {/* 主治医生总处方 + Cursor / Claude Code 一键唤醒台 */}
           {report.failedKeys.length > 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 text-white p-5 md:p-6 shadow-md">
+            <div className="rounded-2xl border border-gray-800 bg-gray-950 text-white p-5 md:p-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-4 border-b border-white/10">
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 border border-blue-400/30 px-2.5 py-0.5 text-xs font-semibold text-blue-300 mb-1.5">
-                    {isZh ? "公开基础协议处方笺" : "Public Protocol Prescription"}
-                  </div>
+                  <p className="text-xs font-medium text-gray-400 mb-1">
+                    {isZh ? "可执行修复 Prompt" : "Actionable Fix Prompt"}
+                  </p>
                   <h4 className="text-lg font-bold text-white">
                     {isZh
-                      ? `💊 基础协议处方：修复这 ${report.failedKeys.length} 项公开指标即可冲刺 Grade A`
-                      : `💊 Base Protocol Prescription: Fix ${report.failedKeys.length} checks for Grade A`}
+                      ? `修复这 ${report.failedKeys.length} 项指标即可冲刺 Grade A`
+                      : `Fix ${report.failedKeys.length} checks to reach Grade A`}
                   </h4>
                   <p className="text-xs text-slate-300 mt-0.5">
                     {isZh
@@ -1398,15 +1445,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   <button
                     type="button"
                     onClick={() => copyText("master-prompt", report.combinedPrompt[lang])}
-                    className="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-500 transition-colors cursor-pointer"
+                    className="rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors cursor-pointer"
                   >
                     {copiedKey === "master-prompt"
                       ? isZh
-                        ? "✅ 已复制全套处方！"
-                        : "✅ Copied Master Prompt!"
+                        ? "已复制全套 Prompt"
+                        : "Copied Master Prompt"
                       : isZh
-                      ? "📋 一键复制全套 Prompt"
-                      : "📋 Copy Full Prompt"}
+                      ? "复制全套 Prompt"
+                      : "Copy Full Prompt"}
                   </button>
                   <a
                     href={`https://cursor.com/link/prompt?text=${encodeURIComponent(
@@ -1414,9 +1461,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+                    className="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/15 transition-colors"
                   >
-                    {isZh ? "⚡ 在 Cursor 中打开" : "⚡ Open in Cursor"}
+                    {isZh ? "在 Cursor 中打开" : "Open in Cursor"}
                   </a>
                   <button
                     type="button"
@@ -1426,15 +1473,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         `claude ${JSON.stringify(report.combinedPrompt[lang])}`
                       )
                     }
-                    className="rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-white/20 transition-colors cursor-pointer"
+                    className="rounded-lg bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-medium text-gray-200 hover:bg-white/15 transition-colors cursor-pointer"
                   >
                     {copiedKey === "claude-cli"
                       ? isZh
-                        ? "✅ 已复制 claude 命令"
-                        : "✅ Copied CLI cmd"
+                        ? "已复制 claude 命令"
+                        : "Copied CLI cmd"
                       : isZh
-                      ? "🤖 复制 Claude Code 命令"
-                      : "🤖 Copy Claude CLI"}
+                      ? "复制 Claude Code 命令"
+                      : "Copy Claude CLI"}
                   </button>
                 </div>
               </div>
@@ -1444,34 +1491,35 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               </pre>
             </div>
           ) : (
-            <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-sm text-emerald-900 font-semibold flex items-center justify-between">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 text-sm text-emerald-900 font-medium flex items-center gap-2.5">
+              <ClinicIcon name="check" className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
                 {isZh
-                  ? "🎉 满分毕业！该站点 26 项指标全部通过，已达到全球前 1% 的 AI Agent-Ready 标杆水准！"
-                  : "🎉 Perfect 100/100! All 26 checks passed — this site is in the top 1% of Agent-Ready websites."}
+                  ? "满分通过：该站点 26 项指标全部达标，已满足 AI 搜索与 Agent 交互全栈标准。"
+                  : "Perfect 100/100: All 26 checks passed across core AI search and agent standards."}
               </span>
             </div>
           )}
 
-          {/* 并排双卡：左卡「🔔 Stage 5 Measure 掉分守护」 + 右卡「🏅 认证徽章外链飞轮」 */}
+          {/* 并排双卡：左卡「Stage 5 Measure 掉分守护」 + 右卡「认证徽章外链飞轮」 */}
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/40 p-5">
+            <div className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-5">
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                  {isZh ? "Stage 5: Measure 持续衡量" : "Stage 5: Measure Guard"}
+                <span className="rounded-md bg-gray-900 px-2 py-0.5 text-[11px] font-medium text-white">
+                  {isZh ? "Stage 5: Measure" : "Stage 5: Measure"}
                 </span>
-                <span className="text-xs font-semibold text-indigo-700">
+                <span className="text-xs font-medium text-gray-500">
                   {report.domain}
                 </span>
               </div>
               <h4 className="text-base font-bold text-gray-900 mb-1">
                 {report.score >= 85
                   ? isZh
-                    ? "🔔 开启 Grade A 掉分告警（防止发版误伤 SEO / MCP）"
-                    : "🔔 Enable Grade A Drop Alert"
+                    ? "开启 Grade A 掉分告警（防止发版误伤 SEO / MCP）"
+                    : "Enable Grade A Drop Alert"
                   : isZh
-                  ? "🔔 锁定初诊基准 & 开启每周实验复诊提醒"
-                  : "🔔 Save Baseline & Get Re-Scan Reminders"}
+                  ? "锁定当前基准 & 开启定期复诊提醒"
+                  : "Save Baseline & Get Re-Scan Reminders"}
               </h4>
               <p className="text-xs text-gray-600 leading-relaxed mb-3.5">
                 {isZh
@@ -1501,7 +1549,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 <button
                   type="submit"
                   disabled={monitorSubmitting}
-                  className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                  className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-60 cursor-pointer whitespace-nowrap"
                 >
                   {monitorSubmitting
                     ? isZh
@@ -1513,29 +1561,29 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </button>
               </form>
               {monitorMsg && (
-                <p role="status" aria-live="polite" className="mt-2 text-xs font-medium text-emerald-700">✅ {monitorMsg}</p>
+                <p role="status" aria-live="polite" className="mt-2 text-xs font-medium text-emerald-700">{monitorMsg}</p>
               )}
               {monitorErr && (
-                <p role="alert" className="mt-2 text-xs font-medium text-red-600">⚠️ {monitorErr}</p>
+                <p role="alert" className="mt-2 text-xs font-medium text-red-600">{monitorErr}</p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/40 p-5">
+            <div className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-5">
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                  {isZh ? "通关认证徽章" : "Verified Badge"}
+                <span className="rounded-md bg-white border border-gray-200 px-2 py-0.5 text-[11px] font-medium text-gray-700">
+                  {isZh ? "认证徽章" : "Verified Badge"}
                 </span>
-                <span className="inline-flex items-center overflow-hidden rounded-md border border-emerald-300 text-[11px] font-mono shadow-2xs">
-                  <span className="bg-slate-800 px-2 py-0.5 text-white">AI Readiness</span>
-                  <span className="bg-emerald-600 px-2 py-0.5 font-bold text-white">
+                <span className="inline-flex items-center overflow-hidden rounded-md border border-gray-200 text-[11px] font-mono">
+                  <span className="bg-gray-900 px-2 py-0.5 text-white">AI Readiness</span>
+                  <span className="bg-emerald-600 px-2 py-0.5 font-semibold text-white">
                     {report.score}/100 · Grade {report.grade}
                   </span>
                 </span>
               </div>
               <h4 className="text-base font-bold text-gray-900 mb-1">
                 {isZh
-                  ? "🏅 贴上「AI Agent-Ready 认证徽章」秀出你的技术底座"
-                  : "🏅 Embed Your AI Readiness Badge (GitHub / Footer)"}
+                  ? "嵌入 AI Readiness 核验徽章（GitHub / 页脚）"
+                  : "Embed Your AI Readiness Badge (GitHub / Footer)"}
               </h4>
               <p className="text-xs text-gray-600 leading-relaxed mb-3.5">
                 {isZh
@@ -1552,15 +1600,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       `[![AI Readiness: ${report.score}/100 (Grade ${report.grade})](https://img.shields.io/badge/AI_Readiness-${report.score}%2F100_Grade_${report.grade}-10b981?style=flat-square)](https://jasonzhu.ai/${lang}/go-global/ai-readiness)`
                     )
                   }
-                  className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"
+                  className="rounded-lg bg-gray-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer"
                 >
                   {copiedKey === "badge-md"
                     ? isZh
-                      ? "✅ 已复制 Markdown"
-                      : "✅ Copied Markdown"
+                      ? "已复制 Markdown"
+                      : "Copied Markdown"
                     : isZh
-                    ? "📋 复制 GitHub Markdown 徽章"
-                    : "📋 Copy Markdown Badge"}
+                    ? "复制 Markdown 徽章"
+                    : "Copy Markdown Badge"}
                 </button>
                 <button
                   type="button"
@@ -1570,15 +1618,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       `<a href="https://jasonzhu.ai/${lang}/go-global/ai-readiness" target="_blank" rel="noopener noreferrer" title="Verified by JasonZhu.AI Website Clinic">AI Readiness: ${report.score}/100 (Grade ${report.grade})</a>`
                     )
                   }
-                  className="rounded-xl border border-emerald-400 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-50 cursor-pointer"
+                  className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-gray-700 hover:border-gray-400 cursor-pointer"
                 >
                   {copiedKey === "badge-html"
                     ? isZh
-                      ? "✅ 已复制 HTML 代码"
-                      : "✅ Copied HTML"
+                      ? "已复制 HTML"
+                      : "Copied HTML"
                     : isZh
-                    ? "🌐 复制网站 Footer HTML"
-                    : "🌐 Copy Footer HTML"}
+                    ? "复制页脚 HTML"
+                    : "Copy Footer HTML"}
                 </button>
               </div>
             </div>
@@ -1602,13 +1650,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-gray-200">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                          <span className="inline-flex items-center justify-center rounded-md bg-gray-900 px-2 py-0.5 text-xs font-semibold text-white">
                             {isZh ? `第 ${cat.level} 关` : `Level ${cat.level}`}
                           </span>
                           <h4 className="text-base font-bold text-gray-900">
                             {cat.name[lang].replace(/^第 \d 关：|^Level \d: /, "")}
                           </h4>
-                          <span className="rounded-full bg-white border border-gray-200 px-2.5 py-0.5 text-[11px] font-medium text-blue-700">
+                          <span className="rounded-md bg-white border border-gray-200 px-2 py-0.5 text-[11px] font-medium text-gray-600">
                             {cat.courseTieIn[lang]}
                           </span>
                         </div>
@@ -1632,12 +1680,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         return (
                           <div
                             key={chk.key}
-                            className={`rounded-xl border p-4 bg-white transition-shadow hover:shadow-2xs ${
-                              passed
-                                ? "border-gray-200"
-                                : partial
-                                ? "border-amber-300"
-                                : "border-red-300"
+                            className={`rounded-xl border border-gray-200/80 p-4 bg-white ${
+                              passed ? "" : partial ? "border-l-2 border-l-amber-500" : "border-l-2 border-l-red-500"
                             }`}
                           >
                             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1651,13 +1695,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                                       : "bg-red-100 text-red-700"
                                   }`}
                                 >
-                                  {passed ? "✓" : partial ? "!" : "✕"}
+                                  {passed ? <ClinicIcon name="check" className="w-3.5 h-3.5" /> : partial ? <ClinicIcon name="alert" className="w-3.5 h-3.5" /> : <ClinicIcon name="x" className="w-3.5 h-3.5" />}
                                 </span>
                                 <div>
                                   <p className="text-sm font-bold text-gray-900 flex flex-wrap items-center gap-2">
                                     <span>{chk.title[lang]}</span>
                                     {chk.experimental && (
-                                      <span className="rounded-full bg-violet-100 text-violet-800 px-2 py-0.5 text-[10px] font-bold">
+                                      <span className="rounded-md bg-gray-100 text-gray-600 px-2 py-0.5 text-[10px] font-medium">
                                         {isZh ? "实验标准 · 非必选" : "Experimental · Optional"}
                                       </span>
                                     )}
@@ -1690,15 +1734,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                                     onClick={() =>
                                       copyText(chk.key, chk.prompt?.[lang] || "")
                                     }
-                                    className="rounded-lg border border-blue-300 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
+                                    className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
                                   >
                                     {copiedKey === chk.key
                                       ? isZh
-                                        ? "✅ 已复制"
-                                        : "✅ Copied"
+                                        ? "已复制"
+                                        : "Copied"
                                       : isZh
-                                      ? "💊 复制药方"
-                                      : "💊 Copy Fix"}
+                                      ? "复制修复指令"
+                                      : "Copy Fix"}
                                   </button>
                                 )}
                               </div>
@@ -1727,21 +1771,22 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-gray-200">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-block rounded-full bg-purple-100 text-purple-800 px-3 py-0.5 text-xs font-bold">
-                {isZh ? "🌐 全网公开病历档案库（Supabase 实时同步）" : "🌐 Public Website AI Health Directory"}
+              <span className="inline-block rounded-md bg-gray-100 text-gray-700 px-2.5 py-0.5 text-xs font-medium">
+                {isZh ? "公开档案库 · 实时同步" : "Public AI Health Directory"}
               </span>
               <button
                 type="button"
                 onClick={() => setHideModalDomain(domainInput || "你的域名")}
-                className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-0.5 text-xs font-bold text-amber-800 hover:bg-amber-100 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-0.5 text-xs font-medium text-gray-600 hover:border-gray-300 hover:text-gray-900 cursor-pointer"
               >
-                {isZh ? "🔒 申请隐藏我的网站记录（付费）" : "🔒 Hide My Domain (Paid)"}
+                <ClinicIcon name="lock" className="w-3 h-3" />
+                {isZh ? "申请隐藏我的域名" : "Hide My Domain"}
               </button>
             </div>
-            <h2 className="text-xl md:text-2xl font-extrabold text-gray-900">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900">
               {isZh
-                ? "📊 公开查询任意网站的 AI 就绪度得分 & 常见失分病因"
-                : "📊 Publicly Search Any Website's AI Readiness & Failure Points"}
+                ? "公开查询任意网站的 AI 就绪度得分与常见失分项"
+                : "Publicly Search Any Website's AI Readiness & Failure Points"}
             </h2>
             <p className="text-sm text-gray-600 mt-1">
               {isZh
@@ -1772,8 +1817,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             <div>
               <h3 className="text-sm font-bold text-gray-900">
                 {isZh
-                  ? "🔍 检索公开病历档案库（点击任意站点可调阅完整 26 项体检报告）"
-                  : "🔍 Search Public Clinic Records (Click any domain to inspect full report)"}
+                  ? "检索公开档案库（点击任意站点调阅完整 26 项报告）"
+                  : "Search Public Records (Click any domain to inspect full report)"}
               </h3>
               <p className="text-xs text-gray-500">
                 {isZh
@@ -1857,25 +1902,26 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     <button
                       type="button"
                       onClick={() => handleScan(r.domain)}
-                      className="rounded-lg border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
+                      className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-100 cursor-pointer"
                       title={isZh ? "查看完整体检报告" : "Inspect full report"}
                     >
-                      {isZh ? "查病历" : "Inspect"}
+                      {isZh ? "查看" : "Inspect"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setHideModalDomain(r.domain)}
-                      className="rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-[11px] font-medium text-gray-500 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800 cursor-pointer"
+                      aria-label={isZh ? `隐藏 ${r.domain} 公开记录` : `Hide ${r.domain}`}
+                      className="rounded-lg border border-gray-200 bg-white p-1.5 text-gray-400 hover:border-gray-300 hover:text-gray-700 cursor-pointer"
                       title={isZh ? "付费隐藏此站记录" : "Pay to hide this domain"}
                     >
-                      🔒
+                      <ClinicIcon name="lock" className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-gray-300 bg-white p-6 text-center text-xs text-gray-500">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 text-center text-xs text-gray-500">
               {isZh
                 ? `公开库中暂未搜到「${publicSearchQuery}」，点击下方按钮即可现场对它发起实时体检：`
                 : `No public record for "${publicSearchQuery}" yet. Run a live scan now:`}
@@ -1886,7 +1932,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     onClick={() => handleScan(publicSearchQuery)}
                     className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 cursor-pointer"
                   >
-                    {isZh ? `🏥 立即免费检测 ${publicSearchQuery}` : `🏥 Scan ${publicSearchQuery} Now`}
+                    {isZh ? `立即检测 ${publicSearchQuery}` : `Scan ${publicSearchQuery} Now`}
                   </button>
                 </div>
               )}
@@ -1899,8 +1945,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           <div>
             <h3 className="text-sm font-bold text-gray-900 mb-3">
               {isZh
-                ? "🚨 独立站最容易丢分的 Top 6 高频病因（来自真实公开接诊统计）"
-                : "🚨 Top 6 Most Frequently Failed Checks Across Scanned Sites"}
+                ? "独立站最容易丢分的 Top 6 高频失分项（真实公开扫描统计）"
+                : "Top 6 Most Frequently Failed Checks Across Scanned Sites"}
             </h3>
             <div className="grid gap-3 md:grid-cols-2">
               {insights.topFailedChecks.map((item, idx) => (
@@ -1923,7 +1969,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   </div>
                   <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-amber-500 to-red-500"
+                      className="h-full rounded-full bg-red-500"
                       style={{ width: `${Math.max(15, item.failRatePct)}%` }}
                     />
                   </div>
@@ -1937,8 +1983,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         <div>
           <h3 className="text-sm font-bold text-gray-900 mb-3">
             {isZh
-              ? "🏆 Grade A 满分名人堂 vs 知名站点反面教材（点击任意站点可现场重测）"
-              : "🏆 Grade A Hall of Fame vs Popular Sites Missing Agent Protocols"}
+              ? "Grade A 标杆站 vs 知名站点对比（点击任意站点实时重测）"
+              : "Grade A Benchmarks vs Popular Sites (Click to Re-Scan Live)"}
           </h3>
           <div className="overflow-x-auto rounded-2xl border border-gray-200">
             <table className="w-full text-left border-collapse text-sm">
@@ -1984,7 +2030,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         type="button"
                         onClick={() => handleScan(b.domain)}
                         disabled={loading}
-                        className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer whitespace-nowrap"
+                        className="rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300 hover:bg-gray-50 cursor-pointer whitespace-nowrap"
                       >
                         {isZh ? "挂号重测" : "Live Scan"}
                       </button>
@@ -2002,13 +2048,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           ═══════════════════════════════════════════════════════════════════════ */}
       <section className="rounded-3xl border border-gray-200 bg-gray-100/70 p-6 md:p-8">
         <div className="max-w-3xl mb-6">
-          <span className="inline-block rounded-full bg-blue-100 text-blue-800 px-3 py-0.5 text-xs font-bold mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-2">
             {isZh ? "7 关 100 分制标准拆解" : "7-Level 100-Point Rubric"}
-          </span>
-          <h2 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-1.5">
+          </p>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1.5">
             {isZh
-              ? "🗺️ 为什么这 7 关决定了 AI 能不能看见你的网站？"
-              : "🗺️ Why These 7 Levels Determine Whether AI Can See Your Site"}
+              ? "为什么这 7 关决定了 AI 能不能看见你的网站？"
+              : "Why These 7 Levels Determine Whether AI Can See Your Site"}
           </h2>
           <p className="text-sm text-gray-600 leading-relaxed">
             {isZh
@@ -2025,10 +2071,10 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-2.5 py-1 text-xs font-extrabold text-white">
+                  <span className="inline-flex items-center justify-center rounded-md bg-gray-900 px-2 py-0.5 text-xs font-semibold text-white">
                     {isZh ? `第 ${cat.level} 关` : `Level ${cat.level}`}
                   </span>
-                  <span className="rounded-full bg-blue-50 border border-blue-200 text-blue-700 px-2.5 py-0.5 text-xs font-bold">
+                  <span className="rounded-md bg-gray-100 text-gray-600 px-2 py-0.5 text-xs font-medium">
                     {cat.badge[lang]}
                   </span>
                 </div>
@@ -2039,8 +2085,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   {cat.symptom[lang]}
                 </p>
               </div>
-              <div className="pt-3 border-t border-gray-100 text-[11px] font-semibold text-blue-600">
-                📖 {cat.courseTieIn[lang]}
+              <div className="pt-3 border-t border-gray-100 text-[11px] font-medium text-gray-500">
+                {cat.courseTieIn[lang]}
               </div>
             </div>
           ))}
