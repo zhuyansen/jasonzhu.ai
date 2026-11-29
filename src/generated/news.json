@@ -1,5 +1,73 @@
 [
   {
+    "slug": "2026-11-30",
+    "date": "2026-11-30",
+    "title": "AI 快讯 · 11月30日",
+    "items": [
+      {
+        "title": "Claude Code 红队技能包开源：含 85 项漏洞挖掘技能",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "summary": "开源项目 Claude-BugHunter 为 Claude Code 提供了一套完整的漏洞挖掘与外部红队技能包，内置 85 项技能、16 个斜杠命令及 681 个已披露漏洞报告模式，覆盖 24 类核心漏洞与企业身份基建攻击矩阵，大幅降低安全测试工作流搭建成本。",
+        "titleEn": "Claude-BugHunter Open-Sources 85 Security and Red-Team Skills",
+        "summaryEn": "Claude-BugHunter brings an open-source bundle of 85 skills and 16 slash commands to Claude Code for bug hunting and external red-teaming. Curating 681 disclosed-report patterns across 24 vulnerability classes plus enterprise identity and infrastructure matrices, it lets security teams deploy structured, auditable agentic testing workflows immediately."
+      },
+      {
+        "title": "Cursor 开源官方插件规范，标准化接入开发工具生态",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/cursor/plugins",
+        "summary": "Cursor 在 GitHub 公开了官方插件规范及示例仓库，明确每个插件作为独立目录并通过 .cursor-plugin/plugin.json 清单文件声明结构，目前已包含技能映射与学习复盘工具等官方插件，为第三方开发工具、框架与 SaaS 产品接入 Cursor 提供了统一标准。",
+        "titleEn": "Cursor Releases Official Plugin Specification and Starter Repository",
+        "summaryEn": "Cursor has published its official plugin specification and repository on GitHub, defining standalone plugin directories configured via a .cursor-plugin/plugin.json manifest. Starting with official utilities like a teaching and skill-mapping plugin, the release gives developer toolmakers and SaaS vendors a standardized path to integrate directly into Cursor."
+      },
+      {
+        "title": "HKUDS 开源 CLI-Anything，让软件原生适配智能体",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/HKUDS/CLI-Anything",
+        "summary": "港大 HKUDS 团队开源 CLI-Anything 及配套商店 CLI-Hub，主打将传统面向人类的软件转化为 AI 智能体可原生调用的命令行接口。开发者可通过 pip 快速安装并管理社区构建的各类 CLI 工具，为打通智能体与现有桌面及专业软件的交互提供了实用基建。",
+        "titleEn": "HKUDS Launches CLI-Anything to Make Software Agent-Native",
+        "summaryEn": "HKUDS open-sourced CLI-Anything alongside CLI-Hub, an ecosystem aimed at wrapping existing human-facing software into agent-native command-line interfaces. Developers can browse and install community-built CLIs via pip, bridging a key execution gap between autonomous AI agents and traditional software environments."
+      },
+      {
+        "title": "MiniMind 开源：3 元两小时从零训出 64M 大模型",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/jingyaogong/minimind",
+        "summary": "开源项目 MiniMind 面向个人消费级 GPU，支持以约 3 元成本和两小时时间从零训练出 64M 参数的超轻量语言模型，并完整开源了覆盖 MoE、预训练、SFT、LoRA、DPO、GRPO 等对齐方法及工具调用、智能体强化学习与视觉多模态的全链路极简代码，极具教学与实验价值。",
+        "titleEn": "MiniMind Lets Developers Train a 64M LLM in Two Hours",
+        "summaryEn": "MiniMind provides a minimal, end-to-end codebase for training a 64M-parameter language model from scratch in two hours for roughly 3 RMB on consumer GPUs. Covering MoE, pretraining, SFT, LoRA, DPO, GRPO, tool use, agentic RL, and vision extensions, it serves as a practical sandbox for mastering modern LLM pipelines."
+      },
+      {
+        "title": "代码训练数据市场爆发：前沿实验室如何采购编程语料",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+        "summary": "Latent Space 最新一期 AINews 聚焦快速膨胀的编程训练数据市场，梳理了当前前沿 AI 实验室在代码语料采购上的策略演变与供应链动向。随着编程智能体竞争白热化，高质量、可验证的代码与工程轨迹数据正成为决定模型编码能力上限的关键筹码。",
+        "titleEn": "Inside the Booming Coding Data Market for Frontier AI Labs",
+        "summaryEn": "Latent Space's AINews examines the rapidly expanding market for coding training data and how frontier labs source specialized programming datasets. As competition around coding agents intensifies, procuring verified code repositories and execution trajectories has become a decisive bottleneck for improving model performance."
+      },
+      {
+        "title": "职场 AI 偏见凸显：过度润色正干扰招聘与晋升评估",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/workplace/ai-bias-in-hr-hiring-job-applications/",
+        "summary": "Crunchbase News 分析指出，求职者与在职员工普遍借助 AI 生成高度精致的简历与工作产出，导致传统以表面完成度为核心的筛选和晋升机制失真。文章提醒科技团队与管理者需调整评估维度，从“文本润色度”转向可验证的实际问题解决能力。",
+        "titleEn": "AI-Polished Work Creates New Evaluation Bias in Hiring and HR",
+        "summaryEn": "Crunchbase News highlights how widespread AI use among job seekers and employees is producing uniformly polished applications and deliverables, skewing hiring and promotion decisions. Organizations relying on surface-level polish risk misjudging talent and are being pushed toward assessments grounded in real problem-solving."
+      }
+    ],
+    "jasonSays": "编程智能体生态正加速标准化，从 Cursor 官方插件规范到 CLI-Anything 与红队技能包，工具链的重点已转向可复用、可组合的执行接口。",
+    "jasonSaysEn": "The coding agent ecosystem is rapidly standardizing, as Cursor's plugin spec, CLI-Anything, and specialized skill bundles shift developer focus toward reusable execution interfaces.",
+    "filename": "2026-11-30.md",
+    "coverImage": "/news/2026-11-30.png",
+    "coverImageEn": "/news/en/2026-11-30.png",
+    "coverWebp": "/news/2026-11-30.webp",
+    "coverWebpEn": "/news/en/2026-11-30.webp"
+  },
+  {
     "slug": "2026-11-29",
     "date": "2026-11-29",
     "title": "AI 快讯 · 11月29日",
