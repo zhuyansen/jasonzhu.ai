@@ -1600,7 +1600,9 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
       homeRes.headers["x-payment-response"]
   );
   const x402ManifestFound =
-    /\bx402\b/i.test(mcpRes.text || "") || /\bx402\b/i.test(llmsRes.text || "");
+    mcpRes.status === 200 &&
+    !(mcpRes.headers["content-type"] || "").toLowerCase().includes("text/html") &&
+    /"x402"|x402/i.test(mcpRes.text || "");
   const x402Detected = x402HeaderFound || x402ManifestFound;
 
   const botAuthDirOk =
@@ -1643,10 +1645,10 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
         ? {
             zh: x402HeaderFound
               ? "检测到 HTTP 402 / Payment-Required 响应头"
-              : "在 MCP Server Card 或 llms.txt 中检测到 x402 结算声明",
+              : "在 MCP Server Card 中检测到 x402 结算声明",
             en: x402HeaderFound
               ? "Detected HTTP 402 / Payment-Required header"
-              : "Detected x402 settlement declaration in MCP card or llms.txt",
+              : "Detected x402 settlement declaration in MCP server card",
           }
         : {
             zh: "未检测到 HTTP 402 结算头或 x402 声明",
