@@ -4,18 +4,18 @@
 
 ## 标准化「一榜四吃」流程
 
-1. **站内极简白底榜单页**：发布 `/en/answer-index/<slug>` 与 `/zh/answer-index/<slug>`，并在 `/go-global/ai-readiness` 顶部挂细条横幅导流。
+1. **站内极简白底榜单页**：发布 `/en/geo/<slug>` 与 `/zh/geo/<slug>`（统一归口 `Jason Zhu GEO`），并在 `/go-global/ai-readiness` 顶部挂细条横幅导流。
 2. **Zenodo DOI 数据归档**：上传当期聚合 CSV + Methodology README 到 Zenodo（CC-BY-4.0），拿到永久 Concept DOI 后写回页面 JSON-LD 与 `llms.txt`。
-3. **社媒反差传播（X / Reddit / Dev.to）**：提炼 **3 个最具反差的数字**配 1 张对比图发布，并在 X 上 `@` 榜单里的中小挑战者厂商（如 Creem、Polar、Dodo Payments、Paddle）。
+3. **社媒反差传播（X / LinkedIn / Reddit / Dev.to）**：提炼 **3 个最具反差的数字**配 1 张对比图发布，并在 X 上 `@` 榜单里的中小挑战者厂商（如 Creem、Polar、Dodo Payments、Paddle）；LinkedIn/X 深度获客走「Comment-to-DM → `/lp/` 落地页 → 转化后 5 步分诊 → 内嵌 MCP 的 Google Doc」漏斗，详见 `ops/growth/linkedin-post-optin-mcp-funnel-playbook.md`。
 4. **严格数据合规**：公开仓库只存聚合分数、矩阵状态与 CSV，付费接口返回的完整回答原文与第三方 URL 仅存本地 `/tmp/` 或加密存档，不进 Git。
 
 ---
 
 ## 首批打穿（Phase 1）
 
-### #01 · 独立开发 / AI SaaS 收款与 MoR 英文 AI 推荐月榜（已启动）
+### #01 · 独立开发 / AI SaaS 收款与 MoR 英文 AI 推荐月榜（已上线）
 - **英文标题**：AI SaaS Payments & Merchant of Record (MoR) Answer Index
-- **路由**：`/[lang]/answer-index/ai-saas-payments-mor`
+- **路由**：`/[lang]/geo/payments-mor`（旧 `/[lang]/answer-index/ai-saas-payments-mor` 301 重定向）
 - **题库**：`ops/geo/indexes/payments-mor/questions.json`（20 题真实英文买方问题 × 4 引擎 × 2 采样 = 160 次实时回答）
 - **独家护城河叠加**：
   - 20 万条真实收款链接新增卖家占比与 AI 产品占比（Zenodo DOI `10.5281/zenodo.24386242`）
