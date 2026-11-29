@@ -25,7 +25,7 @@ const SITE_URL = "https://jasonzhu.ai";
 
 // 全站 JSON-LD：Person（本人）+ WebSite + Service（GoSail Club）+ AgentSkillsHub。
 // 个人站，不写公司（2026-11-21 Jason 定）：没有 Organization 节点，网站的作者和发布者、GoSail Club 的提供者都是 #person。
-// AgentSkillsHub 是作者办的另一个网站，单独一个节点，founder 指向 #person。
+// AgentSkillsHub 是作者办的另一个网站，单独一个节点，只写引用和 founder（指向 #person）。
 // 论文、数据集、开源工具不放进全站图，只在 /research、引用它的博客文章页和 /backlink-spam-list 输出（src/lib/profiles.ts 的 WORKS）。
 // 按路由语言输出中/英文描述与对应语言 URL，避免 /en 页向英文知识图谱与 Gemini 喂中文实体文本。
 function buildSiteJsonLd(lang: Locale) {
@@ -78,16 +78,15 @@ function buildSiteJsonLd(lang: Locale) {
     inLanguage: isZh ? "zh-CN" : "en",
   };
 
-  // AgentSkillsHub 的 sameAs 只放描述它自己的页面（Wikidata、Crunchbase）
+  // AgentSkillsHub 只写引用（@id、name、url）和 founder 这条关系：别名、sameAs 在 agentskillshub.top 自己的 JSON-LD 里，
+  // 这里抄一份只会和那边对不上（2026-11-29 查到这里 2 个 sameAs、那边 9 个）
   const relatedSitesJsonLd = RELATED_SITES.map((s) => ({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": s.id,
     name: s.name,
-    alternateName: s.alternateName,
     url: s.url,
     founder: person,
-    sameAs: s.sameAs,
   }));
 
   const serviceJsonLd = {

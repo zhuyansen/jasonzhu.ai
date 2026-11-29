@@ -3,7 +3,7 @@
 // PyPI 和 agentskillshub.top，等于说人就是论文、数据集和另一个网站。所以拆开：
 // - PERSON_PROFILES：只放代表本人的档案。全站 Person 的 sameAs、llms.txt「作者」段读它。
 // - WORKS：论文、数据集、开源工具。只进 /research、引用它的博客文章页、/backlink-spam-list 的 JSON-LD，作者指向 #person。
-// - RELATED_SITES：作者办的另一个网站。全站图里单独一个节点，founder 指向 #person，不挂在谁下面。
+// - RELATED_SITES：作者办的另一个网站。全站图里单独一个节点，只写引用（@id、name、url），founder 指向 #person，不挂在谁下面。
 // 改完跑 node scripts/check-entities.mjs（本地：node scripts/check-entities.mjs http://localhost:3000）。
 //
 // 2026-10-28 问四个 AI「Jason Zhu 是谁」：ChatGPT、Gemini 直接认出，豆包、DeepSeek 先列了一串同名的人，
@@ -219,13 +219,17 @@ export const WORKS: Work[] = [
   },
 ];
 
-/** 作者办的另一个网站。sameAs 只描述它自己。用 Organization 是因为要写 founder，@id 和它自己站上的 JSON-LD 一致。 */
+/**
+ * 作者办的另一个网站。用 Organization 是因为要写 founder，@id 和它自己站上的 JSON-LD 一致。
+ * 全站 JSON-LD 只输出引用（@type、@id、name、url）和 founder：founder 是本站要说的关系，别名、sameAs 这些属性只写在
+ * 它自己的网站上。2026-11-29 OpenSEO 实体检查发现这里抄的 sameAs 只有 2 个，agentskillshub.top 首页是 9 个，两边对不上。
+ * sameAs 只给 llms.txt「作者与关联站点」那一行用，不进 JSON-LD。
+ */
 export const RELATED_SITES = [
   {
     id: "https://agentskillshub.top/#organization",
     label: "Agent Skills Hub",
     name: "Agent Skills Hub",
-    alternateName: "AgentSkillsHub",
     url: "https://agentskillshub.top/",
     sameAs: [
       "https://www.wikidata.org/wiki/Q141986406",
