@@ -1,3 +1,4 @@
+import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import SubscribeForm from "@/components/SubscribeForm";
@@ -230,7 +231,7 @@ function LearnSeo({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
             {isZh ? "：Google 自己写的规则，有中文版，按这个顺序读：" : ": the rules from Google itself, read in this order:"}
           </p>
           <ol className="list-decimal pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
-            {LEARN_SEO.google.reads.map((r) => (
+            {(isFrozenPath(`/${l}${GO_GLOBAL}`) ? LEARN_SEO.google.reads : [...LEARN_SEO.google.reads, ...LEARN_SEO.google.reads2026]).map((r) => (
               <li key={r.url}>
                 <a href={hl(r.url, l)} {...OUT} className="font-medium text-blue-600 hover:underline">
                   {r.title[l]}

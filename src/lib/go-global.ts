@@ -1128,6 +1128,54 @@ export const LEARN_SEO = {
         },
       },
     ] as { title: { zh: string; en: string }; url: string; updated: string; why: { zh: string; en: string } }[],
+    // 2026-11-30 增补（与 X @GoSailGlobal 实测科普系列同步；冻结期间仅在非冻结的 /zh/go-global 渲染，2027-01-02 解冻后并入全语言）
+    reads2026: [
+      {
+        title: { zh: "Google 对第三方 SEO 工具与建议的官方指南", en: "Google Search's Guidance on Third-Party SEO Tools & Advice" },
+        url: "https://developers.google.com/search/docs/fundamentals/third-party-seo?hl=zh-cn",
+        updated: "2026-06-05",
+        why: {
+          zh: "官方原话：没有任何第三方 SEO / GEO 工具能拿到 Google 内部排名数据，也不存在 Google 认证的工具；看自己网站表现唯一可信源是 Search Console（下次有人卖「独家 AI 排名数据」直接甩这页）",
+          en: "Google states explicitly that no third-party SEO/GEO tool accesses internal ranking data and no tool is Google-certified; Search Console is the only authoritative source",
+        },
+      },
+      {
+        title: { zh: "大型网站抓取预算管理指南", en: "Crawl Budget Management for Large Sites" },
+        url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget?hl=zh-cn",
+        updated: "2026-07-22",
+        why: {
+          zh: "页面过万、高频更新，或 Search Console 里一堆「已发现，尚未编入索引」就要管抓取预算：提速且不报 5xx/429，清掉参数页和薄页，且 JS 渲染要排队、多数 AI 爬虫根本不跑 JS",
+          en: "Essential once a site exceeds 10k+ URLs or hits 'Discovered - currently not indexed': keep responses fast with no 5xx/429, prune parameterized/thin URLs, and avoid JS-only rendering",
+        },
+      },
+      {
+        title: { zh: "搜索生成式 AI 功能中的归因与事实性", en: "Attribution and Factuality in Search Generative AI Features" },
+        url: "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality?hl=zh-cn",
+        updated: "2026-11-24",
+        why: {
+          zh: "Google 官方拆解 AI Overviews / AI Mode 挑引用来源的机制：先看搜索排名、再做 Query Fan-Out 捞页面，最后给每句回答寻找能「佐证」事实的链接",
+          en: "Google's official breakdown of how AI Overviews and AI Mode select links: ranking baseline, query fan-out retrieval, and post-generation corroboration links",
+        },
+      },
+      {
+        title: { zh: "控制内容在 Google 生成式 AI 中的使用方式（三开关指南）", en: "Control How Your Content Is Used for Generative AI at Google" },
+        url: "https://developers.google.com/search/docs/fundamentals/gen-ai-controls?hl=zh-cn",
+        updated: "2026-11-24",
+        why: {
+          zh: "把容易误伤流量的三个开关拆清：Search Console AI 控制管 AIO/AI Mode 展示与链接；robots.txt 的 Google-Extended 管 Gemini 训练；GoogleOther 管非搜索抓取，互不绑架",
+          en: "Separates the three controls clearly: Search Console AI control (AIO/AI Mode links), robots.txt Google-Extended (Gemini training), and GoogleOther (non-search fetches)",
+        },
+      },
+      {
+        title: { zh: "web.dev：构建对 AI Agent 友好的网站（无障碍树 + WebMCP）", en: "web.dev: Build Agent-Friendly Websites (Accessibility Tree & WebMCP)" },
+        url: "https://web.dev/articles/ai-agent-site-ux?hl=zh-cn",
+        updated: "2026-04-01",
+        why: {
+          zh: "浏览器里的 AI Agent 靠截图、DOM 和无障碍树读网页（无障碍树最可靠）：按钮用 <button>、输入框配 label、可点元素加 cursor: pointer、别盖透明遮罩，并配合 WebMCP 暴露结构化工具",
+          en: "Google's web.dev guidance for browser agents: semantic <button> and <label>, visible pointer cues, no ghost overlays, accessibility tree clarity, and WebMCP tools",
+        },
+      },
+    ] as { title: { zh: string; en: string }; url: string; updated: string; why: { zh: string; en: string } }[],
   },
   gefei: {
     steps: [
