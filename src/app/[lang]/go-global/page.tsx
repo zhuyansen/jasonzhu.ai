@@ -241,6 +241,13 @@ function LearnSeo({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
               </li>
             ))}
           </ol>
+          {!isFrozenPath(`/${l}${GO_GLOBAL}`) && (
+            <p className="mt-2.5 text-xs">
+              <Link href={`/${l}${GO_GLOBAL}/official-docs`} className="font-medium text-blue-600 hover:underline">
+                {isZh ? "查看完整 26 篇官方一手文档总库（含 Google 2026 AI 新规 + Bing / OpenAI / Anthropic / Perplexity）→" : "View full 26-doc Official Primary Docs Hub →"}
+              </Link>
+            </p>
+          )}
           <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5">
             <p className="text-sm font-medium text-gray-900 mb-0.5">{isZh ? "Jesse 的「佛系 SEO」" : "Jesse's low-effort SEO"}</p>
             <p className="text-sm text-gray-600 leading-relaxed">{JESSE_SEO[l]}</p>

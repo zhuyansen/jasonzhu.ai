@@ -30,6 +30,7 @@ const STATIC_PATHS = [
   "/go-global/growth-stack", // 出海全栈工具清单 + 11 份数据（同上）
   "/go-global/agent-protocol-stack", // 六层 Agent 友好协议栈（L1–L6）工程哲学（2026-11-29）
   "/go-global/geo-decision-kit", // GEO 选词与品牌证据决策器（5 信号词分类 + 品牌证据加权 + AI-Proof 自测）
+  "/go-global/official-docs", // SEO / GEO 官方一手文档总库（26 篇核验：Google + web.dev + Bing + OpenAI + Anthropic + Perplexity）
   "/services",
   "/about",
   "/handbook",

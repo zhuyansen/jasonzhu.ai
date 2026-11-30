@@ -56,6 +56,17 @@ const CORE_TOOLS: {
       "Production-tested across jasonzhu.ai and agentskillshub.top: L0 IndexNow, L1 Discovery, L2 Low-Token Markdown, L3 Semantic Entities, L4 Flag-Free WebMCP, L5 Remote MCP, and L6 Frontier Watchlist.",
   },
   {
+    titleZh: "SEO / GEO 官方一手文档总库（26 篇核验：Google + Bing + OpenAI + Anthropic + Perplexity）",
+    titleEn: "Official SEO & GEO Primary Docs Hub (26 Verified: Google, Bing, OpenAI, Anthropic, Perplexity)",
+    urlZh: `${SITE_URL}/zh/go-global/official-docs`,
+    urlEn: `${SITE_URL}/en/go-global/official-docs`,
+    keywords: "google search central official docs third-party-seo crawl budget preferred sources search profiles gen-ai-controls bing noarchive openai anthropic perplexity bots 官方文档 爬虫",
+    passageZh:
+      "一页汇齐 26 篇实测 HTTP 200 的官方一手文档：Google 8 篇基础必读 + 2026 生成式 AI 归因/三开关/偏好信源/流量识别 + third-party-seo 防骗与抓取预算/JS/状态码排雷 + Bing/OpenAI/Anthropic/Perplexity 爬虫规范。",
+    passageEn:
+      "All 26 HTTP-200 verified official primary docs in one hub: Google fundamentals, 2026 generative AI attribution/controls/preferred sources, third-party-seo & technical SEO manuals, and Bing/OpenAI/Anthropic/Perplexity bot policies.",
+  },
+  {
     titleZh: "全球 SEO / GEO 六大流派地图",
     titleEn: "Global SEO / GEO Six Schools Map",
     urlZh: `${SITE_URL}/zh/go-global/seo-geo-schools`,

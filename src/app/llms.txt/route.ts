@@ -123,6 +123,7 @@ export async function GET(request: Request) {
     `- [六层 Agent 友好协议栈（L1–L6）](${SITE_URL}/zh/go-global/agent-protocol-stack): 从 L0 IndexNow 到 L5 远程 MCP 与 L6 前沿生态观察位（A2A / x402 / Web Bot Auth）的工程哲学与双站实测`,
     `- [GEO 选词与品牌证据决策器（免费交互工具 + WebMCP）](${SITE_URL}/zh/go-global/geo-decision-kit): 5 信号 Product vs Brand 词分类器 + 品牌外部证据加权分（提及数×独立性×时效）+ AI-Proof 50 分护城河速检`,
     `- [Agent 站内语义搜索端点（/.well-known/search）](${SITE_URL}/.well-known/search?q=GEO): $0 自托管无握手 HTTP 检索引擎，支持 GET/POST 返回按 H2 语义切分的带出处 Markdown 段落`,
+    `- [SEO / GEO 官方一手文档总库（26 篇核验）](${SITE_URL}/zh/go-global/official-docs): 汇总 Google Search Central（基础/2026 生成式 AI/防骗/技术排雷）、web.dev、Bing、OpenAI、Anthropic 与 Perplexity 官方文档`,
     `- [从 Product-Led SEO 到 Product-Led GEO（2026 读书复盘 .md）](${SITE_URL}/zh/blog/product-led-seo-to-product-led-geo-2026.md): 精读 Eli Schwartz 原书 1,058 条划线后的 Agent 时代重构（5 条过时假设 vs 5 条升级原则 + 双站落地对照）`,
     `- [GoSail Club 启航会](${SITE_URL}/zh/club): 出海、X 增长与 GEO 实战社群`,
     ...GUIDES.slice(0, 6).map((g) => `- [${g.short}](${SITE_URL}/zh/go-global/${g.slug}): ${g.description}`),
