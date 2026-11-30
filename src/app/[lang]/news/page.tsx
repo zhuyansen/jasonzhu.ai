@@ -44,17 +44,30 @@ export default async function NewsPage({
         <h1 className="text-3xl font-bold text-gray-900 mb-2">
           {isZh ? "AI 快讯" : "AI News"}
         </h1>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-gray-500">
             {isZh
               ? "每日精选 AI 行业动态：Skills 生态、出海实战、工具更新"
               : "Daily curated AI updates: Skills ecosystem, going global, tool releases"}
           </p>
+          <div className="flex items-center gap-2 shrink-0">
+          {/* Google 首选来源：官方的链接做法，读者点开后在 Google 里勾选本站。不加第三方脚本。 */}
+          <a
+            href="https://www.google.com/preferences/source?q=jasonzhu.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+          >
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z" />
+            </svg>
+            {isZh ? "设为 Google 首选来源" : "Add as a preferred source on Google"}
+          </a>
           <a
             href="/feed/news.xml"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-orange-600 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-orange-600 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors"
             title="RSS Feed"
           >
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -62,6 +75,7 @@ export default async function NewsPage({
             </svg>
             RSS
           </a>
+          </div>
         </div>
       </div>
 
