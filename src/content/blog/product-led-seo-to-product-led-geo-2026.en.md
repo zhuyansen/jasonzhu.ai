@@ -72,7 +72,7 @@ After auditing 30 of Eli Schwartz's 2025–2026 paid playbooks, we distilled the
 1. **5-Signal Product vs. Brand Classifier**: Score 0/1 across competitor name, evaluation modifiers (`best/vs/alternative/review`), third-party SERP dominance, category-level scope, and honesty requirements—**0–1 = Product Query** (SEO/tools win directly), **2–3 = Mixed**, **4–5 = Brand/Reputation Query** (requires off-site proof, never blog copy alone).
 2. **Brand Evidence Weighted Score**: `Σ(Independent Mentions × Independence 1–5 × Recency 0.25–1.0)` across 7 third-party proof buckets.
 3. **90-Second Landing Continuity & Follow-Up Flow**: Build post-citation bridge pages that answer the buyer's second question and deliver an interactive utility within 90 seconds.
-4. **Reddit Anti-Spam Guardrail (Risk Score ≤ 30)**: Never use <90-day accounts, tracked sales URLs, >3 subreddits/hour cross-posting, or upvote rings—getting called out poisons both community trust and LLM sentiment.
+4. **Reddit Anti-Spam Guardrail (Risk Score ≤ 30)**: Never use under-90-day accounts, tracked sales URLs, over 3 subreddits/hour cross-posting, or upvote rings—getting called out poisons both community trust and LLM sentiment.
 
 ## Related Reading & Live Tools
 
