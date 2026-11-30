@@ -79,9 +79,6 @@ excerpt: "啃完 Eli Schwartz《Product-Led SEO》划下 1,058 条笔记后的 2
 
 ---
 
-
----
-
 ## 五、2026 付费 Playbook 深度增补：把 GEO 三角彻底闭合
 
 精读完 Eli Schwartz 2025–2026 发布的 30 份付费 Playbook 后，我们把其中含金量最高的 4 个硬框架直接吸收并做成 [GEO 选词与品牌证据决策器（免费在线交互版 + WebMCP）](/zh/go-global/geo-decision-kit)：
@@ -91,8 +88,42 @@ excerpt: "啃完 Eli Schwartz《Product-Led SEO》划下 1,058 条笔记后的 2
 3. **点击后 90 秒着陆连续性（Landing Continuity）+ 追问流（Follow-up）**：AI 引用带进来的访客已读完一半答案，绝不丢进泛泛首页或强制 Demo 墙，而是在 90 秒内承接他的第二问并提供可交互工具。
 4. **Reddit 反垃圾红线（风险分 ≤ 30）**：站外社区共现严禁新号（不足 90 天）硬广、直贴带 UTM 销售链接、1 小时群发超过 3 个 Subreddit 或小号互赞——否则不仅被删帖封号，还会给 LLM 训练语料写入负向“信任”标签。
 
+---
+
+## 六、给新手的 SEO / GEO 上手闭环与底层书单（原书精华 × 2026 升级版）
+
+Eli Schwartz 在书中最后给初学者留了一套**不靠玄学技巧、直接用自家网站跑通「提出假设 → 验证 → 迭代」**的学习路径。我们把它原汁原味提纯，并补上 2026 年 AI 搜索 / GEO 的必做升级项：
+
+### 1. 4 步零成本上手闭环（今天就能跑）
+
+| 步骤 | 原书 2021 经典动作 | 2026 年 SEO + GEO 升级补丁 |
+| --- | --- | --- |
+| **第 1 步：查收录** | 在 Google 搜 `site:yourwebsite.com`，摸清全站哪些页面进了索引 | 同步检查 `robots.txt` 是否放行 `OAI-SearchBot` / `Claude-SearchBot` / `PerplexityBot`，并在主流 AI 引擎实测品牌名是否被准确归因 |
+| **第 2 步：查展示词** | 打开 [Google Search Console](https://search.google.com/search-console/about) 与 [Bing Webmaster Tools](https://www.bing.com/webmasters)，看网站因哪些**查询词（Queries）**获得展示 | **Bing 站长后台在 2026 年含金量暴涨**：除必应流量外，还带 **AI Performance 引用追踪**与 **IndexNow** 秒推；GSC 可把 X / YouTube / TikTok 加为平台资源 |
+| **第 3 步：查点击率** | 在控制台里盯每个展示词的 **点击率（CTR）**，针对已曝光或意外跑出来的词补内容、重写 Meta Description 拉点击、持续建外链 | 重点盯**「高展示、低点击」**词：很多已被 AI Overviews 截流，优化思路从“标题党骗点击”升级为“提供一手数据与在线工具，抢回引用位与高意图点击” |
+| **第 4 步：看站内行为** | 在 Google Analytics 里查 5 项数据：设备、城市/国家、访问过的页面、单次访问浏览页数、着陆页与退出页 | 在 GA4 里新增一组 **AI 引荐流量维度**（`chatgpt.com`、`perplexity.ai`、`claude.ai`），把自然搜索与 AI 推荐访客的停留深度和转化率并排对比 |
+
+### 2. 外部系统输入：只读「底层机制」，远离短命技巧
+
+- **3 本不过时的底层书**（Eli 原话：只讲具体技巧的 SEO 书很快过时，真正有用的是讲透搜索引擎如何运转的书）：
+  1. ***The Art of SEO***（Stephan Spencer、Eric Enge、Jessie C. Stricchiola）——系统讲透 SEO 为什么有效与如何运作的百科级教材；
+  2. ***I'm Feeling Lucky*（《我运气真好》）**（Google 第 59 号员工 Douglas Edwards）——从内部视角看懂 Google 的产品哲学与增长基因；
+  3. ***In the Plex*（《在复杂之中》）**（Steven Levy）——梳理 Google 搜索算法、广告隔离与工程文化如何长成今天的体系。
+- **4 个值得长期高频跟踪的博客**（警惕推销产品/服务的软文，保持批判性阅读）：
+  - [Google Search Central Blog](https://developers.google.com/search/blog)（官方一手公告，配合 [Google 搜索算法如何运作](https://www.google.com/search/howsearchworks/algorithms/) 及本站 [27 篇官方一手文档总库](/zh/go-global/official-docs) 阅读）
+  - [Search Engine Roundtable](https://www.seroundtable.com/)（Barry Schwartz 每日追踪算法波动与社区实测）
+  - [Search Engine Land](https://searchengineland.com/)（行业新闻与平台规则变动）
+  - [Search Engine Journal](https://www.searchenginejournal.com/)（实操案例与技术 SEO 拆解）
+- **会议、本地社群与社交网络**：
+  - 国际大会：Pubcon（拉斯维加斯秋季主会 + 奥斯汀/劳德代尔堡分会）、SMX（圣何塞春季 + 纽约秋季）、Content Marketing World（克利夫兰秋季）；
+  - 区域小圈子：如波特兰 SEMPDX、达拉斯 DFWSEM、旧金山湾区 Bay Area Search；
+  - 社交平台：X、LinkedIn、Facebook——具体账号会换代，但**持续和一线实战同行交流、交换真实实验结果**的习惯永远有效。
+
+> **收尾一句话**：懂这 4 步基础就足以跑出能赚钱的 SEO 战术；但想长期复利，必须像前五章说的那样，把这些战术嵌进**整体产品与品牌战略**里。
+
 ## 延伸阅读与实战工具
 
+- 官方总库：[SEO / GEO 官方一手文档总库（27 篇 Google / Bing / OpenAI / Anthropic / Perplexity 实测链接）](/zh/go-global/official-docs)
 - 体系总览：[六层 Agent 友好协议栈（L1–L6）：从被 AI 抓取到被 Agent 调用的工程哲学](/zh/go-global/agent-protocol-stack)
 - 流派坐标：[全球 SEO / GEO 六大流派地图（含 Eli Schwartz 所在第 1 派）](/zh/go-global/seo-geo-schools)
 - 立即自测：[AI 网站急诊室（30 秒实测你的网站走到哪一层，支持 14 天复测）](/zh/go-global/ai-readiness)

@@ -151,6 +151,12 @@ export default async function OfficialDocsHubPage({
               {g.num} · {g.title[lang]} ({g.items.length})
             </a>
           ))}
+          <a
+            href="#extended-learning"
+            className="rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-medium text-blue-800 hover:border-blue-400 transition-colors"
+          >
+            {isZh ? "05 · 延伸学习：4 步闭环 + 书单 + 博客" : "05 · Learning Loop, Books & Blogs"}
+          </a>
         </div>
       </header>
 
@@ -209,6 +215,152 @@ export default async function OfficialDocsHubPage({
             </ol>
           </section>
         ))}
+
+        <section id="extended-learning" className="scroll-mt-20">
+          <div className="mb-4 border-b border-gray-200 pb-3">
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+              <span className="mr-2 font-mono text-blue-600">05</span>
+              {isZh
+                ? "延伸学习：4 步上手闭环 + 3 本底层书单 + 4 个必追博客（2026 升级版）"
+                : "Extended Learning: 4-Step Loop, 3 Foundational Books & 4 Core Blogs (2026 Upgrade)"}
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">
+              {isZh
+                ? "整理自 Eli Schwartz《Product-Led SEO》经典学习路径，并补齐 2026 年 Bing AI 引用、AI 爬虫与 GA4 引荐归因升级项。"
+                : "Distilled from Eli Schwartz's Product-Led SEO learning path, upgraded for 2026 AI crawlers, Bing AI Performance, and GA4 AI referral tracking."}
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-gray-200 bg-white p-4">
+              <h3 className="text-sm font-bold text-gray-900 mb-2">
+                {isZh ? "4 步零成本实操闭环" : "4-Step Hands-On Loop"}
+              </h3>
+              <ol className="space-y-2 text-xs text-gray-700 leading-relaxed list-decimal pl-4">
+                <li>
+                  {isZh
+                    ? "搜 site:你的域名 查收录 + 核对 robots.txt 是否放行 OAI / Claude / Perplexity 检索爬虫。"
+                    : "Run site:yourdomain.com + verify robots.txt allows OAI, Claude, and Perplexity search bots."}
+                </li>
+                <li>
+                  {isZh
+                    ? "用 Google Search Console + Bing Webmaster Tools（含 AI Performance 与 IndexNow）看真实展示查询词。"
+                    : "Inspect real queries in Google Search Console + Bing Webmaster Tools (AI Performance & IndexNow)."}
+                </li>
+                <li>
+                  {isZh
+                    ? "盯控制台 CTR：针对已有曝光/意外查询词补内容、重写 Meta、建外链；高展示低点击词用一手数据/工具抢回引用。"
+                    : "Track CTR: expand winning queries, tighten metas, earn links, and win back AIO-intercepted queries with original data."}
+                </li>
+                <li>
+                  {isZh
+                    ? "在 GA4 看设备、地区、浏览深度、首末页，并单拉 chatgpt.com / perplexity.ai / claude.ai 引荐转化。"
+                    : "Audit device, geo, pages/session, and landing/exit pages in GA4—plus an AI referral segment."}
+                </li>
+              </ol>
+            </div>
+
+            <div className="rounded-xl border border-gray-200 bg-white p-4">
+              <h3 className="text-sm font-bold text-gray-900 mb-2">
+                {isZh ? "3 本不过时的底层书" : "3 Timeless Foundational Books"}
+              </h3>
+              <ul className="space-y-2 text-xs text-gray-700 leading-relaxed">
+                <li>
+                  <strong>The Art of SEO</strong>
+                  {isZh
+                    ? "（Stephan Spencer / Eric Enge / Jessie Stricchiola）：讲透搜索引擎原理与 SEO 为何有效。"
+                    : " (Spencer, Enge & Stricchiola): deep reference on how and why search works."}
+                </li>
+                <li>
+                  <strong>I&apos;m Feeling Lucky</strong>
+                  {isZh
+                    ? "（《我运气真好》，Google 59 号员工 Douglas Edwards）：看懂 Google 的产品哲学与增长基因。"
+                    : " (Douglas Edwards, Google #59): inside view of Google's early product culture."}
+                </li>
+                <li>
+                  <strong>In the Plex</strong>
+                  {isZh
+                    ? "（《在复杂之中》，Steven Levy）：还原 Google 搜索算法与商业边界的演进史。"
+                    : " (Steven Levy): how Google's algorithms and engineering moat took shape."}
+                </li>
+              </ul>
+              <p className="mt-3 text-[11px] text-gray-500">
+                {isZh
+                  ? "完整读后感与 2026 GEO 拆解见："
+                  : "Full review & 2026 GEO breakdown: "}
+                <Link
+                  href={`/${lang}/blog/product-led-seo-to-product-led-geo-2026`}
+                  className="text-blue-700 hover:underline font-medium"
+                >
+                  {isZh ? "《Product-Led SEO》到 GEO 2026 →" : "Product-Led SEO to GEO 2026 →"}
+                </Link>
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-gray-200 bg-white p-4">
+              <h3 className="text-sm font-bold text-gray-900 mb-2">
+                {isZh ? "4 个高频必追博客 + 圈子" : "4 Core Blogs & Communities"}
+              </h3>
+              <ul className="space-y-1.5 text-xs text-gray-700 leading-relaxed">
+                <li>
+                  <a
+                    href="https://developers.google.com/search/blog"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 font-medium hover:underline"
+                  >
+                    Google Search Central Blog ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.seroundtable.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 font-medium hover:underline"
+                  >
+                    Search Engine Roundtable ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://searchengineland.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 font-medium hover:underline"
+                  >
+                    Search Engine Land ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.searchenginejournal.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 font-medium hover:underline"
+                  >
+                    Search Engine Journal ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.google.com/search/howsearchworks/algorithms/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 font-medium hover:underline"
+                  >
+                    {isZh ? "Google：搜索算法如何运作 ↗" : "Google: How Search Algorithms Work ↗"}
+                  </a>
+                </li>
+              </ul>
+              <p className="mt-2.5 text-[11px] text-gray-500 leading-relaxed">
+                {isZh
+                  ? "线下/社群：Pubcon、SMX、Content Marketing World 及 X / LinkedIn 一线实战圈（警惕带货软文）。"
+                  : "Events & peers: Pubcon, SMX, Content Marketing World, plus practitioner groups on X & LinkedIn (read sales pitches skeptically)."}
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
 
       <section className="mt-12 rounded-2xl border border-blue-100 bg-blue-50/50 p-5">
@@ -239,6 +391,12 @@ export default async function OfficialDocsHubPage({
             className="rounded-lg border border-gray-200 bg-white px-3.5 py-2 font-medium text-gray-800 hover:border-blue-300"
           >
             {isZh ? "全球 SEO / GEO 六大流派地图 →" : "Global SEO/GEO 6 Schools Map →"}
+          </Link>
+          <Link
+            href={`/${lang}/blog/product-led-seo-to-product-led-geo-2026`}
+            className="rounded-lg border border-gray-200 bg-white px-3.5 py-2 font-medium text-gray-800 hover:border-blue-300"
+          >
+            {isZh ? "Product-Led SEO → GEO 2026 长文 →" : "Product-Led SEO → GEO 2026 Essay →"}
           </Link>
         </div>
       </section>

@@ -62,9 +62,6 @@ The evolution in one formula (with live production links):
 
 ---
 
-
----
-
 ## 5. 2026 Paid Playbook Addendum: Closing the GEO Triangle
 
 After auditing 30 of Eli Schwartz's 2025–2026 paid playbooks, we distilled the 4 highest-signal operational frameworks into our free interactive [GEO Decision Kit (WebMCP-ready)](/en/go-global/geo-decision-kit):
@@ -74,8 +71,42 @@ After auditing 30 of Eli Schwartz's 2025–2026 paid playbooks, we distilled the
 3. **90-Second Landing Continuity & Follow-Up Flow**: Build post-citation bridge pages that answer the buyer's second question and deliver an interactive utility within 90 seconds.
 4. **Reddit Anti-Spam Guardrail (Risk Score ≤ 30)**: Never use under-90-day accounts, tracked sales URLs, over 3 subreddits/hour cross-posting, or upvote rings—getting called out poisons both community trust and LLM sentiment.
 
+---
+
+## 6. Beginner's SEO & GEO Learning Loop + Foundational Reading List (Book Core × 2026 Upgrade)
+
+Eli Schwartz closes his SEO fundamentals with a no-fluff, hypothesis-driven loop you can run on your own site today—paired with timeless books and blogs that explain **how search engines work** rather than short-lived hacks:
+
+### 1. The 4-Step Hands-On Loop (Upgraded for 2026)
+
+| Step | Classic 2021 Action | 2026 SEO + GEO Upgrade |
+| --- | --- | --- |
+| **1. Check Indexation** | Run `site:yourwebsite.com` on Google to see what is indexed | Also verify `robots.txt` allows `OAI-SearchBot`, `Claude-SearchBot`, and `PerplexityBot`, and test brand attribution in live AI answers |
+| **2. Inspect Queries** | Open [Google Search Console](https://search.google.com/search-console/about) and [Bing Webmaster Tools](https://www.bing.com/webmasters) to see which queries generate impressions | **Bing Webmaster Tools is essential in 2026**: it adds **AI Performance citation tracking** and instant **IndexNow** pushes; GSC now supports social/video platform properties |
+| **3. Improve CTR** | Review query CTR inside Search Console; write content for discovered queries, tighten meta descriptions, and earn links | Flag **high-impression, low-CTR** queries intercepted by AI Overviews—shift from clickbait snippets to citable first-party datasets and interactive utilities |
+| **4. Study On-Site Behavior** | Check Google Analytics for devices, city/country, visited pages, pages per session, and landing/exit pages | Add an **AI referral segment in GA4** (`chatgpt.com`, `perplexity.ai`, `claude.ai`) to compare engagement and conversion against classic organic search |
+
+### 2. Timeless External Inputs (Mechanics Over Tricks)
+
+- **3 Foundational Books** (tactics age quickly; understanding search-engine mechanics compounds):
+  1. ***The Art of SEO*** by Stephan Spencer, Eric Enge, and Jessie C. Stricchiola — deep reference on the *why* and *how* of search.
+  2. ***I'm Feeling Lucky*** by Douglas Edwards (Google employee #59) — inside view of how Google grew its product and engineering culture.
+  3. ***In the Plex*** by Steven Levy — definitive story of Google's algorithms and business model.
+- **4 Core Blogs to Follow Regularly** (read critically whenever a post pitches a paid tool or agency):
+  - [Google Search Central Blog](https://developers.google.com/search/blog) (pair with [How Search Algorithms Work](https://www.google.com/search/howsearchworks/algorithms/) and our [27-Doc Official Primary Docs Hub](/en/go-global/official-docs))
+  - [Search Engine Roundtable](https://www.seroundtable.com/)
+  - [Search Engine Land](https://searchengineland.com/)
+  - [Search Engine Journal](https://www.searchenginejournal.com/)
+- **Conferences, Local Groups & Social Communities**:
+  - Flagship events: **Pubcon** (Las Vegas fall + Austin / Fort Lauderdale), **SMX** (San Jose spring + New York fall), **Content Marketing World** (Cleveland fall);
+  - Local chapters: **SEMPDX** (Portland), **DFWSEM** (Dallas), **Bay Area Search** (SF Bay Area);
+  - Social channels: X, LinkedIn, and Facebook—specific accounts change over time, but active peer exchange remains durable.
+
+> **Bottom line**: You only need these fundamentals to launch profitable SEO tactics—but lasting wins require integrating those tactics into a coherent **product and brand strategy**.
+
 ## Related Reading & Live Tools
 
+- Primary Specs: [Official SEO & GEO Primary Docs Hub (27 Verified Google / Bing / OpenAI / Anthropic / Perplexity Docs)](/en/go-global/official-docs)
 - Architecture: [The Six-Layer Agent-Friendly Protocol Stack (L1–L6)](/en/go-global/agent-protocol-stack)
 - Landscape: [Six Schools of SEO and GEO (featuring Eli Schwartz in School 1)](/en/go-global/seo-geo-schools)
 - Free Audit: [AI Readiness Clinic (26 Checks + L6 Probes + 14-Day Re-Check)](/en/go-global/ai-readiness)
