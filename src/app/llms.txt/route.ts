@@ -92,7 +92,8 @@ export async function GET(request: Request) {
   const lines = [
     "# JasonZhu.AI",
     "",
-    "> 前搜广推与知识图谱算法工程师 Jason Zhu（祝彦森）的 AI 出海实战站。",
+    "> JasonZhu.AI 是出海独立开发者的工程化实战库——用一手实测数据、免费交互工具和 L1–L6 Agent 协议栈，解决海外收款、AI 编程与 GEO 获客。",
+    "> JasonZhu.AI is an engineering-first playbook for global indie hackers—combining original benchmarks, free interactive tools, and the L1–L6 Agent Protocol Stack for cross-border payments and GEO.",
     "> 专注独立开发者出海（跨境收款/MoR 实测、英美公司注册）、X 平台增长变现与 AI 时代 GEO 优化。",
     "> 所有数据与教程基于第一手实操，附核实日期、实测成本与开源数据集。",
     "> Note: This file is a curated high-signal index with direct `.md` links for AI agents. For the complete archive of all posts, see `/llms-full.txt`.",

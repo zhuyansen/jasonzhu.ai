@@ -3,7 +3,7 @@
   "protocolVersion": "2025-06-18",
   "name": "jasonzhu-ai",
   "title": "JasonZhu.AI MCP Server",
-  "description": "Remote Streamable HTTP MCP server and browser WebMCP tools for JasonZhu.AI: deterministic SaaS payment/MoR net payout comparisons, monthly AI Visibility Indices, live 26-check AI Readiness audits, and hands-on AI & going-global guides.",
+  "description": "JasonZhu.AI is an engineering-first playbook for global indie hackers—combining original benchmarks, free interactive tools, and the L1–L6 Agent Protocol Stack for cross-border payments and GEO.",
   "endpoint": "https://jasonzhu.ai/api/mcp",
   "documentationUrl": "https://jasonzhu.ai/agents.md",
   "iconUrl": "https://jasonzhu.ai/favicon.ico",
@@ -11,7 +11,8 @@
   "serverInfo": {
     "name": "jasonzhu-ai",
     "title": "JasonZhu.AI MCP Server",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "description": "JasonZhu.AI is an engineering-first playbook for global indie hackers—combining original benchmarks, free interactive tools, and the L1–L6 Agent Protocol Stack for cross-border payments and GEO."
   },
   "transport": {
     "type": "streamable-http",
