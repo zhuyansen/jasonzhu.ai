@@ -110,7 +110,7 @@ const LAYER_MATRIX: LayerRow[] = [
     name: { zh: "前沿生态观察层", en: "Frontier Watchlist" },
     question: { zh: "未来多 Agent 异步协作、按次微支付与加密爬虫身份怎么提前占位？", en: "How to track multi-agent tasks, micropayments, and signed bots without overbuilding?" },
     specs: { zh: "A2A Agent Card（/.well-known/agent-card.json）· x402 微支付（HTTP 402）· Web Bot Auth（RFC 9421）· /.well-known/search（HTTP GET / RFC 10008 QUERY，2026-11 新兴约定）", en: "A2A Agent Card · x402 Micropayments (HTTP 402) · Web Bot Auth (RFC 9421) · /.well-known/search (GET / RFC 10008 QUERY, Nov 2026 convention)" },
-    jza: { zh: "已接入 AI 就绪度急诊室 0 分实时探针观察位，不发假卡片", en: "Probed live at 0 pts in AI Readiness Clinic watchlist; no fake manifests" },
+    jza: { zh: "已上线 $0 自托管 /.well-known/search 语义检索端点，且急诊室已内置全部 4 项 L6 0 分实时探针（A2A/x402/Web Bot Auth 不发假卡片）", en: "Live $0 self-hosted /.well-known/search endpoint + all 4 L6 probes at 0 pts in AI Readiness Clinic (no fake A2A/x402 manifests)" },
     ash: { zh: "暂留观察位；未来深度审计 API 出现真实付费 Agent 需求时优先接 x402", en: "Watchlist only; x402 earmarked for future paid deep-audit agent APIs" },
     priority: { zh: "P2 · 观察占位", en: "P2 · Watchlist Only" },
   },

@@ -83,7 +83,7 @@ export interface LeadChunkPreview {
 
 /** L6 前沿生态观察位（0 分，不计入总分，仅提前探测与追踪行业演进） */
 export interface L6FrontierSignal {
-  id: "a2a" | "x402" | "web_bot_auth";
+  id: "a2a" | "x402" | "web_bot_auth" | "well_known_search";
   name: { zh: string; en: string };
   spec: string;
   detected: boolean;
@@ -424,7 +424,7 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
 
   // 第一波并发请求：首页、robots.txt、404 探测、llms.txt、MCP Server Card、Markdown 协商 + L6 前沿协议探测
   const randSlug = `/__ai_clinic_404_${Date.now().toString(36)}__`;
-  const [homeRes, robotsRes, notFoundRes, llmsRes, mcpRes, mdRes, a2aRes, botAuthRes] = await Promise.all([
+  const [homeRes, robotsRes, notFoundRes, llmsRes, mcpRes, mdRes, a2aRes, botAuthRes, agentSearchRes] = await Promise.all([
     safeFetch(`${baseUrl}/`),
     safeFetch(`${baseUrl}/robots.txt`),
     safeFetch(`${baseUrl}${randSlug}`),
@@ -433,6 +433,7 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     safeFetch(`${baseUrl}/`, { Accept: "text/markdown, text/plain;q=0.9" }),
     safeFetch(`${baseUrl}/.well-known/agent-card.json`),
     safeFetch(`${baseUrl}/.well-known/http-message-signatures-directory`),
+    safeFetch(`${baseUrl}/.well-known/search?q=about`, { Accept: "text/markdown, application/json;q=0.9" }),
   ]);
 
   if (homeRes.status === 0) {
@@ -1616,6 +1617,14 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
   );
   const botAuthDetected = botAuthDirOk || botAuthHeaderOk;
 
+  const agentSearchCt = (agentSearchRes.headers["content-type"] || "").toLowerCase();
+  const agentSearchEndpointOk =
+    agentSearchRes.status === 200 &&
+    !agentSearchCt.includes("text/html") &&
+    (agentSearchRes.text || "").trim().length >= 20;
+  const agentSearchMetaOk = /<meta[^>]+name=["']agent:endpoint["']/i.test(homeRes.text || "");
+  const agentSearchDetected = agentSearchEndpointOk || agentSearchMetaOk;
+
   const l6FrontierSignals: L6FrontierSignal[] = [
     {
       id: "a2a",
@@ -1680,6 +1689,29 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
       whenToAdopt: {
         zh: "生态成熟后再接：用于替代易伪造的 User-Agent 核验 AI 爬虫真实身份；目前边缘用官方 IP CIDR 核验已足够准确，待大厂全面切签名后再接入。",
         en: "Wait for broader crawler adoption: replaces spoofable User-Agent checks with HTTP message signatures. Official IP CIDR checks remain sufficient today.",
+      },
+    },
+    {
+      id: "well_known_search",
+      name: { zh: "Agent 站内语义搜索（/.well-known/search）", en: "Search for Agents (/.well-known/search)" },
+      spec: "/.well-known/search · GET / RFC 10008 QUERY",
+      detected: agentSearchDetected,
+      evidence: agentSearchDetected
+        ? {
+            zh: agentSearchEndpointOk
+              ? `检测到可用 /.well-known/search 端点（HTTP 200，${agentSearchCt || "text/markdown"}）`
+              : "在首页检测到 agent:endpoint 发现标签",
+            en: agentSearchEndpointOk
+              ? `Live /.well-known/search endpoint detected (HTTP 200, ${agentSearchCt || "text/markdown"})`
+              : "Detected agent:endpoint discovery meta tag on homepage",
+          }
+        : {
+            zh: `未部署（/.well-known/search 返回 HTTP ${agentSearchRes.status || 0}）`,
+            en: `Not deployed (/.well-known/search returned HTTP ${agentSearchRes.status || 0})`,
+          },
+      whenToAdopt: {
+        zh: "2026-11 新兴约定（尚未入 IANA 正式注册表）：建议用 $0 自托管路由按 H2 语义切段并加边缘缓存，避免托管版按查询计费与机械切块。",
+        en: "Emerging Nov 2026 convention (not yet in IANA registry): prefer a $0 self-hosted H2-passage endpoint with edge caching over metered fixed-chunk hosted search.",
       },
     },
   ];
