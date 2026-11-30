@@ -443,6 +443,30 @@ if section_status("clarity", clarity, "Clarity "):
         if name in ("Traffic", "DeadClickCount", "RageClickCount", "QuickbackClick", "ScriptErrorCount", "ExcessiveScroll"):
             vals = {k: v for k, v in info.items() if k in ("totalSessionCount", "sessionsCount", "sessionsWithMetricPercentage", "subTotal", "distinctUserCount")}
             w(f"- {name}: " + " · ".join(f"{k}={v}" for k, v in vals.items()))
+    # 按页面拆出摩擦 Top 5（fetch_clarity.py 已拉 by_url，之前没展现在日报里）
+    by_url = {m.get("metricName"): (m.get("information") or []) for m in clarity.get("by_url", [])}
+    for metric, label in (
+        ("DeadClickCount", "DeadClick 高发页"),
+        ("QuickbackClick", "Quickback 高发页"),
+        ("RageClickCount", "RageClick 高发页"),
+        ("ScriptErrorCount", "ScriptError 页面"),
+    ):
+        rows = []
+        for row in by_url.get(metric, []):
+            raw_url = row.get("Url") or row.get("URL") or row.get("url") or ""
+            sub = int(float(row.get("subTotal") or 0))
+            if not raw_url or sub <= 0:
+                continue
+            path = raw_url.replace("https://jasonzhu.ai", "").replace("http://jasonzhu.ai", "") or "/"
+            pct = row.get("sessionsWithMetricPercentage")
+            rows.append((sub, path, pct))
+        rows.sort(key=lambda x: -x[0])
+        if rows:
+            top = " · ".join(
+                f"`{p[:60]}` {sub}次" + (f"({pct}%)" if pct not in (None, "") else "")
+                for sub, p, pct in rows[:5]
+            )
+            w(f"- **{label}**：{top}")
     w()
 
 w("---")

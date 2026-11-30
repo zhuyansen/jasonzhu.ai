@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
       totalFee: amount,
       title: "GoSail Club 启航版",
       notifyUrl: `${SITE_URL}/api/checkout/xunhupay/notify`,
-      returnUrl: `${SITE_URL}/zh/club/checkout/success?order=${tradeOrderId}`,
+      returnUrl: `${SITE_URL}/zh/club?order=${tradeOrderId}`,
     });
 
     if (!order.ok) {

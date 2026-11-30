@@ -118,7 +118,7 @@ export default async function OpusCasePage({ params }: Props) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "JasonZhu.AI", item: `${SITE_URL}/${lang}` },
-        { "@type": "ListItem", position: 2, name: isZh ? "Claude 5.5 提示词库" : "Claude 5.5 Prompt Library", item: `${SITE_URL}/${lang}/${PATH}` },
+        { "@type": "ListItem", position: 2, name: isZh ? "Claude 5.5 提示词库" : "Claude Opus 5.5 Prompts Library", item: `${SITE_URL}/${lang}/${PATH}` },
         { "@type": "ListItem", position: 3, name: title, item: `${SITE_URL}/${lang}/${PATH}/${id}` },
       ],
     },
@@ -137,7 +137,7 @@ export default async function OpusCasePage({ params }: Props) {
 
       <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400 mb-5">
         <Link href={`/${lang}/${PATH}`} className="hover:text-[var(--primary)]">
-          ← {isZh ? "Claude 5.5 提示词库" : "Claude 5.5 Prompt Library"}
+          ← {isZh ? "Claude 5.5 提示词库" : "Claude Opus 5.5 Prompts Library"}
         </Link>
         {isFable && (
           <Link href={`/${lang}/${PATH}/fable-5-5`} className="text-[var(--primary)] hover:underline">

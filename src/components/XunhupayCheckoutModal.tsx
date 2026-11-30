@@ -39,15 +39,28 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
   const [alreadyMember, setAlreadyMember] = useState(false);
   const [qrUrl, setQrUrl] = useState("");
   const [payUrl, setPayUrl] = useState("");
+  const [tradeOrderId, setTradeOrderId] = useState("");
   const [amount, setAmount] = useState<number | null>(null);
+  const [processingPaid, setProcessingPaid] = useState(false);
   const [result, setResult] = useState<{ github: string; hubKey: string } | null>(null);
   const mountedAt = useRef<number>(0);
   const pollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const expireTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const visibilityHandler = useRef<(() => void) | null>(null);
 
   function clearTimers() {
-    if (pollTimer.current) clearInterval(pollTimer.current);
-    if (expireTimer.current) clearTimeout(expireTimer.current);
+    if (pollTimer.current) {
+      clearInterval(pollTimer.current);
+      pollTimer.current = null;
+    }
+    if (expireTimer.current) {
+      clearTimeout(expireTimer.current);
+      expireTimer.current = null;
+    }
+    if (visibilityHandler.current) {
+      document.removeEventListener("visibilitychange", visibilityHandler.current);
+      visibilityHandler.current = null;
+    }
   }
 
   useEffect(() => {
@@ -60,6 +73,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
     setSubmitting(true);
     setErrorMsg("");
     setAlreadyMember(false);
+    setProcessingPaid(false);
     try {
       const res = await fetch("/api/checkout/xunhupay/create", {
         method: "POST",
@@ -77,6 +91,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
       promoteGuestProfile({ checkout_started: true });
       setQrUrl(data.qrUrl);
       setPayUrl(data.payUrl);
+      setTradeOrderId(data.tradeOrderId);
       setAmount(data.amount);
       setStep("qr");
       setSubmitting(false);
@@ -88,16 +103,33 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
       }
 
       clearTimers();
-      pollTimer.current = setInterval(async () => {
-        const s = await fetch(`/api/checkout/xunhupay/status?order=${data.tradeOrderId}`).then((r) => r.json());
-        if (s.status === "completed") {
-          clearTimers();
-          promoteGuestProfile({ member_role: "member", paid_member: true });
-          window.posthog?.capture?.("checkout_completed", { channel, amount: data.amount, ...heardFromTrackParam(heardFrom) });
-          setResult({ github: s.github, hubKey: s.hubKey });
-          setStep("done");
+      const checkStatus = async () => {
+        try {
+          const r = await fetch(`/api/checkout/xunhupay/status?order=${encodeURIComponent(data.tradeOrderId)}`, { cache: "no-store" });
+          if (!r.ok) return;
+          const s = await r.json();
+          if (s.status === "processing") {
+            setProcessingPaid(true);
+            if (expireTimer.current) {
+              clearTimeout(expireTimer.current);
+              expireTimer.current = null;
+            }
+          } else if (s.status === "completed") {
+            clearTimers();
+            promoteGuestProfile({ member_role: "member", paid_member: true });
+            window.posthog?.capture?.("checkout_completed", { channel, amount: data.amount, ...heardFromTrackParam(heardFrom) });
+            setResult({ github: s.github, hubKey: s.hubKey });
+            setStep("done");
+          }
+        } catch {
+          // 手机切到微信再切回浏览器时偶发断网，静默等下次轮询，避免抛未捕获异常
         }
-      }, 3000);
+      };
+      pollTimer.current = setInterval(checkStatus, 3000);
+      visibilityHandler.current = () => {
+        if (document.visibilityState === "visible") void checkStatus();
+      };
+      document.addEventListener("visibilitychange", visibilityHandler.current);
       // 二维码 5 分钟有效期，到点就提示重新生成，别让用户对着失效码干扫
       expireTimer.current = setTimeout(() => {
         clearTimers();
@@ -115,7 +147,10 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50"
+      onClick={step === "qr" ? undefined : onClose}
+    >
       <div
         className="bg-white rounded-2xl w-full max-w-md p-7 relative max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
@@ -265,12 +300,18 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                 {isZh ? "二维码生成中…" : "Generating…"}
               </div>
             )}
-            <p className="text-xs text-gray-400 mt-4">
-              {isZh ? "支付完成后页面会自动跳转，别关闭这个窗口" : "This page updates automatically once paid"}
-            </p>
-            {channel === "wechat" && (
-              <p className="text-xs text-gray-300 mt-2">
-                {isZh ? "手机端：截图后用微信「扫一扫→相册」识别" : "Mobile: screenshot and scan via WeChat"}
+            {processingPaid ? (
+              <p className="text-xs font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2 mt-4">
+                {isZh ? "已收到付款，正在自动开通并生成 Pro Key，请稍候几秒…" : "Payment received — activating your membership and Pro Key…"}
+              </p>
+            ) : (
+              <p className="text-xs text-gray-500 mt-4">
+                {isZh ? "支付完成后页面会自动跳转，请保持当前窗口打开" : "This page updates automatically once paid — please keep it open"}
+              </p>
+            )}
+            {channel === "wechat" && !processingPaid && (
+              <p className="text-xs text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 mt-3">
+                {isZh ? "手机端支付：长按保存或截图二维码，打开微信「扫一扫 → 相册」识别" : "On mobile: save/screenshot the QR code and scan from album in WeChat"}
               </p>
             )}
             {/* 微信"唤醒跳转支付"官方已关闭（2025-11-06 起），这个跳转链接对微信渠道点了没反应，只有支付宝还能用 */}
@@ -278,6 +319,11 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
               <a href={payUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[var(--primary)] hover:underline mt-3 inline-block">
                 {isZh ? "手机上？点这里直接打开" : "On mobile? Tap to open"}
               </a>
+            )}
+            {tradeOrderId && (
+              <p className="text-[11px] text-gray-400 mt-3 font-mono">
+                {isZh ? `订单号：${tradeOrderId}` : `Order: ${tradeOrderId}`}
+              </p>
             )}
           </div>
         )}
