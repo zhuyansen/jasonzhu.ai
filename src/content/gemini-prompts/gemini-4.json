@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-11-29T01:39:09.299Z",
- "statsCheckedAt": "2026-11-29T01:29:18.780Z",
+ "updatedAt": "2026-11-30T01:44:38.159Z",
+ "statsCheckedAt": "2026-11-30T01:31:54.267Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -129,6 +129,63 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126656628292505653",
+   "url": "https://x.com/sonuv_dev/status/2126656628292505653",
+   "author": {
+    "handle": "sonuv_dev",
+    "name": "sou | Ai & Tech"
+   },
+   "postedAt": "2026-11-28T12:37:06.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "交互式 ASCII 肖像特效网页",
+    "en": "Interactive 2D canvas ASCII portrait playground"
+   },
+   "summary": {
+    "zh": "由 Gemini 4 Neon 根据静态人像生成的单文件 2D Canvas 交互式 ASCII 网页应用，包含 6 种实时动画模式、弹簧物理指针交互、冲击波和 4 套配色方案。",
+    "en": "An interactive single-file 2D Canvas ASCII portrait app with 6 animation modes, spring-physics pointer interactions, shockwaves, and 4 palettes, built by Gemini 4 Neon from a portrait."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/sonuv_dev/status/2126659332221919343",
+    "text": "Build a single-file, zero-dependency interactive HTML5 + 2D Canvas web app titled \"EMBER // ASCII\" that turns the attached portrait into a real-time 60 fps kinetic ASCII typography engine with bold editorial art direction (no generic neon Matrix styling).\n\n1. Image Sampling & Masking Pipeline\n- Sample the attached image onto an offscreen canvas into a square grid (default 92×92, adjustable 52–156).\n- Run a 4-edge flood-fill background detector (luma > 0.89 and saturation < 0.15) starting only from the outer edges so the exterior white background becomes transparent while interior highlights and the whites of the eyes stay intact.\n- Compute per-cell attributes: RGB, luminance, saturation, warmth (red-minus-blue weighted by saturation for hair/highlights), teal/emerald detection, an eye-region focus anchor mask (keeping eyes sharp while surrounding hair moves freely), and perceptual visual weight `max(luma, r*0.88, g*0.85, sat*0.72)` so deep crimson/saturated tones map to bold dense glyphs instead of faint dots.\n\n2. Real-Time 60 fps Animation Modes (6 Live Modes)\n- Solar Wind (default): Curl-like directional wind waves weighted by the hair/warmth mask so hair whips right and upward while eyes stay locked, paired with rising ASCII ember sparks (`* + ' ^ · ~`) and subtle periodic glitch slices.\n- Fracture: Rhythmic horizontal slice shearing, red/cyan chromatic aberration text echoes, and random glyph-scramble bursts that decode back into the portrait.\n- 3D Vortex: Luminance-to-depth Z-projection with smooth 3D perspective tilt driven by cursor position (or auto-orbit when idle) plus concentric ripple waves.\n- Decode: Cascading vertical character streams with luminous glitching heads that sweep down and lock onto the portrait's contours.\n- Halftone: Living optical moiré interference waves modulating glyph density and subtle print displacement.\n- Ignite: Rising thermal convection waves lifting glowing sparks off warm/bright pixels with soft motion trails.\n\n3. Tactile Pointer Physics & Shockwaves\n- Give every grid cell damped spring physics (`ox, oy, vx, vy`) and a `scramble` decay state.\n- Moving the pointer/touch across the portrait creates a magnetic swirl, velocity wake, glyph scramble, and chromatic split that snaps elastically back into place.\n- Clicking anywhere (or pressing Space / PULSE) fires an expanding radial shockwave ring that pushes glyphs outward, scrambles them into high-energy symbols, and pulls them back into crisp focus.\n\n4. Typography, Palettes & Editorial Aesthetic\n- 5 switchable glyph sets: Dense ASCII, Half-width Katakana (`ｦｧｨｩ...`), Unicode Blocks (`·▫▪░▒▓▄▀■█`), Editorial Type, and Binary (`01`).\n- 4 switchable palettes:\n1. Ember (default): Gamma-lifted vivid true-color (`pow(v/255, 0.74)`) on deep obsidian `#070607`.\n2. Riso: Sunlit warm off-white paper `#f3efe6` with risograph crimson, emerald, and charcoal ink (automatically switches UI to light theme and inverts glyph density).\n3. Thermal: Molten crimson-to-gold ramp while preserving emerald eye accents.\n4. Ink: Crisp monochrome with selective emerald eye highlights.\n- Frame the portrait on the canvas with a subtle 1px hairline border and corner registration marks.\n\n5. Minimalist HUD, Procedural Audio & Exports\n- Top bar: live FPS + grid dimensions badge, procedural Web Audio SFX toggle (muted by default; synthesizes dry sub-thumps, crisp filtered noise bursts, and mechanical switch ticks on pulses/clicks), Copy ASCII frame to clipboard, Export PNG snapshot, and Clean UI toggle (`H` key) that hides all controls for screen recording.\n- Bottom floating glass dock: 6 mode pills, `TUNE` drawer toggle (Grid Density, Chaos/Energy, Flow Speed sliders + Glyph Set & Palette pills), and a `PULSE` trigger button.\n- Ensure the layout is responsive across mobile, side-panel, and fullscreen desktop viewports with crisp HiDPI canvas scaling."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 434696,
+    "likes": 218,
+    "replies": 5,
+    "reposts": 5,
+    "bookmarks": 3,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126656075533524992/vid/avc1/1280x720/x-wROEZteobFo4Y-.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126656075533524992/img/P-P6vuyAddlpcvVF.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -2264,6 +2321,58 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126764139125121102",
+   "url": "https://x.com/uixninja/status/2126764139125121102",
+   "author": {
+    "handle": "uixninja",
+    "name": "uixNinja"
+   },
+   "postedAt": "2026-11-28T19:44:18.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "sim",
+   "title": {
+    "zh": "海底光缆中断流量模拟",
+    "en": "Subsea cable outage traffic simulation"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 构建的 3D 地球海底光缆仿真应用，包含 714 条真实海底光缆，切断光缆可观察流量重路由和延迟变化。",
+    "en": "A 3D globe simulation showing 714 real subsea cables where cutting a cable reroutes traffic and changes latency, built with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 106826,
+    "likes": 2009,
+    "replies": 72,
+    "reposts": 151,
+    "bookmarks": 1713,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126763899630272512/vid/avc1/1280x720/qf66Eisa7EmbUO9p.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126763899630272512/img/m8EjZ0fsCRXA_cZC.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -8525,6 +8634,60 @@
    }
   },
   {
+   "id": "2126704447086563461",
+   "url": "https://x.com/PromptLLM/status/2126704447086563461",
+   "author": {
+    "handle": "PromptLLM",
+    "name": "Prompter"
+   },
+   "postedAt": "2026-11-28T15:47:07.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "模型能力展示作品",
+    "en": "Capability showcase build"
+   },
+   "summary": {
+    "zh": "创作者要求 Gemini 4 Neon 制作一个能证明其强于 Claude Opus 5.5 的作品，该帖展示了模型最终生成的结果。",
+    "en": "A project built by Gemini 4 Neon after being asked to create something demonstrating it is better than Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32983,
+    "likes": 168,
+    "replies": 14,
+    "reposts": 5,
+    "bookmarks": 171,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYOSWnhWoAAKlgd.jpg",
+     "width": 1258,
+     "height": 1502
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105711106983694560",
    "url": "https://x.com/AI_Screening/status/2105711106983694560",
    "author": {
@@ -9639,6 +9802,58 @@
    }
   },
   {
+   "id": "2126701842809995634",
+   "url": "https://x.com/thebuggeddev/status/2126701842809995634",
+   "author": {
+    "handle": "thebuggeddev",
+    "name": "The Bugged Dev"
+   },
+   "postedAt": "2026-11-28T15:36:46.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "可切换像素风的水彩小生物动画",
+    "en": "Animated watercolor creatures with pixel-art toggle"
+   },
+   "summary": {
+    "zh": "作者使用单条提示词让 Gemini 4 Neon 用纯原生 JavaScript 构建了 35 个带弹簧物理动画的生物，包含水彩与毛发渲染引擎及实时切换的像素风模式。",
+    "en": "Gemini 4 Neon built an interactive pure JavaScript canvas scene of 35 animated creatures with spring physics, a watercolor/fur engine, and a live pixel-art toggle in one prompt."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 28133,
+    "likes": 648,
+    "replies": 31,
+    "reposts": 40,
+    "bookmarks": 484,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126700456856748032/vid/avc1/1106x720/rTiXG871Vwye5-F3.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126700456856748032/img/WuAsQJzXSN6SOUT5.jpg",
+     "width": 2828,
+     "height": 1840,
+     "durationSec": 62
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124408795334119710",
    "url": "https://x.com/antiAIvo/status/2124408795334119710",
    "author": {
@@ -10479,6 +10694,65 @@
    }
   },
   {
+   "id": "2126688791985533215",
+   "url": "https://x.com/xueyu1125/status/2126688791985533215",
+   "author": {
+    "handle": "xueyu1125",
+    "name": "雪瑜"
+   },
+   "postedAt": "2026-11-28T14:44:54.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "多洛米蒂山脉高山野花图文网页随笔",
+    "en": "Illustrated web essay on Dolomites wildflowers"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 及其专用前端 skill 和 Nano Banana 制作的图文长篇网页随笔，介绍多洛米蒂山脉不同海拔带的高山野花。",
+    "en": "An illustrated long-form web essay on alpine wildflowers of the Dolomites across elevation zones, built with Gemini 4 Neon using its dedicated frontend skill and Nano Banana."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/xueyu1125/status/2126688791985533215",
+    "text": "创作一篇配有插图的长篇网页随笔，介绍多洛米蒂山脉的高山野花，并附上不同海拔带的说明"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26317,
+    "likes": 349,
+    "replies": 26,
+    "reposts": 30,
+    "bookmarks": 416,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126688743189065728/vid/avc1/1336x720/QJPUdSmavLryg4O-.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126688743189065728/img/3Hj48Nl3fyAlW84n.jpg",
+     "width": 2520,
+     "height": 1358,
+     "durationSec": 21
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2117595286109315107",
    "url": "https://x.com/AIMind_Ai/status/2117595286109315107",
    "author": {
@@ -10999,6 +11273,66 @@
    }
   },
   {
+   "id": "2126657872981549292",
+   "url": "https://x.com/mizugame_22/status/2126657872981549292",
+   "author": {
+    "handle": "mizugame_22",
+    "name": "MizuGame｜無駄にガチなAI使い"
+   },
+   "postedAt": "2026-11-28T12:42:02.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "kind": "comparison",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "雨夜威尼斯运河三维场景",
+    "en": "Rainy night canal in Venice"
+   },
+   "summary": {
+    "zh": "对比 Gemini 4 Carbon（High）与 Neon（XHigh）通过 Antigravity 驱动 Blender 经 18 轮修改生成的雨夜威尼斯运河场景，Neon 渲染用时更短且呈现了雨滴落水面的细节。",
+    "en": "Comparison of Gemini 4 Carbon (High) and Neon (XHigh) building a rainy Venice canal in Blender via Antigravity over 18 passes; Neon finished faster and captured rain ripples on water."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/mizugame_22/status/2126657872981549292",
+    "text": "街灯の灯る雨の夜の、ヴェネツィアの細い運河を、写真と見まがうほど写実的に。"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24946,
+    "likes": 179,
+    "replies": 12,
+    "reposts": 14,
+    "bookmarks": 110,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126657691129192448/vid/avc1/720x842/h_LbSPasY1jVrcWL.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126657691129192448/img/L-6MUN_4cZvAaDNM.jpg",
+     "width": 1200,
+     "height": 1406,
+     "durationSec": 10
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123950255389749729",
    "url": "https://x.com/KanaWorks_AI/status/2123950255389749729",
    "author": {
@@ -11164,6 +11498,58 @@
      "width": 2828,
      "height": 1840,
      "durationSec": 68
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126670631014199513",
+   "url": "https://x.com/Natadec11606572/status/2126670631014199513",
+   "author": {
+    "handle": "Natadec11606572",
+    "name": "シアラ"
+   },
+   "postedAt": "2026-11-28T13:32:44.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "交互式桌面悬浮工具",
+    "en": "Interactive desktop overlay tool"
+   },
+   "summary": {
+    "zh": "作者通过与 Gemini 4 Neon 进行约两小时的对话迭代，制作了一款叠加层工具。",
+    "en": "An overlay tool built with Gemini 4 Neon over roughly two hours of iterative dialogue."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 24046,
+    "likes": 122,
+    "replies": 2,
+    "reposts": 17,
+    "bookmarks": 56,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126669960592461824/vid/avc1/1280x720/abZKJRDd8mblv0j9.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126669960592461824/img/KifqIWujEo2wS21X.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 75
     }
    ],
    "evidence": {
@@ -12001,6 +12387,64 @@
    }
   },
   {
+   "id": "2126684564907003995",
+   "url": "https://x.com/bynia_m/status/2126684564907003995",
+   "author": {
+    "handle": "bynia_m",
+    "name": "Marta Byczek"
+   },
+   "postedAt": "2026-11-28T14:28:06.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "pl",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "运动动作分析与视频叠加 HUD",
+    "en": "Exercise technique analysis video overlay HUD"
+   },
+   "summary": {
+    "zh": "作者对比了 Gemini 4 Neon、Opus 5.5、GLM 5.3 和 Mistral Large 4 在运动视频技术分析与画面叠加上的表现，认为 Neon 与 Opus 5.5 处于第一梯队且前者在视觉叠加方面略胜一筹。",
+    "en": "Comparison of Gemini 4 Neon, Opus 5.5, GLM 5.3, and Mistral Large 4 analyzing exercise technique on video; Gemini 4 Neon and Opus 5.5 tied at the top, with Neon slightly ahead on overlays."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Opus 5.5",
+    "GLM 5.3",
+    "Mistral Large 4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21017,
+    "likes": 323,
+    "replies": 12,
+    "reposts": 29,
+    "bookmarks": 314,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126684207556579329/vid/avc1/720x1280/AsePgYulgoFPbwG-.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126684207556579329/img/-d8OLsJr4lpoQ4Rl.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 17
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124572099750891577",
    "url": "https://x.com/ai_for_success/status/2124572099750891577",
    "author": {
@@ -12442,6 +12886,61 @@
    }
   },
   {
+   "id": "2126538306292720039",
+   "url": "https://x.com/ivanfioravanti/status/2126538306292720039",
+   "author": {
+    "handle": "ivanfioravanti",
+    "name": "Ivan Fioravanti"
+   },
+   "postedAt": "2026-11-28T04:46:56.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "纯代码编写的 WebGPU 视听场景",
+    "en": "Code-built WebGPU audiovisual scene"
+   },
+   "summary": {
+    "zh": "作者使用与被引用贴文中 Opus 5.6 相同的提示词让 Gemini 4 Neon 生成作品，并补充称 DeepSeek V4.1 的结果不理想。",
+    "en": "Gemini 4 Neon output using the same prompt as a quoted Opus 5.6 WebGPU renderer showcase; the creator notes DeepSeek V4.1 performed less well."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6",
+    "DeepSeek V4.1"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 19665,
+    "likes": 109,
+    "replies": 5,
+    "reposts": 2,
+    "bookmarks": 34,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126537884941307904/vid/avc1/1280x720/_JsZiDIpd2M3htuh.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126537884941307904/img/6PuQ_-LNfsr53nvn.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 55
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124470064422527151",
    "url": "https://x.com/fe_yukichi/status/2124470064422527151",
    "author": {
@@ -12619,6 +13118,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 14
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126560362988527728",
+   "url": "https://x.com/thebuggeddev/status/2126560362988527728",
+   "author": {
+    "handle": "thebuggeddev",
+    "name": "The Bugged Dev"
+   },
+   "postedAt": "2026-11-28T06:14:34.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "根据参考视频生成的网页小游戏",
+    "en": "Playable web game generated from video"
+   },
+   "summary": {
+    "zh": "作者将引用推文中的视频输入 Gemini 4 Neon，生成了一款可游玩的网页游戏。",
+    "en": "A playable game built with Gemini 4 Neon from a quoted input video, hosted as a web app."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 19408,
+    "likes": 456,
+    "replies": 30,
+    "reposts": 27,
+    "bookmarks": 246,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126559691723730944/vid/avc1/1106x720/Mby7z9fMFZaiFQlI.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126559691723730944/img/vl7lCKS2buoMds0m.jpg",
+     "width": 2828,
+     "height": 1840,
+     "durationSec": 52
     }
    ],
    "evidence": {
@@ -13787,6 +14338,64 @@
      "url": "https://pbs.twimg.com/media/HXmXajxaoAAqp0B.jpg",
      "width": 992,
      "height": 1200
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126591745131786427",
+   "url": "https://x.com/karankendre/status/2126591745131786427",
+   "author": {
+    "handle": "karankendre",
+    "name": "Karan"
+   },
+   "postedAt": "2026-11-28T08:19:16.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon",
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "相机镜头宣传短片",
+    "en": "Cinematic film for a camera lens"
+   },
+   "summary": {
+    "zh": "作者向 Gemini 4 的 Neon、Carbon 和 Hydrogen 三个版本输入同一提示词，对比它们生成相机镜头短片的效果。",
+    "en": "Comparison of Gemini 4 Neon, Carbon, and Hydrogen given the same prompt to create a cinematic film for a camera lens."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/karankendre/status/2126591745131786427",
+    "text": "make a cinematic film for a camera lens"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 17319,
+    "likes": 291,
+    "replies": 22,
+    "reposts": 22,
+    "bookmarks": 26,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126590942027333632/vid/avc1/720x1280/BylNrddb3PQVnVSu.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126590942027333632/img/IBo0BwqlsffnMHy7.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 40
     }
    ],
    "evidence": {
@@ -15119,6 +15728,66 @@
    }
   },
   {
+   "id": "2126614550221062304",
+   "url": "https://x.com/tigerjpeg/status/2126614550221062304",
+   "author": {
+    "handle": "tigerjpeg",
+    "name": "Tiger"
+   },
+   "postedAt": "2026-11-28T09:49:54.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "莫奈睡莲名画可交互 3D 世界",
+    "en": "Playable 3D world from Monet water lilies painting"
+   },
+   "summary": {
+    "zh": "作者使用 Antigravity、Gemini 4 Neon 结合 Three.js、TypeScript 和 GLSL，通过多智能体协同提示和纯代码程序化生成技术，将莫奈 1899 年画作《睡莲池上的桥》做成了可游玩的 3D 网页世界。",
+    "en": "Built a playable 3D web version of Monet's 1899 Water Lilies painting with Antigravity, Gemini 4 Neon, Three.js, TypeScript, and GLSL using procedural assets and multi-agent prompting."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity",
+    "Three.js",
+    "TypeScript",
+    "GLSL",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13497,
+    "likes": 137,
+    "replies": 28,
+    "reposts": 8,
+    "bookmarks": 49,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126612219907723264/vid/avc1/1280x720/RXy53oVwPH1ecPiE.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126612219907723264/img/yzUlWZzya0gO6x26.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 53
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124190810900140286",
    "url": "https://x.com/teddyaisi/status/2124190810900140286",
    "author": {
@@ -15172,6 +15841,66 @@
      "width": 1280,
      "height": 1440,
      "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126744146434269381",
+   "url": "https://x.com/shmidtqq/status/2126744146434269381",
+   "author": {
+    "handle": "shmidtqq",
+    "name": "shmidt"
+   },
+   "postedAt": "2026-11-28T18:24:52.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "代码驱动的 20 秒产品发布短片",
+    "en": "Code-driven 20-second product launch film"
+   },
+   "summary": {
+    "zh": "作者向 Gemini 4 Neon 发送一条结构化提示词，生成了基于 HTML Canvas 的 60 fps 逐帧动画代码，并通过 Playwright 和 FFmpeg 渲染出成品宣传视频。",
+    "en": "Generated a 60 fps HTML canvas launch film in Gemini 4 Neon from a single structured prompt, producing deterministic frame-by-frame animation rendered with Playwright and FFmpeg."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/shmidtqq/status/2126744150779273322",
+    "text": "ROLE Senior motion designer + creative-coding engineer. Ship ONE self-contained HTML film.\nGOAL A 20 s launch film a client pays $500 for. Sell the video, not the AI.\n\nINPUT The brief below + real screenshots, logo, fonts. Missing something? Ask, never invent.\nLOOK Name the look: \"Swiss poster\". Brand hex only, one accent, two type families.\n\nBEATS 20 s at 120 BPM = 40 beats. Cut only on a beat. A new idea every 4 to 8 beats.\n0:00 hook 5 words of kinetic type, readable at 360 px wide\n0:02 build the real interface assembles itself piece by piece\n0:06 proof 3 features, each one a real cursor action\n0:14 number one real metric from the client, never a made-up one\n0:17 lockup logo + call to action, hold for 1.5 s\n\nENGINE <canvas> 1920x1080 · window.DURATION = 20 · https://window.seek/(t) draws frame t\na pure function of t: no timers, no CSS transitions, randomness from a fixed seed\nMOTION Springs: a small overshoot on UI, none on text. Every move eases in and out.\nTYPE Headlines >= 96 px, labels >= 40 px at 1080p, so every word survives a phone.\n\nSOUND 120 BPM track, a click on the exact frame of every UI action, peaks < -1 dBFS\nRENDER Playwright calls seek(t) 1,200 times -> ffmpeg H.264 yuv420p at 60 fps\nnode render.mjs film.html final.mp4\n\nCHECK Contact sheet, one frame per beat. Grade 1-10: hook, phone, motion, variety,\nbrand, sound. Anything < 8 -> fix the 3 lowest -> re-render those seconds -> repeat\nFORMATS 16:9 master, then rebuild 9:16 and 1:1 from the same timeline. Never crop.\n\nNEVER a title centered on a gradient · fade-in on everything · glowing UI · fake screens\n\nOUTPUT 1) the storyboard, then wait for my OK 2) the full file in one block 3) your grades\n\nBRIEF\nProduct: [name], [URL], [what it does in 2 sentences]\nAudience: [who watches]\nThe one message: [what the viewer must remember]\nLook: colors [hex], fonts [display + UI], accent [hex]\nReal number: [one metric the client gave you]"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Playwright",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13078,
+    "likes": 240,
+    "replies": 22,
+    "reposts": 14,
+    "bookmarks": 285,
+    "checkedAt": "2026-11-30T01:31:54.267Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126743752232316929/vid/avc1/720x960/bYjGtcUJMlgxKPBW.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126743752232316929/img/nAyvMbZXafDBMRuw.jpg",
+     "width": 1080,
+     "height": 1440,
+     "durationSec": 34
     }
    ],
    "evidence": {

@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-11-29T01:17:14.924Z",
- "statsCheckedAt": "2026-11-29T01:17:14.924Z",
+ "updatedAt": "2026-11-30T01:17:14.525Z",
+ "statsCheckedAt": "2026-11-30T01:17:14.525Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -8472,6 +8472,62 @@
    "evidence": {
     "via": "search",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126611425133318509",
+   "url": "https://x.com/luccacerf/status/2126611425133318509",
+   "author": {
+    "handle": "luccacerf",
+    "name": "Lucca Cerf"
+   },
+   "postedAt": "2026-11-28T09:37:28.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "手游 Spanfall 的 3D 角色动画",
+    "en": "3D unit animations for mobile game Spanfall"
+   },
+   "summary": {
+    "zh": "手游《Spanfall》的 3D 角色动画作品，创作者使用 Tripo P2、Claude Opus 5.5、Blender MCP 与 Unity CLI 6 制作，并分享了移动端动作可读性与绑定思路。",
+    "en": "3D character animations for the mobile game Spanfall, created using Tripo P2, Claude Opus 5.5, Blender MCP, and Unity CLI 6, with developer notes on readability and rigging."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Tripo P2",
+    "Blender",
+    "Blender MCP",
+    "Unity",
+    "Unity CLI 6",
+    "Rigify",
+    "Auto-Rig Pro"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 351767,
+    "likes": 606,
+    "replies": 18,
+    "reposts": 23,
+    "bookmarks": 141,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126610014517207040/img/NcQJazyeE8CPQ8mx.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126610014517207040/vid/avc1/1208x720/EI3Y8giwnGptQjLc.mp4?tag=29",
+    "width": 1208,
+    "height": 720,
+    "durationSec": 36
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -18395,6 +18451,58 @@
    }
   },
   {
+   "id": "2126714736288927991",
+   "url": "https://x.com/EnvolDev/status/2126714736288927991",
+   "author": {
+    "handle": "EnvolDev",
+    "name": "Tony"
+   },
+   "postedAt": "2026-11-28T16:28:00.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "铁桥火车场景多模型生成效果对比",
+    "en": "Iron viaduct train scene model comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词在 Three.js 中生成的铁制高架桥 3D 场景，对比了 Fable 5.2、GPT-6.2 Astra 与 Opus 5.5 的写实度、成本和耗时。",
+    "en": "A Three.js 3D scene of an iron viaduct comparing output realism, API cost, and generation time across Fable 5.2, GPT-6.2 Astra, and Opus 5.5 from one prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Fable 5.2",
+    "GPT-6.2 Astra",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 162438,
+    "likes": 167,
+    "replies": 35,
+    "reposts": 15,
+    "bookmarks": 95,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126706887970463744/img/-BwxP6-jlQxTyOwI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126706887970463744/vid/avc1/720x1280/qNvpvuNt1vyh-gk9.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2111157145102397817",
    "url": "https://x.com/chetaslua/status/2111157145102397817",
    "author": {
@@ -22606,6 +22714,63 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126703160811020452",
+   "url": "https://x.com/thegreatest_sv/status/2126703160811020452",
+   "author": {
+    "handle": "thegreatest_sv",
+    "name": "kiosa"
+   },
+   "postedAt": "2026-11-28T15:42:00.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "膝关节剖面运动学动画演示",
+    "en": "Cross-section knee kinematics animation"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的半剖膝关节运动学动画，展示 0 至 90 度屈曲时的关节运动，帖子同时分享了七个生物力学开源项目。",
+    "en": "An animation of a bisected knee showing joint kinematics from 0 to 90 degrees made with Claude Opus 5.5, accompanied by a list of seven biomechanics repositories."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MediaPipe",
+    "MMPose",
+    "RTMPose",
+    "DeepLabCut",
+    "3D Slicer",
+    "Pose2Sim",
+    "OpenSim",
+    "Sports2D"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 132751,
+    "likes": 1484,
+    "replies": 140,
+    "reposts": 175,
+    "bookmarks": 1786,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126700164400189440/img/m4moueBEp3oDe4xv.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126700164400189440/vid/avc1/720x900/Q0_F3zjakSsEerBw.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -45054,6 +45219,59 @@
    }
   },
   {
+   "id": "2126739835012735006",
+   "url": "https://x.com/profpicsou/status/2126739835012735006",
+   "author": {
+    "handle": "profpicsou",
+    "name": "profpicsou"
+   },
+   "postedAt": "2026-11-28T18:07:44.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "fr",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "AI 循环融资 HUD 风格动画",
+    "en": "Circular AI financing HUD-style animation"
+   },
+   "summary": {
+    "zh": "这是一个40秒循环的FUI/HUD风格HTML数据动画，展示了AI领域的循环融资协议，由作者通过四条回复发布的详细法语提示词让Claude Opus 5.5生成。",
+    "en": "A looping 40-second FUI/HUD-style HTML animation visualizing circular AI financing deals, built with Claude Opus 5.5 using a single detailed French prompt posted across four replies."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/profpicsou/status/2126739840792412315",
+    "text": "Tu es un motion designer spécialisé dans les interfaces FUI / HUD. Tu dois produire UN SEUL fichier HTML autonome (CSS et JS inclus, aucune dépendance à installer, CDN accepté uniquement pour Three.js ou un équivalent léger si tu en as vraiment besoin). Aucune image externe, aucun logo, aucune police à télécharger depuis un serveur de marque. Utilise une police monospace système (JetBrains Mono, IBM Plex Mono, ui-monospace, ou monospace).\n\nOBJECTIF\nUne animation HTML en boucle, sans voix, dans le style FUI cyan inspiré des interfaces type Jarvis / tivollem : fond presque noir, noyau de particules au centre, chrome HUD, journal bas de cadre, une alerte rouge puis une auto-correction, retour à l'état IDLE. Sujet : le financement circulaire de l'IA, données arrêtées au 21/11/2026.\n\nFORMAT\n- Canvas ou scène rendue en 1080 x 1350 pixels (portrait 4:5), centrée sur un fond #05070A, object-fit contain, pas de barre de défilement.\n- Durée exacte : 40,0 secondes, puis boucle parfaite (l'état à t = 0,0 s est identique à l'état à t = 40,0 s).\n- Animation pilotée par le temps (requestAnimationFrame + horloge), pas par un compteur de frames figé, pour rester fluide.\n- 30 fps visés, 1100 particules environ pour le noyau, grain film léger.\n- Aucune voix, aucun dialogue, aucun sous-titre parlé. Ambiance synthwave instrumentale générée en Web Audio (basse grave, nappe, kick discret ~100 BPM), en boucle, volume bas. Si l'autoplay audio est bloqué, l'image tourne quand même, avec un discret « TAP » pour lancer le son.\n- Clic ou touche espace : redémarrer la boucle à t = 0.\n\nGRAMMAIRE VISUELLE (à respecter fidèlement)\nFond #05070A, grille très sombre tous les 40 px (#0A0E12).\nCyan HUD #22E5FF, textes principaux #E1E8EE, légendes #78848E, filets #343C44.\nÉtats d'alerte : rouge #FF2D3D.\nAccents or #F5C542, uniquement pour un statut ponctuel, jamais pour un montant.\nCoins du cadre : équerres type viseur.\nRègles latérales chiffrées, façon instrument, de chaque côté de la scène.\nEn-tête en haut à gauche, compteurs en barres à droite, bandeau d'état sous le noyau, deux panneaux en bas (JOURNAL à gauche, LÉGENDE / MENTIONS à droite).\nLigne de statut bas de cadre, petite, grise : « SYS.UPTIME · MEM · TEMP · BOUCLE 40S ».\nNoyau central : sphère de particules cyan qui tourne lentement, halo interne, deux anneaux orbitaux (un circulaire, un légèrement elliptique et incliné) avec trois points-repères qui circulent, et un anneau de ticks type spectre autour du noyau, plus actif quand le flux accélère.\nChaque entreprise hors Nvidia est un nœud : nom en texte seulement, forme filaire 3D en rotation lente (cube, tétraèdre, octaèdre, diamant, icosaèdre, sablier : une forme par nœud, stables d'une boucle à l'autre), coordonnées X/Y discrètes, pastille d'état (VEILLE, FLUX, ACTIF). Pendant l'alerte, le nœud touché passe à ALERTE en rouge.\nLueurs (glow) uniquement sur les éléments actifs.\nPas de visage, pas d'imagerie Disney ou Picsou, pas de photo, pas de logo officiel (ni Nvidia, ni aucun autre). Noms en texte uniquement, orthographe exacte ci-dessous.\nPas de tiret cadratin nulle part (ni dans l'interface, ni dans le code affiché). Utilise le point médian ·, les deux-points, ou le trait d'union court.\n\nSUJET ET RÔLE DU NOYAU\nLe noyau central EST Nvidia, au cœur de la boucle. Libellé sous le noyau :\n« NVIDIA · CŒUR DE BOUCLE »\net une ligne technique du type « ROT xxx,x° · PTS 1100 · FLUX nnn% ».\nLe statut sous cette ligne change selon la phase : IDLE · INIT · FLUX ACTIF · ACCÉLÉRATION · ALERTE · STABILISATION · IDLE.\nUn point cyan clignote à gauche du statut, comme un voyant « en ligne », sauf pendant l'alerte (voyant rouge) et pendant la stabilisation (voyant or, bref).\n\nNŒUDS (14 entreprises, pas une de plus)\nAutour du noyau, répartis pour rester lisibles en 1080x1350, sans se chevaucher. Tu peux réorganiser le schéma paysage d'origine en composition portrait, mais tu ne rajoutes ni n'omets personne.\n\nBoucle principale, plus proche du noyau : OpenAI, Oracle, Microsoft, Anthropic, CoreWeave, Amazon.\nCouronne externe : SoftBank, Google, Meta, AMD, Broadcom, IREN, Nebius.\nNvidia n'apparaît pas une seconde fois en nœud périphérique.\n\nFLÈCHES ET MONTANTS (24 accords, liste fermée)\nChaque flèche = un accord, dans le sens de l'argent. Les montants sont des valeurs d'accords annoncées, pas des sommes versées. Tu n'inventes aucun montant, aucun accord, aucune date, aucun GW, aucun commentaire chiffré. Tu n'affiches que les libellés ci-dessous, à l'identique (espaces, signe ≤, ~, >, virgule décimale française).\n\nCouleurs des flux (hors chrome HUD) :\n- Capital (equity) : orange #F2A65A, trait plein.\n- Calcul (compute / cloud) : vert #3DDC97, trait plein.\n- Matériel / partenariat : rouge saumon #F07167, trait plein, sauf les deux cas presse.\n- Pointillé (rapporté par la presse, non confirmé par les sociétés) : même couleur de catégorie, trait pointillé, et uniquement pour les deux lignes marquées « pointillé » ci-dessous.\n\nLes flèches sont des courbes fines, avec une pointe, et des particules ou pulses qui glissent dans le sens de l'argent. Le libellé du montant reste collé à la courbe, lisible, sans se superposer à un nœud.\n\n1. Capital, orange, plein\n- Nvidia → OpenAI : 30 Md$\n- SoftBank → OpenAI : 30 Md$\n- Amazon → OpenAI : 50 Md$\n- Microsoft → OpenAI : 13 Md$\n- Nvidia → Anthropic : ≤ 10 Md$\n- Microsoft → Anthropic : ≤ 5 Md$\n- Amazon → Anthropic : ≤ 25 Md$\n- Google → Anthropic : ≤ 40 Md$\n- Nvidia → CoreWeave : 2 Md$\n- Nvidia → Nebius : 2 Md$\n\n2. Calcul / cloud, vert, plein, sauf la ligne 12\n- OpenAI → Microsoft : 250 Md$\n- OpenAI → Oracle : ~ 300 Md$ (pointillé, presse)\n- OpenAI → Amazon : 138 Md$\n- OpenAI → CoreWeave : ≤ 22,4 Md$\n- Anthropic → Microsoft : 30 Md$\n- Anthropic → Amazon : > 100 Md$\n- Microsoft → Nebius : 17,4 Md$\n- Meta → Nebius : ≤ 27 Md$\n- Microsoft → IREN : 9,7 Md$\n- Meta → CoreWeave : 21 Md$\n- Nvidia → CoreWeave : 6,3 Md$\n\n3. Matériel / partenariat, rouge saumon\n- Oracle → Nvidia : ~ 40 Md$ (pointillé, presse)\n- OpenAI → AMD : 6 GW + bons\n- OpenAI → Broadcom : 10 GW\n\nInterdits de contenu, pour éviter les erreurs fréquentes :\n- Le 9,7 Md$ va de Microsoft vers IREN, pas de Broadcom vers IREN.\n- Il n'y a pas d'accord chiffré Broadcom-IREN, ni de flèche IREN vers un autre nœud.\n- Pas de flèche Nvidia → OpenAI à 100 Md$, pas de xAI, pas de Lambda, pas de Nscale, pas de Mistral.\n- OpenAI → Broadcom n'a pas de montant en dollars : seulement « 10 GW ».\n- OpenAI → AMD n'a pas de montant en dollars : seulement « 6 GW + bons ».\n- Les deux seules flèches en pointillé sont OpenAI → Oracle (~ 300 Md$) et Oracle → Nvidia (~ 40 Md$).\n\nNARRATION VISUELLE (40 s, une boucle)\nL'argent part de Nvidia, circule via OpenAI, Oracle, Microsoft, CoreWeave, Amazon, Google et Anthropic, puis revient vers Nvidia. SoftBank, Meta, AMD, Broadcom, IREN et Nebius restent visibles et reçoivent ou envoient leurs flux aux moments prévus, un peu plus en retrait. Tu ne racontes pas un crash réel. L'alerte est une SIMULATION, clairement libellée comme telle.\n\n0,0 à 4,0 s : INIT puis IDLE\nLe chrome s'allume (équerres, règles, en-tête, compteurs à 0). Le noyau s'assemble. Les 13 nœuds apparaissent en VEILLE, sans flèche. Statut : IDLE. Journal : « sys noeuds charges ... 14 » puis « sys accords charges ... 24 ». Le footer affiche déjà les mentions légales.\n\n4,0 à 14,0 s : le départ depuis Nvidia\nStatut : FLUX ACTIF.\nPremière vague, depuis le noyau : 30 Md$ vers OpenAI, ≤ 10 Md$ vers Anthropic, 2 Md$ et 6,3 Md$ vers CoreWeave, 2 Md$ vers Nebius.\nPuis les apports de capital vers OpenAI et Anthropic s'allument (SoftBank, Microsoft, Amazon, Google).\nLes nœuds concernés passent à FLUX puis ACTIF. Pulses orange d'abord, lents.\n\n14,0 à 24,0 s : la boucle se ferme et s'accélère\nStatut : ACCÉLÉRATION.\nLes flux de calcul partent d'OpenAI et d'Anthropic vers Microsoft, Oracle, Amazon, CoreWeave. Microsoft et Meta alimentent Nebius, IREN, CoreWeave.\nLe retour vers le noyau se dessine : OpenAI → Oracle (~ 300 Md$, pointillé) puis Oracle → Nvidia (~ 40 Md$, pointillé), et plus largement l'idée visuelle que la dépense de calcul gravit autour de Nvidia.\nLes 24 accords sont tous présents à l'écran avant 24 s. L'anneau-spectre et la rotation du noyau s'intensifient. Les pulses vont plus vite. Compteur « FLUX » en hausse. Journal : « boucle fermee » puis « acceleration en cours ».\n\n24,0 à 28,0 s : palier\nToute la boucle est allumée, rythme maximal, encore cyan / orange / vert / saumon. Aucun rouge d'alerte. Court instant de lecture, pour qu'on voie le circuit complet.\n\n28,0 à 34,0 s : un maillon ralentit (SIMULATION)\nStatut : ALERTE, voyant rouge.\nUn maillon de la boucle de retour vers Nvidia ralentit (visuellement : les pulses de ce trait décélèrent, le trait s'épaissit puis vire au #FF2D3D, les particules de ce secteur du noyau passent au rouge). L'alerte se propage aux nœuds directement reliés (contour rouge, pastille ALERTE, liaisons adjacentes qui tremblent légèrement), sans inventer de faillite, de coupure de contrat ou de chiffre nouveau.\nBandeau ou pastille au centre, explicite : « SIMULATION · UN MAILLON RALENTIT ».\nLe compteur RISQUES passe de 0 à 1.\nJournal : « alerte maillon ralenti » puis « propagation en cours ».\nCe n'est pas une information de marché. Ne cite aucun communiqué. Ne change aucun montant.\n\n34,0 à 38,0 s : auto-correction\nStatut : STABILISATION, voyant or très bref puis cyan.\nLe maillon reprend un rythme normal, le rouge se dissipe, les particules du noyau redeviennent cyan, les nœuds reviennent à ACTIF puis FLUX. Journal : « auto-correction ok ». Le compteur RISQUES revient à 0.\n\n38,0 à 40,0 s : retour IDLE\nLes flux s'apaisent, les nœuds retombent en VEILLE, le noyau tourne lentement, statut IDLE, journal « en veille · boucle prete ». À 40,0 s, raccord invisible avec 0,0 s.\n\nEN-TÊTE ET COMPTEURS\nTitre, en haut à gauche, blanc, capitales :\nL'ARGENT DE L'IA TOURNE EN BOUCLE\nSous-titre gris, une ligne :\n14 ENTREPRISES · 24 ACCORDS · SENS DE L'ARGENT\nLigne session, plus petite :\nDONNEES AU 21/11/2026 · NOEUD 01 · SOURCE SCHEMA\n\nCompteurs en barres à droite, même mécanique que l'écosystème d'agents (label, barre, valeur) :\n- ENTREPRISES 14\n- ACCORDS 24\n- RISQUES 0 (passe à 1 pendant l'alerte, puis 0)\n- POINTILLES 2\n\nMENTIONS À L'ÉCRAN (toujours visibles, dès le début)\nPanneau bas droit, ou ligne de pied, typo petite, jamais en accroche :\n- Montants annoncés, pas versés\n- Données au 21/11/2026\n- Pas de conseil en investissement\n- @profpicsou, discret, coin inférieur droit, gris, comme une signature, pas un tampon\nLégende des couleurs, compacte :\norange Capital (equity) · vert Calcul (compute / cloud) · saumon Matériel / partenariat · pointillé rapporté par la presse, non confirmé par les sociétés\n\nJOURNAL (bas gauche)\nStyle terminal, 4 lignes max, horodatage https://mm.ss/. Exemples autorisés, et seulement ce genre de messages techniques, sans chiffre inventé :\nsys noeuds charges ... 14\nsys accords charges ... 24\n> flux nvidia → openai\n> boucle fermee\n> acceleration en cours\n> alerte maillon ralenti\n> auto-correction ok\n> en veille · boucle prete\n\nCE QUE TU NE FAIS PAS\n- Pas de voix, pas de texte parlé, pas d'avatar, pas de visage, pas de canard, pas de logo.\n- Pas de conseil, pas de prédiction, pas de « ça va casser », pas de cours de bourse, pas de pourcentage d'évolution.\n- Pas de montant hors liste, pas d'accord hors liste, pas de conversion inventée (tu n'inventes pas de dollars pour les GW).\n- Pas de tiret cadratin.\n- Pas d'emoji, pas de 🚨, pas de bouton d'appel à l'action.\n- Tu ne charges aucun fichier local (pas de schéma PNG à importer).\n\nLIVRABLE\nRéponds uniquement avec le fichier HTML complet, prêt à enregistrer et à ouvrir. Ajoute en tout début de fichier un court commentaire HTML rappelant : 1080x1350, 40 s en boucle, données au 21/11/2026, montants annoncés pas versés, pas de conseil en investissement, 24 accords seulement."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 64178,
+    "likes": 388,
+    "replies": 10,
+    "reposts": 17,
+    "bookmarks": 945,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126739662374936576/img/87W_53kjrPJA2-cO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126739662374936576/vid/avc1/720x900/OIZEUvI1_xJXTBdc.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 61
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2106957256247902272",
    "url": "https://x.com/KhalidDevLog/status/2106957256247902272",
    "author": {
@@ -60161,6 +60379,59 @@
    }
   },
   {
+   "id": "2126737836208693490",
+   "url": "https://x.com/radshaan/status/2126737836208693490",
+   "author": {
+    "handle": "radshaan",
+    "name": "Ishan"
+   },
+   "postedAt": "2026-11-28T17:59:47.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "天际线城市建造对比",
+    "en": "City-building comparison in Cities: Skylines"
+   },
+   "summary": {
+    "zh": "作者让Claude Opus 5.5、Gemini 4 Neon和Gemini 4 Hydrogen在《城市：天际线》中各自建造城市11小时，并通过自研游戏Mod和Python命令行工具为模型提供视觉与文本环境状态。",
+    "en": "An 11-hour experiment where Claude Opus 5.5, Gemini 4 Neon, and Gemini 4 Hydrogen built cities in Cities: Skylines via a custom game mod, Python CLI, and visual/text game-state tooling."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini 4 Neon",
+    "Gemini 4 Hydrogen",
+    "Cities: Skylines",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 44982,
+    "likes": 465,
+    "replies": 30,
+    "reposts": 24,
+    "bookmarks": 232,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126737265535987712/img/FjMMZaKrq7NfRa6v.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126737265535987712/vid/avc1/1280x720/LUbLGbjhwwP45sV-.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 37
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105746669035733275",
    "url": "https://x.com/samuel_yostt/status/2105746669035733275",
    "author": {
@@ -63877,6 +64148,66 @@
    }
   },
   {
+   "id": "2126505611126849543",
+   "url": "https://x.com/wayofzorro/status/2126505611126849543",
+   "author": {
+    "handle": "wayofzorro",
+    "name": "Zorro"
+   },
+   "postedAt": "2026-11-28T02:37:00.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "用代码绘制的复古赛璐珞卡通短片",
+    "en": "Old-school cel cartoon short drawn in code"
+   },
+   "summary": {
+    "zh": "作者发布了一套面向 Claude Opus 5.5 的完整提示词，旨在不使用图像或视频生成模型的前提下，通过 Python、SVG 和 FFmpeg 纯代码生成竖屏复古手绘动画短片。",
+    "en": "A structured prompt for Claude Opus 5.5 that generates vertical cel-style animated shorts from a story in Python, SVG, and FFmpeg without image or video generators."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/wayofzorro/status/2126505611126849543",
+    "text": "I want you to turn my story into a vertical animated short that looks like somebody drew it by hand, inked it on cels and pulled it off an old cartoon reel. Draw the whole thing in code. No image generators, video generators, stock art or photos.\n\n1. Start by asking me four things\n\n- What's the story? I can give you a true event, a legend, a \"what if,\" or just a topic. If I only give you a topic, pitch me five specific story ideas to choose from.\n- How long are we going? Default to 60 to 90 seconds, with the option to make a 10-second test scene.\n- What are we doing for voice? I can upload a voiceover, record a script you write, or go captions only.\n- Am I uploading reference frames or a sound effects pack?\n\nYou decide the era, cast, locations and palette based on the story. If I give you references, study them at full size, then zoom in until you can see how the strokes taper, where the shadows break and what happens around the edges of the color.\n\n2. Give me a story people actually want to finish\n\nOpen with one short line, in present tense, right in the middle of the worst or strangest thing that happens. Then tell me who this person is, what they wanted, where things went sideways and what the twist changes. Finish with one line that lands.\n\nKeep the sentences short enough to say out loud. Aim for about 3.5 words per second with very little dead air. That gives you roughly 210 words for a minute. For a true story, check every factual claim and flag anything you couldn't confirm.\n\nGive me three title options built around a specific action or outcome. Use formats like \"He [did X] for [Y]\" or \"How [someone] [achieved an outcome].\"\n\n3. Make the cast recognizable before anybody says a word\n\nDesign an original cast and new sets for every story. Keep the drawing style consistent across videos. Leave characters from existing channels and reference images alone. Historical figures who have died can appear as caricatures. Exclude real living people.\n\nGive every character a silhouette I could pick out from across the room and one feature I'll remember. Maybe one guy is all jaw, another is tall and narrow with a nose that enters the shot before he does, and the shortest one has a single gold tooth. Give them oversized, uneven heads with the smaller features crowded toward the middle. Draw the leads in full detail. Use the same pen with fewer marks for extras.\n\nShow age and weight in the shape of the face. Draw the second chin, the stacked bags under the eyes, the folds running from nose to jowl. Let wrinkles follow the skull. Give the eyes hooded lids, lilac whites and a heavy lash line. Use solid black or pale shapes with barbed edges for facial hair.\n\nGive each lead at least five head drawings covering neutral, blink, anger, smugness or joy, and shock. Add grief or fear when the story calls for it. On shock, open the eyes into big lilac discs with pinprick pupils. On anger, drive the brows down, shrink the pupils and flare the nostrils.\n\nWhen someone opens their mouth, move the jaw, chin, jowls and beard together. Draw the lip rim, dark interior, tongue and both rows of individual teeth. Show the gums on a big grin and make sure the moustache clears it.\n\nDraw each hand separately, one lit and one shaded. Give the fingers padded joints, knuckle bumps, tiny crease marks and short dark nails that stop at the fingertips. Add a ring if it belongs on that character.\n\n4. Get the ink, color and sets right\n\n- Ink. At 1080 pixels wide, aim for thin dip-pen lines around 3 to 5 px. Let each line swell with pressure, wobble slightly and taper to a point. Use warm sepia-black #170b08 for the main ink and slightly translucent dark red #4d140a for the finest marks. Thick, uniform outlines will make the characters look like stickers.\n- Color. Lock four or five story-specific colors before you start. Pick a cobalt or periwinkle blue, one warm skin color for the cast, a cream or lilac pale, and one or two accents. Hot pink, salmon or orange-red can work for skin. Use flat character fills. Skin gets one darker shade for cast shadows and one lighter shade where bone or flesh catches light.\n- Texture. Work small. Use pores and ticks on skin, bristles for stubble and rows of short dashes on fur, wool and knits. Give patterned clothing actual plaid, florals, brocade scrolls or medallions. Break stone into courses with branching cracks. Give wood plank seams and little grain marks. Skip the long hatch strokes.\n- Sets. Build the location the scene calls for, whether that's a courtroom, a ship or somebody's farm. Split light and shadow into two flat tones with hard diagonal edges. At night, use salmon or pink light against cobalt shadow, with a pale moon and a soft halo. By day, use a pale blue sky, warm lit surfaces and blue-violet shadows. Indoors, let a single window or doorway throw a warm patch across a cool room.\n- Props. If the script mentions a letter, a coin, a meal or an animal, draw it in the same ink and flat color. Give each lamp, coin or blade a single glint. Soften the background behind close-ups.\n\n5. Make every line of the script do something on screen\n\nBreak the script into clauses. For each clause, give me the subject, the expression, the body action and the camera move. If you can't picture somebody acting out a line, rewrite it.\n\nCycle through a close-up, a wide shot, a prop insert and a reaction. Change the framing every shot. Put a second character on screen reacting in at least one out of every four shots. Pull wide enough to see the hands when the hands are doing the acting.\n\nAim for a picture change every 2.3 seconds, a fresh action about every second and movement in at least 95% of frames. Keep the camera moving with a drift, push-in, orbit or a quick punch-in on a reveal. Connect locations with a 4 to 6 frame zoom-whip or blur-whip. Avoid hard cuts and clamp the camera inside the set.\n\nSnap into a new pose in one frame, overshoot it slightly, then let it settle. Give each emotion its own timing. A calm character breathes and blinks. A smug one lifts his chin, tilts his head and gives a silent chuckle. Shock throws his head back and his hands off whatever he's holding. Anger pushes his head forward, fist up, chest heaving. Grief takes longer. His head lowers first, then his shoulders drop.\n\nChange the face every 0.3 to 0.8 seconds while the character is on screen. Keep something moving behind the lead too. Smoke, water, birds, flags or one person in the crowd is enough.\n\n6. Build it so the drawings hold together in motion\n\n1. Render at 1080 × 1920, 30 fps. Use Python to write SVG, rsvg-convert to rasterize, Pillow and NumPy to composite, and FFmpeg to encode.\n2. Time the voiceover word by word before animating. Use Whisper if available. Otherwise, ask for the transcript and distribute the words across the audio by word length. Tie shots, gestures and captions to those timings. For captions only, allow about 1.1 seconds per chunk.\n3. Write one ink function that takes a list of points and produces a filled, variable-width polygon. Use Catmull-Rom smoothing, pressure changes, tapered ends and a little wobble. Draw every line through that function. Avoid SVG strokes.\n4. Build the reusable drawing tools once: ink, ticks, dash rows, fur, cracks, masonry, scrolls, medallions, fingers, teeth, lidded eyes and a jaw-drop warp. Then build every story from that kit.\n5. Jitter the polygon edges so shapes look hand-cut. Use a fixed random seed and reseed it at the start of every body part, so each part redraws the same way every frame and only what you move actually moves.\n6. Rig each lead like a jointed cut-out: body, each arm, shoulders, one head per expression, hands, plus any extra pose the script needs. Every part gets its own transparent layer and pivot, rendered at 2x on a canvas padded left and right. Extras can be single drawings with a little breathing bob.\n7. Build each set in layers (foreground, mid, back, sky) so the camera gets parallax when it moves.\n8. Every frame, pose the joints, apply the camera and draw each layer to the final size in one transform. Run the old-cartoon finish on the whole frame, then burn the captions on top so the text stays crisp.\n9. Encode one mp4 per shot with libx264 at CRF 17, keep the whips inside the shot files, join them with the concat demuxer and add sound last.\n10. Sound. If I upload a pack, use it. One effect per event: a whoosh on a whip, a sting on a shock, a hit under an impact, a chime on a reveal. Land each one on its impact frame, about 8 every 10 seconds, all under the voice.\n\nGOTCHAS\n\nThick outlines make it look like stickers. Normal face proportions look generic, so blow up the head and shrink the features. Two characters with the same silhouette will get mixed up. A nail past the fingertip turns a hand into a claw. If the whole drawing shimmers between expressions, a part isn't being reseeded. Never reuse a cast or set from one story in the next one, or the channel starts looking mass produced. Keep captions off faces and hands.\n\nHOW WE START\n\nAsk me the four questions. Then show me the script and three titles, the cast and set sheet with the locked palette, and the shot list with one still per shot. Wait for my yes at every step. Then render it and tell me honestly what came out weaker than planned."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Python",
+    "rsvg-convert",
+    "Pillow",
+    "NumPy",
+    "FFmpeg",
+    "Whisper"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 41574,
+    "likes": 730,
+    "replies": 21,
+    "reposts": 68,
+    "bookmarks": 1466,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126470389882585088/img/1uTFMuuCC_6oXeK7.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126470389882585088/vid/avc1/720x1280/pV9N9hWmwzQ1Mjng.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 85
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123522798488539388",
    "url": "https://x.com/naometzger/status/2123522798488539388",
    "author": {
@@ -65744,6 +66075,63 @@
     "width": 1214,
     "height": 720,
     "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126487354131275887",
+   "url": "https://x.com/nakazakifam/status/2126487354131275887",
+   "author": {
+    "handle": "nakazakifam",
+    "name": "中崎工房 | AIで1時間の仕事を5分で終わらせる人"
+   },
+   "postedAt": "2026-11-28T01:24:28.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "代码驱动的桃太郎赛璐璐动画短片",
+    "en": "Code-driven Momotaro cel-animated short"
+   },
+   "summary": {
+    "zh": "作者未使用视频生成AI，而是用 Three.js 搭建三维背景并叠加赛璐珞图层，结合代码绘制的动态效果、生成图像与配音音效，制作了多场景《桃太郎》动画短片。",
+    "en": "A multi-scene Momotaro cel-style animation created without video AI by layering cel assets inside a 3D Three.js scene and combining code-driven effects, generated images, and audio."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Fable 5.2",
+    "Codex",
+    "Three.js",
+    "ElevenLabs",
+    "Gemini TTS",
+    "Suno",
+    "Soniox"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 39197,
+    "likes": 317,
+    "replies": 23,
+    "reposts": 27,
+    "bookmarks": 318,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126485809599598592/img/LoNY14g_tVY3cyLz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126485809599598592/vid/avc1/1280x720/KPsKyaGe_7xhqViw.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 95
    },
    "evidence": {
     "via": "daily",
@@ -69050,6 +69438,58 @@
     "width": 1148,
     "height": 720,
     "durationSec": 182
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126703284819751200",
+   "url": "https://x.com/vladkrutenyuk/status/2126703284819751200",
+   "author": {
+    "handle": "vladkrutenyuk",
+    "name": "Vladislav Kruteniuk"
+   },
+   "postedAt": "2026-11-28T15:42:29.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Three.js 八面体树木替身渲染",
+    "en": "Octahedral tree impostors in Three.js"
+   },
+   "summary": {
+    "zh": "作者在 Kvyverse 上用 Three.js 复现了八面体树木替身优化方案并公开教程与源码，其中资产通过 Claude Opus 5.5 经 MCP 操作 Blender 制作。",
+    "en": "An octahedral tree impostor optimization demo built in Three.js on Kvyverse with a tutorial and source link, using Blender assets driven by Claude Opus 5.5 over MCP."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "Blender",
+    "Kvyverse"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 36695,
+    "likes": 1032,
+    "replies": 26,
+    "reposts": 97,
+    "bookmarks": 1037,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126703113801207808/img/Ik-Uz_JaCdLLw9Un.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126703113801207808/vid/avc1/1224x720/SXD25v9I2XIucGpZ.mp4?tag=29",
+    "width": 1224,
+    "height": 720,
+    "durationSec": 43
    },
    "evidence": {
     "via": "daily",
@@ -74551,6 +74991,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 5
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126790233543123361",
+   "url": "https://x.com/pr0mptcat/status/2126790233543123361",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-11-28T21:28:00.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "任务生成质量与耗时对比",
+    "en": "Task quality and speed comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 Opus 5.6 与 Opus 5.5 在同一任务上的表现，指出 Opus 5.6 效果更好但速度更慢，耗时 26 分钟而 Opus 5.5 为 13 分钟。",
+    "en": "A post comparing Opus 5.6 and Opus 5.5 on an unspecified task, noting that Opus 5.6 achieved better quality while taking 26 minutes compared to 13 minutes for Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32228,
+    "likes": 353,
+    "replies": 26,
+    "reposts": 11,
+    "bookmarks": 72,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126764248457969664/img/yfLUp_iX9TPsJJqs.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126764248457969664/vid/avc1/720x898/0B0XBbAgL0riBK3q.mp4?tag=29",
+    "width": 720,
+    "height": 898,
+    "durationSec": 26
    },
    "evidence": {
     "via": "daily",
@@ -90500,6 +90990,62 @@
    }
   },
   {
+   "id": "2126593505887920385",
+   "url": "https://x.com/hii_studio_jp/status/2126593505887920385",
+   "author": {
+    "handle": "hii_studio_jp",
+    "name": "Hii Studio | AI × 個人開発"
+   },
+   "postedAt": "2026-11-28T08:26:16.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "无视频生成AI的赛璐璐列车动画",
+    "en": "Cel-style train animation without video AI"
+   },
+   "summary": {
+    "zh": "作者借鉴中崎工房的做法，用 Claude Opus 5.5 和 Three.js 模拟传统赛璐珞摄影台，通过图层视差、GPT-Image 图像、代码绘制嘴型及语音口型同步制作了列车动画。",
+    "en": "An evening train cel-style animation made with Claude Opus 5.5 and Three.js using parallax layers, GPT-Image assets, code-drawn mouths synced to Gemini TTS audio, and FFmpeg."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Three.js",
+    "GPT-Image",
+    "Gemini TTS",
+    "pyopenjtalk",
+    "pydomino",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23379,
+    "likes": 111,
+    "replies": 6,
+    "reposts": 8,
+    "bookmarks": 119,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126588148541272064/img/p-4aaPLvhd771GLG.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126588148541272064/vid/avc1/1280x720/2KxHF7If6CeGw9sn.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2114303409449021452",
    "url": "https://x.com/samamiku4/status/2114303409449021452",
    "author": {
@@ -90849,6 +91395,59 @@
     "width": 1280,
     "height": 720,
     "durationSec": 29
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126677496586477955",
+   "url": "https://x.com/cclainstone/status/2126677496586477955",
+   "author": {
+    "handle": "cclainstone",
+    "name": "clainstone"
+   },
+   "postedAt": "2026-11-28T14:00:01.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "haiku-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "体素灯塔场景四模型生成对比",
+    "en": "Voxel lighthouse diorama 4-model comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 Claude Haiku 5.5、Inkling 2 Mini、Qwen3.8-27B 和 Ternary Bonsai 2.5 27B 制作的体素灯塔微缩景观网页演示，列出了各模型的生成耗时、Token 数量及演示链接。",
+    "en": "A comparison of voxel lighthouse diorama web demos built by Claude Haiku 5.5, Inkling 2 Mini, Qwen3.8-27B, and Ternary Bonsai 2.5 27B, listing generation times, token counts, and demo links."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Inkling 2 Mini",
+    "Qwen3.8-27B",
+    "Ternary Bonsai 2.5 27B",
+    "OpenRouter"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23132,
+    "likes": 285,
+    "replies": 14,
+    "reposts": 15,
+    "bookmarks": 192,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126626162197606400/img/wHzzCsyOrDbSPLnm.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126626162197606400/vid/avc1/1280x720/YiQlgSVo-iQKXhbW.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
    },
    "evidence": {
     "via": "daily",
@@ -94418,6 +95017,56 @@
    }
   },
   {
+   "id": "2126649684781379645",
+   "url": "https://x.com/thegenioo/status/2126649684781379645",
+   "author": {
+    "handle": "thegenioo",
+    "name": "Hamza"
+   },
+   "postedAt": "2026-11-28T12:09:30.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "概念浏览器界面演示",
+    "en": "Concept browser interface demo"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 制作的“Claude 浏览器”概念演示作品，并配合 Gemini 4 Neon 进行视频视觉评审。",
+    "en": "A concept demo of a \"Claude Browser\" created using Opus 5.5, with Gemini 4 Neon used for video visual reviews."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21699,
+    "likes": 477,
+    "replies": 16,
+    "reposts": 8,
+    "bookmarks": 158,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126649295734439936/img/CPkBWwN64_cXVUSz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126649295734439936/vid/avc1/1280x720/YaRrIpGsbUPJqyGA.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 50
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122612440571756938",
    "url": "https://x.com/tadako_ai/status/2122612440571756938",
    "author": {
@@ -96095,6 +96744,58 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126684564907003995",
+   "url": "https://x.com/bynia_m/status/2126684564907003995",
+   "author": {
+    "handle": "bynia_m",
+    "name": "Marta Byczek"
+   },
+   "postedAt": "2026-11-28T14:28:06.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "pl",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "运动姿态视频叠加四模型对比",
+    "en": "Exercise video overlay 4-model comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词对比 Opus 5.5、Gemini 4 Neon、GLM 5.3 和 Mistral Large 4 分析运动动作并在视频上叠加指导标注的效果。",
+    "en": "A comparison of four models—Opus 5.5, Gemini 4 Neon, GLM 5.3, and Mistral Large 4—analyzing exercise technique and overlaying visual guidance on video using the same prompt."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini 4 Neon",
+    "GLM 5.3",
+    "Mistral Large 4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21008,
+    "likes": 323,
+    "replies": 12,
+    "reposts": 29,
+    "bookmarks": 314,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126684207556579329/img/-d8OLsJr4lpoQ4Rl.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126684207556579329/vid/avc1/720x1280/AsePgYulgoFPbwG-.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 17
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -103043,6 +103744,62 @@
    }
   },
   {
+   "id": "2126797559599710624",
+   "url": "https://x.com/hii_studio_jp/status/2126797559599710624",
+   "author": {
+    "handle": "hii_studio_jp",
+    "name": "Hii Studio | AI × 個人開発"
+   },
+   "postedAt": "2026-11-28T21:57:06.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "分层手绘动画镜头与口型同步拆解",
+    "en": "Layered anime camera and lip-sync breakdown"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 和 Three.js 制作的分层赛璐珞风格列车动画幕后解析，通过 3D 摄像机实现景深视差，并结合口型同步与光影带效果。",
+    "en": "A making-of breakdown of a layered 2D cel-style animation on an evening train assembled with Opus 5.5 and Three.js, featuring depth parallax, lip-sync, and 2D lighting bands."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "Claude Code",
+    "GPT-Image",
+    "Gemini TTS",
+    "pyopenjtalk",
+    "pydomino",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18725,
+    "likes": 436,
+    "replies": 5,
+    "reposts": 53,
+    "bookmarks": 421,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126796755534782464/img/MbPBiqx6vYUM4--P.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126796755534782464/vid/avc1/1280x720/ZQLpOVPBuRdiPtvx.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 47
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105858848380907985",
    "url": "https://x.com/Dstudio_ai/status/2105858848380907985",
    "author": {
@@ -105013,6 +105770,60 @@
     "width": 1152,
     "height": 720,
     "durationSec": 53
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126682536508367164",
+   "url": "https://x.com/luta_ai/status/2126682536508367164",
+   "author": {
+    "handle": "luta_ai",
+    "name": "LUTA＠AI"
+   },
+   "postedAt": "2026-11-28T14:20:03.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "混合工作流3D角色身体与服装建模",
+    "en": "Hybrid 3D character body and outfit modeling"
+   },
+   "summary": {
+    "zh": "结合 Fable 5.2、Opus 5.5、Claude Code、Blender 与 Meshy 的混合工作流，将 Meshy 高模贴合至通用基础网格以制作可复用的 3D 角色身体与服饰。",
+    "en": "A workflow combining Fable 5.2, Opus 5.5, Claude Code, Blender, and Meshy to build a reusable 3D character body and clothing by projecting Meshy geometry onto a template mesh."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Fable 5.2",
+    "Meshy",
+    "Claude Code",
+    "Blender",
+    "HairMesh"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18071,
+    "likes": 386,
+    "replies": 11,
+    "reposts": 23,
+    "bookmarks": 428,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126682286712389632/img/e3d41um53cLWoqoc.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126682286712389632/vid/avc1/720x720/HceI5zcNbIKKAJR_.mp4?tag=29",
+    "width": 720,
+    "height": 720,
+    "durationSec": 26
    },
    "evidence": {
     "via": "daily",
@@ -110806,6 +111617,57 @@
    }
   },
   {
+   "id": "2126811990962434185",
+   "url": "https://x.com/gamemangaanime/status/2126811990962434185",
+   "author": {
+    "handle": "gamemangaanime",
+    "name": "ち～ぽん✨🤔"
+   },
+   "postedAt": "2026-11-28T22:54:27.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "基于参考图的低多边形Q版3D角色建模",
+    "en": "Low-poly chibi 3D character from reference image"
+   },
+   "summary": {
+    "zh": "先用 gpt-image-2.6 生成低多边形风格的 Q 版角色参考图，再让 Claude Code（Sonnet 5.5 high）参考该图通过计算生成的低模 3D 角色。",
+    "en": "A low-poly 3D deformed character model generated by having Claude Code (Sonnet 5.5 high) reference a low-poly style image produced by gpt-image-2.6."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "gpt-image-2.6",
+    "Claude Code"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16284,
+    "likes": 474,
+    "replies": 5,
+    "reposts": 22,
+    "bookmarks": 424,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126811044047949825/img/gtYiQZYAL0rjpPb-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126811044047949825/vid/avc1/720x720/T9mH7AzndWGa2mAm.mp4?tag=29",
+    "width": 720,
+    "height": 720,
+    "durationSec": 21
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2111746414665732342",
    "url": "https://x.com/arieagung/status/2111746414665732342",
    "author": {
@@ -111562,6 +112424,56 @@
    }
   },
   {
+   "id": "2126569439873454500",
+   "url": "https://x.com/Rainandust/status/2126569439873454500",
+   "author": {
+    "handle": "Rainandust",
+    "name": "寻辰沐雨"
+   },
+   "postedAt": "2026-11-28T06:50:38.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "大学学院导论课交互式网页演示文稿",
+    "en": "Interactive university intro course presentation"
+   },
+   "summary": {
+    "zh": "作者在 Enter Pro 平台使用 Opus 5.5 一键生成的大学学院导论课可交互网页版 PPT。",
+    "en": "An interactive web presentation for a university department introductory course, generated in one click using Opus 5.5 on the Enter Pro platform."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Enter Pro"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16077,
+    "likes": 107,
+    "replies": 15,
+    "reposts": 7,
+    "bookmarks": 129,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126565734914678784/img/hoFR7V3GtngzAAiz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126565734914678784/vid/avc1/1280x720/q0vFwnBo7A476nV2.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 151
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102715649185423426",
    "url": "https://x.com/0xmamedai/status/2102715649185423426",
    "author": {
@@ -111999,6 +112911,60 @@
     "width": 720,
     "height": 1280,
     "durationSec": 65
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126660672012394782",
+   "url": "https://x.com/rewind02/status/2126660672012394782",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-11-28T12:53:10.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "代码生成式拜占庭城市建造游戏",
+    "en": "Procedural Byzantine city builder game"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 在 Godot 中以纯代码建模打造的拜占庭城市建造游戏，结合 Codex 绘制美术、Suno 配乐、ElevenLabs 音效及 FFmpeg 剪辑预告片。",
+    "en": "A Byzantine city-builder game in Godot with procedural 3D models written in code by Claude Opus 5.5, paired with Codex artwork, Suno music, ElevenLabs audio, and FFmpeg trailer editing."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Godot",
+    "Suno",
+    "Codex",
+    "ElevenLabs",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15878,
+    "likes": 204,
+    "replies": 36,
+    "reposts": 18,
+    "bookmarks": 214,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126660502503763968/img/q_PGuORrAuYvDpWU.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126660502503763968/vid/avc1/1280x720/SXshLe4QKj9uiRCT.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 109
    },
    "evidence": {
     "via": "daily",
@@ -118644,6 +119610,54 @@
    }
   },
   {
+   "id": "2126728690222403873",
+   "url": "https://x.com/0xKitsui/status/2126728690222403873",
+   "author": {
+    "handle": "0xKitsui",
+    "name": "Kitsui"
+   },
+   "postedAt": "2026-11-28T17:23:27.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "由户型宣传页生成的3D公寓漫游",
+    "en": "3D apartment flythrough from floorplan brochure"
+   },
+   "summary": {
+    "zh": "作者仅向 Claude Opus 5.5 提供一页 109.44 平方米公寓宣传册，生成了包含挑空庭院红枫在内的完整建筑 3D 漫游演示。",
+    "en": "A 3D architectural visualization and walkthrough of a 109.44 m² apartment with an open-sky courtyard maple tree, generated by Claude Opus 5.5 from a single brochure page."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13935,
+    "likes": 177,
+    "replies": 9,
+    "reposts": 22,
+    "bookmarks": 249,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126727921754607616/img/Zs6d-aDAgzVSuykz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126727921754607616/vid/avc1/1280x720/MbLVK7AlUeQNy1A-.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 24
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2114036526015504736",
    "url": "https://x.com/0x_fokki/status/2114036526015504736",
    "author": {
@@ -120918,6 +121932,54 @@
    }
   },
   {
+   "id": "2126657610216800344",
+   "url": "https://x.com/thegreatest_sv/status/2126657610216800344",
+   "author": {
+    "handle": "thegreatest_sv",
+    "name": "kiosa"
+   },
+   "postedAt": "2026-11-28T12:41:00.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "绳索动画多通道工程分析面板",
+    "en": "Rope animation engineering pass dashboard"
+   },
+   "summary": {
+    "zh": "作者让 Claude Opus 5.5 将一段 12 秒绳索动画转化为实时工程仪表盘，提供变速与倒放控制、线框/白模/法线/流场等渲染通道及 9 组实测数据面板。",
+    "en": "A live engineering dashboard built by Claude Opus 5.5 from a 12-second rope animation, featuring playback controls, wireframe/clay/normals/flow passes, and nine data panels."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13444,
+    "likes": 186,
+    "replies": 33,
+    "reposts": 23,
+    "bookmarks": 293,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126642329394024448/img/daaR7OMlN5uBEU0b.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126642329394024448/vid/avc1/720x900/YZ_I8IIMsiDbqk66.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2106067406892269773",
    "url": "https://x.com/bijanbowen/status/2106067406892269773",
    "author": {
@@ -121370,6 +122432,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 46
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126755521751339341",
+   "url": "https://x.com/whothefukboris/status/2126755521751339341",
+   "author": {
+    "handle": "whothefukboris",
+    "name": "Boris"
+   },
+   "postedAt": "2026-11-28T19:10:04.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "由标题与配音本地生成的自动化视频",
+    "en": "Local automated video from title and voiceover"
+   },
+   "summary": {
+    "zh": "作者结合 Claude Opus 5.5 与其分享的本地 3D 动画生成工具制作的短视频，仅需提供标题或配音即可生成。",
+    "en": "A 3D animation video created locally using Claude Opus 5.5 and an automation tool linked by the creator, requiring only a title or voiceover."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13300,
+    "likes": 167,
+    "replies": 11,
+    "reposts": 7,
+    "bookmarks": 198,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126753861431881728/img/ckeTenjyRcC4ZXIB.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126753861431881728/vid/avc1/720x1280/HU50_KYLr3sFBDlr.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 56
    },
    "evidence": {
     "via": "daily",
@@ -126145,6 +127255,54 @@
    }
   },
   {
+   "id": "2126589854943240355",
+   "url": "https://x.com/hamzeh_ux/status/2126589854943240355",
+   "author": {
+    "handle": "hamzeh_ux",
+    "name": "Hamzeh Ghoreyshi"
+   },
+   "postedAt": "2026-11-28T08:11:46.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "fa",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "3D冰淇淋互动品牌落地页",
+    "en": "3D interactive ice cream landing page"
+   },
+   "summary": {
+    "zh": "用 Claude Opus 5.5 在 30 分钟内设计并开发的 Kalleh 冰淇淋 3D 概念落地页。",
+    "en": "A 3D concept landing page for Kalleh ice cream, designed and built in 30 minutes using Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 12185,
+    "likes": 223,
+    "replies": 18,
+    "reposts": 4,
+    "bookmarks": 202,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126589166892773376/img/7jMIuGO3dqgzzpQM.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126589166892773376/vid/avc1/1152x720/SXlO8WH7op4nZpBv.mp4?tag=29",
+    "width": 1152,
+    "height": 720,
+    "durationSec": 38
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116919129974411584",
    "url": "https://x.com/notjazii/status/2116919129974411584",
    "author": {
@@ -126837,6 +127995,54 @@
     "width": 720,
     "height": 900,
     "durationSec": 19
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126506975605428238",
+   "url": "https://x.com/Jimosax/status/2126506975605428238",
+   "author": {
+    "handle": "Jimosax",
+    "name": "James"
+   },
+   "postedAt": "2026-11-28T02:42:26.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "关于蜜蜂的纯代码科普动画视频",
+    "en": "Educational animated video about bees"
+   },
+   "summary": {
+    "zh": "使用 Sonnet 5.5 通过单条提示词纯代码生成的蜜蜂主题科普视频。",
+    "en": "An educational video about bees generated completely in code from a single prompt using Sonnet 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 12041,
+    "likes": 191,
+    "replies": 12,
+    "reposts": 10,
+    "bookmarks": 152,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126506773947531264/img/jPaNoWNGSeootsvw.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126506773947531264/vid/avc1/1280x720/fOuJEOrgFG9rZ2Wb.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -131576,6 +132782,56 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126580521765581222",
+   "url": "https://x.com/EianLu/status/2126580521765581222",
+   "author": {
+    "handle": "EianLu",
+    "name": "Eian"
+   },
+   "postedAt": "2026-11-28T07:34:41.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "科幻主题Blender三维短片",
+    "en": "Sci-fi 3D scene built with Blender"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 与 Blender 制作的科幻主题视频。",
+    "en": "A sci-fi video built using Claude Opus 5.5 and Blender."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11118,
+    "likes": 101,
+    "replies": 27,
+    "reposts": 12,
+    "bookmarks": 55,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/media/HYMgx9JaoAAc-hU.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126579491673980928/vid/avc1/1280x720/i_UPB_GhxV8SU_cy.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 40
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -145447,6 +146703,54 @@
    }
   },
   {
+   "id": "2126829660608819642",
+   "url": "https://x.com/adocomplete/status/2126829660608819642",
+   "author": {
+    "handle": "adocomplete",
+    "name": "Ado"
+   },
+   "postedAt": "2026-11-29T00:04:40.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "Rust开发的4X文明策略游戏",
+    "en": "4X civilization strategy game in Rust"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 开发的 4X 文明策略游戏，背景横跨公元前 1 万年至后通用人工智能时代，包含 40 多种机制和 500 多项可研究科技。",
+    "en": "A 4X civilization strategy game spanning from 10,000 BC to post-AGI with over 40 mechanisms and 500 technologies, built with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7976,
+    "likes": 100,
+    "replies": 21,
+    "reposts": 3,
+    "bookmarks": 36,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126828777225547776/img/nVQb6wn7cGgrmf5H.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126828777225547776/vid/avc1/1280x720/wHRe30rLGqvlVnsM.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 102
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110729405400031495",
    "url": "https://x.com/TypingMindApp/status/2110729405400031495",
    "author": {
@@ -147552,6 +148856,57 @@
    }
   },
   {
+   "id": "2126548961855246716",
+   "url": "https://x.com/GobunmeS/status/2126548961855246716",
+   "author": {
+    "handle": "GobunmeS",
+    "name": "五分目 悟（ごぶんめさとる）"
+   },
+   "postedAt": "2026-11-28T05:29:16.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Blender制作山手线电车三维场景",
+    "en": "Yamanote Line train 3D model in Blender"
+   },
+   "summary": {
+    "zh": "作者让 Claude Opus 5.5 在 Blender 中制作了一辆用于新作视频的山手线电车模型，设定为仅吊环会晃动，并使用 Unreal Engine 完成渲染。",
+    "en": "A 3D Yamanote Line train model for a video, built by Claude Opus 5.5 in Blender with swaying straps and rendered in Unreal Engine."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Unreal Engine"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7541,
+    "likes": 157,
+    "replies": 3,
+    "reposts": 4,
+    "bookmarks": 28,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126547543442227200/img/aBU1PTd7rgDSi3sH.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126547543442227200/vid/avc1/1280x720/UbK8yJKRsl2T3kbI.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 21
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125665054368702531",
    "url": "https://x.com/Aygramm_/status/2125665054368702531",
    "author": {
@@ -149441,6 +150796,54 @@
    }
   },
   {
+   "id": "2126537613498778107",
+   "url": "https://x.com/Jimosax/status/2126537613498778107",
+   "author": {
+    "handle": "Jimosax",
+    "name": "James"
+   },
+   "postedAt": "2026-11-28T04:44:10.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "纯代码生成的动效设计",
+    "en": "Pure-code motion design animation"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Sonnet 5.5 搭配单个 Skill 和单条提示词，通过纯代码一次生成了一段动态设计作品。",
+    "en": "A motion design piece created in pure code with Claude Sonnet 5.5 using one skill and one prompt in a single shot."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7038,
+    "likes": 110,
+    "replies": 7,
+    "reposts": 5,
+    "bookmarks": 107,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126537238989467648/img/EoD-QL5KSGHsrEux.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126537238989467648/vid/avc1/1280x720/Qw1yb5PIfIHZN78b.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119080450287423996",
    "url": "https://x.com/Aygramm_/status/2119080450287423996",
    "author": {
@@ -151174,6 +152577,63 @@
     "width": 1280,
     "height": 636,
     "durationSec": 71
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126673504930050177",
+   "url": "https://x.com/ch3nweiii/status/2126673504930050177",
+   "author": {
+    "handle": "ch3nweiii",
+    "name": "Chen"
+   },
+   "postedAt": "2026-11-28T13:44:09.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "人体脊柱生理与流体物理模拟",
+    "en": "Living human spine anatomy simulation"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 制作了包含脑脊液搏动、血液回流与营养扩散效果的动态脊柱模型，并分享了 BlenderMCP 等七个开源工具仓库。",
+    "en": "An animated 3D living spine built with Claude Opus 5.5 showing CSF pulsing, blood drainage, and nutrient diffusion, accompanied by a list of seven medical and BlenderMCP repositories."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "BlenderMCP",
+    "nnU-Net",
+    "MONAI",
+    "TotalSegmentator",
+    "3D Slicer",
+    "OpenSim",
+    "SimVascular"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6538,
+    "likes": 104,
+    "replies": 28,
+    "reposts": 10,
+    "bookmarks": 99,
+    "checkedAt": "2026-11-30T01:17:14.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126648758452506624/img/x_Ygecd49lZc5wUW.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126648758452506624/vid/avc1/720x900/uyxhew876wJTKnEk.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 24
    },
    "evidence": {
     "via": "daily",
