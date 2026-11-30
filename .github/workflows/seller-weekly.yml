@@ -188,7 +188,7 @@ jobs:
                   "public/blog/chuhai-weekly-$N/cover.png" "public/blog/chuhai-weekly-$N/cover-en.png" \
                   src/generated/posts.json ops/seller-weekly/newsletter/
           git commit -q -m "出海选品周报第 $((10#$N)) 期"
-          git pull -q --rebase origin main
+          git pull -q --rebase --autostash origin main
           git push -q origin HEAD:main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
