@@ -1,3 +1,4 @@
+import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
@@ -58,6 +59,20 @@ export default async function AboutPage({
   ];
 
   const socials = [
+    ...(!isFrozenPath(`/${lang}/about`)
+      ? [
+          {
+            name: "Google Search Profile",
+            handle: "@gosailglobal · profile.google.com/@gosailglobal",
+            url: "https://profile.google.com/@gosailglobal" as string | null,
+            icon: (
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8c2.16 0 4.08.86 5.5 2.25l-2.25 2.16C14.35 7.56 13.25 7.1 12 7.1c-2.71 0-4.9 2.2-4.9 4.9s2.19 4.9 4.9 4.9c2.42 0 4.02-1.38 4.46-3.32H12v-2.73h7.36c.08.43.14.88.14 1.4 0 4.35-2.92 7.75-7.5 7.75z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
     {
       name: "X / Twitter",
       handle: "@GoSailGlobal",

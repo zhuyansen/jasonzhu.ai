@@ -153,6 +153,7 @@ export async function GET(request: Request) {
     "",
     `- ${AUTHOR_NAME}（${AUTHOR_ALT_NAME}）：前搜广推与知识图谱算法工程师，现全职 AI 出海与 GEO 研究者`,
     ...PERSON_PROFILES.map((p) => `- ${p.label}: ${p.url}`),
+    "- Google Search Profile: https://profile.google.com/@gosailglobal",
     ...WORKS.map(workLine),
     ...RELATED_SITES.map((s) => `- ${s.label}: ${s.url}（${s.sameAs.join("；")}）`),
     "",

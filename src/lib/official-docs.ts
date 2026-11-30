@@ -230,8 +230,8 @@ export const OFFICIAL_DOC_GROUPS: OfficialDocGroup[] = [
         updated: "2026-09",
         tag: { zh: "2026-09 实体绑定", en: "Entity Profile" },
         why: {
-          zh: "将你的网站与 X、YouTube、TikTok、Instagram 聚合成单一 Google 官方创作者主页，读者关注后你在 Google Discover 里的推送曝光概率更高。",
-          en: "Unifies your website and social accounts under profile.google.com/@handle; followers boost your cross-platform visibility in Google Discover.",
+          zh: "将你的网站与 X、YouTube、TikTok、Instagram 聚合成单一 Google 官方创作者主页，读者关注后你在 Google Discover 里的推送曝光概率更高（本站实测主页：profile.google.com/@gosailglobal）。",
+          en: "Unifies your website and social accounts under profile.google.com/@handle; followers boost your cross-platform visibility in Google Discover (live example: profile.google.com/@gosailglobal).",
         },
       },
       {
