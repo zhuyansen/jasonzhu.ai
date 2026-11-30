@@ -4,6 +4,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { getDigestsForList } from "@/lib/news";
 import NewsListClient from "@/components/NewsListClient";
 import { withSocialCards } from "@/lib/social";
+import PreferredSourceLink from "@/components/PreferredSourceLink";
 
 const SITE_URL = "https://jasonzhu.ai";
 
@@ -51,18 +52,7 @@ export default async function NewsPage({
               : "Daily curated AI updates: Skills ecosystem, going global, tool releases"}
           </p>
           <div className="flex items-center gap-2 shrink-0">
-          {/* Google 首选来源：官方的链接做法，读者点开后在 Google 里勾选本站。不加第三方脚本。 */}
-          <a
-            href="https://www.google.com/preferences/source?q=jasonzhu.ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
-          >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z" />
-            </svg>
-            {isZh ? "设为 Google 首选来源" : "Add as a preferred source on Google"}
-          </a>
+          <PreferredSourceLink lang={lang} />
           <a
             href="/feed/news.xml"
             target="_blank"

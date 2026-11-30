@@ -10,6 +10,7 @@ import SubscribeForm from "@/components/SubscribeForm";
 import TrackedLink from "@/components/TrackedLink";
 import PromptsSubscribe from "@/app/[lang]/prompts/claude-opus-5-5/PromptsSubscribe";
 import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
+import PreferredSourceLink from "@/components/PreferredSourceLink";
 import ViewCounter from "@/components/ViewCounter";
 import LikeButton from "@/components/LikeButton";
 import GiscusComments from "@/components/GiscusComments";
@@ -354,6 +355,13 @@ export default async function BlogPostPage({ params }: Props) {
                 #{tagLabel(tag, lang)}
               </span>
             ))}
+          </div>
+        )}
+
+        {/* Google 首选来源：冻结页不显示 */}
+        {!frozen && (
+          <div className="mt-5">
+            <PreferredSourceLink lang={lang} />
           </div>
         )}
 

@@ -7,6 +7,7 @@ import { findCrossLinks } from "@/lib/cross-links";
 import { AUTHOR_NAME } from "@/lib/profiles";
 import { fitDescription, fitTitle } from "@/lib/social";
 import ShareButtons from "@/components/ShareButtons";
+import PreferredSourceLink from "@/components/PreferredSourceLink";
 
 const SITE_URL = "https://jasonzhu.ai";
 const SITE_NAME = "JasonZhu.AI";
@@ -185,6 +186,9 @@ export default async function NewsDetailPage({
                 </>
               )}
             </p>
+            <div className="mt-3">
+              <PreferredSourceLink lang={lang} />
+            </div>
           </div>
           <ShareButtons
             url={`${SITE_URL}/${lang}/news/${slug}`}
