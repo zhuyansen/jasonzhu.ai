@@ -79,6 +79,18 @@ excerpt: "啃完 Eli Schwartz《Product-Led SEO》划下 1,058 条笔记后的 2
 
 ---
 
+
+---
+
+## 五、2026 付费 Playbook 深度增补：把 GEO 三角彻底闭合
+
+精读完 Eli Schwartz 2025–2026 发布的 30 份付费 Playbook 后，我们把其中含金量最高的 4 个硬框架直接吸收并做成 [GEO 选词与品牌证据决策器（免费在线交互版 + WebMCP）](/zh/go-global/geo-decision-kit)：
+
+1. **5 信号「Product vs Brand 词分类器」**：逐项按 0/1 核查（含竞品名 / 含 `best|vs|alternative|review` / 首页被第三方霸屏 / 无品牌品类大词 / 必须写竞品优点才排得上去）——**0–1 分是 Product Query**（工具页/技术 SEO 可独立打赢），**2–3 分是 Mixed**，**4–5 分是 Brand/Reputation Query**（只交 SEO 写文章必败，必须靠第三方证据）。
+2. **品牌外部证据加权公式（Brand Evidence Score）**：`Σ(独立提及数 × 独立性 1–5 × 时效权重 0.25–1.0)`，覆盖第三方评测、社区论坛、独立媒体、第三方对比页、客户自发案例、UGC 与学术/行业报告 7 个证据桶。
+3. **点击后 90 秒着陆连续性（Landing Continuity）+ 追问流（Follow-up）**：AI 引用带进来的访客已读完一半答案，绝不丢进泛泛首页或强制 Demo 墙，而是在 90 秒内承接他的第二问并提供可交互工具。
+4. **Reddit 反垃圾红线（风险分 ≤ 30）**：站外社区共现严禁新号（<90 天）硬广、直贴带 UTM 销售链接、1 小时群发超过 3 个 Subreddit 或小号互赞——否则不仅被删帖封号，还会给 LLM 训练语料写入负向“信任”标签。
+
 ## 延伸阅读与实战工具
 
 - 体系总览：[六层 Agent 友好协议栈（L1–L6）：从被 AI 抓取到被 Agent 调用的工程哲学](/zh/go-global/agent-protocol-stack)

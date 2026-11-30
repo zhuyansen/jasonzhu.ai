@@ -508,6 +508,62 @@ export default async function AgentProtocolStackPage({
         </div>
       </section>
 
+      {/* 闭环三角：技术可访问性 × 站外权威证据 × 90 秒着陆承接 */}
+      <section className="mb-10">
+        <h2 className="text-xl font-bold text-gray-900 mb-3">
+          {isZh
+            ? "闭合 GEO 三角：协议栈（Accessibility）× 站外证据（Authority）× 90 秒着陆承接"
+            : "Closing the GEO Triangle: Accessibility × Off-Site Authority × 90-Second Continuity"}
+        </h2>
+        <div className="rounded-2xl border border-gray-200 bg-white p-6 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <p className="font-bold text-gray-900 mb-1.5">
+                {isZh ? "① 技术可访问性（L0–L6 协议栈）" : "1. Accessibility (L0–L6 Stack)"}
+              </p>
+              <p className="text-gray-600">
+                {isZh
+                  ? "确保爬虫、RAG 和 Agent 零阻力读懂并调用你的产品（SSR、Schema、.md 孪生、WebMCP、Remote MCP）。没有这一层，你在大模型眼里不存在。"
+                  : "Ensure crawlers, RAG pipelines, and agents read and invoke your product cleanly (SSR, Schema, .md twins, WebMCP, Remote MCP)."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <p className="font-bold text-gray-900 mb-1.5">
+                {isZh ? "② 站外权威与选词（5 信号 + 证据分）" : "2. Off-Site Authority (5 Signals & Evidence)"}
+              </p>
+              <p className="text-gray-600">
+                {isZh
+                  ? "用 5 信号词分类器把词劈成 Product 词（0–1 分，工具页直接打）与 Brand 词（4–5 分，靠第三方共现打）；用「提及数 × 独立性(1–5) × 时效权重」量化品牌外部证据，且 Reddit 发帖严守 ≤30 分反垃圾红线。"
+                  : "Split queries via the 5-signal classifier (0–1 Product vs 4–5 Brand), quantify off-site proof via Mentions × Independence × Recency, and keep Reddit community risk ≤30."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <p className="font-bold text-gray-900 mb-1.5">
+                {isZh ? "③ 90 秒着陆承接 & 追问流（Conversion）" : "3. 90-Second Continuity & Follow-Up"}
+              </p>
+              <p className="text-gray-600">
+                {isZh
+                  ? "用户从 AI 引用点进站时已带着上下文：首屏直接接住他的第二问（Follow-up）并给可交互计算器/对比表，避免 90 秒内被泛首页或强制登录墙劝退。"
+                  : "Meet AI-referred visitors with an instant post-citation bridge—interactive calculator, comparison table, and follow-up answers within 90 seconds."}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p className="text-xs text-gray-500">
+              {isZh
+                ? "已把 5 信号词分类器、品牌证据加权算分与 AI-Proof 50 分速检做成 1 分钟免费交互工具。"
+                : "Run the 5-signal classifier, Brand Evidence Score, and AI-Proof moat audit in 60 seconds."}
+            </p>
+            <Link
+              href={`/${l}${GO_GLOBAL}/geo-decision-kit`}
+              className="inline-flex items-center rounded-xl border border-gray-900 px-4 py-2 text-xs font-semibold text-gray-900 hover:bg-gray-900 hover:text-white transition-colors"
+            >
+              {isZh ? "打开 GEO 选词与品牌证据决策器 →" : "Open GEO Decision Kit →"}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 行动入口：立刻测一遍自己的站 */}
       <div className="rounded-2xl border border-gray-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>

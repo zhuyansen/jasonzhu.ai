@@ -62,6 +62,18 @@ The evolution in one formula (with live production links):
 
 ---
 
+
+---
+
+## 5. 2026 Paid Playbook Addendum: Closing the GEO Triangle
+
+After auditing 30 of Eli Schwartz's 2025–2026 paid playbooks, we distilled the 4 highest-signal operational frameworks into our free interactive [GEO Decision Kit (WebMCP-ready)](/en/go-global/geo-decision-kit):
+
+1. **5-Signal Product vs. Brand Classifier**: Score 0/1 across competitor name, evaluation modifiers (`best/vs/alternative/review`), third-party SERP dominance, category-level scope, and honesty requirements—**0–1 = Product Query** (SEO/tools win directly), **2–3 = Mixed**, **4–5 = Brand/Reputation Query** (requires off-site proof, never blog copy alone).
+2. **Brand Evidence Weighted Score**: `Σ(Independent Mentions × Independence 1–5 × Recency 0.25–1.0)` across 7 third-party proof buckets.
+3. **90-Second Landing Continuity & Follow-Up Flow**: Build post-citation bridge pages that answer the buyer's second question and deliver an interactive utility within 90 seconds.
+4. **Reddit Anti-Spam Guardrail (Risk Score ≤ 30)**: Never use <90-day accounts, tracked sales URLs, >3 subreddits/hour cross-posting, or upvote rings—getting called out poisons both community trust and LLM sentiment.
+
 ## Related Reading & Live Tools
 
 - Architecture: [The Six-Layer Agent-Friendly Protocol Stack (L1–L6)](/en/go-global/agent-protocol-stack)

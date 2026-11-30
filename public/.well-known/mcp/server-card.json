@@ -44,21 +44,44 @@
         "properties": {
           "who": {
             "type": "string",
-            "enum": ["cn-individual", "cn-company", "hk-company", "us-company", "uk-company"],
+            "enum": [
+              "cn-individual",
+              "cn-company",
+              "hk-company",
+              "us-company",
+              "uk-company"
+            ],
             "description": "Founder entity holding the payout account."
           },
           "sell": {
             "type": "string",
-            "enum": ["saas", "software", "ai-app", "ai-media", "template", "course", "ebook", "service", "physical", "donation"],
+            "enum": [
+              "saas",
+              "software",
+              "ai-app",
+              "ai-media",
+              "template",
+              "course",
+              "ebook",
+              "service",
+              "physical",
+              "donation"
+            ],
             "description": "Product category being sold."
           },
           "lang": {
             "type": "string",
-            "enum": ["zh", "en"],
+            "enum": [
+              "zh",
+              "en"
+            ],
             "description": "Output language for notes and URLs."
           }
         },
-        "required": ["who", "sell"]
+        "required": [
+          "who",
+          "sell"
+        ]
       },
       "annotations": {
         "readOnlyHint": true,
@@ -75,12 +98,20 @@
         "properties": {
           "board": {
             "type": "string",
-            "enum": ["payments-mor", "china-ai-global"],
+            "enum": [
+              "payments-mor",
+              "china-ai-global"
+            ],
             "description": "Which standalone monthly leaderboard to inspect."
           },
           "origin": {
             "type": "string",
-            "enum": ["all", "cn_global", "challenger", "global_incumbent"],
+            "enum": [
+              "all",
+              "cn_global",
+              "challenger",
+              "global_incumbent"
+            ],
             "description": "Optional filter by brand origin cohort."
           },
           "limit": {
@@ -90,7 +121,9 @@
             "description": "Maximum ranked brands to return."
           }
         },
-        "required": ["board"]
+        "required": [
+          "board"
+        ]
       },
       "annotations": {
         "readOnlyHint": true,
@@ -111,11 +144,16 @@
           },
           "lang": {
             "type": "string",
-            "enum": ["zh", "en"],
+            "enum": [
+              "zh",
+              "en"
+            ],
             "description": "Language preference for the returned report URL."
           }
         },
-        "required": ["domain"]
+        "required": [
+          "domain"
+        ]
       },
       "annotations": {
         "readOnlyHint": true,
@@ -130,17 +168,38 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string", "description": "Keyword or topic to search." },
-          "lang": { "type": "string", "enum": ["zh", "en"], "description": "Preferred output language." },
-          "limit": { "type": "integer", "minimum": 1, "maximum": 20, "description": "Maximum results to return." }
+          "query": {
+            "type": "string",
+            "description": "Keyword or topic to search."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "zh",
+              "en"
+            ],
+            "description": "Preferred output language."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Maximum results to return."
+          }
         },
-        "required": ["query"]
+        "required": [
+          "query"
+        ]
       },
       "annotations": {
         "readOnlyHint": true,
         "consequentialHint": false,
         "untrustedContentHint": false
       }
+    },
+    {
+      "name": "classify_geo_keyword",
+      "description": "Score a search query across 5 signals (0-5) to classify Product vs Brand/Reputation GEO strategy."
     }
   ]
 }
