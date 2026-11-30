@@ -530,7 +530,16 @@ export default async function AgentProtocolStackPage({
 
       <Community lang={l} />
 
-      <p className="mt-8 text-sm">
+      <p className="mt-6 text-sm text-gray-600">
+        {isZh ? "延伸阅读：" : "Further reading: "}
+        <Link href={`/${l}/blog/product-led-seo-to-product-led-geo-2026`} className="text-blue-600 hover:underline">
+          {isZh
+            ? "用 2026 Agent 视角重读《Product-Led SEO》：从 Product-Led SEO 到 Product-Led GEO →"
+            : "Re-reading Product-Led SEO in the 2026 Agent Era: From Product-Led SEO to Product-Led GEO →"}
+        </Link>
+      </p>
+
+      <p className="mt-4 text-sm">
         <Link href={`/${l}${GO_GLOBAL}`} className="text-blue-600 hover:underline">
           {isZh ? "← 回到出海路线图" : "← Back to the going-global roadmap"}
         </Link>

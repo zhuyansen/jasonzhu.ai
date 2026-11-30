@@ -1326,7 +1326,7 @@ export const SEO_SCHOOLS_MAP: {
       layer: { zh: "第 1 层：建什么页面（红海 vs 蓝海 SEO × 4–7 类一手资产）", en: "Layer 1: What to build (Red vs Blue Ocean SEO & 4–7 asset types)" },
       name: { zh: "产品驱动、新词工具交互与一手资产派（Product-Led & Proprietary Assets）", en: "Product-Led, Interactive Tools & Proprietary Assets" },
       people: [
-        { name: "Eli Schwartz", url: "https://www.productledseo.com/t/playbooks", role: { zh: "《Product-Led SEO》作者、前 SurveyMonkey SEO 负责人（红海 SEO vs 蓝海 SEO）", en: "Author of Product-Led SEO, former SurveyMonkey SEO lead (Red Ocean vs Blue Ocean SEO)" } },
+        { name: "Eli Schwartz", url: "https://www.productledseo.com/t/playbooks", role: { zh: "《Product-Led SEO》作者、前 SurveyMonkey SEO 负责人（红海 vs 蓝海 SEO、用独家数据集替代按字写稿；2026 Agent 时代升级为 Product-Led GEO）", en: "Author of Product-Led SEO, former SurveyMonkey SEO lead (Red vs Blue Ocean SEO, proprietary datasets over per-word content; evolves into Product-Led GEO in 2026)" } },
         { name: "Tim Soulo", handle: "@timsoulo", url: "https://ahrefs.com/discoverable", role: { zh: "Ahrefs CMO、《DISCOVERABLE》作者（Get Found / Get Noticed / Get Talked About）", en: "CMO at Ahrefs, author of DISCOVERABLE (Get Found / Get Noticed / Get Talked About)" } },
         { name: "Cyrus Shepard", handle: "@CyrusShepard", url: "https://zyppy.com/", role: { zh: "Zyppy 创始人（92.9% 赢家独有资产研究 & 28 天 AI Search 断流实验）", en: "Founder of Zyppy (92.9% proprietary asset study & 28-day AI Search opt-out test)" } },
         { name: "Georg Richard Aare", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y", role: { zh: "RankUp 创始人（称统计了 410,572 条 Claim：首段写一手经验进 Top-3 的概率高 5.5 倍，未核实）", en: "Founder of RankUp (says a 410,572-claim study found first-hand experience in the intro gives a 5.5x Top-3 lift; unverified)" } },
