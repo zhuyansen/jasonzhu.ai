@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-01T01:26:30.016Z",
- "statsCheckedAt": "2026-12-01T01:26:30.016Z",
+ "updatedAt": "2026-12-01T17:28:02.713Z",
+ "statsCheckedAt": "2026-12-01T17:28:02.713Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -270,6 +270,69 @@
      "width": 1440,
      "height": 810,
      "durationSec": 7
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127394792141476137",
+   "url": "https://x.com/Maercihh/status/2127394792141476137",
+   "author": {
+    "handle": "Maercihh",
+    "name": "Maercih"
+   },
+   "postedAt": "2026-11-30T13:30:18.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "三张摄影与极简插画拼接海报",
+    "en": "Split-layout photo and minimalist print poster trio"
+   },
+   "summary": {
+    "zh": "使用 GPT-Image-2.6 基于上传照片生成的极简建筑海报，上方保留胶片感实景摄影，下方搭配水彩微缩建筑插画。",
+    "en": "A two-part minimalist architectural poster generated with GPT-Image-2.6 from an uploaded photograph, pairing a top film-style photo with a small watercolor miniature below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Maercihh/status/2127394792141476137",
+    "text": "{\n\"aspect_ratio\": \"3:4\",\n\"style\": \"minimalist architectural editorial poster, cinematic photography paired with fine-art print design\",\n\"reference_instructions\": {\n\"use_uploaded_image\": true,\n\"preserve_subject\": true,\n\"preserve_architecture\": true,\n\"preserve_recognizable_landmarks\": true,\n\"preserve_original_composition\": false,\n\"instruction\": \"Use the uploaded photograph as the primary reference. Accurately preserve the recognizable buildings, architecture, skyline, structures, and distinctive visual identity of the location while transforming it into a sophisticated minimalist poster composition.\"\n},\n\"composition\": {\n\"layout\": \"vertical editorial poster\",\n\"structure\": \"two-part visual composition\",\n\"top_section\": {\n\"size\": \"approximately 60 percent of the canvas\",\n\"content\": \"a realistic photographic view of the uploaded location\",\n\"treatment\": \"warm late-afternoon sunlight, subtle film grain, natural atmospheric perspective, muted cinematic colors\",\n\"framing\": \"wide architectural composition with the main landmark clearly visible\",\n\"photographic_style\": \"35mm film photography, realistic textures, natural imperfections, soft sunlight and gentle shadows\"\n},\n\"middle_section\": {\n\"transition\": \"large uninterrupted area of warm ivory textured paper\",\n\"spacing\": \"generous negative space\",\n\"divider\": \"no visible hard border, clean separation between photograph and artwork\"\n},\n\"bottom_section\": {\n\"size\": \"approximately 35 percent of the canvas\",\n\"content\": \"a miniature artistic reconstruction of the same cityscape or architecture\",\n\"placement\": \"small, centered horizontally and positioned within the lower half\",\n\"scale\": \"tiny architectural diorama-like composition surrounded by expansive empty space\",\n\"style\": \"soft watercolor, gouache, muted architectural illustration, slightly faded vintage print\",\n\"details\": \"retain the recognizable silhouettes and relative positions of the important structures while simplifying minor details\"\n}\n},\n\"background\": {\n\"color\": \"warm cream, ivory, pale beige\",\n\"texture\": \"subtle fine-grain handmade paper texture, delicate fibers, vintage print imperfections\",\n\"appearance\": \"matte, elegant, tactile, minimal\"\n},\n\"color_palette\": {\n\"primary\": [\n\"warm ivory\",\n\"sand beige\",\n\"muted terracotta\",\n\"dusty blue\",\n\"soft gray\",\n\"faded olive\"\n],\n\"saturation\": \"low to moderate\",\n\"grading\": \"warm nostalgic film color grading\"\n},\n\"typography\": {\n\"text\": \"CITY IN SOFT LIGHT.\",\n\"placement\": \"centered beneath the miniature illustration\",\n\"font_style\": \"elegant serif typography\",\n\"letter_spacing\": \"wide tracking\",\n\"font_size\": \"small and understated\",\n\"color\": \"muted dark brown\",\n\"alignment\": \"center\",\n\"additional_text\": \"none\"\n},\n\"visual_mood\": [\n\"quiet\",\n\"nostalgic\",\n\"minimalist\",\n\"architectural\",\n\"poetic\",\n\"editorial\",\n\"museum-quality\"\n],\n\"lighting\": {\n\"photographic_section\": \"soft golden-hour sunlight\",\n\"illustration_section\": \"diffused warm light\",\n\"shadows\": \"gentle and natural\"\n},\n\"rendering\": {\n\"photorealism\": \"high in the upper photograph\",\n\"illustration\": \"painterly and subtly imperfect in the lower miniature\",\n\"texture\": \"visible paper grain throughout\",\n\"quality\": \"premium art print, refined visual storytelling, sophisticated design magazine aesthetic\"\n},\n\"constraints\": [\n\"Do not invent or replace the main architecture\",\n\"Do not distort recognizable buildings\",\n\"Keep the upper photograph realistic\",\n\"The lower illustration must depict the same location as the photograph\",\n\"The lower illustration should be significantly smaller than the upper photograph\",\n\"Maintain large amounts of negative space\",\n\"Avoid clutter\",\n\"Avoid excessive decorative elements\",\n\"Avoid modern graphic design clutter\",\n\"No borders\",\n\"No watermark\",\n\"No extra text\",\n\"No logos\"\n]\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 100605,
+    "likes": 1306,
+    "replies": 50,
+    "reposts": 85,
+    "bookmarks": 1332,
+    "checkedAt": "2026-12-01T17:28:02.713Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYYGNGNbQAADM0y.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYYGNGDaoAA21wc.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYYGNGObgAAwh6r.jpg",
+     "width": 1086,
+     "height": 1448
     }
    ],
    "evidence": {

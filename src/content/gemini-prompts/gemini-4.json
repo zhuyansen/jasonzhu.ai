@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-01T01:39:48.408Z",
- "statsCheckedAt": "2026-12-01T01:27:01.844Z",
+ "updatedAt": "2026-12-01T17:33:39.274Z",
+ "statsCheckedAt": "2026-12-01T17:28:30.765Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -1243,6 +1243,62 @@
      "width": 1620,
      "height": 1004,
      "durationSec": 32
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127435702652588131",
+   "url": "https://x.com/Lumitri_x/status/2127435702652588131",
+   "author": {
+    "handle": "Lumitri_x",
+    "name": "Lumitrix"
+   },
+   "postedAt": "2026-11-30T16:12:52.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "基于参考图构建的风格化 3D 角色",
+    "en": "Stylized 3D character built from a reference"
+   },
+   "summary": {
+    "zh": "对比了 Claude Opus 5.5 与 Gemini 4 Neon 基于同一参考图制作 3D 角色的过程：Claude 采用多轮粘土雕刻还原细节，而 Gemini 仅通过堆叠基础几何体并涂色完成。",
+    "en": "Compares Claude Opus 5.5 and Gemini 4 Neon building the same 3D character from a reference, noting Claude used multi-pass clay sculpting while Gemini stacked primitives."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 154454,
+    "likes": 977,
+    "replies": 24,
+    "reposts": 53,
+    "bookmarks": 881,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127435230705332224/vid/avc1/720x770/ANASUWsobQkF41FO.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127435230705332224/img/KAlAHkLQqetcNV80.jpg",
+     "width": 1080,
+     "height": 1156,
+     "durationSec": 24
     }
    ],
    "evidence": {
@@ -4845,6 +4901,64 @@
    }
   },
   {
+   "id": "2127356821560250475",
+   "url": "https://x.com/AiNamanari33743/status/2127356821560250475",
+   "author": {
+    "handle": "AiNamanari33743",
+    "name": "なまなり あい"
+   },
+   "postedAt": "2026-11-30T10:59:25.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "黄昏电车 3D 建模作品",
+    "en": "3D train model at dusk"
+   },
+   "summary": {
+    "zh": "作者从 Claude 切换到 Gemini 4 Neon 配合 Blender MCP 进行 3D 列车建模，目前完成约 60%，主要依靠实地踩点收集的参考资料和自然语言指令推进。",
+    "en": "Used Gemini 4 Neon with Blender MCP to 3D model an evening train (about 60% done), switching from Claude and guiding it with self-scouted reference materials and natural language."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Blender MCP",
+    "Claude"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 59894,
+    "likes": 701,
+    "replies": 19,
+    "reposts": 54,
+    "bookmarks": 501,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127356667289575424/vid/avc1/1280x720/U_e-JQFSq2T7yDOl.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127356667289575424/img/-_tRWuwXwc_cEFm_.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 73
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123507543544680797",
    "url": "https://x.com/ivanainai/status/2123507543544680797",
    "author": {
@@ -7843,6 +7957,66 @@
      "width": 736,
      "height": 1200,
      "durationSec": 10
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127361564760211490",
+   "url": "https://x.com/maxt3chno/status/2127361564760211490",
+   "author": {
+    "handle": "maxt3chno",
+    "name": "Max"
+   },
+   "postedAt": "2026-11-30T11:18:16.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "Blender 暗黑奇幻利爪护手模型",
+    "en": "Dark-fantasy clawed gauntlet in Blender"
+   },
+   "summary": {
+    "zh": "使用同一套 Blender MCP 暗黑奇幻护手建模提示词，对比了 Gemini 4 Neon 在 Low（6 分钟，占 20 美元套餐 0% 额度）与 Extra High（34 分钟，5% 额度）下的耗时与成本。",
+    "en": "Compared Gemini 4 Neon at Low (6 min, 0% of $20 plan) vs Extra High effort (34 min, 5%) on the same Blender MCP 3D dark-fantasy gauntlet prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/maxt3chno/status/2127362438538412112",
+    "text": "TASK\nCreate a 3D model in Blender: a clawed gauntlet from a dark-fantasy\nhorror world. It should feel ancient, dangerous and full of dark magic, like\narmor made for a demon.\n\nWhat I want to see:\n- Size: about 55 cm long from the forearm opening to the claw tips.\n- Shape: an armored gauntlet covering the hand and forearm, hollow inside\nand open at the forearm end, as if worn on an invisible hand. Fingers\nslightly curled, as if about to strike.\n- Fingers: five armored fingers, each made of several overlapping dark-iron\nplates, ending in long, curved, razor-sharp claws.\n- Claws: made of dark purple-black crystal, faceted, with glowing red cracks\nrunning through them.\n- Back of the hand: a large glowing purple-red crystal set in an ornate\nmount, surrounded by bone-like spikes and growths spreading out over the\nmetal like a claw.\n- Forearm: layered dark-iron plates with spikes on the edges, bone ridges\ngrowing along the top, and leather straps with buckles.\n- Runes: glowing purple runes engraved on the finger plates and the\nforearm, and a larger glowing purple sigil on the forearm.\n- Underlayer: between the plates, dark scaled material with glowing\nred-purple veins, like the skin of something alive.\n- Hanging detail: short chains hang from the wrist, one of them ending in a\nsmall red crystal pendant.\n- Wear: old, scratched, pitted iron, rough weathered bone, cracked leather.\nVery textured and highly detailed. It must look ancient and real, not\nclean, not plastic, not cartoony.\n\nThe exact shapes, rune designs and smaller details are up to you.\n\nWORKING FOLDER\nYour working folder is:\nSave all files there and nowhere else.\n\nSETUP\n- You must work through the Blender MCP connection only.\n- Before doing anything else, check the Blender MCP connection. If you cannot\nconnect, STOP immediately and tell me. Do not try to work around it (no\nwriting scripts for me to run manually, no other tools).\n- Start from an empty scene: delete all default objects first.\n- You can and should look at the viewport and renders through the MCP to check\nand improve your work.\n- There is no limit on iterations. Keep working until you consider the result\nfinished. Work autonomously and do not ask me questions.\n\nRULES\n- Create everything yourself inside Blender: modeling, sculpting, modifiers,\ngeometry nodes, shader nodes, procedural textures, cloth simulation,\ntexture painting and baking are all allowed.\n- Stay inside your working folder. Do NOT read, list, search or open any\nfiles or folders outside it (no browsing my other projects, user folders,\nconfig files, or other drives). The only things you may access are your\nworking folder and Blender through the MCP.\n- Inside Blender, do not open, append or link any other .blend files.\n- You MAY use the internet only for Blender / Python API documentation and\ntechnical help.\n- You MUST NOT download or import any ready-made models, textures, images,\nHDRIs, materials, add-ons, asset packs or asset libraries (including the Poly\nHaven, Sketchfab and Hyper3D/Rodin integrations, if your MCP offers them).\n- You MUST NOT search for or look at reference images of gauntlets, claws or\nsimilar objects.\n- You MUST NOT use external AI generators (image, texture or 3D).\n- Do not read or write any memory, notes or rules files, and do not use\nknowledge from my previous projects. Work only from this prompt.\n\nPOLYGON BUDGET\n- The gauntlet must be between 80,000 and 100,000 triangles, counted with\nall modifiers evaluated, as shown in Blender's scene statistics.\n- Fine detail beyond that budget must come from materials (procedural\ntextures, bump/normal maps, or baked maps you generated yourself).\n- Scene elements other than the gauntlet (a ground plane, a backdrop) must\nstay simple: max 2,000 triangles in total.\n\nPRESENTATION\n- I will record a video myself by orbiting around the gauntlet in the\nBlender viewport (Rendered shading mode), so it must look impressive in\nreal time from every angle.\n- Use EEVEE as the render engine. All materials and glowing effects must look\ngood in EEVEE viewport rendering.\n- Display the gauntlet floating at the world origin, roughly horizontal with\nthe claws pointing forward, as if worn by an invisible hand. Set its object\norigin at the center of the gauntlet so it orbits nicely.\n- Set up lighting, world background and atmosphere for a dark-fantasy horror\nmood that works from ALL viewing angles, not just from one camera. Use only\nBlender lights, world shaders and volumetrics, no external HDRIs.\n- The scene must stay smooth in the viewport: no effects that make real-time\norbiting laggy.\n- Save to the working folder:\n- gauntlet.blend\n- render_hero.png: one EEVEE still at 1080x1920 as a thumbnail.\n\nFINAL REPORT\nWhen you are done, report:\n- the final triangle count of the gauntlet\n- a short description of how you made it (techniques, materials, glowing\neffects)\n- confirmation that no external assets were used"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Blender MCP"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 39227,
+    "likes": 383,
+    "replies": 34,
+    "reposts": 13,
+    "bookmarks": 285,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127359727826837504/vid/avc1/1044x720/OtuJwLSIKgxfVy8Q.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127359727826837504/img/gvftGLmj9Y67KYL3.jpg",
+     "width": 1568,
+     "height": 1080,
+     "durationSec": 20
     }
    ],
    "evidence": {
@@ -11972,6 +12146,62 @@
    }
   },
   {
+   "id": "2127353978371686432",
+   "url": "https://x.com/csaba_kissi/status/2127353978371686432",
+   "author": {
+    "handle": "csaba_kissi",
+    "name": "Csaba Kissi"
+   },
+   "postedAt": "2026-11-30T10:48:07.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "界面设计效果展示",
+    "en": "UI design capability showcase"
+   },
+   "summary": {
+    "zh": "展示了 Gemini 4 Neon 的设计能力对比，认为其表现已非常接近 Opus 5.5，未说明具体任务或公开提示词。",
+    "en": "States that Gemini 4 Neon's design capabilities are very close to Opus 5.5, sharing a visual comparison without describing the task or prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24336,
+    "likes": 320,
+    "replies": 9,
+    "reposts": 20,
+    "bookmarks": 193,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127353949993013248/vid/avc1/720x788/27zcx_8d7dxzfYC3.mp4?tag=16",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127353949993013248/img/Hti8NBlOzctwtoCB.jpg",
+     "width": 1900,
+     "height": 2082,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126670631014199513",
    "url": "https://x.com/Natadec11606572/status/2126670631014199513",
    "author": {
@@ -12067,6 +12297,62 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127408309196194193",
+   "url": "https://x.com/David_eficaz/status/2127408309196194193",
+   "author": {
+    "handle": "David_eficaz",
+    "name": "David"
+   },
+   "postedAt": "2026-11-30T14:24:00.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "双模型生成效果对比",
+    "en": "Side-by-side model output comparison"
+   },
+   "summary": {
+    "zh": "发布了 Gemini 4 Argon 与 Claude Opus 5.5 的对比展示，未说明具体生成内容，也未公布提示词。",
+    "en": "Posted a comparison between Gemini 4 Argon and Claude Opus 5.5 without describing what was built or sharing a prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23738,
+    "likes": 126,
+    "replies": 16,
+    "reposts": 26,
+    "bookmarks": 38,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127407433551056896/vid/avc1/1080x720/tFAXOolTXELMhXpR.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127407433551056896/img/JC_1A0CluPrOoTMU.jpg",
+     "width": 1620,
+     "height": 1080,
+     "durationSec": 35
     }
    ],
    "evidence": {
@@ -14502,6 +14788,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127436869151666441",
+   "url": "https://x.com/lengs4189/status/2127436869151666441",
+   "author": {
+    "handle": "lengs4189",
+    "name": "布丁"
+   },
+   "postedAt": "2026-11-30T16:17:30.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "旅居指南原生 iOS 应用",
+    "en": "Nomad living guide native iOS app"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon（非 High 模式，仅消耗 20X 套餐 1% 额度）耗时 2 小时做出了旅居网「小住」的纯原生 iOS 版，重点展示惠州等小城的真实旅居账单与生活便利性。",
+    "en": "Built a native iOS version of the coliving site Xiaozhu in 2 hours using Gemini 4 Neon (below High effort, 1% of 20X quota), focusing on real living costs and local convenience."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 17945,
+    "likes": 140,
+    "replies": 40,
+    "reposts": 7,
+    "bookmarks": 105,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127436662674452480/vid/avc1/592x1280/xVFlmX-LLfEN1M1p.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127436662674452480/img/66hpitoFEsaSCx2D.jpg",
+     "width": 592,
+     "height": 1280,
+     "durationSec": 45
     }
    ],
    "evidence": {
@@ -17094,6 +17432,64 @@
    }
   },
   {
+   "id": "2127380436171035107",
+   "url": "https://x.com/majidmanzarpour/status/2127380436171035107",
+   "author": {
+    "handle": "majidmanzarpour",
+    "name": "Majid Manzarpour"
+   },
+   "postedAt": "2026-11-30T12:33:15.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "Three.js 动作游戏特效演示片段",
+    "en": "Three.js action game vertical slice with VFX"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 配合 Antigravity 及自制 Three.js 技能包开发了一个 3D 游戏垂直切片，其中 3D 模型由 Blender 和 Tripo AI 制作，音效来自 ElevenLabs。",
+    "en": "A 3D game vertical slice built using Gemini 4 Neon in Antigravity with a custom Three.js agent skills pack, using Blender and Tripo AI for models and ElevenLabs for sound."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity",
+    "Three.js",
+    "Blender",
+    "Tripo AI",
+    "ElevenLabs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11270,
+    "likes": 224,
+    "replies": 16,
+    "reposts": 16,
+    "bookmarks": 153,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127380267589316609/vid/avc1/1108x720/dPheYE3Jx4TIR6v5.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127380267589316609/img/fK8ZefzSZTCwZLAd.jpg",
+     "width": 3024,
+     "height": 1964,
+     "durationSec": 107
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2115039207856988553",
    "url": "https://x.com/kinderlayer/status/2115039207856988553",
    "author": {
@@ -19236,6 +19632,60 @@
      "url": "https://pbs.twimg.com/media/HXPqLS6bwAEIX07.jpg",
      "width": 1920,
      "height": 1080
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127409136543703086",
+   "url": "https://x.com/abhinavflac/status/2127409136543703086",
+   "author": {
+    "handle": "abhinavflac",
+    "name": "Synopsis"
+   },
+   "postedAt": "2026-11-30T14:27:18.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "交互式 3D 历史帆船",
+    "en": "Interactive 3D historical sailing ship"
+   },
+   "summary": {
+    "zh": "作者通过零样本提示词用 Gemini 4 Helium 生成了一艘可交互 3D 历史帆船，并指出该模型目前正以 gemini-4-carbon-high 的名称在 Arena 上进行测试。",
+    "en": "An interactive 3D historical sailing ship created with a zero-shot prompt using Gemini 4 Helium, which the author notes is being tested on Arena under the name gemini-4-carbon-high."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Arena"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6699,
+    "likes": 106,
+    "replies": 9,
+    "reposts": 3,
+    "bookmarks": 15,
+    "checkedAt": "2026-12-01T17:28:30.765Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127406915173122048/vid/avc1/1280x720/8yao30sM3xbtNUxO.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127406915173122048/img/b7zU8CpLLrdtqsk1.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 43
     }
    ],
    "evidence": {
