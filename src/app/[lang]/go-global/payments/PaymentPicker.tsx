@@ -211,7 +211,42 @@ function PlatformWarning({ data, lang, platform }: { data: GuardData; lang: Lang
   );
 }
 
-function TopCard({ data, lang, row }: { data: GuardData; lang: Lang; row: PickRow }) {
+const CLUB_HOOK_BY_WHO: Record<string, { zh: string; en: string }> = {
+  "cn-individual": {
+    zh: "查看大陆个人过审与双通道防封复盘（GoSail Club）→",
+    en: "Mainland solo approval & anti-ban playbooks (GoSail Club) →",
+  },
+  "cn-company": {
+    zh: "查看大陆主体过审与跨境结汇实操复盘（GoSail Club）→",
+    en: "Mainland entity approval & payout playbooks (GoSail Club) →",
+  },
+  "hk-company": {
+    zh: "查看香港公司开户与 Stripe 防封实操复盘（GoSail Club）→",
+    en: "HK entity onboarding & Stripe survival playbooks (GoSail Club) →",
+  },
+  "us-company": {
+    zh: "查看美国 LLC 开户、报税与收款实操复盘（GoSail Club）→",
+    en: "US LLC banking, tax & gateway playbooks (GoSail Club) →",
+  },
+  "uk-company": {
+    zh: "查看英国 Ltd 开户与多通道收款实操复盘（GoSail Club）→",
+    en: "UK Ltd onboarding & multi-gateway playbooks (GoSail Club) →",
+  },
+};
+
+function TopCard({
+  data,
+  lang,
+  row,
+  who,
+  sell,
+}: {
+  data: GuardData;
+  lang: Lang;
+  row: PickRow;
+  who: string;
+  sell: string;
+}) {
   const t = T[lang];
   const p = data.platforms[row.platform];
   const chips = [
@@ -220,6 +255,22 @@ function TopCard({ data, lang, row }: { data: GuardData; lang: Lang; row: PickRo
     t.keep(data.sale, row.keep),
   ];
   if (p.mor) chips.push(`✅ ${t.mor}`);
+
+  const isDodo = row.platform === "dodo";
+  const signupUrl = isDodo ? COMMUNITY.dodoPractice.partnerUrl : p.opening.signup;
+  const signupLabel = isDodo
+    ? lang === "zh"
+      ? "去注册 Dodo Payments（3.8%+$0.40 合作费率）↗"
+      : "Sign up for Dodo (3.8%+$0.40 partner rate) ↗"
+    : lang === "zh"
+      ? `去注册 ${p.name} ↗`
+      : `Sign up for ${p.name} ↗`;
+  const clubHook =
+    CLUB_HOOK_BY_WHO[who]?.[lang] ??
+    (lang === "zh"
+      ? "查看大陆个人 / 香港公司过审实操复盘（GoSail Club）→"
+      : "Gateway approval & anti-ban playbooks (GoSail Club) →");
+
   return (
     <div className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 mb-6">
       <p className="text-sm font-medium text-blue-700 mb-1">{t.first}</p>
@@ -241,6 +292,35 @@ function TopCard({ data, lang, row }: { data: GuardData; lang: Lang; row: PickRo
           {COMMUNITY.platforms[row.platform][lang]}
         </p>
       )}
+      <div className="mt-4 pt-3.5 border-t border-blue-200/60 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+        {signupUrl && (
+          <TrackedLink
+            href={signupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="referral_click"
+            params={{ partner: row.platform, source: "payment_picker_top", who, sell }}
+            className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+          >
+            {signupLabel}
+          </TrackedLink>
+        )}
+        <Link
+          href={`/${lang}/club?from=payment-picker-${who}`}
+          onClick={() =>
+            track("referral_click", {
+              partner: "gosail_club",
+              source: "payment_picker_top",
+              who,
+              sell,
+              top_platform: row.platform,
+            })
+          }
+          className="inline-flex items-center justify-center rounded-xl border border-gray-900/15 bg-white px-4 py-2.5 text-sm font-medium text-gray-900 hover:border-gray-900 hover:bg-gray-50 transition-colors"
+        >
+          {clubHook}
+        </Link>
+      </div>
     </div>
   );
 }
@@ -510,7 +590,11 @@ export default function PaymentPicker({ data, lang }: { data: GuardData; lang: L
           <p className="text-sm text-gray-500 mb-3">
             {capitalize(data.entities[who][lang])} · {capitalize(data.products[sell][lang])}
           </p>
-          {table.rows[0] ? <TopCard data={data} lang={lang} row={table.rows[0]} /> : <p className="mb-6 text-gray-700">{t.none}</p>}
+          {table.rows[0] ? (
+            <TopCard data={data} lang={lang} row={table.rows[0]} who={who} sell={sell} />
+          ) : (
+            <p className="mb-6 text-gray-700">{t.none}</p>
+          )}
           <PlatformTable data={data} lang={lang} table={table} />
           <LeftOut data={data} lang={lang} table={table} />
           {table.rows.length > 0 && <HowToOpen data={data} lang={lang} who={who} rows={table.rows} />}

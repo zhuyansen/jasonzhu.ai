@@ -424,7 +424,12 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         setShowFullPrompt(false);
 
         if (!result.cached) {
-          track("ai_readiness_scan", { domain: result.report.domain });
+          track("ai_readiness_scan", {
+            domain: result.report.domain,
+            score: result.report.score,
+            grade: result.report.grade,
+            failed_count: result.report.failedKeys.length,
+          });
           refreshDashboard(publicSearchQuery);
         }
 

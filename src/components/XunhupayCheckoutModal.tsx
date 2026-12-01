@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { promoteGuestProfile, track } from "@/lib/track";
-import { ALIPAY_ENABLED } from "@/lib/checkout-config";
+import { ALIPAY_ENABLED, STRIPE_CLUB_USD_AMOUNT } from "@/lib/checkout-config";
 import { heardFromBody, heardFromTrackParam } from "@/lib/heard-from";
 import HeardFromField from "@/components/HeardFromField";
 
@@ -16,11 +16,12 @@ interface Props {
 }
 
 type Step = "form" | "qr" | "expired" | "done" | "error";
+type CheckoutChannel = "wechat" | "alipay" | "stripe";
 
 export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = "", initialGithub = "", isLoggedIn = false, initialRef = "" }: Props) {
   const isZh = lang === "zh";
   const [step, setStep] = useState<Step>("form");
-  const [channel, setChannel] = useState<"wechat" | "alipay">("wechat");
+  const [channel, setChannel] = useState<CheckoutChannel>(isZh ? "wechat" : "stripe");
   const [email, setEmail] = useState(initialEmail);
   const [wechat, setWechat] = useState("");
   const [github, setGithub] = useState(initialGithub);
@@ -74,6 +75,46 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
     setErrorMsg("");
     setAlreadyMember(false);
     setProcessingPaid(false);
+
+    if (channel === "stripe") {
+      try {
+        const phDistinctId = typeof window !== "undefined" ? window.posthog?.get_distinct_id?.() || "" : "";
+        const res = await fetch("/api/checkout/stripe/prepare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            wechat,
+            github,
+            ref,
+            lang,
+            posthog_distinct_id: phDistinctId,
+            ts: mountedAt.current,
+            ...heardFromBody(heardFrom, heardFromNote),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.checkoutUrl) {
+          setErrorMsg(data.error || (isZh ? "创建订单失败" : "Failed to start Stripe checkout"));
+          setAlreadyMember(Boolean(data.alreadyMember));
+          setSubmitting(false);
+          return;
+        }
+        track("checkout_order_created", {
+          channel: "stripe",
+          currency: "USD",
+          amount: data.amount || STRIPE_CLUB_USD_AMOUNT,
+          ...heardFromTrackParam(heardFrom),
+        });
+        promoteGuestProfile({ checkout_started: true, checkout_channel: "stripe" });
+        window.location.href = data.checkoutUrl;
+      } catch {
+        setErrorMsg(isZh ? "网络错误，请稍后重试" : "Network error, please try again");
+        setSubmitting(false);
+      }
+      return;
+    }
+
     try {
       const res = await fetch("/api/checkout/xunhupay/create", {
         method: "POST",
@@ -87,8 +128,8 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
         setSubmitting(false);
         return;
       }
-      track("checkout_order_created", { channel, amount: data.amount, ...heardFromTrackParam(heardFrom) });
-      promoteGuestProfile({ checkout_started: true });
+      track("checkout_order_created", { channel, currency: "CNY", amount: data.amount, ...heardFromTrackParam(heardFrom) });
+      promoteGuestProfile({ checkout_started: true, checkout_channel: channel });
       setQrUrl(data.qrUrl);
       setPayUrl(data.payUrl);
       setTradeOrderId(data.tradeOrderId);
@@ -117,7 +158,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
           } else if (s.status === "completed") {
             clearTimers();
             promoteGuestProfile({ member_role: "member", paid_member: true });
-            window.posthog?.capture?.("checkout_completed", { channel, amount: data.amount, ...heardFromTrackParam(heardFrom) });
+            window.posthog?.capture?.("checkout_completed", { channel, currency: "CNY", amount: data.amount, ...heardFromTrackParam(heardFrom) });
             setResult({ github: s.github, hubKey: s.hubKey });
             setStep("done");
           }
@@ -169,6 +210,65 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
               {isZh ? "加入 GoSail Club 启航版" : "Join GoSail Club Starter"}
             </h3>
             <div>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">{isZh ? "支付方式" : "Payment method"}</label>
+              <div className={`grid gap-2.5 ${ALIPAY_ENABLED ? "grid-cols-3" : "grid-cols-2"}`}>
+                {isZh ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setChannel("wechat")}
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                        channel === "wechat" ? "border-green-500 bg-green-50 text-green-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
+                      }`}
+                    >
+                      微信支付 · ¥365
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setChannel("stripe")}
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                        channel === "stripe" ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
+                      }`}
+                    >
+                      国际卡 / Apple Pay · ${STRIPE_CLUB_USD_AMOUNT}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setChannel("stripe")}
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                        channel === "stripe" ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
+                      }`}
+                    >
+                      Card / Apple Pay · ${STRIPE_CLUB_USD_AMOUNT}/yr
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setChannel("wechat")}
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                        channel === "wechat" ? "border-green-500 bg-green-50 text-green-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
+                      }`}
+                    >
+                      WeChat Pay · ¥365/yr
+                    </button>
+                  </>
+                )}
+                {ALIPAY_ENABLED && (
+                  <button
+                    type="button"
+                    onClick={() => setChannel("alipay")}
+                    className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                      channel === "alipay" ? "border-blue-500 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600"
+                    }`}
+                  >
+                    {isZh ? "支付宝" : "Alipay"}
+                  </button>
+                )}
+              </div>
+            </div>
+            <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">{isZh ? "邮箱" : "Email"}</label>
               <input
                 type="email"
@@ -184,12 +284,28 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">{isZh ? "微信号" : "WeChat ID"}</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">
+                {channel === "stripe"
+                  ? isZh
+                    ? "微信号（可选，拉会员群用）"
+                    : "WeChat ID (optional — only for WeChat group)"
+                  : isZh
+                    ? "微信号"
+                    : "WeChat ID"}
+              </label>
               <input
-                required
+                required={channel !== "stripe"}
                 value={wechat}
                 onChange={(e) => setWechat(e.target.value)}
-                placeholder={isZh ? "拉你进会员群用" : "So we can add you to the member group"}
+                placeholder={
+                  channel === "stripe"
+                    ? isZh
+                      ? "海外没有微信可留空"
+                      : "Optional — skip if you don't use WeChat"
+                    : isZh
+                      ? "拉你进会员群用"
+                      : "So we can add you to the member group"
+                }
                 className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
               />
             </div>
@@ -227,34 +343,6 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
               onNoteChange={setHeardFromNote}
               controlClassName="px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
             />
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">{isZh ? "支付方式" : "Pay with"}</label>
-              <div className={`grid gap-3 ${ALIPAY_ENABLED ? "grid-cols-2" : "grid-cols-1"}`}>
-                <button
-                  type="button"
-                  onClick={() => setChannel("wechat")}
-                  className={`py-2.5 rounded-lg text-sm font-medium border transition-colors ${
-                    channel === "wechat" ? "border-green-500 bg-green-50 text-green-700" : "border-gray-200 text-gray-500"
-                  }`}
-                >
-                  微信支付
-                </button>
-                {ALIPAY_ENABLED && (
-                  <button
-                    type="button"
-                    onClick={() => setChannel("alipay")}
-                    className={`py-2.5 rounded-lg text-sm font-medium border transition-colors ${
-                      channel === "alipay" ? "border-blue-500 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-500"
-                    }`}
-                  >
-                    支付宝
-                  </button>
-                )}
-              </div>
-              {!ALIPAY_ENABLED && (
-                <p className="text-xs text-gray-400 mt-1.5">{isZh ? "支付宝暂时维护中，请用微信支付" : "Alipay is temporarily unavailable. Please use WeChat Pay."}</p>
-              )}
-            </div>
             {errorMsg && (
               <p className="text-sm text-red-500">
                 {errorMsg}
@@ -269,13 +357,32 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
               </p>
             )}
             {!alreadyMember && (
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
-              >
-                {submitting ? (isZh ? "生成中…" : "Creating…") : isZh ? `生成收款二维码 →` : "Generate QR →"}
-              </button>
+              <>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
+                >
+                  {submitting
+                    ? isZh
+                      ? "正在跳转…"
+                      : "Redirecting…"
+                    : channel === "stripe"
+                      ? isZh
+                        ? `前往 Stripe 刷卡付款 ($${STRIPE_CLUB_USD_AMOUNT}/年) →`
+                        : `Continue to Stripe ($${STRIPE_CLUB_USD_AMOUNT}/yr) →`
+                      : isZh
+                        ? "生成收款二维码 →"
+                        : "Generate WeChat QR →"}
+                </button>
+                {channel === "stripe" && (
+                  <p className="text-xs text-gray-400 text-center leading-relaxed">
+                    {isZh
+                      ? "支持 Visa / Mastercard / Apple Pay。付款后数分钟内自动向邮箱发送 SkillsHub Pro Key、GitHub 邀请与会员中心开通凭证。"
+                      : "Supports Visa, Mastercard, Apple Pay & Google Pay. Your SkillsHub Pro Key, GitHub repo invite, and Dashboard access are emailed automatically after payment."}
+                  </p>
+                )}
+              </>
             )}
           </form>
         )}

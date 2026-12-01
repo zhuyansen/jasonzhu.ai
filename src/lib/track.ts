@@ -87,8 +87,21 @@ export function resetUser() {
   }
 }
 
+const HIGH_INTENT_EVENTS = new Set<TrackEvent>([
+  "newsletter_subscribe",
+  "club_apply_submit",
+  "checkout_order_created",
+  "payment_picker_result",
+  "ai_readiness_scan",
+  "wechat_copy",
+  "contact_click",
+]);
+
 export function track(event: TrackEvent, params: TrackParams = {}) {
   try {
+    if (HIGH_INTENT_EVENTS.has(event)) {
+      window.posthog?.createPersonProfile?.();
+    }
     // beacon：订阅成功后马上跳页，普通请求会被页面卸载掐掉
     window.gtag?.("event", event, { ...params, transport_type: "beacon" });
     window.clarity?.("event", event);

@@ -14,8 +14,10 @@ export interface CheckoutOrder {
   email: string;
   wechat: string;
   github: string;
-  channel: "wechat" | "alipay";
+  channel: "wechat" | "alipay" | "stripe";
   amount: number;
+  currency?: "CNY" | "USD";
+  lang?: "zh" | "en";
   status: CheckoutOrderStatus;
   hubKey?: string;
   code?: string; // 支付成功后生成的 GSC- 兑换码，写进 member_codes 做会员中心自动认领的桥

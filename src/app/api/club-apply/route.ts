@@ -58,14 +58,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true });
     }
 
-    // 校验必填
-    if (!name || !wechat || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !tier) {
-      return NextResponse.json({ error: "请完整填写必填项" }, { status: 400 });
+    // 校验必填（英文站海外用户可能没有微信号，wechat 允许留空）
+    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !tier) {
+      return NextResponse.json({ error: "请完整填写必填项 / Please fill in all required fields" }, { status: 400 });
     }
 
     const record = {
       name: String(name).slice(0, 100),
-      wechat: String(wechat).slice(0, 100),
+      wechat: String(wechat || "—").slice(0, 100),
       email: String(email).toLowerCase().slice(0, 200),
       role: String(role || "").slice(0, 50),
       project: String(project || "").slice(0, 2000),

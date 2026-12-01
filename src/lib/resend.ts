@@ -49,9 +49,47 @@ export async function sendActivationEmail(params: {
   hubKey: string;
   org: string;
   expiresAt: string;
+  lang?: "zh" | "en";
 }): Promise<{ ok: boolean; error?: string; resendId?: string }> {
   if (!RESEND_API_KEY) return { ok: false, error: "RESEND_API_KEY 未配置" };
-  const { to, code, github, hubKey, org, expiresAt } = params;
+  const { to, code, github, hubKey, org, expiresAt, lang = "zh" } = params;
+
+  if (lang === "en") {
+    const htmlEn = `
+      <div style="font-family:-apple-system,sans-serif;max-width:520px;margin:0 auto;color:#111;line-height:1.6">
+        <p>🎉 Welcome to <b>GoSail Club</b>! Your membership is active${github ? ` and <b>@${github}</b> has been invited to the <b>${org}</b> GitHub organization` : ""} through <b>${expiresAt}</b>.</p>
+
+        <h3 style="margin:24px 0 8px;font-size:14px">1. Your Member Code</h3>
+        <code style="display:inline-block;padding:6px 10px;background:#f3f4f6;color:#374151;border-radius:6px;font-size:13px">${code}</code>
+        <p style="color:#888;font-size:12px;margin-top:4px">Keep this code handy if you ever reach out for support.</p>
+
+        <h3 style="margin:24px 0 8px;font-size:14px">2. Your Agent Skills Hub Pro Key</h3>
+        <code style="display:inline-block;padding:8px 12px;background:#111;color:#4ade80;border-radius:6px;font-size:13px">${hubKey}</code>
+        <p style="color:#374151;font-size:13px;margin:12px 0 6px">How to activate:</p>
+        <ol style="line-height:1.85;padding-left:20px;margin:0;color:#374151;font-size:13px">
+          <li><b>Web</b>: Open <a href="https://agentskillshub.top/pro/">agentskillshub.top/pro/</a> and paste this key to unlock deep search, curated rankings & weekly Top 3.</li>
+          <li><b>CLI</b>: <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;font-size:12px">ASH_PRO_KEY=${hubKey} npx @agentskillshub/cli search "keyword"</code></li>
+          <li><b>MCP (Claude Code)</b>: <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;font-size:12px">claude mcp add agentskillshub -e ASH_PRO_KEY=${hubKey} -- npx -y @agentskillshub/mcp</code></li>
+        </ol>
+        <p style="color:#888;font-size:12px;margin-top:10px">This email is the only plaintext backup of your Pro key — please keep it safe.</p>
+        <a href="https://jasonzhu.ai/en/login?mode=signup&email=${encodeURIComponent(to)}" style="display:inline-block;margin-top:12px;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:600">Open Member Dashboard →</a>
+        <p style="color:#888;font-size:12px;margin-top:6px">First time here? Sign up with this exact email address (or sign in with Google/GitHub using the same email) and your membership will link automatically.</p>
+
+        <h3 style="margin:24px 0 8px;font-size:14px">3. Next Steps</h3>
+        <ol style="line-height:1.8;padding-left:20px;margin:0;font-size:13px;color:#374151">
+          ${github
+            ? `<li>Accept your GitHub organization invite at <a href="https://github.com/orgs/${org}/invitation">github.com/orgs/${org}/invitation</a> to access the AIP Handbook & private skill repos.</li>`
+            : `<li>Want access to the private GitHub repos & AIP Handbook? Add your GitHub username anytime inside your <a href="https://jasonzhu.ai/en/dashboard">Dashboard</a>.</li>`}
+          <li>Questions or billing requests? Reply directly to this email.</li>
+        </ol>
+      </div>`;
+
+    return sendEmail({
+      to: [to],
+      subject: "🎉 Welcome to GoSail Club — Your Member Code & SkillsHub Pro Key",
+      html: htmlEn,
+    });
+  }
 
   const html = `
     <div style="font-family:-apple-system,sans-serif;max-width:520px;margin:0 auto;color:#111">
