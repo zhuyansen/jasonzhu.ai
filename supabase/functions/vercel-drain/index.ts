@@ -11,10 +11,15 @@
 //    against the operator's published IP ranges (bot_ip_ranges) or reverse-DNS rule, and
 //    written to public.ai_crawler_hits with only a /24 or /48 prefix (hits.ts). A failure
 //    there is logged and never changes the response, so it cannot get the drain disabled.
+// A second sender (2026-12-01): the agentskillshub.top edge Worker posts its crawler requests
+// in the same record shape, signed with EDGE_DRAIN_SECRET. Those wait in vercel_drain for the
+// relay like the rest; hits.ts keeps only jasonzhu.ai, so ai_crawler_hits is unchanged.
 // Deploy with --no-verify-jwt: neither caller sends a Supabase JWT.
 import { recordHits } from './hits.ts';
 
 const SECRET = Deno.env.get('VERCEL_DRAIN_SECRET') ?? '';
+/** The edge Worker's own secret, so either sender's can be rotated without the other. */
+const EDGE_SECRET = Deno.env.get('EDGE_DRAIN_SECRET') ?? '';
 const RELAY_TOKEN = Deno.env.get('RELAY_TOKEN') ?? '';
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -35,10 +40,10 @@ const DELETE_CHUNK = 100;
 
 type Entry = Record<string, unknown>;
 
-async function sign(body: ArrayBuffer) {
+async function sign(body: ArrayBuffer, secret: string) {
   const key = await crypto.subtle.importKey(
     'raw',
-    new TextEncoder().encode(SECRET),
+    new TextEncoder().encode(secret),
     { name: 'HMAC', hash: 'SHA-1' },
     false,
     ['sign'],
@@ -92,7 +97,11 @@ async function receive(request: Request) {
   if (!SECRET) return Response.json({ error: 'not_configured' }, { status: 404 });
   const body = await request.arrayBuffer();
   if (body.byteLength > MAX_BYTES) return Response.json({ error: 'too_large' }, { status: 413 });
-  if (!same(await sign(body), request.headers.get('x-vercel-signature') ?? ''))
+  const given = request.headers.get('x-vercel-signature') ?? '';
+  const signed =
+    same(await sign(body, SECRET), given) ||
+    (!!EDGE_SECRET && same(await sign(body, EDGE_SECRET), given));
+  if (!signed)
     return Response.json({ code: 'invalid_signature', error: "signature didn't match" }, { status: 403 });
   let rows: { id: string; entry: Entry }[];
   try {
