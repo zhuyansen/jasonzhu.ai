@@ -24,6 +24,10 @@
 | `questions-grid-payments.json` | 收款格子组 36 题：出海收款按「场景 × 人群 × 问题」排成 36 格，每格一题。2026-11-30 起每周跑，题目同样不要改。见下面「收款格子组」 |
 | `questions-real-zh.json`、`zh_check.py` | 真实问法组的中文版和每月中文检查（AI 用中文提问时用什么语言搜），每月第一个周一跑 |
 | `panel/zh-<日期>.json` | 每次中文检查的计数，不含搜索词 |
+| `questions-disambig.json` | 消歧题 3 题，带打分规则（2026-12-01 起每周跑）。单独一套，`panel_run.py disambig` 问，不进六个口径。见下面「消歧题」 |
+| `panel/disambig-<日期>.json` | 每周消歧题的计数：每个回答的档（角色对、角色混了、证据不足）、命中的规则名、接口失败次数，没有回答原文 |
+| `crawler_diag.py`、`panel/crawler-diag-<日期>.json` | 爬虫诊断：AI 回答时现抓本站的次数，近 7 天、30 天，实体主页和内容页分开（2026-12-01 起每周）。见下面「诊断三行」 |
+| `panel/brand-groups-<日期>.json` | 品牌词诊断：产品词、公司词在 Search Console 的展示、点击、平均名次、落地页，两个属性（`brand_split.py groups`，2026-12-01 起每周），没有搜索词 |
 | `questions.json` | 冻结组 21 题。**不要改题目**：GIGALinks 的实验要在 12-01、12-15、01-01 用同一套题复测。`measurement_protocol` 照实际做法记（每家每题几次、哪家走 API），只是记录，问法由工作流定 |
 | `questions-real.json` | 真实问法组 30 题，都不带品牌名。25 题是三家 AI 写的「买家会怎么问」，5 题是 Google 上真实出现的查询。2026-11-23 起每周跑，题目同样不要改 |
 | `experiments.json` | 改动记录和对照实验的分组 |
@@ -56,6 +60,10 @@
 - **排第一**：被引用的第一个网址是我们的。**只做参考，不进结论**：同一题每次回答的排序都在变
 - **用了我们的数据**：回答里写出了 `signature-facts.json` 里的某个数字（2026-11-22 起）
 - **用了没署名**：写出了这样的数字，却既没点名也没引用我们。说明内容已被吸收（多半经别人转述），该去补出处。只认原数，换了说法的认不出来
+- **没署名（逐条核对）**（2026-12-01 起，附录 D 第 12 条，旧列保留）：在「用了没署名」的回答里逐个数字查出处（数字后面 600 个字符内最近的引用，没有再看前面 300 个字符），分五类：
+  题目里本来就有（AI 在复述题目）、能自己算出来（手续费：$20 × 公开费率，只算线索，`COMPUTABLE_STUDIES`）、出处是我们自己的渠道（Zenodo、Kaggle、GitHub、Hugging Face……，`OWN_CHANNELS`）、
+  出处是别人的页面、找不到出处。只有后两类算这一列。回放 11-23 存档：旧列 8 个回答、9 次命中、4 个只命中 Waffo，和附录 D 对上；新列 1 个回答
+  （ChatGPT 把我们的门页域名库数字 581 当成一个第三方镜像站列出的数据集），5 个只命中手续费（线索），2 个是 Gemini App 复述题里的「200,000 checkout links」。
 
 另记一项，不算口径：**AI 说错的事**（2026-11-26 起）。每个回答记下说到了 `stale-facts.json` 里的哪几件事（结果文件的 `wrong_facts`），
 摘要「AI 说错的事」一段按事列：说错、过时还是认错，几个回答、哪几家、哪些题，这些回答有没有引用本站、引用的是本站哪页。
@@ -139,6 +147,11 @@ AI 搜的那几条词下面有没有我们。面板问完之后，`fanout.py` �
    计数和名次进公开文件 `brand_serp`。这是实体图谱自己的效果指标：别人直接搜这些词，本站能不能排在最前面。
    2026-11-24 抽样的起点：直接搜「jasonzhu.ai」5 次都不在前 20，前 20 全是别的 Jason Zhu；「jasonzhu ai」8 次里 2 次第 1。
    词不要改，改了前后没法比；要加就加新词。
+
+5. **配对口径**（2026-12-01 起，附录 D 第 13 条）。「我们在 Google 前 20 的有几条」那个数每期 AI 搜的词都不同，只是这一期的抽样范围
+   （11-24 重查的 6/122 也是这样一个抽样范围），不能逐周直接比。另记一行：只比上一期和这一期都查到排名的同一条词（不带品牌名的题），
+   两期各有几条进前 20、新进几条、掉出几条。公开文件 `fanout-<日期>.json` 只存每条词的带密钥哈希（HMAC-SHA256，密钥 `SELLER_STATE_KEY`，前 16 位）
+   和名次，没有密钥认不出词；配对结果在 `paired_unbranded`。11-23 那期排名作废、11-30 那期 0 条，第一次存哈希是 12-07，第一次配对读数是 12-14。
 
 只看邮件里的这一段，不和面板的六个口径混算。搜索词同一题每周都会变（措辞、条数），**看的是缺口在不在缩小、
 排上的词多不多，不看某一条词**。各家措辞不同，同一意思写法不一样就算不同的词，「几家共搜」会偏少。
@@ -257,6 +270,32 @@ agentskillshub.top 9 月日均 44，9 月 24–25 日起掉到 10 月 13、11 �
    - 新题来自 Search Console 和 Bing 站长后台的 AI Performance（Copilot 真实搜过、引用了本站的词）。
 4. 改的那一周在 `experiments.json` 记一笔，周报会在运行配置里标出来；前后两段不直接比。
 
+## 消歧题（2026-12-01 起，附录 D 第 11 条，Jason 当天批准）
+
+`questions-disambig.json` 3 题，题里不带域名、不给公司名：谁创办、谁运营 Agent Skills Hub；GoSail Lab、GoSailGlobal LLC 和 jasonzhu.ai 各是什么关系；
+jasonzhu.ai 的 Jason Zhu 和同名的人怎么区分。工作流在面板之后跑 `panel_run.py disambig`，四家各 3 次，约 $0.17 一周（`DISAMBIG_USD` 封顶 0.5，改成 `"0"` 就停）。
+
+- 每个回答分三档：**角色对**（规则里「对」的每一组都命中）、**角色混了**（「混了」的规则命中任意一条，不管别的说没说对）、**证据不足**（其余：没答出来、说查不到、该说的角色没说全）。接口失败单独记。
+- 规则按写法认（正则，在去掉链接网址的正文上跑），写在题库文件里，带 near、unless。混了的回答，原文片段和它引用的网站只进邮件，要看一眼再下结论。
+- 单独成一套：不改冻结组，不进六个口径，也不进总文档 4.1 的三样效果指标。摘要末尾一段，计数进 `panel/disambig-<日期>.json`，完整回答加密存进 `geo-panel-state`。
+- 上线前回放（12-01）：Perplexity 直连 DataForSEO 实打 3 题 1 次（$0.0175，原文不进仓库）3 个都是角色对；ASH 存下的 6 个回答（11-17 ChatGPT、Gemini，11-23 Claude，11-24 Perplexity、gpt-4o-mini、gpt-5.5）
+  按第 1 题打：对 3、混了 1（Gemini 混进 agentskillshub.dev 的邮箱）、不足 2；11-21、11-23 面板存档里「Who is Jason Zhu…」的 22 个回答按第 2、3 题各打一遍（44 个）：
+  混了 5（ChatGPT 3 次配了 Tatler Asia 那位 Jason Zhu 的图；Gemini App 1 次把 GoSail Club 说成航海社团，两题都算），对 7，其余不足。逐条和人工判断对过，一致。
+  回放中发现 X 账号 `@GoSailGlobal` 会被当成公司名，规则已排除。
+
+## 诊断三行（2026-12-01 起，每周，不花钱，不算效果）
+
+接在当天摘要后面，失败不挡面板：
+- **消歧题**：见上。
+- **品牌词：产品词、公司词**（附录 D 第 14 条）：`brand_split.py groups`，Search Console 两个属性（jasonzhu.ai、agentskillshub.top），近 7 天和 28 天（截到 3 天前），
+  展示、点击、按展示加权的平均名次、美国那部分、落地页。产品词 = agent skills hub、agentskillshub；公司词 = gosailglobal、gosail global、brickai。
+  4.1 第 1 行（本人词，3 次抽样、前三门槛）原口径不变。12-01 第一次读数（截到 11-28）：agentskillshub.top 产品词近 7 天展示 143、点击 46、平均第 3.2（美国 51 次、第 3.5），
+  近 28 天 566、103、第 3.2（美国 102 次、第 4.1），落地页主要是首页；jasonzhu.ai 上产品词 0；公司词两站都是 0（近 90 天 jasonzhu.ai 只有「gosail」1 次展示）。
+- **爬虫诊断**（总文档 8.1 第 6 条）：`crawler_diag.py run`，读 `ai_crawler_all`（CI 用 `SUPABASE_SERVICE_KEY`，本机回退 supabase CLI）。
+  用户触发的爬虫、状态 200–399，去掉首页固定抓取（ChatGPT-User 核实过 IP 的抓「/」，每天约 35 次）、11-19/21/22 我们自己测 `llms.txt` 的 8 次、面板运行时段（只能去 11-26 之后的），
+  非页面文件另记；实体主页 = 首页、关于、研究、联系。本机：`python3 ops/geo/crawler_diag.py run --until <日期>`。
+  12-01 第一次读数（截到 11-30 UTC）：近 7 天全部 1,737 次，去掉首页固定 242、非页面 87，实体主页 40、内容页 1,368；近 30 天 8,079 次，去掉首页固定 1,046、测 llms.txt 8、非页面 733，实体主页 170、内容页 6,122。
+
 ## 花费
 
 每个回答：ChatGPT、Gemini App、Google AI Mode $0.004，Perplexity 约 $0.006，Claude 约 $0.045–0.052（11-21 实测约 $0.052）。
@@ -293,6 +332,9 @@ python3 ops/geo/fanout.py run --sets real --limit 2 --max-usd 0.5 --dry   # 试�
 python3 ops/geo/fanout_actions.py --selftest
 python3 ops/geo/fanout_actions.py run --sets frozen,real --full 面板完整结果.json --archive 子查询完整结果.json --dry
 python3 ops/geo/zh_check.py --selftest
+python3 ops/geo/panel_run.py disambig --replay 存档.json --dry          # 消歧题回放打分，不花钱
+python3 ops/geo/brand_split.py groups                                    # 品牌词诊断（要 GSC_TOKEN_JSON 或 ops/analytics/.secrets/gsc_token.json）
+python3 ops/geo/crawler_diag.py --selftest && python3 ops/geo/crawler_diag.py run
 python3 ops/geo/zh_check.py run --limit 2 --max-usd 0.3 --dry          # 试跑 2 题中文检查（约 $0.13）
 ```
 

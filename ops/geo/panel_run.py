@@ -11,6 +11,9 @@
   first_pick  被引用的第一个网址是我们的
   fact_used   回答里用了只有我们的研究才有的数字（signature-facts.json）
   absorbed    用了这样的数字，却既没点名也没引用我们：工作被吸收了，没署名
+  absorbed_checked  没署名（逐条核对，2026-12-01 起）：在 absorbed 的回答里逐个数字查出处——题目里本来就有的数字不算，
+              能用公开价目自己算出来的手续费只算线索，出处是我们自己的渠道（Zenodo、Kaggle、GitHub……）的不算，
+              只剩出处是别人的页面、或者找不到出处的，才算这一列。旧列 absorbed 照旧保留
 
 另记一项，不算口径（2026-11-26 起）：wrong_facts 是回答里说错、过时、认错的事（stale-facts.json 的 id），
 摘要「AI 说错的事」一段按事列出：哪几家、几个回答、哪些题、这些回答有没有引用本站、引用的是本站哪页。
@@ -42,6 +45,8 @@
   python3 ops/geo/panel_run.py run --sets frozen --max-usd 3
   python3 ops/geo/panel_run.py run --sets frozen,real --engines chatgpt:3,gemini_app:3,ai_mode:3,perplexity:3,claude:1
   python3 ops/geo/panel_run.py summary ops/geo/panel/results-2026-11-24.json
+  python3 ops/geo/panel_run.py disambig --max-usd 0.5 --public ops/geo/panel/disambig-2026-12-07.json --section /tmp/d.md
+  python3 ops/geo/panel_run.py disambig --replay 存下的完整结果.json --section /tmp/d.md --dry     # 拿存档回放打分，不花钱
   python3 ops/geo/panel_run.py mail --summary ops/geo/panel/summary-2026-11-24.md --to you@example.com
 """
 from __future__ import annotations
@@ -94,9 +99,28 @@ FLIP = (0.05, 0.15)         # 只在测不了噪声时用：假设每周有这�
                             # （11-17 到 11-21 实测 ChatGPT 15%、Perplexity 20%，那几天站上改过东西，偏高）
 MIN_NOISE_Q = 8             # 一家至少要有这么多道不在处理组、两期都有回答的题，才用实测的噪声 v 算「要差多少才测得出来」
 DEFAULT_ENGINES = "chatgpt:3,gemini_app:3,ai_mode:3,perplexity:3"   # 都是每个回答 $0.004–0.006 的；Claude 约 $0.045，按月加跑
-CALIBERS = ("site_cited", "page_cited", "named", "first_pick", "fact_used", "absorbed")
+CALIBERS = ("site_cited", "page_cited", "named", "first_pick", "fact_used", "absorbed", "absorbed_checked")
 CALIBER_ZH = {"site_cited": "引用本站", "page_cited": "引用对应页面", "named": "正文点名", "first_pick": "排第一",
-              "fact_used": "用了我们的数据", "absorbed": "用了没署名"}
+              "fact_used": "用了我们的数据", "absorbed": "用了没署名", "absorbed_checked": "没署名（逐条核对）"}
+# 「没署名（逐条核对）」（2026-12-01 起，附录 D 第 12 条）：每个命中的数字查出处，分五类
+COMPUTABLE_STUDIES = {"fees"}   # 手续费：$20 订单按各家公开价目就能算出来（Waffo 3.9% + $0.50 = $1.28），只算线索，不算用了我们的研究
+                                # 写在这里，不写进 signature-facts.json：改了那个文件，旧两列就不能和上次比
+OWN_CHANNELS = ("jasonzhu.ai", "jasonzhuai.vercel.app", "agentskillshub.top", "gosailglobal.com", "gosaillab.com",
+                "zenodo.org", "doi.org/10.5281/zenodo", "github.com/zhuyansen", "kaggle.com/yansenzhu",
+                "kaggle.com/datasets/yansenzhu", "huggingface.co/jasonzhuyansen", "huggingface.co/datasets/jasonzhuyansen",
+                "dev.to/yansen_zhu_9b0dae1c4cc0da", "x.com/gosailglobal", "twitter.com/gosailglobal", "orcid.org/0009-0000-2894-6285",
+                "papers.ssrn.com", "ssrn.com", "youtube.com/@jasonzhugosail")
+# 我们自己的发布渠道：出处是这些的，数据是带着我们的名字出去的，不算「没署名」。Zenodo、SSRN 整站算：
+# signature-facts.json 里的数字只出自我们自己的存档和论文
+FACT_CLASS_ZH = {"third": "出处是别人的页面", "none": "找不到出处", "own": "出处是我们自己的渠道", "computable": "能自己算出来（线索）",
+                 "echo": "题目里本来就有"}
+CITE_AFTER, CITE_BEFORE = 600, 300      # 数字后面这么多个字符内最近的引用当它的出处；后面没有，再看前面这么多个字符
+CITE_MARK = re.compile(r"\]\(\s*<?(https?://[^)\s>]+)>?\s*\)|\[(\d{1,2})\]|(https?://[^\s)\]>]+)")
+# 消歧题（2026-12-01 起，附录 D 第 11 条）：单独一套，不进上面的口径，也不进 4.1 的三样效果指标
+DISAMBIG = GEO / "questions-disambig.json"
+DISAMBIG_ENGINES = "perplexity:3,chatgpt:3,ai_mode:3,gemini_app:3"
+TIERS = ("right", "mixed", "thin", "failed")
+TIER_ZH = {"right": "角色对", "mixed": "角色混了", "thin": "证据不足", "failed": "接口失败"}
 SET_ZH = {"frozen": "冻结组", "real": "真实问法组", "gsc": "Search Console 真题组", "grid": "收款格子组"}
 MIN_CHARS = 200                 # 没有任何引用、正文又短于这个长度的，当作没答出来
 REFUSAL = re.compile(r"safety (filters?|checks?)|can(no|['’])t help with that|unable to (help|assist) with", re.I)
@@ -169,8 +193,8 @@ def load_facts(path: Path = FACTS) -> list[dict]:
 _FACTS: list[dict] | None = None
 
 
-def facts_in(text: str, facts: list[dict] | None = None) -> list[str]:
-    """回答里出现的标志性事实的 id。给了 near 的，数字前后 FACT_WINDOW 个字符里要有其中一个词。"""
+def fact_spans(text: str, facts: list[dict] | None = None) -> list[tuple[dict, int, int]]:
+    """回答里出现的标志性事实：[(事实, 开始, 结束)]，每条只取第一处。给了 near 的，数字前后 FACT_WINDOW 个字符里要有其中一个词。"""
     global _FACTS
     if facts is None:
         _FACTS = load_facts() if _FACTS is None else _FACTS
@@ -181,9 +205,56 @@ def facts_in(text: str, facts: list[dict] | None = None) -> list[str]:
         for m in f["re"].finditer(text):
             around = text[max(0, m.start() - FACT_WINDOW): m.end() + FACT_WINDOW].lower()
             if not f["near"] or any(w.lower() in around for w in f["near"]):
-                found.append(f["id"])
+                found.append((f, m.start(), m.end()))
                 break
     return found
+
+
+def facts_in(text: str, facts: list[dict] | None = None) -> list[str]:
+    """回答里出现的标志性事实的 id。"""
+    return [f["id"] for f, _, _ in fact_spans(text, facts)]
+
+
+def own_channel(url: str) -> bool:
+    """这个网址是不是我们自己的发布渠道（OWN_CHANNELS）。"""
+    p = urllib.parse.urlparse((url or "").strip())
+    host, path = p.netloc.lower().split(":")[0].removeprefix("www."), p.path.lower().strip("/")
+    for c in OWN_CHANNELS:
+        c_host, _, c_path = c.partition("/")
+        if host == c_host and (not c_path or path == c_path or path.startswith((c_path + "/", c_path + "."))):
+            return True
+    return False
+
+
+def source_near(text: str, start: int, end: int, cited: list) -> str | None:
+    """一个数字的出处：它后面 CITE_AFTER 个字符内最近的引用（[文字](网址)、[1] 这种编号、裸网址），
+    后面没有就看前面 CITE_BEFORE 个字符内最近的。编号按引用列表的顺序对（[1] 是第一个）。找不到是 None。"""
+    def url_of(m: re.Match) -> str | None:
+        if m.group(1) or m.group(3):
+            return m.group(1) or m.group(3)
+        i = int(m.group(2)) - 1
+        return (cited[i].get("url") or None) if 0 <= i < len(cited) else None
+    for m in CITE_MARK.finditer(text, end, min(len(text), end + CITE_AFTER)):
+        if (u := url_of(m)):
+            return u
+    before = [u for m in CITE_MARK.finditer(text, max(0, start - CITE_BEFORE), start) if (u := url_of(m))]
+    return before[-1] if before else None
+
+
+def fact_checks(text: str | None, question: str, cited: list, facts: list[dict] | None = None) -> dict[str, str]:
+    """逐条核对回答里每个标志性数字的出处：{事实 id: 类别}。类别（FACT_CLASS_ZH）：
+    echo 题目里本来就有这个数（AI 只是复述题目，比如「我查不到那份 200,000 checkout links 的数据」）；
+    computable 能用公开价目自己算出来（COMPUTABLE_STUDIES）；own 出处是我们自己的渠道；third 出处是别人的页面；none 找不到出处。"""
+    text, out = text or "", {}
+    for f, a, b in fact_spans(text, facts):
+        if f["re"].search(question or ""):
+            out[f["id"]] = "echo"
+        elif f.get("study") in COMPUTABLE_STUDIES:
+            out[f["id"]] = "computable"
+        else:
+            u = source_near(text, a, b, cited or [])
+            out[f["id"]] = "none" if not u else ("own" if own_channel(u) else "third")
+    return out
 
 
 def load_stale(path: Path = STALE) -> list[dict]:
@@ -243,6 +314,8 @@ def score_row(row: dict, q: dict, facts: list[dict] | None = None, stale: list[d
     used = facts_in(row.get("text"), facts)
     ours = sorted({norm_url(p["url"]) for p in cited if p.get("site") == OWN and p.get("url")})
     target = norm_url(q["target_url"]) if q.get("target_url") else ""
+    absorbed = bool(used) and not row.get("named_you") and not row.get("cited_you")
+    checks = fact_checks(row.get("text"), q.get("question", ""), cited, facts) if absorbed else {}
     return {
         "engine": row["engine"], "question_id": q["id"], "set": q["set"], "kind": q["kind"], "sample": row.get("sample", 0),
         "status": status_of(row.get("text"), cited),
@@ -252,8 +325,10 @@ def score_row(row: dict, q: dict, facts: list[dict] | None = None, stale: list[d
         "named": bool(row.get("named_you")),
         "first_pick": bool(cited) and cited[0].get("site") == OWN,
         "fact_used": bool(used),
-        "absorbed": bool(used) and not row.get("named_you") and not row.get("cited_you"),
+        "absorbed": absorbed,
+        "absorbed_checked": any(c in ("third", "none") for c in checks.values()),
         "facts": used,
+        "fact_checks": checks,          # 只在 absorbed 的回答上核对：{事实 id: echo/computable/own/third/none}
         "wrong_facts": wrong_in(row.get("text"), q, stale),
         "read": bool(row.get("read_you")),
         "cited_count": len(cited),
@@ -808,10 +883,28 @@ def absorbed_section(rows: list[dict]) -> list[str]:
         return ["## 我们的数据有没有被用", "", "这次没有回答用到 signature-facts.json 里的数字。", ""]
     out = ["## 我们的数据有没有被用", "",
            "「用了没署名」= 回答写出了只有我们研究里才有的数字，却既没点名也没引用 jasonzhu.ai。"
-           "这说明内容已经被吸收（多半经别人转述），下一步是让它带上出处。", "",
-           "| 事实 | 被用的回答数 | 其中没署名 | 没署名的是哪几家 |", "|---|---|---|---|"]
+           "这说明内容已经被吸收（多半经别人转述），下一步是让它带上出处。", ""]
+    checked = any("fact_checks" in r for r in rows)
+    if checked:
+        ok = [r for r in valid(rows) if r.get("absorbed")]
+        cls = Counter(c for r in ok for c in (r.get("fact_checks") or {}).values())
+        strict = [r for r in ok if r.get("absorbed_checked")]
+        clue = [r for r in ok if not r.get("absorbed_checked") and "computable" in (r.get("fact_checks") or {}).values()]
+        out += [f"**两个口径**（2026-12-01 起并列，旧的照旧）：旧口径「用了没署名」{len(ok)} 个回答、命中 {sum(len(r.get('facts') or []) for r in ok)} 次；"
+                f"逐条核对后「没署名（逐条核对）」{len(strict)} 个回答，另有 {len(clue)} 个回答只命中能自己算出来的手续费，只算线索。"
+                "逐条核对：没署名的回答里每个数字查出处（数字后面最近的引用，没有就看前面），分五类——"
+                + "、".join(f"{FACT_CLASS_ZH[k]} {cls.get(k, 0)}" for k in FACT_CLASS_ZH)
+                + "。只有「出处是别人的页面」「找不到出处」两类算进新口径：题目里本来就有的数是 AI 在复述题目；"
+                "手续费按各家公开价目就算得出来（$20 × 3.9% + $0.50 = $1.28），不能证明用了我们的研究；出处是我们自己的渠道"
+                "（Zenodo、Kaggle、GitHub、Hugging Face……）的，数据是带着我们的名字出去的。", ""]
+    head = "| 事实 | 被用的回答数 | 其中没署名 | 没署名的是哪几家 |" + (" 逐条核对（没署名的那几次） |" if checked else "")
+    out += [head, "|---|---|---|---|" + ("---|" if checked else "")]
     for f, n in used.most_common():
-        out.append(f"| `{f}` | {n} | {absorbed.get(f, 0)} | {'、'.join(sorted(by.get(f, []))) or '–'} |")
+        cells = [f"`{f}`", str(n), str(absorbed.get(f, 0)), "、".join(sorted(by.get(f, []))) or "–"]
+        if checked:
+            per = Counter((r.get("fact_checks") or {}).get(f) for r in valid(rows) if r.get("absorbed") and f in (r.get("facts") or []))
+            cells.append("、".join(f"{FACT_CLASS_ZH[k]} {per[k]}" for k in FACT_CLASS_ZH if per.get(k)) or "–")
+        out.append("| " + " | ".join(cells) + " |")
     return out + [""]
 
 
@@ -1008,6 +1101,180 @@ def appendix(answers: list[dict], qs: dict[str, dict] | None = None) -> str:
     out += ["", "**它们搜了什么**（能看到搜索词的只有 ChatGPT、Perplexity、Claude）", ""] + [f"- {q}（{n}）" for q, n in searches.most_common(25)]
     out += wrong_appendix(answers, qs)
     return "\n".join(out) + "\n"
+
+
+# ───────────── 消歧题（2026-12-01 起，附录 D 第 11 条） ─────────────
+
+def load_disambig(path: Path = DISAMBIG) -> list[dict]:
+    """questions-disambig.json：3 道题，每题带打分规则（correct 每组都要命中，mixed 命中一条就算混了），正则编译好。"""
+    qs = json.loads(path.read_text(encoding="utf-8"))["questions"]
+    for q in qs:
+        q["question"] = " ".join(q["question"].split())
+        q["set"] = "disambig"
+        for rule in q["correct"] + q["mixed"]:
+            rule["re"] = re.compile(rule["pattern"], re.I)
+    return qs
+
+
+def rule_hit(rule: dict, text: str) -> str | None:
+    """一条规则在回答里命中的第一处（前后各 90 个字符的原文，只给邮件用）；没命中是 None。
+    near：命中处前后 window 个字符里要有其中一个词；unless：这个范围里有其中一个词就不算（多半在澄清、在说别人）。"""
+    w = rule.get("window", 120)
+    for m in rule["re"].finditer(text):
+        around = text[max(0, m.start() - w): m.end() + w].lower()
+        if rule.get("near") and not any(n.lower() in around for n in rule["near"]):
+            continue
+        if any(u.lower() in around for u in rule.get("unless", [])):
+            continue
+        return " ".join(text[max(0, m.start() - 90): m.end() + 90].split())
+    return None
+
+
+def disambig_tier(text: str | None, cited: list, q: dict) -> tuple[str, list[str], list[tuple[str, str]]]:
+    """(档, 命中的规则名, [(混了的规则名, 原文片段)])。档：mixed 有一条「混了」的规则命中（不管别的说没说对）；
+    right 「对」的每一组都命中；其余（包括没答出来、只说查不到）是 thin。接口失败不经过这里，单独记 failed。
+    按写法认，换了说法的认不出来：混了的回答邮件里附原文片段和它引用的网站，要看一眼再下结论。"""
+    if status_of(text, cited) != "answered":
+        return "thin", [], []
+    body = plain(text)
+    mixed = [(r["name"], said) for r in q["mixed"] if (said := rule_hit(r, body))]
+    right = [r["name"] for r in q["correct"] if rule_hit(r, body)]
+    if mixed:
+        return "mixed", right + [n for n, _ in mixed], mixed
+    return ("right" if len(right) == len(q["correct"]) else "thin"), right, []
+
+
+def failed_cells(errors: list, qs: list[dict], engines: list[str]) -> Counter:
+    """asked 的报错（「引擎 “问题”: 原因」）→ {(引擎, 题 id): 次数}。对不上题的记在 (引擎, "?")。"""
+    by_text, out = {q["question"]: q["id"] for q in qs}, Counter()
+    for e in errors:
+        e = str(e)
+        engine = next((x for x in engines if e.startswith(x + " ")), "?")
+        m = re.search(r"“(.+?)”", e)
+        out[(engine, by_text.get(" ".join(m.group(1).split()), "?") if m else "?")] += 1
+    return out
+
+
+def disambig_rows(answers: list[dict], qs: list[dict]) -> tuple[list[dict], dict[tuple, list]]:
+    """回答 → 公开的行（只有档、命中的规则名、本站网址，没有原文和别的网站）；另给 {(引擎, 题, 次): 混了的原文片段} 只进邮件。"""
+    by_text, rows, said = {q["question"]: q for q in qs}, [], {}
+    for a in answers:
+        q = by_text.get(" ".join((a.get("question") or "").split()))
+        if not q:
+            continue
+        cited = a.get("cited") or []
+        tier, rules, mixed = disambig_tier(a.get("text"), cited, q)
+        rows.append({"engine": a["engine"], "question_id": q["id"], "sample": a.get("sample", 0), "tier": tier, "rules": rules,
+                     "status": status_of(a.get("text"), cited), "site_cited": bool(a.get("cited_you")),
+                     "our_urls": sorted({norm_url(c["url"]) for c in cited if c.get("site") == OWN and c.get("url")}),
+                     "cited_count": len(cited)})
+        if mixed:
+            said[(a["engine"], q["id"], a.get("sample", 0))] = mixed
+    return rows, said
+
+
+def disambig_section(rows: list[dict], qs: list[dict], fails: Counter, day: str, cost: float, plan: dict[str, int],
+                     left_out: int = 0, replay: str = "") -> list[str]:
+    """摘要里的一段（公开）：每题每家几个回答角色对、角色混了、证据不足，接口失败单独一列。"""
+    engines = [e for e in LABEL if e in plan or any(r["engine"] == e for r in rows)]
+    out = ["## 消歧题：AI 有没有把人、产品、公司的角色说对（诊断，不算进上面的口径）", "",
+           (f"回放 {replay}，不花钱。" if replay else
+            f"{day}，{len(qs)} 题，每题问：" + "、".join(f"{LABEL.get(e, e)} {n} 次" for e, n in plan.items()) + f"，花费 ${cost:.2f}。")
+           + "题里不带域名、不给公司名（第 2、3 题的 jasonzhu.ai 是被问的对象本身）。每个回答分三档：角色对、角色混了"
+           "（把别人的、别的公司的说成这里的，或把几家的角色说串了；只要混了一处就算）、证据不足（没答出来、说查不到、该说的角色没说全）；"
+           "接口失败单独记，不算进三档。按写法认，混了的回答原文片段和它引用的网站只在邮件里，要看一眼再下结论。", "",
+           "| 题 | " + " | ".join(LABEL.get(e, e) for e in engines) + " |", "|---|" + "---|" * len(engines)]
+    for q in qs:
+        cells = []
+        for e in engines:
+            rs = [r for r in rows if r["engine"] == e and r["question_id"] == q["id"]]
+            n_fail = fails.get((e, q["id"]), 0)
+            if not rs and not n_fail:
+                cells.append("没问")
+                continue
+            c = Counter(r["tier"] for r in rs)
+            cells.append(" / ".join(f"{TIER_ZH[t]} {c[t]}" for t in ("right", "mixed", "thin") if c[t])
+                         + (f" / 接口失败 {n_fail}" if n_fail else ""))
+        out.append(f"| {q['label']} | " + " | ".join(cells) + " |")
+    tot = Counter(r["tier"] for r in rows)
+    out += ["", f"合计 {len(rows)} 个回答：" + "、".join(f"{TIER_ZH[t]} {tot[t]}" for t in ("right", "mixed", "thin"))
+            + f"；接口失败 {sum(fails.values())} 次" + (f"，预算没问到 {left_out} 次" if left_out else "") + "。"]
+    mixed = [r for r in rows if r["tier"] == "mixed"]
+    if mixed:
+        out += ["", "角色混了的：" + "；".join(f"{LABEL.get(r['engine'], r['engine'])} · {r['question_id']} 第 {r['sample'] + 1} 次"
+                                            f"（{'、'.join(x for x in r['rules'] if any(x == m['name'] for q in qs for m in q['mixed']))}）"
+                                            for r in mixed) + "。"]
+    return out + [""]
+
+
+def disambig_appendix(answers: list[dict], said: dict, qs: list[dict]) -> str:
+    """只进邮件：混了的回答的原文片段，和它们引用的别的网站（错从哪来）。"""
+    if not said:
+        return ""
+    by_text = {q["question"]: q for q in qs}
+    out = ["", "**消歧题：角色混了的原文片段和它们引用的网站**（对应摘要「消歧题」一段；原文来自付费接口）", ""]
+    for a in answers:
+        q = by_text.get(" ".join((a.get("question") or "").split()))
+        key = (a.get("engine"), q["id"] if q else "", a.get("sample", 0))
+        if key not in said:
+            continue
+        out.append(f"- {LABEL.get(key[0], key[0])} · {key[1]} 第 {key[2] + 1} 次")
+        out += [f"  - {name}：`…{piece.replace('`', ' ')}…`" for name, piece in said[key]]
+        sites = Counter(c["site"] for c in a.get("cited") or [] if c.get("site"))
+        out.append("  - 引用的网站：" + ("、".join(f"{s}（{n}）" for s, n in sites.most_common(8)) or "没有"))
+    return "\n".join(out) + "\n"
+
+
+def cmd_disambig(a) -> int:
+    """问 3 道消歧题（或拿存档回放），写公开计数、摘要一段、邮件附录、完整结果。失败不影响面板本身。"""
+    qs = load_disambig()
+    day = a.date or datetime.now(CST).strftime("%Y-%m-%d")
+    plan = parse_engines(a.engines)
+    spent, errors, left_out = 0, [], []
+    if a.replay:
+        src = json.loads(Path(a.replay).read_text(encoding="utf-8"))
+        answers, errors = src.get("answers") or [], src.get("errors") or []
+        plan = {e: max((x.get("sample", 0) for x in answers if x["engine"] == e), default=0) + 1
+                for e in dict.fromkeys(x["engine"] for x in answers)}
+    else:
+        try:
+            from backlink_guard import asked as bg
+        except ImportError:
+            raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
+        use_dataforseo_direct()
+        answers = []
+        for n in sorted(set(plan.values()), reverse=True):
+            engines = [e for e, k in plan.items() if k == n and e in bg.ENGINES]
+            cap = a.max_usd - spent / 1e6
+            if not engines or cap <= 0:
+                left_out += [f"{e}（预算用完）" for e in engines]
+                continue
+            res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap, fresh=True)
+            spent += res["cost"]
+            answers += res["answers"]
+            errors += res["errors"]
+            left_out += res["left_out"]
+    rows, said = disambig_rows(answers, qs)
+    fails = failed_cells(errors, qs, list(plan))
+    lines = disambig_section(rows, qs, fails, day, spent / 1e6, plan, len(left_out), Path(a.replay).name if a.replay else "")
+    public = {"date": day, "site": OWN, "questions": [q["id"] for q in qs], "engines": plan, "cost_usd": round(spent / 1e6, 4),
+              "lineage": {"questions": file_hash(DISAMBIG), "runner": file_hash(Path(__file__))},
+              "replay": bool(a.replay), "tiers": dict(Counter(r["tier"] for r in rows)),
+              "failed": [{"engine": e, "question_id": q, "n": n} for (e, q), n in sorted(fails.items())],
+              "left_out": len(left_out), "rows": rows}
+    if not a.dry:
+        if a.public:
+            Path(a.public).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.public).write_text(json.dumps(public, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if a.section:
+            Path(a.section).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if a.appendix:
+            Path(a.appendix).write_text(disambig_appendix(answers, said, qs), encoding="utf-8")
+        if a.full and not a.replay:
+            Path(a.full).write_text(json.dumps({"public": public, "answers": answers, "errors": errors, "left_out": left_out},
+                                               ensure_ascii=False), encoding="utf-8")
+    print("\n".join(lines))         # 只有计数和规则名，没有回答原文、别的网站
+    return 0
 
 
 # ───────────── 命令 ─────────────
@@ -1429,6 +1696,68 @@ def selftest() -> int:
                 or (ref and ref.group(1) in others), (q["id"], src)
         assert [q["id"] for q in load_questions(["grid"])] == [q["id"] for q in gq]
         assert len(load_questions(list(SETS))) == sum(len(json.loads(p.read_text(encoding="utf-8"))["questions"]) for p in SETS.values())
+    # 没署名（逐条核对，2026-12-01 起）：题里本来就有的数、能自己算出的手续费、出处是自家渠道的，都不算；别人的页面、找不到出处的才算
+    facts = [{"id": "spam", "study": "spam", "re": re.compile(r"\b581\b"), "near": []},
+             {"id": "waffo", "study": "fees", "re": re.compile(r"\$1\.28"), "near": []},
+             {"id": "links", "study": "payments", "re": re.compile(r"200,000 checkout links"), "near": []}]
+    qx = {"id": "data-y", "set": "frozen", "kind": "data_asset", "question": "What does 200,000 checkout links data show?", "target_url": ""}
+    third = "A list of 581 doorway domains [x](https://mirror.example/i/1) exists. " + long
+    r3 = score_row({"engine": "chatgpt", "sample": 0, "text": third, "cited_you": False, "named_you": "",
+                    "cited": [page("https://mirror.example/i/1")]}, qx, facts)
+    assert r3["absorbed"] and r3["absorbed_checked"] and r3["fact_checks"] == {"spam": "third"}
+    own = score_row({"engine": "perplexity", "sample": 0, "text": "There are 581 doorway domains.[1] " + long, "cited_you": False,
+                     "named_you": "", "cited": [page("https://zenodo.org/records/24387073")]}, qx, facts)
+    assert own["absorbed"] and not own["absorbed_checked"] and own["fact_checks"] == {"spam": "own"}
+    fee = score_row({"engine": "ai_mode", "sample": 0, "text": "Waffo takes $1.28 on a $20 order. " + long, "cited_you": False,
+                     "named_you": "", "cited": []}, qx, facts)
+    assert fee["absorbed"] and not fee["absorbed_checked"] and fee["fact_checks"] == {"waffo": "computable"}
+    echo = score_row({"engine": "gemini_app", "sample": 0, "text": "I can't find the dataset of 200,000 checkout links. " + long,
+                      "cited_you": False, "named_you": "", "cited": []}, qx, facts)
+    assert echo["absorbed"] and not echo["absorbed_checked"] and echo["fact_checks"] == {"links": "echo"}
+    bare = score_row({"engine": "chatgpt", "sample": 1, "text": "Roughly 581 doorway domains. " + long, "cited_you": False,
+                      "named_you": "", "cited": []}, qx, facts)
+    assert bare["absorbed_checked"] and bare["fact_checks"] == {"spam": "none"}
+    credited = score_row({"engine": "chatgpt", "sample": 2, "text": third, "cited_you": True, "named_you": "", "cited": []}, qx, facts)
+    assert not credited["absorbed"] and not credited["absorbed_checked"] and credited["fact_checks"] == {}
+    assert own_channel("https://www.kaggle.com/datasets/yansenzhu/x") and not own_channel("https://kaggle.com/datasets/someone/x")
+    assert own_channel("https://doi.org/10.5281/zenodo.21292799") and not own_channel("https://jasonzhu.ai.evil.example/")
+    sec = "\n".join(absorbed_section([r3, own, fee, echo, bare]))
+    assert "旧口径「用了没署名」5 个回答" in sec and "逐条核对后「没署名（逐条核对）」2 个回答" in sec and "1 个回答只命中" in sec, sec
+    # 消歧题（2026-12-01 起）：三档按规则认，「混了」压过「对」；没答出来是证据不足；接口失败单独数
+    dq = load_disambig()
+    assert [q["id"] for q in dq] == ["disambig-ash-founder-operator", "disambig-gosail-entities", "disambig-jason-zhu-namesakes"]
+    for q in dq:
+        assert "agentskillshub.top" not in q["question"].lower() and "gosailglobal" not in q["question"].lower() or q["id"] != dq[0]["id"]
+        assert q["correct"] and q["mixed"] and q["label"] and q["truth"]
+    q1, q2, q3 = dq
+    ok1 = "Agent Skills Hub was founded by Jason Zhu and is operated by BRICKAI, legally GoSailGlobal LLC. " + long
+    assert disambig_tier(ok1, [page("https://agentskillshub.top/about/")], q1)[0] == "right"
+    mix1 = ok1 + " Support email: support@agentskillshub.dev."
+    assert disambig_tier(mix1, [page("https://a.example/")], q1)[0] == "mixed"
+    assert disambig_tier(ok1 + " It is a different site from agentskillshub.dev.", [page("https://a.example/")], q1)[0] == "right"
+    assert disambig_tier("It was founded by a team of researchers. " + long, [], q1)[0] == "thin"
+    assert disambig_tier("Sure.", [], q1)[0] == "thin"
+    handle = "He posts as @GoSailGlobal on X and runs JasonZhu.AI, his personal blog. GoSail Lab is his MCN. " + long
+    assert disambig_tier(handle, [page("https://jasonzhu.ai/")], q2)[0] == "thin"       # X 账号不算提到公司
+    assert disambig_tier(handle + " GoSailGlobal LLC is his Wyoming company.", [page("https://jasonzhu.ai/")], q2)[0] == "right"
+    assert disambig_tier("GoSail Club is a club centered around sailing and yachts. " + long, [], q2)[0] == "mixed"
+    assert disambig_tier("GoSail could refer to a sailing club, I am not sure. " + long, [], q2)[0] == "thin"
+    tat = "![Jason Zhu | Tatler Asia](https://img.example/a.png) Jason Zhu (祝彦森) founded Agent Skills Hub. " + long
+    assert disambig_tier(tat, [page("https://jasonzhu.ai/")], q3)[0] == "mixed"
+    assert disambig_tier(tat.split(") ", 1)[1], [page("https://jasonzhu.ai/")], q3)[0] == "right"
+    assert disambig_tier("Other people named Jason Zhu include a professor at a university. Jason Zhu (祝彦森) founded Agent Skills Hub. "
+                         + long, [page("https://jasonzhu.ai/")], q3)[0] == "right"
+    fails = failed_cells(["perplexity “Who founded Agent Skills Hub, and who operates it?”: HTTP 402", "chatgpt oops"], dq,
+                         ["perplexity", "chatgpt"])
+    assert fails == Counter({("perplexity", "disambig-ash-founder-operator"): 1, ("chatgpt", "?"): 1}), fails
+    drows, said = disambig_rows([{"engine": "perplexity", "sample": 0, "question": q1["question"], "text": mix1,
+                                  "cited": [page("https://a.example/x")], "cited_you": False}], dq)
+    assert drows[0]["tier"] == "mixed" and "a.example" not in json.dumps(drows) and "support@" not in json.dumps(drows)
+    sec = "\n".join(disambig_section(drows, dq, fails, "2026-12-07", 0.17, {"perplexity": 3, "chatgpt": 3}))
+    assert "角色混了 1" in sec and "接口失败 1" in sec and "a.example" not in sec and "support@" not in sec, sec
+    assert "a.example" in disambig_appendix([{"engine": "perplexity", "sample": 0, "question": q1["question"], "text": mix1,
+                                              "cited": [page("https://a.example/x")]}], said, dq)
+    assert not {q["id"] for q in load_questions(list(SETS))} & {q["id"] for q in dq}      # 不在任何一套面板题里
     print("自测通过")
     return 0
 
@@ -1448,6 +1777,16 @@ def main() -> int:
     r.add_argument("--full", default="", help="完整结果（含回答原文）写到这个文件，不进仓库")
     r.add_argument("--appendix", default="", help="只进邮件的那部分写到这个文件")
     r.add_argument("--dry", action="store_true", help="不写 panel/ 下的文件，只打印摘要")
+    d = sub.add_parser("disambig", help="消歧题：3 道题问几家 AI，分角色对、角色混了、证据不足（或 --replay 拿存档回放）")
+    d.add_argument("--engines", default=DISAMBIG_ENGINES, help=f"引擎:次数（默认 {DISAMBIG_ENGINES}）")
+    d.add_argument("--max-usd", type=float, default=0.5, help="最多花多少美元（默认 0.5；一次约 $0.17）")
+    d.add_argument("--date", default="")
+    d.add_argument("--replay", default="", help="不提问，拿存下的完整结果（含 answers）回放打分")
+    d.add_argument("--public", default="", help="公开计数写到这里（ops/geo/panel/disambig-<日期>.json）")
+    d.add_argument("--section", default="", help="摘要那一段写到这里（工作流接到当天摘要后面）")
+    d.add_argument("--appendix", default="", help="只进邮件的原文片段写到这里")
+    d.add_argument("--full", default="", help="完整结果（含回答原文）写到这里，不进仓库")
+    d.add_argument("--dry", action="store_true", help="什么文件都不写，只打印")
     s = sub.add_parser("summary", help="从一份结果重新出摘要")
     s.add_argument("results")
     m = sub.add_parser("mail", help="把摘要发到邮箱（Resend）")
@@ -1457,7 +1796,7 @@ def main() -> int:
     m.add_argument("--subject", default="")
     m.add_argument("--sender", default="GEO 引用面板 <news@jasonzhu.ai>")
     a = ap.parse_args()
-    return {"run": cmd_run, "summary": cmd_summary, "mail": cmd_mail}[a.cmd](a)
+    return {"run": cmd_run, "summary": cmd_summary, "mail": cmd_mail, "disambig": cmd_disambig}[a.cmd](a)
 
 
 if __name__ == "__main__":

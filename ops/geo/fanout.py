@@ -28,6 +28,12 @@ Google 结果怎么认网站：2026-11 起 AIsa 给的 Google 结果网址全是
 在题目层面打乱分组 PERM 次算 p 值：p < 0.05 才说「卡在搜索这一步」和引用有关。查的是 Google，ChatGPT 实际用的检索
 后端不是 Google，所以这只是相关。
 
+配对口径（2026-12-01 起，附录 D 第 13 条）：「我们在 Google 前 20 的有几条」那个数，每期 AI 搜的词都不一样，
+只说明这一期抽到的那批词（11-24 重查的 6/122 也是这样一个抽样范围），不能逐周直接比。另记一列：只比上一期和这一期都查到
+排名的同一条搜索词（不带品牌名的题），两期各有几条进前 20、几条新进、几条掉出。要对上两期的词又不能把词写进公开仓库，
+公开文件只存每条词的带密钥哈希（HMAC-SHA256，密钥 SELLER_STATE_KEY，取前 16 位）和名次：没有密钥认不出是什么词。
+没配密钥就不记哈希、配对那一列写「测不出来」，不影响别的。
+
 品牌词：另把几个品牌词（BRAND_TERMS）各查 3 次 Google，只记本站名次。这是实体图谱自己的效果指标：
 2026-11-24 抽样，直接搜「jasonzhu.ai」5 次都不在前 20，「jasonzhu ai」8 次里只有 2 次第 1。
 
@@ -45,7 +51,10 @@ Google 结果怎么认网站：2026-11 起 AIsa 给的 Google 结果网址全是
 from __future__ import annotations
 
 import argparse
+import hashlib
+import hmac
 import json
+import os
 import math
 import random
 import sys
@@ -204,6 +213,49 @@ def totals(fan: dict, placed: dict) -> dict:
             "by_engine": {e: sum(e in s for s in terms.values()) for e in SOURCES if any(e in s for s in terms.values())}}
 
 
+def query_keys(fan: dict, placed: dict, key: str) -> dict[str, int | None]:
+    """配对口径用：{词的带密钥哈希: Google 名次（不在前 20 是 None）}，只要查到排名的词。没有密钥是空的。"""
+    if not key:
+        return {}
+    out = {}
+    for per in fan.values():
+        for t in per:
+            if placed.get(t, {}).get("read"):
+                out[hmac.new(key.encode(), norm(t).encode(), hashlib.sha256).hexdigest()[:16]] = placed[t]["google"]
+    return out
+
+
+def previous_keys(day: str, panel: Path = pr.PANEL) -> tuple[str, dict]:
+    """这一天之前最近一期存了哈希的子查询（panel/fanout-<日期>.json 的 query_keys）：(日期, 哈希表)；没有是 ("", {})。"""
+    for path in sorted(panel.glob("fanout-*.json"), reverse=True):
+        d = path.stem.removeprefix("fanout-")
+        if d >= day:
+            continue
+        got = json.loads(path.read_text(encoding="utf-8")).get("query_keys") or {}
+        if got:
+            return d, got
+    return "", {}
+
+
+def paired(now: dict, prev: dict) -> dict:
+    """两期都查到排名的同一条词：共几条，两期各有几条进前 20，新进几条、掉出几条。"""
+    both = sorted(set(now) & set(prev))
+    a = {k for k in both if now[k] is not None}
+    b = {k for k in both if prev[k] is not None}
+    return {"both": len(both), "now_top20": len(a), "prev_top20": len(b), "gained": len(a - b), "lost": len(b - a)}
+
+
+def paired_lines(p: dict | None) -> list[str]:
+    if not p:
+        return []
+    if not p.get("prev_date"):
+        return [f"配对口径（只比两期都查到的同一条词）：{p.get('why') or '还没有上一期可比'}。", ""]
+    return [f"配对口径（只比和 {p['prev_date']} 两期都查到的同一条词，不带品牌名的题）：共 {p['both']} 条，"
+            f"Google 前 {TOP} 这期 {p['now_top20']} 条、上期 {p['prev_top20']} 条（新进 {p['gained']}、掉出 {p['lost']}）。"
+            "上面那个总数每期抽到的词不同，只是这期的抽样范围（11-24 重查的 6/122 也是）；逐周比看这一行。"
+            + ("两期重合的词太少（不到 20 条），先只当方向。" if p["both"] < 20 else ""), ""]
+
+
 # ───────────── 报告 ─────────────
 
 def pos(p) -> str:
@@ -301,7 +353,7 @@ def recall_lines(rec: dict | None) -> list[str]:
 
 def appendix(day: str, qs: list[dict], fan: dict, placed: dict, ranks: dict, tot: dict, gemini_model: str,
              cost: float, left_out: int, check: dict, bing: bool = False, unreadable: int = 0,
-             brand: dict | None = None, serp: dict | None = None, recall: dict | None = None) -> str:
+             brand: dict | None = None, serp: dict | None = None, recall: dict | None = None, pair: dict | None = None) -> str:
     """只进邮件和加密存档：搜索词原文、我们的名次、缺口、AI 搜这些词时常见的页面。
     fan 只放不带品牌名的题；brand = {"questions": 品牌题数, "tot": 品牌题的 totals}，只出一行。"""
     q_of = {q["id"]: q for q in qs}
@@ -316,13 +368,15 @@ def appendix(day: str, qs: list[dict], fan: dict, placed: dict, ranks: dict, tot
         out += [f"| {qid} | {len(terms)} |" for qid, terms in fan.items()]
         return "\n".join(out) + "\n"
     where = f"Google 前 {TOP}" + (f"、Bing 前 {TOP}" if bing else "")
-    line = f"查到排名的 {tot['read']} 条里，我们在 Google 前 {TOP} 的有 {tot['google']} 条（前 {FIRST}：{tot['google_top10']}）"
+    line = (f"查到排名的 {tot['read']} 条里（这期 AI 搜到哪些词就查哪些，是这一期的抽样范围），"
+            f"我们在 Google 前 {TOP} 的有 {tot['google']} 条（前 {FIRST}：{tot['google_top10']}）")
     if bing:
         line += f"，Bing 前 {TOP} 的有 {tot['bing']} 条（前 {FIRST}：{tot['bing_top10']}；Bing 结果对新品牌不可靠，只作参考）"
     line += (f"，{'都' if bing else ''}没有的 {tot['read'] - tot['either']} 条。自检词「{CANARY}」本站在 Google 排第 {check.get('position')}。"
              + (f"另有 {unreadable} 条 Google 结果认不出是哪些网站，没算进去。" if unreadable else "")
              + f"这部分花费 ${cost:.2f}" + (f"，预算没查到 {left_out} 次" if left_out else "") + "。")
     out += [line, ""]
+    out += paired_lines(pair)
     if recall is not None:
         out += recall_lines(recall)
     bt = brand.get("tot")
@@ -432,6 +486,14 @@ def cmd_run(a) -> int:
     tot = totals(fan, placed)
     tot_brand = totals({k: v for k, v in fan_all.items() if k in brand_ids}, placed)
     model = bg.ENGINES["gemini"].get("model", "")
+    keys = query_keys(fan, placed, os.environ.get("SELLER_STATE_KEY", "").strip()) if check["ok"] else {}
+    if not check["ok"]:
+        pair = {"why": "这期 Google 排名测不出来"}
+    elif not os.environ.get("SELLER_STATE_KEY", "").strip():
+        pair = {"why": "没配 SELLER_STATE_KEY，没记哈希，测不出来"}
+    else:
+        prev_day, prev_keys = previous_keys(day)
+        pair = (paired(keys, prev_keys) | {"prev_date": prev_day}) if prev_day else {"why": "还没有上一期存了哈希的结果（第一次记）"}
     public = {"date": day, "site": pr.OWN, "sets": a.sets.split(","), "questions": len(qs), "cost_usd": round(spent / 1e6, 4),
               "lineage": {"backlink_guard": bg_version, "gemini_model": model, "gemini_samples": a.gemini, "depth": TOP,
                           "engines": list(bg.RANK_PATHS), "google_sites_from": "breadcrumb",
@@ -439,11 +501,12 @@ def cmd_run(a) -> int:
               "google_check": check, "unreadable_google": unreadable,
               "brand_serp": serp["terms"],
               "totals": totals(fan_all, placed), "totals_unbranded": tot, "totals_brand": tot_brand,
+              "paired_unbranded": pair, "query_keys": keys,
               "questions_rows": question_rows(qs, fan_all, placed),
               "recall": recall_summary(question_rows(qs, fan_all, placed), scored) if check["ok"] else {"questions": 0},
               "errors": len(errors), "left_out": len(left) + len(ranks.get("left_out") or [])}
     text = appendix(day, qs, fan, placed, ranks, tot, model, spent / 1e6, public["left_out"], check, a.bing, unreadable,
-                    {"questions": len(brand_ids), "tot": tot_brand}, serp, public["recall"])
+                    {"questions": len(brand_ids), "tot": tot_brand}, serp, public["recall"], pair)
     if not a.dry:
         if a.public:
             Path(a.public).parent.mkdir(parents=True, exist_ok=True)
@@ -567,6 +630,19 @@ def selftest() -> int:
     pub = json.dumps(question_rows(qs, fan, placed)) + json.dumps(tot)
     assert json.dumps(question_rows(qs, fan, placed)).count('"brand": true') == 1
     assert "stripe" not in pub and "a.com" not in pub, "公开文件不能带搜索词和别的网站"
+    # 配对口径（2026-12-01 起）：同一条词（大小写、空格不同也算同一条）两期都查到才比；哈希带密钥，没有密钥不记
+    k1 = query_keys({"q1": {"stripe china": {"chatgpt"}, "polar fees": {"gemini"}, "paddle countries": {"gemini"}}}, placed, "k")
+    assert len(k1) == 2 and None in k1.values() and 4 in k1.values() and not any("stripe" in h for h in k1), k1
+    assert query_keys({"q1": {"polar fees": {"gemini"}}}, placed, "") == {}
+    k0 = {hmac.new(b"k", b"stripe china", hashlib.sha256).hexdigest()[:16]: 7, "zzz": 3}
+    assert paired(k1, k0) == {"both": 1, "now_top20": 0, "prev_top20": 1, "gained": 0, "lost": 1}
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "fanout-2026-12-07.json").write_text(json.dumps({"query_keys": k0}))
+        Path(d, "fanout-2026-12-14.json").write_text(json.dumps({"query_keys": {}}))
+        assert previous_keys("2026-12-21", Path(d)) == ("2026-12-07", k0) and previous_keys("2026-12-07", Path(d)) == ("", {})
+    assert "共 1 条" in "".join(paired_lines(paired(k1, k0) | {"prev_date": "2026-12-07"}))
+    assert "第一次" in "".join(paired_lines({"why": "还没有上一期存了哈希的结果（第一次记）"}))
     print("fanout selftest ok")
     return 0
 
