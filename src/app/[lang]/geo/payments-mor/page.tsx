@@ -4,6 +4,7 @@ import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import indexData from "@/data/indexes/payments-mor-2026-11.json";
 import AnswerIndexView, { type AnswerIndexData } from "./AnswerIndexView";
+import AnswerIndexB2BBar from "@/components/AnswerIndexB2BBar";
 
 const PATH = "/geo/payments-mor";
 const CSV_PATH = "/data/ai-visibility/payments-mor.csv";
@@ -163,6 +164,8 @@ export default async function PaymentsMorGeoPage({
           {data.subtitle[lang]}
         </p>
       </header>
+
+      <AnswerIndexB2BBar lang={lang} indexLabel={{ zh: "收款与 MoR 四引擎月榜", en: "Payments & MoR Answer Index" }} />
 
       <AnswerIndexView data={data} lang={lang} />
 

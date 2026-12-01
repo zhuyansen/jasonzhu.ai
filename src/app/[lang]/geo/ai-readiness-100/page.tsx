@@ -4,6 +4,7 @@ import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import indexData from "@/data/indexes/ai-readiness-100-2026-11.json";
 import ReadinessIndexView, { type ReadinessIndexData } from "./ReadinessIndexView";
+import AnswerIndexB2BBar from "@/components/AnswerIndexB2BBar";
 
 const PATH = "/geo/ai-readiness-100";
 const CSV_PATH = "/data/ai-visibility/ai-readiness-100.csv";
@@ -159,6 +160,8 @@ export default async function AiReadiness100GeoPage({
           {data.subtitle[lang]}
         </p>
       </header>
+
+      <AnswerIndexB2BBar lang={lang} indexLabel={{ zh: "Top 100 AI SaaS 可读性月榜", en: "AI Readiness 100 Index" }} />
 
       <ReadinessIndexView data={data} lang={lang} />
 
