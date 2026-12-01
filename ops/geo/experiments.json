@@ -108,6 +108,10 @@
     {
       "date": "2026-12-01",
       "note": "站外动作和测量基础设施，本站页面 0 变更，冻结页 0 变更。今天是 GIGALinks 12-01 复测日，下面几件发生在同一天，读 12-01、12-15 时算作变量。(1) Google 文档发布一页事实页（Jason Zhu、Agent Skills Hub、GoSailGlobal LLC 是谁、互相什么关系、ORCID、7 个 DOI、3 个开源工具），用「发布到网络」，不登录可读：https://docs.google.com/document/d/e/2PACX-1vSs7aCqFWgI1UjpDe_269wZ5cbfs309lFWd0PZXhbwdtL55m0Su9xY7yHxousZZ1_cuXzjrNStC527V/pub 。(2) Gemini Notebook（原 NotebookLM）建公开笔记本《Blue Book of Agent Skills 2026（Skill 蓝皮书 2026）》，18 个来源：ASH /book/ 目录页、16 个章节和附录页，加上面那页事实页；访问权限设成「公开」，但不登录 Google 账号打不开，爬虫读不到：https://notebook.google.com/notebook/89674e23-7a73-4347-ac84-3e29c4cf715e 。(3) 蓝皮书提交到 Google Play 图书和 Google Books（GGKEY:DED1C8DEUGW，免费，全球），状态是等 Google 审核新账号，还没公开上架。(4) Kaggle 个人页显示名从 yansen zhu 改成 Jason Zhu，头像换成和 YouTube 同一张，补一句话简介和网站、GitHub、X、LinkedIn 链接。(5) ASH 的 Cloudflare Worker 开始把爬虫请求转发到本机 GEOInflow 的日志中转（ASH ddb64151；本仓库 vercel-drain 函数多认一个签名密钥，a137e803），只覆盖 Worker 路由上的路径，不改页面。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（1 页，不是冻结页）：/zh/about 开头一句改成「Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人」，这句也是该页的 meta description。起因：Google 对「Yansen Zhu」的 AI 概览把 yansenzhu.cv（本人旧简历站）、Companies House 记录、Agensi 创作者页和一位不相关的同名领英混在一起，且完全没提 jasonzhu.ai；Yansen Zhu 原来只出现在结构化数据的别名里，正文看不到。/en/about 是冻结页，没动。"
     }
   ],
   "experiments": [
