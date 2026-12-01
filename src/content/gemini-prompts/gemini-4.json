@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-11-30T01:44:38.159Z",
- "statsCheckedAt": "2026-11-30T01:31:54.267Z",
+ "updatedAt": "2026-12-01T01:39:48.408Z",
+ "statsCheckedAt": "2026-12-01T01:27:01.844Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -73,6 +73,62 @@
    }
   },
   {
+   "id": "2126961099807363551",
+   "url": "https://x.com/Nexoxh/status/2126961099807363551",
+   "author": {
+    "handle": "Nexoxh",
+    "name": "Nexo"
+   },
+   "postedAt": "2026-11-29T08:46:57.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "可视化编程任务对比",
+    "en": "Visual coding task comparison"
+   },
+   "summary": {
+    "zh": "将 Gemini 4 Argon 与 Claude Opus 5.5 进行对比，未说明提示词或制作细节。",
+    "en": "A side-by-side comparison of Gemini 4 Argon and Claude Opus 5.5, with no prompt or build details."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 646400,
+    "likes": 6744,
+    "replies": 136,
+    "reposts": 192,
+    "bookmarks": 2220,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126961021461950464/vid/avc1/1080x720/EzbskQuV8CBDRR4O.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126961021461950464/img/_-r5GaW6BFC26FUa.jpg",
+     "width": 1620,
+     "height": 1080,
+     "durationSec": 35
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110131790136401989",
    "url": "https://x.com/semichenkko/status/2110131790136401989",
    "author": {
@@ -109,12 +165,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 633975,
-    "likes": 3952,
+    "views": 634248,
+    "likes": 3948,
     "replies": 208,
-    "reposts": 231,
-    "bookmarks": 1202,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "reposts": 230,
+    "bookmarks": 1193,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -225,12 +281,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 433220,
-    "likes": 364,
+    "views": 433245,
+    "likes": 363,
     "replies": 121,
     "reposts": 8,
-    "bookmarks": 389,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 387,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -572,12 +628,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 243796,
-    "likes": 1394,
+    "views": 243943,
+    "likes": 1387,
     "replies": 79,
     "reposts": 52,
     "bookmarks": 503,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -631,12 +687,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 230430,
+    "views": 230445,
     "likes": 242,
     "replies": 74,
     "reposts": 10,
-    "bookmarks": 164,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 163,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -688,12 +744,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 217114,
-    "likes": 1228,
+    "views": 217280,
+    "likes": 1226,
     "replies": 80,
     "reposts": 91,
-    "bookmarks": 328,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 327,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -703,6 +759,56 @@
      "width": 810,
      "height": 720,
      "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2103730716853117183",
+   "url": "https://x.com/AI_Screening/status/2103730716853117183",
+   "author": {
+    "handle": "AI_Screening",
+    "name": "Pranav Reddy"
+   },
+   "postedAt": "2026-09-26T06:17:42.000Z",
+   "addedAt": "2026-09-27",
+   "lang": "en",
+   "models": [
+    "pro"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "physics",
+   "title": {
+    "zh": "水上飞机物理模拟：Gemini对比Opus",
+    "en": "Floatplane physics: Gemini vs Opus"
+   },
+   "summary": null,
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 207396,
+    "likes": 972,
+    "replies": 76,
+    "reposts": 35,
+    "bookmarks": 150,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2103730502557745152/vid/avc1/720x820/3hh5_Akey4EGF9aA.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2103730502557745152/img/WEKSkoO3GrgrRfaB.jpg",
+     "width": 720,
+     "height": 820,
+     "durationSec": 36
     }
    ],
    "evidence": {
@@ -780,56 +886,6 @@
    }
   },
   {
-   "id": "2103730716853117183",
-   "url": "https://x.com/AI_Screening/status/2103730716853117183",
-   "author": {
-    "handle": "AI_Screening",
-    "name": "Pranav Reddy"
-   },
-   "postedAt": "2026-09-26T06:17:42.000Z",
-   "addedAt": "2026-09-27",
-   "lang": "en",
-   "models": [
-    "pro"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "physics",
-   "title": {
-    "zh": "水上飞机物理模拟：Gemini对比Opus",
-    "en": "Floatplane physics: Gemini vs Opus"
-   },
-   "summary": null,
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 205941,
-    "likes": 969,
-    "replies": 77,
-    "reposts": 35,
-    "bookmarks": 150,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2103730502557745152/vid/avc1/720x820/3hh5_Akey4EGF9aA.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2103730502557745152/img/WEKSkoO3GrgrRfaB.jpg",
-     "width": 720,
-     "height": 820,
-     "durationSec": 36
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2115538112004673599",
    "url": "https://x.com/Mr_Salio/status/2115538112004673599",
    "author": {
@@ -861,12 +917,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 198716,
-    "likes": 2008,
+    "views": 198926,
+    "likes": 2004,
     "replies": 69,
     "reposts": 96,
-    "bookmarks": 394,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 390,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -922,12 +978,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 196726,
+    "views": 196799,
     "likes": 2136,
     "replies": 149,
     "reposts": 108,
-    "bookmarks": 631,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 632,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -1108,12 +1164,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 160799,
+    "views": 160964,
     "likes": 1575,
     "replies": 85,
     "reposts": 110,
     "bookmarks": 588,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -1196,6 +1252,62 @@
    }
   },
   {
+   "id": "2121701704139956250",
+   "url": "https://x.com/EnvolDev/status/2121701704139956250",
+   "author": {
+    "handle": "EnvolDev",
+    "name": "Tony"
+   },
+   "postedAt": "2026-11-14T20:28:00.000Z",
+   "addedAt": "2026-11-16",
+   "lang": "en",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "《云端之上》影片对比",
+    "en": "Rio Above the Clouds film comparison"
+   },
+   "summary": {
+    "zh": "创作者比较了四个模型制作《云上里约》，并表示场景由三维代码生成，再录制成视频。",
+    "en": "The creator compared four models on a film called Rio Above the Clouds, saying the scenes were written as 3D code and recorded as video."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 148038,
+    "likes": 344,
+    "replies": 60,
+    "reposts": 10,
+    "bookmarks": 185,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2121475910901841920/vid/avc1/810x720/wPDYNwFD1EPwJR9w.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121475910901841920/img/wrYF-a81VM_5OH-o.jpg",
+     "width": 810,
+     "height": 720,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122349952403927401",
    "url": "https://x.com/lengs4189/status/2122349952403927401",
    "author": {
@@ -1252,62 +1364,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2121701704139956250",
-   "url": "https://x.com/EnvolDev/status/2121701704139956250",
-   "author": {
-    "handle": "EnvolDev",
-    "name": "Tony"
-   },
-   "postedAt": "2026-11-14T20:28:00.000Z",
-   "addedAt": "2026-11-16",
-   "lang": "en",
-   "models": [
-    "hydrogen"
-   ],
-   "rivals": [
-    "claude",
-    "gpt"
-   ],
-   "category": "motion",
-   "title": {
-    "zh": "《云端之上》影片对比",
-    "en": "Rio Above the Clouds film comparison"
-   },
-   "summary": {
-    "zh": "创作者比较了四个模型制作《云上里约》，并表示场景由三维代码生成，再录制成视频。",
-    "en": "The creator compared four models on a film called Rio Above the Clouds, saying the scenes were written as 3D code and recorded as video."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Three.js"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 146091,
-    "likes": 341,
-    "replies": 60,
-    "reposts": 10,
-    "bookmarks": 185,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2121475910901841920/vid/avc1/810x720/wPDYNwFD1EPwJR9w.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121475910901841920/img/wrYF-a81VM_5OH-o.jpg",
-     "width": 810,
-     "height": 720,
-     "durationSec": 25
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -1380,6 +1436,65 @@
    }
   },
   {
+   "id": "2126861887430099262",
+   "url": "https://x.com/carm1nee/status/2126861887430099262",
+   "author": {
+    "handle": "carm1nee",
+    "name": "Сarm1ne"
+   },
+   "postedAt": "2026-11-29T02:12:43.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "带实时图表的金融终端界面复刻",
+    "en": "Financial terminal UI recreation with live charts"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中用 Gemini 4 Neon 结合 OpenBB、Textual、vectorbt 和 Kronos 复刻金融终端以获取实时数据、回测与预测，并认为其表现优于 Claude Opus 5.5。",
+    "en": "A Python Textual financial terminal rebuilt with Gemini 4 Neon in Antigravity using OpenBB, vectorbt, and Kronos for live data and backtesting, which the creator places ahead of Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Antigravity",
+    "OpenBB",
+    "Textual",
+    "vectorbt",
+    "Kronos",
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 134441,
+    "likes": 1014,
+    "replies": 48,
+    "reposts": 134,
+    "bookmarks": 1890,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126861831130013696/vid/avc1/720x720/halD_3kYAFJvLsOG.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126861831130013696/img/J93sNxcMMVLAcDuO.jpg",
+     "width": 1080,
+     "height": 1080,
+     "durationSec": 60
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110078803297055212",
    "url": "https://x.com/Bhavani_00007/status/2110078803297055212",
    "author": {
@@ -1420,12 +1535,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 130709,
+    "views": 130739,
     "likes": 712,
     "replies": 54,
     "reposts": 63,
-    "bookmarks": 157,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 158,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -1478,12 +1593,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 129594,
-    "likes": 1404,
+    "views": 129667,
+    "likes": 1403,
     "replies": 121,
     "reposts": 42,
     "bookmarks": 393,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -1720,12 +1835,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 122691,
-    "likes": 1229,
+    "views": 122729,
+    "likes": 1228,
     "replies": 45,
     "reposts": 39,
     "bookmarks": 165,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -1889,12 +2004,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 120608,
+    "views": 120720,
     "likes": 138,
     "replies": 45,
     "reposts": 8,
     "bookmarks": 105,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2000,12 +2115,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 117394,
-    "likes": 236,
+    "views": 117443,
+    "likes": 235,
     "replies": 36,
     "reposts": 14,
     "bookmarks": 178,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2063,12 +2178,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 115488,
+    "views": 115525,
     "likes": 645,
-    "replies": 89,
+    "replies": 87,
     "reposts": 34,
     "bookmarks": 92,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2181,12 +2296,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 113601,
-    "likes": 569,
+    "views": 113657,
+    "likes": 568,
     "replies": 28,
     "reposts": 25,
-    "bookmarks": 152,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 151,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2301,12 +2416,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 109551,
+    "views": 109584,
     "likes": 1001,
     "replies": 74,
     "reposts": 49,
-    "bookmarks": 324,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 323,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2413,12 +2528,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 105546,
+    "views": 105558,
     "likes": 495,
     "replies": 40,
     "reposts": 9,
-    "bookmarks": 169,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 168,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2579,12 +2694,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 98923,
+    "views": 98963,
     "likes": 186,
     "replies": 49,
     "reposts": 6,
-    "bookmarks": 91,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 90,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2636,12 +2751,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 97243,
-    "likes": 875,
+    "views": 97270,
+    "likes": 872,
     "replies": 20,
     "reposts": 5,
-    "bookmarks": 192,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 191,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2757,12 +2872,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 96003,
-    "likes": 1092,
+    "views": 96056,
+    "likes": 1091,
     "replies": 81,
     "reposts": 70,
     "bookmarks": 230,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2819,12 +2934,12 @@
     "https://cloud.typingmind.com/share/778ad886-772a-4e2d-955d-97ba32fcdc48"
    ],
    "stats": {
-    "views": 95696,
+    "views": 95911,
     "likes": 1059,
     "replies": 59,
     "reposts": 58,
-    "bookmarks": 367,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 366,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2879,12 +2994,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 94988,
-    "likes": 969,
+    "views": 95050,
+    "likes": 967,
     "replies": 62,
     "reposts": 41,
     "bookmarks": 226,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -2989,12 +3104,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 93268,
-    "likes": 1100,
+    "views": 93494,
+    "likes": 1101,
     "replies": 105,
     "reposts": 66,
-    "bookmarks": 315,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 314,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3105,12 +3220,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 88030,
+    "views": 88236,
     "likes": 337,
     "replies": 25,
     "reposts": 28,
-    "bookmarks": 87,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 89,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3166,12 +3281,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 87873,
+    "views": 87897,
     "likes": 278,
     "replies": 42,
     "reposts": 11,
     "bookmarks": 50,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3396,12 +3511,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 85244,
-    "likes": 201,
+    "views": 85252,
+    "likes": 202,
     "replies": 15,
     "reposts": 12,
     "bookmarks": 96,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3506,12 +3621,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 81351,
-    "likes": 295,
+    "views": 81364,
+    "likes": 296,
     "replies": 67,
     "reposts": 11,
     "bookmarks": 116,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3561,12 +3676,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 79464,
-    "likes": 1253,
+    "views": 79651,
+    "likes": 1250,
     "replies": 71,
     "reposts": 26,
     "bookmarks": 79,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3619,12 +3734,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 77901,
-    "likes": 496,
+    "views": 77914,
+    "likes": 495,
     "replies": 66,
     "reposts": 22,
     "bookmarks": 95,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3674,12 +3789,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 77072,
+    "views": 77081,
     "likes": 429,
     "replies": 40,
     "reposts": 23,
-    "bookmarks": 122,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 121,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3694,6 +3809,63 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127113254552113269",
+   "url": "https://x.com/0xRhinoX/status/2127113254552113269",
+   "author": {
+    "handle": "0xRhinoX",
+    "name": "Rhino"
+   },
+   "postedAt": "2026-11-29T18:51:34.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Blender 构建图坦卡蒙面具 3D 模型",
+    "en": "Tutankhamun's mask 3D model in Blender"
+   },
+   "summary": {
+    "zh": "对比了 Opus 5.6 与 Gemini 4 Neon 在 Blender 中根据参考图重建图坦卡蒙面具的效果，作者称 Opus 5.6 保留了细节，而 Neon 做成了黄色团块。",
+    "en": "Comparison of Opus 5.6 and Gemini 4 Neon recreating Tutankhamun's mask in Blender from a reference; the creator reports Opus 5.6 preserved details while Neon produced a yellow blob."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Opus 5.6",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 76808,
+    "likes": 197,
+    "replies": 17,
+    "reposts": 12,
+    "bookmarks": 172,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127112822945439744/vid/avc1/720x900/VLWQ2O_gP_jlWc04.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127112822945439744/img/u_SB8XxSaLRDq1lS.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 21
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -3904,12 +4076,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 68466,
-    "likes": 633,
+    "views": 68489,
+    "likes": 634,
     "replies": 52,
-    "reposts": 30,
-    "bookmarks": 181,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "reposts": 29,
+    "bookmarks": 180,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -3959,12 +4131,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 67525,
+    "views": 67529,
     "likes": 331,
     "replies": 30,
     "reposts": 6,
-    "bookmarks": 97,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 96,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -4067,12 +4239,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 65514,
+    "views": 65532,
     "likes": 318,
     "replies": 12,
     "reposts": 11,
     "bookmarks": 107,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -4150,6 +4322,61 @@
    }
   },
   {
+   "id": "2115819373973708975",
+   "url": "https://x.com/Haleeeemahh/status/2115819373973708975",
+   "author": {
+    "handle": "Haleeeemahh",
+    "name": "Haleemah"
+   },
+   "postedAt": "2026-10-29T14:53:43.000Z",
+   "addedAt": "2026-10-31",
+   "lang": "en",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "模型输出并排对比",
+    "en": "Side-by-side model output comparison"
+   },
+   "summary": {
+    "zh": "Opus 5.5 与 Gemini 4 Carbon 的输出效果并排对比，作者未说明提示词或制作方法。",
+    "en": "A side-by-side comparison of output from Opus 5.5 and Gemini 4 Carbon. No prompt or method is described."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Carbon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 64333,
+    "likes": 1133,
+    "replies": 70,
+    "reposts": 23,
+    "bookmarks": 138,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2115819047853940737/vid/avc1/1168x720/zDr4pAtlPp3l1E_P.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115819047853940737/img/dFBCS9p6HkhXPdH0.jpg",
+     "width": 1168,
+     "height": 720,
+     "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123831991061840145",
    "url": "https://x.com/chetaslua/status/2123831991061840145",
    "author": {
@@ -4198,61 +4425,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2115819373973708975",
-   "url": "https://x.com/Haleeeemahh/status/2115819373973708975",
-   "author": {
-    "handle": "Haleeeemahh",
-    "name": "Haleemah"
-   },
-   "postedAt": "2026-10-29T14:53:43.000Z",
-   "addedAt": "2026-10-31",
-   "lang": "en",
-   "models": [
-    "carbon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "模型输出并排对比",
-    "en": "Side-by-side model output comparison"
-   },
-   "summary": {
-    "zh": "Opus 5.5 与 Gemini 4 Carbon 的输出效果并排对比，作者未说明提示词或制作方法。",
-    "en": "A side-by-side comparison of output from Opus 5.5 and Gemini 4 Carbon. No prompt or method is described."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Carbon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 64245,
-    "likes": 1136,
-    "replies": 70,
-    "reposts": 23,
-    "bookmarks": 138,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2115819047853940737/vid/avc1/1168x720/zDr4pAtlPp3l1E_P.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115819047853940737/img/dFBCS9p6HkhXPdH0.jpg",
-     "width": 1168,
-     "height": 720,
-     "durationSec": 12
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -4413,12 +4585,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 63156,
-    "likes": 575,
+    "views": 63240,
+    "likes": 574,
     "replies": 54,
     "reposts": 28,
     "bookmarks": 176,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -4428,6 +4600,61 @@
      "width": 1280,
      "height": 720,
      "durationSec": 10
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2121623349386477877",
+   "url": "https://x.com/xKaka1456/status/2121623349386477877",
+   "author": {
+    "handle": "xKaka1456",
+    "name": "卡卡"
+   },
+   "postedAt": "2026-11-14T15:16:39.000Z",
+   "addedAt": "2026-11-16",
+   "lang": "ja",
+   "models": [
+    "krypton"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "模型输出并排对比",
+    "en": "Side-by-side model output comparison"
+   },
+   "summary": {
+    "zh": "这条帖子比较了 Opus 5.5 和 Gemini 4 Krypton，分别给出 0 分和 100 分。",
+    "en": "The post compares Opus 5.5 with Gemini 4 Krypton, assigning them scores of 0 and 100."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Krypton"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 62664,
+    "likes": 542,
+    "replies": 55,
+    "reposts": 16,
+    "bookmarks": 96,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2121620876638703616/vid/avc1/720x972/5AzihQHMXIdBvmfL.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121620876638703616/img/lpTt70njVWQ-QB6K.jpg",
+     "width": 720,
+     "height": 972,
+     "durationSec": 12
     }
    ],
    "evidence": {
@@ -4535,12 +4762,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 62077,
-    "likes": 304,
+    "views": 62095,
+    "likes": 301,
     "replies": 25,
     "reposts": 2,
-    "bookmarks": 131,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 130,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -4550,61 +4777,6 @@
      "width": 720,
      "height": 900,
      "durationSec": 98
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2121623349386477877",
-   "url": "https://x.com/xKaka1456/status/2121623349386477877",
-   "author": {
-    "handle": "xKaka1456",
-    "name": "卡卡"
-   },
-   "postedAt": "2026-11-14T15:16:39.000Z",
-   "addedAt": "2026-11-16",
-   "lang": "ja",
-   "models": [
-    "krypton"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "模型输出并排对比",
-    "en": "Side-by-side model output comparison"
-   },
-   "summary": {
-    "zh": "这条帖子比较了 Opus 5.5 和 Gemini 4 Krypton，分别给出 0 分和 100 分。",
-    "en": "The post compares Opus 5.5 with Gemini 4 Krypton, assigning them scores of 0 and 100."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Krypton"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 61608,
-    "likes": 541,
-    "replies": 55,
-    "reposts": 16,
-    "bookmarks": 97,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2121620876638703616/vid/avc1/720x972/5AzihQHMXIdBvmfL.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121620876638703616/img/lpTt70njVWQ-QB6K.jpg",
-     "width": 720,
-     "height": 972,
-     "durationSec": 12
     }
    ],
    "evidence": {
@@ -4934,12 +5106,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 56801,
+    "views": 56869,
     "likes": 101,
     "replies": 7,
     "reposts": 2,
     "bookmarks": 15,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -5106,12 +5278,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 54601,
+    "views": 54641,
     "likes": 160,
     "replies": 34,
     "reposts": 8,
     "bookmarks": 26,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -5165,12 +5337,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 54046,
-    "likes": 287,
+    "views": 54066,
+    "likes": 288,
     "replies": 25,
     "reposts": 13,
     "bookmarks": 108,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -5232,6 +5404,71 @@
      "url": "https://pbs.twimg.com/media/HXL2raTawAAFSpV.jpg",
      "width": 3559,
      "height": 2262
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126996434817781889",
+   "url": "https://x.com/kinderlayer/status/2126996434817781889",
+   "author": {
+    "handle": "kinderlayer",
+    "name": "Kinder"
+   },
+   "postedAt": "2026-11-29T11:07:22.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "grok"
+   ],
+   "category": "mechanics",
+   "title": {
+    "zh": "同一提示词生成的四种发动机",
+    "en": "Four engine designs from one prompt"
+   },
+   "summary": {
+    "zh": "用同一提示词让 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 和 Grok 4.7 构建引擎，分别生成了星形、直列、V 型等不同结构。",
+    "en": "Four models (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon, and Grok 4.7) were given the same prompt to build an engine, yielding radial, inline, V-style, and distinct outputs."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/kinderlayer/status/2126996434817781889",
+    "text": "build an engine"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra",
+    "Grok 4.7"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 53393,
+    "likes": 119,
+    "replies": 32,
+    "reposts": 7,
+    "bookmarks": 78,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126996263950336000/vid/avc1/720x1280/1z-gLuwpDsNV9vMX.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126996263950336000/img/X0bKGXwvc4Wp3DdE.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 13
     }
    ],
    "evidence": {
@@ -5408,58 +5645,58 @@
    }
   },
   {
-   "id": "2115849659797373038",
-   "url": "https://x.com/AI_Screening/status/2115849659797373038",
+   "id": "2126986788841701500",
+   "url": "https://x.com/KanaWorks_AI/status/2126986788841701500",
    "author": {
-    "handle": "AI_Screening",
-    "name": "Pranav Reddy"
+    "handle": "KanaWorks_AI",
+    "name": "KANA｜東京AI映像"
    },
-   "postedAt": "2026-10-29T16:54:04.000Z",
-   "addedAt": "2026-10-31",
-   "lang": "en",
+   "postedAt": "2026-11-29T10:29:02.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "kind": "work",
    "models": [
-    "argon"
+    "carbon"
    ],
-   "rivals": [
-    "claude"
-   ],
+   "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "Three.js模型对比测试",
-    "en": "Three.js model comparison"
+    "zh": "多层截面叠加生成的岩石苔藓效果",
+    "en": "Layered shell-textured moss on rocks"
    },
    "summary": {
-    "zh": "作者用同一个 Three.js 测试对比了 Claude Fable 5.5（路由版）、Opus 5.5 和 Gemini 4 Argon 的输出，认为 Fable 5.5 的表现优于 Opus 5.5。",
-    "en": "A side-by-side Three.js test comparing output from Claude Fable 5.5 (routed), Opus 5.5 and Gemini 4 Argon; the creator says Fable 5.5 did better than Opus 5.5."
+    "zh": "使用 Gemini 4 Carbon 和 Three.js 制作的岩石苔藓效果，未建模叶片，而是通过将岩石表面向外偏移叠加 32 层截面来实现。",
+    "en": "Moss rendered on a rock in Three.js using Gemini 4 Carbon by offsetting the rock surface into 32 stacked cross-section layers without modeling any leaves."
    },
    "prompt": null,
    "referenceAssets": false,
    "tools": [
     "Three.js",
-    "Gemini 4 Argon"
+    "Google Antigravity",
+    "AI Studio"
    ],
    "resources": [],
    "stats": {
-    "views": 51967,
-    "likes": 316,
-    "replies": 30,
-    "reposts": 16,
-    "bookmarks": 46,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "views": 52152,
+    "likes": 834,
+    "replies": 15,
+    "reposts": 76,
+    "bookmarks": 664,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
    },
    "media": [
     {
      "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2115849523096637441/vid/avc1/720x1208/D2-vxSUuOWwCfBmM.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115849523096637441/img/TCMeP5TM0cgp0hhY.jpg",
-     "width": 720,
-     "height": 1208,
-     "durationSec": 15
+     "url": "https://video.twimg.com/amplify_video/2126986588785950720/vid/avc1/1280x720/JDgadkqJd-RopuKK.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126986588785950720/img/sh51uyQ8Hg9Ru62f.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 13
     }
    ],
    "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -5502,12 +5739,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 51967,
+    "views": 52089,
     "likes": 175,
     "replies": 26,
     "reposts": 8,
-    "bookmarks": 64,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 63,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -5517,6 +5754,119 @@
      "width": 720,
      "height": 1280,
      "durationSec": 39
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2115849659797373038",
+   "url": "https://x.com/AI_Screening/status/2115849659797373038",
+   "author": {
+    "handle": "AI_Screening",
+    "name": "Pranav Reddy"
+   },
+   "postedAt": "2026-10-29T16:54:04.000Z",
+   "addedAt": "2026-10-31",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Three.js模型对比测试",
+    "en": "Three.js model comparison"
+   },
+   "summary": {
+    "zh": "作者用同一个 Three.js 测试对比了 Claude Fable 5.5（路由版）、Opus 5.5 和 Gemini 4 Argon 的输出，认为 Fable 5.5 的表现优于 Opus 5.5。",
+    "en": "A side-by-side Three.js test comparing output from Claude Fable 5.5 (routed), Opus 5.5 and Gemini 4 Argon; the creator says Fable 5.5 did better than Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 52013,
+    "likes": 314,
+    "replies": 30,
+    "reposts": 16,
+    "bookmarks": 46,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2115849523096637441/vid/avc1/720x1208/D2-vxSUuOWwCfBmM.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115849523096637441/img/TCMeP5TM0cgp0hhY.jpg",
+     "width": 720,
+     "height": 1208,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2120956699951628637",
+   "url": "https://x.com/marcthecreatorr/status/2120956699951628637",
+   "author": {
+    "handle": "marcthecreatorr",
+    "name": "Marcel"
+   },
+   "postedAt": "2026-11-12T19:07:37.000Z",
+   "addedAt": "2026-11-14",
+   "lang": "en",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "svg",
+   "title": {
+    "zh": "女孩与猫的双人自行车 SVG",
+    "en": "Girl and cat tandem ride SVG"
+   },
+   "summary": {
+    "zh": "作品是一个吉卜力风格的 SVG：女孩和猫在金色时刻骑着相连的自行车，并比较了 Claude Code 与 Cursor 的生成结果。",
+    "en": "The work is an SVG of a girl and her cat riding joined bicycles at golden hour in a Ghibli style, compared across Claude Code and Cursor workflows."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Hydrogen",
+    "Claude Code",
+    "Cursor"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 51594,
+    "likes": 383,
+    "replies": 48,
+    "reposts": 22,
+    "bookmarks": 101,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2120956511706820608/vid/avc1/720x720/m4kybuC0mYSlpn2P.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2120956511706820608/img/--IRgcT_lAngEvPo.jpg",
+     "width": 720,
+     "height": 720,
+     "durationSec": 28
     }
    ],
    "evidence": {
@@ -5578,63 +5928,6 @@
    }
   },
   {
-   "id": "2120956699951628637",
-   "url": "https://x.com/marcthecreatorr/status/2120956699951628637",
-   "author": {
-    "handle": "marcthecreatorr",
-    "name": "Marcel"
-   },
-   "postedAt": "2026-11-12T19:07:37.000Z",
-   "addedAt": "2026-11-14",
-   "lang": "en",
-   "models": [
-    "hydrogen"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "svg",
-   "title": {
-    "zh": "女孩与猫的双人自行车 SVG",
-    "en": "Girl and cat tandem ride SVG"
-   },
-   "summary": {
-    "zh": "作品是一个吉卜力风格的 SVG：女孩和猫在金色时刻骑着相连的自行车，并比较了 Claude Code 与 Cursor 的生成结果。",
-    "en": "The work is an SVG of a girl and her cat riding joined bicycles at golden hour in a Ghibli style, compared across Claude Code and Cursor workflows."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Hydrogen",
-    "Claude Code",
-    "Cursor"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 51250,
-    "likes": 381,
-    "replies": 48,
-    "reposts": 22,
-    "bookmarks": 101,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2120956511706820608/vid/avc1/720x720/m4kybuC0mYSlpn2P.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2120956511706820608/img/--IRgcT_lAngEvPo.jpg",
-     "width": 720,
-     "height": 720,
-     "durationSec": 28
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2110408289007604165",
    "url": "https://x.com/EnvolDev/status/2110408289007604165",
    "author": {
@@ -5670,12 +5963,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 51074,
+    "views": 51088,
     "likes": 342,
     "replies": 37,
     "reposts": 24,
-    "bookmarks": 110,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 109,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -5959,12 +6252,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 47586,
-    "likes": 206,
+    "views": 47599,
+    "likes": 207,
     "replies": 19,
     "reposts": 10,
     "bookmarks": 54,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -6014,12 +6307,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 47082,
-    "likes": 199,
+    "views": 47099,
+    "likes": 198,
     "replies": 44,
     "reposts": 6,
     "bookmarks": 88,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -6187,12 +6480,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 46520,
-    "likes": 282,
+    "views": 46597,
+    "likes": 280,
     "replies": 42,
     "reposts": 19,
     "bookmarks": 88,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -6322,6 +6615,60 @@
    }
   },
   {
+   "id": "2127046283684962727",
+   "url": "https://x.com/notoro_ai/status/2127046283684962727",
+   "author": {
+    "handle": "notoro_ai",
+    "name": "のとろ"
+   },
+   "postedAt": "2026-11-29T14:25:27.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "插画自动分层与矢量导出工具",
+    "en": "Illustration layer decomposition and export tool"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中使用 Gemini 4 Neon 制作了一个纯本地工具，可将插画自动分解为线稿、阴影和分色图层，并支持导出延时 MP4、PSD、SVG 和 PNG。",
+    "en": "Using Gemini 4 Neon in Antigravity, the creator built a local tool that splits an illustration into layers and exports timelapse MP4, PSD, SVG, and PNG files without local AI."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 46229,
+    "likes": 686,
+    "replies": 6,
+    "reposts": 85,
+    "bookmarks": 598,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127041732672126977/vid/avc1/1280x720/A89gzMZFlj0hfeWM.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127041732672126977/img/x8jIvX0ydgHK0DI0.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124036193776263671",
    "url": "https://x.com/ogabezim/status/2124036193776263671",
    "author": {
@@ -6402,12 +6749,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 46151,
+    "views": 46157,
     "likes": 229,
     "replies": 35,
     "reposts": 8,
     "bookmarks": 30,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -6995,61 +7342,6 @@
    }
   },
   {
-   "id": "2110382089476407630",
-   "url": "https://x.com/0xRhinoX/status/2110382089476407630",
-   "author": {
-    "handle": "0xRhinoX",
-    "name": "Rhino"
-   },
-   "postedAt": "2026-10-14T14:47:53.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "萤火虫罐场景对比",
-    "en": "Firefly jar scene comparison"
-   },
-   "summary": {
-    "zh": "作者对比了Opus 5.5与Gemini 4 Argon用同一提示生成“萤火虫罐子”场景的成本和效果，完整提示词发布在链接页面中。",
-    "en": "A cost and quality comparison between Opus 5.5 and Gemini 4 Argon generating a firefly jar scene from the same prompt, with the full prompt posted via a linked page."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [
-    "https://pokeable.app/jar/firefly"
-   ],
-   "stats": {
-    "views": 42475,
-    "likes": 123,
-    "replies": 29,
-    "reposts": 3,
-    "bookmarks": 54,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110381448989401088/vid/avc1/1184x720/V0D_mf4gpZgsT1eo.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110381448989401088/img/w9wCPRUUQPKJ3zhO.jpg",
-     "width": 1184,
-     "height": 720,
-     "durationSec": 39
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2116108534051905642",
    "url": "https://x.com/0xPorterio/status/2116108534051905642",
    "author": {
@@ -7081,12 +7373,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 42345,
-    "likes": 309,
+    "views": 42541,
+    "likes": 308,
     "replies": 22,
     "reposts": 14,
     "bookmarks": 62,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -7096,6 +7388,61 @@
      "width": 720,
      "height": 1280,
      "durationSec": 29
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2110382089476407630",
+   "url": "https://x.com/0xRhinoX/status/2110382089476407630",
+   "author": {
+    "handle": "0xRhinoX",
+    "name": "Rhino"
+   },
+   "postedAt": "2026-10-14T14:47:53.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "萤火虫罐场景对比",
+    "en": "Firefly jar scene comparison"
+   },
+   "summary": {
+    "zh": "作者对比了Opus 5.5与Gemini 4 Argon用同一提示生成“萤火虫罐子”场景的成本和效果，完整提示词发布在链接页面中。",
+    "en": "A cost and quality comparison between Opus 5.5 and Gemini 4 Argon generating a firefly jar scene from the same prompt, with the full prompt posted via a linked page."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [
+    "https://pokeable.app/jar/firefly"
+   ],
+   "stats": {
+    "views": 42479,
+    "likes": 123,
+    "replies": 29,
+    "reposts": 3,
+    "bookmarks": 54,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110381448989401088/vid/avc1/1184x720/V0D_mf4gpZgsT1eo.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110381448989401088/img/w9wCPRUUQPKJ3zhO.jpg",
+     "width": 1184,
+     "height": 720,
+     "durationSec": 39
     }
    ],
    "evidence": {
@@ -7367,12 +7714,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 39544,
-    "likes": 183,
-    "replies": 20,
+    "views": 39624,
+    "likes": 182,
+    "replies": 21,
     "reposts": 6,
-    "bookmarks": 94,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 95,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -7659,12 +8006,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 38733,
-    "likes": 375,
-    "replies": 52,
+    "views": 38767,
+    "likes": 374,
+    "replies": 51,
     "reposts": 25,
-    "bookmarks": 132,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 131,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -7779,12 +8126,12 @@
     "https://pokeable.app/jelly/cube"
    ],
    "stats": {
-    "views": 38384,
+    "views": 38387,
     "likes": 128,
     "replies": 24,
     "reposts": 7,
     "bookmarks": 47,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -7944,12 +8291,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 37953,
-    "likes": 140,
+    "views": 37962,
+    "likes": 139,
     "replies": 13,
     "reposts": 7,
     "bookmarks": 15,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -7999,12 +8346,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 37893,
+    "views": 37922,
     "likes": 222,
     "replies": 15,
     "reposts": 15,
     "bookmarks": 49,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -8114,12 +8461,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 37618,
-    "likes": 161,
+    "views": 37624,
+    "likes": 162,
     "replies": 12,
     "reposts": 8,
     "bookmarks": 90,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -8134,6 +8481,64 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127180360840564938",
+   "url": "https://x.com/carm1nee/status/2127180360840564938",
+   "author": {
+    "handle": "carm1nee",
+    "name": "Сarm1ne"
+   },
+   "postedAt": "2026-11-29T23:18:13.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "比特币四图表实时指标看板",
+    "en": "Live BTC four-chart indicator dashboard"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 配合 Antigravity、lightweight-charts 和 smartmoneyconcepts，在本地构建了包含三个指标的比特币实时图表界面。",
+    "en": "Built a local BTC charting dashboard with three indicators using Gemini 4 Neon in Antigravity, lightweight-charts, and smartmoneyconcepts."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity",
+    "Claude Opus 5.5",
+    "lightweight-charts",
+    "smartmoneyconcepts",
+    "ccxt"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 36873,
+    "likes": 363,
+    "replies": 9,
+    "reposts": 51,
+    "bookmarks": 596,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127178558158053376/vid/avc1/720x992/eqHYup5YznCnmT-i.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127178558158053376/img/8kKyrKituKlh2Yks.jpg",
+     "width": 1080,
+     "height": 1488,
+     "durationSec": 60
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -8557,12 +8962,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 34910,
+    "views": 34958,
     "likes": 390,
     "replies": 36,
     "reposts": 23,
     "bookmarks": 124,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -8610,12 +9015,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 33464,
+    "views": 33501,
     "likes": 173,
     "replies": 30,
     "reposts": 0,
-    "bookmarks": 79,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 78,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -8720,12 +9125,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 32724,
+    "views": 32736,
     "likes": 233,
     "replies": 12,
     "reposts": 6,
     "bookmarks": 40,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -8777,12 +9182,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 32390,
+    "views": 32425,
     "likes": 344,
     "replies": 41,
     "reposts": 19,
-    "bookmarks": 104,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 103,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -8947,12 +9352,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 31691,
-    "likes": 453,
+    "views": 31704,
+    "likes": 455,
     "replies": 26,
     "reposts": 20,
     "bookmarks": 186,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9056,12 +9461,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 30850,
+    "views": 30854,
     "likes": 410,
-    "replies": 40,
+    "replies": 39,
     "reposts": 15,
     "bookmarks": 61,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9109,12 +9514,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 30790,
-    "likes": 285,
+    "views": 30796,
+    "likes": 284,
     "replies": 14,
     "reposts": 16,
     "bookmarks": 37,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9219,12 +9624,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 30643,
+    "views": 30665,
     "likes": 209,
     "replies": 14,
     "reposts": 12,
     "bookmarks": 43,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9274,12 +9679,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 29835,
-    "likes": 721,
+    "views": 29915,
+    "likes": 722,
     "replies": 11,
     "reposts": 84,
     "bookmarks": 538,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9498,12 +9903,12 @@
     "https://cloud.typingmind.com/share/22068d58-aae2-474e-9b13-caf53804ee81"
    ],
    "stats": {
-    "views": 29377,
-    "likes": 931,
+    "views": 29481,
+    "likes": 929,
     "replies": 26,
     "reposts": 66,
     "bookmarks": 427,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9554,12 +9959,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 29210,
-    "likes": 317,
+    "views": 29244,
+    "likes": 315,
     "replies": 53,
     "reposts": 19,
     "bookmarks": 35,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9610,12 +10015,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 29058,
+    "views": 29176,
     "likes": 236,
     "replies": 49,
     "reposts": 36,
     "bookmarks": 44,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9720,12 +10125,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 28597,
+    "views": 28630,
     "likes": 143,
     "replies": 28,
     "reposts": 3,
     "bookmarks": 54,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -9778,12 +10183,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 28201,
+    "views": 28245,
     "likes": 403,
     "replies": 27,
     "reposts": 15,
     "bookmarks": 65,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -10053,12 +10458,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 27480,
+    "views": 27513,
     "likes": 229,
     "replies": 23,
     "reposts": 4,
-    "bookmarks": 138,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 137,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -10161,12 +10566,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 27365,
+    "views": 27391,
     "likes": 220,
     "replies": 23,
     "reposts": 12,
     "bookmarks": 52,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -10237,6 +10642,60 @@
    }
   },
   {
+   "id": "2121326233044537688",
+   "url": "https://x.com/noclipepe/status/2121326233044537688",
+   "author": {
+    "handle": "noclipepe",
+    "name": "noclipepe"
+   },
+   "postedAt": "2026-11-13T19:36:00.000Z",
+   "addedAt": "2026-11-15",
+   "lang": "en",
+   "models": [
+    "carbon",
+    "hydrogen"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "飞屋房子建模四模型对比测试",
+    "en": "Up house build test across four models"
+   },
+   "summary": {
+    "zh": "作者用同一提示词和参考图，一次性生成电影《飞屋环游记》风格的房子。对比了 Fable 5.2、Opus 5.5、Gemini 4 Carbon 和 Gemini 4 Hydrogen 的耗时和费用。",
+    "en": "An Up-style house test run one-shot with the same prompt and reference. Fable 5.2, Opus 5.5, Gemini 4 Carbon and Gemini 4 Hydrogen are compared on time and cost."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 27090,
+    "likes": 147,
+    "replies": 17,
+    "reposts": 5,
+    "bookmarks": 43,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2121325889690460160/vid/avc1/1080x720/KcFTTJmE24C4xxeM.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121325889690460160/img/Ej_0aw6X-YRrAMZ9.jpg",
+     "width": 1080,
+     "height": 720,
+     "durationSec": 36
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116973463378248107",
    "url": "https://x.com/olezhavich/status/2116973463378248107",
    "author": {
@@ -10277,12 +10736,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 27055,
-    "likes": 122,
-    "replies": 14,
+    "views": 27085,
+    "likes": 121,
+    "replies": 13,
     "reposts": 10,
-    "bookmarks": 23,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 22,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -10417,60 +10876,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2121326233044537688",
-   "url": "https://x.com/noclipepe/status/2121326233044537688",
-   "author": {
-    "handle": "noclipepe",
-    "name": "noclipepe"
-   },
-   "postedAt": "2026-11-13T19:36:00.000Z",
-   "addedAt": "2026-11-15",
-   "lang": "en",
-   "models": [
-    "carbon",
-    "hydrogen"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "飞屋房子建模四模型对比测试",
-    "en": "Up house build test across four models"
-   },
-   "summary": {
-    "zh": "作者用同一提示词和参考图，一次性生成电影《飞屋环游记》风格的房子。对比了 Fable 5.2、Opus 5.5、Gemini 4 Carbon 和 Gemini 4 Hydrogen 的耗时和费用。",
-    "en": "An Up-style house test run one-shot with the same prompt and reference. Fable 5.2, Opus 5.5, Gemini 4 Carbon and Gemini 4 Hydrogen are compared on time and cost."
-   },
-   "prompt": null,
-   "referenceAssets": true,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 26851,
-    "likes": 147,
-    "replies": 17,
-    "reposts": 5,
-    "bookmarks": 43,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2121325889690460160/vid/avc1/1080x720/KcFTTJmE24C4xxeM.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121325889690460160/img/Ej_0aw6X-YRrAMZ9.jpg",
-     "width": 1080,
-     "height": 720,
-     "durationSec": 36
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -10611,12 +11016,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 26453,
-    "likes": 212,
+    "views": 26496,
+    "likes": 211,
     "replies": 38,
     "reposts": 18,
     "bookmarks": 59,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -10626,6 +11031,68 @@
      "width": 720,
      "height": 856,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2117595286109315107",
+   "url": "https://x.com/AIMind_Ai/status/2117595286109315107",
+   "author": {
+    "handle": "AIMind_Ai",
+    "name": "AiMind"
+   },
+   "postedAt": "2026-11-03T12:30:33.000Z",
+   "addedAt": "2026-11-05",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "诺基亚3310重设计对比",
+    "en": "Nokia 3310 redesign comparison"
+   },
+   "summary": {
+    "zh": "创作者比较了 Claude Opus 5.5、Gemini 4 Argon 和 GPT-6.1 Terra 将诺基亚 3310 重制为 2026 年手机的结果。",
+    "en": "The creator compared Claude Opus 5.5, Gemini 4 Argon and GPT-6.1 Terra recreating a Nokia 3310 as a 2026 phone."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/AIMind_Ai/status/2117595286109315107",
+    "text": "recreate the legendary Nokia 3310 as if it was made in 2026."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon",
+    "GPT-6.1 Terra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26368,
+    "likes": 156,
+    "replies": 39,
+    "reposts": 53,
+    "bookmarks": 65,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2117595173412626432/vid/avc1/720x900/gJnk--Hvjxg_8W3x.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2117595173412626432/img/ecEmg1rayOgqx5IH.jpg",
+     "width": 720,
+     "height": 900,
+     "durationSec": 25
     }
    ],
    "evidence": {
@@ -10670,12 +11137,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 26350,
-    "likes": 119,
+    "views": 26361,
+    "likes": 117,
     "replies": 37,
     "reposts": 2,
-    "bookmarks": 46,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 45,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -10753,56 +11220,54 @@
    }
   },
   {
-   "id": "2117595286109315107",
-   "url": "https://x.com/AIMind_Ai/status/2117595286109315107",
+   "id": "2117682945116774562",
+   "url": "https://x.com/0xRhinoX/status/2117682945116774562",
    "author": {
-    "handle": "AIMind_Ai",
-    "name": "AiMind"
+    "handle": "0xRhinoX",
+    "name": "Rhino"
    },
-   "postedAt": "2026-11-03T12:30:33.000Z",
+   "postedAt": "2026-11-03T18:18:53.000Z",
    "addedAt": "2026-11-05",
    "lang": "en",
    "models": [
-    "argon"
+    "carbon"
    ],
    "rivals": [
-    "claude",
-    "gpt"
+    "claude"
    ],
-   "category": "ui",
+   "category": "physics",
    "title": {
-    "zh": "诺基亚3310重设计对比",
-    "en": "Nokia 3310 redesign comparison"
+    "zh": "果冻DVD屏保对比",
+    "en": "Jelly DVD screensaver comparison"
    },
    "summary": {
-    "zh": "创作者比较了 Claude Opus 5.5、Gemini 4 Argon 和 GPT-6.1 Terra 将诺基亚 3310 重制为 2026 年手机的结果。",
-    "en": "The creator compared Claude Opus 5.5, Gemini 4 Argon and GPT-6.1 Terra recreating a Nokia 3310 as a 2026 phone."
+    "zh": "创作者比较了 Claude Opus 5.5 和 Gemini 4 Carbon 制作果冻材质 DVD 屏保的结果。",
+    "en": "The creator compared Claude Opus 5.5 and Gemini 4 Carbon generating a jelly-based DVD screensaver."
    },
    "prompt": {
     "kind": "brief",
     "source": "post",
-    "sourceUrl": "https://x.com/AIMind_Ai/status/2117595286109315107",
-    "text": "recreate the legendary Nokia 3310 as if it was made in 2026."
+    "sourceUrl": "https://x.com/0xRhinoX/status/2117682945116774562",
+    "text": "the DVD screensaver, but out of jelly."
    },
    "referenceAssets": false,
    "tools": [
-    "Gemini 4 Argon",
-    "GPT-6.1 Terra"
+    "Gemini 4 Carbon"
    ],
    "resources": [],
    "stats": {
-    "views": 26306,
-    "likes": 155,
-    "replies": 39,
-    "reposts": 52,
-    "bookmarks": 66,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "views": 26113,
+    "likes": 431,
+    "replies": 27,
+    "reposts": 18,
+    "bookmarks": 74,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
      "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2117595173412626432/vid/avc1/720x900/gJnk--Hvjxg_8W3x.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2117595173412626432/img/ecEmg1rayOgqx5IH.jpg",
+     "url": "https://video.twimg.com/amplify_video/2117655771341066240/vid/avc1/720x900/ouy8sTfjygfoX1zL.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2117655771341066240/img/Dzyv1kebil0lJyBn.jpg",
      "width": 720,
      "height": 900,
      "durationSec": 25
@@ -10863,66 +11328,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2117682945116774562",
-   "url": "https://x.com/0xRhinoX/status/2117682945116774562",
-   "author": {
-    "handle": "0xRhinoX",
-    "name": "Rhino"
-   },
-   "postedAt": "2026-11-03T18:18:53.000Z",
-   "addedAt": "2026-11-05",
-   "lang": "en",
-   "models": [
-    "carbon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "physics",
-   "title": {
-    "zh": "果冻DVD屏保对比",
-    "en": "Jelly DVD screensaver comparison"
-   },
-   "summary": {
-    "zh": "创作者比较了 Claude Opus 5.5 和 Gemini 4 Carbon 制作果冻材质 DVD 屏保的结果。",
-    "en": "The creator compared Claude Opus 5.5 and Gemini 4 Carbon generating a jelly-based DVD screensaver."
-   },
-   "prompt": {
-    "kind": "brief",
-    "source": "post",
-    "sourceUrl": "https://x.com/0xRhinoX/status/2117682945116774562",
-    "text": "the DVD screensaver, but out of jelly."
-   },
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Carbon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 26050,
-    "likes": 431,
-    "replies": 27,
-    "reposts": 18,
-    "bookmarks": 75,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2117655771341066240/vid/avc1/720x900/ouy8sTfjygfoX1zL.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2117655771341066240/img/Dzyv1kebil0lJyBn.jpg",
-     "width": 720,
-     "height": 900,
-     "durationSec": 25
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -11104,6 +11509,66 @@
    }
   },
   {
+   "id": "2110385278246654052",
+   "url": "https://x.com/MiaAI_lab/status/2110385278246654052",
+   "author": {
+    "handle": "MiaAI_lab",
+    "name": "Mia"
+   },
+   "postedAt": "2026-10-14T15:00:34.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "CSS 3D 虚拟美术馆漫游",
+    "en": "Galerie Nocturne CSS 3D museum walkthrough"
+   },
+   "summary": {
+    "zh": "创作者使用一段详细的文字提示让Opus 5.5用CSS 3D构建一个带生成式画作的虚拟博物馆漫游场景，并与Gemini 4 Argon的结果进行对比。",
+    "en": "Creator used a detailed text prompt to have Opus 5.5 build a CSS 3D virtual museum walkthrough with generative paintings, comparing the result against Gemini 4 Argon."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/MiaAI_lab/status/2110385281073369361",
+    "text": "Build \"Galerie Nocturne\", a walk-through virtual museum room in CSS 3D. A corridor with a polished marble floor (CSS gradients plus reflection), warm walls (#e9e2d6), soft ceiling spotlights casting pools of light, and eight framed paintings hung on the side walls. Each painting is an original generative artwork rendered on canvas and seeded so it is stable: a colour-field piece, a primary-colour grid, a geometric abstraction, a pointillist sunset, a flow field, an op-art piece, an ink landscape and a gold mosaic. Gilded or slim black frames with museum placards (title, fictional artist, year, medium). Navigation: arrow keys/WASD or on-screen buttons move the camera along the corridor with smooth easing; clicking a painting walks up to it and shows it frontally with a detail card; Escape steps back. A small floor-plan minimap shows your position. Typography: a museum-grade sans for placards and a classic serif for the title. On phones, fall back to a swipeable wall of the same framed works."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 25277,
+    "likes": 216,
+    "replies": 20,
+    "reposts": 5,
+    "bookmarks": 68,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110384917833994240/vid/avc1/1280x720/1CEvmC8Mi3AQGynJ.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110384917833994240/img/XnoXoDtMopEAeEdE.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 43
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125683230917484707",
    "url": "https://x.com/devteamdrew/status/2125683230917484707",
    "author": {
@@ -11154,66 +11619,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2110385278246654052",
-   "url": "https://x.com/MiaAI_lab/status/2110385278246654052",
-   "author": {
-    "handle": "MiaAI_lab",
-    "name": "Mia"
-   },
-   "postedAt": "2026-10-14T15:00:34.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "ui",
-   "title": {
-    "zh": "CSS 3D 虚拟美术馆漫游",
-    "en": "Galerie Nocturne CSS 3D museum walkthrough"
-   },
-   "summary": {
-    "zh": "创作者使用一段详细的文字提示让Opus 5.5用CSS 3D构建一个带生成式画作的虚拟博物馆漫游场景，并与Gemini 4 Argon的结果进行对比。",
-    "en": "Creator used a detailed text prompt to have Opus 5.5 build a CSS 3D virtual museum walkthrough with generative paintings, comparing the result against Gemini 4 Argon."
-   },
-   "prompt": {
-    "kind": "full",
-    "source": "author_reply",
-    "sourceUrl": "https://x.com/MiaAI_lab/status/2110385281073369361",
-    "text": "Build \"Galerie Nocturne\", a walk-through virtual museum room in CSS 3D. A corridor with a polished marble floor (CSS gradients plus reflection), warm walls (#e9e2d6), soft ceiling spotlights casting pools of light, and eight framed paintings hung on the side walls. Each painting is an original generative artwork rendered on canvas and seeded so it is stable: a colour-field piece, a primary-colour grid, a geometric abstraction, a pointillist sunset, a flow field, an op-art piece, an ink landscape and a gold mosaic. Gilded or slim black frames with museum placards (title, fictional artist, year, medium). Navigation: arrow keys/WASD or on-screen buttons move the camera along the corridor with smooth easing; clicking a painting walks up to it and shows it frontally with a detail card; Escape steps back. A small floor-plan minimap shows your position. Typography: a museum-grade sans for placards and a classic serif for the title. On phones, fall back to a swipeable wall of the same framed works."
-   },
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Argon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 25243,
-    "likes": 216,
-    "replies": 20,
-    "reposts": 5,
-    "bookmarks": 68,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110384917833994240/vid/avc1/1280x720/1CEvmC8Mi3AQGynJ.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110384917833994240/img/XnoXoDtMopEAeEdE.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 43
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -11422,12 +11827,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 24778,
+    "views": 24793,
     "likes": 114,
     "replies": 24,
     "reposts": 4,
     "bookmarks": 23,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -11442,6 +11847,66 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127146255147213219",
+   "url": "https://x.com/jony_palino/status/2127146255147213219",
+   "author": {
+    "handle": "jony_palino",
+    "name": "Jony Palino"
+   },
+   "postedAt": "2026-11-29T21:02:42.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon",
+    "hydrogen"
+   ],
+   "rivals": [
+    "gpt",
+    "deepseek"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "交互式网页界面对比",
+    "en": "Interactive web UI comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 Gemini 4 Helium (Arena）、Gemini 4 Neon、GPT-6.2 Astra 与 DeepSeek V4.1 Flash，认为 Helium 速度快且接近 Hydrogen。",
+    "en": "Compared Gemini 4 Helium (Arena), Gemini 4 Neon, GPT-6.2 Astra, and DeepSeek V4.1 Flash, describing Helium as fast, clean, and close to Hydrogen."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Arena",
+    "GPT-6.2 Astra",
+    "DeepSeek V4.1 Flash"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24384,
+    "likes": 122,
+    "replies": 14,
+    "reposts": 7,
+    "bookmarks": 18,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127145770453282816/vid/avc1/720x720/QA2g1x8IFaFQNWfv.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127145770453282816/img/NlzQO-4Jzt-tOvto.jpg",
+     "width": 1440,
+     "height": 1440,
+     "durationSec": 16
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -11645,12 +12110,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 23521,
+    "views": 23533,
     "likes": 159,
     "replies": 29,
     "reposts": 10,
     "bookmarks": 44,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -11709,12 +12174,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 23296,
+    "views": 23302,
     "likes": 109,
     "replies": 31,
     "reposts": 8,
     "bookmarks": 48,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -11768,12 +12233,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 23097,
+    "views": 23105,
     "likes": 246,
     "replies": 26,
     "reposts": 7,
     "bookmarks": 79,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -12180,12 +12645,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 22317,
-    "likes": 104,
+    "views": 22342,
+    "likes": 103,
     "replies": 7,
     "reposts": 4,
     "bookmarks": 45,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -12259,6 +12724,60 @@
      "width": 1080,
      "height": 1080,
      "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126969055055888486",
+   "url": "https://x.com/lemomo_ai/status/2126969055055888486",
+   "author": {
+    "handle": "lemomo_ai",
+    "name": "Lemomo"
+   },
+   "postedAt": "2026-11-29T09:18:34.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "五彩列车 3D 动画",
+    "en": "Colorful train 3D animation"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 结合 Blender 制作了“五彩列车”3D 场景，认为效果和镜头表达不错。",
+    "en": "Created a colorful train 3D scene using Gemini 4 Neon and Blender, noting decent results and camera work."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 22009,
+    "likes": 135,
+    "replies": 28,
+    "reposts": 4,
+    "bookmarks": 49,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126968820963401728/vid/avc1/1280x720/_LKPoB-5_CvyvCmf.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126968820963401728/img/-VajtXOuCN2XU_3R.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 24
     }
    ],
    "evidence": {
@@ -12363,12 +12882,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 21426,
-    "likes": 456,
+    "views": 21462,
+    "likes": 457,
     "replies": 4,
     "reposts": 60,
-    "bookmarks": 353,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 352,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -12610,6 +13129,61 @@
    }
   },
   {
+   "id": "2110421012542366141",
+   "url": "https://x.com/higgsfield_ai/status/2110421012542366141",
+   "author": {
+    "handle": "higgsfield_ai",
+    "name": "Higgsfield AI 🧩"
+   },
+   "postedAt": "2026-10-14T17:22:33.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "physics",
+   "title": {
+    "zh": "3D建模物理效果对比",
+    "en": "3D modelling physics comparison"
+   },
+   "summary": {
+    "zh": "这是Gemini 4 Argon与Claude Opus 5.5在Higgsfield平台上进行的3D建模对比评测，测试了物理效果和细节表现。",
+    "en": "A 3D modelling comparison between Gemini 4 Argon and Claude Opus 5.5 testing physics and detail, run on Higgsfield."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20045,
+    "likes": 154,
+    "replies": 8,
+    "reposts": 16,
+    "bookmarks": 29,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110420431207612416/vid/avc1/720x720/0VJydueJxL10vkZm.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110420431207612416/img/RJT21LyqRR1O7iS-.jpg",
+     "width": 720,
+     "height": 720,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126375249201783194",
    "url": "https://x.com/trondw/status/2126375249201783194",
    "author": {
@@ -12665,61 +13239,6 @@
    }
   },
   {
-   "id": "2110421012542366141",
-   "url": "https://x.com/higgsfield_ai/status/2110421012542366141",
-   "author": {
-    "handle": "higgsfield_ai",
-    "name": "Higgsfield AI 🧩"
-   },
-   "postedAt": "2026-10-14T17:22:33.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "physics",
-   "title": {
-    "zh": "3D建模物理效果对比",
-    "en": "3D modelling physics comparison"
-   },
-   "summary": {
-    "zh": "这是Gemini 4 Argon与Claude Opus 5.5在Higgsfield平台上进行的3D建模对比评测，测试了物理效果和细节表现。",
-    "en": "A 3D modelling comparison between Gemini 4 Argon and Claude Opus 5.5 testing physics and detail, run on Higgsfield."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Higgsfield"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 20016,
-    "likes": 154,
-    "replies": 8,
-    "reposts": 16,
-    "bookmarks": 29,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110420431207612416/vid/avc1/720x720/0VJydueJxL10vkZm.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110420431207612416/img/RJT21LyqRR1O7iS-.jpg",
-     "width": 720,
-     "height": 720,
-     "durationSec": 30
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2110416198085345694",
    "url": "https://x.com/higgsfield_ai/status/2110416198085345694",
    "author": {
@@ -12751,12 +13270,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 19912,
+    "views": 19953,
     "likes": 318,
     "replies": 30,
     "reposts": 30,
-    "bookmarks": 91,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 90,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -12806,12 +13325,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 19808,
+    "views": 19857,
     "likes": 189,
     "replies": 17,
     "reposts": 26,
     "bookmarks": 39,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -12826,6 +13345,63 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127096953678840159",
+   "url": "https://x.com/Marlenuii/status/2127096953678840159",
+   "author": {
+    "handle": "Marlenuii",
+    "name": "Marlen"
+   },
+   "postedAt": "2026-11-29T17:46:47.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Blender 瘟疫医生 3D 建模对比",
+    "en": "Plague doctor 3D model in Blender"
+   },
+   "summary": {
+    "zh": "作者用同一瘟疫医生参考图在 Blender 中对比了 Claude Opus 5.6 与 Gemini 4 Neon，认为 Opus 塑形比例与材质更佳，而 Gemini 仅用基础几何体拼接。",
+    "en": "Compared Claude Opus 5.6 and Gemini 4 Neon in Blender using a plague doctor reference. Opus sculpted clay and captured proportions and materials better, while Gemini used basic shapes."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 19778,
+    "likes": 135,
+    "replies": 11,
+    "reposts": 6,
+    "bookmarks": 144,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127096701366284288/vid/avc1/720x770/dhN70y7GAjnYZR40.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127096701366284288/img/2lm2DwXqLfQN1Ejw.jpg",
+     "width": 1080,
+     "height": 1156,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -12941,6 +13517,67 @@
    }
   },
   {
+   "id": "2110121002332295599",
+   "url": "https://x.com/techhalla/status/2110121002332295599",
+   "author": {
+    "handle": "techhalla",
+    "name": "TechHalla"
+   },
+   "postedAt": "2026-10-13T21:30:25.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "达芬奇工作室3D复原：双模型对比",
+    "en": "Da Vinci workshop 3D build: Gemini vs Opus"
+   },
+   "summary": {
+    "zh": "作者用同一条提示分别让Gemini 4 Argon和Opus 5.5制作一个可交互的达芬奇工坊三维网页体验，并比较两者效果，认为Opus 5.5更接近预期。",
+    "en": "The creator gave Gemini 4 Argon and Opus 5.5 the same prompt to build an interactive 3D Leonardo da Vinci workshop experience and compared the results, preferring Opus 5.5's output."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/techhalla/status/2110121005201150011",
+    "text": "I want you to create a fully immersive web experience called \"Leonardo da Vinci's Workshop\".\n\nThe core of the experience should be an antique-style book containing Leonardo's actual designs and sketches. Use four of his most iconic inventions.\n\nWhen the user clicks on one of the designs, the original sketch should come to life as a fully interactive 3D model built with Three.js and WebGL.\n\nThe 3D experience should feel polished, visually impressive, and actually demonstrate how the invention works."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "WebGL"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 19538,
+    "likes": 127,
+    "replies": 26,
+    "reposts": 8,
+    "bookmarks": 77,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110119796457033728/vid/avc1/720x900/N8QNe-V3-9wlBLfI.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110119796457033728/img/gn7uGEhyKPj8auZm.jpg",
+     "width": 720,
+     "height": 900,
+     "durationSec": 101
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124470064422527151",
    "url": "https://x.com/fe_yukichi/status/2124470064422527151",
    "author": {
@@ -13003,67 +13640,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2110121002332295599",
-   "url": "https://x.com/techhalla/status/2110121002332295599",
-   "author": {
-    "handle": "techhalla",
-    "name": "TechHalla"
-   },
-   "postedAt": "2026-10-13T21:30:25.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "达芬奇工作室3D复原：双模型对比",
-    "en": "Da Vinci workshop 3D build: Gemini vs Opus"
-   },
-   "summary": {
-    "zh": "作者用同一条提示分别让Gemini 4 Argon和Opus 5.5制作一个可交互的达芬奇工坊三维网页体验，并比较两者效果，认为Opus 5.5更接近预期。",
-    "en": "The creator gave Gemini 4 Argon and Opus 5.5 the same prompt to build an interactive 3D Leonardo da Vinci workshop experience and compared the results, preferring Opus 5.5's output."
-   },
-   "prompt": {
-    "kind": "full",
-    "source": "author_reply",
-    "sourceUrl": "https://x.com/techhalla/status/2110121005201150011",
-    "text": "I want you to create a fully immersive web experience called \"Leonardo da Vinci's Workshop\".\n\nThe core of the experience should be an antique-style book containing Leonardo's actual designs and sketches. Use four of his most iconic inventions.\n\nWhen the user clicks on one of the designs, the original sketch should come to life as a fully interactive 3D model built with Three.js and WebGL.\n\nThe 3D experience should feel polished, visually impressive, and actually demonstrate how the invention works."
-   },
-   "referenceAssets": false,
-   "tools": [
-    "Three.js",
-    "WebGL"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 19504,
-    "likes": 127,
-    "replies": 26,
-    "reposts": 8,
-    "bookmarks": 77,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110119796457033728/vid/avc1/720x900/N8QNe-V3-9wlBLfI.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110119796457033728/img/gn7uGEhyKPj8auZm.jpg",
-     "width": 720,
-     "height": 900,
-     "durationSec": 101
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -13263,12 +13839,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 19111,
+    "views": 19152,
     "likes": 196,
     "replies": 14,
     "reposts": 17,
     "bookmarks": 62,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -13615,12 +14191,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 18387,
+    "views": 18403,
     "likes": 159,
     "replies": 29,
     "reposts": 8,
     "bookmarks": 33,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -13701,6 +14277,58 @@
    }
   },
   {
+   "id": "2126896729647981004",
+   "url": "https://x.com/steren/status/2126896729647981004",
+   "author": {
+    "handle": "steren",
+    "name": "Steren"
+   },
+   "postedAt": "2026-11-29T04:31:10.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "支持导出 SVG 的网页截图功能",
+    "en": "Browser screenshot feature with SVG export"
+   },
+   "summary": {
+    "zh": "作者利用 Gemini 4 Neon 在 3 小时内为 Ladybird 浏览器分支添加了网页截图导出为 SVG 的功能，并将代码发布到 GitHub。",
+    "en": "Used Gemini 4 Neon to add an SVG/PNG screenshot toggle feature to a fork of Ladybird browser in 3 hours, publishing the generated code on GitHub."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 18370,
+    "likes": 430,
+    "replies": 17,
+    "reposts": 9,
+    "bookmarks": 151,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2126893411164938240/vid/avc1/1280x720/fd9f-CuYNIHWTsxx.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2126893411164938240/img/Dm1tLiby-rGnRpbQ.jpg",
+     "width": 2560,
+     "height": 1440,
+     "durationSec": 63
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116950986661171337",
    "url": "https://x.com/0xRhinoX/status/2116950986661171337",
    "author": {
@@ -13741,12 +14369,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 18172,
+    "views": 18195,
     "likes": 154,
     "replies": 14,
     "reposts": 9,
     "bookmarks": 38,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -13883,6 +14511,65 @@
    }
   },
   {
+   "id": "2114297104084480148",
+   "url": "https://x.com/0xAIlabs/status/2114297104084480148",
+   "author": {
+    "handle": "0xAIlabs",
+    "name": "Lyren_o"
+   },
+   "postedAt": "2026-10-25T10:04:46.000Z",
+   "addedAt": "2026-10-26",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "grok"
+   ],
+   "category": "mechanics",
+   "title": {
+    "zh": "投石机物理效果对比",
+    "en": "Trebuchet physics model comparison"
+   },
+   "summary": {
+    "zh": "创作者用同一个投石机模拟提示词比较四个模型，重点观察配重、投石索、释放时机以及能否击中塔楼。",
+    "en": "The creator compares four models using the same trebuchet simulation prompt, focusing on counterweight, sling, release timing, and whether the tower is hit."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon",
+    "GPT-6 Astra",
+    "Grok 4.7"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17941,
+    "likes": 108,
+    "replies": 32,
+    "reposts": 5,
+    "bookmarks": 29,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2114297087235850240/vid/avc1/720x720/vUFQgHXduL_6dyhM.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2114297087235850240/img/2S1ZChrPewww1eal.jpg",
+     "width": 720,
+     "height": 720,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123720700670398680",
    "url": "https://x.com/chetaslua/status/2123720700670398680",
    "author": {
@@ -13938,65 +14625,6 @@
    }
   },
   {
-   "id": "2114297104084480148",
-   "url": "https://x.com/0xAIlabs/status/2114297104084480148",
-   "author": {
-    "handle": "0xAIlabs",
-    "name": "Lyren_o"
-   },
-   "postedAt": "2026-10-25T10:04:46.000Z",
-   "addedAt": "2026-10-26",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt",
-    "grok"
-   ],
-   "category": "mechanics",
-   "title": {
-    "zh": "投石机物理效果对比",
-    "en": "Trebuchet physics model comparison"
-   },
-   "summary": {
-    "zh": "创作者用同一个投石机模拟提示词比较四个模型，重点观察配重、投石索、释放时机以及能否击中塔楼。",
-    "en": "The creator compares four models using the same trebuchet simulation prompt, focusing on counterweight, sling, release timing, and whether the tower is hit."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Argon",
-    "GPT-6 Astra",
-    "Grok 4.7"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 17929,
-    "likes": 109,
-    "replies": 32,
-    "reposts": 5,
-    "bookmarks": 30,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2114297087235850240/vid/avc1/720x720/vUFQgHXduL_6dyhM.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2114297087235850240/img/2S1ZChrPewww1eal.jpg",
-     "width": 720,
-     "height": 720,
-     "durationSec": 15
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2115399473006334204",
    "url": "https://x.com/kinderlayer/status/2115399473006334204",
    "author": {
@@ -14032,12 +14660,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17829,
+    "views": 17840,
     "likes": 105,
     "replies": 39,
     "reposts": 1,
     "bookmarks": 52,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -14146,12 +14774,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17531,
+    "views": 17534,
     "likes": 183,
     "replies": 43,
     "reposts": 13,
     "bookmarks": 36,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -14206,12 +14834,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17480,
+    "views": 17506,
     "likes": 219,
     "replies": 21,
     "reposts": 22,
-    "bookmarks": 43,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 42,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -14722,12 +15350,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 16103,
+    "views": 16210,
     "likes": 121,
     "replies": 37,
     "reposts": 5,
     "bookmarks": 27,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -14784,12 +15412,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 16079,
+    "views": 16086,
     "likes": 130,
     "replies": 19,
     "reposts": 6,
     "bookmarks": 43,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -14894,12 +15522,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 15664,
+    "views": 15687,
     "likes": 113,
     "replies": 14,
     "reposts": 14,
     "bookmarks": 24,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -14958,12 +15586,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 15505,
+    "views": 15531,
     "likes": 128,
     "replies": 22,
     "reposts": 6,
     "bookmarks": 15,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15020,12 +15648,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 15334,
+    "views": 15372,
     "likes": 318,
     "replies": 24,
     "reposts": 28,
-    "bookmarks": 129,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 130,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15100,59 +15728,6 @@
    }
   },
   {
-   "id": "2112514831362175151",
-   "url": "https://x.com/kinderlayer/status/2112514831362175151",
-   "author": {
-    "handle": "kinderlayer",
-    "name": "Kinder"
-   },
-   "postedAt": "2026-10-20T12:02:39.000Z",
-   "addedAt": "2026-10-21",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "motion",
-   "title": {
-    "zh": "犀牛图像对比：Gemini对比Opus",
-    "en": "Rhino image comparison: Gemini vs Opus"
-   },
-   "summary": {
-    "zh": "该作品对比了Gemini 4 Argon和Claude Opus 5.5根据同一提示词生成的华丽犀牛图像，未经编辑或挑选。",
-    "en": "A comparison between Gemini 4 Argon and Claude Opus 5.5 generating an ornate rhino image from the same prompt, with no edits or cherry-picking."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 14834,
-    "likes": 108,
-    "replies": 27,
-    "reposts": 3,
-    "bookmarks": 39,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2112514710453030912/vid/avc1/720x1280/4cgDWmOuuJksEo9k.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2112514710453030912/img/E13x1-aM_5KEsnH-.jpg",
-     "width": 720,
-     "height": 1280,
-     "durationSec": 15
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2118809236046246316",
    "url": "https://x.com/deweytn/status/2118809236046246316",
    "author": {
@@ -15185,12 +15760,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14817,
-    "likes": 165,
+    "views": 14865,
+    "likes": 166,
     "replies": 5,
     "reposts": 4,
     "bookmarks": 58,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15200,6 +15775,59 @@
      "width": 1280,
      "height": 720,
      "durationSec": 43
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2112514831362175151",
+   "url": "https://x.com/kinderlayer/status/2112514831362175151",
+   "author": {
+    "handle": "kinderlayer",
+    "name": "Kinder"
+   },
+   "postedAt": "2026-10-20T12:02:39.000Z",
+   "addedAt": "2026-10-21",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "犀牛图像对比：Gemini对比Opus",
+    "en": "Rhino image comparison: Gemini vs Opus"
+   },
+   "summary": {
+    "zh": "该作品对比了Gemini 4 Argon和Claude Opus 5.5根据同一提示词生成的华丽犀牛图像，未经编辑或挑选。",
+    "en": "A comparison between Gemini 4 Argon and Claude Opus 5.5 generating an ornate rhino image from the same prompt, with no edits or cherry-picking."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 14852,
+    "likes": 107,
+    "replies": 27,
+    "reposts": 3,
+    "bookmarks": 39,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2112514710453030912/vid/avc1/720x1280/4cgDWmOuuJksEo9k.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2112514710453030912/img/E13x1-aM_5KEsnH-.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -15300,12 +15928,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14605,
+    "views": 14614,
     "likes": 152,
     "replies": 8,
     "reposts": 10,
     "bookmarks": 26,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15356,12 +15984,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14440,
+    "views": 14448,
     "likes": 176,
     "replies": 13,
     "reposts": 4,
-    "bookmarks": 28,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 27,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15412,12 +16040,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14298,
+    "views": 14303,
     "likes": 130,
     "replies": 27,
     "reposts": 4,
     "bookmarks": 46,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15527,12 +16155,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 14114,
+    "views": 14117,
     "likes": 114,
     "replies": 14,
     "reposts": 3,
     "bookmarks": 33,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15587,12 +16215,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14004,
-    "likes": 124,
+    "views": 14018,
+    "likes": 123,
     "replies": 11,
     "reposts": 10,
     "bookmarks": 40,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15643,12 +16271,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 13824,
+    "views": 13834,
     "likes": 120,
     "replies": 14,
     "reposts": 7,
     "bookmarks": 45,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -15991,12 +16619,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 12521,
-    "likes": 134,
+    "views": 12557,
+    "likes": 135,
     "replies": 32,
     "reposts": 3,
     "bookmarks": 16,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16103,12 +16731,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 12350,
+    "views": 12358,
     "likes": 125,
     "replies": 8,
     "reposts": 3,
     "bookmarks": 44,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16164,7 +16792,7 @@
     "replies": 15,
     "reposts": 2,
     "bookmarks": 8,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16276,7 +16904,7 @@
     "replies": 4,
     "reposts": 0,
     "bookmarks": 26,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16332,11 +16960,11 @@
    "resources": [],
    "stats": {
     "views": 11739,
-    "likes": 114,
+    "likes": 113,
     "replies": 9,
     "reposts": 10,
     "bookmarks": 40,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16390,12 +17018,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 11665,
+    "views": 11669,
     "likes": 141,
     "replies": 14,
     "reposts": 6,
     "bookmarks": 40,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16410,6 +17038,58 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127145676379500950",
+   "url": "https://x.com/chetaslua/status/2127145676379500950",
+   "author": {
+    "handle": "chetaslua",
+    "name": "Chetaslua"
+   },
+   "postedAt": "2026-11-29T21:00:24.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "ASCII 字符版我的世界",
+    "en": "Minecraft rendered in ASCII"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 和 /swarm 指令制作了 ASCII 字符风格的《我的世界》，并引用了自己此前发布的盲评打分循环提示词技巧。",
+    "en": "An ASCII version of Minecraft created with Gemini 4 Neon using /swarm, referencing a quoted post's prompt tip on iterative blind-critic scoring."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11503,
+    "likes": 191,
+    "replies": 14,
+    "reposts": 5,
+    "bookmarks": 42,
+    "checkedAt": "2026-12-01T01:27:01.844Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127145498771689472/vid/avc1/1354x720/hJcZ3WgJzlkTrfXI.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127145498771689472/img/otXeNRdoNyEr8wWN.jpg",
+     "width": 3024,
+     "height": 1606,
+     "durationSec": 80
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -16449,12 +17129,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 11203,
+    "views": 11213,
     "likes": 102,
     "replies": 41,
     "reposts": 4,
-    "bookmarks": 62,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 61,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16561,12 +17241,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10906,
+    "views": 10920,
     "likes": 102,
     "replies": 14,
     "reposts": 4,
     "bookmarks": 11,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16784,12 +17464,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10401,
+    "views": 10406,
     "likes": 121,
     "replies": 19,
     "reposts": 9,
     "bookmarks": 49,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16841,12 +17521,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10304,
+    "views": 10308,
     "likes": 105,
     "replies": 7,
     "reposts": 6,
     "bookmarks": 33,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -16897,12 +17577,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10192,
+    "views": 10198,
     "likes": 111,
     "replies": 22,
     "reposts": 7,
     "bookmarks": 41,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -17078,12 +17758,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9869,
+    "views": 9887,
     "likes": 126,
     "replies": 26,
     "reposts": 4,
     "bookmarks": 18,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -17138,12 +17818,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9844,
+    "views": 9857,
     "likes": 112,
     "replies": 23,
     "reposts": 12,
-    "bookmarks": 54,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 53,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -17366,12 +18046,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9444,
+    "views": 9448,
     "likes": 128,
     "replies": 37,
     "reposts": 2,
     "bookmarks": 18,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -17498,18 +18178,79 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9093,
+    "views": 9124,
     "likes": 135,
-    "replies": 31,
+    "replies": 30,
     "reposts": 11,
-    "bookmarks": 41,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "bookmarks": 42,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
      "type": "video",
      "url": "https://video.twimg.com/amplify_video/2111428656052477952/vid/avc1/720x910/q1F1fjHEtYVoG5sm.mp4?tag=29",
      "poster": "https://pbs.twimg.com/amplify_video_thumb/2111428656052477952/img/DCz9xlj1bZa0pN_Z.jpg",
+     "width": 720,
+     "height": 910,
+     "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2111965632338292943",
+   "url": "https://x.com/vib3coded/status/2111965632338292943",
+   "author": {
+    "handle": "vib3coded",
+    "name": "Vib3Coded"
+   },
+   "postedAt": "2026-10-18T23:40:19.000Z",
+   "addedAt": "2026-10-20",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "低多边形日式车站立体场景对比",
+    "en": "Low-poly Japanese railway station diorama"
+   },
+   "summary": {
+    "zh": "作者用同一段Three.js提示词分别让Claude Opus 5.5和Gemini 4 Argon生成带昼夜循环的日式低多边形车站场景，并对比了视觉效果与API成本。",
+    "en": "A comparison of 3D low-poly Japanese railway station dioramas with day/night cycles generated from the same Three.js prompt by Claude Opus 5.5 and Gemini 4 Argon, contrasting visual quality against API cost."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/vib3coded/status/2111965978770669760",
+    "text": "Build a single self-contained HTML file: an interactive low-poly 3D diorama of a rural Japanese railway station in spring, using Three.js (ES modules from a CDN). No external models or images — generate all geometry from primitives in code and paint textures (grass, signs) on <canvas>.\n\nStyle: a floating diorama block (grass top, layered earth and stone sides) on a soft pastel sky gradient. MeshToonMaterial with a 3-step gradient map, dark ink outlines (OutlineEffect), soft directional shadows, bright saturated palette.\n\nScene:\n- A single railway track across the block, running into green tunnel hills with concrete portals at both ends.\n- Concrete platform with a yellow tactile strip, a shelter with a corrugated roof, benches, a hanging clock, a small station building with a teal gable roof and a \"春風駅\" sign, a station name board (はるかぜ / Harukaze, with neighbouring stations), vending machines, bins, lamps, fence.\n- A road crossing the track with a level crossing: striped poles, crossbuck, red flashing lamps, barrier arms; road markings and \"止まれ\".\n- Utility poles with sagging wires, overhead catenary, small village houses, a vegetable patch, bushes, and cherry trees with puffy pink blob crowns and fallen petals painted on the grass.\n\nAnimation:\n- A two-car commuter train (white with a pink stripe, pantograph) comes out of one tunnel, stops at the platform, then departs into the other; clipping planes hide it inside the tunnels. Loop every ~32 s.\n- Crossing lamps blink alternately and the arms lower before the train passes, then rise.\n- ~460 instanced sakura petals drifting in the wind.\n- Slow auto-orbit camera; OrbitControls for drag and zoom.\n\nUI (English): bottom-left title \"春風駅 / Harukaze Station\" with a small caption; bottom-right glass toolbar with Day / Night, Orbit on/off, and Train (call the next train). Night mode: dark sky with stars, lit windows, lamp point lights with additive glow sprites, glowing crossing lamps and train headlights.\n\nTechnical: merge static meshes by material into a few dozen draw calls; use a seeded random so the scene is identical on every load; responsive down to phone width; respect prefers-reduced-motion."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9050,
+    "likes": 125,
+    "replies": 31,
+    "reposts": 10,
+    "bookmarks": 39,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2111965538771419136/vid/avc1/720x910/LyUj-lL2-ojt4BWF.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111965538771419136/img/oiQ_idPNUC9VeYDF.jpg",
      "width": 720,
      "height": 910,
      "durationSec": 18
@@ -17555,12 +18296,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9037,
+    "views": 9042,
     "likes": 137,
     "replies": 19,
     "reposts": 7,
     "bookmarks": 39,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -17633,67 +18374,6 @@
    }
   },
   {
-   "id": "2111965632338292943",
-   "url": "https://x.com/vib3coded/status/2111965632338292943",
-   "author": {
-    "handle": "vib3coded",
-    "name": "Vib3Coded"
-   },
-   "postedAt": "2026-10-18T23:40:19.000Z",
-   "addedAt": "2026-10-20",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "低多边形日式车站立体场景对比",
-    "en": "Low-poly Japanese railway station diorama"
-   },
-   "summary": {
-    "zh": "作者用同一段Three.js提示词分别让Claude Opus 5.5和Gemini 4 Argon生成带昼夜循环的日式低多边形车站场景，并对比了视觉效果与API成本。",
-    "en": "A comparison of 3D low-poly Japanese railway station dioramas with day/night cycles generated from the same Three.js prompt by Claude Opus 5.5 and Gemini 4 Argon, contrasting visual quality against API cost."
-   },
-   "prompt": {
-    "kind": "full",
-    "source": "author_reply",
-    "sourceUrl": "https://x.com/vib3coded/status/2111965978770669760",
-    "text": "Build a single self-contained HTML file: an interactive low-poly 3D diorama of a rural Japanese railway station in spring, using Three.js (ES modules from a CDN). No external models or images — generate all geometry from primitives in code and paint textures (grass, signs) on <canvas>.\n\nStyle: a floating diorama block (grass top, layered earth and stone sides) on a soft pastel sky gradient. MeshToonMaterial with a 3-step gradient map, dark ink outlines (OutlineEffect), soft directional shadows, bright saturated palette.\n\nScene:\n- A single railway track across the block, running into green tunnel hills with concrete portals at both ends.\n- Concrete platform with a yellow tactile strip, a shelter with a corrugated roof, benches, a hanging clock, a small station building with a teal gable roof and a \"春風駅\" sign, a station name board (はるかぜ / Harukaze, with neighbouring stations), vending machines, bins, lamps, fence.\n- A road crossing the track with a level crossing: striped poles, crossbuck, red flashing lamps, barrier arms; road markings and \"止まれ\".\n- Utility poles with sagging wires, overhead catenary, small village houses, a vegetable patch, bushes, and cherry trees with puffy pink blob crowns and fallen petals painted on the grass.\n\nAnimation:\n- A two-car commuter train (white with a pink stripe, pantograph) comes out of one tunnel, stops at the platform, then departs into the other; clipping planes hide it inside the tunnels. Loop every ~32 s.\n- Crossing lamps blink alternately and the arms lower before the train passes, then rise.\n- ~460 instanced sakura petals drifting in the wind.\n- Slow auto-orbit camera; OrbitControls for drag and zoom.\n\nUI (English): bottom-left title \"春風駅 / Harukaze Station\" with a small caption; bottom-right glass toolbar with Day / Night, Orbit on/off, and Train (call the next train). Night mode: dark sky with stars, lit windows, lamp point lights with additive glow sprites, glowing crossing lamps and train headlights.\n\nTechnical: merge static meshes by material into a few dozen draw calls; use a seeded random so the scene is identical on every load; responsive down to phone width; respect prefers-reduced-motion."
-   },
-   "referenceAssets": false,
-   "tools": [
-    "Three.js",
-    "Gemini 4 Argon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 8957,
-    "likes": 125,
-    "replies": 31,
-    "reposts": 9,
-    "bookmarks": 38,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2111965538771419136/vid/avc1/720x910/LyUj-lL2-ojt4BWF.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111965538771419136/img/oiQ_idPNUC9VeYDF.jpg",
-     "width": 720,
-     "height": 910,
-     "durationSec": 18
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2121909995533205543",
    "url": "https://x.com/chetaslua/status/2121909995533205543",
    "author": {
@@ -17762,6 +18442,63 @@
    }
   },
   {
+   "id": "2110525248257089589",
+   "url": "https://x.com/xikhar/status/2110525248257089589",
+   "author": {
+    "handle": "xikhar",
+    "name": "Shikhar"
+   },
+   "postedAt": "2026-10-15T00:16:45.000Z",
+   "addedAt": "2026-10-16",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Gemini与Opus的3D渲染对比",
+    "en": "3D render comparison Gemini vs Opus"
+   },
+   "summary": {
+    "zh": "创作者用同一个提示词分别在Gemini 4 Argon和Claude Opus 5.5上生成3D渲染图进行对比，认为Opus 5.5在设计审美上更出色。",
+    "en": "A 3D render comparison between Gemini 4 Argon and Claude Opus 5.5 using the same prompt, with the creator noting Opus 5.5 shows better taste in design."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon",
+    "Astra",
+    "Codex"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8577,
+    "likes": 178,
+    "replies": 19,
+    "reposts": 3,
+    "bookmarks": 42,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110525186193883136/vid/avc1/1280x720/V0p7QnfnTfR3qWm9.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110525186193883136/img/Axl_xVDcX38awL9n.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 10
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124678987725336848",
    "url": "https://x.com/DanielleFong/status/2124678987725336848",
    "author": {
@@ -17816,63 +18553,6 @@
    }
   },
   {
-   "id": "2110525248257089589",
-   "url": "https://x.com/xikhar/status/2110525248257089589",
-   "author": {
-    "handle": "xikhar",
-    "name": "Shikhar"
-   },
-   "postedAt": "2026-10-15T00:16:45.000Z",
-   "addedAt": "2026-10-16",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "Gemini与Opus的3D渲染对比",
-    "en": "3D render comparison Gemini vs Opus"
-   },
-   "summary": {
-    "zh": "创作者用同一个提示词分别在Gemini 4 Argon和Claude Opus 5.5上生成3D渲染图进行对比，认为Opus 5.5在设计审美上更出色。",
-    "en": "A 3D render comparison between Gemini 4 Argon and Claude Opus 5.5 using the same prompt, with the creator noting Opus 5.5 shows better taste in design."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Argon",
-    "Astra",
-    "Codex"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 8522,
-    "likes": 178,
-    "replies": 19,
-    "reposts": 3,
-    "bookmarks": 43,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110525186193883136/vid/avc1/1280x720/V0p7QnfnTfR3qWm9.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110525186193883136/img/Axl_xVDcX38awL9n.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 10
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2124028084022353961",
    "url": "https://x.com/antiAIvo/status/2124028084022353961",
    "author": {
@@ -17921,6 +18601,70 @@
    "evidence": {
     "via": "daily",
     "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2111888587360792982",
+   "url": "https://x.com/vib3coded/status/2111888587360792982",
+   "author": {
+    "handle": "vib3coded",
+    "name": "Vib3Coded"
+   },
+   "postedAt": "2026-10-18T18:34:10.000Z",
+   "addedAt": "2026-10-19",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "海洋泻湖浏览器场景多模型对比",
+    "en": "Marine lagoon browser scene, model comparison"
+   },
+   "summary": {
+    "zh": "创作者用同一份详细提示词让Claude Opus 5.5、GPT-6.1 Sol、Gemini 4 Argon和GPT-6 Astra分别制作一个基于Three.js的海洋礁湖场景（含鲨鱼、鲸鱼、鳐鱼），并比较了各模型的视觉效果和API成本。",
+    "en": "The creator gave the same detailed prompt to Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon and GPT-6 Astra to build a Three.js browser scene of a marine lagoon with sharks, whales and rays, comparing visuals and API cost across models."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/vib3coded/status/2111889560237961423",
+    "text": "Build a single self-contained HTML file (inline CSS and JS; the only external script is Three.js r128 from https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js) called \"Reef Lagoon\": an interactive top-down view of a sunlit Maldives-style lagoon where the user throws sea creatures into the water and watches them swim. Output the complete file, no placeholders, no omitted sections.\n\nCAMERA AND LAYOUT\n- Perspective camera straight overhead (height ~26 world units, up vector (0,0,-1)). Fit the vertical FOV so the visible water is about ±8.4 units in the short screen direction; the long direction scales with the aspect ratio. Recompute on resize.\n- The whole screen is water. One world unit is roughly 1 m at toy scale: dolphin ~2.4, white shark ~3.3, hammerhead ~3.1, orca ~4.5, humpback ~6, turtle ~1.35 shell length, manta ~1.6 length / 3.2 wingspan.\n\nWATER SIMULATION\n- GPU ripple height field (ping-pong float/half-float render targets, about 440 texels on the long side, stepped at 90 Hz). Update: average of 4 neighbours, velocity += (avg − h)*1.8, velocity *= 0.9935, h += velocity, h *= 0.9993. Absorbing \"sponge\" edges, so waves leaving the screen don't reflect.\n- Drops are queued (x, z, radius, amplitude, foam) and applied with a smooth cosine bump; a second channel stores foam that diffuses and fades.\n\nRENDERING (draw order per frame)\n1. A tileable animated caustics texture (512², mipmapped).\n2. A shadow pass: creature geometry projected along the sun onto the floor, rendered from the main camera into a half-res target with MAX blending.\n3. The underwater scene into an off-screen target. Its alpha stores depth*0.22, which later scales refraction and blur.\n- Floor: a large heightfield mesh. Depth goes from ~1.35 near the bottom of the screen to ~4.3 at the top, with gentle undulation.\n- Coral heads come from noise masks: raised 1–1.4 units, warm ochre/purple/yellow colours with knobbly and brain-coral detail, plus a rubble ring around them.\n- Pale sand with soft irregular ripple shading.\n- Lighting: ambient + sun × (base + caustics focused by the Laplacian of the ripple field) × shadow × drifting cloud shadows (large slow noise).\n- Water absorption along the light path plus the view path, e.g. T = exp(−(0.30, 0.058, 0.04)·path), plus depth-based turquoise→blue scatter.\n4. A full-screen water-surface pass. Each pixel is ray-cast through the inverse view-projection to the plane y=0.\n- Surface normal from the ripple field + scrolling wind-ripple gradient noise + a gentle swell.\n- Refraction: offset sampling of the underwater target, with chromatic split and depth blur.\n- Fresnel sky reflection with clouds, sun glints, foam, splash craters (a short-lived analytic bowl around each impact; brighten it, never let it go dark), and an optional whirlpool funnel with spiral foam arms.\n- Mild tone curve.\n5. An overlay pass, depth-tested, drawn after the surface: creatures above water, water droplets (point sprites, gravity 20), soft mist sprites, rain streaks, expanding ring quads, and a drop-target marker.\n\nCREATURES (procedural geometry, no external models)\n- Local frame: nose at +x (x=0.5), tail toward −x, up +y, body length 1.\n- Body: lofted elliptical cross-sections along x. Half-width W(u), half-height H(u) and centre offset C(u) are Catmull-Rom curves through control points, where u runs 0 at the nose to 1 at the tail. Flatten the belly, cap the ends, compute normals from the grid.\n- Fins: thin double-sided sheets made as bilinear patches between a root chord and a tip chord, with bowed leading and trailing edges.\n- Species:\n1. Great white shark: slate-grey back with a ragged countershading line to a white belly, gill slits, tall triangular dorsal fin, big swept pectorals with dark tips underneath, crescent tail with a longer upper lobe.\n2. Great hammerhead: flat wide cephalofoil with eyes at its tips, bronze-grey colour, tall sickle dorsal fin.\n3. Humpback whale: near-black back, mottled white belly with throat pleats, knobs on the head, very long scalloped white pectorals, small dorsal hump, serrated flukes.\n4. Orca: black, with the white eye patch, white chin, belly and flank lobe, grey saddle behind a towering dorsal fin, paddle-shaped pectorals.\n5. Bottlenose dolphin: beak and melon forehead, dark cape over grey flanks and a pale belly, curved dorsal fin.\n6. Green sea turtle: domed shell with scute pattern and amber streaks, pale belly plate, scaly head, long front flippers and small rear flippers.\n7. Manta ray: diamond-shaped swept-back wings, curled horn-like fins at the mouth, whip tail, black top with white shoulder chevrons, white spotted belly.\n- Draw each species as one InstancedBufferGeometry. Per-instance data: position, orientation quaternion, (swim phase, wave amplitude, turn, fin phase), (scale, alpha, body arch, fin amplitude), (seed, water-class flag, wetness, flipper angle offset).\n- Vertex shader:\n- Swimming body wave: side to side for sharks, up and down for whales, orca and dolphins, none for turtle and manta.\n- Amplitude envelope grows toward the tail, plus turn curvature and arch.\n- Rotate each cross-section to stay perpendicular to the bent spine.\n- Rotate flippers on hinges about the body axis.\n- Manta wing beat travels outward with amplitude ∝ |z|^1.45.\n- Sample the GPU water height at the vertex for the waterline.\n- Render each species in three passes: under water (discard fragments above the local water height, tint by water), above water (discard below), shadow (project to the floor). Also render card thumbnails with the same materials.\n- Fade with an ordered (Bayer) dither. Lighting: sky/ground ambient, sun diffuse with caustics under water, glossy specular that increases when wet, rim light, eyes as dark spheres in the shader.\n\nBEHAVIOUR\n- Swimming: wander steering inside the screen (stay above the bottom dock UI), separation between creatures, preferred depth with floor clearance, pitch toward the target depth, roll into turns, currents from the whirlpool.\n- Whales, orcas and dolphins periodically surface to breathe and spout: droplet column plus soft mist sprites plus a blow sound. Humpback spout is bushy, orca tall, dolphin a small puff. The humpback dives fluke-up.\n- Sharks often cruise with the dorsal fin cutting the surface and leaving a V-wake of small drops.\n- Turtles surface to breathe; mantas glide with wing beats.\n- Dolphins porpoise-leap often; orca, humpback, shark and manta occasionally breach. A breach means rising fast, launching out of the water with an exit splash, then re-entering in the species style below.\n- Tapping the water makes ripples. Sharks, dolphins and orcas come to look at the spot; turtles and mantas flee.\n\nENTERING THE WATER: EACH SPECIES DIFFERENT (the core feature)\n- Tapping a creature card throws the creature from the card's screen position (projected onto the water plane, y=0.6) along a ballistic arc to a random free spot.\n- Per-species gravity (whale 6.2, orca 7.5, dolphin 11, others 10) and flight time (whale 1.8 s, orca 1.5, hammerhead 1.3, manta 1.35, shark 1.2, dolphin 1.15, turtle 1.0). Start velocity: vy = (−y0 + ½gT²)/T.\n- In the air, orientation is scripted against flight progress τ ∈ [0,1], relative to the trajectory pitch, and blended in from the start orientation over the first 22%:\n- Shark: noses steeply down for a knife entry; tail thrashes.\n- Hammerhead: corkscrews, two full rolls.\n- Humpback: rolls onto its back (≈2.75 rad) and levels out, pectorals raised, body arched: a backflop.\n- Orca: rolls onto its side (≈1.5 rad) and levels out.\n- Dolphin: follows the arc for a clean head-first dive.\n- Turtle: wobbles with flippers flapping into a belly-flop.\n- Manta: forward somersault (−2π) into a flat wing slap, wings beating.\n- Each entry has its own splash: a crater drop plus several drops along the body line for long animals, expanding rings, a droplet crown with species-specific counts and speeds, mist, bubbles, and sound.\n- Dolphin: tiny \"rip\" splash.\n- Sharks: tall crown; hammerhead adds spiral droplets.\n- Humpback: huge white curtain (~500 droplets), mist and a low boom.\n- Orca: big side splash.\n- Turtle: low flat plop.\n- Manta: wide low sheet of spray and a sharp slap.\n- After entry the creature decelerates under water with a bubble trail, slerps back to its swimming orientation over 1.6–3.2 s (the whale rolls back over from its back), then swims.\n- Dragging a card holds the creature above the water under the pointer (with a target ring on the water) and drops it on release with its own entry style.\n- The user can grab any creature from the water (pick by distance to its projected body axis), carry it, and throw it back.\n\nUI (English)\n- Frosted-glass dock at the bottom: 7 creature cards with thumbnails rendered from the real models and a short description each (\"Knifes straight in\", \"Corkscrew dive\", \"Backflop breach\", \"Lands on its side\", \"Clean arc dive\", \"Belly plop\", \"Wing slap\"). On phones show short names.\n- Tool buttons: Rain (streaks, ring ripples, dimmer sun), Whirlpool (draggable vortex that carries creatures), Calm, Clear (all creatures swim off and fade), Sound (synthesized Web Audio: splashes, plops, blows, slaps, booms, occasional humpback song, dolphin whistles, orca calls, ambient water), Hide UI.\n- Top-left name plate \"Reef Lagoon\" with a live creature count; toasts and a hint line.\n- Keyboard: 1–7 throw creatures, R W C M H.\n\nQUALITY AND ROBUSTNESS\n- Works on desktop and mobile (touch, pointer events, no horizontal overflow) and in both WebGL2 and WebGL1.\n- Adaptive pixel ratio when frames are slow.\n- Caps: 24 creatures total, max 3 humpbacks.\n- Start with two dolphins, a turtle, a shark and a manta already swimming; a humpback breaches 1 s after load.\n- Show a toast for runtime errors and lost WebGL contexts."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "GPT-6.1 Sol",
+    "Gemini 4 Argon",
+    "GPT-6 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8464,
+    "likes": 137,
+    "replies": 24,
+    "reposts": 18,
+    "bookmarks": 43,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2111888414630940673/vid/avc1/1136x720/rnvyHBhCH8a0BS_o.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111888414630940673/img/bYsC1uWWBuFNH09f.jpg",
+     "width": 1136,
+     "height": 720,
+     "durationSec": 16
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -17983,70 +18727,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2111888587360792982",
-   "url": "https://x.com/vib3coded/status/2111888587360792982",
-   "author": {
-    "handle": "vib3coded",
-    "name": "Vib3Coded"
-   },
-   "postedAt": "2026-10-18T18:34:10.000Z",
-   "addedAt": "2026-10-19",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "海洋泻湖浏览器场景多模型对比",
-    "en": "Marine lagoon browser scene, model comparison"
-   },
-   "summary": {
-    "zh": "创作者用同一份详细提示词让Claude Opus 5.5、GPT-6.1 Sol、Gemini 4 Argon和GPT-6 Astra分别制作一个基于Three.js的海洋礁湖场景（含鲨鱼、鲸鱼、鳐鱼），并比较了各模型的视觉效果和API成本。",
-    "en": "The creator gave the same detailed prompt to Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon and GPT-6 Astra to build a Three.js browser scene of a marine lagoon with sharks, whales and rays, comparing visuals and API cost across models."
-   },
-   "prompt": {
-    "kind": "full",
-    "source": "author_reply",
-    "sourceUrl": "https://x.com/vib3coded/status/2111889560237961423",
-    "text": "Build a single self-contained HTML file (inline CSS and JS; the only external script is Three.js r128 from https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js) called \"Reef Lagoon\": an interactive top-down view of a sunlit Maldives-style lagoon where the user throws sea creatures into the water and watches them swim. Output the complete file, no placeholders, no omitted sections.\n\nCAMERA AND LAYOUT\n- Perspective camera straight overhead (height ~26 world units, up vector (0,0,-1)). Fit the vertical FOV so the visible water is about ±8.4 units in the short screen direction; the long direction scales with the aspect ratio. Recompute on resize.\n- The whole screen is water. One world unit is roughly 1 m at toy scale: dolphin ~2.4, white shark ~3.3, hammerhead ~3.1, orca ~4.5, humpback ~6, turtle ~1.35 shell length, manta ~1.6 length / 3.2 wingspan.\n\nWATER SIMULATION\n- GPU ripple height field (ping-pong float/half-float render targets, about 440 texels on the long side, stepped at 90 Hz). Update: average of 4 neighbours, velocity += (avg − h)*1.8, velocity *= 0.9935, h += velocity, h *= 0.9993. Absorbing \"sponge\" edges, so waves leaving the screen don't reflect.\n- Drops are queued (x, z, radius, amplitude, foam) and applied with a smooth cosine bump; a second channel stores foam that diffuses and fades.\n\nRENDERING (draw order per frame)\n1. A tileable animated caustics texture (512², mipmapped).\n2. A shadow pass: creature geometry projected along the sun onto the floor, rendered from the main camera into a half-res target with MAX blending.\n3. The underwater scene into an off-screen target. Its alpha stores depth*0.22, which later scales refraction and blur.\n- Floor: a large heightfield mesh. Depth goes from ~1.35 near the bottom of the screen to ~4.3 at the top, with gentle undulation.\n- Coral heads come from noise masks: raised 1–1.4 units, warm ochre/purple/yellow colours with knobbly and brain-coral detail, plus a rubble ring around them.\n- Pale sand with soft irregular ripple shading.\n- Lighting: ambient + sun × (base + caustics focused by the Laplacian of the ripple field) × shadow × drifting cloud shadows (large slow noise).\n- Water absorption along the light path plus the view path, e.g. T = exp(−(0.30, 0.058, 0.04)·path), plus depth-based turquoise→blue scatter.\n4. A full-screen water-surface pass. Each pixel is ray-cast through the inverse view-projection to the plane y=0.\n- Surface normal from the ripple field + scrolling wind-ripple gradient noise + a gentle swell.\n- Refraction: offset sampling of the underwater target, with chromatic split and depth blur.\n- Fresnel sky reflection with clouds, sun glints, foam, splash craters (a short-lived analytic bowl around each impact; brighten it, never let it go dark), and an optional whirlpool funnel with spiral foam arms.\n- Mild tone curve.\n5. An overlay pass, depth-tested, drawn after the surface: creatures above water, water droplets (point sprites, gravity 20), soft mist sprites, rain streaks, expanding ring quads, and a drop-target marker.\n\nCREATURES (procedural geometry, no external models)\n- Local frame: nose at +x (x=0.5), tail toward −x, up +y, body length 1.\n- Body: lofted elliptical cross-sections along x. Half-width W(u), half-height H(u) and centre offset C(u) are Catmull-Rom curves through control points, where u runs 0 at the nose to 1 at the tail. Flatten the belly, cap the ends, compute normals from the grid.\n- Fins: thin double-sided sheets made as bilinear patches between a root chord and a tip chord, with bowed leading and trailing edges.\n- Species:\n1. Great white shark: slate-grey back with a ragged countershading line to a white belly, gill slits, tall triangular dorsal fin, big swept pectorals with dark tips underneath, crescent tail with a longer upper lobe.\n2. Great hammerhead: flat wide cephalofoil with eyes at its tips, bronze-grey colour, tall sickle dorsal fin.\n3. Humpback whale: near-black back, mottled white belly with throat pleats, knobs on the head, very long scalloped white pectorals, small dorsal hump, serrated flukes.\n4. Orca: black, with the white eye patch, white chin, belly and flank lobe, grey saddle behind a towering dorsal fin, paddle-shaped pectorals.\n5. Bottlenose dolphin: beak and melon forehead, dark cape over grey flanks and a pale belly, curved dorsal fin.\n6. Green sea turtle: domed shell with scute pattern and amber streaks, pale belly plate, scaly head, long front flippers and small rear flippers.\n7. Manta ray: diamond-shaped swept-back wings, curled horn-like fins at the mouth, whip tail, black top with white shoulder chevrons, white spotted belly.\n- Draw each species as one InstancedBufferGeometry. Per-instance data: position, orientation quaternion, (swim phase, wave amplitude, turn, fin phase), (scale, alpha, body arch, fin amplitude), (seed, water-class flag, wetness, flipper angle offset).\n- Vertex shader:\n- Swimming body wave: side to side for sharks, up and down for whales, orca and dolphins, none for turtle and manta.\n- Amplitude envelope grows toward the tail, plus turn curvature and arch.\n- Rotate each cross-section to stay perpendicular to the bent spine.\n- Rotate flippers on hinges about the body axis.\n- Manta wing beat travels outward with amplitude ∝ |z|^1.45.\n- Sample the GPU water height at the vertex for the waterline.\n- Render each species in three passes: under water (discard fragments above the local water height, tint by water), above water (discard below), shadow (project to the floor). Also render card thumbnails with the same materials.\n- Fade with an ordered (Bayer) dither. Lighting: sky/ground ambient, sun diffuse with caustics under water, glossy specular that increases when wet, rim light, eyes as dark spheres in the shader.\n\nBEHAVIOUR\n- Swimming: wander steering inside the screen (stay above the bottom dock UI), separation between creatures, preferred depth with floor clearance, pitch toward the target depth, roll into turns, currents from the whirlpool.\n- Whales, orcas and dolphins periodically surface to breathe and spout: droplet column plus soft mist sprites plus a blow sound. Humpback spout is bushy, orca tall, dolphin a small puff. The humpback dives fluke-up.\n- Sharks often cruise with the dorsal fin cutting the surface and leaving a V-wake of small drops.\n- Turtles surface to breathe; mantas glide with wing beats.\n- Dolphins porpoise-leap often; orca, humpback, shark and manta occasionally breach. A breach means rising fast, launching out of the water with an exit splash, then re-entering in the species style below.\n- Tapping the water makes ripples. Sharks, dolphins and orcas come to look at the spot; turtles and mantas flee.\n\nENTERING THE WATER: EACH SPECIES DIFFERENT (the core feature)\n- Tapping a creature card throws the creature from the card's screen position (projected onto the water plane, y=0.6) along a ballistic arc to a random free spot.\n- Per-species gravity (whale 6.2, orca 7.5, dolphin 11, others 10) and flight time (whale 1.8 s, orca 1.5, hammerhead 1.3, manta 1.35, shark 1.2, dolphin 1.15, turtle 1.0). Start velocity: vy = (−y0 + ½gT²)/T.\n- In the air, orientation is scripted against flight progress τ ∈ [0,1], relative to the trajectory pitch, and blended in from the start orientation over the first 22%:\n- Shark: noses steeply down for a knife entry; tail thrashes.\n- Hammerhead: corkscrews, two full rolls.\n- Humpback: rolls onto its back (≈2.75 rad) and levels out, pectorals raised, body arched: a backflop.\n- Orca: rolls onto its side (≈1.5 rad) and levels out.\n- Dolphin: follows the arc for a clean head-first dive.\n- Turtle: wobbles with flippers flapping into a belly-flop.\n- Manta: forward somersault (−2π) into a flat wing slap, wings beating.\n- Each entry has its own splash: a crater drop plus several drops along the body line for long animals, expanding rings, a droplet crown with species-specific counts and speeds, mist, bubbles, and sound.\n- Dolphin: tiny \"rip\" splash.\n- Sharks: tall crown; hammerhead adds spiral droplets.\n- Humpback: huge white curtain (~500 droplets), mist and a low boom.\n- Orca: big side splash.\n- Turtle: low flat plop.\n- Manta: wide low sheet of spray and a sharp slap.\n- After entry the creature decelerates under water with a bubble trail, slerps back to its swimming orientation over 1.6–3.2 s (the whale rolls back over from its back), then swims.\n- Dragging a card holds the creature above the water under the pointer (with a target ring on the water) and drops it on release with its own entry style.\n- The user can grab any creature from the water (pick by distance to its projected body axis), carry it, and throw it back.\n\nUI (English)\n- Frosted-glass dock at the bottom: 7 creature cards with thumbnails rendered from the real models and a short description each (\"Knifes straight in\", \"Corkscrew dive\", \"Backflop breach\", \"Lands on its side\", \"Clean arc dive\", \"Belly plop\", \"Wing slap\"). On phones show short names.\n- Tool buttons: Rain (streaks, ring ripples, dimmer sun), Whirlpool (draggable vortex that carries creatures), Calm, Clear (all creatures swim off and fade), Sound (synthesized Web Audio: splashes, plops, blows, slaps, booms, occasional humpback song, dolphin whistles, orca calls, ambient water), Hide UI.\n- Top-left name plate \"Reef Lagoon\" with a live creature count; toasts and a hint line.\n- Keyboard: 1–7 throw creatures, R W C M H.\n\nQUALITY AND ROBUSTNESS\n- Works on desktop and mobile (touch, pointer events, no horizontal overflow) and in both WebGL2 and WebGL1.\n- Adaptive pixel ratio when frames are slow.\n- Caps: 24 creatures total, max 3 humpbacks.\n- Start with two dolphins, a turtle, a shark and a manta already swimming; a humpback breaches 1 s after load.\n- Show a toast for runtime errors and lost WebGL contexts."
-   },
-   "referenceAssets": false,
-   "tools": [
-    "Three.js",
-    "GPT-6.1 Sol",
-    "Gemini 4 Argon",
-    "GPT-6 Astra"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 8412,
-    "likes": 137,
-    "replies": 24,
-    "reposts": 18,
-    "bookmarks": 43,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2111888414630940673/vid/avc1/1136x720/rnvyHBhCH8a0BS_o.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111888414630940673/img/bYsC1uWWBuFNH09f.jpg",
-     "width": 1136,
-     "height": 720,
-     "durationSec": 16
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -18142,12 +18822,12 @@
     "https://cloud.typingmind.com/share/42cd4cc3-9e8c-40d0-9718-ae0ade5c1ae5"
    ],
    "stats": {
-    "views": 7957,
-    "likes": 110,
+    "views": 7966,
+    "likes": 109,
     "replies": 7,
     "reposts": 7,
     "bookmarks": 26,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -18307,12 +18987,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 7256,
+    "views": 7279,
     "likes": 109,
-    "replies": 21,
+    "replies": 19,
     "reposts": 3,
     "bookmarks": 20,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -18404,6 +19084,61 @@
    }
   },
   {
+   "id": "2115802517942497491",
+   "url": "https://x.com/dromexa/status/2115802517942497491",
+   "author": {
+    "handle": "dromexa",
+    "name": "Dromexa"
+   },
+   "postedAt": "2026-10-29T13:46:44.000Z",
+   "addedAt": "2026-10-31",
+   "lang": "en",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "mechanics",
+   "title": {
+    "zh": "可透视拆解的咖啡赛车三维模型",
+    "en": "X-ray and exploded café racer 3D model"
+   },
+   "summary": {
+    "zh": "作者用同一个提示词分别让 Gemini 4 Carbon 和 Opus 5.5 一次生成可交互的咖啡赛车模型，支持透视、剖切和爆炸拆解，并对比了两者的效果。",
+    "en": "A one-shot comparison of Gemini 4 Carbon and Opus 5.5 using the same prompt for an interactive café racer motorcycle that can be X-rayed, cut in half and exploded into parts."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Carbon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7121,
+    "likes": 130,
+    "replies": 9,
+    "reposts": 10,
+    "bookmarks": 25,
+    "checkedAt": "2026-11-30T13:01:42.614Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2115800356542119936/vid/avc1/1280x720/ZOVQaR9r8nyFVd_A.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115800356542119936/img/SmAcA93FSyV9Pvfb.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 29
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124922352698073593",
    "url": "https://x.com/chetaslua/status/2124922352698073593",
    "author": {
@@ -18454,61 +19189,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2115802517942497491",
-   "url": "https://x.com/dromexa/status/2115802517942497491",
-   "author": {
-    "handle": "dromexa",
-    "name": "Dromexa"
-   },
-   "postedAt": "2026-10-29T13:46:44.000Z",
-   "addedAt": "2026-10-31",
-   "lang": "en",
-   "models": [
-    "carbon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "mechanics",
-   "title": {
-    "zh": "可透视拆解的咖啡赛车三维模型",
-    "en": "X-ray and exploded café racer 3D model"
-   },
-   "summary": {
-    "zh": "作者用同一个提示词分别让 Gemini 4 Carbon 和 Opus 5.5 一次生成可交互的咖啡赛车模型，支持透视、剖切和爆炸拆解，并对比了两者的效果。",
-    "en": "A one-shot comparison of Gemini 4 Carbon and Opus 5.5 using the same prompt for an interactive café racer motorcycle that can be X-rayed, cut in half and exploded into parts."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Carbon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 7097,
-    "likes": 130,
-    "replies": 9,
-    "reposts": 10,
-    "bookmarks": 25,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2115800356542119936/vid/avc1/1280x720/ZOVQaR9r8nyFVd_A.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2115800356542119936/img/SmAcA93FSyV9Pvfb.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 29
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -18662,12 +19342,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 6403,
+    "views": 6412,
     "likes": 129,
     "replies": 18,
     "reposts": 6,
     "bookmarks": 9,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {
@@ -18717,12 +19397,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 6262,
+    "views": 6264,
     "likes": 113,
     "replies": 40,
     "reposts": 3,
     "bookmarks": 13,
-    "checkedAt": "2026-11-23T11:55:30.830Z"
+    "checkedAt": "2026-11-30T13:01:42.614Z"
    },
    "media": [
     {

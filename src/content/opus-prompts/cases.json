@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-11-30T13:01:42.614Z",
- "statsCheckedAt": "2026-11-30T13:01:42.614Z",
+ "updatedAt": "2026-12-01T01:17:14.964Z",
+ "statsCheckedAt": "2026-12-01T01:17:14.964Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -3960,6 +3960,56 @@
    }
   },
   {
+   "id": "2126961099807363551",
+   "url": "https://x.com/Nexoxh/status/2126961099807363551",
+   "author": {
+    "handle": "Nexoxh",
+    "name": "Nexo"
+   },
+   "postedAt": "2026-11-29T08:46:57.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "模型能力对比视频",
+    "en": "Model comparison video"
+   },
+   "summary": {
+    "zh": "一条对比 Gemini 4 Argon 与 Claude Opus 5.5 生成效果的帖子，未说明提示词和制作细节。",
+    "en": "A comparison post showing outputs from Gemini 4 Argon and Claude Opus 5.5, with no details on the prompt or creation process."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 646328,
+    "likes": 6744,
+    "replies": 136,
+    "reposts": 192,
+    "bookmarks": 2220,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126961021461950464/img/_-r5GaW6BFC26FUa.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126961021461950464/vid/avc1/1080x720/EzbskQuV8CBDRR4O.mp4?tag=29",
+    "width": 1080,
+    "height": 720,
+    "durationSec": 35
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2104285370951012504",
    "url": "https://x.com/vib3coded/status/2104285370951012504",
    "author": {
@@ -7870,6 +7920,58 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126866422928126402",
+   "url": "https://x.com/john__allard/status/2126866422928126402",
+   "author": {
+    "handle": "john__allard",
+    "name": "john allard"
+   },
+   "postedAt": "2026-11-29T02:30:45.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "一战索姆河战役炮击模拟",
+    "en": "WWI Battle of the Somme artillery simulation"
+   },
+   "summary": {
+    "zh": "一段 13 分钟的 1916 年索姆河战役首日炮击三维模拟影片，作者结合历史射表、战壕地图与真实炮火录音，借助 Blender、Codex 中的 Astra、Opus 5.5 和 Fable 制作。",
+    "en": "A 13-minute 3D simulation of the July 1, 1916 Somme opening barrage, made with Blender, Astra in Codex, Opus 5.5, and Fable using historical maps, fire tables, and real audio."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Astra",
+    "Codex",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 379024,
+    "likes": 4203,
+    "replies": 90,
+    "reposts": 395,
+    "bookmarks": 3266,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126852651350446080/img/0nB_dwBdxfgsEf84.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126852651350446080/vid/avc1/1280x720/FXGRt0PQHEjwUzHr.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 773
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -27306,6 +27408,58 @@
    }
   },
   {
+   "id": "2127071009669005783",
+   "url": "https://x.com/AI_Screening/status/2127071009669005783",
+   "author": {
+    "handle": "AI_Screening",
+    "name": "Pranav Reddy"
+   },
+   "postedAt": "2026-11-29T16:03:42.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "四模型生成效果对比",
+    "en": "Four-model output comparison"
+   },
+   "summary": {
+    "zh": "一条对比 Gemini 4 Neon、Opus 5.5、GPT-6.2 Astra 与 GPT-6.2 Sol 表现的帖子，未提供提示词或制作说明。",
+    "en": "A comparison post evaluating Gemini 4 Neon, Opus 5.5, GPT-6.2 Astra, and GPT-6.2 Sol, with no prompt or creation details provided."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Neon",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 112128,
+    "likes": 108,
+    "replies": 9,
+    "reposts": 3,
+    "bookmarks": 27,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127070921039237120/img/uCxl7UHtTIwmJzry.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127070921039237120/vid/avc1/720x1280/ZpMLh2-cKngNDSga.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102644063950475477",
    "url": "https://x.com/ChrisGPT/status/2102644063950475477",
    "author": {
@@ -36821,6 +36975,54 @@
     "width": 960,
     "height": 540,
     "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127031529847095450",
+   "url": "https://x.com/thegreatest_sv/status/2127031529847095450",
+   "author": {
+    "handle": "thegreatest_sv",
+    "name": "kiosa"
+   },
+   "postedAt": "2026-11-29T13:26:49.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "手指肌腱解剖动画",
+    "en": "Finger tendon anatomy animation"
+   },
+   "summary": {
+    "zh": "一个用 Claude Opus 5.5 生成的人手切面解剖动画，展示了肌腱牵引机制、实时关节角度及按压热力图，完整提示词以截图形式发在评论区。",
+    "en": "An anatomical animation of a cross-sectioned human finger showing tendon mechanics, joint angles, and tap pressure, generated with Claude Opus 5.5 from a prompt posted as an image."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 81042,
+    "likes": 1091,
+    "replies": 47,
+    "reposts": 144,
+    "bookmarks": 1317,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127030523692273664/img/9u-a1-4e5KIN8oMI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127030523692273664/vid/avc1/720x900/S_j1sTn8dk6Nw_u4.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -55656,6 +55858,56 @@
    }
   },
   {
+   "id": "2127084673738133825",
+   "url": "https://x.com/pr0mptcat/status/2127084673738133825",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-11-29T16:58:00.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "模型运行耗时与质量对比",
+    "en": "Model runtime and quality comparison"
+   },
+   "summary": {
+    "zh": "一条对比 Opus 5.6 与 Opus 5.5 在同一提示词下运行耗时与输出质量的帖子，未公开具体提示词或作品详情。",
+    "en": "A comparison of runtimes and output quality between Opus 5.6 and Opus 5.5 on a single prompt, without publishing the prompt or project details."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 50883,
+    "likes": 251,
+    "replies": 29,
+    "reposts": 21,
+    "bookmarks": 66,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127081151185514496/img/-gNuv_FdMIdpv3-S.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127081151185514496/vid/avc1/720x898/feyrdLERvvAty8Yh.mp4",
+    "width": 720,
+    "height": 898,
+    "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105314602322174143",
    "url": "https://x.com/QwintyM/status/2105314602322174143",
    "author": {
@@ -61232,6 +61484,61 @@
     "width": 1280,
     "height": 720,
     "durationSec": 8
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127029072429830199",
+   "url": "https://x.com/yoshi_visuals/status/2127029072429830199",
+   "author": {
+    "handle": "yoshi_visuals",
+    "name": "Yoshi / よっしぃ"
+   },
+   "postedAt": "2026-11-29T13:17:03.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "可交互3D视觉场景与运镜",
+    "en": "Interactive 3D visual scene with camera control"
+   },
+   "summary": {
+    "zh": "一个在浏览器中实时渲染的 3D 视觉作品，使用 Claude Code（Opus 5.5）结合 Three.js、WebGL2 与 GLSL 构建，并用 Python 分析 Gemini 生成的乐曲节拍以实现音画同步。",
+    "en": "A real-time browser-rendered 3D visual built with Three.js, WebGL2, GLSL, and Claude Code (Opus 5.5), synced to a Gemini-generated song beat-analyzed in Python."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "WebGL2",
+    "GLSL",
+    "Claude Code",
+    "Gemini",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 44695,
+    "likes": 415,
+    "replies": 5,
+    "reposts": 23,
+    "bookmarks": 482,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127028771387838465/img/7j7mnMwnKzkPat7M.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127028771387838465/vid/avc1/1280x720/jUNmLPctUXUssYdB.mp4?tag=14",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 60
    },
    "evidence": {
     "via": "daily",
@@ -68023,6 +68330,56 @@
    }
   },
   {
+   "id": "2127077001861406746",
+   "url": "https://x.com/Aygramm_/status/2127077001861406746",
+   "author": {
+    "handle": "Aygramm_",
+    "name": "Ayomide Adeji"
+   },
+   "postedAt": "2026-11-29T16:27:31.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "纯代码生成的3D恐怖短片",
+    "en": "Coded 3D horror short film"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 和 Three.js 纯代码逐帧生成的恐怖短片，未使用实拍、Blender 或 AI 视频。",
+    "en": "A horror short rendered frame by frame in code using Claude Opus 5.5 and Three.js without cameras, Blender, or AI video."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 38083,
+    "likes": 682,
+    "replies": 396,
+    "reposts": 48,
+    "bookmarks": 758,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127076863533002752/img/bJQFEy-3G1qNdUqQ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127076863533002752/vid/avc1/1280x720/F4iRWlI8VGbsnBA2.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113025231732224063",
    "url": "https://x.com/LexnLin/status/2113025231732224063",
    "author": {
@@ -74077,6 +74434,63 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126966477441929257",
+   "url": "https://x.com/nakazakifam/status/2126966477441929257",
+   "author": {
+    "handle": "nakazakifam",
+    "name": "中崎工房 | AIで1時間の仕事を5分で終わらせる人"
+   },
+   "postedAt": "2026-11-29T09:08:20.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "动漫角色合成实景散步汇报视频",
+    "en": "Anime character reporter composited into walk vlog"
+   },
+   "summary": {
+    "zh": "在手机实拍的德国散步视频中合成二次元播报角色，结合 Claude Code、GPT-Image、Gemini TTS 和 FFmpeg 等工具制作。",
+    "en": "An anime-style reporter character composited into smartphone vlog footage from Germany using Claude Code, GPT-Image, Gemini TTS, and FFmpeg."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Fable 5.2",
+    "Codex",
+    "GPT-Image",
+    "Gemini TTS",
+    "FFmpeg",
+    "Epidemic Sound",
+    "効果音ラボ"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32882,
+    "likes": 450,
+    "replies": 11,
+    "reposts": 50,
+    "bookmarks": 486,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126965869196570624/img/moS_zvFgImn2CG2D.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126965869196570624/vid/avc1/1280x720/lJprgP52BA4kfxKu.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 52
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -85672,6 +86086,57 @@
    }
   },
   {
+   "id": "2127033628215390447",
+   "url": "https://x.com/mbkcry_burak/status/2127033628215390447",
+   "author": {
+    "handle": "mbkcry_burak",
+    "name": "restoremysoulll"
+   },
+   "postedAt": "2026-11-29T13:35:09.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "tr",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "网页端PvP大型多人在线游戏早期原型",
+    "en": "Browser-based PvP MMORPG early prototype"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5、ChatGPT Astra 和 Three.js 开发的早期网页端 PvP MMORPG 原型。",
+    "en": "An early prototype of a browser-based PvP MMORPG developed with Claude Opus 5.5, ChatGPT Astra, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "ChatGPT Astra",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26099,
+    "likes": 98,
+    "replies": 51,
+    "reposts": 2,
+    "bookmarks": 43,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127031989718900736/img/USbi5OgpFcdPsoPa.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127031989718900736/vid/avc1/1450x720/vVNfTSDcJ7CttaK-.mp4",
+    "width": 1450,
+    "height": 720,
+    "durationSec": 163
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2109570204556824624",
    "url": "https://x.com/elliscrosby/status/2109570204556824624",
    "author": {
@@ -90328,6 +90793,54 @@
     "width": 720,
     "height": 1564,
     "durationSec": 282
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126915515746759141",
+   "url": "https://x.com/oiharshit/status/2126915515746759141",
+   "author": {
+    "handle": "oiharshit",
+    "name": "Harshit"
+   },
+   "postedAt": "2026-11-29T05:45:49.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "MCP辅助界面设计演示",
+    "en": "MCP-guided UI design showcase"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 搭配作者的设计类 MCP 制作的界面设计展示。",
+    "en": "A UI design demonstration made with Claude Opus 5.5 connected to the creator's design MCP."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 23698,
+    "likes": 474,
+    "replies": 11,
+    "reposts": 26,
+    "bookmarks": 519,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126914208973672448/img/RXuUSHM5JKP9E3uf.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126914208973672448/vid/avc1/1280x720/GMDxiV6GKyydbD2n.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 9
    },
    "evidence": {
     "via": "daily",
@@ -96592,6 +97105,67 @@
     "width": 1280,
     "height": 720,
     "durationSec": 4
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127098680083693694",
+   "url": "https://x.com/thegreatest_sv/status/2127098680083693694",
+   "author": {
+    "handle": "thegreatest_sv",
+    "name": "kiosa"
+   },
+   "postedAt": "2026-11-29T17:53:39.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "玻璃头骨内眼肌与颅神经联动动画",
+    "en": "Animated eye muscles and cranial nerves in glass skull"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的玻璃头骨内左眼、眼外肌及脑神经 30 秒循环 3D 动画，配合 128 BPM 节拍运行。",
+    "en": "A 30-second looping 3D animation of a left eye, its extraocular muscles, and cranial nerves inside a glass skull synced to 128 BPM, built with Claude Opus 5.5."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/thegreatest_sv/status/2127098680083693694",
+    "text": "animate a real left eye inside a glass skull - every extraocular muscle, live:\n\n- 30 s seamless loop, 128 BPM, 64 beats\n- a lamp jumps on the beat, the eye lands on it ~0.1 s later\n- 6 muscles + the eyelid lifter, cranial nerves III / IV / VI light up when they fire\n- S / M / L cone curves react to the lamp's colour\n- two 3D models + a gaze radar repeat every move"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Frontend Design",
+    "Superdesign",
+    "Skill Creator",
+    "Context7",
+    "Firecrawl",
+    "Superpowers",
+    "Ralph Loop"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21446,
+    "likes": 398,
+    "replies": 75,
+    "reposts": 66,
+    "bookmarks": 444,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127098589620912128/img/gQ_L0AoyGr_9VqCe.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127098589620912128/vid/avc1/720x900/Smv6s8XSoxeKoC0p.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -112983,6 +113557,57 @@
    }
   },
   {
+   "id": "2126968854505300365",
+   "url": "https://x.com/kakowara24/status/2126968854505300365",
+   "author": {
+    "handle": "kakowara24",
+    "name": "Kakko🌈"
+   },
+   "postedAt": "2026-11-29T09:17:46.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "角色3D模型微调进展",
+    "en": "Character 3D model fine-tuning in progress"
+   },
+   "summary": {
+    "zh": "一个由 Claude Opus 5.5 主导的建模项目，结合 Codex 生成图像，并在需要时由 Gemini 4 Neon 编写修改指令，正准备从微调进入全身建模阶段。",
+    "en": "A modeling project led by Claude Opus 5.5, using Codex for image generation and Gemini 4 Neon for revision instructions, moving from fine-tuning to full-body modeling."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Codex",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16060,
+    "likes": 125,
+    "replies": 4,
+    "reposts": 3,
+    "bookmarks": 79,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126968083810258944/img/MRegM9KjmagU9z72.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126968083810258944/vid/avc1/1280x720/NRsAP9hj5PAbZ_dR.mp4?tag=14",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2106992353219056006",
    "url": "https://x.com/ai4everyday/status/2106992353219056006",
    "author": {
@@ -113484,6 +114109,61 @@
    }
   },
   {
+   "id": "2127049614985732465",
+   "url": "https://x.com/RatteSub/status/2127049614985732465",
+   "author": {
+    "handle": "RatteSub",
+    "name": "Ratte*【らて☕】🎬AI動画クリエイター"
+   },
+   "postedAt": "2026-11-29T14:38:41.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "手机应用大逃亡动画短片",
+    "en": "Animated short about escaping a phone"
+   },
+   "summary": {
+    "zh": "动画系列第8集，讲述角色化作手机应用图标的故事，使用 Seedance 2.5、GPT Sunburst 2.6、Nano Banana Pro、Suno、ElevenLabs、Claude Opus 5.5 和 Fable 5.2 制作。",
+    "en": "Episode 8 of an animated series where the character becomes a smartphone app icon, made with Seedance 2.5, GPT Sunburst 2.6, Nano Banana Pro, Suno, ElevenLabs, Claude Opus 5.5, and Fable 5.2."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5",
+    "GPT Sunburst 2.6",
+    "Nano Banana Pro",
+    "Suno",
+    "ElevenLabs",
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15814,
+    "likes": 487,
+    "replies": 28,
+    "reposts": 30,
+    "bookmarks": 17,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127048202868400128/img/DV23Qwxzm1y82Ivl.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127048202868400128/vid/avc1/1280x720/cHEoQGyy0QsyzydY.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 238
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116466573846438062",
    "url": "https://x.com/anxuanng/status/2116466573846438062",
    "author": {
@@ -113820,6 +114500,59 @@
     "width": 1188,
     "height": 720,
     "durationSec": 55
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126976460724564358",
+   "url": "https://x.com/evilrabbit_/status/2126976460724564358",
+   "author": {
+    "handle": "evilrabbit_",
+    "name": "Evil Rabbit"
+   },
+   "postedAt": "2026-11-29T09:48:00.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Blender 3D模型迭代优化",
+    "en": "Iterative 3D modeling in Blender"
+   },
+   "summary": {
+    "zh": "作者使用 Evil Code、Tripo API、Claude Opus 5.5 和 GPT Image 2 构建的迭代 3D 建模流程，由智能体在 Blender 中对比模型与图像并修补差异。",
+    "en": "An iterative 3D modeling workflow using Evil Code, Tripo API, Claude Opus 5.5, and GPT Image 2, where an agent opens Blender to compare models against generated images and fix gaps."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Evil Code",
+    "Tripo API",
+    "GPT Image 2",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15734,
+    "likes": 205,
+    "replies": 14,
+    "reposts": 3,
+    "bookmarks": 160,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126975780442062848/img/1ASS2O4tnaFDCVj8.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126975780442062848/vid/avc1/1112x720/2_Xf1-ojk_nBrHES.mp4?tag=29",
+    "width": 1112,
+    "height": 720,
+    "durationSec": 44
    },
    "evidence": {
     "via": "daily",
@@ -118640,6 +119373,56 @@
    }
   },
   {
+   "id": "2127011444713799914",
+   "url": "https://x.com/ai_am_furufuru/status/2127011444713799914",
+   "author": {
+    "handle": "ai_am_furufuru",
+    "name": "ふるふるの大冒険/Furufuru’s Epic Adventure"
+   },
+   "postedAt": "2026-11-29T12:07:01.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "纸艺立体书风格动物动画",
+    "en": "Paper pop-up book animal animation"
+   },
+   "summary": {
+    "zh": "一个未使用视频生成 AI 的折纸风格动物动画，作者先用 Nano Banana 生成动物图像，再结合引用的折纸技能交由 Claude Opus 5.5 完成。",
+    "en": "A papercraft animal animation built with Claude Opus 5.5 using a referenced papercraft skill and animal sprite sheets generated via Nano Banana without video generation AI."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Nano Banana"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14311,
+    "likes": 149,
+    "replies": 10,
+    "reposts": 9,
+    "bookmarks": 119,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127011301197254656/img/K0MrrMuNm3JGdQYn.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127011301197254656/vid/avc1/1280x720/RQdRr0iLzcitk2ow.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103836147277345052",
    "url": "https://x.com/KanaWorks_AI/status/2103836147277345052",
    "author": {
@@ -121366,6 +122149,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127020835286528041",
+   "url": "https://x.com/yungsiege_/status/2127020835286528041",
+   "author": {
+    "handle": "yungsiege_",
+    "name": "Yung Siege"
+   },
+   "postedAt": "2026-11-29T12:44:19.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "模型生成视频展示",
+    "en": "Model-generated video showcase"
+   },
+   "summary": {
+    "zh": "作者展示了一件使用 Claude Opus 5.5 制作的作品，但未说明作品内容或具体制作过程。",
+    "en": "A post showcasing a work made with Claude Opus 5.5 without details on its contents or creation process."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13673,
+    "likes": 282,
+    "replies": 24,
+    "reposts": 8,
+    "bookmarks": 357,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127020736720367616/img/PXx8GPTYaLPz2D4l.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127020736720367616/vid/avc1/720x900/NvZ6vXgDX7t_kYww.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 109
    },
    "evidence": {
     "via": "daily",
@@ -126285,6 +127116,56 @@
     "width": 720,
     "height": 1280,
     "durationSec": 81
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126971930930475189",
+   "url": "https://x.com/satyaXBT/status/2126971930930475189",
+   "author": {
+    "handle": "satyaXBT",
+    "name": "satyaxbt"
+   },
+   "postedAt": "2026-11-29T09:30:00.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "in",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "完整视频生成效果对比",
+    "en": "Side-by-side full video generation comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 Claude Opus 5.5 与 Gemini Neon 从零文件夹开始制作的完整视频（包含画面、配乐和音效），过程中参考了一个动态图形风格网站。",
+    "en": "A comparison of videos built from scratch (visuals, music, and SFX) by Claude Opus 5.5 and Gemini Neon, using a motion-graphics style site as a reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12517,
+    "likes": 171,
+    "replies": 31,
+    "reposts": 14,
+    "bookmarks": 111,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126949943525195776/img/lIxkiIy7vGktkRLd.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126949943525195776/vid/avc1/1280x720/qGc4cPue27TUrX5g.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 10
    },
    "evidence": {
     "via": "daily",
@@ -153391,6 +154272,56 @@
    }
   },
   {
+   "id": "2126867738228645962",
+   "url": "https://x.com/viktoroddy/status/2126867738228645962",
+   "author": {
+    "handle": "viktoroddy",
+    "name": "Viktor Oddy"
+   },
+   "postedAt": "2026-11-29T02:35:58.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "随滚动交互的等距风作品集界面",
+    "en": "Scroll-reactive isometric portfolio UI"
+   },
+   "summary": {
+    "zh": "一个随滚动产生动效的等距视角作品集网站，标题会弯曲且图片会堆叠，使用 Claude Opus 5.5 构建，未使用 Framer 或模板。",
+    "en": "An isometric portfolio whose headline bends and images stack on scroll, built with Claude Opus 5.5 without Framer or templates."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [
+    "https://motionsites.ai/?prompt=photo-room"
+   ],
+   "stats": {
+    "views": 6283,
+    "likes": 129,
+    "replies": 10,
+    "reposts": 5,
+    "bookmarks": 77,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126867605566980096/img/y8rrdoFm-m1_vWRE.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126867605566980096/vid/avc1/1280x720/C9EHfpdLId0nBH_Y.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 7
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110423328016220179",
    "url": "https://x.com/notjazii/status/2110423328016220179",
    "author": {
@@ -154408,6 +155339,54 @@
     "width": 600,
     "height": 600,
     "durationSec": 8
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126937152395325493",
+   "url": "https://x.com/konstantinsaifo/status/2126937152395325493",
+   "author": {
+    "handle": "konstantinsaifo",
+    "name": "Konstantin Saifoulline"
+   },
+   "postedAt": "2026-11-29T07:11:48.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "极寒天气电网运行模拟",
+    "en": "Cold weather power grid simulation"
+   },
+   "summary": {
+    "zh": "一个虚构地区的极寒天气互动电网模拟应用，包含发电厂、输电线路与城市街区，使用 Claude Opus 5.5 构建。",
+    "en": "An interactive power grid simulation for a fictional region during a cold snap, built with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5945,
+    "likes": 124,
+    "replies": 2,
+    "reposts": 15,
+    "bookmarks": 104,
+    "checkedAt": "2026-12-01T01:17:14.964Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126936872995704832/img/43tApC0_dNlw6AcU.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2126936872995704832/vid/avc1/1280x720/k5l2rVlvbPWdEwW0.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 36
    },
    "evidence": {
     "via": "daily",

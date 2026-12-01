@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-11-30T01:30:31.278Z",
- "statsCheckedAt": "2026-11-30T01:30:31.278Z",
+ "updatedAt": "2026-12-01T01:26:30.016Z",
+ "statsCheckedAt": "2026-12-01T01:26:30.016Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -4699,6 +4699,71 @@
      "width": 308,
      "height": 302,
      "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127108231008850187",
+   "url": "https://x.com/sipteaandcoffee/status/2127108231008850187",
+   "author": {
+    "handle": "sipteaandcoffee",
+    "name": "kold Coffee"
+   },
+   "postedAt": "2026-11-29T18:31:36.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "摄影与蓝色图解对照的编辑风双联海报三张",
+    "en": "Three editorial diptych posters pairing photos and diagrams"
+   },
+   "summary": {
+    "zh": "一组概念双联海报作品，创作者在 TapNow AI 上使用 GPT Image 2.6，将上传的照片转化为上方写实画面与下方钴蓝色半色调科普图解的结构。",
+    "en": "A conceptual diptych poster transforming an uploaded photograph into an upper reality section and a lower cobalt-blue halftone educational section, made with GPT Image 2.6 on TapNow AI."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sipteaandcoffee/status/2127108231008850187",
+    "text": "CONCEPTUAL DIPTYCH\n\nTransform the uploaded photograph into a 3:4 vertical, intellectually driven, minimalist editorial diptych poster that explores the relationship between visual reality, symbolic interpretation, and human knowledge. Divide the composition horizontally into two precisely equal sections (50% each), without borders, shadows, or dividing lines.\n\nThe poster should communicate a meaningful educational concept rather than simply presenting a decorative transformation of the photograph.\n\nUpper Half — Reality & Observation\n\nPreserve the original photographic subject, composition, colors, lighting, textures, and emotional atmosphere.\nAllow only minimal cropping to accommodate the layout.\nPresent the photograph as visual evidence of reality, representing what the human eye observes.\nDo not include typography, illustrations, or graphic overlays.\n\nLower Half — Knowledge & Conceptual Interpretation\n\nAnalyze the photograph to identify its underlying scientific, psychological, philosophical, cultural, or environmental significance.\nExtract the primary subject and remove its original background.\nReconstruct the subject using cobalt blue (#1756A9) circular halftone dots, symbolizing the transformation of visual information into structured knowledge.\nPlace the subject against a warm cream-white (#F8F2E7) paper background.\nScale the subject to occupy approximately 35–45% of the section's width and 30–40% of its height.\nIntroduce 4–7 bright yellow (#FFD21F) geometric squares representing meaningful concepts such as perception, memory, evolution, time, energy, human behavior, or interconnected systems.\nArrange these squares through intentional displacement, transparency, and overlapping print effects.\nIncorporate subtle scientific diagrams, microscopic patterns, measurement lines, directional arrows, abstract data points, or anatomical structures only when conceptually relevant.\nUse delicate annotations to explain the relationship between the subject and its deeper meaning.\nEvery graphic element must serve an intellectual purpose rather than merely functioning as decoration.\n\nTypography & Educational Message\n\nGenerate an original, thought-provoking 2–4-word uppercase English title based on the photograph's deeper meaning.\n\nUse an elegant cobalt-blue Didone serif typeface, accompanied by a short educational statement that reveals an interesting fact, philosophical insight, or scientific principle associated with the subject.\n\nPossible conceptual directions:\n\nTHE ARCHITECTURE OF LIFE — Biological structures and the intelligence of nature.\nTHE SCIENCE OF SEEING — How perception transforms light into meaning.\nANATOMY OF MEMORY — How experiences shape human identity.\nTHE GEOMETRY OF NATURE — Mathematical patterns hidden within organic forms.\nBEYOND THE VISIBLE — The invisible systems shaping our observable world.\nTHE LANGUAGE OF SILENCE — Nonverbal communication and emotional perception.\nORDER WITHIN CHAOS — The emergence of structure from complexity.\n\nVisual Direction\n\nSwiss editorial design meets Japanese minimalism, vintage scientific textbooks, Bauhaus visual philosophy, contemporary museum exhibition graphics, and conceptual information design. Use refined typography, restrained colors, subtle risograph printing textures, mathematical precision, and generous negative space.\n\nFinal Creative Principle\n\nThe upper half shows what we see.\n\nThe lower half explains what it means.\n\nThe entire poster should feel like a page from an avant-garde educational journal or a contemporary science and philosophy exhibition—visually sophisticated, intellectually stimulating, symbolically rich, and capable of teaching the viewer something unexpected through a single composition.\n\nAvoid generic motivational quotes, meaningless geometric decoration, fabricated scientific facts, excessive text, gradients, 3D effects, and repetitive templates. Automatically adapt the educational concept, symbolism, typography, and graphic language to each uploaded photograph."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow AI"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14147,
+    "likes": 259,
+    "replies": 35,
+    "reposts": 12,
+    "bookmarks": 75,
+    "checkedAt": "2026-12-01T01:26:30.016Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYT-Jvha8AAx6gS.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYT-JvvbYAAkEmZ.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYT-JvgbsAAFXih.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {

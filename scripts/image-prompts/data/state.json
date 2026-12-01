@@ -1,15 +1,16 @@
 {
- "windowEnd": "2026-11-29T01:20:24.143Z",
- "lastRunAt": "2026-11-30T01:30:31.278Z",
+ "windowEnd": "2026-11-30T01:20:24.143Z",
+ "lastRunAt": "2026-12-01T01:26:30.016Z",
  "lastRun": {
-  "searched": 6,
-  "processed": 5,
-  "published": 1,
+  "searched": 5,
+  "processed": 1,
+  "published": 0,
   "held": 0,
-  "credits": 180,
+  "credits": 90,
   "xData": {
-   "aisa": 12,
-   "direct": 0
+   "aisa": 0,
+   "direct": 6,
+   "aisaDown": "HTTP 402：The wallet balance is insufficient. Top up at https://console.aisa.one/billing."
   }
  }
 }
