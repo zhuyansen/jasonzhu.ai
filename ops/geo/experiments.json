@@ -116,6 +116,10 @@
     {
       "date": "2026-12-01",
       "note": "站外改动，本站页面 0 变更，冻结页 0 变更：本人旧简历站 yansenzhu.cv（hello.cv 托管）改版并重新发布。显示名和站点标题改成「Yansen Zhu (Jason Zhu)」，头衔改成 Agent Skills Hub 创始人、前搜索推荐工程师；首屏主按钮「Current homepage: jasonzhu.ai」链到 jasonzhu.ai；About 第一句写「also known as Jason Zhu (祝彦森)」，并附 jasonzhu.ai 和 ORCID；加 X、GitHub、LinkedIn 三个链接，页面 JSON-LD 的 sameAs 从空变成这 3 个。起因和上一条相同：Google 对「Yansen Zhu」的 AI 概览把简历站当成孤岛。本站档案指向简历站的那条在冻结修复分支，2027-01-02 上线。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（非冻结页，冻结页 0 变更，提交 91ef9b18）：AI 回答时现抓最多的内容页加署名。依据：Supabase ai_crawler_all 最近 30 天（11-01～12-01）*-User 爬虫、状态 200–399，Claude 5.5 提示词库详情页合计 2,953 次（英文 2,761、中文 192），前 10 个非冻结内容页里 7 个是这个模板。改动：Claude 5.5 提示词库详情页 1,382 页、ChatGPT Images 2.6 详情页 110 页、动效分类页 2 页、/zh/prompts/claude-opus-5-5 1 页，h1 下加署名和出处句，JSON-LD 加页面级 author 指向 #person；非冻结博客页 201 页的文末作者卡换成 12-01 定的本人标准简介（ops/geo/entity-bios.json）；/zh/about 加分工和 ORCID（只写文字）。/zh/blog/us-llc-developer-accounts 开头 11-19 起已有署名、Article 已有 author，没动。冻结的 /en/prompts/claude-opus-5-5、/en/about 用 isFrozenPath 条件渲染挡住；base 与改动后各构建一次，32 个冻结页 64 个 .html/.rsc 文件归一化后完全一致。页尾和 /en/about 的简介改在分支 entity/gigalinks-frozen-fixes（79964497），2027-01-02 上线。"
     }
   ],
   "experiments": [
