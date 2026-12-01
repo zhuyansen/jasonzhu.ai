@@ -112,6 +112,10 @@
     {
       "date": "2026-12-01",
       "note": "页面改动（1 页，不是冻结页）：/zh/about 开头一句改成「Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人」，这句也是该页的 meta description。起因：Google 对「Yansen Zhu」的 AI 概览把 yansenzhu.cv（本人旧简历站）、Companies House 记录、Agensi 创作者页和一位不相关的同名领英混在一起，且完全没提 jasonzhu.ai；Yansen Zhu 原来只出现在结构化数据的别名里，正文看不到。/en/about 是冻结页，没动。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "站外改动，本站页面 0 变更，冻结页 0 变更：本人旧简历站 yansenzhu.cv（hello.cv 托管）改版并重新发布。显示名和站点标题改成「Yansen Zhu (Jason Zhu)」，头衔改成 Agent Skills Hub 创始人、前搜索推荐工程师；首屏主按钮「Current homepage: jasonzhu.ai」链到 jasonzhu.ai；About 第一句写「also known as Jason Zhu (祝彦森)」，并附 jasonzhu.ai 和 ORCID；加 X、GitHub、LinkedIn 三个链接，页面 JSON-LD 的 sameAs 从空变成这 3 个。起因和上一条相同：Google 对「Yansen Zhu」的 AI 概览把简历站当成孤岛。本站档案指向简历站的那条在冻结修复分支，2027-01-02 上线。"
     }
   ],
   "experiments": [
