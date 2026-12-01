@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2026-12-02",
+    "date": "2026-12-02",
+    "title": "AI 快讯 · 12月2日",
+    "items": [
+      {
+        "title": "OpenAI 携手 AWS 扩大合作，发力企业网络防御",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/openai-aws-reinvent-2026",
+        "summary": "OpenAI 与 AWS 在 re:Invent 大会上宣布扩大战略合作，旨在帮助企业加强网络防御能力，并推动 AI 应用加速进入实际生产环境。这反映出前沿模型厂商正深度绑定云基础设施，抢占高合规要求下的企业级安全与落地市场。",
+        "titleEn": "OpenAI and AWS Expand Partnership for Enterprise Security and AI",
+        "summaryEn": "OpenAI and AWS announced an expanded partnership at re:Invent to help enterprises strengthen cyber defenses and move AI applications into production. The collaboration signals deeper alignment between frontier model providers and cloud infrastructure leaders to win enterprise security and deployment workloads."
+      },
+      {
+        "title": "DeepMind 揭秘 Gemini 4 面向工程的后训练方法",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/how_google_deepmind_post-trains_gemini_4_melvin_johnson_omar_sanseviero/",
+        "summary": "Google DeepMind 团队在 AI Engineer CODE 分享了 Gemini 4 的后训练实践，详解模型如何学会处理真实软件工程任务。这为开发者理解前沿编程模型的对齐策略与工程能力演化提供了关键参考。",
+        "titleEn": "Google DeepMind Details How Gemini 4 Post-Trains for Real Engineering",
+        "summaryEn": "Google DeepMind's Melvin Johnson and Omar Sanseviero shared how Gemini 4 is post-trained to handle real software engineering work at AI Engineer CODE. Their breakdown offers developers practical insight into how frontier models acquire reliable coding and engineering capabilities."
+      },
+      {
+        "title": "OpenAI 已秘密递交上市草案，或于 2027 年挂牌",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/",
+        "summary": "Crunchbase 发布 2027 年重点 IPO 预测，指出继 Anthropic 2026 年率先上市后，OpenAI 已秘密递交 IPO 草案并预计明年准备就绪。头部 AI 公司加速迈向公开市场，将深刻影响行业估值与竞争格局。",
+        "titleEn": "OpenAI Submits Confidential IPO Draft, Eyeing Possible 2027 Listing",
+        "summaryEn": "Crunchbase's 2027 IPO watchlist highlights that following Anthropic's 2026 public debut, OpenAI has submitted a confidential IPO draft registration and expects to be ready next year. Major AI labs moving toward public markets could reshape capital flows across the sector."
+      },
+      {
+        "title": "《Situational Awareness》两年复盘：2027 或更快",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+        "summary": "Latent Space 对知名行业报告《Situational Awareness》进行两年期复盘，梳理其早期命中趋势、为何预测 2027 年技术演进将进一步提速，以及投资界的核心分歧，帮助从业者校准中长期研发节奏预期。",
+        "titleEn": "Situational Awareness Two Years On: Why 2027 May Move Faster",
+        "summaryEn": "Latent Space revisits the influential Situational Awareness thesis two years in, examining which early predictions held up, why an even faster 2027 is projected, and where investors disagree. The review helps builders calibrate expectations around near-term AI scaling."
+      },
+      {
+        "title": "谷歌上线搜索历史 AI 训练退出控制，兼顾隐私",
+        "source": "Google AI Blog",
+        "category": "AI 工具动态",
+        "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+        "summary": "谷歌推出全新模型训练控制选项，允许用户在保留 Search、Maps 和 Shopping 历史记录的同时，选择退出 AI 模型训练。这一粒度更细的隐私设置回应了用户对个人数据用于大模型训练的长期关切。",
+        "titleEn": "Google Rolls Out AI Training Opt-Out for Search History",
+        "summaryEn": "Google has introduced a new model training control that lets users opt out of AI training while still retaining their Search, Maps, and Shopping history. This granular setting addresses growing user demand for clearer boundaries around personal data in AI development."
+      },
+      {
+        "title": "RevGuard：用版本化事务契约约束智能体改文档",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2611.40161",
+        "summary": "智能体修改共享文档时易因并发变更引发冲突。RevGuard 将指令编译为绑定版本的不可变编辑契约，仅提交精确预览的状态，在 144 次 LaTeX 仓库测试中实现零故障提交，可显著提升开发工具的写入安全性。",
+        "titleEn": "RevGuard Adds Transactional Edit Contracts for LLM Agents",
+        "summaryEn": "When agents edit shared files, concurrent workspace changes between read and commit can cause silent corruption. RevGuard compiles instructions into immutable, version-bound edit contracts that only commit exact previewed states, achieving zero faulty commits across 144 LaTeX repository test episodes."
+      },
+      {
+        "title": "SuffiCE：优化智能体强化学习上下文压缩监督",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2611.41420",
+        "summary": "长程智能体依赖上下文压缩突破窗口限制，但传统强化学习仅看最终结果，难区分失败源于摘要遗漏还是决策失误。SuffiCE 引入更密集的过程监督信号，帮助开发者训练出在长链路任务中更可靠的智能体。",
+        "titleEn": "SuffiCE Improves Context Compaction in Agentic Reinforcement Learning",
+        "summaryEn": "Long-horizon agents use context compaction to stay within token limits, yet sparse outcome rewards cannot tell whether failure came from bad summaries or bad decisions. SuffiCE densifies supervision for context compaction in agentic RL, helping developers build more reliable long-horizon agents."
+      },
+      {
+        "title": "Sampler Replay：解决 RLVR 训推不匹配难题",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2611.41862",
+        "summary": "在可验证奖励强化学习（RLVR）中，采样器与训练器的分布偏差常拖累效果。该论文提出不再只修补训练器梯度，而是直接训练校准采样器本身，为大模型后训练团队提供了更稳定的 RL 训推对齐新思路。",
+        "titleEn": "Sampler Replay Fixes Train-Inference Mismatch in Verifiable RL",
+        "summaryEn": "In reinforcement learning with verifiable rewards (RLVR), efficiency-optimized samplers introduce distribution mismatches that degrade training. Instead of patching trainer gradients, this paper proposes training the sampler itself, offering post-training teams a cleaner way to stabilize RL rollouts."
+      }
+    ],
+    "jasonSays": "OpenAI 深化 AWS 合作并传出保密递交 IPO 草案，同时 Gemini 4 后训练与智能体容错、上下文压缩研究持续推进。",
+    "jasonSaysEn": "OpenAI is expanding its AWS partnership while reportedly preparing a 2027 IPO, alongside new insights into Gemini 4 post-training and safer, more reliable agent architectures.",
+    "filename": "2026-12-02.md",
+    "coverImage": "/news/2026-12-02.png",
+    "coverImageEn": "/news/en/2026-12-02.png",
+    "coverWebp": "/news/2026-12-02.webp",
+    "coverWebpEn": "/news/en/2026-12-02.webp"
+  },
+  {
     "slug": "2026-12-01",
     "date": "2026-12-01",
     "title": "AI 快讯 · 12月1日",
