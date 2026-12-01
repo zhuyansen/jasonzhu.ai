@@ -11,6 +11,8 @@ import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
 import PromptsSubscribe from "../PromptsSubscribe";
 import SubscribeForm from "@/components/SubscribeForm";
 import { heardFromProps } from "@/lib/frozen-pages";
+import { libraryByline } from "@/lib/bio";
+import { PERSON_ID } from "@/lib/profiles";
 import CopyPrompt, { TryInClaude } from "../CopyPrompt";
 
 const SITE_URL = "https://jasonzhu.ai";
@@ -113,6 +115,14 @@ export default async function OpusCasePage({ params }: Props) {
         { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: c.stats.likes },
       ],
     },
+    // 页面本身是 Jason Zhu 整理的（作品的 creator 是 X 上的作者，所以作者写在网页节点上，不写在作品节点上）
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      url: `${SITE_URL}/${lang}/${PATH}/${id}`,
+      name: title,
+      author: { "@id": PERSON_ID },
+    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -160,6 +170,7 @@ export default async function OpusCasePage({ params }: Props) {
         <span className="tabular-nums">{formatDuration(c.video.durationSec)}</span>
       </div>
       <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">{title}</h1>
+      <p className="text-sm text-gray-500 leading-relaxed mb-4">{libraryByline("claude", "part", lang)}</p>
 
       {prompt && c.prompt && (
         <div className="flex flex-wrap items-center gap-2 mb-4">

@@ -4,6 +4,8 @@ import type { Locale } from "@/lib/dictionaries";
 import { OPUS_CATEGORIES, getOpusLibrary } from "@/lib/opus-prompts";
 import PromptsSubscribe from "./PromptsSubscribe";
 import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
+import { libraryByline } from "@/lib/bio";
+import { PERSON_ID } from "@/lib/profiles";
 import PromptLibraryClient from "./PromptLibraryClient";
 import InsightsSection from "./InsightsSection";
 import { computeInsights } from "@/lib/opus-insights";
@@ -42,6 +44,8 @@ export default async function OpusPromptsPage({ params }: { params: Promise<{ la
   const lang = (rawLang === "en" ? "en" : "zh") as Locale;
   const isZh = lang === "zh";
   const lib = getOpusLibrary();
+  // 署名句和页面级 author（2026-12-01）：/en 这页是冻结页，不加
+  const frozen = isFrozenPath(`/${lang}/${PATH}`);
   const cases = lib.cases;
   const fullCount = cases.filter((x) => x.prompt?.kind === "full").length;
   const c = copy(isZh, cases.length, fullCount, lib.threshold, lib.withPrompt);
@@ -88,6 +92,7 @@ export default async function OpusPromptsPage({ params }: { params: Promise<{ la
       url: `${SITE_URL}/${lang}/${PATH}`,
       inLanguage: isZh ? "zh-CN" : "en",
       dateModified: lib.updatedAt,
+      ...(!frozen ? { author: { "@id": PERSON_ID } } : {}),
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: cases.length,
@@ -137,7 +142,15 @@ export default async function OpusPromptsPage({ params }: { params: Promise<{ la
         <h1 className="text-3xl font-bold text-gray-900 mb-3">
           {isZh ? "Claude 5.5 提示词库" : "Claude 5.5 Prompt Library"}
         </h1>
-        <p className="text-gray-500 max-w-3xl leading-relaxed">{c.desc}</p>
+        {/* 冻结页这一格只放原来那段描述（写成 {!frozen && …} 会在 RSC 里多一个 false，冻结页就变了） */}
+        {frozen ? (
+          <p className="text-gray-500 max-w-3xl leading-relaxed">{c.desc}</p>
+        ) : (
+          <>
+            <p className="text-sm text-gray-500 max-w-3xl leading-relaxed mb-2">{libraryByline("claude", "library", lang)}</p>
+            <p className="text-gray-500 max-w-3xl leading-relaxed">{c.desc}</p>
+          </>
+        )}
         <dl className="flex flex-wrap gap-x-8 gap-y-2 mt-5 text-sm">
           {[
             [isZh ? "作品" : "Works", cases.length.toLocaleString("en-US")],

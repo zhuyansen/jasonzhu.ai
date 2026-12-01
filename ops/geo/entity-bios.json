@@ -1,0 +1,25 @@
+{
+  "_about": "三个实体的标准简介（一句话，2026-12-01 Jason 定）。各处照抄，不改写；要改先改这里，再改照抄的地方。不写会变的数字（收录数这类由各自的事实账本和构建时取数管）。本站页面经 src/lib/bio.ts 直接读这个文件：文末作者卡、提示词库署名都从这里取。没并进 signature-facts.json / stale-facts.json：那两个文件的哈希记在面板的运行配置里，改了会让 12-15、01-01 两次复测和之前的读数「不能直接比」。",
+  "decided": "2026-12-01",
+  "person": {
+    "id": "https://jasonzhu.ai/#person",
+    "zh": "Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人。",
+    "en": "Jason Zhu (祝彦森, Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.",
+    "used_on": [
+      "jasonzhu.ai 非冻结博客文章页的文末作者卡（src/app/[lang]/blog/[slug]/page.tsx）",
+      "/zh/about 开头（src/dictionaries/zh.json 的 about.intro，12-01 起）",
+      "页尾、/en/about 的开头和 meta description：动到冻结页，在分支 entity/gigalinks-frozen-fixes，2027-01-02 上线"
+    ]
+  },
+  "agent_skills_hub": {
+    "id": "https://agentskillshub.top/#organization",
+    "zh": "Agent Skills Hub（agentskillshub.top）收录开源 AI 智能体技能、MCP 服务器和工具，并按公开规则做安全分级；由 Jason Zhu 创办，GoSailGlobal LLC 运营。",
+    "en": "Agent Skills Hub (agentskillshub.top) indexes open-source AI agent skills, MCP servers and agent tools and security-grades them against public rules; it was founded by Jason Zhu and is operated by GoSailGlobal LLC."
+  },
+  "company": {
+    "id": null,
+    "note": "本站不写公司节点（2026-11-22 定），所以没有 @id；公司的 @id 在 agentskillshub.top 上。",
+    "zh": "GoSailGlobal LLC（又名 BRICKAI）是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。",
+    "en": "GoSailGlobal LLC (also known as BRICKAI) is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub."
+  }
+}

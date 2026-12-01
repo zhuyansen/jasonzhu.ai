@@ -10,6 +10,7 @@ import SubscribeForm from "@/components/SubscribeForm";
 import TrackedLink from "@/components/TrackedLink";
 import PromptsSubscribe from "@/app/[lang]/prompts/claude-opus-5-5/PromptsSubscribe";
 import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
+import { personBio } from "@/lib/bio";
 import ArticleActions from "@/components/ArticleActions";
 import ViewCounter from "@/components/ViewCounter";
 import LikeButton from "@/components/LikeButton";
@@ -247,7 +248,13 @@ export default async function BlogPostPage({ params }: Props) {
         href: post.author.url,
         cta: lang === "zh" ? "作者主页" : "Author's profile",
       }
-    : { name: AUTHOR_NAME, title: dict.blog.authorTitle, href: "https://x.com/GoSailGlobal", cta: dict.blog.followOnX };
+    : {
+        name: AUTHOR_NAME,
+        // 非冻结页用本人标准简介（ops/geo/entity-bios.json，2026-12-01）；冻结页保持原来的头衔，解冻后自动换
+        title: frozen ? dict.blog.authorTitle : personBio(lang),
+        href: "https://x.com/GoSailGlobal",
+        cta: dict.blog.followOnX,
+      };
 
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12">

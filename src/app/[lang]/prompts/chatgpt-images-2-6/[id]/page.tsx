@@ -8,6 +8,8 @@ import { withSocialCards, fitDescription } from "@/lib/social";
 import CopyPrompt from "../../claude-opus-5-5/CopyPrompt";
 import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
 import { heardFromProps } from "@/lib/frozen-pages";
+import { libraryByline } from "@/lib/bio";
+import { PERSON_ID } from "@/lib/profiles";
 import CaseMedia from "../CaseMedia";
 import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
 
@@ -81,6 +83,14 @@ export default async function ImageCasePage({ params }: { params: Promise<{ lang
       ...(c.media[0].type === "photo" ? { image: pbsSized(c.media[0].url, "large") } : {}),
       text: prompt,
     },
+    // 页面本身是 Jason Zhu 整理的（作品的 author 是 X 上的作者，所以本人写在网页节点上）
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      url: `${SITE_URL}/${lang}/${PATH}/${id}`,
+      name: title,
+      author: { "@id": PERSON_ID },
+    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -108,6 +118,7 @@ export default async function ImageCasePage({ params }: { params: Promise<{ lang
 
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug mb-3">{title}</h1>
+          <p className="text-sm text-gray-500 leading-relaxed mb-3">{libraryByline("images", "part", lang)}</p>
           <p className="text-sm text-gray-500 mb-4">
             <a href={`https://x.com/${c.author.handle}`} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">{c.author.name} @{c.author.handle}</a>
             {" · "}{c.postedAt.slice(0, 10)}

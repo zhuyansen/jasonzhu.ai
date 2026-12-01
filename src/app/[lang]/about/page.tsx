@@ -2,6 +2,7 @@ import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
+import { ORCID_ID, ORCID_URL } from "@/lib/profiles";
 
 export async function generateMetadata({
   params,
@@ -57,6 +58,31 @@ export default async function AboutPage({
       emoji: "🚀",
     },
   ];
+
+  const aboutFrozen = isFrozenPath(`/${lang}/about`);
+  const projectList = (
+    <div className="space-y-3">
+      {projects.map((project) => (
+      <a
+        key={project.name}
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
+      >
+        <span className="text-2xl">{project.emoji}</span>
+        <div>
+          <p className="text-sm font-medium text-gray-900">
+            {project.name}
+          </p>
+          <p className="text-xs text-gray-400">
+            {project.desc}
+          </p>
+        </div>
+      </a>
+    ))}
+  </div>
+  );
 
   const socials = [
     ...(!isFrozenPath(`/${lang}/about`)
@@ -164,27 +190,26 @@ export default async function AboutPage({
       {/* Projects */}
       <section className="mb-12">
         <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.myProjects}</h2>
-        <div className="space-y-3">
-          {projects.map((project) => (
-            <a
-              key={project.name}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
-            >
-              <span className="text-2xl">{project.emoji}</span>
-              <div>
-                <p className="text-sm font-medium text-gray-900">
-                  {project.name}
-                </p>
-                <p className="text-xs text-gray-400">
-                  {project.desc}
-                </p>
-              </div>
-            </a>
-          ))}
-        </div>
+        {/* 分工（2026-12-01，附录 D 第 18 条）：只写可见文字，不加 JSON-LD 节点（个人站不写公司节点，11-22 定）。
+            /en/about 是冻结页：这一格只放原来的项目列表（写成 {!frozen && …} 会在 RSC 里多一个 false），解冻后自动出现 */}
+        {aboutFrozen ? projectList : (
+          <>
+            {projectList}
+            <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+              {lang === "zh" ? (
+                <>
+                  分工：Agent Skills Hub 由 GoSailGlobal LLC 运营；GoSail Lab 是 Jason 的 MCN 服务。Jason 的 ORCID：
+                  <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">{ORCID_ID}</a>。
+                </>
+              ) : (
+                <>
+                  Who runs what: Agent Skills Hub is operated by GoSailGlobal LLC; GoSail Lab is Jason&apos;s MCN service. Jason&apos;s ORCID iD:{" "}
+                  <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">{ORCID_ID}</a>.
+                </>
+              )}
+            </p>
+          </>
+        )}
       </section>
 
       {/* Timeline */}
