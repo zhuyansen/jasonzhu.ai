@@ -244,7 +244,9 @@ function LearnSeo({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
           {!isFrozenPath(`/${l}${GO_GLOBAL}`) && (
             <p className="mt-2.5 text-xs">
               <Link href={`/${l}${GO_GLOBAL}/official-docs`} className="font-medium text-blue-600 hover:underline">
-                {isZh ? "查看完整 26 篇官方一手文档总库（含 Google 2026 AI 新规 + Bing / OpenAI / Anthropic / Perplexity）→" : "View full 26-doc Official Primary Docs Hub →"}
+                {isZh
+                  ? "查看完整 27 篇官方一手文档总库（含 Google 2026 AI 新规 + Bing / OpenAI / Anthropic / Perplexity + 4 步学习闭环与书单）→"
+                  : "View full 27-doc Official Primary Docs Hub (with 4-step learning loop & books) →"}
               </Link>
             </p>
           )}
@@ -301,6 +303,18 @@ function LearnSeo({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
                 <span className="text-[11px] text-gray-400">{b.author}</span>
               </div>
               <p className="text-gray-600">{b.takeaway[l]}</p>
+              {!isFrozenPath(`/${l}${GO_GLOBAL}`) && b.url === "https://ahrefs.com/discoverable" && (
+                <p className="mt-1">
+                  <Link
+                    href={`/${l}/blog/product-led-seo-to-product-led-geo-2026`}
+                    className="font-medium text-blue-600 hover:underline"
+                  >
+                    {isZh
+                      ? "本站长文拆解：从 Product-Led SEO 到 Product-Led GEO（含 4 步学习闭环与书单）→"
+                      : "Our deep-dive review: From Product-Led SEO to Product-Led GEO (2026) →"}
+                  </Link>
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -658,9 +672,53 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
         </p>
         <p className="mt-3 text-xs text-gray-400">
           {isZh
-            ? `本页最后核实：${GO_GLOBAL_CHECKED}。法律、税务信息仅供参考，以官方为准。`
+            ? `本页最后核实：${isFrozenPath(`/${lang}${GO_GLOBAL}`) ? GO_GLOBAL_CHECKED : "2026-12-01"}。法律、税务信息仅供参考，以官方为准。`
             : `Last checked: ${GO_GLOBAL_CHECKED}. Legal and tax information is for reference only; follow the official sources.`}
         </p>
+        {!isFrozenPath(`/${lang}${GO_GLOBAL}`) && (
+          <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50/40 px-4 py-3.5">
+            <p className="text-xs font-semibold text-blue-900 mb-2.5">
+              {isZh ? "免费在线工具 & 官方专题直达" : "Free Interactive Tools & Primary Hubs"}
+            </p>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-xs">
+              <Link
+                href={`/${lang}${GO_GLOBAL}/ai-readiness`}
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 hover:border-blue-400 transition-colors"
+              >
+                <span className="block font-semibold text-gray-900">🏥 {isZh ? "AI 网站急诊室" : "AI Clinic"}</span>
+                <span className="text-[11px] text-gray-500">{isZh ? "26 项 + L6 探针体检" : "26 checks + L6 probes"}</span>
+              </Link>
+              <Link
+                href={`/${lang}${GO_GLOBAL}/geo-decision-kit`}
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 hover:border-blue-400 transition-colors"
+              >
+                <span className="block font-semibold text-gray-900">🧭 {isZh ? "GEO 选词与证据决策器" : "GEO Decision Kit"}</span>
+                <span className="text-[11px] text-gray-500">{isZh ? "5 信号分类 + 证据打分" : "5-signal & brand proof"}</span>
+              </Link>
+              <Link
+                href={`/${lang}${GO_GLOBAL}/official-docs`}
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 hover:border-blue-400 transition-colors"
+              >
+                <span className="block font-semibold text-gray-900">📚 {isZh ? "27 篇官方一手总库" : "27 Official Docs"}</span>
+                <span className="text-[11px] text-gray-500">{isZh ? "Google/Bing/AI 规则 + 书单" : "Google/Bing/AI specs"}</span>
+              </Link>
+              <Link
+                href={`/${lang}${GO_GLOBAL}/payments`}
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 hover:border-blue-400 transition-colors"
+              >
+                <span className="block font-semibold text-gray-900">💳 {isZh ? "收款平台选择器" : "Payment Selector"}</span>
+                <span className="text-[11px] text-gray-500">{isZh ? "8 家通道 + 到手测算" : "8 gateways & net payout"}</span>
+              </Link>
+              <Link
+                href={`/${lang}${GO_GLOBAL}/agent-protocol-stack`}
+                className="rounded-lg border border-blue-200 bg-white px-3 py-2 hover:border-blue-400 transition-colors"
+              >
+                <span className="block font-semibold text-gray-900">🧱 {isZh ? "L1–L6 Agent 协议栈" : "L1–L6 Agent Stack"}</span>
+                <span className="text-[11px] text-gray-500">{isZh ? "WebMCP / MCP / 搜索" : "WebMCP, MCP & search"}</span>
+              </Link>
+            </div>
+          </div>
+        )}
         <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-3">
           <p className="text-xs font-semibold text-gray-500 mb-2">
             {isZh ? "新手先读 & 独立开发者出海复盘" : "Starter reads & founder case studies"}
@@ -1129,6 +1187,24 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
                   body="L0 IndexNow → L1 访问发现 → L2 Markdown 低 Token → L3 语义实体与佐证 → L4 WebMCP 免 Flag → L5 远程 MCP → L6 前沿生态观察位（A2A / x402 / Web Bot Auth），附双站实测与 5 条避坑。"
                 />
               </div>
+            )}
+            {isZh && !isFrozenPath(`/${lang}${GO_GLOBAL}`) && (
+              <>
+                <div id="geo-decision-kit" className="scroll-mt-24">
+                  <Card
+                    href={`/zh${GO_GLOBAL}/geo-decision-kit`}
+                    title="GEO 选词与品牌证据决策器（交互工具 + WebMCP）"
+                    body="把 Eli Schwartz 2026 付费 Playbook 拆成 4 个在线工具：5 信号 Product vs Brand 词分类器、7 桶品牌外部证据加权分、90 秒着陆连续性自检与 Reddit 反垃圾红线。"
+                  />
+                </div>
+                <div id="official-docs-hub" className="scroll-mt-24">
+                  <Card
+                    href={`/zh${GO_GLOBAL}/official-docs`}
+                    title="SEO / GEO 官方一手文档总库（27 篇 + 4 步学习闭环）"
+                    body="收齐 Google、web.dev、Bing、OpenAI、Anthropic、Perplexity 共 27 篇 2026-11-30 实测 HTTP 200 一手规范，附 4 步零成本上手闭环、3 本底层书单与 4 个必追博客。"
+                  />
+                </div>
+              </>
             )}
           </div>
         </div>
