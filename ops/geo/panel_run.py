@@ -406,9 +406,12 @@ def previous_run(day: str) -> tuple[list[dict] | None, str, dict | None]:
 
 
 def previous(day: str) -> Path | None:
-    """这一天之前最近的一次结果（不含基线）。"""
+    """这一天之前最近的一次有回答的结果（不含基线，跳过 0 回答的失败文件）。"""
     found = sorted(p for p in PANEL.glob("results-*.json") if (m := RESULT_NAME.match(p.name)) and m.group(1) < day)
-    return found[-1] if found else None
+    for p in reversed(found):
+        if load_rows(p):
+            return p
+    return None
 
 
 # ───────────── 对照实验 ─────────────
@@ -1009,11 +1012,49 @@ def appendix(answers: list[dict], qs: dict[str, dict] | None = None) -> str:
 
 # ───────────── 命令 ─────────────
 
+def use_dataforseo_direct() -> bool:
+    """配置了 DATAFORSEO_B64 时，把 backlink-guard 的 asked/ranks 请求直连 DataForSEO v3（同协议、不经 AIsa）。"""
+    b64 = os.environ.get("DATAFORSEO_B64", "").strip()
+    if not b64:
+        return False
+    import urllib.error
+    from backlink_guard import aisa
+    if getattr(aisa.rest, "_dfs_direct", False):
+        return True
+    base = "https://api.dataforseo.com/v3/"
+
+    def _dfs_rest(path: str, body: dict) -> tuple[dict, int]:
+        req = urllib.request.Request(
+            base + path,
+            data=json.dumps([body]).encode("utf-8"),
+            method="POST",
+            headers={"Content-Type": "application/json", "Authorization": f"Basic {b64}", "User-Agent": aisa.UA},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=aisa.TIMEOUT) as res:
+                reply = json.load(res)
+        except urllib.error.HTTPError as exc:
+            detail = " ".join(exc.read().decode("utf-8", "replace").split())[:160]
+            raise aisa.AisaError(f"DataForSEO HTTP {exc.code}: {detail}") from exc
+        except (OSError, ValueError) as exc:
+            raise aisa.AisaError(f"DataForSEO {type(exc).__name__}: {exc}") from exc
+        task = (reply.get("tasks") or [{}])[0]
+        if reply.get("status_code") != 20000 or task.get("status_code") != 20000:
+            raise aisa.AisaError(str(task.get("status_message") or reply.get("status_message") or "call failed")[:160])
+        cost = float(reply.get("cost") or task.get("cost") or 0)
+        return (task.get("result") or [{}])[0] or {}, int(round(cost * 1e6))
+
+    _dfs_rest._dfs_direct = True
+    aisa.rest = _dfs_rest
+    return True
+
+
 def cmd_run(a) -> int:
     try:
         from backlink_guard import asked as bg
     except ImportError:
         raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
+    use_dataforseo_direct()
     day = a.date or datetime.now(CST).strftime("%Y-%m-%d")
     qs = load_questions(a.sets.split(","))
     if a.limit:

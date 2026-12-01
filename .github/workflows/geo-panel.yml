@@ -96,6 +96,7 @@ jobs:
         id: run
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           IN_SETS: ${{ inputs.sets }}
           IN_ENGINES: ${{ inputs.engines }}
           IN_MAX_USD: ${{ inputs.max_usd }}
@@ -129,6 +130,7 @@ jobs:
         continue-on-error: true
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           DAY: ${{ steps.run.outputs.day }}
           IN_SETS: ${{ inputs.sets }}
           IN_LIMIT: ${{ inputs.limit }}
@@ -172,6 +174,7 @@ jobs:
         continue-on-error: true
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           DAY: ${{ steps.run.outputs.day }}
           IN_LIMIT: ${{ inputs.limit }}
           IN_PUBLISH: ${{ inputs.publish }}

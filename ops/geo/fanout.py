@@ -382,6 +382,7 @@ def cmd_run(a) -> int:
         from backlink_guard.budget import Budget
     except ImportError:
         raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
+    pr.use_dataforseo_direct()
     day = a.date or datetime.now(pr.CST).strftime("%Y-%m-%d")
     qs = pr.load_questions(a.sets.split(","))
     if a.limit:

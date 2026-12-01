@@ -92,6 +92,7 @@ def cmd_run(a) -> int:
         from backlink_guard import asked as bg
     except ImportError:
         raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
+    pr.use_dataforseo_direct()
     qs = json.loads(QUESTIONS.read_text(encoding="utf-8"))["questions"]
     if a.limit:
         qs = qs[:a.limit]
