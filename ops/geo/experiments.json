@@ -132,6 +132,14 @@
     {
       "date": "2026-12-01",
       "note": "页面改动（1 页，不是冻结页）：/zh/about 补 ProfilePage JSON-LD（mainEntity 指向 #person）、rel=me 验证链接，并在社交档案区双向回链 yansenzhu.cv（全由 aboutFrozen 护栏保护，/en/about 与全部 32 个冻结页 0 变更）。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：fa6a89f0（/zh/about 开头写全名「Jason Zhu（祝彦森，Yansen Zhu）…」）。改的是 src/dictionaries/zh.json 的 about.intro；zh 字典整份传给客户端的 Header，写进每个中文页的 RSC 数据，所以冻结页 /zh/blog/video-to-live-photo 的 RSC（以及 HTML 里内联的 RSC 数据）也带上了这句，页面上看得到的文字没变。12-01 抓线上核对：该页 RSC 里 about.intro 已是新句，HTML 里这句出现 1 次（在内联数据里）。当天那条事件写的「1 页，不是冻结页」漏了这一点，以本条为准。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（非冻结页，冻结页 0 变更，提交 374d0ab8）：本人英文标准简介去掉中文名（英文页不出现中文），ops/geo/entity-bios.json 的 person.en 改成「Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.」，中文那句和 JSON-LD 的 alternateName 不动。页面上变的是英文博客文章页文末作者卡（87 页，非冻结、作者是本人的英文文章）。改前改后同一环境各构建一次：33,149 个 .html/.rsc 里 348 个变，全在 /en/blog/ 下；32 个冻结页 64 个文件归一化后全部一致。页尾和 /en/about 的同一句在分支 entity/gigalinks-frozen-fixes 上同步改，2027-01-02 合并。"
     }
   ],
   "experiments": [
