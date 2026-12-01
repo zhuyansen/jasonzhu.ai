@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-01",
+ "until": "2026-12-01",
+ "panel_spans_known": true,
+ "windows": {
+  "7": {
+   "all": 1737,
+   "removed": {
+    "home_fixed": 242,
+    "llms_test": 0,
+    "panel": 0
+   },
+   "not_page": 87,
+   "entity": 40,
+   "content": 1368,
+   "entity_bots": {
+    "Claude-User": 20,
+    "ChatGPT-User": 12,
+    "ExaUser": 7,
+    "Perplexity-User": 1
+   },
+   "content_bots": {
+    "Claude-User": 623,
+    "ChatGPT-User": 503,
+    "ExaUser": 233,
+    "Perplexity-User": 4,
+    "Amzn-User": 3,
+    "MistralAI-User": 2
+   },
+   "entity_pages": {
+    "/": 30,
+    "/about": 5,
+    "/research": 3,
+    "/contact": 2
+   },
+   "content_pages": {
+    "/prompts/claude-opus-5-5": 153,
+    "/blog/us-llc-developer-accounts": 45,
+    "/prompts/claude-opus-5-5/motion-graphics": 30,
+    "/prompts/claude-opus-5-5/2103273003555402193": 29,
+    "/prompts": 25,
+    "/blog/choose-payment-platform-2026": 25,
+    "/go-global/payments": 24,
+    "/go-global/open-account": 23
+   }
+  },
+  "30": {
+   "all": 8079,
+   "removed": {
+    "home_fixed": 1046,
+    "llms_test": 8,
+    "panel": 0
+   },
+   "not_page": 733,
+   "entity": 170,
+   "content": 6122,
+   "entity_bots": {
+    "Claude-User": 75,
+    "ChatGPT-User": 72,
+    "ExaUser": 22,
+    "Perplexity-User": 1
+   },
+   "content_bots": {
+    "Claude-User": 3026,
+    "ChatGPT-User": 1988,
+    "ExaUser": 1089,
+    "MistralAI-User": 12,
+    "Perplexity-User": 4,
+    "Amzn-User": 3
+   },
+   "entity_pages": {
+    "/": 135,
+    "/about": 28,
+    "/research": 4,
+    "/contact": 3
+   },
+   "content_pages": {
+    "/prompts/claude-opus-5-5": 687,
+    "/blog/us-llc-developer-accounts": 238,
+    "/prompts/chatgpt-images-2-6": 227,
+    "/prompts/claude-opus-5-5/motion-graphics": 144,
+    "/prompts/claude-opus-5-5/2110036224320884998": 140,
+    "/prompts/claude-opus-5-5/2103273003555402193": 129,
+    "/blog/choose-payment-platform-2026": 99,
+    "/go-global/open-account": 97
+   }
+  }
+ }
+}

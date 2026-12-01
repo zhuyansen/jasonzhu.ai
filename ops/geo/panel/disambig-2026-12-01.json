@@ -1,0 +1,621 @@
+{
+ "date": "2026-12-01",
+ "site": "jasonzhu.ai",
+ "questions": [
+  "disambig-ash-founder-operator",
+  "disambig-gosail-entities",
+  "disambig-jason-zhu-namesakes"
+ ],
+ "engines": {
+  "perplexity": 3,
+  "chatgpt": 3,
+  "ai_mode": 3,
+  "gemini_app": 3
+ },
+ "cost_usd": 0.1526,
+ "lineage": {
+  "questions": "7cfef872b9f5",
+  "runner": "31331e928f78"
+ },
+ "replay": false,
+ "tiers": {
+  "right": 30,
+  "mixed": 1,
+  "thin": 3
+ },
+ "failed": [
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "n": 1
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "n": 1
+  }
+ ],
+ "left_out": 0,
+ "rows": [
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 10
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 10
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 10
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 4
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 1,
+   "tier": "mixed",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）",
+    "把 agentskillshub.dev 当成同一个站"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 3
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 4
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 0,
+   "tier": "thin",
+   "rules": [],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 4
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 1
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 2
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 1
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 1
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-ash-founder-operator",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "创始人是 Jason Zhu",
+    "运营方是 GoSailGlobal LLC（BRICKAI）"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 1
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-gosail-entities",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/blog/x-growth-handbook",
+    "jasonzhu.ai/en/club",
+    "jasonzhu.ai/en/research"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-gosail-entities",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/blog/x-growth-handbook",
+    "jasonzhu.ai/en/club",
+    "jasonzhu.ai/en/research"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-gosail-entities",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/blog/x-growth-handbook",
+    "jasonzhu.ai/en/club",
+    "jasonzhu.ai/en/research"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-gosail-entities",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/en/research/indie-saas-payments-mor-shift-2026",
+    "jasonzhu.ai/zh/about"
+   ],
+   "cited_count": 11
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-gosail-entities",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/en/research/indie-saas-payments-mor-shift-2026",
+    "jasonzhu.ai/zh/about"
+   ],
+   "cited_count": 14
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-gosail-entities",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/zh/about"
+   ],
+   "cited_count": 9
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-gosail-entities",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/contact"
+   ],
+   "cited_count": 4
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-gosail-entities",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": false,
+   "our_urls": [],
+   "cited_count": 2
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-gosail-entities",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/contact"
+   ],
+   "cited_count": 5
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-gosail-entities",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/zh/contact"
+   ],
+   "cited_count": 5
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-gosail-entities",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en"
+   ],
+   "cited_count": 6
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-gosail-entities",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "GoSail Lab 是 MCN / 达人营销业务",
+    "GoSailGlobal LLC 是公司实体",
+    "jasonzhu.ai 是本人的个人站"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/research"
+   ],
+   "cited_count": 4
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/blog/jasonzhu-ai-site-building-journey",
+    "jasonzhu.ai/en/contact",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/en/terms"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/blog/jasonzhu-ai-site-building-journey",
+    "jasonzhu.ai/en/contact",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/en/terms"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "perplexity",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en/about",
+    "jasonzhu.ai/en/blog/jasonzhu-ai-site-building-journey",
+    "jasonzhu.ai/en/contact",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/en/terms"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/research",
+    "jasonzhu.ai/en/research/ai-agent-skills-mcp-supply-chain-security-2026",
+    "jasonzhu.ai/en/research/indie-saas-payments-mor-shift-2026",
+    "jasonzhu.ai/zh/about"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 1,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/contact",
+    "jasonzhu.ai/zh/about"
+   ],
+   "cited_count": 10
+  },
+  {
+   "engine": "chatgpt",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/",
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/en/contact",
+    "jasonzhu.ai/zh",
+    "jasonzhu.ai/zh/about"
+   ],
+   "cited_count": 17
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 0,
+   "tier": "thin",
+   "rules": [
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en"
+   ],
+   "cited_count": 2
+  },
+  {
+   "engine": "ai_mode",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 1,
+   "tier": "thin",
+   "rules": [
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en"
+   ],
+   "cited_count": 2
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 0,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en"
+   ],
+   "cited_count": 7
+  },
+  {
+   "engine": "gemini_app",
+   "question_id": "disambig-jason-zhu-namesakes",
+   "sample": 2,
+   "tier": "right",
+   "rules": [
+    "给出本人的识别特征（中文名、ORCID、账号）",
+    "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）"
+   ],
+   "status": "answered",
+   "site_cited": true,
+   "our_urls": [
+    "jasonzhu.ai/en",
+    "jasonzhu.ai/zh"
+   ],
+   "cited_count": 3
+  }
+ ]
+}

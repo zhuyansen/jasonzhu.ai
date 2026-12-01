@@ -2,7 +2,7 @@
  "month": "2026-11",
  "window": [
   "2026-11-01",
-  "2026-11-23"
+  "2026-11-28"
  ],
  "partial": true,
  "site": "sc-domain:jasonzhu.ai",
@@ -10,35 +10,35 @@
  "brand_pattern": "jason\\s*-?\\s*zhu|jasonzhu|祝彦森|朱彦森|zhu\\s*yansen|yansen|gosail|go\\s*sail",
  "split": {
   "brand": {
-   "clicks": 247,
-   "impressions": 590,
-   "queries": 6
+   "clicks": 284,
+   "impressions": 706,
+   "queries": 7
   },
   "nonbrand": {
-   "clicks": 71,
-   "impressions": 2705,
-   "queries": 754
+   "clicks": 82,
+   "impressions": 3437,
+   "queries": 856
   },
   "operator": {
    "clicks": 0,
-   "impressions": 88,
-   "queries": 18
+   "impressions": 99,
+   "queries": 21
   },
   "anonymized": {
-   "clicks": 978,
-   "impressions": 22913
+   "clicks": 1184,
+   "impressions": 27846
   },
   "total": {
-   "clicks": 1296,
-   "impressions": 26296
+   "clicks": 1550,
+   "impressions": 32088
   },
   "nonbrand_share": {
-   "clicks": 0.2233,
-   "impressions": 0.8209
+   "clicks": 0.224,
+   "impressions": 0.8296
   },
   "anonymized_share": {
-   "clicks": 0.7546,
-   "impressions": 0.8713
+   "clicks": 0.7639,
+   "impressions": 0.8678
   }
  }
 }
