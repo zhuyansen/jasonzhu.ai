@@ -34,6 +34,8 @@ export const PERSON_PROFILES: { label: string; url: string }[] = [
   { label: "GitHub", url: "https://github.com/zhuyansen" },
   { label: "Hugging Face", url: "https://huggingface.co/jasonzhuyansen" },
   { label: "Kaggle", url: "https://www.kaggle.com/yansenzhu" },
+  // 2026-12-01 加：本人的旧简历站。Google 对「Yansen Zhu」的 AI 概览把它当成另一个人，和本站对不上。
+  { label: "个人简历", url: "https://yansenzhu.cv/" },
   { label: "YouTube", url: "https://www.youtube.com/@JasonZhuGoSail" },
   { label: "抖音", url: "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E" },
   { label: "小红书", url: "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90" },
