@@ -2,7 +2,7 @@ import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
-import { ORCID_ID, ORCID_URL } from "@/lib/profiles";
+import { ORCID_ID, ORCID_URL, PERSON_ID, SITE_URL } from "@/lib/profiles";
 
 export async function generateMetadata({
   params,
@@ -87,6 +87,16 @@ export default async function AboutPage({
   const socials = [
     ...(!isFrozenPath(`/${lang}/about`)
       ? [
+          {
+            name: "CV (Yansen Zhu)",
+            handle: "yansenzhu.cv · Former Search & Recommendation Engineer",
+            url: "https://yansenzhu.cv" as string | null,
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            ),
+          },
           {
             name: "Google Search Profile",
             handle: "@gosailglobal · profile.google.com/@gosailglobal",
@@ -194,6 +204,19 @@ export default async function AboutPage({
             /en/about 是冻结页：这一格只放原来的项目列表（写成 {!frozen && …} 会在 RSC 里多一个 false），解冻后自动出现 */}
         {aboutFrozen ? projectList : (
           <>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "ProfilePage",
+                  "@id": `${SITE_URL}/${lang}/about#profilepage`,
+                  url: `${SITE_URL}/${lang}/about`,
+                  name: lang === "zh" ? "关于 Jason Zhu（祝彦森 / Yansen Zhu）" : "About Jason Zhu (Yansen Zhu)",
+                  mainEntity: { "@id": PERSON_ID },
+                }),
+              }}
+            />
             {projectList}
             <p className="mt-4 text-sm text-gray-500 leading-relaxed">
               {lang === "zh" ? (
@@ -273,7 +296,7 @@ export default async function AboutPage({
                   key={social.name}
                   href={social.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={aboutFrozen ? "noopener noreferrer" : "me noopener noreferrer"}
                   className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
                 >
                   {content}

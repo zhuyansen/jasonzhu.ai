@@ -128,6 +128,10 @@
     {
       "date": "2026-11-29",
       "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：cb29d35（北京时间 11-29 12:41）。(1) 中文 layout 文案：站点 JSON-LD 的中文描述、GoSail Club 服务节点的中文名和描述、中文版 title、description、keywords、OG/Twitter 卡片，zh.json 首页标题和简介，冻结的 /zh/blog/video-to-live-photo 上看得到。(2) 页头导航（Header.tsx）去掉了「Beta」「New」小标和 GoSail Club 前的 ⛵，32 个冻结页的页头都变了。(3) 首页（page.tsx）重做 Hero，并拿掉了「/en 冻结、只显示 11-26 之前文章」的判断，冻结的 /en 首页样子和文章卡片都变了。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（1 页，不是冻结页）：/zh/about 补 ProfilePage JSON-LD（mainEntity 指向 #person）、rel=me 验证链接，并在社交档案区双向回链 yansenzhu.cv（全由 aboutFrozen 护栏保护，/en/about 与全部 32 个冻结页 0 变更）。"
     }
   ],
   "experiments": [
