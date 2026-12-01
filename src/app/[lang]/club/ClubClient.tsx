@@ -428,7 +428,7 @@ export default function ClubClient({
                 {p.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] px-2 py-0.5 bg-white border border-gray-200/70 text-gray-600 rounded-md font-medium"
+                    className="text-[11px] px-2 py-0.5 bg-gray-100/90 text-gray-500 rounded-md font-medium select-none"
                   >
                     {tag}
                   </span>
@@ -543,8 +543,11 @@ export default function ClubClient({
             </div>
           ))}
         </div>
-        {/* 企业锚点 — solid subtle surface, no dashed border or emoji */}
-        <div className="mt-6 max-w-5xl mx-auto border border-gray-200/80 bg-gray-50/60 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* 企业锚点 — solid subtle surface, whole bar clickable */}
+        <a
+          href={`/${lang}/services`}
+          className="group mt-6 max-w-5xl mx-auto border border-gray-200/80 bg-gray-50/60 hover:border-gray-300 hover:bg-gray-100/60 transition-colors rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
           <div className="flex items-center gap-3 text-sm text-gray-600">
             <span className="w-8 h-8 rounded-lg bg-white border border-gray-200/80 text-gray-700 flex items-center justify-center shrink-0">
               <LinearIcon name="building" className="w-4 h-4" />
@@ -555,13 +558,10 @@ export default function ClubClient({
                 : "Enterprise AI training, go-global & GEO advisory (from ¥30,000)"}
             </span>
           </div>
-          <a
-            href={`/${lang}/services`}
-            className="text-sm text-[var(--primary)] font-medium hover:underline whitespace-nowrap"
-          >
+          <span className="text-sm text-[var(--primary)] font-medium group-hover:underline whitespace-nowrap">
             {isZh ? "了解企业服务 →" : "Enterprise services →"}
-          </a>
-        </div>
+          </span>
+        </a>
       </section>
 
       {/* 申请表单 */}

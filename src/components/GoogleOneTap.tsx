@@ -67,7 +67,7 @@ export default function GoogleOneTap() {
         }
       };
       document.head.appendChild(script);
-    });
+    }).catch(() => {});
   }, []);
 
   return null;

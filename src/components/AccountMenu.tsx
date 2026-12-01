@@ -83,7 +83,7 @@ export default function AccountMenu({ lang, compact = false }: Props) {
         });
       }
     };
-    supabase.auth.getSession().then(({ data: { session } }) => applySession(session));
+    supabase.auth.getSession().then(({ data: { session } }) => applySession(session)).catch(() => {});
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => applySession(session));
     return () => sub.subscription.unsubscribe();
   }, []);

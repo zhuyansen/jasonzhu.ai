@@ -294,29 +294,52 @@ function LearnSeo({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
             : "Advanced Reading: JOKER's 6 Uncertainty Reductions & 6 Frontier SEO / GEO Books"}
         </p>
         <div className="grid gap-2.5 md:grid-cols-2">
-          {LEARN_SEO.advancedBooks.map((b) => (
-            <div key={b.url} className="rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs leading-relaxed">
-              <div className="flex flex-wrap items-baseline justify-between gap-1 mb-0.5">
-                <a href={b.url} {...OUT} className="font-semibold text-blue-600 hover:underline">
-                  {b.title[l]}
-                </a>
-                <span className="text-[11px] text-gray-400">{b.author}</span>
-              </div>
-              <p className="text-gray-600">{b.takeaway[l]}</p>
-              {!isFrozenPath(`/${l}${GO_GLOBAL}`) && b.url === "https://ahrefs.com/discoverable" && (
-                <p className="mt-1">
-                  <Link
-                    href={`/${l}/blog/product-led-seo-to-product-led-geo-2026`}
-                    className="font-medium text-blue-600 hover:underline"
+          {LEARN_SEO.advancedBooks.map((b) => {
+            const enhance = !isFrozenPath(`/${l}${GO_GLOBAL}`);
+            return (
+              <div
+                key={b.url}
+                className={
+                  enhance
+                    ? "group relative rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs leading-relaxed hover:border-blue-300 hover:bg-blue-50/40 transition-colors cursor-pointer"
+                    : "rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs leading-relaxed"
+                }
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-1 mb-0.5">
+                  <a
+                    href={b.url}
+                    {...OUT}
+                    className={
+                      enhance
+                        ? "font-semibold text-blue-600 group-hover:underline after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                        : "font-semibold text-blue-600 hover:underline"
+                    }
                   >
-                    {isZh
-                      ? "本站长文拆解：从 Product-Led SEO 到 Product-Led GEO（含 4 步学习闭环与书单）→"
-                      : "Our deep-dive review: From Product-Led SEO to Product-Led GEO (2026) →"}
-                  </Link>
-                </p>
-              )}
-            </div>
-          ))}
+                    {b.title[l]}
+                    {enhance && (
+                      <span aria-hidden="true" className="ml-1 text-[10px] font-normal text-blue-400">
+                        ↗
+                      </span>
+                    )}
+                  </a>
+                  <span className="text-[11px] text-gray-400">{b.author}</span>
+                </div>
+                <p className="text-gray-600">{b.takeaway[l]}</p>
+                {enhance && b.url === "https://ahrefs.com/discoverable" && (
+                  <p className="relative z-10 mt-1">
+                    <Link
+                      href={`/${l}/blog/product-led-seo-to-product-led-geo-2026`}
+                      className="font-medium text-blue-600 hover:underline"
+                    >
+                      {isZh
+                        ? "本站长文拆解：从 Product-Led SEO 到 Product-Led GEO（含 4 步学习闭环与书单）→"
+                        : "Our deep-dive review: From Product-Led SEO to Product-Led GEO (2026) →"}
+                    </Link>
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -405,7 +428,7 @@ function clock(seconds: number): string {
   return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${String(m).padStart(2, "0")}:${sec}`;
 }
 
-function Beginners({ isZh }: { isZh: boolean }) {
+function Beginners({ isZh, enhance = false }: { isZh: boolean; enhance?: boolean }) {
   const c = BEGINNER_VIDEOS.channel;
   return (
     <section className="mb-10 rounded-3xl bg-amber-50/60 border border-amber-200 p-5 md:p-6">
@@ -459,10 +482,30 @@ function Beginners({ isZh }: { isZh: boolean }) {
       <p className="mt-2 text-xs text-gray-500">{isZh ? BEGINNER_VIDEOS.timing.zh : BEGINNER_VIDEOS.timing.en}</p>
       <div className="grid gap-3 sm:grid-cols-2 mt-3">
         {BEGINNER_EXTRAS.map((x) => (
-          <div key={x.url} className="rounded-xl bg-white border border-amber-100 p-4">
-            <a href={x.url} {...OUT} className="block font-semibold text-gray-900 hover:text-blue-600">
+          <div
+            key={x.url}
+            className={
+              enhance
+                ? "group relative rounded-xl bg-white border border-amber-100 p-4 hover:border-amber-300 transition-colors cursor-pointer"
+                : "rounded-xl bg-white border border-amber-100 p-4"
+            }
+          >
+            <a
+              href={x.url}
+              {...OUT}
+              className={
+                enhance
+                  ? "block font-semibold text-gray-900 group-hover:text-blue-600 after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                  : "block font-semibold text-gray-900 hover:text-blue-600"
+              }
+            >
               {"stages" in x && "▶ "}
               {isZh ? x.title.zh : x.title.en}
+              {enhance && (
+                <span aria-hidden="true" className="ml-1 text-xs font-normal text-gray-400 group-hover:text-blue-600">
+                  ↗
+                </span>
+              )}
             </a>
             <span className="block text-xs text-gray-500 mb-1.5">
               {x.by}
@@ -470,7 +513,7 @@ function Beginners({ isZh }: { isZh: boolean }) {
             </span>
             <span className="block text-sm text-gray-600 leading-relaxed">{isZh ? x.note.zh : x.note.en}</span>
             {"stages" in x && x.stages && (
-              <details className="mt-2 text-sm">
+              <details className={enhance ? "relative z-10 mt-2 text-sm" : "mt-2 text-sm"}>
                 <summary className="cursor-pointer text-blue-600">{isZh ? "按章节看（18 节）" : "By chapter (18)"}</summary>
                 <div className="mt-2 space-y-2">
                   {x.stages.map((stage) => (
@@ -500,10 +543,19 @@ function Beginners({ isZh }: { isZh: boolean }) {
 }
 
 function Backlinks({ lang, l, isZh }: { lang: string; l: "zh" | "en"; isZh: boolean }) {
+  const enhance = !isFrozenPath(`/${l}${GO_GLOBAL}`);
   return (
     <div className="grid gap-3 md:grid-cols-3 mt-4">
       <div className={BOX}>
-        <p className="text-sm font-semibold text-gray-900 mb-1">{isZh ? "找新词：new-term-radar v0.7.1" : "New terms: new-term-radar v0.7.1"}</p>
+        <p className="text-sm font-semibold text-gray-900 mb-1">
+          {enhance ? (
+            <TrackedLink href={NEW_TERM_RADAR} {...OUT} className="hover:text-blue-600 transition-colors">
+              {isZh ? "找新词：new-term-radar v0.7.1 ↗" : "New terms: new-term-radar v0.7.1 ↗"}
+            </TrackedLink>
+          ) : (
+            isZh ? "找新词：new-term-radar v0.7.1" : "New terms: new-term-radar v0.7.1"
+          )}
+        </p>
         <p className="text-sm text-gray-600 leading-relaxed mb-3">
           {isZh
             ? "每天扫描 10 路早筛信号（X 实验室/博主、HF、GitHub 爆发项目、90 天内起量新域名、GSC 3d vs 60d 新词、TrustMRR 真实收入榜、Reddit/Freelancer 求工具帖、8 家收款平台新卖家、9 路新发产品源、AdSense 同站长矩阵 + 投流新词 + 用户差评痛点），并用 14 天后 Google Trends 自动复盘各信号命中率（已砍掉 0 命中的竞品 Sitemap diff）。开源，支持 CLI、Agent Skill 与 MCP。"
@@ -525,7 +577,15 @@ function Backlinks({ lang, l, isZh }: { lang: string; l: "zh" | "en"; isZh: bool
         <FromMyPost post={MY_POSTS.backlinks} lang={l} />
       </div>
       <div className={BOX}>
-        <p className="text-sm font-semibold text-gray-900 mb-1">{isZh ? "外链与引用闭环：backlink-guard v0.12.2" : "Backlink & citation guard: backlink-guard v0.12.2"}</p>
+        <p className="text-sm font-semibold text-gray-900 mb-1">
+          {enhance ? (
+            <TrackedLink href={BACKLINK_GUARD} {...OUT} className="hover:text-blue-600 transition-colors">
+              {isZh ? "外链与引用闭环：backlink-guard v0.12.2 ↗" : "Backlink & citation guard: backlink-guard v0.12.2 ↗"}
+            </TrackedLink>
+          ) : (
+            isZh ? "外链与引用闭环：backlink-guard v0.12.2" : "Backlink & citation guard: backlink-guard v0.12.2"
+          )}
+        </p>
         <p className="text-sm text-gray-600 leading-relaxed mb-3">
           {isZh
             ? "12 个 CLI/MCP 命令：提交前查站群/卖链/降权（vet）、查 AI 爬虫能不能读到一个站（ai-access）、按搜索访客找高优目录（find）、扒竞品上线前 90 天首发渠道（competitors --early）、挽回带外链的 404 死链（lost 含 301 建议）、查被 AI Overview 引用的页面（cited）及 5 引擎 AI 引用排名（asked --rank）。"
@@ -804,7 +864,7 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
         </div>
       </section>
 
-      <Beginners isZh={isZh} />
+      <Beginners isZh={isZh} enhance={!isFrozenPath(`/${lang}${GO_GLOBAL}`)} />
 
       <Step
         n={1}
@@ -1105,7 +1165,13 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
             />
           </div>
         </div>
-        <div className="mb-6 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/90 via-white to-emerald-50/70 p-4 md:p-5">
+        <div
+          className={
+            !isFrozenPath(`/${lang}${GO_GLOBAL}`)
+              ? "group relative mb-6 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/90 via-white to-emerald-50/70 p-4 md:p-5 hover:border-blue-400 transition-colors cursor-pointer"
+              : "mb-6 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/90 via-white to-emerald-50/70 p-4 md:p-5"
+          }
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
@@ -1129,7 +1195,11 @@ export default async function GoGlobalPage({ params }: { params: Promise<{ lang:
             </div>
             <Link
               href={`/${lang}${GO_GLOBAL}/ai-readiness`}
-              className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap flex-none"
+              className={
+                !isFrozenPath(`/${lang}${GO_GLOBAL}`)
+                  ? "inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white group-hover:bg-blue-700 transition-colors whitespace-nowrap flex-none after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                  : "inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap flex-none"
+              }
             >
               {isZh ? "免费挂号闯关 →" : "Run Free Diagnosis →"}
             </Link>

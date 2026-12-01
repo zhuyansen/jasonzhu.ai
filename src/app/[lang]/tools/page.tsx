@@ -4,6 +4,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { findWork, PERSON_REF, workNode } from "@/lib/profiles";
 import { withSocialCards } from "@/lib/social";
 import ToolsClient from "./ToolsClient";
+import CopyCommandButton from "./CopyCommandButton";
 
 const SITE_URL = "https://jasonzhu.ai";
 
@@ -256,7 +257,25 @@ export default async function ToolsPage({
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <h3 className="text-lg font-bold text-gray-900">{tool.name[lang]}</h3>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {tool.livePath ? (
+                      <Link
+                        href={`/${lang}${tool.livePath}`}
+                        className="hover:text-blue-600 transition-colors"
+                      >
+                        {tool.name[lang]}
+                      </Link>
+                    ) : (
+                      <a
+                        href={tool.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-blue-600 transition-colors"
+                      >
+                        {tool.name[lang]}
+                      </a>
+                    )}
+                  </h3>
                   <span className="rounded-full bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
                     {tool.badge[lang]}
                   </span>
@@ -267,11 +286,7 @@ export default async function ToolsPage({
                 <p className="text-xs font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/70 rounded-lg px-3 py-2 mb-3">
                   {tool.useCase[lang]}
                 </p>
-                {tool.installCmd && (
-                  <pre className="rounded-lg bg-slate-900 text-slate-100 text-xs font-mono px-3 py-2 mb-4 overflow-x-auto">
-                    <code>{tool.installCmd}</code>
-                  </pre>
-                )}
+                {tool.installCmd && <CopyCommandButton command={tool.installCmd} lang={lang} />}
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-gray-100 text-sm font-medium">

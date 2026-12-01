@@ -309,19 +309,23 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   // 同步浏览器地址栏的 ?domain= 和 &vs= 参数（不触发页面刷新）
   const syncUrlParams = useCallback((primaryDomain: string | null, vsDomains: string[]) => {
     if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    if (primaryDomain) {
-      url.searchParams.set("domain", primaryDomain);
-    } else {
-      url.searchParams.delete("domain");
+    try {
+      const url = new URL(window.location.href);
+      if (primaryDomain) {
+        url.searchParams.set("domain", primaryDomain);
+      } else {
+        url.searchParams.delete("domain");
+      }
+      const cleanVs = vsDomains.filter(Boolean).slice(0, 3);
+      if (cleanVs.length > 0 && primaryDomain) {
+        url.searchParams.set("vs", cleanVs.join(","));
+      } else {
+        url.searchParams.delete("vs");
+      }
+      window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+    } catch {
+      // Ignore history/URL restrictions in sandboxed webviews
     }
-    const cleanVs = vsDomains.filter(Boolean).slice(0, 3);
-    if (cleanVs.length > 0 && primaryDomain) {
-      url.searchParams.set("vs", cleanVs.join(","));
-    } else {
-      url.searchParams.delete("vs");
-    }
-    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
   }, []);
 
   const refreshDashboard = useCallback((q = "") => {
@@ -627,7 +631,27 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   }
 
   function copyText(key: string, text: string) {
-    navigator.clipboard?.writeText(text);
+    const fallbackCopy = () => {
+      try {
+        const el = document.createElement("textarea");
+        el.value = text;
+        el.setAttribute("readonly", "");
+        el.style.position = "fixed";
+        el.style.opacity = "0";
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      } catch {
+        // Ignore copy restrictions in sandboxed webviews
+      }
+    };
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2200);
   }

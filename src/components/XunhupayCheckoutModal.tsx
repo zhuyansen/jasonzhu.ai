@@ -43,11 +43,15 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
   const [tradeOrderId, setTradeOrderId] = useState("");
   const [amount, setAmount] = useState<number | null>(null);
   const [processingPaid, setProcessingPaid] = useState(false);
+  const [checkingStatus, setCheckingStatus] = useState(false);
+  const [statusHint, setStatusHint] = useState("");
+  const [copiedKey, setCopiedKey] = useState(false);
   const [result, setResult] = useState<{ github: string; hubKey: string } | null>(null);
   const mountedAt = useRef<number>(0);
   const pollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const expireTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const visibilityHandler = useRef<(() => void) | null>(null);
+  const checkStatusRef = useRef<(() => Promise<boolean>) | null>(null);
 
   function clearTimers() {
     if (pollTimer.current) {
@@ -62,6 +66,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
       document.removeEventListener("visibilitychange", visibilityHandler.current);
       visibilityHandler.current = null;
     }
+    checkStatusRef.current = null;
   }
 
   useEffect(() => {
@@ -75,6 +80,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
     setErrorMsg("");
     setAlreadyMember(false);
     setProcessingPaid(false);
+    setStatusHint("");
 
     if (channel === "stripe") {
       try {
@@ -144,28 +150,34 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
       }
 
       clearTimers();
-      const checkStatus = async () => {
+      const checkStatus = async (): Promise<boolean> => {
         try {
           const r = await fetch(`/api/checkout/xunhupay/status?order=${encodeURIComponent(data.tradeOrderId)}`, { cache: "no-store" });
-          if (!r.ok) return;
+          if (!r.ok) return false;
           const s = await r.json();
           if (s.status === "processing") {
             setProcessingPaid(true);
+            setStatusHint("");
             if (expireTimer.current) {
               clearTimeout(expireTimer.current);
               expireTimer.current = null;
             }
+            return true;
           } else if (s.status === "completed") {
             clearTimers();
             promoteGuestProfile({ member_role: "member", paid_member: true });
             window.posthog?.capture?.("checkout_completed", { channel, currency: "CNY", amount: data.amount, ...heardFromTrackParam(heardFrom) });
             setResult({ github: s.github, hubKey: s.hubKey });
             setStep("done");
+            return true;
           }
+          return false;
         } catch {
           // 手机切到微信再切回浏览器时偶发断网，静默等下次轮询，避免抛未捕获异常
+          return false;
         }
       };
+      checkStatusRef.current = checkStatus;
       pollTimer.current = setInterval(checkStatus, 3000);
       visibilityHandler.current = () => {
         if (document.visibilityState === "visible") void checkStatus();
@@ -182,9 +194,54 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
     }
   }
 
-  const copyKey = async () => {
+  const handleManualCheck = async () => {
+    if (!checkStatusRef.current || checkingStatus) return;
+    setCheckingStatus(true);
+    setStatusHint("");
+    const paid = await checkStatusRef.current();
+    setCheckingStatus(false);
+    if (!paid) {
+      setStatusHint(
+        isZh
+          ? "暂未收到支付回调，如刚完成付款请等 3–5 秒后再点一次"
+          : "Payment not confirmed yet — if you just paid, wait 3–5 seconds and check again"
+      );
+    }
+  };
+
+  const switchToStripeFromQr = () => {
+    clearTimers();
+    setStatusHint("");
+    setChannel("stripe");
+    setStep("form");
+  };
+
+  const copyKey = () => {
     if (!result?.hubKey) return;
-    await navigator.clipboard.writeText(result.hubKey);
+    const onCopied = () => {
+      setCopiedKey(true);
+      setTimeout(() => setCopiedKey(false), 2000);
+    };
+    const fallbackCopy = () => {
+      try {
+        const el = document.createElement("textarea");
+        el.value = result.hubKey;
+        el.setAttribute("readonly", "");
+        el.style.position = "fixed";
+        el.style.opacity = "0";
+        document.body.appendChild(el);
+        el.select();
+        if (document.execCommand("copy")) onCopied();
+        document.body.removeChild(el);
+      } catch {
+        // Ignore clipboard restrictions
+      }
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(result.hubKey).then(onCopied).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
   };
 
   return (
@@ -198,7 +255,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-sm"
+          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-sm cursor-pointer"
           aria-label="close"
         >
           ✕
@@ -217,7 +274,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                     <button
                       type="button"
                       onClick={() => setChannel("wechat")}
-                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                         channel === "wechat" ? "border-green-500 bg-green-50 text-green-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
                       }`}
                     >
@@ -226,7 +283,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                     <button
                       type="button"
                       onClick={() => setChannel("stripe")}
-                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                         channel === "stripe" ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
                       }`}
                     >
@@ -238,7 +295,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                     <button
                       type="button"
                       onClick={() => setChannel("stripe")}
-                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                         channel === "stripe" ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
                       }`}
                     >
@@ -247,7 +304,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                     <button
                       type="button"
                       onClick={() => setChannel("wechat")}
-                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                      className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                         channel === "wechat" ? "border-green-500 bg-green-50 text-green-700" : "border-gray-200 text-gray-600 hover:border-gray-300"
                       }`}
                     >
@@ -259,7 +316,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                   <button
                     type="button"
                     onClick={() => setChannel("alipay")}
-                    className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors ${
+                    className={`py-2.5 px-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                       channel === "alipay" ? "border-blue-500 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600"
                     }`}
                   >
@@ -283,66 +340,84 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                 <p className="text-xs text-gray-400 mt-1">{isZh ? "已登录账号的邮箱，直接绑定到当前账号" : "Locked to your logged-in account's email"}</p>
               )}
             </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">
+            {channel !== "stripe" && (
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1.5">
+                  {isZh ? "微信号" : "WeChat ID"}
+                </label>
+                <input
+                  required
+                  value={wechat}
+                  onChange={(e) => setWechat(e.target.value)}
+                  placeholder={isZh ? "拉你进会员群用" : "So we can add you to the member group"}
+                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
+                />
+              </div>
+            )}
+            <details
+              open={Boolean(initialGithub || ref)}
+              className="rounded-lg border border-gray-100 bg-gray-50/60 px-3.5 py-2.5"
+            >
+              <summary className="cursor-pointer text-xs font-medium text-gray-500 hover:text-gray-800 select-none">
                 {channel === "stripe"
                   ? isZh
-                    ? "微信号（可选，拉会员群用）"
-                    : "WeChat ID (optional — only for WeChat group)"
+                    ? "选填：微信号 / GitHub / 推荐码 / 来源"
+                    : "Optional: WeChat, GitHub, referral code & source"
                   : isZh
-                    ? "微信号"
-                    : "WeChat ID"}
-              </label>
-              <input
-                required={channel !== "stripe"}
-                value={wechat}
-                onChange={(e) => setWechat(e.target.value)}
-                placeholder={
-                  channel === "stripe"
-                    ? isZh
-                      ? "海外没有微信可留空"
-                      : "Optional — skip if you don't use WeChat"
-                    : isZh
-                      ? "拉你进会员群用"
-                      : "So we can add you to the member group"
-                }
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">
-                {isZh ? "GitHub 用户名（可选）" : "GitHub username (optional)"}
-              </label>
-              <input
-                value={github}
-                onChange={(e) => setGithub(e.target.value)}
-                placeholder={isZh ? "没有就先跳过，之后在会员中心补填" : "Skip if you don't have one — add it later"}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1.5">
-                {isZh ? "推荐码（选填）" : "Referral code (optional)"}
-              </label>
-              <input
-                value={ref}
-                onChange={(e) => setRef(e.target.value.toUpperCase())}
-                placeholder={isZh ? "朋友推荐的话填 TA 的推荐码" : "If a member referred you"}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm font-mono uppercase focus:border-[var(--primary)] focus:outline-none"
-              />
-              {ref && (
-                <p className="text-xs text-green-600 mt-1">{isZh ? "✓ 已带上推荐关系" : "✓ Referral applied"}</p>
-              )}
-            </div>
-            <HeardFromField
-              lang={lang}
-              labeled
-              value={heardFrom}
-              note={heardFromNote}
-              onValueChange={setHeardFrom}
-              onNoteChange={setHeardFromNote}
-              controlClassName="px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
-            />
+                    ? "选填：GitHub 用户名 / 推荐码 / 来源"
+                    : "Optional: GitHub username, referral code & source"}
+                {ref ? (isZh ? ` · 已带推荐码 ${ref}` : ` · Ref ${ref}`) : ""}
+              </summary>
+              <div className="space-y-3 pt-3">
+                {channel === "stripe" && (
+                  <div>
+                    <label className="block text-xs font-medium text-gray-500 mb-1">
+                      {isZh ? "微信号（可选，拉会员群用）" : "WeChat ID (optional — only for WeChat group)"}
+                    </label>
+                    <input
+                      value={wechat}
+                      onChange={(e) => setWechat(e.target.value)}
+                      placeholder={isZh ? "海外没有微信可留空" : "Skip if you don't use WeChat"}
+                      className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
+                    />
+                  </div>
+                )}
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">
+                    {isZh ? "GitHub 用户名（可选）" : "GitHub username (optional)"}
+                  </label>
+                  <input
+                    value={github}
+                    onChange={(e) => setGithub(e.target.value)}
+                    placeholder={isZh ? "没有就先跳过，之后在会员中心补填" : "Skip if you don't have one — add it later"}
+                    className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">
+                    {isZh ? "推荐码（选填）" : "Referral code (optional)"}
+                  </label>
+                  <input
+                    value={ref}
+                    onChange={(e) => setRef(e.target.value.toUpperCase())}
+                    placeholder={isZh ? "朋友推荐的话填 TA 的推荐码" : "If a member referred you"}
+                    className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm font-mono uppercase focus:border-[var(--primary)] focus:outline-none"
+                  />
+                  {ref && (
+                    <p className="text-xs text-green-600 mt-1">{isZh ? "✓ 已带上推荐关系" : "✓ Referral applied"}</p>
+                  )}
+                </div>
+                <HeardFromField
+                  lang={lang}
+                  labeled
+                  value={heardFrom}
+                  note={heardFromNote}
+                  onValueChange={setHeardFrom}
+                  onNoteChange={setHeardFromNote}
+                  controlClassName="px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none"
+                />
+              </div>
+            </details>
             {errorMsg && (
               <p className="text-sm text-red-500">
                 {errorMsg}
@@ -361,7 +436,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="w-full py-3 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
                 >
                   {submitting
                     ? isZh
@@ -421,6 +496,36 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
                 {isZh ? "手机端支付：长按保存或截图二维码，打开微信「扫一扫 → 相册」识别" : "On mobile: save/screenshot the QR code and scan from album in WeChat"}
               </p>
             )}
+            {!processingPaid && (
+              <div className="mt-4 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={handleManualCheck}
+                  disabled={checkingStatus}
+                  className="w-full py-2 px-3 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:border-gray-400 hover:text-gray-900 transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  {checkingStatus
+                    ? isZh
+                      ? "正在检查支付状态…"
+                      : "Checking payment status…"
+                    : isZh
+                      ? "我已完成支付，立即检查状态"
+                      : "I've paid — check status now"}
+                </button>
+                {statusHint && <p className="text-[11px] text-amber-600">{statusHint}</p>}
+                {channel === "wechat" && (
+                  <button
+                    type="button"
+                    onClick={switchToStripeFromQr}
+                    className="text-xs text-blue-600 hover:underline py-1 cursor-pointer"
+                  >
+                    {isZh
+                      ? `手机扫码不便？改用国际卡 / Apple Pay ($${STRIPE_CLUB_USD_AMOUNT}) →`
+                      : `Trouble scanning? Switch to Card / Apple Pay ($${STRIPE_CLUB_USD_AMOUNT}) →`}
+                  </button>
+                )}
+              </div>
+            )}
             {/* 微信"唤醒跳转支付"官方已关闭（2025-11-06 起），这个跳转链接对微信渠道点了没反应，只有支付宝还能用 */}
             {channel === "alipay" && payUrl && (
               <a href={payUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[var(--primary)] hover:underline mt-3 inline-block">
@@ -442,7 +547,7 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
             <p className="text-sm text-gray-400 mb-5">{isZh ? "5 分钟内没扫码，重新生成一个" : "Not scanned within 5 minutes"}</p>
             <button
               onClick={() => setStep("form")}
-              className="w-full py-3 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity"
+              className="w-full py-3 bg-[var(--primary)] text-white font-semibold rounded-xl hover:opacity-90 transition-opacity cursor-pointer"
             >
               {isZh ? "重新生成 →" : "Regenerate →"}
             </button>
@@ -463,8 +568,12 @@ export default function XunhupayCheckoutModal({ lang, onClose, initialEmail = ""
               <code className="text-green-400 text-xs break-all">{result.hubKey}</code>
             </div>
             <div className="flex gap-3">
-              <button onClick={copyKey} className="flex-1 py-2.5 border border-gray-200 rounded-lg text-sm hover:border-[var(--primary)] hover:text-[var(--primary)]">
-                {isZh ? "复制 Key" : "Copy key"}
+              <button
+                type="button"
+                onClick={copyKey}
+                className="flex-1 py-2.5 border border-gray-200 rounded-lg text-sm hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
+              >
+                {copiedKey ? (isZh ? "已复制 ✓" : "Copied ✓") : isZh ? "复制 Key" : "Copy key"}
               </button>
               <a
                 href={isLoggedIn ? `/${lang}/dashboard` : `/${lang}/login?mode=signup&email=${encodeURIComponent(email)}`}
