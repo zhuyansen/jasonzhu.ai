@@ -120,6 +120,14 @@
     {
       "date": "2026-12-01",
       "note": "页面改动（非冻结页，冻结页 0 变更，提交 91ef9b18）：AI 回答时现抓最多的内容页加署名。依据：Supabase ai_crawler_all 最近 30 天（11-01～12-01）*-User 爬虫、状态 200–399，Claude 5.5 提示词库详情页合计 2,953 次（英文 2,761、中文 192），前 10 个非冻结内容页里 7 个是这个模板。改动：Claude 5.5 提示词库详情页 1,382 页、ChatGPT Images 2.6 详情页 110 页、动效分类页 2 页、/zh/prompts/claude-opus-5-5 1 页，h1 下加署名和出处句，JSON-LD 加页面级 author 指向 #person；非冻结博客页 201 页的文末作者卡换成 12-01 定的本人标准简介（ops/geo/entity-bios.json）；/zh/about 加分工和 ORCID（只写文字）。/zh/blog/us-llc-developer-accounts 开头 11-19 起已有署名、Article 已有 author，没动。冻结的 /en/prompts/claude-opus-5-5、/en/about 用 isFrozenPath 条件渲染挡住；base 与改动后各构建一次，32 个冻结页 64 个 .html/.rsc 文件归一化后完全一致。页尾和 /en/about 的简介改在分支 entity/gigalinks-frozen-fixes（79964497），2027-01-02 上线。"
+    },
+    {
+      "date": "2026-11-28",
+      "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：51263db（北京时间 11-28 22:28）给每个页面的 <head> 加了 WebMCP Origin Trial 的 meta（<meta http-equiv=\"origin-trial\">，src/app/[lang]/layout.tsx），同时在 next.config.ts 加了同一个令牌的 Origin-Trial 响应头。32 个冻结页渲染出来的 HTML 都多了这一行，页面正文没变。"
+    },
+    {
+      "date": "2026-11-29",
+      "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：cb29d35（北京时间 11-29 12:41）。(1) 中文 layout 文案：站点 JSON-LD 的中文描述、GoSail Club 服务节点的中文名和描述、中文版 title、description、keywords、OG/Twitter 卡片，zh.json 首页标题和简介，冻结的 /zh/blog/video-to-live-photo 上看得到。(2) 页头导航（Header.tsx）去掉了「Beta」「New」小标和 GoSail Club 前的 ⛵，32 个冻结页的页头都变了。(3) 首页（page.tsx）重做 Hero，并拿掉了「/en 冻结、只显示 11-26 之前文章」的判断，冻结的 /en 首页样子和文章卡片都变了。"
     }
   ],
   "experiments": [
