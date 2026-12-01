@@ -60,7 +60,7 @@ export default async function GeoSkillDetailPage({
   const pageUrl = `${SITE_URL}/${lang}/skills/${skill.slug}`;
   const rawFullUrl = `${SITE_URL}${skill.rawPath}`;
   const installCmd = `mkdir -p .claude/skills/${skill.slug} && curl -fsSL ${rawFullUrl} -o .claude/skills/${skill.slug}/SKILL.md`;
-  const otherSkills = GEO_SKILLS.filter((s) => s.slug !== skill.slug);
+  const otherSkills = GEO_SKILLS.filter((s) => s.slug !== skill.slug).slice(0, 6);
 
   const jsonLd = {
     "@context": "https://schema.org",

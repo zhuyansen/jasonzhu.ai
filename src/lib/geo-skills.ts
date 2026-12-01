@@ -336,6 +336,481 @@ Every image embedded in Markdown/MDX/HTML must pass all 7 gates:
 7. **Caption & Source Line:** Every data chart must include a \`<figcaption>\` stating sample size \`n\`, capture date, and data source URL so journalists and AI agents can cite it accurately.
 `,
   },
+  {
+    slug: "llms-txt-validator",
+    name: "llms-txt-validator",
+    version: "1.0.0",
+    updated: "2026-12-01",
+    category: { en: "AI Agent Discovery", zh: "AI Agent 协议与发现" },
+    title: {
+      en: "llms.txt Generator & Spec Validator Skill",
+      zh: "llms.txt 生成与规范校验 Skill",
+    },
+    summary: {
+      en: "Generate and audit a clean /llms.txt, /llms-full.txt, RFC 8288 Link header, and raw .md twin URLs so ChatGPT, Claude, and coding agents ingest your highest-signal pages without choking on site dumps.",
+      zh: "生成并校验规范的 /llms.txt、/llms-full.txt、RFC 8288 Link 响应头与 Markdown 镜像（.md），让 ChatGPT、Claude 与编码 Agent 高信噪比读取全站核心页面。",
+    },
+    tags: ["llms.txt", "AI Discovery", "Markdown", "RFC 8288", "Agent SEO"],
+    worksWith: ["Claude Code", "Cursor", "Codex CLI", "Next.js", "Cloudflare"],
+    keywords: [
+      "llms.txt generator",
+      "llms.txt validator",
+      "llms.txt best practices",
+      "claude code llms.txt skill",
+    ],
+    rawPath: "/skills/llms-txt-validator/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/geo/ai-readiness-100", zh: "/zh/geo/ai-readiness-100" },
+        label: { en: "Live Data: /llms.txt Adoption Across Top 100 AI SaaS", zh: "实测数据：Top 100 AI SaaS 的 /llms.txt 覆盖率" },
+      },
+      {
+        href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
+        label: { en: "Test Your Domain's /llms.txt Live", zh: "立即在线检测你的 /llms.txt" },
+      },
+    ],
+    skillMd: `---
+name: llms-txt-validator
+description: Generate and validate a spec-compliant /llms.txt index, /llms-full.txt archive, RFC 8288 discovery headers, and clean Markdown (.md) twins for LLM retrieval and coding agents.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# llms.txt Generator & Spec Validator
+
+Use this skill when creating or auditing \`/llms.txt\` for a SaaS product, developer documentation site, or content hub. Most \`/llms.txt\` files fail because they dump 500 unfiltered sitemap URLs instead of curating high-signal canonical sources.
+
+## Specification Gates (7 Checks)
+
+### 1. Structural Compliance (llmstxt.org Spec)
+- **Single H1:** \`# <Site or Brand Name>\` on line 1.
+- **Concise Blockquote Summary:** Immediately under H1, a 1–3 sentence \`> ...\` summary stating what the product/site does, who built it, and its canonical domain.
+- **Curated H2 Sections:** Group links under clear H2 headings (\`## Docs\`, \`## Primary Research\`, \`## API & Pricing\`, \`## Author / Entity\`, \`## Optional\`).
+- **Bullet Format:** Every entry must follow \`- [Exact Title](https://...): One-line factual description\`.
+
+### 2. Signal-to-Noise Weight Budget
+- Keep \`/llms.txt\` strictly **<= 15 KB** (typically 15–40 pillar URLs) so agents can read the whole file in a single cheap context pass.
+- Put full archives, changelogs, or complete inline dumps at \`/llms-full.txt\` and link it under \`## Optional\`.
+
+### 3. HTTP & Content-Type Hygiene
+Verify via \`curl -sI https://<domain>/llms.txt\`:
+- HTTP status is \`200 OK\` (no redirect chain, no soft-404 HTML page).
+- \`Content-Type: text/plain; charset=utf-8\` (or \`text/markdown; charset=utf-8\`).
+- Never blocked by Cloudflare Bot Fight Mode, geo-fencing, or \`robots.txt\`.
+
+### 4. Link Integrity & Auth Check
+Sample or crawl every URL listed in \`/llms.txt\`:
+- Zero \`404\`, \`403\`, \`5xx\`, or login-walled URLs.
+- Prefer direct \`.md\` twin URLs (e.g. \`/docs/auth.md\` or \`/en/blog/post.md\`) where available, since clean Markdown cuts LLM token cost by 60–80% vs bloated HTML.
+
+### 5. RFC 8288 Discovery Header
+Add an HTTP \`Link\` header on the homepage (\`/\`):
+\`\`\`http
+Link: </llms.txt>; rel="describedby"; type="text/plain"
+\`\`\`
+
+### 6. Entity & Author Grounding
+Include a dedicated \`## About / Canonical Entity\` block with the official legal company name, founder name (with disambiguation if needed), canonical \`/about\` URL, and primary external profiles (GitHub, docs, Zenodo/DOI).
+
+### 7. Output Deliverable
+Always return:
+1. Pass/Fail scorecard across all 7 gates.
+2. Exact broken/bloated URLs to prune.
+3. A ready-to-deploy \`/llms.txt\` draft + Next.js/Cloudflare route config snippet.
+`,
+  },
+  {
+    slug: "robots-ai-crawler-audit",
+    name: "robots-ai-crawler-audit",
+    version: "1.0.0",
+    updated: "2026-12-01",
+    category: { en: "AI Crawlers & Technical SEO", zh: "AI 爬虫与 robots.txt 审计" },
+    title: {
+      en: "robots.txt & AI Crawler Access Audit Skill",
+      zh: "robots.txt 与 AI 爬虫放行策略审计 Skill",
+    },
+    summary: {
+      en: "Separate AI search/retrieval bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) from model training crawlers (GPTBot, ClaudeBot), catch silent Cloudflare WAF blocks, and ship a clean robots.txt.",
+      zh: "精准区分 AI 搜索抓取爬虫（OAI-SearchBot / PerplexityBot / Claude-SearchBot）与模型训练爬虫（GPTBot / ClaudeBot），排查 Cloudflare WAF 误拦截并输出标准 robots.txt。",
+    },
+    tags: ["robots.txt", "AI Crawlers", "OAI-SearchBot", "PerplexityBot", "Cloudflare WAF"],
+    worksWith: ["Claude Code", "Cursor", "Codex CLI", "Cloudflare", "Vercel"],
+    keywords: [
+      "robots.txt ai crawlers",
+      "oai-searchbot vs gptbot robots.txt",
+      "allow perplexitybot claudebot",
+      "cloudflare ai bot blocking seo",
+    ],
+    rawPath: "/skills/robots-ai-crawler-audit/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/research/ai-crawlers", zh: "/zh/research/ai-crawlers" },
+        label: { en: "Live AI Crawler & Citation Telemetry", zh: "AI 爬虫抓取与引用公开实测数据" },
+      },
+      {
+        href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
+        label: { en: "Run Live AI Crawler & WAF Check", zh: "实时检测域名是否被 WAF 误拦 AI 爬虫" },
+      },
+    ],
+    skillMd: `---
+name: robots-ai-crawler-audit
+description: Audit robots.txt and edge WAF behavior across all major AI search and training user-agents. Separates live search citation bots from training scrapers and verifies real HTTP 200 zero-JS responses.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# robots.txt & AI Crawler Access Audit
+
+Many SaaS sites accidentally vanish from ChatGPT Search, Perplexity, and Claude because an aggressive \`robots.txt\` rule or Cloudflare's default *"Block AI Scrapers and Crawlers"* toggle blocks live search bots alongside training scrapers.
+
+## Bot Taxonomy (Never Confuse Search vs. Training)
+
+### Tier 1: Live AI Search & User-Triggered Retrieval (ALLOW for AI Visibility)
+- \`OAI-SearchBot\` — ChatGPT Search index crawler
+- \`ChatGPT-User\` — Live user-triggered fetches inside ChatGPT
+- \`PerplexityBot\` & \`Perplexity-User\` — Perplexity answer engine crawlers
+- \`Claude-SearchBot\` & \`Claude-User\` — Anthropic Claude web search & live fetches
+- \`Googlebot\` — Powers Google Search, AI Overviews, and AI Mode (also followed by Brave Search)
+- \`Bingbot\` — Powers Bing & feeds parts of ChatGPT Search
+
+### Tier 2: Foundation Model Training Crawlers (Policy Choice)
+- \`GPTBot\` (OpenAI training)
+- \`ClaudeBot\` (Anthropic training)
+- \`Google-Extended\` (Gemini training control — does **not** block Google Search or AI Overviews)
+- \`CCBot\` (Common Crawl), \`Meta-ExternalAgent\`, \`Bytespider\`, \`Amazonbot\`
+
+## 4-Step Audit Workflow
+
+### Step 1: Parse \`/robots.txt\`
+Check for:
+- Accidental \`Disallow: /\` under \`User-agent: *\` or specific Tier 1 bots.
+- Missing \`Sitemap: https://<domain>/sitemap.xml\` directive.
+- Disallowing \`/api/\`, \`/admin\`, \`/dashboard\`, and infinite search query parameters (\`/*?q=\`) to protect crawl budget.
+
+### Step 2: Live Edge WAF & User-Agent Probe
+\`robots.txt\` saying \`Allow: /\` means nothing if Cloudflare / Vercel WAF returns \`403 Forbidden\` or a JS Challenge page (\`cf-mitigated: challenge\`). Run live HTTP probes with realistic UAs:
+\`\`\`bash
+for ua in "OAI-SearchBot/1.0" "PerplexityBot/1.0" "Claude-SearchBot/1.0" "GPTBot/1.2" "Googlebot/2.1"; do
+  code=$(curl -s -o /dev/null -w "%{http_code}" -A "$ua" "https://<domain>/")
+  echo "$ua -> HTTP $code"
+done
+\`\`\`
+Any \`403\`, \`429\`, or \`503\` on Tier 1 bots is a **critical visibility blocker**.
+
+### Step 3: Zero-JS Content Visibility Check
+AI search bots rarely execute heavy client-side React/Vue hydration. Fetch the raw HTML without JS and verify:
+- Main H1, pricing/feature tables, and canonical \`<link>\` exist in the initial SSR payload.
+- Response time is \`< 1500 ms\` and uncompressed HTML size is \`< 1.5 MB\`.
+
+### Step 4: Output Clean \`robots.txt\` Template
+Produce a ready-to-commit \`robots.txt\` matching the user's policy (either *Open for Search + Training* or *Allow Search Citations, Disallow Training Only*), including \`Content-Signal\` headers where appropriate and an explicit Cloudflare WAF exception checklist.
+`,
+  },
+  {
+    slug: "schema-org-graph-builder",
+    name: "schema-org-graph-builder",
+    version: "1.0.0",
+    updated: "2026-12-01",
+    category: { en: "Structured Data & JSON-LD", zh: "结构化数据与 JSON-LD 图谱" },
+    title: {
+      en: "Schema.org @graph JSON-LD Builder & Validator Skill",
+      zh: "Schema.org @graph 结构化数据构建与校验 Skill",
+    },
+    summary: {
+      en: "Build clean, interconnected Schema.org @graph JSON-LD (WebSite, Organization, Person, SoftwareApplication, Article, Dataset) using stable @id links—with zero orphaned nodes or sameAs contamination.",
+      zh: "用稳定 @id 锚点构建互联的 Schema.org @graph JSON-LD（WebSite / Organization / Person / SoftwareApplication / Article / Dataset），杜绝孤立节点与 sameAs 污染。",
+    },
+    tags: ["Schema.org", "JSON-LD", "@graph", "Structured Data", "Next.js SEO"],
+    worksWith: ["Claude Code", "Cursor", "Codex CLI", "Next.js", "Astro"],
+    keywords: [
+      "schema.org graph generator",
+      "json-ld entity graph seo",
+      "nextjs json-ld best practices",
+      "schema org id linking",
+    ],
+    rawPath: "/skills/schema-org-graph-builder/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/skills/geo-entity-gap-audit", zh: "/zh/skills/geo-entity-gap-audit" },
+        label: { en: "Pair With: GEO Entity Gap Audit Skill", zh: "搭配使用：GEO 实体缺口诊断 Skill" },
+      },
+      {
+        href: { en: "/en/go-global/official-docs", zh: "/zh/go-global/official-docs" },
+        label: { en: "26 Verified Official Google & Schema Docs", zh: "26 篇 Google 与官方结构化数据文档" },
+      },
+    ],
+    skillMd: `---
+name: schema-org-graph-builder
+description: Generate and audit interconnected Schema.org @graph JSON-LD blocks using stable @id references across WebSite, Organization, Person, Article, SoftwareApplication, and Dataset pages.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# Schema.org @graph JSON-LD Builder & Validator
+
+Disconnected JSON-LD scripts create fragmented entities in Google and LLM knowledge graphs. Use this skill to unify page markup into a single deterministic \`@graph\` connected by stable \`@id\` URIs.
+
+## Golden \`@id\` Architecture
+Define permanent fragment IDs anchored to canonical URLs:
+- Website: \`https://<domain>/#website\`
+- Organization: \`https://<domain>/#organization\`
+- Founder / Author: \`https://<domain>/#person\`
+- Current Page: \`https://<domain>/<path>#webpage\`
+- Primary Content: \`https://<domain>/<path>#article\` (or \`#dataset\`, \`#software\`, \`#skill\`)
+
+## Strict Graph Hygiene Rules
+1. **Single \`@context\`:** Emit one \`<script type="application/ld+json">\` with \`"@context": "https://schema.org"\` and a \`"@graph": [...] \` array per page.
+2. **Never Conflate Entity Types:**
+   - Put personal social profiles (LinkedIn, GitHub, X, ORCID) ONLY on \`Person.sameAs\`.
+   - Put company profiles (Crunchbase, LinkedIn Company, Wikidata company Q-ID) ONLY on \`Organization.sameAs\`.
+   - Never put papers, DOIs, npm/PyPI packages, or separate product domains inside \`Person.sameAs\`.
+3. **Reference, Don't Duplicate:** On blog posts or product pages, link \`"author": { "@id": "https://<domain>/#person" }\` and \`"publisher": { "@id": "https://<domain>/#organization" }\` rather than re-declaring conflicting author objects.
+4. **Visible Parity Rule (Google Policy):** Every claim in JSON-LD (dates, prices, ratings, FAQ answers, author names) must match visible content rendered on the page. Never inject fake \`AggregateRating\` or hidden \`FAQPage\` spam.
+5. **No Deprecated / Dead Types:** Skip deprecated \`HowTo\` rich result chasing unless genuinely instructional; focus on \`Article\`, \`SoftwareApplication\`, \`SoftwareSourceCode\`, \`Dataset\`, \`ProfilePage\`, \`Organization\`, \`BreadcrumbList\`.
+
+## Verification Checklist
+Before finishing any implementation:
+1. Parse every \`<script type="application/ld+json">\` block with \`JSON.parse()\` to guarantee zero syntax/escaping bugs.
+2. Confirm every internal \`@id\` reference resolves to a node in the site graph.
+3. Confirm \`datePublished\` and \`dateModified\` use ISO-8601 format (\`YYYY-MM-DD\` or full timestamp with timezone).
+4. Verify zero \`undefined\` or empty-string fields remain in the serialized JSON.
+`,
+  },
+  {
+    slug: "ga4-chatgpt-ai-traffic",
+    name: "ga4-chatgpt-ai-traffic",
+    version: "1.0.0",
+    updated: "2026-12-01",
+    category: { en: "AI Search Analytics", zh: "AI 流量归因与 GA4 实战" },
+    title: {
+      en: "Track Organic ChatGPT & AI Search Traffic in GA4 Skill",
+      zh: "GA4 追踪 ChatGPT 与 AI 搜索自然流量实战 Skill",
+    },
+    summary: {
+      en: "Configure a dedicated GA4 AI Search channel group, maintained referral regex (ChatGPT, Perplexity, Claude, Gemini, Copilot), and conversion comparison report—without paid UTM pollution.",
+      zh: "在 GA4 中配置专属 AI Search 渠道分组、维护完整的 ChatGPT / Perplexity / Claude / Gemini 引荐正则，并对比 AI 流量与传统自然搜索的真实转化率。",
+    },
+    tags: ["GA4", "ChatGPT Traffic", "AI Referrals", "Attribution", "Analytics"],
+    worksWith: ["Claude Code", "Cursor", "GA4", "Looker Studio", "BigQuery"],
+    keywords: [
+      "track organic traffic from chatgpt in ga4",
+      "ga4 ai search channel group regex",
+      "perplexity traffic ga4",
+      "chatgpt referral analytics",
+    ],
+    rawPath: "/skills/ga4-chatgpt-ai-traffic/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/skills/gsc-genai-branded-halo", zh: "/zh/skills/gsc-genai-branded-halo" },
+        label: { en: "Pair With: GSC Native Branded Halo Tracker", zh: "搭配使用：GSC 原生品牌词光环追踪" },
+      },
+      {
+        href: { en: "/en/research/ai-crawlers", zh: "/zh/research/ai-crawlers" },
+        label: { en: "Live AI Crawler & Referral Benchmarks", zh: "AI 爬虫与引用流量公开数据" },
+      },
+    ],
+    skillMd: `---
+name: ga4-chatgpt-ai-traffic
+description: Set up accurate organic ChatGPT, Perplexity, Claude, Gemini, and Copilot referral tracking in GA4 via custom Channel Groups, Explorations, and BigQuery SQL—excluding paid traffic and vanity pageviews.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# Track Organic Traffic from ChatGPT & AI Search in GA4
+
+By default, GA4 dumps ChatGPT, Perplexity, and Claude clicks into generic **Referral** (or **Direct** when links strip referrers), hiding your highest-intent buyers. Use this skill to isolate and benchmark AI organic traffic cleanly.
+
+## Step 1: Canonical AI Search Source Regex (2026)
+Use this case-insensitive regex for \`Session source\`:
+\`\`\`regex
+(?i)(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)
+\`\`\`
+Note: ChatGPT automatically appends \`?utm_source=chatgpt.com\` on many outbound citation links—matching \`Session source\` captures **both** UTM-tagged clicks and referrer-only clicks.
+
+## Step 2: Create a Custom GA4 Channel Group
+1. Go to **GA4 Admin -> Data display -> Channel groups -> Create new channel group** (copy Default Channel Group).
+2. Add a new channel named **\`AI Search\`** with two AND conditions:
+   - \`Source\` **matches regex** (use the regex above)
+   - \`Medium\` **does not match regex** \`(?i)(cpc|ppc|paid|display|cpm|affiliate)\`
+3. **CRITICAL:** Drag **\`AI Search\`** **above** \`Referral\` and \`Organic Search\` in the channel order list; otherwise GA4 matches \`Referral\` first and your new channel stays at zero.
+
+## Step 3: Build a Conversion-First Exploration Report
+Create a GA4 **Free-form Exploration** comparing \`Session custom channel group\` = \`AI Search\` vs \`Organic Search\`:
+- **Rows:** \`Landing page + query string\`, \`Session source\`
+- **Metrics:** \`Sessions\`, \`Engaged sessions\`, \`Engagement rate\`, \`Key events\`, \`Session key event rate\`
+- **Why:** AI search sessions are often 2–10% of Google organic volume but frequently convert 2–4x higher because the user already pre-qualified your product inside the chat.
+
+## Step 4: Optional BigQuery SQL Snippet
+\`\`\`sql
+SELECT
+  CASE
+    WHEN REGEXP_CONTAINS(LOWER(traffic_source.source), r'(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|grok\\.com)')
+      AND NOT REGEXP_CONTAINS(LOWER(IFNULL(traffic_source.medium, '')), r'(cpc|ppc|paid)')
+    THEN 'AI Search'
+    ELSE 'Other'
+  END AS ai_channel,
+  traffic_source.source,
+  COUNT(DISTINCT CONCAT(user_pseudo_id, '-', (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id'))) AS sessions
+FROM \`your_project.analytics_XXXX.events_*\`
+WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 28 DAY))
+  AND FORMAT_DATE('%Y%m%d', CURRENT_DATE())
+GROUP BY 1, 2
+ORDER BY sessions DESC;
+\`\`\`
+
+## Step 5: Pair With Branded Search Halo
+Always remind stakeholders that direct AI clicks undercount true AI impact (many users copy your brand name from ChatGPT into Google). Pair this report with **GSC \`brandedClassification\`** (\`gsc-genai-branded-halo\`) for the full attribution picture.
+`,
+  },
+  {
+    slug: "reddit-ai-visibility-playbook",
+    name: "reddit-ai-visibility-playbook",
+    version: "1.0.0",
+    updated: "2026-12-01",
+    category: { en: "Off-Site Co-Citation & GEO", zh: "站外共现与 Reddit GEO" },
+    title: {
+      en: "Reddit Strategy for AI Search Visibility (GEO) Skill",
+      zh: "面向 AI 搜索引用的 Reddit 高信噪比增长策略 Skill",
+    },
+    summary: {
+      en: "Earn authentic, ban-proof Reddit mentions that Google AI Overviews, ChatGPT, and Perplexity repeatedly cite: thread discovery, evidence-first replies, founder disclosure, and citation monitoring.",
+      zh: "通过零垃圾广告、防封号的 Reddit 真实参与赢得 Google AI Overviews、ChatGPT 与 Perplexity 的高频引用：高权帖子发现、数据先行回复、创始人透明披露与引用监测。",
+    },
+    tags: ["Reddit SEO", "AI Visibility", "Co-Citation", "Perplexity", "B2B GEO"],
+    worksWith: ["Claude Code", "Cursor", "Codex CLI", "OpenSEO MCP"],
+    keywords: [
+      "reddit strategy for ai visibility",
+      "reddit seo for chatgpt",
+      "get cited by perplexity reddit",
+      "b2b saas reddit geo",
+    ],
+    rawPath: "/skills/reddit-ai-visibility-playbook/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/geo/payments-mor", zh: "/zh/geo/payments-mor" },
+        label: { en: "See Which Domains AI Cites in Payments & MoR", zh: "看 AI 在收款月榜里到底引用了哪些站外来源" },
+      },
+      {
+        href: { en: "/en/go-global/geo-decision-kit", zh: "/zh/go-global/geo-decision-kit" },
+        label: { en: "GEO Keyword & Brand Evidence Decision Kit", zh: "GEO 选词与品牌证据决策器" },
+      },
+    ],
+    skillMd: `---
+name: reddit-ai-visibility-playbook
+description: Execute a non-spammy, ban-proof Reddit co-citation strategy to increase brand mentions in ChatGPT, Perplexity, and Google AI Overviews using verifiable buyer evidence and high-ranking thread discovery.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# Reddit Strategy for AI Search Visibility (GEO)
+
+Reddit is consistently one of the top cited domains across Google AI Overviews, Perplexity, and ChatGPT Search for software comparisons and buyer advice. Astroturfing gets banned fast and destroys trust—use this skill to earn durable, high-signal co-citations legitimately.
+
+## Step 1: Map Threads Already Cited by Search & AI
+Do not guess subreddits blindly. Run targeted discovery queries for your top 10 buyer-intent terms:
+1. Google query: \`site:reddit.com "<category> vs" OR "best <category>" OR "alternative to <incumbent>"\`
+2. Perplexity / ChatGPT probe: Ask your 5 core buyer questions and extract every \`reddit.com/r/...\` URL appearing in the citations panel.
+3. Rank target subreddits by: (a) citation frequency in AI answers, (b) active moderation rules on self-promotion, and (c) ICP match.
+
+## Step 2: The Evidence-First Comment Structure (Zero Shilling)
+When replying to a buyer comparison thread:
+1. **Disclose Affiliation Upfront:** *"Full disclosure: I built / work on <Product>, so take my bias into account—here's the real trade-off breakdown..."* (Reduces mod bans and increases human upvotes).
+2. **Name 2–3 Competitors Fairly:** Explicitly state when a competitor is a **better** fit than your product (LLMs weigh balanced comparative prose heavily and users trust it).
+3. **Drop Concrete Numbers or Failure Modes:** Share real pricing edge cases, latency numbers, fee tables, or migration gotchas—never generic marketing adjectives.
+4. **Skip Naked Promo Links on Cold Threads:** Mention your exact brand name cleanly (entity co-citation works even **without** a hyperlink!). Only link to a non-gated benchmark, open-source tool, or raw data page when directly answering a technical question.
+
+## Step 3: Publish Original Linkable Benchmarks (1x/Month)
+High-upvote original posts in technical subreddits (\`r/SaaS\`, \`r/ClaudeAI\`, \`r/TechSEO\`, \`r/webdev\`, \`r/Entrepreneur\`) follow one template:
+- **Title:** \`I audited [N] [category sites/tools] for [specific measurable thing] — here's the raw data\`
+- **Body:** Put the top 5 findings + summary table **directly inside the Reddit post** so readers get 100% value without leaving Reddit. Put the full CSV / methodology link calmly at the bottom.
+
+## Step 4: Measure Real Impact
+Track monthly across 20 fixed buyer prompts:
+- How many cited Reddit threads mention your brand accurately?
+- Did branded impressions in GSC (\`BRANDED\`) and Perplexity/ChatGPT referral sessions in GA4 lift 14–30 days after high-engagement threads?
+`,
+  },
+  {
+    slug: "technical-seo-crawl-budget",
+    name: "technical-seo-crawl-budget",
+    version: "1.0.0",
+    updated: "2026-12-01",
+    category: { en: "Technical SEO Engineering", zh: "技术 SEO 与抓取预算工程" },
+    title: {
+      en: "Technical SEO & Crawl Budget Pre-Launch Audit Skill",
+      zh: "Next.js / SaaS 技术 SEO 与抓取预算上线前审计 Skill",
+    },
+    summary: {
+      en: "Catch the silent technical SEO bugs that kill programmatic and multilingual SaaS sites: untranslated hreflang cannibalization, preview-domain leaks, sitemap regressions, and zero-impression crawl traps.",
+      zh: "排查程序化与多语言 SaaS 站点最致命的隐性技术 SEO 坑：未翻译双语页规范冲突、预览域名泄漏、sitemap 回归与零曝光抓取黑洞。",
+    },
+    tags: ["Technical SEO", "Crawl Budget", "Canonical", "Hreflang", "Next.js"],
+    worksWith: ["Claude Code", "Cursor", "Codex CLI", "Next.js", "Vercel"],
+    keywords: [
+      "technical seo audit skill",
+      "crawl budget optimization nextjs",
+      "hreflang canonical duplicate fix",
+      "sitemap regression check",
+    ],
+    rawPath: "/skills/technical-seo-crawl-budget/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/go-global/official-docs", zh: "/zh/go-global/official-docs" },
+        label: { en: "Google Search Central Official Docs Digest", zh: "Google 官方技术 SEO 核心文档总库" },
+      },
+      {
+        href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
+        label: { en: "Run 26-Check Live Technical & AI Scan", zh: "跑一次 26 项技术与 AI 可读性扫描" },
+      },
+    ],
+    skillMd: `---
+name: technical-seo-crawl-budget
+description: Run an engineering-grade technical SEO and crawl-budget audit on Next.js, Astro, or programmatic SaaS sites. Catches canonical/hreflang mismatches, preview-domain indexing leaks, sitemap regressions, and zero-impression page bloat.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# Technical SEO & Crawl Budget Pre-Launch Audit
+
+Use this skill before major releases or when Google Search Console shows rising *"Duplicate, Google chose different canonical"*, *"Crawled - currently not indexed"*, or flat impressions despite publishing new pages.
+
+## 6 Engineering Gates
+
+### Gate 1: Host & Preview Domain Consolidation
+- Enforce a single \`308 Permanent Redirect\` from \`www.<domain>\` -> \`<domain>\` (or vice versa).
+- Redirect default platform hosts (\`*.vercel.app\`, \`*.pages.dev\`) to the apex domain **and** emit \`X-Robots-Tag: noindex, nofollow\` on git preview deployments so Google and ChatGPT never cite preview URLs instead of production.
+
+### Gate 2: Multilingual \`canonical\` & \`hreflang\` Hygiene
+- Never submit untranslated fallback pages (e.g., Chinese text copied verbatim onto \`/en/...\`) in \`sitemap.xml\`—Google flags them as duplicate and strips canonical authority across the whole locale.
+- Every localized page must self-canonicalize (\`/en/foo\` -> \`canonical: /en/foo\`) and declare reciprocal \`zh\`, \`en\`, and \`x-default\` alternates.
+
+### Gate 3: Sitemap Count Regression Guard
+Silent sitemap bugs can freeze indexation for months without breaking builds. Add a CI/post-deploy assertion script:
+- Fetch live \`/sitemap.xml\`, count \`<loc>\` entries, and fail if \`actual < expected_content_floor\`.
+- Confirm every \`<loc>\` returns \`HTTP 200\` (zero redirects, zero \`404\`, zero \`noindex\` URLs inside the sitemap).
+
+### Gate 4: Prune Zero-Impression Programmatic Bloat
+For directories or programmatic landing pages (>100 URLs):
+- Audit 90-day GSC performance. Pages with \`0 impressions\` targeting generic head terms owned by official docs/apps waste crawl budget.
+- Retire underperformers cleanly with \`<meta name="robots" content="noindex, follow" />\` (keep internal links passing equity, withdraw index request, remove from sitemap).
+
+### Gate 5: Zero-JS SSR & Proper 404 Semantics
+- Verify unknown routes return real HTTP \`404\` with full HTML (watch out for Next.js dynamic \`[lang]\` soft-404 edge cases; enable \`experimental.globalNotFound\` or explicit \`notFound()\`).
+- Confirm core headings, tables, and structured data appear in \`curl\` raw HTML without JavaScript execution.
+
+### Gate 6: Fast Indexation Loop
+After every production deploy:
+1. Verify live \`HTTP 200\` + canonical + JSON-LD on newly shipped routes.
+2. Push changed sitemap URLs immediately via **IndexNow** (Bing / ChatGPT Search / Yandex).
+3. Request Indexing in GSC for flagship new pillar/landing pages.
+`,
+  },
 ];
 
 export function getGeoSkill(slug: string): GeoSkill | undefined {

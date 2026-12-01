@@ -121,8 +121,8 @@ export default async function GeoSkillsIndexPage({
         </h1>
         <p className="text-base text-gray-600 leading-relaxed max-w-2xl">
           {isZh
-            ? "由 Jason Zhu (Yansen Zhu) 基于真实出海项目与 OpenSEO MCP 实战提炼的 4 套可直接执行的 SKILL.md 规范：覆盖知识图谱实体缺口诊断、多引擎 AEO 推荐月榜、GSC 原生品牌词与 AI 光环归因、内容剪枝与博客图片 SEO。"
-            : "Four production-tested SKILL.md playbooks distilled by Jason Zhu (Yansen Zhu) from live SaaS GEO audits and OpenSEO MCP workflows: Knowledge Graph entity gap audits, multi-engine AEO Answer Indices, GSC native branded-halo attribution, and blog image / content chisel specs."}
+            ? `由 Jason Zhu (Yansen Zhu) 基于真实出海项目与 OpenSEO MCP 实战提炼的 ${GEO_SKILLS.length} 套可直接执行的 SKILL.md 规范：覆盖知识图谱实体缺口诊断、llms.txt 校验、AI 爬虫 robots.txt 审计、Schema.org @graph、多引擎 AEO 月榜、GA4 ChatGPT 流量与 GSC 品牌词归因、Reddit GEO、技术 SEO 与图片剪枝。`
+            : `${GEO_SKILLS.length} production-tested SKILL.md playbooks distilled by Jason Zhu (Yansen Zhu) from live SaaS GEO audits and OpenSEO MCP workflows: Knowledge Graph entity gap audits, llms.txt & AI crawler audits, Schema.org @graph, multi-engine AEO Answer Indices, GA4 ChatGPT & GSC branded-halo attribution, Reddit GEO, and technical SEO.`}
         </p>
       </header>
 
@@ -196,8 +196,8 @@ export default async function GeoSkillsIndexPage({
             </h2>
             <p className="text-sm text-gray-600 max-w-2xl">
               {isZh
-                ? "全部 4 个开源 Skill 均已适配 OpenSEO MCP 与 Agent Skills Hub 安全评级体系。B2B SaaS / AI 工具团队可直接预约 Jason Zhu (Yansen Zhu) 做实体缺口体检与多引擎 AEO 增长落地。"
-                : "All four skills pair directly with OpenSEO MCP and Agent Skills Hub's security-graded directory. B2B SaaS and AI product teams can run a live diagnostic now or book Jason Zhu (Yansen Zhu) for a focused GEO & Knowledge Graph Sprint."}
+                ? `全部 ${GEO_SKILLS.length} 个开源 Skill 均已适配 OpenSEO MCP 与 Agent Skills Hub 安全评级体系。B2B SaaS / AI 工具团队可直接预约 Jason Zhu (Yansen Zhu) 做实体缺口体检与多引擎 AEO 增长落地。`
+                : `${GEO_SKILLS.length} open-source skills pairing directly with OpenSEO MCP and Agent Skills Hub's security-graded directory. B2B SaaS and AI product teams can run a live diagnostic now or book Jason Zhu (Yansen Zhu) for a focused GEO & Knowledge Graph Sprint.`}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 shrink-0">
