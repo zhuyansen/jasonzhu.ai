@@ -811,6 +811,174 @@ After every production deploy:
 3. Request Indexing in GSC for flagship new pillar/landing pages.
 `,
   },
+  {
+    slug: "seo-content-factory-audit",
+    name: "seo-content-factory-audit",
+    version: "1.0.0",
+    updated: "2026-12-02",
+    category: { en: "AI Content Factory & GEO Ops", zh: "AI 内容流水线与 GEO 质检" },
+    title: {
+      en: "SEO & GEO Content Factory Pipeline (CSV Handoff + Sameness Test) Skill",
+      zh: "SEO / GEO 内容工厂流水线（CSV 交接 + 跨页同质化质检）Skill",
+    },
+    summary: {
+      en: "Turn Gemini 4 Neon, Claude Code, or Codex + OpenSEO MCP into an anti-cannibalization SEO & GEO content factory: brief.md proof inventory, deterministic plan.csv verdicts (KEEP/IMPROVE/MERGE/CREATE/CUT/FROZEN_HOLD), 7-check gate, Cross-Page Sameness Test, and 60-day edit cooldown.",
+      zh: "把 Gemini 4 Neon / Claude Code + OpenSEO MCP 改造成反自相残杀的 SEO & GEO 内容流水线：包含 brief.md 原创证据清单、确定性 plan.csv 五态裁决、冻结页 60 天冷却护栏、单页 7 项门禁与跨页 Sameness Test 防批量内容惩罚。",
+    },
+    tags: ["Content Factory", "GEO", "OpenSEO MCP", "Sameness Test", "Gemini 4 Neon", "Anti-Cannibalization"],
+    worksWith: ["Claude Code", "Cursor", "Codex CLI", "Gemini 4 Neon", "OpenSEO MCP"],
+    keywords: [
+      "seo content factory skill",
+      "ai seo pipeline csv handoff",
+      "cross page sameness test scaled content abuse",
+      "gemini 4 neon seo factory",
+      "openseo mcp plan csv",
+      "anti cannibalization content audit",
+    ],
+    rawPath: "/skills/seo-content-factory-audit/skill.md",
+    relatedLinks: [
+      {
+        href: { en: "/en/skills/geo-entity-gap-audit", zh: "/zh/skills/geo-entity-gap-audit" },
+        label: { en: "GEO & Knowledge Graph Entity Gap Audit Skill", zh: "GEO 与知识图谱实体缺口诊断 Skill" },
+      },
+      {
+        href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
+        label: { en: "Run 26-Check Live AI Readiness Scanner", zh: "跑一次 26 项实时 AI 可读性扫描" },
+      },
+      {
+        href: { en: "/en/geo/payments-mor", zh: "/zh/geo/payments-mor" },
+        label: { en: "Live AEO Answer Index (Payments / MoR)", zh: "多引擎 AEO 实证月榜（出海支付 / MoR）" },
+      },
+    ],
+    skillMd: `---
+name: seo-content-factory-audit
+description: Run a disciplined, file-based SEO & GEO content factory with deterministic CSV handoffs (brief.md -> inventory.csv -> technical.csv -> plan.csv -> links.csv), anti-cannibalization KEEP/IMPROVE/MERGE/CREATE/CUT/FROZEN_HOLD verdicts, a 7-check single-page gate, a Cross-Page Sameness Test against Scaled Content Abuse, and a 60-day edit cooldown.
+version: 1.0.0
+author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
+license: MIT
+---
+
+# SEO & GEO Content Factory Pipeline (CSV Handoff + Sameness Test)
+
+Use this skill to run an AI-assisted SEO & GEO content pipeline without hallucinated metrics, keyword cannibalization, or Google Scaled Content Abuse penalties.
+
+**Core principle:** *Model = assembly line, MCP = ground-truth brain, Human = quality inspector.*
+Backed by our empirical panel of 657 live AI answers (47 unbranded prompts): pages whose sub-queries reach Google Top 20 earn a **56% ChatGPT citation rate vs. 0%** when absent (permutation test \`p = 0.0002\`). Pushing existing striking-distance pages (positions 5–20) onto Page 1 is almost always higher ROI than spinning up net-new pages.
+
+---
+
+## Cost & Thinking-Budget Routing (Prompt Caching Economics)
+Long-context models (e.g., Gemini 4 Neon 1M context at $3/1M input and $0.15/1M cached input — 95% discount) only stay cheap when you keep a stable reusable prefix (\`brief.md\` + CSV handoff files) instead of restarting chats from zero.
+- **Station 1a/1b (Inventory + Technical crawl):** \`low\` thinking budget.
+- **Monday 1-hour GSC/GEO loop:** \`medium\` thinking budget.
+- **Station 3a/3b (Improve / Create drafting):** \`high\` thinking budget.
+- **Hard rule:** Always ask the agent for the estimated token/credit bill before running batches over 10 URLs.
+
+---
+
+## Station 0: Create \`brief.md\` (The Anti-Spam Firewall)
+Before touching any URL, create \`brief.md\` in the project root with 5 short blocks:
+1. **ICP & Buying Triggers:** Who buys, what breaks right before they search, and what makes them distrust generic advice.
+2. **Original Proof Inventory (NON-NEGOTIABLE):** Concrete first-party data, live benchmarks, error logs, fee tables, code repos, or customer tear-downs that top-3 Google results do **not** have. *If Question #2 is empty, stop — a content factory without original proof only manufactures spam.*
+3. **Entity & Author Ground Truth:** Canonical \`@id\` (\`Person\` + \`Organization\`), author bio, and verified external profiles.
+4. **Frozen Pages & Cooldown Policy:** List all URLs under active controlled experiments or edited within the last **60 days** (do not re-edit weekly or you reset Google's measurement window).
+5. **House Style & Forbidden Filler:** Exact tone rules and banned AI clichés.
+
+---
+
+## Station 1a & 1b: Ground-Truth Inventory (\`inventory.csv\` & \`technical.csv\`)
+Never let the model guess traffic, rankings, or live SERPs. Pull ground truth from **OpenSEO MCP** (or GSC + crawler exports):
+- \`inventory.csv\`: \`url,title,word_count,status_code,is_indexable,in_sitemap,h1_count,has_schema,internal_links,crawl_depth,clicks_28d,impressions_28d,ctr,position,top_query\`
+- \`technical.csv\`: flag stray \`noindex\`, broken \`4xx/5xx\`, redirect chains in sitemap, duplicate titles, missing JSON-LD, and orphan pages (\`crawl_depth = null\`).
+
+---
+
+## Station 2a & 2b: Verdict Engine (\`topics.csv\` -> \`plan.csv\`)
+Assign **strictly ONE verdict per URL** in \`plan.csv\`:
+
+| Verdict | Trigger Criteria | Execution Rule |
+| :--- | :--- | :--- |
+| **\`FROZEN_HOLD\`** | Matches active \`frozen-pages\` experiment guard OR edited \`< 60 days\` ago | **Hard lock.** Never edit until thaw date. |
+| **\`IMPROVE\`** | Striking-distance (\`pos 4.5–20\`), high impressions / low CTR (\`>=100 impr, CTR < 2.5%\`), orphan page, missing schema/H1, or thin \`<350w\` with real demand | **Run FIRST** in batches of **10 URLs** (\`IMPROVE-B1\`, \`IMPROVE-B2\`...). |
+| **\`MERGE\`** | Duplicate \`contentHash\`, shared \`top_query\`, or overlapping title stem across \`>=2\` URLs | Keep strongest canonical URL; consolidate unique proof & \`301\` weaker siblings. |
+| **\`CUT\`** | \`4xx/5xx\`, \`noindex\` dead stubs, or \`<150w\` with \`0 clicks\` & \`<20 impressions\` | Remove from sitemap; \`301\` or drop cleanly. |
+| **\`CREATE\`** | Net-new topic that passes **exact GSC/inventory cannibalization check** AND has Question #2 original proof | **Run SECOND** (after \`IMPROVE\`) in batches of **5 URLs** (\`CREATE-B1\`...). |
+| **\`KEEP\`** | Passes all 7 structural checks with healthy CTR/rankings | Leave untouched. |
+
+**Anti-Cannibalization Gate:** Before approving ANY \`CREATE\` row, search GSC and \`inventory.csv\` for the exact target query and significant token stem. If an existing URL already covers that intent, **block the \`CREATE\`** and route the brief into \`IMPROVE\` on the existing URL.
+
+### OpenSEO MCP Automation (#19)
+\`\`\`text
+Call OpenSEO MCP tool: generate_action_plan_csv
+Args: {
+  "projectId": "<PROJECT_ID>",
+  "includeAuditPages": true,
+  "cooldownDays": 60,
+  "improveBatchSize": 10,
+  "createBatchSize": 5,
+  "plannedTopics": [
+    {
+      "targetQuery": "llms txt validator",
+      "proposedUrl": "/en/skills/llms-txt-validator",
+      "originalProof": "100 SaaS domain live crawl benchmark (Dec 2026)"
+    }
+  ]
+}
+\`\`\`
+This automatically loads your latest crawl inventory + active \`manage_geo_frozen_pages\` locks, detects cannibalization clusters, blocks redundant \`CREATE\` topics, and outputs RFC-4180 \`plan.csv\`.
+
+---
+
+## Station 3a, 3b & \`links.csv\`: Execute in Strict Order
+1. **Run \`3a Improve\` (batches of 10) BEFORE \`3b Create\` (batches of 5).**
+2. Every edit/draft must inject at least **1 concrete piece of original proof** from \`brief.md\` that none of Google's top-3 results include.
+3. Mark any unverified claim with \`[CHECK]\` — never fabricate numbers.
+4. Generate \`links.csv\`: add **3–5 descriptive contextual internal links** per edited/new page and adopt at least **1 orphan page** per batch.
+
+---
+
+## Station 4a, 4b & 4c: Quality & Anti-Scaled-Content-Abuse Gates
+
+### Station 4a — Single-Page 7-Check Gate (Re-run on Live URL After Publish)
+Every page must pass all 7 checks before shipping:
+1. Contains \`>= 1\` concrete original proof element (data table, live benchmark, primary error trace, or statistical test) absent from top-3 SERP competitors.
+2. **Zero** \`[CHECK]\`, \`[TODO]\`, or \`[TBD]\` placeholders remaining.
+3. Exactly **1 \`<h1>\`** matching primary search intent.
+4. \`<title>\` length \`<= 60\` characters and unique across \`inventory.csv\`.
+5. \`>= 2\` contextual inbound internal links (no orphans).
+6. Valid Schema.org JSON-LD (\`@graph\` referencing canonical \`@id\`).
+7. Present in \`/sitemap.xml\` returning \`HTTP 200\` on publish day (+ ping IndexNow).
+
+### Station 4b — Cross-Page Sameness Test (Catches What Single-Page Gates Miss)
+Thirty pages can each pass all 7 checks above yet read like a **swap-the-noun template** (*"Best CRM for Dentists"* vs. *"Best CRM for Plumbers"*). Google's Scaled Content Abuse systems evaluate pages **in comparison to each other**, not in isolation.
+
+Run **OpenSEO MCP \`check_content_sameness\`** on every batch of 5–25 live URLs or pre-publish drafts:
+\`\`\`text
+Call OpenSEO MCP tool: check_content_sameness
+Args: {
+  "projectId": "<PROJECT_ID>",
+  "urls": ["https://example.com/page-1", "https://example.com/page-2", "..."],
+  "samenessThreshold": 0.55
+}
+\`\`\`
+- Computes **template-masked 3-gram skeleton similarity** (masking proper nouns, slugs, and numbers into \`<ENT>\` / \`<NUM>\`), **4-gram shingle Jaccard**, and **H2/H3 outline similarity**.
+- **\`FAIL_TEMPLATE_RISK\` (\`composite >= 0.72\`):** Stop scaling immediately. Merge the cluster into one authoritative category/hub page with distinct primary evidence.
+- **\`WARN_SIMILAR_PAGES\` (\`0.55–0.71\`):** Rewrite H2 outlines and inject unique vertical-specific proof before publishing more pages.
+
+### Station 4c — Human Sampling & 60-Day Cooldown
+- Read **1 in every 5 drafts** end-to-end as a human editor. If you wouldn't bookmark it yourself, fix the prompt before running the next batch.
+- Once published, register key test URLs in \`manage_geo_frozen_pages\` (or \`frozen-pages.ts\`) and enforce a **60-day edit cooldown** so Google and AI retrieval pipelines can settle and measure true lift.
+
+---
+
+## Monday 1-Hour Operating Loop (4 GSC + AI Checks)
+Every Monday, run exactly 4 checks at \`medium\` thinking:
+1. **Positions 5–15:** Pick the top 5 pages one edit away from Page 1 (highest ChatGPT citation lift lever).
+2. **High Impressions / Low CTR:** Rewrite \`<title>\` on the top 5 under-clicked URLs.
+3. **28-Day Click Drops:** Inspect pages losing clicks vs. prior 28 days for SERP intent drift or lost AI citations.
+4. **Wrong-Page Impressions:** Queries showing impressions on an unintended URL go into next week's \`IMPROVE\` or \`CREATE\` queue (subject to the cannibalization gate).
+`,
+  },
 ];
 
 export function getGeoSkill(slug: string): GeoSkill | undefined {
