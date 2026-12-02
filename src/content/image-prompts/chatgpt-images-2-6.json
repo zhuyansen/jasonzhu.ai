@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-02T01:18:38.343Z",
- "statsCheckedAt": "2026-12-02T01:18:38.343Z",
+ "updatedAt": "2026-12-02T22:52:27.754Z",
+ "statsCheckedAt": "2026-12-02T22:52:27.754Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -3099,6 +3099,75 @@
    }
   },
   {
+   "id": "2127585252004806717",
+   "url": "https://x.com/DeepBlueX0/status/2127585252004806717",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-01T02:07:07.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "古镇中的魏晋风露肩汉服旅拍人像",
+    "en": "Candid Wei-Jin hanfu portraits in an ancient water town"
+   },
+   "summary": {
+    "zh": "使用 GPT Image 2.6 生成的一组 6 张 9:16 竖版人像，展示身着改良魏晋风服饰的女性在旅行途中的抓拍瞬间，并附带了完整提示词。",
+    "en": "A series of six 9:16 vertical portraits generated with GPT Image 2.6 depicting a woman in modern Wei-Jin style garments captured as candid iPhone travel snapshots."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2127585252004806717",
+    "text": "魏晉風交領衫裙 × 新中式剪裁 × iPhone 隨手抓拍 × Oriental Editorial × Poetic Fragility。\n\n整組保持同一位二十多歲成年東亞女性，小巧精緻的五官，白皙粉嫩的肌膚，深色長髮，身材高挑修長，突出上圍曲線，腰身纖細。\n\n身穿輕盈雅致的魏晉風交領衫裙，融合新中式非對稱剪裁，單側露肩，低位交領自然交疊，領口舒展，展現鎖骨與上胸的柔美曲線，自然收腰，含蓄而富有鬆弛感。\n\n配色、材質、衣袖、紋樣、髮型與配飾獨立抽取，同組服飾造型各異。\n\n每張從零構思一件旅行途中正在發生的小事，捕捉人物尚未整理好自己的一瞬間。讓破碎感源於偶然性、細微失序、不完美的細節與未完成的動作，呈現自然的情緒張力與故事餘韻。\n\n人物的表情、情緒、視線、頭部朝向與肢體動作隨事件自然變化，同組各異。\n\n根據事件自由決定場景、天氣、光線、景別、機位與構圖。iPhone 原相機成像，自然曝光、真實色彩與細膩肌膚質感，具有私人旅行相冊的抓拍感。\n\n9:16 原生直式，每張分別生成獨立單圖。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 22652,
+    "likes": 451,
+    "replies": 10,
+    "reposts": 23,
+    "bookmarks": 277,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfJabQAAXjq0.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfJSbUAABKt3.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfKSacAAvDgN.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfJOb0AAhGBr.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123822959085412744",
    "url": "https://x.com/Just_sharon7/status/2123822959085412744",
    "author": {
@@ -3849,6 +3918,77 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 52
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127748910110404659",
+   "url": "https://x.com/sipteaandcoffee/status/2127748910110404659",
+   "author": {
+    "handle": "sipteaandcoffee",
+    "name": "kold Coffee"
+   },
+   "postedAt": "2026-12-01T12:57:26.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "实景摄影与 3D 积木微缩对照海报",
+    "en": "Split-screen posters pairing photos with 3D block dioramas"
+   },
+   "summary": {
+    "zh": "通过 TapNow 调用 GPT Image 2.6 制作的 3:4 上下分栏海报，上方保留上传的原图，下方将其重构为同色系等轴测积木雕塑与排版文字。",
+    "en": "Split 3:4 design posters generated with GPT Image 2.6 on TapNow, pairing an uploaded photograph on top with a matching isometric modular block sculpture and typography below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sipteaandcoffee/status/2127748910110404659",
+    "text": "Transform each uploaded photograph into an independent, premium design poster. Do not combine multiple images into a collage; each photograph must be processed and exported separately. Use a 3:4 vertical composition, divided horizontally into two strictly equal sections, each occupying exactly 50% of the canvas.\n\nUpper Half — Refined Original Photography\n\nPreserve the original photograph, maintaining the subject’s structure, spatial relationships, authentic materials, natural lighting, shadows, and original color atmosphere. Apply only subtle, sophisticated photographic color grading to achieve the aesthetic quality of an art magazine, independent publication, or fine-art photography exhibition.\n\nThe surrounding environment may be naturally extended to accommodate the aspect ratio, but the main subject must never be stretched, distorted, or altered.\n\nLower Half — Healing-Inspired 3D Isometric Block Sculpture\n\nExtract the photograph’s most recognizable subjects, silhouettes, poses, and narrative relationships. Following the creative process of deconstruction → selection → refinement → reconstruction, transform them into a soothing modular block sculpture with a three-dimensional, isometric spatial aesthetic.\n\nPrioritize the subject’s most distinctive volumetric proportions, structural axes, curves, intersections, layering, occlusion, and negative space. Reorganize these elements using rounded, simplified, tactile modular forms.\n\nAvoid reproducing every original detail, but ensure that the sculpture remains immediately recognizable and visually connected to the photograph above.\n\nAdapt the composition to the subject’s visual center of gravity, directional movement, posture, and spatial relationships. Establish visual rhythm through:\n\nContrasting large and small modular forms.\nStaggered heights and layered arrangements.\nIntersecting foreground and background elements.\nSelectively floating components.\nVariations in visual density.\nGenerous negative space.\n\nThe blocks may connect, stack, nest, intersect, pass through one another, or shift naturally out of alignment. The reconstructed subject should retain its original identity while expressing the sculptural sophistication and playful imagination of contemporary designer art toys.\n\nAvoid mechanical disassembly and simplistic pixelated interpretations.\n\nColor Palette — Derived Exclusively from the Original Photograph\n\nThe color palette must be developed directly from the photograph in the upper half.\n\nFirst, identify the photograph’s most vibrant and recognizable dominant color relationships, overall color temperature, brightness hierarchy, warm and cool interactions, and essential accent colors.\n\nThen reinterpret these colors into a softer, clearer, brighter, and more airy, soothing color system.\n\nPreserve the original photograph’s chromatic identity and emotional memory while moderately increasing brightness, reducing harsh contrasts, and eliminating muddy or visually distracting tones. The resulting palette should feel gentle, playful, lightweight, refined, and sophisticated.\n\nEach photograph must naturally generate its own unique color palette. Do not use a predetermined color scheme or introduce colors absent from the original photograph simply to achieve a soothing aesthetic.\n\nCreate visual rhythm through dominant color areas, secondary color layers, tonal variations within the same color families, and minimal vibrant accents.\n\nThe sculpture should appear visually rich without becoming cluttered, charming without being overly sweet, and soft without losing vitality.\n\nMaterial and Texture\n\nUse delicate matte materials with soft, diffuse light reflection and subtle tactile qualities inspired by paper pulp, natural wood, powdery wax, or soft-touch materials.\n\nAll modular forms should feature smoothly rounded edges, refined surface textures, and gentle, natural shadows.\n\nAvoid glossy plastic highlights, metallic finishes, heavy CGI rendering, and inexpensive toy-like textures.\n\nTypography — Premium Editorial Micro-Typography\n\nDevelop a lightweight, sophisticated editorial typography system.\n\nExtract a meaningful 2–5-word title inspired by the photograph’s lighting, movement, spatial composition, emotional atmosphere, or symbolic meaning.\n\nComplement the title with a limited selection of descriptive words, location names, identification numbers, directional labels, or miniature annotations. Do not include years.\n\nTypography may follow the edges of the blocks, modular gaps, visual axes, or negative spaces. Text may also intersect with, partially overlap, sit behind, or align with sculptural forms, allowing typography to become an organic part of the overall composition rather than a separate decorative element.\n\nOverall Visual Direction\n\nAuthentic Photography × Soothing Modular Block Sculpture × Isometric Space × Original Color Reinterpretation × Premium Editorial Design\n\nThe final poster should feel gentle, airy, playful, peaceful, refined, imaginative, and sophisticated without appearing childish.\n\nWhether the original subject is a person, animal, plant, architectural structure, everyday object, food, vehicle, or natural landscape, develop a unique modular sculpture and color palette based entirely on the photograph’s inherent structure, visual characteristics, and color relationships.\n\nAvoid fixed color palettes, LEGO-style replication, children's cartoon aesthetics, commercial toy product displays, generic compositions, and repetitive template-based designs.\n\nEvery poster should feel like a thoughtfully curated, collectible piece of contemporary visual art."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17588,
+    "likes": 174,
+    "replies": 35,
+    "reposts": 12,
+    "bookmarks": 54,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9UW4AAJP4l.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9UXYAAMHax.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9TXoAAaY6A.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9WWcAAuqGj.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -6418,6 +6558,60 @@
    }
   },
   {
+   "id": "2127594548557959534",
+   "url": "https://x.com/flowersslop/status/2127594548557959534",
+   "author": {
+    "handle": "flowersslop",
+    "name": "Flowers ☾"
+   },
+   "postedAt": "2026-12-01T02:44:03.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "冷萃咖啡馆微缩模型：DALL-E 3 与 ChatGPT Images 2.6 对比",
+    "en": "Cold-brew cafe diorama: DALL-E 3 vs ChatGPT Images 2.6"
+   },
+   "summary": {
+    "zh": "使用同一提示词对比 DALL-E 3 与 ChatGPT Images 2.6 生成微缩模型场景的效果对比帖，作者未公开具体提示词。",
+    "en": "A comparison between DALL-E 3 and ChatGPT Images 2.6 using the same prompt to depict a miniature diorama, though the prompt text is not shared."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DALL-E 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9050,
+    "likes": 116,
+    "replies": 12,
+    "reposts": 2,
+    "bookmarks": 18,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYa6lyMXoAAiMwJ.jpg",
+     "width": 1792,
+     "height": 1024
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYa6y1IWsAA4B5x.jpg",
+     "width": 1536,
+     "height": 1024
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121082378047086863",
    "url": "https://x.com/DeryaTR_/status/2121082378047086863",
    "author": {
@@ -7410,6 +7604,54 @@
    }
   },
   {
+   "id": "2127761128508039677",
+   "url": "https://x.com/XeroMETAL/status/2127761128508039677",
+   "author": {
+    "handle": "XeroMETAL",
+    "name": "ぽんこつん＠レッチリになりたいマン"
+   },
+   "postedAt": "2026-12-01T13:45:59.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "泳池边穿碎花比基尼微笑的短发女生视频",
+    "en": "Smiling woman in floral bikini by a pool, video"
+   },
+   "summary": {
+    "zh": "创作者使用 ChatGPT Images 2.6 制作的 AI 写真风格图像，用于宣传其电子写真集新作，未提供提示词。",
+    "en": "An AI gravure-style image created with ChatGPT Images 2.6 to promote a digital photo book release, without an accompanying prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6769,
+    "likes": 212,
+    "replies": 3,
+    "reposts": 7,
+    "bookmarks": 62,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127761107209355264/vid/avc1/448x672/5h5ro06JvCfo2oMP.mp4?tag=25",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127761107209355264/img/Du3IH6kC6o2n2_EH.jpg",
+     "width": 448,
+     "height": 672,
+     "durationSec": 6
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120147921069019473",
    "url": "https://x.com/Mayz1169/status/2120147921069019473",
    "author": {
@@ -7518,6 +7760,75 @@
      "url": "https://pbs.twimg.com/media/HXyImC6aIAAUrw3.jpg",
      "width": 1536,
      "height": 1024
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127654112305218038",
+   "url": "https://x.com/Ziha_ai/status/2127654112305218038",
+   "author": {
+    "handle": "Ziha_ai",
+    "name": "Ziha"
+   },
+   "postedAt": "2026-12-01T06:40:44.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "四组照片人物抠图搭配手绘涂鸦卡片前后对比",
+    "en": "Four before-and-after photo cutouts on doodle cards"
+   },
+   "summary": {
+    "zh": "使用 GPT Image 2.6 将用户照片制作成 3:4 上下对比图：上方保留原片，下方抠出真实人物置于米白纸面，周围搭配简笔画涂鸦与手写短句。",
+    "en": "A 3:4 before-and-after image made with GPT Image 2.6 placing an original photo on top and cutting out its subject onto cream paper with black-pen doodles and a caption below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Ziha_ai/status/2127654112305218038",
+    "text": "Create a vertical 3:4 before-and-after image split into two stacked panels of equal height.\nTOP PANEL (before): the original photograph exactly as provided, completely unedited -\nsame subject, pose, background, colors and lighting, Full bleed to the panel edges.\nBOTTOM PANEL (after): the same person or people, still fully photographic and realistic, cut\nout from the original photo and placed centered on a warm cream off-white paper\nbackground. Keep their face, identity, expression, pose, clothing and proportions exactly as in the photo — never illustrate, stylize, smooth or redraw the subject. Clean cutout edges including hair. Replace the entire background with charming hand-drawn doodles in thin\nblack pen line art - monoline, no fill, light and loose like a sketchbook, with a little\ncharacter and personality in the linework, Use about eight doodle elements, balanced across the panel. Draw one or two simplified landmarks or buildings from the original background, one on each side of the subject at small scale. Add two or three small cartoon figures doing light actions that suit the scene – riding a bicycle, walking a dog, taking a photo, waving from a shop, holding a balloon. Add three or four small accents scattered in the open areas:a cloud, a sparkle or two, a paper plane with a dotted trail, a musical note, a few flowers or\nsmall plants near the ground. Compose it with breathing room. Keep every doodle at\nroughly a third of the subject's height or less, and rest the buildings and figures along a\nshared ground line so the panel has a clear horizon. Let the accents float higher in the\nempty upper corners to fill the space lightly. Leave a clear margin of untouched cream\naround the subject on all sides – doodles never overlap or touch them – and keep visible\ncream gaps between neighbouring elements so nothing clusters.\nGround the subject with a thin sketchy horizontal line under the feet with a few short hatch\nmarks and a soft natural shadow. Keep it light, not a dense scribble. Place a short\nhandwritten caption in the open upper-left area: three lines, three to five words each, casual lowercase handwriting in thin black ink, warm and reflective in tone. Add one small red hand-drawn heart just below it with space around it. Everything in the lower panel is back line on cream, except three or four tiny color accents – a red heart, pink flowers, a\nyellow sparkle. The subject alone stays in full photographic color. Avoid: a cluttered or busy background, doodles filing every corner, doodles overlapping or touching the subject, large doodles rivaling the subject's size, three or more buildings, dense scribbled shadows, heavy thick linework, shading or crosshatching, long caption text, more than three lines of text, an illustrated or cartoon subject, changed face or identity, beautified skin, altered clothing or\npose, colored or filled doodles, 3D rendering, side-by-side panels."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6509,
+    "likes": 166,
+    "replies": 27,
+    "reposts": 8,
+    "bookmarks": 116,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJxboAE7Km2.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJ8aYAAsxry.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJsbEAAWkD6.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJ-bwAA-6Qd.jpg",
+     "width": 1086,
+     "height": 1448
     }
    ],
    "evidence": {

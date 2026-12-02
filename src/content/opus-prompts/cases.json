@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-02T01:17:22.080Z",
- "statsCheckedAt": "2026-12-02T01:17:22.080Z",
+ "updatedAt": "2026-12-02T22:42:55.257Z",
+ "statsCheckedAt": "2026-12-02T22:42:55.257Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -22893,6 +22893,57 @@
    }
   },
   {
+   "id": "2127874867366449265",
+   "url": "https://x.com/pradeepXkapoor/status/2127874867366449265",
+   "author": {
+    "handle": "pradeepXkapoor",
+    "name": "Pradeep Kapoor"
+   },
+   "postedAt": "2026-12-01T21:17:57.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "纯代码生成的视听动画作品",
+    "en": "Code-generated audiovisual animation"
+   },
+   "summary": {
+    "zh": "作者未使用 MCP，仅用 Claude Code、Opus 5.5 和 Python 经过两轮提示词迭代生成的纯代码音画作品。",
+    "en": "A code-generated audiovisual work made with Claude Code, Opus 5.5, and Python in two prompt iterations without MCP."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Code",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 134671,
+    "likes": 1947,
+    "replies": 131,
+    "reposts": 168,
+    "bookmarks": 999,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127873919789244416/img/vMjO-mgt2pLWlNGo.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127873919789244416/vid/avc1/720x900/ZDOc1k7Xmna_lZ9s.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 40
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102487989381156991",
    "url": "https://x.com/superalesha/status/2102487989381156991",
    "author": {
@@ -29902,6 +29953,56 @@
    }
   },
   {
+   "id": "2127696590420795501",
+   "url": "https://x.com/pr0mptcat/status/2127696590420795501",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-01T09:29:32.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "不同版本模型生成效果对比",
+    "en": "Model version output quality comparison"
+   },
+   "summary": {
+    "zh": "对比展示了 Opus 5.5（用时 21 分钟）与 Opus 5.6（用时 55 分钟）在中等设置下生成作品的效果。",
+    "en": "A side-by-side comparison of works generated on medium settings by Opus 5.5 in 21 minutes and Opus 5.6 in 55 minutes."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 103001,
+    "likes": 548,
+    "replies": 42,
+    "reposts": 29,
+    "bookmarks": 210,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127696486968254464/img/05cnUbhsCY9LGIhu.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127696486968254464/vid/avc1/720x898/zPd5AnP0NCyRlPGc.mp4?tag=29",
+    "width": 720,
+    "height": 898,
+    "durationSec": 27
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2104391577091407965",
    "url": "https://x.com/deedydas/status/2104391577091407965",
    "author": {
@@ -35405,6 +35506,56 @@
    }
   },
   {
+   "id": "2127887176876609721",
+   "url": "https://x.com/aimlapi/status/2127887176876609721",
+   "author": {
+    "handle": "aimlapi",
+    "name": "AI/ML API"
+   },
+   "postedAt": "2026-12-01T22:06:51.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "体素风荷马云端滑板",
+    "en": "Voxel Homer skateboarding through the clouds"
+   },
+   "summary": {
+    "zh": "对比了 Opus 5.5 与亚马逊开源模型 Ergo 1.0 生成“荷马在云端踩滑板”3D 体素画面的效果与 API 成本。",
+    "en": "A cost comparison between Opus 5.5 and Amazon's Ergo 1.0 recreating Homer skateboarding through clouds in 3D voxels."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Ergo 1.0"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 84585,
+    "likes": 419,
+    "replies": 3,
+    "reposts": 31,
+    "bookmarks": 118,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127887089425350656/img/itdMvkmAXTD791V_.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127887089425350656/vid/avc1/720x720/vJEEMZCrgoyrFH7_.mp4?tag=29",
+    "width": 720,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118352769534894202",
    "url": "https://x.com/ErnestoSOFTWARE/status/2118352769534894202",
    "author": {
@@ -38130,6 +38281,57 @@
    }
   },
   {
+   "id": "2127671743905231056",
+   "url": "https://x.com/SUOHA_AI/status/2127671743905231056",
+   "author": {
+    "handle": "SUOHA_AI",
+    "name": "梭哈.AI"
+   },
+   "postedAt": "2026-12-01T07:50:48.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "纯代码生成视频模型效果对比",
+    "en": "Pure-code video generation model comparison"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 与 Gemini 4 纯代码生成视频的对比作品。作者在回复中附上了提示词的短链接，但未包含在可解析的链接列表中。",
+    "en": "A comparison of videos generated with pure code using Claude Opus 5.5 and Gemini 4. The creator posted a t.co link for the prompt in a reply, but links[] is empty."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 79226,
+    "likes": 446,
+    "replies": 28,
+    "reposts": 37,
+    "bookmarks": 439,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127670365652398080/img/Z8dYG3QqD3-gtffB.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127670365652398080/vid/avc1/720x810/ebuhsj2FSXRUUIvl.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 61
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103822857155313953",
    "url": "https://x.com/vib3coded/status/2103822857155313953",
    "author": {
@@ -38458,6 +38660,63 @@
     "width": 1280,
     "height": 720,
     "durationSec": 128
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127657602318270867",
+   "url": "https://x.com/nakazakifam/status/2127657602318270867",
+   "author": {
+    "handle": "nakazakifam",
+    "name": "中崎工房 | AIで1時間の仕事を5分で終わらせる人"
+   },
+   "postedAt": "2026-12-01T06:54:37.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "三角色吐槽作画预算缩水的搞笑动画",
+    "en": "Comedic cel-layered animation on shrinking budgets"
+   },
+   "summary": {
+    "zh": "作者未使用视频生成 AI，而是结合 Claude Code、Codex（GPT-Image）、ElevenLabs、Soniox、BiRefNet 与 FFmpeg 对分层素材做音量口型同步制成的搞笑动画。",
+    "en": "A comedic 3-character anime-style video built without video-gen AI by layering cel assets and syncing mouth shapes to audio volume."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Fable 5.2",
+    "Codex",
+    "GPT-Image",
+    "ElevenLabs",
+    "Soniox",
+    "BiRefNet",
+    "効果音ラボ"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 78471,
+    "likes": 991,
+    "replies": 22,
+    "reposts": 102,
+    "bookmarks": 1074,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127656828007854080/img/7kO6Kdaz4iMR3Lq9.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127656828007854080/vid/avc1/1280x720/JZIEpmogNdAQ9bVU.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 72
    },
    "evidence": {
     "via": "daily",
@@ -41382,6 +41641,54 @@
     "width": 720,
     "height": 910,
     "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127746687083196877",
+   "url": "https://x.com/remoteugur/status/2127746687083196877",
+   "author": {
+    "handle": "remoteugur",
+    "name": "Uğur Keşkekçi"
+   },
+   "postedAt": "2026-12-01T12:48:36.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "tr",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "同提示词不同时期生成效果对比",
+    "en": "Same-prompt output comparison across time"
+   },
+   "summary": {
+    "zh": "作者使用同一个提示词重新测试 Opus 5.5，对比其与早期版本在效果、耗时与 Token 消耗上的差异，并在回复中附上了提示词页面链接。",
+    "en": "A re-run test comparing Opus 5.5's current output and token usage against an earlier run of the same prompt, with the prompt linked in a reply."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 71719,
+    "likes": 209,
+    "replies": 16,
+    "reposts": 1,
+    "bookmarks": 126,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127746018032640000/img/CdonWOCA4oTZccRI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127746018032640000/vid/avc1/1280x720/SIclkiwmlkQLUrlw.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 16
    },
    "evidence": {
     "via": "daily",
@@ -60096,6 +60403,56 @@
    }
   },
   {
+   "id": "2127882554216706405",
+   "url": "https://x.com/fal/status/2127882554216706405",
+   "author": {
+    "handle": "fal",
+    "name": "fal"
+   },
+   "postedAt": "2026-12-01T21:48:29.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "婚礼摄像师模拟器原型",
+    "en": "Wedding videographer simulator prototype"
+   },
+   "summary": {
+    "zh": "基于虚幻引擎 5.9 与 Claude Opus 5.5 制作的“婚礼摄像师模拟器”游戏原型，由 Claude 完成 3D 建模、贴图、绑定及相机云台运动学编写。",
+    "en": "A \"Wedding Videographer Simulator\" game prototype built with Unreal Engine 5.9 and Claude Opus 5.5, where Claude modeled, textured, rigged, and wrote the camera gimbal pawn kinematics."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Unreal Engine 5.9"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 45942,
+    "likes": 257,
+    "replies": 10,
+    "reposts": 11,
+    "bookmarks": 193,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/ext_tw_video_thumb/2127882479256129536/pu/img/NGhBxkPdwvZ-hIp2.jpg",
+    "mp4": "https://video.twimg.com/ext_tw_video/2127882479256129536/pu/vid/avc1/1280x720/PUfzKSNIoxTfb-9y.mp4?tag=12",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 40
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2108156546056433826",
    "url": "https://x.com/Da7_Tech/status/2108156546056433826",
    "author": {
@@ -63701,6 +64058,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127764674213302380",
+   "url": "https://x.com/vibecoderoliver/status/2127764674213302380",
+   "author": {
+    "handle": "vibecoderoliver",
+    "name": "Oliver"
+   },
+   "postedAt": "2026-12-01T14:00:04.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "多模型同提示词耗时与成本对比",
+    "en": "Multi-model prompt speed and cost comparison"
+   },
+   "summary": {
+    "zh": "一项使用相同提示词测试多款模型（含 Sonnet 5.5）生成结果、耗时及 API 费用的对比展示。",
+    "en": "A comparison showing outputs, run times, and API prices across models given the same prompt, including Sonnet 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 43050,
+    "likes": 299,
+    "replies": 27,
+    "reposts": 29,
+    "bookmarks": 117,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127614945093148672/img/1ez1QsLsUmJBo6ea.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127614945093148672/vid/avc1/720x954/ZMmKBeU2Sp-HXAlY.mp4?tag=29",
+    "width": 720,
+    "height": 954,
+    "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -85628,6 +86033,62 @@
    }
   },
   {
+   "id": "2127681690504167908",
+   "url": "https://x.com/Pluvio9yte/status/2127681690504167908",
+   "author": {
+    "handle": "Pluvio9yte",
+    "name": "雪踏乌云"
+   },
+   "postedAt": "2026-12-01T08:30:20.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "浏览器3D雪山生存小游戏",
+    "en": "Playable 3D snowy mountain survival game"
+   },
+   "summary": {
+    "zh": "一款基于 Claude Code（Opus 5.5）与 Three.js 开发的网页端 3D 雪山游戏，用 Codex 和 Midjourney 绘制概念图，通过 Tripo API 生成 3D 模型并用 Blender 脚本减面。",
+    "en": "A browser-based 3D snowy mountain game built with Claude Code (Opus 5.5) and Three.js, using concept art from Codex and Midjourney turned into 3D models via Tripo API and optimized in Blender."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Tripo API",
+    "Three.js",
+    "Codex",
+    "GPT-6",
+    "Midjourney",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26480,
+    "likes": 259,
+    "replies": 51,
+    "reposts": 0,
+    "bookmarks": 15,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127681614247579648/img/4k1Mqs8sNeMzNSP1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127681614247579648/vid/avc1/1280x720/CNvzv7OC3XC6wpCN.mp4?tag=16",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2106248621519978867",
    "url": "https://x.com/chetaslua/status/2106248621519978867",
    "author": {
@@ -85670,6 +86131,57 @@
     "width": 1280,
     "height": 720,
     "durationSec": 38
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127837074363674715",
+   "url": "https://x.com/PlayAstrocade/status/2127837074363674715",
+   "author": {
+    "handle": "PlayAstrocade",
+    "name": "Astrocade"
+   },
+   "postedAt": "2026-12-01T18:47:46.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "三大模型游戏生成效果对比",
+    "en": "Three-model game generation comparison"
+   },
+   "summary": {
+    "zh": "对比展示由 Claude Opus 5.5、GPT-6 Astra 与 Gemini 4 Neon 各自制作的游戏作品。",
+    "en": "A comparison of games generated by Claude Opus 5.5, GPT-6 Astra, and Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6 Astra",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26404,
+    "likes": 239,
+    "replies": 25,
+    "reposts": 8,
+    "bookmarks": 102,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127836810621378560/img/8MxQAzsJrQzRRf_1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127836810621378560/vid/avc1/1280x720/dz1GmrIiAqval6fg.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 12
    },
    "evidence": {
     "via": "daily",
@@ -93943,6 +94455,58 @@
    }
   },
   {
+   "id": "2127795730450378922",
+   "url": "https://x.com/seergioo_gil/status/2127795730450378922",
+   "author": {
+    "handle": "seergioo_gil",
+    "name": "Sergio Gil"
+   },
+   "postedAt": "2026-12-01T16:03:29.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "2.5D赛璐珞风叙事动画短片",
+    "en": "2.5D cel-ink animated storytelling short"
+   },
+   "summary": {
+    "zh": "用 Python 和 FFmpeg 纯代码绘制的 2.5D 赛璐珞描边风格竖屏动画短片，模仿 Zelva 风格。作者以原视频为参考，使用 Sonnet 和 Opus 5.5 经过 3 到 4 轮迭代（约 4 小时）制作完成。",
+    "en": "A 2.5D cel-ink animated short in Zelva's style, drawn in code with Python and FFmpeg. Built with Sonnet and Opus 5.5 in 3-4 iterations (~4 hours) using the original video as reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Python",
+    "FFmpeg",
+    "OpenCV"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 22576,
+    "likes": 140,
+    "replies": 12,
+    "reposts": 12,
+    "bookmarks": 310,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127795623831216128/img/wlWsfCNh3oF-Fizv.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127795623831216128/vid/avc1/720x1280/mn7oLJIL65AtGiNK.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 37
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120520242136826183",
    "url": "https://x.com/0xROAS/status/2120520242136826183",
    "author": {
@@ -96802,6 +97366,57 @@
    }
   },
   {
+   "id": "2127619858322079827",
+   "url": "https://x.com/parhelion318/status/2127619858322079827",
+   "author": {
+    "handle": "parhelion318",
+    "name": "Dr. Apolotary"
+   },
+   "postedAt": "2026-12-01T04:24:38.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "超巴洛克风格噪声模块化合成器",
+    "en": "Hyperbaroque harsh noise modular synthesizer"
+   },
+   "summary": {
+    "zh": "一款可自由跳线、支持随机预设与即时效果的硬核噪声模块化合成器，搭配弹珠机风格视觉效果，作者提供参考图片，结合 Fable 5.2、Opus 5.5 与 Astra 6.2 制作。",
+    "en": "A patchable harsh-noise modular synthesizer with pachinko-style visuals, randomizable presets, and punch-in effects, built with Fable 5.2, Opus 5.5, and Astra 6.2 using picture examples."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Fable 5.2",
+    "Astra 6.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21605,
+    "likes": 623,
+    "replies": 19,
+    "reposts": 58,
+    "bookmarks": 327,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127619632391700480/img/0Q8hUAVI9w6ziW2z.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127619632391700480/vid/avc1/720x1216/RDvJtV8j-LN2n5Pi.mp4?tag=29",
+    "width": 720,
+    "height": 1216,
+    "durationSec": 23
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121627795566567577",
    "url": "https://x.com/rewind02/status/2121627795566567577",
    "author": {
@@ -98137,6 +98752,57 @@
     "width": 1280,
     "height": 720,
     "durationSec": 26
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127747713014063208",
+   "url": "https://x.com/noel_ai_lab/status/2127747713014063208",
+   "author": {
+    "handle": "noel_ai_lab",
+    "name": "のえる｜AI動画クリエイター"
+   },
+   "postedAt": "2026-12-01T12:52:41.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "基于生成素材剪辑的动效视频",
+    "en": "Motion graphics video edited from generated footage"
+   },
+   "summary": {
+    "zh": "一段动态图形视频，先通过 Google Colab 运行 MiniMax H3 生成视频素材，再交由 Opus 5.5 完成剪辑制作。",
+    "en": "A motion graphics video whose base footage was generated with MiniMax H3 on Google Colab and then edited using Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "MiniMax H3",
+    "Google Colab"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21149,
+    "likes": 256,
+    "replies": 5,
+    "reposts": 14,
+    "bookmarks": 235,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127747656823042049/img/hlwh_WFSthNd1u8m.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127747656823042049/vid/avc1/1280x720/4w0L3-xFhISpQ0TX.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -125610,6 +126276,66 @@
    }
   },
   {
+   "id": "2127811870211887612",
+   "url": "https://x.com/TAYL7N/status/2127811870211887612",
+   "author": {
+    "handle": "TAYL7N",
+    "name": "Taylan"
+   },
+   "postedAt": "2026-12-01T17:07:37.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "扁平矢量风小狗逐周成长科普动画",
+    "en": "Flat-vector puppy-by-week explainer animation"
+   },
+   "summary": {
+    "zh": "一套面向 Opus 5.5 的结构化提示词，用于基于 Three.js、Vite、Playwright、ffmpeg 和 Whisper 生成程序化扁平矢量风格的 YouTube Shorts 动画。",
+    "en": "A structured Opus 5.5 prompt that builds a deterministic Three.js kit for procedural flat-vector YouTube Shorts animations using Vite, Playwright, ffmpeg, and Whisper."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/TAYL7N/status/2127811870211887612",
+    "text": "<role>\nBuild a deterministic Three.js kit that reproduces the flat-vector explainer look in /reference (puppy-by-week style). Look fixed; topic, cast, props, sets, palette change per video. No AI image/video, stock art, photos or imported assets: procedural geometry and canvas textures only.\n</role>\n\n<inputs>\nAsk me for topic (or pitch 5), length (60-90s or 10s test), voice (my VO / write script / captions only), sound pack, extra refs.\n</inputs>\n\n<step0>\nBefore code: ffprobe, crop phone UI, 30fps. Scene-cut detect, contact sheets, k-means palette by role (fur base/shade/light, pad, wood, floor, outline, label, bar) locked in palette.ts. Measure outline px at 1080w, caption size/position/outline, shot length, transitions. Zoom 4x on outline, shade edge, paw prints, caption, floor. Frame-diff camera moves. Show findings, wait for my yes.\n</step0>\n\n<look>\nFlat fills, zero gradients, no engine lighting. Thin dark-brown ink (#2a1710), 2-3px interior, 3-4px silhouette, tapered, wobbly, slightly broken, fur flick ticks. Each object = base + hard-edged darker shape + lighter shape, NO outline on shade shapes. Hard blue-violet translucent floor shadows. Lamp light = big hard-edged translucent pink circle (~35%).\nSurfaces: lilac floor with tiny scattered outlined diamonds in perspective; blue pad with varied cream paw stamps (1 pad + 4 toes); tan wood planks, grain ticks, knots; navy wire grids; white appliances with a crescent glint.\nCast: chunky animals, details as marks (rows of pink circles), collar. Humans: flat shapes, red shirt, navy jeans, face turned away. Every noun gets a prop.\nOverlays (timeline.json): lowercase bold rounded caption (bundle Poppins), white, thick dark outline, 1-3 words, lower third, pop-in; \"week N\" tag with orange double-triangle; in-scene orange label; \"4 in\" + small \"10 cm\"; white pill progress bar, green fill, ticks 0/3/8/12.\nFinish (subtle): ~0.7px soften, 1px chroma offset, faint mottling, vignette, luma grain. Overlays AFTER, crisp.\n</look>\n\n<camera>\nPerspective FOV 22-30, pitched 45-70deg, oblique, off-centre, cropped. Never still: eased drifts, push-ins, rolls. Cycle overview, close-up, insert, reaction, human. New picture every 2-3s; always something moving (breathing, tails, waddling pups). Transitions per step 0.\n</camera>\n\n<build>\nVite+TS, three, Playwright headless, ffmpeg, 1080x1920@30. window.renderFrame(n) pure in n: no rAF, https://date.now/, Math.random. Preview with scrubber + reference split. mulberry32 reseeded per part. One ink fn: points -> variable-width polygon (Catmull-Rom, taper, wobble); never THREE.Line; 3D edges as screen-space ribbons. MeshBasicMaterial only; verify hexes survive. 3D sets for parallax; animals/humans as flat drawn parts, one drawing per outline-changing pose. Kit in /kit. Whisper word times drive timeline.json. Polygon offset + renderOrder for ink over fills. Encode per shot CRF17, concat, sound last.\n</build>\n\n<script>\nOpen on strongest moment, present tense, ~3.5 words/s; fact-check; 3 titles; one shot per clause.\n</script>\n\n<verify>\nStages: ink+palette, set, animal, overlays, finish, 10s test. Each: compare to reference side by side and at 4x; honest % per attribute plus what gives it away. Iterate to 90%+.\n</verify>\n\n<gotchas>\nNo sticker outlines; no gradients; floor patterns follow perspective, not tiled; shimmer = unreseeded part or Math.random; clamp camera; never reuse cast/set.\n</gotchas>\n\n<start>\nAsk inputs, run step 0, then show script+titles, design sheet, shot list; wait for my OK at each. Then render, report weaknesses.\n</start>"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Vite",
+    "TypeScript",
+    "Playwright",
+    "ffmpeg",
+    "Whisper"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12918,
+    "likes": 190,
+    "replies": 3,
+    "reposts": 7,
+    "bookmarks": 369,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127811389670494208/img/py_fskXW9bb0xrl7.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127811389670494208/vid/avc1/720x1180/SiqCe0almFx_RsuK.mp4?tag=29",
+    "width": 720,
+    "height": 1180,
+    "durationSec": 167
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103591755564085589",
    "url": "https://x.com/Skylartkitchen/status/2103591755564085589",
    "author": {
@@ -125748,6 +126474,56 @@
     "width": 720,
     "height": 910,
     "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127888722372784405",
+   "url": "https://x.com/JohnKlerAI/status/2127888722372784405",
+   "author": {
+    "handle": "JohnKlerAI",
+    "name": "John Kler"
+   },
+   "postedAt": "2026-12-01T22:13:00.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "Roblox Studio还原街头霸王隆动作",
+    "en": "Ryu Street Fighter animation in Roblox Studio"
+   },
+   "summary": {
+    "zh": "Sonnet 5.5 观看 12 秒《街头霸王6》隆的演示视频后，约 15 分钟内在 Roblox Studio 中还原制作的角色动画。",
+    "en": "A character animation in Roblox Studio created by Sonnet 5.5 in about 15 minutes after watching a 12-second clip of Ryu from Street Fighter 6."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Roblox Studio"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12880,
+    "likes": 154,
+    "replies": 8,
+    "reposts": 3,
+    "bookmarks": 123,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127794058965725184/img/wFufmJ-ANVfETUil.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127794058965725184/vid/avc1/720x900/HjxtLbnQCLrLrs54.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 12
    },
    "evidence": {
     "via": "daily",
@@ -131039,6 +131815,62 @@
     "width": 720,
     "height": 1280,
     "durationSec": 55
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127733025265848559",
+   "url": "https://x.com/AIMevzulari/status/2127733025265848559",
+   "author": {
+    "handle": "AIMevzulari",
+    "name": "Eray’la Yapay Zeka"
+   },
+   "postedAt": "2026-12-01T11:54:19.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "tr",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "极夜中倾覆的冰山",
+    "en": "Iceberg capsizing in the polar night"
+   },
+   "summary": {
+    "zh": "一段 60 秒 4K 60fps 的 Three.js 短片，呈现极夜中冰山倾覆的画面，通过 Claude Code 调用 Opus 5.5 纯代码生成，未使用外部图片、模型或音频。",
+    "en": "A 60-second 4K 60fps Three.js short film of an iceberg capsizing during a polar night, generated purely in code via Claude Code using Opus 5.5."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/AIMevzulari/status/2127733025265848559",
+    "text": "three.js ile kutup gecesinde devrilen bir buzdağının 60 saniyelik kısa filmini yapmasını"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Claude Code",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11824,
+    "likes": 101,
+    "replies": 6,
+    "reposts": 4,
+    "bookmarks": 104,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127731495146078208/img/-LNBvGjF9aEerC6o.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127731495146078208/vid/avc1/1280x720/8k-caQwvgRG4_Hcz.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 62
    },
    "evidence": {
     "via": "daily",
@@ -144450,6 +145282,57 @@
    }
   },
   {
+   "id": "2127801555198087199",
+   "url": "https://x.com/cerspense/status/2127801555198087199",
+   "author": {
+    "handle": "cerspense",
+    "name": "Spencer Sterling"
+   },
+   "postedAt": "2026-12-01T16:26:38.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "基于真实 GDTF 灯具的激光灯光系统",
+    "en": "Laser lighting rig with real GDTF fixtures"
+   },
+   "summary": {
+    "zh": "基于 Sentinel 与 HLSL 着色器构建的激光与舞台灯光预演系统，使用真实 GDTF 灯具配置，由 Opus 5.5 基于示例舞台项目迭代开发而成。",
+    "en": "A laser and lighting rig previsualization engine built in Sentinel with HLSL shaders and GDTF fixtures using Opus 5.5, iterated from an existing example stage project."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Sentinel",
+    "HLSL"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8828,
+    "likes": 284,
+    "replies": 12,
+    "reposts": 17,
+    "bookmarks": 122,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127800828211924992/img/WGogHGK0RKHXQoON.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127800828211924992/vid/avc1/720x1280/RuhRD05dJ9maVMds.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 108
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113670412055740452",
    "url": "https://x.com/Solvaix/status/2113670412055740452",
    "author": {
@@ -144841,6 +145724,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 34
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127795564800536732",
+   "url": "https://x.com/Peache0e/status/2127795564800536732",
+   "author": {
+    "handle": "Peache0e",
+    "name": "Peach"
+   },
+   "postedAt": "2026-12-01T16:02:49.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ko",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "手机游戏原型",
+    "en": "Mobile game prototype"
+   },
+   "summary": {
+    "zh": "作者使用每月 20 美元的 Claude 订阅方案及 Opus 5.5 模型开发的手机游戏原型。",
+    "en": "A mobile game prototype created using Claude Opus 5.5 on a $20 Claude subscription."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 8727,
+    "likes": 147,
+    "replies": 32,
+    "reposts": 13,
+    "bookmarks": 47,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127795529392230401/img/L6uTKHvI0dRGixs2.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127795529392230401/vid/avc1/1300x600/BUSvPnB_8q6AZ7ES.mp4?tag=29",
+    "width": 1300,
+    "height": 600,
+    "durationSec": 28
    },
    "evidence": {
     "via": "daily",
@@ -148020,6 +148951,61 @@
    }
   },
   {
+   "id": "2127745674045268431",
+   "url": "https://x.com/Frtnel/status/2127745674045268431",
+   "author": {
+    "handle": "Frtnel",
+    "name": "Fortune"
+   },
+   "postedAt": "2026-12-01T12:44:34.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Three.js 自然水景与树林三维场景",
+    "en": "Three.js nature scene with water, trees, and deer"
+   },
+   "summary": {
+    "zh": "作者使用 Opus 5.5 编写 Three.js 代码并搭配一个免费鹿模型素材，在 4 核 CPU 上耗时 2 小时 45 分钟生成了一段包含河流、花树、石块与鸟鸣声的 4K 写实视频。",
+    "en": "A photorealistic 4K river scene video with water, trees, stones, and birdsong, generated with Three.js code by Opus 5.5 plus an added free deer asset over 2 hours 45 minutes on 4 CPU cores."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/Frtnel/status/2128111693297250683",
+    "text": "Using code only (three.js or Blender, no AI video tools), make a photorealistic 4K 16:9 video of crystal-clear water flowing in a narrow river with small stones in the water, surrounded by flowering trees. Add sounds of a breeze and birds singing..."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8030,
+    "likes": 174,
+    "replies": 19,
+    "reposts": 7,
+    "bookmarks": 81,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127745004646858752/img/vtVqTmcvxW_DflD3.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127745004646858752/vid/avc1/1280x720/WQr_bLl7iQm8OTY2.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2109593857889583467",
    "url": "https://x.com/kepochnik/status/2109593857889583467",
    "author": {
@@ -150380,6 +151366,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127735965846208588",
+   "url": "https://x.com/OmedVibeCodes/status/2127735965846208588",
+   "author": {
+    "handle": "OmedVibeCodes",
+    "name": "OmedTheVibeCoder"
+   },
+   "postedAt": "2026-12-01T12:06:00.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "浏览器纯代码生成的 3D 世界与武士场景",
+    "en": "Procedural 3D worlds and katana character in browser"
+   },
+   "summary": {
+    "zh": "一个无需外部 3D 模型或贴图文件、完全由 Sonnet 5.5 Next 编写代码生成的网页端 3D 演示项目，包含岩浆、沙漠、草地和手持武士刀的角色。",
+    "en": "A browser-based 3D demo featuring lava, a desert, a meadow, and a character with a katana, written entirely in code by Sonnet 5.5 Next without external 3D models or texture files."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7551,
+    "likes": 111,
+    "replies": 15,
+    "reposts": 9,
+    "bookmarks": 91,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127414169330720768/img/ffuTYeH0-pECN3tl.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127414169330720768/vid/avc1/1280x720/tzik3N6tEd0-pyVL.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -153965,6 +154999,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127812644233003128",
+   "url": "https://x.com/ThreeDeDaniel/status/2127812644233003128",
+   "author": {
+    "handle": "ThreeDeDaniel",
+    "name": "3DDaniel"
+   },
+   "postedAt": "2026-12-01T17:10:41.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "SpaceX星舰抵达火星3D动画",
+    "en": "SpaceX Starship Mars arrival 3D animation"
+   },
+   "summary": {
+    "zh": "一段描绘 SpaceX 星舰抵达火星的 3D 电影级可视化短片，由 Claude Opus 5.5 直接在 Blender 中完成建模、动画脚本编写、特效及渲染设置并在本地电脑渲染。",
+    "en": "A 3D cinematic visualization of SpaceX Starship arriving on Mars, created with Claude Opus 5.5 working directly in Blender for modeling, animation scripting, FX, and local PC rendering."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6595,
+    "likes": 112,
+    "replies": 9,
+    "reposts": 19,
+    "bookmarks": 39,
+    "checkedAt": "2026-12-02T22:42:55.257Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127811926801391617/img/s_mhQH4CQxQQcyHr.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127811926801391617/vid/avc1/1280x720/M0kPFZsBIoYQ97YI.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 141
    },
    "evidence": {
     "via": "daily",

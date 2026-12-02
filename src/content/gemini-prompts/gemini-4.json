@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-02T01:21:27.131Z",
- "statsCheckedAt": "2026-12-01T17:28:30.765Z",
+ "updatedAt": "2026-12-02T23:04:51.195Z",
+ "statsCheckedAt": "2026-12-02T22:54:17.106Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -359,6 +359,58 @@
    }
   },
   {
+   "id": "2127735564656840924",
+   "url": "https://x.com/AjeboDanny/status/2127735564656840924",
+   "author": {
+    "handle": "AjeboDanny",
+    "name": "Danny Walter 🧸"
+   },
+   "postedAt": "2026-12-01T12:04:24.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "交互式时装秀购物网站",
+    "en": "Interactive fashion runway shopping website"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 制作了一个时尚走秀网站，顾客可以在观看模特走秀的同时购买同款服装。",
+    "en": "The creator built a fashion runway website with Gemini 4 Neon where customers can watch models walk the runway and shop the outfits."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 414053,
+    "likes": 13191,
+    "replies": 576,
+    "reposts": 1677,
+    "bookmarks": 4362,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127735380375937024/vid/avc1/1280x720/CqbncTMuN1I1agyC.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127735380375937024/img/rZVzJOJodv8J7plS.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 36
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125206633722601572",
    "url": "https://x.com/_philschmid/status/2125206633722601572",
    "author": {
@@ -410,6 +462,66 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127729955609936008",
+   "url": "https://x.com/kinderlayer/status/2127729955609936008",
+   "author": {
+    "handle": "kinderlayer",
+    "name": "Kinder"
+   },
+   "postedAt": "2026-12-01T11:42:07.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "grok"
+   ],
+   "category": "mechanics",
+   "title": {
+    "zh": "双紫叶转子泵输送青色流体",
+    "en": "Rotary lobe pump pushing cyan fluid"
+   },
+   "summary": {
+    "zh": "作者用同一提示词零修改测试了 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 和 Grok 4.7 的双叶泵流体模拟效果，指出各模型在工程表现和运行成本上的差异。",
+    "en": "The creator compared Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon, and Grok 4.7 on the same prompt without edits to simulate a two-lobe pump pushing cyan fluid, noting differences in engineering accuracy and cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra",
+    "Grok 4.7"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 305495,
+    "likes": 161,
+    "replies": 48,
+    "reposts": 7,
+    "bookmarks": 136,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127729906721165313/vid/avc1/720x1280/eqVHq4PIbmcPzeOl.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127729906721165313/img/Ifzt4KA2KzWh9_z-.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 13
     }
    ],
    "evidence": {
@@ -3752,6 +3864,62 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127671743905231056",
+   "url": "https://x.com/SUOHA_AI/status/2127671743905231056",
+   "author": {
+    "handle": "SUOHA_AI",
+    "name": "梭哈.AI"
+   },
+   "postedAt": "2026-12-01T07:50:48.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "zh",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "纯代码生成视频效果对比",
+    "en": "Pure-code video generation comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 Claude Opus 5.5 与 Gemini 4 纯代码生成视频的效果，认为后来的 Gemini 4 Neon 在能力上超越了 Opus，且速度更快、消耗更少。",
+    "en": "The creator compared pure-code video generation between Claude Opus 5.5 and Gemini 4, concluding that Gemini 4 Neon surpasses Opus in capability, speed, and cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 79274,
+    "likes": 446,
+    "replies": 28,
+    "reposts": 37,
+    "bookmarks": 440,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127670365652398080/vid/avc1/720x810/ebuhsj2FSXRUUIvl.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127670365652398080/img/Z8dYG3QqD3-gtffB.jpg",
+     "width": 1920,
+     "height": 2160,
+     "durationSec": 61
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -11214,6 +11382,64 @@
    }
   },
   {
+   "id": "2127837074363674715",
+   "url": "https://x.com/PlayAstrocade/status/2127837074363674715",
+   "author": {
+    "handle": "PlayAstrocade",
+    "name": "Astrocade"
+   },
+   "postedAt": "2026-12-01T18:47:46.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "可玩小游戏原型",
+    "en": "Interactive game prototype"
+   },
+   "summary": {
+    "zh": "作者展示了 Claude Opus 5.5、GPT-6 Astra 和 Gemini 4 Neon 分别制作的游戏对比，并询问读者哪个模型做得更好。",
+    "en": "The creator compared games generated by Claude Opus 5.5, GPT-6 Astra, and Gemini 4 Neon and asked viewers which model made the best one."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5",
+    "GPT-6 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26420,
+    "likes": 239,
+    "replies": 25,
+    "reposts": 8,
+    "bookmarks": 102,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127836810621378560/vid/avc1/1280x720/dz1GmrIiAqval6fg.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127836810621378560/img/8MxQAzsJrQzRRf_1.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2117595286109315107",
    "url": "https://x.com/AIMind_Ai/status/2117595286109315107",
    "author": {
@@ -14679,6 +14905,58 @@
    }
   },
   {
+   "id": "2127809818425704522",
+   "url": "https://x.com/thtbee_/status/2127809818425704522",
+   "author": {
+    "handle": "thtbee_",
+    "name": "Bee"
+   },
+   "postedAt": "2026-12-01T16:59:28.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "带转场效果的 3D 汽车驾驶场景",
+    "en": "Interactive 3D car driving scene with transitions"
+   },
+   "summary": {
+    "zh": "作者借助 /swarm 与多轮迭代，耗时 2 小时 46 分钟使用 Gemini 4 Neon 制作了一个包含车辆切换、操控与场景搭建的 3D 驾驶作品。",
+    "en": "The creator built a 3D car driving scene featuring car transitions and handling with Gemini 4 Neon using /swarm and multiple iterations over 2 hours and 46 minutes."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 18178,
+    "likes": 392,
+    "replies": 32,
+    "reposts": 15,
+    "bookmarks": 107,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127806622148005890/vid/avc1/1280x720/3-uK5DyfIeIOS25r.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127806622148005890/img/sy6-m7pzpGhtZ1GK.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 38
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121694698267976039",
    "url": "https://x.com/lyraxana/status/2121694698267976039",
    "author": {
@@ -14954,6 +15232,61 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 73
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127721859643003234",
+   "url": "https://x.com/op7418/status/2127721859643003234",
+   "author": {
+    "handle": "op7418",
+    "name": "歸藏(guizang.ai)"
+   },
+   "postedAt": "2026-12-01T11:09:57.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "《疯狂山脉》动态漫剧",
+    "en": "At the Mountains of Madness motion comic"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 负责代码动画，结合 Seed Audio 1.5、Seedream 5.5 以及自制 Skill，制作了《疯狂山脉》有声动态漫。",
+    "en": "An audio motion comic adaptation of At the Mountains of Madness generated with Gemini 4 Neon for code-driven animation, Seed Audio 1.5, Seedream 5.5, and a custom skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seed Audio 1.5",
+    "Seedream 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17937,
+    "likes": 106,
+    "replies": 53,
+    "reposts": 4,
+    "bookmarks": 138,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127720807006896128/vid/avc1/1280x720/UUipSRwWH74WLIoE.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127720807006896128/img/HinyeVgRcMFhT_Al.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 347
     }
    ],
    "evidence": {
@@ -16633,6 +16966,61 @@
    }
   },
   {
+   "id": "2127795005586845900",
+   "url": "https://x.com/ai_for_success/status/2127795005586845900",
+   "author": {
+    "handle": "ai_for_success",
+    "name": "AshutoshShrivastava"
+   },
+   "postedAt": "2026-12-01T16:00:36.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "视频录制 3D 工作室",
+    "en": "3D video recording studio"
+   },
+   "summary": {
+    "zh": "作者结合 Gemini 4 Neon、Google Antigravity 与 Blender MCP 搭建了用于视频录制的 3D 工作室场景，并在博客文章中公开了完整流程与提示词。",
+    "en": "A 3D studio for a video recording setup built using Gemini 4 Neon, Google Antigravity, and Blender MCP, with the full workflow and prompts published in a guide."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Google Antigravity",
+    "Blender MCP"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13669,
+    "likes": 255,
+    "replies": 42,
+    "reposts": 20,
+    "bookmarks": 242,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127794044659240960/vid/avc1/1280x720/_boOt0DEmy2RdqQn.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127794044659240960/img/bHvXGSQhV7Tfy0o-.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 44
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122105333887934810",
    "url": "https://x.com/EnvolDev/status/2122105333887934810",
    "author": {
@@ -16754,6 +17142,61 @@
    }
   },
   {
+   "id": "2127839456808071490",
+   "url": "https://x.com/LOOKMOM/status/2127839456808071490",
+   "author": {
+    "handle": "LOOKMOM",
+    "name": "lookmom"
+   },
+   "postedAt": "2026-12-01T18:57:14.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "双浏览器窗口 Chrome 恐龙改版游戏",
+    "en": "Chrome Dino remix across two browser windows"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 基于原生 JS、Canvas 2D 和 WebGL2 开发的跨双浏览器窗口恐龙改版游戏，包含 10 个 ASCII 世界、10 个 Boss 和实时音频。",
+    "en": "A Chrome Dino remix game spanning two browser windows with 10 ASCII worlds, 10 bosses, and live audio, built by Gemini 4 Neon using vanilla JS, Canvas 2D, and WebGL2."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Canvas 2D",
+    "WebGL2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13409,
+    "likes": 228,
+    "replies": 12,
+    "reposts": 21,
+    "bookmarks": 130,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127836014186262528/vid/avc1/1280x720/4Saowyy6TKWax5Ps.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127836014186262528/img/gk_TSskZsfLm0Yo4.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 33
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124190810900140286",
    "url": "https://x.com/teddyaisi/status/2124190810900140286",
    "author": {
@@ -16807,6 +17250,72 @@
      "width": 1280,
      "height": 1440,
      "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127604554539905401",
+   "url": "https://x.com/pensiunanpemuda/status/2127604554539905401",
+   "author": {
+    "handle": "pensiunanpemuda",
+    "name": "Pemuda Pensiun"
+   },
+   "postedAt": "2026-12-01T03:23:49.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "in",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "本土风情的牧场物语风格农场游戏",
+    "en": "Harvest Moon style farming game with local flavor"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中使用 Gemini 4 Neon，配合 Three.js 与 Blender 技能，纯靠提示词开发具有本地特色的牧场物语风格游戏。",
+    "en": "A localized Harvest Moon-style game built from prompts using Gemini 4 Neon inside Antigravity with Three.js and Blender skills."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity",
+    "Three.js",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13178,
+    "likes": 312,
+    "replies": 13,
+    "reposts": 18,
+    "bookmarks": 152,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127604464152727553/vid/avc1/720x1280/iOT1BhDlhXUeXiF1.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127604464152727553/img/9LahKvGlgniP5Yjs.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 30
+    },
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127604523359416320/vid/avc1/720x1280/0JoV-Jrlj5Fl2I6z.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127604523359416320/img/n4PSlLVO_4dYPaOC.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 14
     }
    ],
    "evidence": {
@@ -17814,6 +18323,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 67
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127595681909186616",
+   "url": "https://x.com/btn0s/status/2127595681909186616",
+   "author": {
+    "handle": "btn0s",
+    "name": "bt norris"
+   },
+   "postedAt": "2026-12-01T02:48:34.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "受 GTA 启发的浏览器开放世界游戏",
+    "en": "Browser open-world game inspired by GTA"
+   },
+   "summary": {
+    "zh": "作者参考 benhouston3d 的文章，使用 Gemini 4 Neon 开发了一个受《GTA 6》启发的 3D 世界，可在桌面端和移动端浏览器运行。",
+    "en": "A browser-based 3D world inspired by GTA 6 that runs on desktop and mobile, built with Gemini 4 Neon while referencing an article by benhouston3d."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 10620,
+    "likes": 119,
+    "replies": 7,
+    "reposts": 6,
+    "bookmarks": 78,
+    "checkedAt": "2026-12-02T22:54:17.106Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127595279046381568/vid/avc1/1280x720/xBsACnd2aPxMxXEL.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127595279046381568/img/kvWQmPHUZAaO6A_e.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
     }
    ],
    "evidence": {
