@@ -13,7 +13,7 @@ import SubscribeForm from "@/components/SubscribeForm";
 import { heardFromProps } from "@/lib/frozen-pages";
 import { libraryByline } from "@/lib/bio";
 import { PERSON_ID } from "@/lib/profiles";
-import CopyPrompt, { TryInClaude } from "../CopyPrompt";
+import CopyPrompt, { PromptTextBox, TryInClaude } from "../CopyPrompt";
 
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = "prompts/claude-opus-5-5";
@@ -217,19 +217,19 @@ export default async function OpusCasePage({ params }: Props) {
 
       {prompt && c.prompt && (
         <section id="full-prompt" className="mt-8 scroll-mt-20">
-          <div className="flex items-center justify-between gap-3 mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 className="text-lg font-bold text-gray-900">
               {c.prompt.kind === "full" ? (isZh ? "完整提示词" : "Full prompt") : isZh ? "作者公开的指令" : "Creator's brief"}
               <span className="ml-2 text-xs font-normal text-gray-400 tabular-nums">
                 {prompt.length.toLocaleString("en-US")} {isZh ? "字符" : "chars"}
               </span>
             </h2>
-            <CopyPrompt text={prompt} isZh={isZh} />
-            <TryInClaude text={prompt} isZh={isZh} />
+            <div className="flex flex-wrap items-center gap-2">
+              <CopyPrompt text={prompt} id={id} isZh={isZh} />
+              <TryInClaude text={prompt} id={id} isZh={isZh} />
+            </div>
           </div>
-          <pre className="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap break-words font-sans bg-gray-50 border border-gray-100 rounded-xl p-5 max-h-[70vh] overflow-y-auto">
-            {prompt}
-          </pre>
+          <PromptTextBox prompt={prompt} id={id} isZh={isZh} />
           <p className="mt-2 text-xs text-gray-400">
             {isZh ? "出处：" : "Source: "}
             <a href={c.prompt.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gray-600">

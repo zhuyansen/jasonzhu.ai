@@ -24,7 +24,7 @@ import {
   type Cell,
   type Lang,
 } from "@/lib/ai-crawler-stats";
-import { CiBar, DailyChart, InlineBar, TypeLegend } from "./charts";
+import { CiBar, CopySnippet, InlineBar, InteractiveDailySection } from "./charts";
 
 // AI 爬虫与 AI 引用公开数据（2026-11-26 起，每月更新）。数据全部来自 src/generated/ai-crawler-stats.json，
 // 由 ops/geo/crawler_stats.py 生成（爬虫日志来自本机 GEOInflow，引用率来自 ops/geo/panel/ 的面板结果）。
@@ -335,12 +335,11 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
       {/* 每天 */}
       <section className="mb-12">
         <h2 className={h2}>{t(lang, "AI crawler requests per day", "每天的 AI 爬虫请求")}</h2>
-        <TypeLegend lang={lang} totals={typeTotals} />
-        <DailyChart days={stats.daily_by_type} lang={lang} />
+        <InteractiveDailySection days={stats.daily_by_type} lang={lang} totals={typeTotals} />
         <p className="text-xs text-gray-500 mt-3">
           {isEn
-            ? `UTC days. ${listJoin(coverage.partial_days.map((d) => fmtDay(d, "en", false)), "en")} (lighter) is partial: logging began at ${coverage.first_request_utc.slice(11)} UTC. Hover a column for its numbers.`
-            : `按 UTC 日计。${listJoin(coverage.partial_days.map((d) => fmtDay(d, "zh", false)), "zh")}（颜色较浅）不完整：日志从 UTC ${coverage.first_request_utc.slice(11)} 开始记。鼠标停在柱子上可看当天数字。`}
+            ? `UTC days. ${listJoin(coverage.partial_days.map((d) => fmtDay(d, "en", false)), "en")} (lighter) is partial: logging began at ${coverage.first_request_utc.slice(11)} UTC. Click any column for its daily breakdown, or click a legend pill to filter by crawler type.`
+            : `按 UTC 日计。${listJoin(coverage.partial_days.map((d) => fmtDay(d, "zh", false)), "zh")}（颜色较浅）不完整：日志从 UTC ${coverage.first_request_utc.slice(11)} 开始记。点击任意柱子可查看当天明细，点击图例可按爬虫类型筛选。`}
         </p>
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer text-gray-700 hover:text-blue-700">
@@ -845,14 +844,20 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
           </a>
           {t(lang, ". Please link to this page.", "。请链接到本页。")}
         </p>
-        <pre className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-800 whitespace-pre-wrap break-words font-mono">
-          {citation}
-        </pre>
+        <CopySnippet
+          text={citation}
+          lang={lang}
+          preClassName="p-3 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-800 whitespace-pre-wrap break-words font-mono"
+        />
         <details className="mt-2 text-xs text-gray-600">
           <summary className="cursor-pointer font-medium text-gray-700 hover:text-blue-700">BibTeX</summary>
-          <pre className="mt-2 p-3 rounded-lg bg-gray-50 border border-gray-200 overflow-x-auto font-mono text-[11px] leading-relaxed text-gray-800">
-            {bibtex}
-          </pre>
+          <div className="mt-2">
+            <CopySnippet
+              text={bibtex}
+              lang={lang}
+              preClassName="p-3 rounded-lg bg-gray-50 border border-gray-200 overflow-x-auto font-mono text-[11px] leading-relaxed text-gray-800"
+            />
+          </div>
         </details>
         <p className={`${p} mt-3`}>
           {t(lang, "Questions or corrections: ", "有疑问或发现错误：")}
