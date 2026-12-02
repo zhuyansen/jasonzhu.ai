@@ -22,7 +22,19 @@ export async function POST(request: NextRequest) {
   if (rateLimited) return rateLimited;
 
   try {
-    const { email, wechat, github, channel, website, ts, ref, heard_from: rawHeardFrom, heard_from_note: rawHeardFromNote } = await request.json();
+    const {
+      email,
+      wechat,
+      github,
+      channel,
+      website,
+      ts,
+      ref,
+      heard_from: rawHeardFrom,
+      heard_from_note: rawHeardFromNote,
+      ai_prompt: rawAiPrompt,
+      aiPrompt: rawAiPromptCamel,
+    } = await request.json();
 
     // 反 bot：跟站内其它表单同款
     if (website && String(website).trim() !== "") {
@@ -78,7 +90,11 @@ export async function POST(request: NextRequest) {
     const amount = starterPrice();
 
     // 「从哪知道这里」（选填）：不在白名单里的值当没填，绝不阻塞付款
-    const { heardFrom, heardFromNote } = parseHeardFrom(rawHeardFrom, rawHeardFromNote);
+    const { heardFrom, heardFromNote, aiPrompt } = parseHeardFrom(
+      rawHeardFrom,
+      rawHeardFromNote,
+      rawAiPrompt ?? rawAiPromptCamel
+    );
 
     // 分销归因：推荐码存在且不是自荐才记；无效码静默忽略，绝不阻塞付款
     const refCode = normalizeRefCode(ref);
@@ -109,6 +125,7 @@ export async function POST(request: NextRequest) {
       refEmail: refEmail ?? undefined,
       heardFrom: heardFrom ?? undefined,
       heardFromNote: heardFromNote ?? undefined,
+      aiPrompt: aiPrompt ?? undefined,
       createdAt: new Date().toISOString(),
     });
     if (!saved) {

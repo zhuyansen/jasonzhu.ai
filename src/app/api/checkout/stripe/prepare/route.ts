@@ -26,7 +26,20 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { email, wechat, github, website, ts, ref, lang, posthog_distinct_id, heard_from, heard_from_note } = body;
+    const {
+      email,
+      wechat,
+      github,
+      website,
+      ts,
+      ref,
+      lang,
+      posthog_distinct_id,
+      heard_from,
+      heard_from_note,
+      ai_prompt,
+      aiPrompt: aiPromptCamel,
+    } = body;
     const isEn = lang === "en";
 
     if (website && String(website).trim() !== "") {
@@ -84,7 +97,11 @@ export async function POST(request: NextRequest) {
     const intentId = `sc${Date.now()}${crypto.randomBytes(4).toString("hex")}`;
     const refCode = normalizeRefCode(ref);
     const refEmail = refCode ? await validateRefForBuyer(refCode, emailStr) : null;
-    const { heardFrom, heardFromNote } = parseHeardFrom(heard_from, heard_from_note);
+    const { heardFrom, heardFromNote, aiPrompt } = parseHeardFrom(
+      heard_from,
+      heard_from_note,
+      ai_prompt ?? aiPromptCamel
+    );
 
     // KV 预存（best-effort：即使 KV 不可用，client_reference_id 也会完整编码 github 与 refCode 兜底）
     await saveOrder({
@@ -101,6 +118,7 @@ export async function POST(request: NextRequest) {
       refEmail: refEmail ?? undefined,
       heardFrom: heardFrom ?? undefined,
       heardFromNote: heardFromNote ?? undefined,
+      aiPrompt: aiPrompt ?? undefined,
       createdAt: new Date().toISOString(),
     });
 

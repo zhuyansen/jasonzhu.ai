@@ -572,8 +572,8 @@ export default async function AgentProtocolStackPage({
           </p>
           <p className="text-sm text-gray-600 mt-1">
             {isZh
-              ? "AI 网站急诊室已内置 22 项核心基础分 + 4 项实验标准 + L6（A2A / x402 / Web Bot Auth）0 分实时探针，免费免登录。"
-              : "Our AI Readiness Clinic probes 22 Core checks + 4 Experimental standards + L6 Watchlist (A2A / x402 / Web Bot Auth) live, free with no signup."}
+              ? "AI 网站急诊室已内置 24 项核心基础分 + 4 项实验标准 + L6（A2A / x402 / Web Bot Auth）0 分实时探针，免费免登录。"
+              : "Our AI Readiness Clinic probes 24 Core checks + 4 Experimental standards + L6 Watchlist (A2A / x402 / Web Bot Auth) live, free with no signup."}
           </p>
         </div>
         <Link

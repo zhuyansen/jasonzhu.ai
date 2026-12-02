@@ -208,7 +208,7 @@ export async function POST(request: NextRequest) {
     }
 
     // ─────────────────────────────────────────────────────────────────────
-    // 分支 B：实时 7 关 26 项域名体检
+    // 分支 B：实时 7 关 28 项域名体检
     // ─────────────────────────────────────────────────────────────────────
     const rawDomain = String(body?.domain || "").trim();
     const source = String(body?.source || "ai-clinic-game").slice(0, 64);

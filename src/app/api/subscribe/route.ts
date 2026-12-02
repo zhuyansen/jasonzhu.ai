@@ -33,8 +33,18 @@ export async function POST(request: NextRequest) {
   if (rateLimited) return rateLimited;
 
   try {
-    const { email, source, website, ts, magnet: rawMagnet, lang: rawLang, heard_from: rawHeardFrom, heard_from_note: rawHeardFromNote } =
-      await request.json();
+    const {
+      email,
+      source,
+      website,
+      ts,
+      magnet: rawMagnet,
+      lang: rawLang,
+      heard_from: rawHeardFrom,
+      heard_from_note: rawHeardFromNote,
+      ai_prompt: rawAiPrompt,
+      aiPrompt: rawAiPromptCamel,
+    } = await request.json();
     // 送资料的入口（订阅框送手册、handbook、学习全景图）带 magnet：订阅后把 7 天下载链接发到邮箱（2026-10-31 起，PDF 不再有公开直链）
     const magnet = isLeadMagnet(rawMagnet) ? rawMagnet : null;
     const sourceStr = typeof source === "string" ? source : "website";
@@ -106,7 +116,11 @@ export async function POST(request: NextRequest) {
 
     const addr = email.toLowerCase();
     // 选填：不在白名单里的值当没填，绝不因为它拒绝订阅
-    const { heardFrom, heardFromNote } = parseHeardFrom(rawHeardFrom, rawHeardFromNote);
+    const { heardFrom, heardFromNote, aiPrompt } = parseHeardFrom(
+      rawHeardFrom,
+      rawHeardFromNote,
+      rawAiPrompt ?? rawAiPromptCamel
+    );
     // 订阅成功或已订阅都发下载链接；同一邮箱 24 小时最多 3 封。发信失败让用户重试（线索已经存下）
     const reply = async (alreadySubscribed: boolean, subscriberId: string | null = null) => {
       if (!magnet) {
@@ -196,7 +210,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     // 双写：独立 KV 备份（best-effort，不阻塞成功路径；Supabase 整库被限制时兜底）
-    const backedUp = await backupLead(email, sourceStr, { heardFrom, heardFromNote });
+    const backedUp = await backupLead(email, sourceStr, { heardFrom, heardFromNote, aiPrompt });
 
     if (error) {
       console.error("Supabase insert error:", error);

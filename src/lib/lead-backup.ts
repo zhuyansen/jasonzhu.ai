@@ -20,7 +20,7 @@ export const kvEnabled = () => Boolean(KV_URL && KV_TOKEN);
 export async function backupLead(
   email: string,
   source: string,
-  heard?: { heardFrom: string | null; heardFromNote: string | null }
+  heard?: { heardFrom: string | null; heardFromNote: string | null; aiPrompt?: string | null }
 ): Promise<boolean> {
   if (!KV_URL || !KV_TOKEN) return false;
   try {
@@ -30,6 +30,7 @@ export async function backupLead(
       ts: new Date().toISOString(),
       ...(heard?.heardFrom ? { heard_from: heard.heardFrom } : {}),
       ...(heard?.heardFromNote ? { heard_from_note: heard.heardFromNote } : {}),
+      ...(heard?.aiPrompt ? { ai_prompt: heard.aiPrompt } : {}),
     });
     // Upstash REST：/rpush/<key>/<value>
     const res = await fetch(

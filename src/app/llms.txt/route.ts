@@ -110,7 +110,7 @@ export async function GET(request: Request) {
     "## 核心工具与研究入口",
     "",
     `- [出海收款 / MoR 平台选择器](${SITE_URL}/zh/go-global/payments): 按个人/公司身份和产品类型算清真实净到手与开户路径`,
-    `- [AI 就绪度 & GEO 26 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 26 项 GEO/Agent 协议指标（拆出 22 项核心基础分 vs 4 项实验标准）`,
+    `- [AI 就绪度 & GEO 28 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 28 项 GEO/Agent 协议指标（拆出 24 项核心基础分 vs 4 项实验标准，含 AI Assistants 实测抓取与 Cloudflare Managed robots.txt 注入检测）`,
     `- [Jason Zhu GEO 总览与月度榜单矩阵](${SITE_URL}/zh/geo): 统一收录 3 张实证月榜（英文版 ${SITE_URL}/en/geo）`,
     `- [AI SaaS Payments & MoR Answer Index (2026-11)](${SITE_URL}/en/geo/payments-mor): 151 live 4-engine AI answers across 20 real founder prompts overlaid with 200k checkout links & $20 fee data (CSV: ${SITE_URL}/data/ai-visibility/payments-mor.csv); 中文版 ${SITE_URL}/zh/geo/payments-mor`,
     `- [China-Originated Global AI Tools Visibility Index (2026-11)](${SITE_URL}/en/geo/china-ai-global): 20 frozen English buyer prompts tracking 24 Chinese & Western AI products (CSV: ${SITE_URL}/data/ai-visibility/china-ai-global.csv); 中文版 ${SITE_URL}/zh/geo/china-ai-global`,

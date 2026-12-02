@@ -23,8 +23,8 @@ export async function generateMetadata({
         ? "AI 网站急诊室 & 第 1 课 7 关通关小游戏：Reach → Search → Cite → Describe → Measure 五阶段体检（100 分制）"
         : "AI Website Clinic & Course 1 Game: 100-Point GEO 5-Stage & AI Readiness Checker",
       description: isZh
-        ? "免费公开体检任意网站（或付费隐藏自家网站记录）：按 GEO 五阶段与 7 大关卡 26 项真实 HTTP 指标打出 0-100 分（拆出 22 项核心基础分 vs 4 项实验标准），并生成 Cursor / Claude Code 修复处方。"
-        : "Free public diagnosis across 5 GEO stages and 7 levels (26 live HTTP checks): separates 22 core AI search checks (83 pts) from 4 experimental agent standards (17 pts) and generates Cursor / Claude Code fix prompts.",
+        ? "免费公开体检任意网站（或付费隐藏自家网站记录）：按 GEO 五阶段与 7 大关卡 28 项真实 HTTP 指标打出 0-100 分（拆出 24 项核心基础分 vs 4 项实验标准，含 Cloudflare AI Assistants 403 陷阱与 Managed robots.txt 检测），并生成 Cursor / Claude Code 修复处方。"
+        : "Free public diagnosis across 5 GEO stages and 7 levels (28 live HTTP checks): separates 24 core AI search checks (83 pts, including live ChatGPT-User / Claude-User / Perplexity-User fetch & Cloudflare Managed robots.txt trap) from 4 experimental agent standards (17 pts) and generates Cursor / Claude Code fix prompts.",
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {
@@ -57,8 +57,8 @@ const USE_CASES = [
       en: "Auditing a production or client domain and separating real crawl/indexing blockers from experimental checkboxes like llms.txt or WebMCP.",
     },
     output: {
-      zh: "直接输出两层口径：22 项核心基础分（/100）决定先修哪些阻断项，4 项实验标准（/17）单独标记为选做，避免团队在低收益项上空转。",
-      en: "Get a two-tier breakdown: 22 Core checks (0–100 Core Score) for P0 engineering tickets plus 4 clearly badged Experimental checks (/17) so teams never waste sprints on low-ROI items.",
+      zh: "直接输出两层口径：24 项核心基础分（/100）决定先修哪些阻断项，4 项实验标准（/17）单独标记为选做，避免团队在低收益项上空转。",
+      en: "Get a two-tier breakdown: 24 Core checks (0–100 Core Score) for P0 engineering tickets plus 4 clearly badged Experimental checks (/17) so teams never waste sprints on low-ROI items.",
     },
   },
   {
@@ -77,18 +77,18 @@ const USE_CASES = [
 const HOW_TO_STEPS = [
   {
     step: "01",
-    title: { zh: "输入域名，服务端实时并发探测 26 项 HTTP 指标", en: "Enter any domain for 26 live server-side HTTP checks" },
+    title: { zh: "输入域名，服务端实时并发探测 28 项 HTTP 指标", en: "Enter any domain for 28 live server-side HTTP checks" },
     desc: {
-      zh: "直接向目标域名的 robots.txt、首页无 JS HTML、sitemap.xml、随机 404 路径、/llms.txt 与 /.well-known/mcp/server-card.json 发起真实请求，不依赖第三方估算分。",
-      en: "Probes robots.txt, raw no-JS HTML, sitemap.xml, a random 404 URL, /llms.txt, and /.well-known/mcp/server-card.json directly — no third-party authority guesses.",
+      zh: "直接向目标域名的 robots.txt（含 Cloudflare Managed 注入检测）、AI Assistants 实时抓取（ChatGPT-User / Claude-User / Perplexity-User）、首页无 JS HTML、sitemap.xml、随机 404 路径、/llms.txt 与 /.well-known/mcp/server-card.json 发起真实请求，不依赖第三方估算分。",
+      en: "Probes robots.txt (including Cloudflare Managed injection), live AI Assistants fetch (ChatGPT-User / Claude-User / Perplexity-User), raw no-JS HTML, sitemap.xml, a random 404 URL, /llms.txt, and /.well-known/mcp/server-card.json directly — no third-party authority guesses.",
     },
   },
   {
     step: "02",
-    title: { zh: "先看「核心基础分 /100」，再决定要不要做 4 项实验标准", en: "Prioritize the 22 Core checks before the 4 Experimental protocols" },
+    title: { zh: "先看「核心基础分 /100」，再决定要不要做 4 项实验标准", en: "Prioritize the 24 Core checks before the 4 Experimental protocols" },
     desc: {
-      zh: "先清掉第 1–5 关的红灯（AI 爬虫放行、SSR 正文可读、Sitemap/404 卫生、JSON-LD 实体与公开价格）；llms.txt、WebMCP 等 4 项带「实验标准」标签，按需选做即可。",
-      en: "Fix Level 1–5 blockers first (crawler access, SSR text, sitemap/404 hygiene, JSON-LD entities, public pricing). Treat the 4 Experimental badges as optional forward-looking upgrades.",
+      zh: "先清掉第 1–5 关的红灯（AI 爬虫与聊天助手放行、SSR 正文可读、Sitemap/404 卫生、JSON-LD 实体与公开价格）；llms.txt、WebMCP 等 4 项带「实验标准」标签，按需选做即可。",
+      en: "Fix Level 1–5 blockers first (crawler & AI Assistant access, SSR text, sitemap/404 hygiene, JSON-LD entities, public pricing). Treat the 4 Experimental badges as optional forward-looking upgrades.",
     },
   },
   {
@@ -104,12 +104,12 @@ const HOW_TO_STEPS = [
 const CLINIC_FAQ = [
   {
     q: {
-      zh: "为什么把 26 项检查拆成「22 项核心基础（83 分）」和「4 项实验标准（17 分）」？",
-      en: "Why are the 26 checks split into 22 Core checks (83 pts) and 4 Experimental standards (17 pts)?",
+      zh: "为什么把 28 项检查拆成「24 项核心基础（83 分）」和「4 项实验标准（17 分）」？",
+      en: "Why are the 28 checks split into 24 Core checks (83 pts) and 4 Experimental standards (17 pts)?",
     },
     a: {
-      zh: "实测数据和主流搜索引擎文档一致表明：真正决定网站能否被 Google、ChatGPT、Perplexity 抓到并引用的，是前 22 项核心 HTTP/渲染/Sitemap/JSON-LD 指标；而 /llms.txt、WebMCP 和 MCP Server Card 目前仍处于早期实验阶段，尚未成为搜索引擎引用门槛。保留 100 分总分方便与旧病历和标杆榜横向对比，同时单独给出「核心基础分 /100」和「实验标准」徽章，避免站长被总分误导去盲目堆实验文件。",
-      en: "Empirical crawler data shows that crawl access, no-JS HTML, sitemap/404 hygiene, and JSON-LD (the 22 Core checks) directly determine whether Google, ChatGPT, and Perplexity index and cite your site, whereas /llms.txt, WebMCP, and MCP Server Card remain early experimental specs. We keep the 100-point total for backward compatibility with existing benchmarks while surfacing a standalone 0–100 Core Score and explicit Experimental badges so you fix real blockers first.",
+      zh: "实测数据和主流搜索引擎文档一致表明：真正决定网站能否被 Google、ChatGPT、Perplexity 抓到并引用的，是前 24 项核心 HTTP/AI Assistants 放行/渲染/Sitemap/JSON-LD 指标；而 /llms.txt、WebMCP 和 MCP Server Card 目前仍处于早期实验阶段，尚未成为搜索引擎引用门槛。保留 100 分总分方便与旧病历和标杆榜横向对比，同时单独给出「核心基础分 /100」和「实验标准」徽章，避免站长被总分误导去盲目堆实验文件。",
+      en: "Empirical crawler data shows that crawl & AI Assistants access, no-JS HTML, sitemap/404 hygiene, and JSON-LD (the 24 Core checks) directly determine whether Google, ChatGPT, and Perplexity index and cite your site, whereas /llms.txt, WebMCP, and MCP Server Card remain early experimental specs. We keep the 100-point total for backward compatibility with existing benchmarks while surfacing a standalone 0–100 Core Score and explicit Experimental badges so you fix real blockers first.",
     },
   },
   {
@@ -274,8 +274,8 @@ export default async function AiReadinessPage({
           priceCurrency: "USD",
         },
         description: isZh
-          ? "按 GEO 五阶段与 7 大关卡 26 项真实 HTTP 检测（22 项核心基础 83 分 + 4 项实验标准 17 分），公开诊断任意网站能否被 Google、ChatGPT、Claude、Perplexity 抓取、检索、引用并准确描述。"
-          : "100-point, 5-stage, 7-level, 26-check live diagnostic clinic separating 22 core AI search signals (83 pts) from 4 experimental agent protocols (17 pts).",
+          ? "按 GEO 五阶段与 7 大关卡 28 项真实 HTTP 检测（24 项核心基础 83 分 + 4 项实验标准 17 分，含 Cloudflare AI Assistants 403 陷阱与 Managed robots.txt 注入检测），公开诊断任意网站能否被 Google、ChatGPT、Claude、Perplexity 抓取、检索、引用并准确描述。"
+          : "100-point, 5-stage, 7-level, 28-check live diagnostic clinic separating 24 core AI search signals (83 pts, including live AI Assistants fetch & Cloudflare Managed robots.txt detection) from 4 experimental agent protocols (17 pts).",
       },
       {
         "@type": "FAQPage",
@@ -342,8 +342,8 @@ export default async function AiReadinessPage({
       <header className="mb-8">
         <p className="text-xs font-medium uppercase tracking-wider text-gray-500 mb-2">
           {isZh
-            ? "免费 AI 网站诊断 · 22 项核心基础 + 4 项实验标准 · 3 秒出结果"
-            : "Free AI Readiness Audit · 22 Core + 4 Experimental Checks · Live in 3s"}
+            ? "免费 AI 网站诊断 · 24 项核心基础 + 4 项实验标准 · 3 秒出结果"
+            : "Free AI Readiness Audit · 24 Core + 4 Experimental Checks · Live in 3s"}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-3">
           {isZh ? "看看 AI 是如何读取你的网站的" : "See how AI reads your website"}
@@ -363,8 +363,8 @@ export default async function AiReadinessPage({
           <div>
             <p className="text-sm font-semibold text-gray-900">
               {isZh
-                ? "进阶原理：这 26 项检测如何对应检索（IR）、图谱（KG）与 RAG 底层架构？"
-                : "Under the hood: How these 26 checks map to IR, Knowledge Graph & RAG"}
+                ? "进阶原理：这 28 项检测如何对应检索（IR）、图谱（KG）与 RAG 底层架构？"
+                : "Under the hood: How these 28 checks map to IR, Knowledge Graph & RAG"}
             </p>
             <p className="text-xs text-gray-500 mt-0.5">
               {isZh
@@ -440,8 +440,8 @@ export default async function AiReadinessPage({
           </div>
           <p className="text-xs text-gray-400 leading-relaxed">
             {isZh
-              ? "评分维度参考 Hostinger AI Visibility Checker 的 7 类 26 项（总分 100 分，拆出 22 项核心基础分与 4 项实验标准）；检测引擎与文案为本站独立实现，CLI 版开源在 GitHub（zhuyansen/ai-visibility-checker）。"
-              : "The 7-category, 26-check rubric (100 pts, separating 22 core checks from 4 experimental standards) follows Hostinger's AI Visibility Checker; scanner and copy are independently built, with the CLI open-sourced at github.com/zhuyansen/ai-visibility-checker."}
+              ? "评分维度基于 7 类 100 分制（拆出 24 项核心基础分与 4 项实验标准，共 28 项，含 AI Assistants 实测抓取与 Cloudflare Managed robots.txt 注入检测）；检测引擎与文案为本站独立实现，CLI 版开源在 GitHub（zhuyansen/ai-visibility-checker）。"
+              : "The 7-category, 28-check rubric (100 pts, separating 24 core checks from 4 experimental standards, including live AI Assistants fetch and Cloudflare Managed robots.txt detection) extends the Hostinger AI Visibility Checker framework; scanner and copy are independently built, with the archived CLI at github.com/zhuyansen/ai-visibility-checker."}
           </p>
         </div>
       </details>

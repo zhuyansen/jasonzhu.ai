@@ -874,8 +874,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
 
           <span className="text-xs text-gray-400">
             {isZh
-              ? `26 项实时探测 · 行业平均 ${insights.avgScore}%`
-              : `26 live checks · Avg ${insights.avgScore}%`}
+              ? `28 项实时探测 · 行业平均 ${insights.avgScore}%`
+              : `28 live checks · Avg ${insights.avgScore}%`}
           </span>
         </div>
 
@@ -884,7 +884,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           {...({
             toolname: "scan_ai_readiness",
             tooldescription:
-              "Run a live 26-check, 100-point AI Readiness and GEO visibility diagnosis on a domain name.",
+              "Run a live 28-check, 100-point AI Readiness and GEO visibility diagnosis on a domain name.",
             toolautosubmit: "true",
           } as React.FormHTMLAttributes<HTMLFormElement>)}
           aria-label={isZh ? "AI 就绪度网站体检表单" : "AI readiness domain scan form"}
@@ -1178,7 +1178,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     {isZh ? "待修复检查项" : "Checks missed"}
                   </p>
                   <p className="mt-1 text-lg font-bold text-gray-900">
-                    {reportStats.failedCount} / 26
+                    {reportStats.failedCount} / {reportStats.allChecks.length}
                   </p>
                   <p className="mt-0.5 text-xs text-gray-500">
                     {reportStats.failedCount > 0
@@ -1186,8 +1186,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         ? `优先补齐失分最多的 3 项，预计可直接提分 +${reportStats.top3Gain} 分`
                         : `Fixing your top 3 gaps alone recovers +${reportStats.top3Gain} pts`
                       : isZh
-                      ? "26 项指标全部通过，无待修复缺口"
-                      : "All 26 checks passed with zero missing signals"}
+                      ? `${reportStats.allChecks.length} 项指标全部通过，无待修复缺口`
+                      : `All ${reportStats.allChecks.length} checks passed with zero missing signals`}
                   </p>
                 </div>
                 {reportStats.failedCount > 0 && (
@@ -1403,13 +1403,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           </section>
 
           {/* ═══════════════════════════════════════════════════════════════════
-              4. 26 项检查明细矩阵（对标 aeoengine.ai 第 3–5 页的极简胶囊行，点击展开证据与修法）
+              4. 28 项检查明细矩阵（对标 aeoengine.ai 第 3–5 页的极简胶囊行，点击展开证据与修法）
               ═══════════════════════════════════════════════════════════════════ */}
           <section id="checks-matrix" className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
                 <h3 className="text-xl font-bold text-gray-900">
-                  {isZh ? "26 项检查明细" : "All 26 AI readiness checks"}
+                  {isZh
+                    ? `${reportStats.allChecks.length} 项检查明细`
+                    : `All ${reportStats.allChecks.length} AI readiness checks`}
                 </h3>
                 <p className="mt-1 text-sm text-gray-500">
                   {isZh
@@ -2091,8 +2093,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 num: "01",
                 title: isZh ? "3 秒实时体检" : "3-second live audit",
                 desc: isZh
-                  ? "真实探测 robots.txt、无 JS 可读性、Sitemap、JSON-LD、llms.txt 与 WebMCP 共 26 项。"
-                  : "Probes 26 real signals across crawl rules, zero-JS reading, sitemap, Schema, llms.txt & WebMCP.",
+                  ? "真实探测 robots.txt、AI 聊天助手实时抓取、Cloudflare 隐藏拦截、无 JS 可读性、Sitemap、JSON-LD、llms.txt 与 WebMCP 共 28 项。"
+                  : "Probes 28 real signals across crawl rules, live AI Assistants fetch, Cloudflare managed robots.txt, zero-JS reading, sitemap, Schema, llms.txt & WebMCP.",
               },
               {
                 num: "02",

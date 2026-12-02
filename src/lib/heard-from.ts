@@ -32,35 +32,91 @@ export const HEARD_FROM_OPTIONS = [
 
 export type HeardFrom = (typeof HEARD_FROM_OPTIONS)[number]["value"];
 
-/** 选了「其他」时的补充说明，最多这么多个字 */
+/** 属于 AI 搜索 / 大模型助手的选项：选中后追问用户当时问 AI 的原话 Prompt（Tally 风格条件展开） */
+export const AI_HEARD_FROM_VALUES: ReadonlySet<string> = new Set<HeardFrom>([
+  "chatgpt",
+  "perplexity",
+  "gemini",
+  "claude",
+  "doubao",
+  "kimi",
+  "deepseek",
+  "other_ai",
+]);
+
+export function isAiHeardFrom(value: string | null | undefined): boolean {
+  return Boolean(value && AI_HEARD_FROM_VALUES.has(value));
+}
+
+/** 选了「其他」或 AI 助手时的补充说明 / AI 原话 Prompt，最多这么多个字 */
 export const HEARD_FROM_NOTE_MAX = 200;
 
 export const HEARD_FROM_COPY = {
-  zh: { question: "从哪知道这里？（选填）", pick: "选一个（可不填）", notePlaceholder: "在哪看到的？（选填）" },
-  en: { question: "How did you hear about us? (optional)", pick: "Pick one (optional)", notePlaceholder: "Where did you hear about us? (optional)" },
+  zh: {
+    question: "从哪知道这里？（选填）",
+    pick: "选一个（可不填）",
+    notePlaceholder: "在哪看到的？（选填）",
+    aiPromptLabel: "你当时问 AI 的原话 Prompt 是什么？（选填）",
+    aiPromptPlaceholder: "例如：出海 SaaS 选 Stripe 还是 Paddle，或最佳 AI SEO 诊断工具",
+  },
+  en: {
+    question: "How did you hear about us? (optional)",
+    pick: "Pick one (optional)",
+    notePlaceholder: "Where did you hear about us? (optional)",
+    aiPromptLabel: "What exact prompt did you ask AI?",
+    aiPromptPlaceholder: "e.g. best B2B AEO agency with real ChatGPT data",
+  },
 } as const;
 
 const VALUES: ReadonlySet<string> = new Set(HEARD_FROM_OPTIONS.map((o) => o.value));
 
-/**
- * 请求里的 heard_from / heard_from_note → 能存的值。不在白名单里的当没填（null）。
- * 补充说明只在选了「其他」时收：去掉控制字符、压掉多余空白、首尾 trim，按字符（不是 UTF-16 码元）截到 200 个，空了就是 null。
- */
-export function parseHeardFrom(rawValue: unknown, rawNote: unknown): { heardFrom: HeardFrom | null; heardFromNote: string | null } {
-  const heardFrom = typeof rawValue === "string" && VALUES.has(rawValue) ? (rawValue as HeardFrom) : null;
-  let heardFromNote: string | null = null;
-  if (heardFrom === "other" && typeof rawNote === "string") {
-    // 控制字符换成空格（Postgres 的 text 存不了 \u0000）
-    const cleaned = rawNote.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
-    heardFromNote = Array.from(cleaned).slice(0, HEARD_FROM_NOTE_MAX).join("").trim() || null;
-  }
-  return { heardFrom, heardFromNote };
+function sanitizeNote(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  // 控制字符换成空格（Postgres 的 text 存不了 \u0000）
+  const cleaned = raw.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  return Array.from(cleaned).slice(0, HEARD_FROM_NOTE_MAX).join("").trim() || null;
 }
 
-/** 表单 POST 体里要加的字段：没选就什么都不加 */
-export function heardFromBody(heardFrom: string, heardFromNote: string): { heard_from?: string; heard_from_note?: string } {
+/**
+ * 请求里的 heard_from / heard_from_note / ai_prompt → 能存的值。不在白名单里的当没填（null）。
+ * - 选了「其他」时收 heard_from_note；
+ * - 选了 AI 助手（ChatGPT / Perplexity / Gemini / Claude / 豆包 / Kimi / DeepSeek / 其他 AI 助手）时收 ai_prompt（兼容从 heard_from_note 传入），同时写入 heardFromNote 以便直接复用现有 subscribers.heard_from_note 列；
+ * - 去掉控制字符、压掉多余空白、首尾 trim，按字符（不是 UTF-16 码元）截到 200 个，空了就是 null。
+ */
+export function parseHeardFrom(
+  rawValue: unknown,
+  rawNote: unknown,
+  rawAiPrompt?: unknown
+): { heardFrom: HeardFrom | null; heardFromNote: string | null; aiPrompt: string | null } {
+  const heardFrom = typeof rawValue === "string" && VALUES.has(rawValue) ? (rawValue as HeardFrom) : null;
+  if (heardFrom === "other") {
+    return { heardFrom, heardFromNote: sanitizeNote(rawNote), aiPrompt: null };
+  }
+  if (isAiHeardFrom(heardFrom)) {
+    const prompt = sanitizeNote(rawAiPrompt) ?? sanitizeNote(rawNote);
+    return { heardFrom, heardFromNote: prompt, aiPrompt: prompt };
+  }
+  return { heardFrom, heardFromNote: null, aiPrompt: null };
+}
+
+/** 表单 POST 体里要加的字段：没选就什么都不加；选 AI 选项且填了原话时同时带 heard_from_note 与 ai_prompt */
+export function heardFromBody(
+  heardFrom: string,
+  heardFromNote: string,
+  aiPrompt?: string
+): { heard_from?: string; heard_from_note?: string; ai_prompt?: string } {
   if (!heardFrom) return {};
-  return heardFrom === "other" && heardFromNote.trim() ? { heard_from: heardFrom, heard_from_note: heardFromNote } : { heard_from: heardFrom };
+  if (heardFrom === "other") {
+    const note = heardFromNote.trim();
+    return note ? { heard_from: heardFrom, heard_from_note: note } : { heard_from: heardFrom };
+  }
+  if (isAiHeardFrom(heardFrom)) {
+    const prompt = (aiPrompt !== undefined ? aiPrompt : heardFromNote).trim();
+    return prompt
+      ? { heard_from: heardFrom, heard_from_note: prompt, ai_prompt: prompt }
+      : { heard_from: heardFrom };
+  }
+  return { heard_from: heardFrom };
 }
 
 /** GA4 事件参数（newsletter_subscribe / checkout_order_created 上多带一个 heard_from）：没选就不带 */

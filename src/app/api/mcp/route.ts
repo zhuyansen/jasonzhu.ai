@@ -114,9 +114,9 @@ const TOOLS = [
   },
   {
     name: "scan_ai_readiness",
-    title: "Run Live 26-Check AI Readiness & GEO Audit",
+    title: "Run Live 28-Check AI Readiness & GEO Audit",
     description:
-      "Probe 26 live HTTP, crawl-access, structured-data, Markdown, and WebMCP signals on any public domain and return a 100-point AI Readiness score, grade, passed/failed check keys, and report link.",
+      "Probe 28 live HTTP, crawl-access (including live AI Assistants fetch & Cloudflare Managed robots.txt trap), structured-data, Markdown, and WebMCP signals on any public domain and return a 100-point AI Readiness score, grade, passed/failed check keys, and report link.",
     inputSchema: {
       type: "object",
       properties: {
@@ -391,7 +391,7 @@ async function handleJsonRpc(msg: JsonRpcRequest): Promise<Record<string, unknow
           },
           serverInfo: SERVER_INFO,
           instructions:
-            "JasonZhu.AI stateless remote MCP server. Use recommend_payment_mor for deterministic SaaS payment/MoR comparisons, get_ai_visibility_index for monthly AI visibility benchmarks, scan_ai_readiness for live 26-check GEO audits, and search_jasonzhu_articles to locate guides.",
+            "JasonZhu.AI stateless remote MCP server. Use recommend_payment_mor for deterministic SaaS payment/MoR comparisons, get_ai_visibility_index for monthly AI visibility benchmarks, scan_ai_readiness for live 28-check GEO audits, and search_jasonzhu_articles to locate guides.",
         },
       };
     }

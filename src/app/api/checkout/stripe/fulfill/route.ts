@@ -240,6 +240,7 @@ export async function POST(request: NextRequest) {
       refEmail: refEmail || undefined,
       heardFrom: intentOrder?.heardFrom,
       heardFromNote: intentOrder?.heardFromNote,
+      aiPrompt: intentOrder?.aiPrompt,
       createdAt: intentOrder?.createdAt || activatedAt,
       paidAt: activatedAt,
       error: inviteError,
