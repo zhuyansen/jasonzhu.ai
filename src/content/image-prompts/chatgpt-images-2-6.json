@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-01T17:28:02.713Z",
- "statsCheckedAt": "2026-12-01T17:28:02.713Z",
+ "updatedAt": "2026-12-02T01:18:38.343Z",
+ "statsCheckedAt": "2026-12-02T01:18:38.343Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -48,6 +48,66 @@
      "url": "https://pbs.twimg.com/media/HWVnpwHbcAA9WMO.jpg",
      "width": 1218,
      "height": 340
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127505872947400930",
+   "url": "https://x.com/Angaisb_/status/2127505872947400930",
+   "author": {
+    "handle": "Angaisb_",
+    "name": "Angel 🎄"
+   },
+   "postedAt": "2026-11-30T20:51:41.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "对半切开汉堡特写：GPT Image 2 与 2.6 对比",
+    "en": "Halved cheeseburger close-up: GPT Image 2 vs 2.6"
+   },
+   "summary": {
+    "zh": "作者用简短提示词对比了 GPT Image 2 与 GPT Image 2.6 生成的对半切开汉堡特写图，并在回复中展示了与 Nano Banana 模型的噪点对比。",
+    "en": "Comparison of a close-up hamburger image generated with GPT Image 2 and GPT Image 2.6 using a short prompt, with Nano Banana comparisons in replies."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/Angaisb_/status/2127505872947400930",
+    "text": "Hamburger cut in half, black background, close up"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 2",
+    "Nano Banana Pro"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 175865,
+    "likes": 404,
+    "replies": 86,
+    "reposts": 11,
+    "bookmarks": 65,
+    "checkedAt": "2026-12-02T01:18:38.343Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYZqkz-XAAACN9V.jpg",
+     "width": 1024,
+     "height": 1024
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYZqlGZWQAAKAaO.jpg",
+     "width": 1024,
+     "height": 1024
     }
    ],
    "evidence": {
@@ -5872,6 +5932,57 @@
    }
   },
   {
+   "id": "2127534406256746786",
+   "url": "https://x.com/SFYakuzaWars/status/2127534406256746786",
+   "author": {
+    "handle": "SFYakuzaWars",
+    "name": "Street Fighter: Yakuza Wars"
+   },
+   "postedAt": "2026-11-30T22:45:04.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "酒吧里制伏男子的动画风女摔角手短片",
+    "en": "Anime wrestler confronting man in bar, animation"
+   },
+   "summary": {
+    "zh": "作者在 Dreamina 上使用 GPT Image 2.6 与 Seedance 2.0，结合角色设定图和物品参考图制作了 Rainbow Mika In Den 第 3 部分视频片段。",
+    "en": "Video clips for Rainbow Mika In Den - Part 3 made with GPT Image 2.6 and Seedance 2.0 on Dreamina using character sheets and an item reference image."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance 2.0",
+    "Dreamina"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10706,
+    "likes": 109,
+    "replies": 5,
+    "reposts": 8,
+    "bookmarks": 60,
+    "checkedAt": "2026-12-02T01:18:38.343Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127533319998844929/vid/avc1/1280x720/L5fr3GZnhOd5Sx3H.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127533319998844929/img/7VlyXBbj_nl1NqaX.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122336282093469990",
    "url": "https://x.com/mormonnegro/status/2122336282093469990",
    "author": {
@@ -6466,6 +6577,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 23
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127519287619260828",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2127519287619260828",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-11-30T21:45:00.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "学园祭上比心唱歌的二次元女仆动画",
+    "en": "Anime maid singing at school festival, animation"
+   },
+   "summary": {
+    "zh": "作者使用 ChatGPT Images 2.6 与 Seedance 2.5 制作了学园祭女仆咖啡厅主题作品（编号 354）。",
+    "en": "Work depicting a school cultural festival maid cafe made with ChatGPT Images 2.6 and Seedance 2.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8263,
+    "likes": 255,
+    "replies": 10,
+    "reposts": 33,
+    "bookmarks": 55,
+    "checkedAt": "2026-12-02T01:18:38.343Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127426009397923840/vid/avc1/720x966/9eaKtHV-gcEKnTSY.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/media/HYYjPSLb0AAe78q.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
     }
    ],
    "evidence": {

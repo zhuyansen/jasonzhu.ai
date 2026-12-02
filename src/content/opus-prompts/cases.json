@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-01T17:23:40.324Z",
- "statsCheckedAt": "2026-12-01T17:23:40.324Z",
+ "updatedAt": "2026-12-02T01:17:22.080Z",
+ "statsCheckedAt": "2026-12-02T01:17:22.080Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -102731,6 +102731,56 @@
    }
   },
   {
+   "id": "2127518566668714143",
+   "url": "https://x.com/Jacob_Treb/status/2127518566668714143",
+   "author": {
+    "handle": "Jacob_Treb",
+    "name": "Jacob Trebecki"
+   },
+   "postedAt": "2026-11-30T21:42:08.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "基于灵感参考的品牌视觉概念",
+    "en": "Brand identity concepts from inspiration references"
+   },
+   "summary": {
+    "zh": "创作者使用 Opus 5.5 和 toolcraft.sh 生成的品牌设计方案，并表示在过程中提供了灵感参考及人工方向指导与迭代。",
+    "en": "Branding concepts generated with Opus 5.5 and toolcraft.sh, with the creator providing inspiration, direction, and iteration."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "toolcraft.sh"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 19512,
+    "likes": 664,
+    "replies": 20,
+    "reposts": 26,
+    "bookmarks": 542,
+    "checkedAt": "2026-12-02T01:17:22.080Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127515869945143296/img/fS8QFL71h4exbs4o.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127515869945143296/vid/avc1/1280x720/pPPkOXsblVsct_RB.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 10
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113335762850615298",
    "url": "https://x.com/jipvandervelde/status/2113335762850615298",
    "author": {
@@ -151391,6 +151441,54 @@
    "evidence": {
     "via": "fxtwitter",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127485648575529155",
+   "url": "https://x.com/LexnLin/status/2127485648575529155",
+   "author": {
+    "handle": "LexnLin",
+    "name": "Leon Lin"
+   },
+   "postedAt": "2026-11-30T19:31:20.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "纸飞机动画效果",
+    "en": "Paper planes animation"
+   },
+   "summary": {
+    "zh": "使用 Sonnet 5.5 制作的纸飞机动画。",
+    "en": "A paperplanes animation made with Sonnet 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7236,
+    "likes": 154,
+    "replies": 5,
+    "reposts": 2,
+    "bookmarks": 24,
+    "checkedAt": "2026-12-02T01:17:22.080Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127484908343836674/img/YWDRGrL-1Rg_8E_K.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127484908343836674/vid/avc1/1280x720/2ItciBtea_v29lVt.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 50
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
