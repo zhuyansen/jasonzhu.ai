@@ -16,6 +16,7 @@ APIMART = "https://api.apimart.ai"
 FLATROUTER = (os.environ.get("FLATROUTER_BASE_URL") or "https://api.apimart.ai/v1").removesuffix("/v1").rstrip("/")
 IMAGE_MODEL = os.environ.get("APIMART_IMAGE_MODEL") or "gpt-image-2.5-flare"   # 和封面脚本用同一个模型
 AISA_BALANCE = "https://api.aisa.one/v1/credits/balance"
+GLASSER_BALANCE = "https://api.glasser.ai/v1/balance"
 TWITTERAPI_INFO = "https://api.twitterapi.io/oapi/my/info"
 MIN_USD = 1.0   # 主通道一天约 0.1 美元，低于 1 美元时还够用一周多，留出充值的时间
 
@@ -37,6 +38,27 @@ def aisa_balance(key):
     r = requests.get(AISA_BALANCE, timeout=30, headers={"Authorization": f"Bearer {key}"})
     micros = r.json().get("available_balance_micros_usd") if r.status_code == 200 else None
     return r.status_code, (micros / 1e6 if isinstance(micros, (int, float)) else None), r.text[:160]
+
+
+def glasser_balance(key):
+    r = requests.get(
+        GLASSER_BALANCE,
+        timeout=30,
+        headers={
+            "Authorization": f"Bearer {key}",
+            "User-Agent": "JasonZhu-HealthWatch/1.0",
+            "Accept": "application/json",
+        },
+    )
+    if r.status_code != 200:
+        return r.status_code, None, r.text[:160]
+    d = r.json()
+    raw = d.get("available_usd") if d.get("available_usd") is not None else d.get("balance_usd")
+    try:
+        usd = float(raw) if raw is not None else None
+    except (TypeError, ValueError):
+        usd = None
+    return r.status_code, usd, r.text[:160]
 
 
 def twitterapi_balance(key):
@@ -124,9 +146,13 @@ def main():
             f"余额 ${rem:,.2f}（已用 ${used or 0:,.2f}）" if (code == 200 and rem is not None) else "额度")
         detail = "" if ok else (f"余额只剩 ${rem:.2f}，不到 ${MIN_USD:.0f}，该充值了" if code == 200 and rem is not None else body)
         checks.append({"channel": label, "used_by": used_by, "model": model_txt, "ok": ok, "status": code, "detail": detail})
-    # X 数据两条通道（提示词库收录用）只查余额
-    add_balance("AIsa · X 数据（主）", "提示词库收录", "AISA_API_KEY", aisa_balance)
-    add_balance("twitterapi.io · X 数据（备）", "提示词库收录（AIsa 出错时）", "TWITTERAPI_IO_KEY", twitterapi_balance)
+    # 数据网关与 X 数据通道查余额：配了 GLASSER_API_KEY 后以 Glasser（DataForSEO / 选品周报）+ twitterapi.io（X 数据主通道）为准
+    if secret("GLASSER_API_KEY"):
+        add_balance("Glasser · DataForSEO 网关", "出海选品周报（seller-weekly）", "GLASSER_API_KEY", glasser_balance)
+        add_balance("twitterapi.io · X 数据（主）", "提示词库收录", "TWITTERAPI_IO_KEY", twitterapi_balance)
+    else:
+        add_balance("AIsa · X 数据（主）", "提示词库收录", "AISA_API_KEY", aisa_balance)
+        add_balance("twitterapi.io · X 数据（备）", "提示词库收录（AIsa 出错时）", "TWITTERAPI_IO_KEY", twitterapi_balance)
     if not checks:
         return save("channels", {"ok": False, "skipped": True, "reason": "没配任何模型通道的 key"})
     save("channels", {"ok": True, "checks": checks})

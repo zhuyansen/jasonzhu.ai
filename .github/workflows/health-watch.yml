@@ -34,6 +34,7 @@ jobs:
       APIMART_API_KEY: ${{ secrets.APIMART_API_KEY }}
       APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
       JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+      GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}
       AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
       TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
     steps:
