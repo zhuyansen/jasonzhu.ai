@@ -9,6 +9,7 @@ import fullData from "@/generated/gemini-prompts-full.json";
 import { withSocialCards, fitDescription } from "@/lib/social";
 import CopyPrompt from "../../claude-opus-5-5/CopyPrompt";
 import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
+import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
 import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
@@ -180,6 +181,7 @@ export default async function GeminiCasePage({ params }: { params: Promise<{ lan
       <p className="mt-10 text-sm">
         <Link href={`/${lang}/${PATH}`} className="text-[var(--primary)] hover:underline">← {isZh ? "回到 Gemini 4 提示词合集" : "Back to the Gemini 4 library"}</Link>
       </p>
+      <PostCopySubscribeToast lang={lang} library="gemini" where="gemini-detail" />
     </div>
   );
 }

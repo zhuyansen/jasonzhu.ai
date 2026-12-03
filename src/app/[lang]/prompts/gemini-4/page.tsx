@@ -5,6 +5,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { getGeminiLibrary, GEMINI_LIBRARY_PATH, coverOf, formatCount } from "@/lib/gemini-prompts";
 import { withSocialCards } from "@/lib/social";
 import PromptsSubscribe from "../claude-opus-5-5/PromptsSubscribe";
+import PostCopySubscribeToast from "../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import GeminiLibraryClient from "./GeminiLibraryClient";
 
@@ -162,7 +163,10 @@ export default async function GeminiPromptsPage({ params }: { params: Promise<{ 
 
       <section className="mt-12 max-w-2xl">
         {isZh ? (
-          <SubscribeForm source="gemini-4" lang={lang} dict={dict} {...heardFromProps(`/${lang}/prompts/gemini-4`)} />
+          <>
+            <SubscribeForm source="gemini-4" lang={lang} dict={dict} {...heardFromProps(`/${lang}/prompts/gemini-4`)} />
+            <PostCopySubscribeToast lang="zh" library="gemini" where="gemini-library" />
+          </>
         ) : (
           <PromptsSubscribe lang={lang} where="bottom" library="gemini" {...heardFromProps(`/${lang}/prompts/gemini-4`)} />
         )}

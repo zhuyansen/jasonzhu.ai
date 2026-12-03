@@ -9,6 +9,7 @@ import fullData from "@/generated/opus-prompts-full.json";
 import CaseVideo from "../CaseVideo";
 import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
 import PromptsSubscribe from "../PromptsSubscribe";
+import PostCopySubscribeToast from "../PostCopySubscribeToast";
 import SubscribeForm from "@/components/SubscribeForm";
 import { heardFromProps } from "@/lib/frozen-pages";
 import { libraryByline } from "@/lib/bio";
@@ -332,6 +333,7 @@ export default async function OpusCasePage({ params }: Props) {
           </ul>
         </section>
       )}
+      <PostCopySubscribeToast lang={lang} library="claude" where="opus-detail" />
     </div>
   );
 }

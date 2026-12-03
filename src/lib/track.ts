@@ -17,7 +17,9 @@ export type TrackEvent = "newsletter_subscribe" | "club_apply_submit" | "checkou
   | "wechat_copy" // 复制微信号
   | "contact_click" // 联系页、服务页上点邮箱或 X 私信，参数 method
   // 提示词宇宙（不是转化，看点击用）：点星打开作品、点「全屏看」
-  | "universe_star" | "universe_fullscreen";
+  | "universe_star" | "universe_fullscreen"
+  // 订阅 CTA 漏斗诊断（仅非冻结页触发）：曝光与输入框聚焦
+  | "cta_view" | "cta_focus";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 

@@ -1,6 +1,6 @@
 ---
 title: "How to Turn a Video Into a Live Photo on iPhone (2026)"
-updated: "2026-11-26"
+updated: "2026-12-03"
 excerpt: "iPhone Photos can't turn a video into a Live Photo. Compare 4 working ways—TikTok, apps, online converters, and Samsung Motion Photos—plus wallpaper fixes."
 ---
 
@@ -17,6 +17,8 @@ excerpt: "iPhone Photos can't turn a video into a Live Photo. Compare 4 working 
 | **Android / Samsung Motion Photo** (Method 4) | 🔄 **Different format** (extract video or transfer via Google Photos) | Samsung / Pixel Motion Photos or videos | Free (built-in Gallery export) | Android users or Samsung-to-iPhone transfers |
 
 Most people want this for one reason: a **moving Lock Screen wallpaper**. That walkthrough—including fixes for sound, blur, and "motion not supported"—is covered below.
+
+> **Turning AI clips or short animations into Live Photos?** Browse our curated [Claude 5.5 video & motion prompt library](/en/prompts/claude-opus-5-5), or [grab the free Top 50 tested AI visual prompts pack](#subscribe-cta) below.
 
 ---
 

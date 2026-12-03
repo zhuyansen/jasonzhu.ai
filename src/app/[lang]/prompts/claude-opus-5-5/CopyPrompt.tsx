@@ -48,6 +48,17 @@ export async function copyText(value: string): Promise<boolean> {
   }
 }
 
+/** 复制成功后通知同页的非冻结订阅浮层（仅浏览器事件，不改动任何 SSR/RSC 输出） */
+export const PROMPT_COPIED_EVENT = "jasonzhu:prompt-copied";
+function emitPromptCopied(id?: string) {
+  if (typeof window === "undefined") return;
+  try {
+    window.dispatchEvent(new CustomEvent(PROMPT_COPIED_EVENT, { detail: { id } }));
+  } catch {
+    /* 忽略非关键事件异常 */
+  }
+}
+
 export default function CopyPrompt({ text, id, isZh, className, dataPath }: Props) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
 
@@ -58,6 +69,7 @@ export default function CopyPrompt({ text, id, isZh, className, dataPath }: Prop
       if (!ok) throw new Error("copy_failed");
       setState("copied");
       track("prompt_copy", { id });
+      emitPromptCopied(id);
     } catch {
       setState("error");
     }
@@ -91,7 +103,10 @@ export function PromptTextBox({ prompt, id, isZh }: { prompt: string; id?: strin
     if (selected) return;
     const ok = await copyText(prompt);
     setState(ok ? "copied" : "error");
-    if (ok) track("prompt_copy", { id, via: "box" });
+    if (ok) {
+      track("prompt_copy", { id, via: "box" });
+      emitPromptCopied(id);
+    }
     setTimeout(() => setState("idle"), 2000);
   }
 
@@ -110,7 +125,10 @@ export function PromptTextBox({ prompt, id, isZh }: { prompt: string; id?: strin
           e.stopPropagation();
           const ok = await copyText(prompt);
           setState(ok ? "copied" : "error");
-          if (ok) track("prompt_copy", { id, via: "box_badge" });
+          if (ok) {
+            track("prompt_copy", { id, via: "box_badge" });
+            emitPromptCopied(id);
+          }
           setTimeout(() => setState("idle"), 2000);
         }}
         className={`absolute top-2.5 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-medium border cursor-pointer transition-colors ${

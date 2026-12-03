@@ -7,6 +7,7 @@ import fullData from "@/generated/image-prompts-full.json";
 import { withSocialCards, fitDescription } from "@/lib/social";
 import CopyPrompt from "../../claude-opus-5-5/CopyPrompt";
 import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
+import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import { libraryByline } from "@/lib/bio";
 import { PERSON_ID } from "@/lib/profiles";
@@ -184,6 +185,8 @@ export default async function ImageCasePage({ params }: { params: Promise<{ lang
       <p className="mt-10 text-sm">
         <Link href={`/${lang}/${PATH}`} className="text-[var(--primary)] hover:underline">← {isZh ? "回到 ChatGPT Images 2.6 提示词合集" : "Back to the ChatGPT Images 2.6 library"}</Link>
       </p>
+
+      <PostCopySubscribeToast lang={lang} library="images" where="images-detail" />
     </div>
   );
 }
