@@ -22,8 +22,8 @@ export const GEO_SKILLS: GeoSkill[] = [
   {
     slug: "geo-entity-gap-audit",
     name: "geo-entity-gap-audit",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "Entity SEO & Knowledge Graph", zh: "实体 SEO 与知识图谱" },
     title: {
       en: "GEO & Knowledge Graph Entity Gap Audit Skill",
@@ -55,7 +55,7 @@ export const GEO_SKILLS: GeoSkill[] = [
     skillMd: `---
 name: geo-entity-gap-audit
 description: Audit a brand or founder's Knowledge Graph footprint, Schema.org @id graph, disambiguation risks, and off-site co-citation gaps. Outputs a prioritized entity-home repair checklist and clean JSON-LD patch.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -66,22 +66,23 @@ Use this skill when auditing why a B2B SaaS brand, developer tool, or founder is
 
 ## When to Trigger
 - A brand or founder shares a common name and AI search confuses them with unrelated entities.
-- Google Search Console \`brandedClassification\` has not activated yet or shows low branded recall.
+- Search Console's branded-query filter shows little branded demand, or brand searches stay flat.
 - You are shipping a new Entity Home (\`/about\`, \`/company\`, or homepage \`@graph\`) and want zero schema contamination.
 
 ## Audit Workflow (5 Steps)
 
 ### Step 1: Resolve Entity Home & Canonical \`@id\`
-1. Fetch the target homepage and \`/about\` page HTML without JavaScript execution.
+1. Fetch every URL in the sitemap as raw HTML without JavaScript (not only the homepage and the about page; its path varies). Collect every JSON-LD node: each \`@id\` defined, each \`@id\` referenced, and each page's \`rel=canonical\`.
 2. Verify there is **exactly one** canonical Entity Home URL per entity:
    - Founder: \`https://<domain>/#person\` declared on \`/about\` with \`ProfilePage\` + \`mainEntity\`.
    - Company / Product: \`https://<domain>/#organization\` or \`#software\` linked via \`founder\` / \`publisher\` — **never** merge a Person and a Company into one \`@id\`.
+   - Flag any \`@id\` that is referenced but defined on no page, any \`@id\` used with two different \`@type\`s, the same person or company declared under two different \`@id\`s, and any page whose canonical does not point to itself.
 3. Inspect \`alternateName\`: if the primary name has heavy global collisions, add a unique disambiguation bridge (e.g., legal/native romanization, handle, or maiden/full name) consistently across the first paragraph, \`<title>\`, and top 3 external bios.
 
 ### Step 2: Enforce Strict \`sameAs\` Hygiene
 Check every URL inside \`Person.sameAs\` and \`Organization.sameAs\`:
 - **PASS:** Canonical profile pages that unambiguously represent *the exact same entity* (ORCID, LinkedIn, GitHub, X, YouTube, Crunchbase, Wikidata Q-ID, official registry record).
-- **FAIL (remove immediately):** Papers, DOIs, PyPI packages, GitHub repos, or separate product domains. Those belong in \`ScholarlyArticle\`, \`Dataset\`, \`SoftwareSourceCode\`, or a separate \`WebSite\` node whose \`author\` / \`founder\` references \`{"@id": ".../#person"}\`.
+- **FAIL (remove immediately):** URLs on your own domain, any URL that returns 4xx/5xx, and papers, DOIs, PyPI packages, GitHub repos, or separate product domains. Those belong in \`ScholarlyArticle\`, \`Dataset\`, \`SoftwareSourceCode\`, or a separate \`WebSite\` node whose \`author\` / \`founder\` references \`{"@id": ".../#person"}\`.
 
 ### Step 3: Check External Corroboration & Bidirectional Bio Links
 Verify that at least 4 high-authority third-party profiles link **back** to the exact Entity Home URL using the identical disambiguated name string:
@@ -91,12 +92,12 @@ Verify that at least 4 high-authority third-party profiles link **back** to the 
 - Domain-specific authority profile (ORCID, Google Scholar, Crunchbase, Product Hunt, or Hugging Face)
 
 ### Step 4: Probe Multi-Engine Entity Recall & Co-Citation Gaps
-Run 5 standardized probes (or invoke OpenSEO MCP \`entity_gap_audit\`):
+Run 4 standardized probes in the AI engines you care about, plus a crawler-access check:
 1. \`"Who is <Name>?"\` (checks disambiguation accuracy)
 2. \`"What is <Brand>?"\` (checks category framing and factual drift)
 3. \`"<Category> best tools <Year>"\` (checks unbranded commercial recall)
 4. \`"<Brand> vs <Top Competitor>"\` (checks comparative grounding)
-5. \`site:<domain> /llms.txt\` and \`robots.txt\` check for \`OAI-SearchBot\`, \`PerplexityBot\`, \`ClaudeBot\`, \`Google-Extended\`.
+5. Fetch \`/robots.txt\`: \`OAI-SearchBot\`, \`ChatGPT-User\`, \`PerplexityBot\` and \`Claude-SearchBot\` must not be disallowed (\`Google-Extended\` is a control token, not a crawler, and does not affect AI Overviews). robots.txt can say yes while a firewall says no, so also request a page with each search bot's user agent and flag any 403 (see the robots-ai-crawler-audit skill).
 
 ### Step 5: Output Deliverable Format
 Always return a compact, engineering-ready report with:
@@ -106,14 +107,14 @@ Always return a compact, engineering-ready report with:
 4. **30-Day Off-Site Co-Citation Sprint:** Top 5 missing third-party citations (original dataset/DOI, Reddit/HN technical threads, industry directories, podcast/newsletter appearances) ordered by effort vs. authority.
 
 ## Optional MCP Acceleration
-If connected to **OpenSEO MCP**, chain \`kg_entity_lookup\` -> \`ai_readiness_scan\` -> \`gsc_branded_classification\` to replace manual lookups with live API evidence.
+If you run OpenSEO with its MCP server, use its entity, crawler-access and branded-demand tools instead of manual lookups (in our build: \`check_entity_association_gaps\`, \`check_ai_crawler_access\`, \`get_gsc_branded_demand\`). Tool names vary between versions, so list the available tools first. Report what you could not measure instead of guessing a score.
 `,
   },
   {
     slug: "aeo-answer-index",
     name: "aeo-answer-index",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "Answer Engine Optimization", zh: "AEO 答案引擎优化" },
     title: {
       en: "AEO Answer Index & Multi-Engine Citation Benchmark Skill",
@@ -145,7 +146,7 @@ If connected to **OpenSEO MCP**, chain \`kg_entity_lookup\` -> \`ai_readiness_sc
     skillMd: `---
 name: aeo-answer-index
 description: Build a reproducible monthly AI Answer Index across ChatGPT, Perplexity, Gemini, and Claude. Produces prompt panels, normalized scoring scripts, CSV exports, and Schema.org Dataset landing pages that earn natural backlinks and B2B leads.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -185,10 +186,10 @@ Structure the page for both human B2B buyers and RAG retrieval:
 2. **Interactive / Sortable Leaderboard Table:** Brand, Overall Visibility %, Top-Pick Rate %, Per-Engine Breakdown, Empirical Reality Delta.
 3. **Source Domain Citation Breakdown:** Which third-party domains (docs, Reddit, benchmarks, review sites) actually fed the AI answers.
 4. **Methodology & Raw CSV Download:** Exact prompt list, capture date, model versions, CC BY 4.0 license.
-5. **Conversion Bridge:** Directly above the fold and below the table, place a contextual *"Run Your Free AEO & Entity Gap Audit"* CTA so SaaS teams checking their rank convert into pipeline.
+5. **Conversion Bridge:** Directly below the leaderboard table, place a contextual *"Run Your Free AEO & Entity Gap Audit"* CTA so SaaS teams checking their rank convert into pipeline.
 
 ### 4. Ship Valid \`Dataset\` + \`BreadcrumbList\` JSON-LD
-Ensure \`Dataset.creator\` references your canonical \`@id\` (\`Person\` or \`Organization\`), \`datePublished\` / \`dateModified\` match the latest wave, and \`distribution[0].contentUrl\` returns HTTP 200 \`text/csv\`.
+These Dataset checks apply to any data page you publish (the rest of section 3 is specific to an Answer Index): ensure \`Dataset.creator\` references your canonical \`@id\` (\`Person\` or \`Organization\`), \`datePublished\` / \`dateModified\` match the latest wave, \`distribution.contentUrl\` (a single \`DataDownload\`, or the first in a list) returns HTTP 200 \`text/csv\`, and a DOI, if you have one, is in \`Dataset.identifier\`.
 `,
   },
   {
@@ -423,8 +424,8 @@ Always return:
   {
     slug: "robots-ai-crawler-audit",
     name: "robots-ai-crawler-audit",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "AI Crawlers & Technical SEO", zh: "AI 爬虫与 robots.txt 审计" },
     title: {
       en: "robots.txt & AI Crawler Access Audit Skill",
@@ -456,7 +457,7 @@ Always return:
     skillMd: `---
 name: robots-ai-crawler-audit
 description: Audit robots.txt and edge WAF behavior across all major AI search and training user-agents. Separates live search citation bots from training scrapers and verifies real HTTP 200 zero-JS responses.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -478,7 +479,7 @@ Many SaaS sites accidentally vanish from ChatGPT Search, Perplexity, and Claude 
 ### Tier 2: Foundation Model Training Crawlers (Policy Choice)
 - \`GPTBot\` (OpenAI training)
 - \`ClaudeBot\` (Anthropic training)
-- \`Google-Extended\` (Gemini training control — does **not** block Google Search or AI Overviews)
+- \`Google-Extended\` (a robots.txt control token for Gemini training, not a crawler: it never fetches pages, so don't probe it; it does **not** block Google Search or AI Overviews)
 - \`CCBot\` (Common Crawl), \`Meta-ExternalAgent\`, \`Bytespider\`, \`Amazonbot\`
 
 ## 4-Step Audit Workflow
@@ -492,27 +493,30 @@ Check for:
 ### Step 2: Live Edge WAF & User-Agent Probe
 \`robots.txt\` saying \`Allow: /\` means nothing if Cloudflare / Vercel WAF returns \`403 Forbidden\` or a JS Challenge page (\`cf-mitigated: challenge\`). Run live HTTP probes with realistic UAs:
 \`\`\`bash
-for ua in "OAI-SearchBot/1.0" "PerplexityBot/1.0" "Claude-SearchBot/1.0" "GPTBot/1.2" "Googlebot/2.1"; do
-  code=$(curl -s -o /dev/null -w "%{http_code}" -A "$ua" "https://<domain>/")
-  echo "$ua -> HTTP $code"
+# the homepage plus 3–5 deep pages from your sitemap
+for url in "https://<domain>/" "https://<domain>/<deep-page-1>" "https://<domain>/<deep-page-2>"; do
+  for ua in "OAI-SearchBot/1.0" "ChatGPT-User/1.0" "PerplexityBot/1.0" "Perplexity-User/1.0" "Claude-SearchBot/1.0" "Claude-User/1.0" "bingbot/2.0" "Googlebot/2.1" "GPTBot/1.2" "ClaudeBot/1.0"; do
+    out=$(curl -s -o /dev/null -D - -w "HTTP %{http_code}" -A "$ua" "$url")
+    echo "$url | $ua -> $(echo "$out" | tail -1) $(echo "$out" | grep -i '^cf-mitigated' | tr -d '\\r')"
+  done
 done
 \`\`\`
-Any \`403\`, \`429\`, or \`503\` on Tier 1 bots is a **critical visibility blocker**.
+Any \`403\`, \`429\`, or \`503\` on Tier 1 bots is a **critical visibility blocker**. A \`cf-mitigated: challenge\` header means a challenge page even when the status is 200. A spoofed user agent from your own IP is not the real bot: firewalls that verify bot IPs (such as Cloudflare verified bots) may treat the real crawler differently, so confirm any block in the firewall logs.
 
 ### Step 3: Zero-JS Content Visibility Check
 AI search bots rarely execute heavy client-side React/Vue hydration. Fetch the raw HTML without JS and verify:
-- Main H1, pricing/feature tables, and canonical \`<link>\` exist in the initial SSR payload.
+- Main H1, pricing/feature tables, and a canonical \`<link>\` that points to the page itself (not the homepage) exist in the initial SSR payload.
 - Response time is \`< 1500 ms\` and uncompressed HTML size is \`< 1.5 MB\`.
 
 ### Step 4: Output Clean \`robots.txt\` Template
-Produce a ready-to-commit \`robots.txt\` matching the user's policy (either *Open for Search + Training* or *Allow Search Citations, Disallow Training Only*), including \`Content-Signal\` headers where appropriate and an explicit Cloudflare WAF exception checklist.
+Produce a ready-to-commit \`robots.txt\` matching the user's policy (either *Open for Search + Training* or *Allow Search Citations, Disallow Training Only*), including a \`Content-Signal:\` line in robots.txt (Cloudflare's Content Signals Policy) where appropriate and an explicit Cloudflare WAF exception checklist.
 `,
   },
   {
     slug: "schema-org-graph-builder",
     name: "schema-org-graph-builder",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "Structured Data & JSON-LD", zh: "结构化数据与 JSON-LD 图谱" },
     title: {
       en: "Schema.org @graph JSON-LD Builder & Validator Skill",
@@ -544,7 +548,7 @@ Produce a ready-to-commit \`robots.txt\` matching the user's policy (either *Ope
     skillMd: `---
 name: schema-org-graph-builder
 description: Generate and audit interconnected Schema.org @graph JSON-LD blocks using stable @id references across WebSite, Organization, Person, Article, SoftwareApplication, and Dataset pages.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -564,19 +568,21 @@ Define permanent fragment IDs anchored to canonical URLs:
 ## Strict Graph Hygiene Rules
 1. **Single \`@context\`:** Emit one \`<script type="application/ld+json">\` with \`"@context": "https://schema.org"\` and a \`"@graph": [...] \` array per page.
 2. **Never Conflate Entity Types:**
-   - Put personal social profiles (LinkedIn, GitHub, X, ORCID) ONLY on \`Person.sameAs\`.
+   - Put personal social profiles (LinkedIn, GitHub user pages such as \`github.com/<user>\` but not repositories, X, ORCID) ONLY on \`Person.sameAs\`.
    - Put company profiles (Crunchbase, LinkedIn Company, Wikidata company Q-ID) ONLY on \`Organization.sameAs\`.
-   - Never put papers, DOIs, npm/PyPI packages, or separate product domains inside \`Person.sameAs\`.
+   - Never put papers, DOIs, npm/PyPI packages, repositories, or separate product domains inside \`Person.sameAs\`; a DOI belongs on the work's own node (\`ScholarlyArticle.identifier\`, \`Dataset.identifier\`).
 3. **Reference, Don't Duplicate:** On blog posts or product pages, link \`"author": { "@id": "https://<domain>/#person" }\` and \`"publisher": { "@id": "https://<domain>/#organization" }\` rather than re-declaring conflicting author objects.
 4. **Visible Parity Rule (Google Policy):** Every claim in JSON-LD (dates, prices, ratings, FAQ answers, author names) must match visible content rendered on the page. Never inject fake \`AggregateRating\` or hidden \`FAQPage\` spam.
-5. **No Deprecated / Dead Types:** Skip deprecated \`HowTo\` rich result chasing unless genuinely instructional; focus on \`Article\`, \`SoftwareApplication\`, \`SoftwareSourceCode\`, \`Dataset\`, \`ProfilePage\`, \`Organization\`, \`BreadcrumbList\`.
+5. **No Dead Rich-Result Chasing:** Google retired HowTo rich results in 2023 and limits FAQ rich results to well-known government and health sites, so don't add those types for rich results; focus on \`Article\`, \`SoftwareApplication\`, \`SoftwareSourceCode\`, \`Dataset\`, \`ProfilePage\`, \`Organization\`, \`BreadcrumbList\`.
 
 ## Verification Checklist
-Before finishing any implementation:
+Before finishing any implementation, and when auditing an existing site (fetch every URL in the sitemap):
 1. Parse every \`<script type="application/ld+json">\` block with \`JSON.parse()\` to guarantee zero syntax/escaping bugs.
 2. Confirm every internal \`@id\` reference resolves to a node in the site graph.
 3. Confirm \`datePublished\` and \`dateModified\` use ISO-8601 format (\`YYYY-MM-DD\` or full timestamp with timezone).
-4. Verify zero \`undefined\` or empty-string fields remain in the serialized JSON.
+4. Verify zero \`undefined\`, \`null\` or empty-string fields remain in the serialized JSON.
+5. Confirm no \`@id\` is used with two different \`@type\`s (for example the \`#person\` id reused for an Organization) and that each person or company has exactly one \`@id\`.
+6. Confirm each page's \`rel=canonical\` points to the page itself, because every \`@id\` is anchored to it.
 `,
   },
   {
