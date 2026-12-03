@@ -202,8 +202,8 @@ These Dataset checks apply to any data page you publish (the rest of section 3 i
   {
     slug: "gsc-genai-branded-halo",
     name: "gsc-genai-branded-halo",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "AI Search Analytics", zh: "AI 搜索归因与数据分析" },
     title: {
       en: "GSC Branded Classification & AI Search Halo Tracker Skill",
@@ -234,8 +234,8 @@ These Dataset checks apply to any data page you publish (the rest of section 3 i
     ],
     skillMd: `---
 name: gsc-genai-branded-halo
-description: Measure AI search attribution without vanity metrics by combining Google Search Console native brandedClassification, GSC Generative AI Search CSV exports, and GA4 AI referral channel groups.
-version: 1.0.0
+description: Measure AI search attribution without vanity metrics by combining Google Search Console native brandedClassification, the Search Console Generative AI performance report, and GA4 AI referral channel groups.
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -249,36 +249,37 @@ Most AI search traffic does **not** arrive via a clean referrer click—users re
 ### Layer 1: Direct AI Organic Referrals in GA4
 Create a custom GA4 Channel Group (or Explore free-form segment) matching \`Session source\` via regex:
 \`\`\`regex
-(?i)(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|you\\.com|phind\\.com|meta\\.ai)
+^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)$
 \`\`\`
+(Anchored because GA4's "matches regex" must match the whole value; same list as the ga4-chatgpt-ai-traffic skill.)
 Rules:
-- Exclude \`utm_medium=cpc|paid\` so paid placements do not contaminate organic AI traffic.
-- Track **engaged sessions**, **landing page**, and **key events (demo/signup/checkout)**—not raw pageviews. AI referral sessions are typically lower volume but 2–4x higher intent.
+- Exclude paid media (\`Medium\` does not match \`.*(cpc|ppc|paid|display|cpm|affiliate|sponsored).*\`) so paid placements do not contaminate organic AI traffic.
+- Track **engaged sessions**, **landing page**, and **key events (demo/signup/checkout)**—not raw pageviews. AI referral sessions are usually low volume; compare their conversion rate with organic on your own data.
 
 ### Layer 2: Google Search Console Native \`brandedClassification\`
-Query the GSC Search Analytics API with \`dimensions: ["query"]\` and filter/segment using Google's native \`brandedClassification\` (\`BRANDED\` vs \`NON_BRANDED\`):
-- **Why native beats regex:** Google's classifier captures brand misspellings, spacing variants, and anonymized branded long-tail queries (often 5–8x larger than naive regex counts).
-- **Graceful fallback for smaller domains:** Google only activates \`brandedClassification\` once a domain property crosses Google's internal query/impression confidence threshold. If the API returns unsupported or zero native rows, automatically fall back to an explicit brand regex list (\`brand\`, \`domain.tld\`, founder disambiguation name) and label the metric \`regex_fallback\` so dashboards never silently break or conflate methodologies.
+Query the Search Analytics API using Google's native \`brandedClassification\` (values \`BRANDED\` / \`NON_BRANDED\`) as a dimension or as a filter (only \`equals\` is supported). It cannot be combined with a \`query\` filter in the same request. API data starts on 2026-02-21, only for top-level properties with enough volume, and Google calls the classification approximate (Google Search Central blog, 2025-11).
+- **Why native beats regex:** Google's classifier catches brand misspellings, spacing variants and person-name queries that a simple brand regex misses. Note that rows grouped by \`query\` never include anonymized queries, so a query-level sum is always below the property total.
+- **Graceful fallback for smaller domains:** Google only activates \`brandedClassification\` once a domain property crosses Google's internal query/impression confidence threshold. If the API returns unsupported or zero native rows, automatically fall back to an explicit brand regex list (brand, misspellings and spaced variants, \`domain.tld\`, founder name; exclude known homonyms, e.g. a famous sample database with your brand's name) and label the metric \`regex_fallback\`. While native data is available, run both side by side for a few weeks to calibrate the regex, so dashboards never silently break or conflate methodologies.
 
-### Layer 3: GSC Generative AI Search CSV Import
-When exporting Google Search Console Generative AI / AI Mode performance CSVs:
-1. Normalize headers (\`Query\`, \`Page\`, \`Clicks\`, \`Impressions\`, \`CTR\`, \`Position\`) and tag \`surface = "google_genai"\`.
-2. Join on \`canonical_url\` against your 28-day standard organic GSC table to isolate pages earning **high impressions + low CTR** (classic zero-click AI citation pattern).
-3. Cross-check those exact pages against 28-day \`BRANDED\` query growth to quantify whether zero-click citations are lifting branded demand.
+### Layer 3: Search Console Generative AI Performance Report
+Search Console's **Performance on Search generative AI features** report (Search Console Help, answer 16984139) exports a zip with one CSV per tab: chart (by date), pages, countries, devices and filters. The pages file has only page, clicks, impressions and CTR (no query, no position), and column names follow your UI language.
+1. Normalize the pages file to \`page, clicks, impressions, ctr\` and tag \`surface = "google_genai"\`.
+2. Join on the page URL (normalize trailing slashes and locale prefixes) against your 28-day standard GSC pages table to isolate pages earning **high impressions + low CTR**, e.g. at least 500 impressions and CTR below half the site median (the classic zero-click AI citation pattern).
+3. Compare those pages with 28-day \`BRANDED\` growth. Without page-level branded data and a control group, this shows that the two happened together, not that one caused the other.
 
 ## Weekly Reporting Output
-Always output a 4-row executive summary table:
-1. Direct AI Referral Sessions & Conversions (GA4 regex, WoW / MoM)
+Always output a 4-row summary table comparing the current 28 days with the previous 28 days (GSC data lags 2–3 days):
+1. Direct AI Referral Sessions & Conversions (GA4 regex)
 2. Branded Search Clicks & Impressions (GSC \`google_native\` or \`regex_fallback\`)
 3. Non-Branded Discovery Clicks & Impressions (GSC)
-4. Top 5 Rising Landing Pages by AI Referral or Branded Halo Lift
+4. Top 5 rising landing pages by AI referral sessions (needs GA4) or by Generative AI report impressions; write "no data" when a source is missing
 `,
   },
   {
     slug: "seo-image-chisel",
     name: "seo-image-chisel",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "Technical Content & Image SEO", zh: "内容剪枝与图片 SEO" },
     title: {
       en: "SEO Blog Images & Content Chisel Spec Skill",
@@ -310,7 +311,7 @@ Always output a 4-row executive summary table:
     skillMd: `---
 name: seo-image-chisel
 description: Audit and upgrade technical blog posts and landing pages for maximum information gain per token (Content Chisel) and strict image SEO hygiene (real screenshots, deterministic SVG charts, <=220KB WebP, zero CLS).
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -320,9 +321,9 @@ license: MIT
 Use this skill before publishing any pillar guide, benchmark report, or product comparison page. It eliminates two silent ranking killers: **low-density AI filler prose** and **bloated, decorative AI stock imagery**.
 
 ## Part 1: Content Chisel (Information Gain per Token)
-Modern search engines and RAG pipelines chunk pages into 150–400 token passages. Filler dilutes passage relevance and wastes crawl/retrieval budget.
+Search engines and RAG pipelines retrieve pages in passages. Filler dilutes each passage's relevance and makes the useful part harder to extract.
 
-1. **Delete Throat-Clearing Intros:** Never open with *"In today's fast-paced digital landscape..."* or *"Whether you are a startup or enterprise..."*. Sentence 1 must state the core finding, verdict, or scope.
+1. **Delete Throat-Clearing Intros:** Never open with *"In today's fast-paced digital landscape..."* or *"Whether you are a startup or enterprise..."*. The first sentence after the H1 must state the core finding, verdict, or scope.
 2. **One Claim = One Evidence Unit:** Every H2 section must carry at least one concrete artifact: a measured number, a reproducible command, a comparison table, a primary-source citation, or a real error log.
 3. **Kill Decorative E-E-A-T:** Do not add fake *"Reviewed by Dr. X"* badges or bloated author boxes without verifiable off-site credentials. Real experience shows up in edge cases, failure modes, and original screenshots.
 4. **Answer-First H2 Structure:** Immediately below every question-shaped H2, write a 40–70 word direct answer paragraph that stands cleanly on its own when extracted out of context.
@@ -334,21 +335,21 @@ Every image embedded in Markdown/MDX/HTML must pass all 7 gates:
    - Real product / terminal / GSC / GA4 screenshots (annotated cleanly)
    - Deterministic SVG or plotted charts rendered from real CSV/JSON data
    - Crisp architecture / workflow diagrams with legible labels
-2. **Format & Weight Budget:**
+2. **Format & Weight Budget** (check the real format from the file bytes or \`Content-Type\`, not the extension; 1 KB = 1,000 bytes):
    - Photos/screenshots: \`WebP\` or \`AVIF\`, strictly \`<= 220 KB\` (hero \`<= 180 KB\`).
    - Diagrams/charts: inline or external minified \`SVG\` (or crisp 2x \`WebP\` \`<= 120 KB\`).
 3. **Descriptive Filenames:** Use kebab-case matching the entity/topic (e.g. \`gsc-branded-classification-delta-2026.webp\`), never \`IMG_4821.png\` or \`image-1.webp\`.
-4. **Alt Text (80–160 characters):** Describe what the visual actually proves, including key metrics or entities—never stuff raw keyword lists and never leave \`alt=""\` on informative charts.
-5. **Zero Layout Shift (CLS = 0):** Always declare explicit \`width\` and \`height\` attributes (or fixed aspect-ratio wrapper).
-6. **LCP Discipline:** Set \`loading="eager"\` + \`fetchpriority="high"\` on the single above-the-fold hero visual; set \`loading="lazy"\` on every image below the fold.
+4. **Alt Text:** An image is *informative* if it carries information the surrounding text doesn't (chart, annotated screenshot, diagram); it is *decorative* if removing it loses nothing. Informative images need alt text that says what the visual proves, including key metrics or entities (our house range: 80–160 characters). Decorative images get \`alt=""\`, or better, are removed. Never stuff raw keyword lists.
+5. **No Image Layout Shift:** Always declare explicit \`width\` and \`height\` attributes (or a fixed aspect-ratio wrapper), and check their ratio matches the file's real dimensions.
+6. **LCP Discipline:** Set \`loading="eager"\` + \`fetchpriority="high"\` on the hero visual (the first image in the main content); set \`loading="lazy"\` on every image below the fold.
 7. **Caption & Source Line:** Every data chart must include a \`<figcaption>\` stating sample size \`n\`, capture date, and data source URL so journalists and AI agents can cite it accurately.
 `,
   },
   {
     slug: "llms-txt-validator",
     name: "llms-txt-validator",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "AI Agent Discovery", zh: "AI Agent 协议与发现" },
     title: {
       en: "llms.txt Generator & Spec Validator Skill",
@@ -380,7 +381,7 @@ Every image embedded in Markdown/MDX/HTML must pass all 7 gates:
     skillMd: `---
 name: llms-txt-validator
 description: Generate and validate a spec-compliant /llms.txt index, /llms-full.txt archive, RFC 8288 discovery headers, and clean Markdown (.md) twins for LLM retrieval and coding agents.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -389,43 +390,46 @@ license: MIT
 
 Use this skill when creating or auditing \`/llms.txt\` for a SaaS product, developer documentation site, or content hub. Most \`/llms.txt\` files fail because they dump 500 unfiltered sitemap URLs instead of curating high-signal canonical sources.
 
-## Specification Gates (7 Checks)
+## Checks (6 Gates + Output)
 
-### 1. Structural Compliance (llmstxt.org Spec)
+### 1. Structure (llmstxt.org format plus our stricter house rules)
+The llmstxt.org proposal only requires the H1; the summary and per-link notes are optional there. We require them because agents use them to decide what to read.
 - **Single H1:** \`# <Site or Brand Name>\` on line 1.
 - **Concise Blockquote Summary:** Immediately under H1, a 1–3 sentence \`> ...\` summary stating what the product/site does, who built it, and its canonical domain.
-- **Curated H2 Sections:** Group links under clear H2 headings (\`## Docs\`, \`## Primary Research\`, \`## API & Pricing\`, \`## Author / Entity\`, \`## Optional\`).
+- **Curated H2 Sections:** Group links under clear H2 headings (\`## Docs\`, \`## Primary Research\`, \`## API & Pricing\`, \`## About / Canonical Entity\`, \`## Optional\`). In the proposal, \`## Optional\` marks links an agent may skip.
 - **Bullet Format:** Every entry must follow \`- [Exact Title](https://...): One-line factual description\`.
 
 ### 2. Signal-to-Noise Weight Budget
-- Keep \`/llms.txt\` strictly **<= 15 KB** (typically 15–40 pillar URLs) so agents can read the whole file in a single cheap context pass.
-- Put full archives, changelogs, or complete inline dumps at \`/llms-full.txt\` and link it under \`## Optional\`.
+- Keep \`/llms.txt\` **<= 15 KB** (our budget, not a spec rule) (typically 15–40 pillar URLs) so agents can read the whole file in a single cheap context pass.
+- Put full archives, changelogs, or complete inline dumps at \`/llms-full.txt\` (a common convention, not part of the proposal) and link it under \`## Optional\`.
 
 ### 3. HTTP & Content-Type Hygiene
 Verify via \`curl -sI https://<domain>/llms.txt\`:
-- HTTP status is \`200 OK\` (no redirect chain, no soft-404 HTML page).
+- HTTP status is \`200 OK\` with no redirect chain. Headers alone can't reveal a soft 404, so also \`GET\` the body and confirm it is the file, not an HTML "not found" page.
 - \`Content-Type: text/plain; charset=utf-8\` (or \`text/markdown; charset=utf-8\`).
 - Never blocked by Cloudflare Bot Fight Mode, geo-fencing, or \`robots.txt\`.
 
 ### 4. Link Integrity & Auth Check
-Sample or crawl every URL listed in \`/llms.txt\`:
-- Zero \`404\`, \`403\`, \`5xx\`, or login-walled URLs.
-- Prefer direct \`.md\` twin URLs (e.g. \`/docs/auth.md\` or \`/en/blog/post.md\`) where available, since clean Markdown cuts LLM token cost by 60–80% vs bloated HTML.
+Fetch every URL listed in \`/llms.txt\` **without following redirects**, then read the body:
+- Zero \`404\`, \`403\`, \`5xx\`.
+- Zero redirects to a login or sign-in page.
+- Zero soft 404s: an HTTP 200 that is really an error page (title or H1 says "not found" / "unavailable", or the body is an empty template).
+- Prefer Markdown versions where they really exist (the proposal suggests the page URL with \`.md\` appended). Check that a \`.md\` URL returns Markdown, not your site's not-found page.
 
-### 5. RFC 8288 Discovery Header
-Add an HTTP \`Link\` header on the homepage (\`/\`):
+### 5. Optional: \`Link\` Discovery Header
+RFC 8288 defines the \`Link\` header format; no major AI crawler is documented to read it, so treat this as optional. If you add it on the homepage (\`/\`), use \`type="text/markdown"\` when you serve Markdown:
 \`\`\`http
 Link: </llms.txt>; rel="describedby"; type="text/plain"
 \`\`\`
 
 ### 6. Entity & Author Grounding
-Include a dedicated \`## About / Canonical Entity\` block with the official legal company name, founder name (with disambiguation if needed), canonical \`/about\` URL, and primary external profiles (GitHub, docs, Zenodo/DOI).
+Include a dedicated \`## About / Canonical Entity\` block with whatever applies: the legal company name, the founder's name (with disambiguation if needed), the canonical about URL, and the main external profiles (GitHub, docs; a DOI only if you publish datasets). Never invent facts the site doesn't state.
 
-### 7. Output Deliverable
+### Output
 Always return:
-1. Pass/Fail scorecard across all 7 gates.
+1. Pass/Fail scorecard across gates 1–6.
 2. Exact broken/bloated URLs to prune.
-3. A ready-to-deploy \`/llms.txt\` draft + Next.js/Cloudflare route config snippet.
+3. A ready-to-deploy \`/llms.txt\` draft + a route/header config snippet for the user's actual stack (Next.js, Cloudflare, Nginx, …).
 `,
   },
   {
@@ -595,8 +599,8 @@ Before finishing any implementation, and when auditing an existing site (fetch e
   {
     slug: "ga4-chatgpt-ai-traffic",
     name: "ga4-chatgpt-ai-traffic",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "AI Search Analytics", zh: "AI 流量归因与 GA4 实战" },
     title: {
       en: "Track Organic ChatGPT & AI Search Traffic in GA4 Skill",
@@ -628,7 +632,7 @@ Before finishing any implementation, and when auditing an existing site (fetch e
     skillMd: `---
 name: ga4-chatgpt-ai-traffic
 description: Set up accurate organic ChatGPT, Perplexity, Claude, Gemini, and Copilot referral tracking in GA4 via custom Channel Groups, Explorations, and BigQuery SQL—excluding paid traffic and vanity pageviews.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -638,39 +642,45 @@ license: MIT
 By default, GA4 dumps ChatGPT, Perplexity, and Claude clicks into generic **Referral** (or **Direct** when links strip referrers), hiding your highest-intent buyers. Use this skill to isolate and benchmark AI organic traffic cleanly.
 
 ## Step 1: Canonical AI Search Source Regex (2026)
-Use this case-insensitive regex for \`Session source\`:
+Use this regex for \`Session source\`. GA4's **matches regex** must match the whole value, so the pattern is anchored: it accepts subdomains (\`chat.deepseek.com\`) and rejects look-alike domains (\`notchatgpt.com\`). Referrer domains arrive in lowercase, but GA4 keeps the case of \`utm_source\` / \`utm_medium\`, so keep your own UTM tags lowercase (or add the capitalised variants).
 \`\`\`regex
-(?i)(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)
+^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)$
 \`\`\`
+Test it against your own source list before saving: every AI row should match and nothing else.
 Note: ChatGPT automatically appends \`?utm_source=chatgpt.com\` on many outbound citation links—matching \`Session source\` captures **both** UTM-tagged clicks and referrer-only clicks.
 
 ## Step 2: Create a Custom GA4 Channel Group
 1. Go to **GA4 Admin -> Data display -> Channel groups -> Create new channel group** (copy Default Channel Group).
 2. Add a new channel named **\`AI Search\`** with two AND conditions:
    - \`Source\` **matches regex** (use the regex above)
-   - \`Medium\` **does not match regex** \`(?i)(cpc|ppc|paid|display|cpm|affiliate)\`
-3. **CRITICAL:** Drag **\`AI Search\`** **above** \`Referral\` and \`Organic Search\` in the channel order list; otherwise GA4 matches \`Referral\` first and your new channel stays at zero.
+   - \`Medium\` **does not match regex** \`.*(cpc|ppc|paid|display|cpm|affiliate|sponsored).*\` (the \`.*\` on both sides is needed because GA4 matches the whole value)
+3. **CRITICAL:** Drag **\`AI Search\`** to the **top** of the channel order list (above \`Organic Search\` and \`Referral\`); GA4 assigns each session to the first channel that matches, so otherwise \`Referral\` claims these sessions and your new channel stays at zero.
 
 ## Step 3: Build a Conversion-First Exploration Report
-Create a GA4 **Free-form Exploration** comparing \`Session custom channel group\` = \`AI Search\` vs \`Organic Search\`:
+Create a GA4 **Free-form Exploration** comparing your custom channel group's dimension (GA4 names it after the group, e.g. \`Session <your group name>\`) = \`AI Search\` vs \`Organic Search\`:
 - **Rows:** \`Landing page + query string\`, \`Session source\`
 - **Metrics:** \`Sessions\`, \`Engaged sessions\`, \`Engagement rate\`, \`Key events\`, \`Session key event rate\`
-- **Why:** AI search sessions are often 2–10% of Google organic volume but frequently convert 2–4x higher because the user already pre-qualified your product inside the chat.
+- **Why:** AI search sessions are usually a small share of Google organic, and their conversion rate can differ a lot from it. Measure the ratio on your own data instead of assuming one.
 
 ## Step 4: Optional BigQuery SQL Snippet
+Use the session's own source. \`traffic_source.*\` in the export is the user's **first** acquisition source, not this session's. \`session_traffic_source_last_click.cross_channel_campaign\` (in exports since mid-2024) mirrors GA4's session source/medium. The regex and the paid exclusion are the same as in Steps 1–2, so the numbers match the UI channel.
 \`\`\`sql
 SELECT
   CASE
-    WHEN REGEXP_CONTAINS(LOWER(traffic_source.source), r'(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|grok\\.com)')
-      AND NOT REGEXP_CONTAINS(LOWER(IFNULL(traffic_source.medium, '')), r'(cpc|ppc|paid)')
+    WHEN REGEXP_CONTAINS(LOWER(IFNULL(session_traffic_source_last_click.cross_channel_campaign.source, '')),
+           r'^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)$')
+      AND NOT REGEXP_CONTAINS(LOWER(IFNULL(session_traffic_source_last_click.cross_channel_campaign.medium, '')),
+           r'(cpc|ppc|paid|display|cpm|affiliate|sponsored)')
     THEN 'AI Search'
     ELSE 'Other'
   END AS ai_channel,
-  traffic_source.source,
-  COUNT(DISTINCT CONCAT(user_pseudo_id, '-', (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id'))) AS sessions
+  session_traffic_source_last_click.cross_channel_campaign.source AS session_source,
+  COUNT(DISTINCT CONCAT(user_pseudo_id, '-',
+    CAST((SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id') AS STRING))) AS sessions
 FROM \`your_project.analytics_XXXX.events_*\`
+-- the last 28 complete days (today's table is still filling)
 WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 28 DAY))
-  AND FORMAT_DATE('%Y%m%d', CURRENT_DATE())
+  AND FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY))
 GROUP BY 1, 2
 ORDER BY sessions DESC;
 \`\`\`
@@ -682,8 +692,8 @@ Always remind stakeholders that direct AI clicks undercount true AI impact (many
   {
     slug: "reddit-ai-visibility-playbook",
     name: "reddit-ai-visibility-playbook",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "Off-Site Co-Citation & GEO", zh: "站外共现与 Reddit GEO" },
     title: {
       en: "Reddit Strategy for AI Search Visibility (GEO) Skill",
@@ -714,45 +724,50 @@ Always remind stakeholders that direct AI clicks undercount true AI impact (many
     ],
     skillMd: `---
 name: reddit-ai-visibility-playbook
-description: Execute a non-spammy, ban-proof Reddit co-citation strategy to increase brand mentions in ChatGPT, Perplexity, and Google AI Overviews using verifiable buyer evidence and high-ranking thread discovery.
-version: 1.0.0
+description: Execute a rule-respecting, non-spammy Reddit co-citation strategy to increase brand mentions in ChatGPT, Perplexity, and Google AI Overviews using verifiable buyer evidence and high-ranking thread discovery.
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
 
 # Reddit Strategy for AI Search Visibility (GEO)
 
-Reddit is consistently one of the top cited domains across Google AI Overviews, Perplexity, and ChatGPT Search for software comparisons and buyer advice. Astroturfing gets banned fast and destroys trust—use this skill to earn durable, high-signal co-citations legitimately.
+Reddit is often among the most-cited domains in Google AI Overviews, Perplexity and ChatGPT Search answers for software comparisons and buyer advice; check this for your own category in your own AI answer panel. Astroturfing gets banned fast and destroys trust—use this skill to earn durable, high-signal co-citations legitimately.
+
+## Step 0: Relevance & Rules Gate (Before Every Reply)
+1. **Is your product a real answer to this question?** If not, answer helpfully and don't mention your product at all. Co-citation earned by forcing your brand into unrelated threads is shilling.
+2. **Read the subreddit rules** on self-promotion, links and AI-generated content. Many subreddits ban AI-written posts: use any draft from this skill as notes and write the reply yourself.
+3. Never post from several accounts or ask others to upvote.
 
 ## Step 1: Map Threads Already Cited by Search & AI
 Do not guess subreddits blindly. Run targeted discovery queries for your top 10 buyer-intent terms:
 1. Google query: \`site:reddit.com "<category> vs" OR "best <category>" OR "alternative to <incumbent>"\`
 2. Perplexity / ChatGPT probe: Ask your 5 core buyer questions and extract every \`reddit.com/r/...\` URL appearing in the citations panel.
-3. Rank target subreddits by: (a) citation frequency in AI answers, (b) active moderation rules on self-promotion, and (c) ICP match.
+3. Rank target subreddits by: (a) citation frequency in AI answers, (b) whether their rules allow your kind of contribution (never pick a subreddit because enforcement is lax), and (c) ICP match.
 
 ## Step 2: The Evidence-First Comment Structure (Zero Shilling)
-When replying to a buyer comparison thread:
-1. **Disclose Affiliation Upfront:** *"Full disclosure: I built / work on <Product>, so take my bias into account—here's the real trade-off breakdown..."* (Reduces mod bans and increases human upvotes).
-2. **Name 2–3 Competitors Fairly:** Explicitly state when a competitor is a **better** fit than your product (LLMs weigh balanced comparative prose heavily and users trust it).
+When replying to a buyer comparison thread that passed Step 0:
+1. **Disclose Affiliation Upfront** whenever you mention your product: *"Full disclosure: I built / work on <Product>, so take my bias into account—here's the real trade-off breakdown..."*
+2. **Name 2–3 Competitors Fairly:** Explicitly state when a competitor is a **better** fit than your product; readers trust balanced comparisons.
 3. **Drop Concrete Numbers or Failure Modes:** Share real pricing edge cases, latency numbers, fee tables, or migration gotchas—never generic marketing adjectives.
-4. **Skip Naked Promo Links on Cold Threads:** Mention your exact brand name cleanly (entity co-citation works even **without** a hyperlink!). Only link to a non-gated benchmark, open-source tool, or raw data page when directly answering a technical question.
+4. **Links Follow the Subreddit's Rules:** Mention your brand by name only when it is relevant (Step 0); a plain mention can be cited without a link. Where links to your own site are banned, post no link at all, not even to a benchmark. If your reply uses your own company's data without naming the product, still say where it comes from ("from a fee table my company publishes"); if someone asks for it, name or link it only where the rules allow.
 
 ## Step 3: Publish Original Linkable Benchmarks (1x/Month)
 High-upvote original posts in technical subreddits (\`r/SaaS\`, \`r/ClaudeAI\`, \`r/TechSEO\`, \`r/webdev\`, \`r/Entrepreneur\`) follow one template:
 - **Title:** \`I audited [N] [category sites/tools] for [specific measurable thing] — here's the raw data\`
-- **Body:** Put the top 5 findings + summary table **directly inside the Reddit post** so readers get 100% value without leaving Reddit. Put the full CSV / methodology link calmly at the bottom.
+- **Body:** Put the top 5 findings + summary table **directly inside the Reddit post** so readers get 100% value without leaving Reddit. Put the full CSV / methodology link at the bottom only where the subreddit allows links to your own site; otherwise post the data in full. Check the self-promotion rule first: in some subreddits an "I audited N tools" post from a vendor counts as promotion even without links.
 
 ## Step 4: Measure Real Impact
 Track monthly across 20 fixed buyer prompts:
 - How many cited Reddit threads mention your brand accurately?
-- Did branded impressions in GSC (\`BRANDED\`) and Perplexity/ChatGPT referral sessions in GA4 lift 14–30 days after high-engagement threads?
+- Did branded impressions in GSC (\`BRANDED\`) and AI referral sessions in GA4 (the AI Search channel from the ga4-chatgpt-ai-traffic skill) rise in the weeks after high-engagement threads? Treat it as a correlation, not proof.
 `,
   },
   {
     slug: "technical-seo-crawl-budget",
     name: "technical-seo-crawl-budget",
-    version: "1.0.0",
-    updated: "2026-12-01",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "Technical SEO Engineering", zh: "技术 SEO 与抓取预算工程" },
     title: {
       en: "Technical SEO & Crawl Budget Pre-Launch Audit Skill",
@@ -784,7 +799,7 @@ Track monthly across 20 fixed buyer prompts:
     skillMd: `---
 name: technical-seo-crawl-budget
 description: Run an engineering-grade technical SEO and crawl-budget audit on Next.js, Astro, or programmatic SaaS sites. Catches canonical/hreflang mismatches, preview-domain indexing leaks, sitemap regressions, and zero-impression page bloat.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -796,39 +811,40 @@ Use this skill before major releases or when Google Search Console shows rising 
 ## 6 Engineering Gates
 
 ### Gate 1: Host & Preview Domain Consolidation
-- Enforce a single \`308 Permanent Redirect\` from \`www.<domain>\` -> \`<domain>\` (or vice versa).
-- Redirect default platform hosts (\`*.vercel.app\`, \`*.pages.dev\`) to the apex domain **and** emit \`X-Robots-Tag: noindex, nofollow\` on git preview deployments so Google and ChatGPT never cite preview URLs instead of production.
+- Enforce a single permanent redirect (301 or 308; Google treats them the same) from \`www.<domain>\` -> \`<domain>\` (or vice versa).
+- Redirect the production platform host (\`<project>.vercel.app\`, \`*.pages.dev\`) to the apex domain, and keep git preview deployments \`noindex\` (Vercel sends \`X-Robots-Tag: noindex\` on previews by default; check your host does too).
+- Check that no production page's canonical, sitemap entry or internal link points at a preview or platform host.
 
 ### Gate 2: Multilingual \`canonical\` & \`hreflang\` Hygiene
-- Never submit untranslated fallback pages (e.g., Chinese text copied verbatim onto \`/en/...\`) in \`sitemap.xml\`—Google flags them as duplicate and strips canonical authority across the whole locale.
-- Every localized page must self-canonicalize (\`/en/foo\` -> \`canonical: /en/foo\`) and declare reciprocal \`zh\`, \`en\`, and \`x-default\` alternates.
+- Never submit untranslated fallback pages (e.g., Chinese text copied verbatim onto \`/en/...\`) in \`sitemap.xml\`. Google may treat them as duplicates and choose another URL as canonical. Spot them by comparing each page's \`<html lang>\` and main-text language with the locale in its path.
+- Every localized page must self-canonicalize (\`/en/foo\` -> \`canonical: /en/foo\`) and declare reciprocal alternates (\`zh\`, \`en\`, \`x-default\`) **for translations that exist**. A page with no translation needs only its self-canonical.
 
 ### Gate 3: Sitemap Count Regression Guard
 Silent sitemap bugs can freeze indexation for months without breaking builds. Add a CI/post-deploy assertion script:
-- Fetch live \`/sitemap.xml\`, count \`<loc>\` entries, and fail if \`actual < expected_content_floor\`.
-- Confirm every \`<loc>\` returns \`HTTP 200\` (zero redirects, zero \`404\`, zero \`noindex\` URLs inside the sitemap).
+- Fetch live \`/sitemap.xml\`, count \`<loc>\` entries, and fail if \`actual < expected_content_floor\` (for example, the last release's count minus 5%).
+- Confirm every \`<loc>\` is a real, indexable page: \`HTTP 200\` with no redirect, not a soft 404 (200 with "not found" content), no \`noindex\` in the meta tag or the \`X-Robots-Tag\` header, and a canonical pointing to itself.
 
 ### Gate 4: Prune Zero-Impression Programmatic Bloat
 For directories or programmatic landing pages (>100 URLs):
 - Audit 90-day GSC performance. Pages with \`0 impressions\` targeting generic head terms owned by official docs/apps waste crawl budget.
-- Retire underperformers cleanly with \`<meta name="robots" content="noindex, follow" />\` (keep internal links passing equity, withdraw index request, remove from sitemap).
+- Retire underperformers with \`<meta name="robots" content="noindex" />\` and remove them from the sitemap. Google eventually treats links on long-noindexed pages as nofollow, so also update the internal links that point to them.
 
 ### Gate 5: Zero-JS SSR & Proper 404 Semantics
-- Verify unknown routes return real HTTP \`404\` with full HTML (watch out for Next.js dynamic \`[lang]\` soft-404 edge cases; enable \`experimental.globalNotFound\` or explicit \`notFound()\`).
+- Request one made-up URL per locale folder and verify each returns a real HTTP \`404\` (not 200 with a "not found" page) (watch out for Next.js dynamic \`[lang]\` soft-404 edge cases; enable \`experimental.globalNotFound\` or explicit \`notFound()\`).
 - Confirm core headings, tables, and structured data appear in \`curl\` raw HTML without JavaScript execution.
 
 ### Gate 6: Fast Indexation Loop
 After every production deploy:
 1. Verify live \`HTTP 200\` + canonical + JSON-LD on newly shipped routes.
-2. Push changed sitemap URLs immediately via **IndexNow** (Bing / ChatGPT Search / Yandex).
+2. Push changed sitemap URLs via **IndexNow** (Bing, Yandex and other participating engines; Google doesn't use IndexNow, and ChatGPT Search benefits only indirectly through Bing's index).
 3. Request Indexing in GSC for flagship new pillar/landing pages.
 `,
   },
   {
     slug: "seo-content-factory-audit",
     name: "seo-content-factory-audit",
-    version: "1.0.0",
-    updated: "2026-12-02",
+    version: "1.1.0",
+    updated: "2026-12-03",
     category: { en: "AI Content Factory & GEO Ops", zh: "AI 内容流水线与 GEO 质检" },
     title: {
       en: "SEO & GEO Content Factory Pipeline (CSV Handoff + Sameness Test) Skill",
@@ -866,7 +882,7 @@ After every production deploy:
     skillMd: `---
 name: seo-content-factory-audit
 description: Run a disciplined, file-based SEO & GEO content factory with deterministic CSV handoffs (brief.md -> inventory.csv -> technical.csv -> plan.csv -> links.csv), anti-cannibalization KEEP/IMPROVE/MERGE/CREATE/CUT/FROZEN_HOLD verdicts, a 7-check single-page gate, a Cross-Page Sameness Test against Scaled Content Abuse, and a 60-day edit cooldown.
-version: 1.0.0
+version: 1.1.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -881,7 +897,7 @@ Backed by our empirical panel of 657 live AI answers (47 unbranded prompts): pag
 ---
 
 ## Cost & Thinking-Budget Routing (Prompt Caching Economics)
-Long-context models (e.g., Gemini 4 Neon 1M context at $3/1M input and $0.15/1M cached input — 95% discount) only stay cheap when you keep a stable reusable prefix (\`brief.md\` + CSV handoff files) instead of restarting chats from zero.
+Long-context models with prompt caching charge much less for cached input than for fresh input (check your provider's current prices), so they only stay cheap when you keep a stable reusable prefix (\`brief.md\` + CSV handoff files) instead of restarting chats from zero.
 - **Station 1a/1b (Inventory + Technical crawl):** \`low\` thinking budget.
 - **Monday 1-hour GSC/GEO loop:** \`medium\` thinking budget.
 - **Station 3a/3b (Improve / Create drafting):** \`high\` thinking budget.
@@ -894,7 +910,7 @@ Before touching any URL, create \`brief.md\` in the project root with 5 short bl
 1. **ICP & Buying Triggers:** Who buys, what breaks right before they search, and what makes them distrust generic advice.
 2. **Original Proof Inventory (NON-NEGOTIABLE):** Concrete first-party data, live benchmarks, error logs, fee tables, code repos, or customer tear-downs that top-3 Google results do **not** have. *If Question #2 is empty, stop — a content factory without original proof only manufactures spam.*
 3. **Entity & Author Ground Truth:** Canonical \`@id\` (\`Person\` + \`Organization\`), author bio, and verified external profiles.
-4. **Frozen Pages & Cooldown Policy:** List all URLs under active controlled experiments or edited within the last **60 days** (do not re-edit weekly or you reset Google's measurement window).
+4. **Frozen Pages & Cooldown Policy:** List all URLs under active controlled experiments or edited within the last **60 days** (re-editing weekly makes it impossible to tell which change caused a ranking or citation move).
 5. **House Style & Forbidden Filler:** Exact tone rules and banned AI clichés.
 
 ---
@@ -907,18 +923,18 @@ Never let the model guess traffic, rankings, or live SERPs. Pull ground truth fr
 ---
 
 ## Station 2a & 2b: Verdict Engine (\`topics.csv\` -> \`plan.csv\`)
-Assign **strictly ONE verdict per URL** in \`plan.csv\`:
+Assign **strictly ONE verdict per URL** in \`plan.csv\` (columns: \`url, verdict, trigger, batch, thaw_date, action\`). When a URL matches several triggers, the first match in this order wins: **FROZEN_HOLD > CUT > MERGE > IMPROVE > KEEP**.
 
 | Verdict | Trigger Criteria | Execution Rule |
 | :--- | :--- | :--- |
 | **\`FROZEN_HOLD\`** | Matches active \`frozen-pages\` experiment guard OR edited \`< 60 days\` ago | **Hard lock.** Never edit until thaw date. |
-| **\`IMPROVE\`** | Striking-distance (\`pos 4.5–20\`), high impressions / low CTR (\`>=100 impr, CTR < 2.5%\`), orphan page, missing schema/H1, or thin \`<350w\` with real demand | **Run FIRST** in batches of **10 URLs** (\`IMPROVE-B1\`, \`IMPROVE-B2\`...). |
-| **\`MERGE\`** | Duplicate \`contentHash\`, shared \`top_query\`, or overlapping title stem across \`>=2\` URLs | Keep strongest canonical URL; consolidate unique proof & \`301\` weaker siblings. |
+| **\`IMPROVE\`** | Striking-distance (\`pos 4.5–20\`), high impressions / low CTR (\`>=100 impr, CTR < 2.5%\`), or, for pages with real demand (\`>=20 impr\`), an orphan page, missing schema/H1, or thin \`<350w\` | **Run FIRST** in batches of **10 URLs** (\`IMPROVE-B1\`, \`IMPROVE-B2\`...). |
+| **\`MERGE\`** | Identical main content (same hash of the body text), shared \`top_query\`, or titles sharing the same multi-word stem for the same intent across \`>=2\` URLs (one shared word such as "pricing" does not count) | Keep strongest canonical URL; consolidate unique proof & \`301\` weaker siblings. |
 | **\`CUT\`** | \`4xx/5xx\`, \`noindex\` dead stubs, or \`<150w\` with \`0 clicks\` & \`<20 impressions\` | Remove from sitemap; \`301\` or drop cleanly. |
 | **\`CREATE\`** | Net-new topic that passes **exact GSC/inventory cannibalization check** AND has Question #2 original proof | **Run SECOND** (after \`IMPROVE\`) in batches of **5 URLs** (\`CREATE-B1\`...). |
 | **\`KEEP\`** | Passes all 7 structural checks with healthy CTR/rankings | Leave untouched. |
 
-**Anti-Cannibalization Gate:** Before approving ANY \`CREATE\` row, search GSC and \`inventory.csv\` for the exact target query and significant token stem. If an existing URL already covers that intent, **block the \`CREATE\`** and route the brief into \`IMPROVE\` on the existing URL.
+**Anti-Cannibalization Gate:** Before approving ANY \`CREATE\` row, search GSC and \`inventory.csv\` for the exact target query and significant token stem. If an existing URL already covers that **intent** (same question, not just shared words: "pricing page examples" and "pricing page teardown" are different intents), **block the \`CREATE\`** and route the brief to that URL: into \`IMPROVE\` if it is \`KEEP\` or \`IMPROVE\`, into the surviving URL if it is \`MERGE\`, and after the thaw date if it is \`FROZEN_HOLD\`.
 
 ### OpenSEO MCP Automation (#19)
 \`\`\`text
@@ -938,7 +954,7 @@ Args: {
   ]
 }
 \`\`\`
-This automatically loads your latest crawl inventory + active \`manage_geo_frozen_pages\` locks, detects cannibalization clusters, blocks redundant \`CREATE\` topics, and outputs RFC-4180 \`plan.csv\`.
+\`generate_action_plan_csv\`, \`manage_geo_frozen_pages\` and \`check_content_sameness\` are tools in our self-hosted OpenSEO build, not stock OpenSEO; without them, do these steps by hand from GSC and crawler exports. The tool loads your latest crawl inventory + active \`manage_geo_frozen_pages\` locks, detects cannibalization clusters, blocks redundant \`CREATE\` topics, and outputs RFC-4180 \`plan.csv\`.
 
 ---
 
@@ -960,10 +976,10 @@ Every page must pass all 7 checks before shipping:
 4. \`<title>\` length \`<= 60\` characters and unique across \`inventory.csv\`.
 5. \`>= 2\` contextual inbound internal links (no orphans).
 6. Valid Schema.org JSON-LD (\`@graph\` referencing canonical \`@id\`).
-7. Present in \`/sitemap.xml\` returning \`HTTP 200\` on publish day (+ ping IndexNow).
+7. Present in \`/sitemap.xml\` returning \`HTTP 200\` on publish day (+ ping IndexNow for Bing and Yandex; Google doesn't use IndexNow).
 
 ### Station 4b — Cross-Page Sameness Test (Catches What Single-Page Gates Miss)
-Thirty pages can each pass all 7 checks above yet read like a **swap-the-noun template** (*"Best CRM for Dentists"* vs. *"Best CRM for Plumbers"*). Google's Scaled Content Abuse systems evaluate pages **in comparison to each other**, not in isolation.
+Thirty pages can each pass all 7 checks above yet read like a **swap-the-noun template** (*"Best CRM for Dentists"* vs. *"Best CRM for Plumbers"*). Google's scaled content abuse policy targets many pages made mainly to manipulate rankings, and near-identical templates are the easiest way to look like that, so compare pages with each other, not just one at a time.
 
 Run **OpenSEO MCP \`check_content_sameness\`** on every batch of 5–25 live URLs or pre-publish drafts:
 \`\`\`text
@@ -976,11 +992,11 @@ Args: {
 \`\`\`
 - Computes **template-masked 3-gram skeleton similarity** (masking proper nouns, slugs, and numbers into \`<ENT>\` / \`<NUM>\`), **4-gram shingle Jaccard**, and **H2/H3 outline similarity**.
 - **\`FAIL_TEMPLATE_RISK\` (\`composite >= 0.72\`):** Stop scaling immediately. Merge the cluster into one authoritative category/hub page with distinct primary evidence.
-- **\`WARN_SIMILAR_PAGES\` (\`0.55–0.71\`):** Rewrite H2 outlines and inject unique vertical-specific proof before publishing more pages.
+- **\`WARN_SIMILAR_PAGES\` (\`0.55 <= composite < 0.72\`):** Rewrite H2 outlines and inject unique vertical-specific proof before publishing more pages.
 
 ### Station 4c — Human Sampling & 60-Day Cooldown
 - Read **1 in every 5 drafts** end-to-end as a human editor. If you wouldn't bookmark it yourself, fix the prompt before running the next batch.
-- Once published, register key test URLs in \`manage_geo_frozen_pages\` (or \`frozen-pages.ts\`) and enforce a **60-day edit cooldown** so Google and AI retrieval pipelines can settle and measure true lift.
+- Once published, register key test URLs in \`manage_geo_frozen_pages\` (or your own frozen-pages list) and enforce a **60-day edit cooldown** so Google and AI retrieval pipelines can settle and measure true lift.
 
 ---
 
