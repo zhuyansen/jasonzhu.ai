@@ -3,7 +3,8 @@ import { getAllPosts } from "@/lib/mdx";
 import BlogCard from "@/components/BlogCard";
 import SubscribeForm from "@/components/SubscribeForm";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
-import { heardFromProps } from "@/lib/frozen-pages";
+import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
+import { GEO_SKILLS } from "@/lib/geo-skills";
 
 function IconBox({ children }: { children: React.ReactNode }) {
   return (
@@ -23,6 +24,7 @@ export default async function HomePage({
 }) {
   const { lang: rawLang } = await params;
   const lang = (rawLang === "en" ? "en" : "zh") as Locale;
+  const frozen = isFrozenPath(`/${lang}`);
   const dict = await getDictionary(lang);
   // Pinned posts shown first, then fill remaining slots with latest posts
   const pinnedSlugs = [
@@ -40,7 +42,7 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero — restrained craft: 1 primary CTA card + 2 quiet free resource links */}
+      {/* Hero — restrained craft: 1 primary CTA card + quiet free resource links */}
       <section className="border-b border-gray-100 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
@@ -52,23 +54,43 @@ export default async function HomePage({
               <p className="mt-3 text-gray-600 text-base leading-relaxed">
                 {dict.home.siteDesc}
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-gray-600">
-                <Link href={`/${lang}/go-global`} className="hover:text-[var(--primary)] transition-colors">
-                  {lang === "zh" ? "出海专题路线图 →" : "Go Global Roadmap →"}
-                </Link>
-                <Link href={`/${lang}/research`} className="hover:text-[var(--primary)] transition-colors">
-                  {lang === "zh" ? "论文与开源研究 →" : "Research & Datasets →"}
-                </Link>
-                <Link href={`/${lang}/geo`} className="hover:text-[var(--primary)] transition-colors">
-                  {lang === "zh" ? "Jason Zhu GEO 月榜 →" : "Jason Zhu GEO Hub →"}
-                </Link>
-                <Link href={`/${lang}/go-global/ai-readiness`} className="hover:text-[var(--primary)] transition-colors">
-                  {lang === "zh" ? "AI 网站诊断 →" : "AI Readiness Audit →"}
-                </Link>
-              </div>
+              {frozen ? (
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-gray-600">
+                  <Link href={`/${lang}/go-global`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "出海专题路线图 →" : "Go Global Roadmap →"}
+                  </Link>
+                  <Link href={`/${lang}/research`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "论文与开源研究 →" : "Research & Datasets →"}
+                  </Link>
+                  <Link href={`/${lang}/geo`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "Jason Zhu GEO 月榜 →" : "Jason Zhu GEO Hub →"}
+                  </Link>
+                  <Link href={`/${lang}/go-global/ai-readiness`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "AI 网站诊断 →" : "AI Readiness Audit →"}
+                  </Link>
+                </div>
+              ) : (
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-gray-600">
+                  <Link href={`/${lang}/go-global`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "出海专题路线图 →" : "Go Global Roadmap →"}
+                  </Link>
+                  <Link href={`/${lang}/research`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "论文与开源研究 →" : "Research & Datasets →"}
+                  </Link>
+                  <Link href={`/${lang}/geo`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "Jason Zhu GEO 月榜 →" : "Jason Zhu GEO Hub →"}
+                  </Link>
+                  <Link href={`/${lang}/skills`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? `开源 GEO Skills (${GEO_SKILLS.length}) →` : `Open-Source GEO Skills (${GEO_SKILLS.length}) →`}
+                  </Link>
+                  <Link href={`/${lang}/go-global/ai-readiness`} className="hover:text-[var(--primary)] transition-colors">
+                    {lang === "zh" ? "AI 网站诊断 →" : "AI Readiness Audit →"}
+                  </Link>
+                </div>
+              )}
             </div>
 
-            {/* Right: 1 primary CTA card + 2 quiet text rows */}
+            {/* Right: 1 primary CTA card + quiet text rows */}
             <div className="w-full md:w-[360px] shrink-0">
               <Link
                 href={`/${lang}/club`}
@@ -91,30 +113,68 @@ export default async function HomePage({
                 </div>
               </Link>
 
-              <div className="mt-3 pt-3 border-t border-gray-100 space-y-2">
-                <Link
-                  href={`/${lang}/handbook`}
-                  className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
-                    {lang === "zh"
-                      ? "免费领 · AIP 出海自媒体实战手册（14 天 X 增长闭环）"
-                      : `${dict.home.handbookTitle} · ${dict.home.getHandbook}`}
-                  </span>
-                  <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
-                </Link>
-                <Link
-                  href={`/${lang}/ai-learning-guide`}
-                  className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
-                    {lang === "zh"
-                      ? "免费领 · 10 大平台 AI 免费学习全景图"
-                      : "Free AI Learning Map · 10 Platforms"}
-                  </span>
-                  <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
-                </Link>
-              </div>
+              {frozen ? (
+                <div className="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                  <Link
+                    href={`/${lang}/handbook`}
+                    className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
+                      {lang === "zh"
+                        ? "免费领 · AIP 出海自媒体实战手册（14 天 X 增长闭环）"
+                        : `${dict.home.handbookTitle} · ${dict.home.getHandbook}`}
+                    </span>
+                    <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                  </Link>
+                  <Link
+                    href={`/${lang}/ai-learning-guide`}
+                    className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
+                      {lang === "zh"
+                        ? "免费领 · 10 大平台 AI 免费学习全景图"
+                        : "Free AI Learning Map · 10 Platforms"}
+                    </span>
+                    <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                  </Link>
+                </div>
+              ) : (
+                <div className="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                  <Link
+                    href={`/${lang}/handbook`}
+                    className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
+                      {lang === "zh"
+                        ? "免费领 · AIP 出海自媒体实战手册（14 天 X 增长闭环）"
+                        : `${dict.home.handbookTitle} · ${dict.home.getHandbook}`}
+                    </span>
+                    <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                  </Link>
+                  <Link
+                    href={`/${lang}/ai-learning-guide`}
+                    className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
+                      {lang === "zh"
+                        ? "免费领 · 10 大平台 AI 免费学习全景图"
+                        : "Free AI Learning Map · 10 Platforms"}
+                    </span>
+                    <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                  </Link>
+                  <Link
+                    href={`/${lang}/skills`}
+                    className="group flex items-center justify-between gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-xs text-gray-600 group-hover:text-gray-900 truncate">
+                      {lang === "zh"
+                        ? `免费开源 · ${GEO_SKILLS.length} 套 GEO / SEO Agent Skills（SKILL.md）`
+                        : `Open-Source · ${GEO_SKILLS.length} GEO & SEO Agent Skills (SKILL.md)`}
+                    </span>
+                    <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -182,6 +242,10 @@ export default async function HomePage({
               <Link href="/zh/geo/payments-mor" className="text-[var(--primary)] hover:underline">
                 月度 4 引擎 AI 推荐榜
               </Link>
+              、
+              <Link href="/zh/skills" className="text-[var(--primary)] hover:underline">
+                开源 GEO / SEO Skills（{GEO_SKILLS.length} 套 SKILL.md）
+              </Link>
               与{" "}
               <Link href="/zh/research" className="text-[var(--primary)] hover:underline">
                 实证工作论文与开源数据集
@@ -200,6 +264,10 @@ export default async function HomePage({
               ；看原始数据和论文直接进{" "}
               <Link href="/zh/research" className="text-[var(--primary)] hover:underline">
                 开源研究页
+              </Link>
+              ；想把 GEO / SEO 规范直接装进 Claude Code 或 Cursor，直接进{" "}
+              <Link href="/zh/skills" className="text-[var(--primary)] hover:underline">
+                开源 GEO Skills 技能库
               </Link>
               ；想测网站在 ChatGPT / Perplexity / Google AI 里的可见度，直接进{" "}
               <Link href="/zh/geo" className="text-[var(--primary)] hover:underline">
@@ -253,112 +321,244 @@ export default async function HomePage({
       {/* Projects & Core Hubs */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <h2 className="text-xl font-bold text-gray-900 mb-6">{dict.home.myProjects}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* 出海专题首页与开源研究页：站内两大旗舰内容枢纽，首页下方并排直达 */}
-          <Link
-            href={`/${lang}/go-global`}
-            className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
-          >
-            <IconBox>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.5 4-5.5 4-9s-1.5-6.5-4-9m0 18c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9M3.5 9h17M3.5 15h17" />
-              </svg>
-            </IconBox>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
-                {dict.home.goGlobalTitle}
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5 truncate">
-                {dict.home.goGlobalDesc}
-              </p>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">→</span>
-          </Link>
-          <Link
-            href={`/${lang}/research`}
-            className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
-          >
-            <IconBox>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6M7 4h7l5 5v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1z" />
-              </svg>
-            </IconBox>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
-                {dict.home.researchTitle}
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5 truncate">
-                {dict.home.researchDesc}
-              </p>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">→</span>
-          </Link>
-          <Link
-            href={`/${lang}/geo`}
-            className="group md:col-span-2 flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
-          >
-            <IconBox>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 19h16M7 15v-4m5 4V7m5 8v-6" />
-              </svg>
-            </IconBox>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
-                {lang === "zh"
-                  ? "Jason Zhu GEO · 月度 AI 推荐榜与 Top 100 AI 可读性实测"
-                  : "Jason Zhu GEO · Monthly AI Answer Indices & Top 100 AI Readiness"}
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5 truncate">
-                {lang === "zh"
-                  ? "四大 AI 引擎收款/MoR 推荐月榜（151 份实测）、中国出海 AI 工具月榜与 Top 100 AI SaaS 可读性实测，全量公开 CSV。"
-                  : "4-engine AI SaaS Payments & MoR Answer Index (151 live answers), China-Originated AI Tools Index, and Top 100 AI Readiness audit — open CC BY 4.0 CSVs."}
-              </p>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">→</span>
-          </Link>
-          <a
-            href="https://agentskillshub.top"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
-          >
-            <IconBox>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
-              </svg>
-            </IconBox>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
-                Agent Skills Hub
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5 truncate">
-                {dict.home.agentSkillsDesc}
-              </p>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">→</span>
-          </a>
-          <a
-            href="https://gosaillab.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
-          >
-            <IconBox>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
-              </svg>
-            </IconBox>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
-                GoSail Lab
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5 truncate">
-                {dict.home.goSailDesc}
-              </p>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">→</span>
-          </a>
-        </div>
+        {frozen ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* 出海专题首页与开源研究页：站内两大旗舰内容枢纽，首页下方并排直达 */}
+            <Link
+              href={`/${lang}/go-global`}
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.5 4-5.5 4-9s-1.5-6.5-4-9m0 18c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9M3.5 9h17M3.5 15h17" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {dict.home.goGlobalTitle}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.goGlobalDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <Link
+              href={`/${lang}/research`}
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6M7 4h7l5 5v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1z" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {dict.home.researchTitle}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.researchDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <Link
+              href={`/${lang}/geo`}
+              className="group md:col-span-2 flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 19h16M7 15v-4m5 4V7m5 8v-6" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh"
+                    ? "Jason Zhu GEO · 月度 AI 推荐榜与 Top 100 AI 可读性实测"
+                    : "Jason Zhu GEO · Monthly AI Answer Indices & Top 100 AI Readiness"}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {lang === "zh"
+                    ? "四大 AI 引擎收款/MoR 推荐月榜（151 份实测）、中国出海 AI 工具月榜与 Top 100 AI SaaS 可读性实测，全量公开 CSV。"
+                    : "4-engine AI SaaS Payments & MoR Answer Index (151 live answers), China-Originated AI Tools Index, and Top 100 AI Readiness audit — open CC BY 4.0 CSVs."}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <a
+              href="https://agentskillshub.top"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  Agent Skills Hub
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.agentSkillsDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </a>
+            <a
+              href="https://gosaillab.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  GoSail Lab
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.goSailDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </a>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* 出海专题首页与开源研究页：站内两大旗舰内容枢纽，首页下方并排直达 */}
+            <Link
+              href={`/${lang}/go-global`}
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.5 4-5.5 4-9s-1.5-6.5-4-9m0 18c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9M3.5 9h17M3.5 15h17" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {dict.home.goGlobalTitle}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.goGlobalDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <Link
+              href={`/${lang}/research`}
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6M7 4h7l5 5v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1z" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {dict.home.researchTitle}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.researchDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <Link
+              href={`/${lang}/geo`}
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 19h16M7 15v-4m5 4V7m5 8v-6" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh"
+                    ? "Jason Zhu GEO · 月度 AI 推荐榜与 Top 100 实测"
+                    : "Jason Zhu GEO · Monthly AI Answer Indices"}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {lang === "zh"
+                    ? "四大 AI 引擎收款/MoR 推荐月榜、中国出海 AI 工具月榜与 Top 100 AI 可读性，全量公开 CSV。"
+                    : "4-engine AI Payments & MoR Answer Index, China AI Tools Index & Top 100 AI Readiness CSVs."}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <Link
+              href={`/${lang}/skills`}
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  {lang === "zh"
+                    ? `开源 GEO / SEO Skills（${GEO_SKILLS.length} 套 SKILL.md）`
+                    : `Open-Source GEO & SEO Skills (${GEO_SKILLS.length} SKILL.md)`}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {lang === "zh"
+                    ? "MIT 开源，一行命令装进 Claude Code / Cursor：实体诊断、llms.txt、AI 爬虫与 Schema 实战规范。"
+                    : "MIT open-source SKILL.md playbooks for Claude Code & Cursor: entity audits, llms.txt, AI crawlers & Schema."}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </Link>
+            <a
+              href="https://agentskillshub.top"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  Agent Skills Hub
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.agentSkillsDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </a>
+            <a
+              href="https://gosaillab.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200/70 p-5 hover:border-gray-300 transition-colors"
+            >
+              <IconBox>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+                </svg>
+              </IconBox>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                  GoSail Lab
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 truncate">
+                  {dict.home.goSailDesc}
+                </p>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">→</span>
+            </a>
+          </div>
+        )}
       </section>
 
       {/* Services — compact */}
