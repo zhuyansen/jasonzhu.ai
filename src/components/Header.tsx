@@ -6,6 +6,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { Dictionary, Locale } from "@/lib/dictionaries";
 import AccountMenu from "@/components/AccountMenu";
+import { isFrozenPath } from "@/lib/frozen-pages";
 
 interface HeaderProps {
   lang: Locale;
@@ -15,18 +16,35 @@ interface HeaderProps {
 export default function Header({ lang, dict }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const frozen = isFrozenPath(pathname);
 
-  const navItems: { href: string; label: string; match?: string }[] = [
-    { href: `/${lang}/blog`, label: dict.nav.blog },
-    { href: `/${lang}/news`, label: dict.nav.news },
-    { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
-    { href: `/${lang}/research`, label: dict.nav.research },
-    { href: `/${lang}/tools`, label: dict.nav.tools },
-    { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
-    { href: `/${lang}/services`, label: dict.nav.services },
-    { href: `/${lang}/club`, label: "GoSail Club" },
-    { href: `/${lang}/about`, label: dict.nav.about },
-  ];
+  const navItems: { href: string; label: string; match?: string; matchAlso?: string[] }[] = frozen
+    ? [
+        { href: `/${lang}/blog`, label: dict.nav.blog },
+        { href: `/${lang}/news`, label: dict.nav.news },
+        { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
+        { href: `/${lang}/research`, label: dict.nav.research },
+        { href: `/${lang}/tools`, label: dict.nav.tools },
+        { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
+        { href: `/${lang}/services`, label: dict.nav.services },
+        { href: `/${lang}/club`, label: "GoSail Club" },
+        { href: `/${lang}/about`, label: dict.nav.about },
+      ]
+    : [
+        { href: `/${lang}/blog`, label: dict.nav.blog },
+        { href: `/${lang}/news`, label: dict.nav.news },
+        { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
+        { href: `/${lang}/research`, label: lang === "zh" ? "GEO研究" : "GEO Research" },
+        { href: `/${lang}/skills`, label: "GEO Skills" },
+        { href: `/${lang}/tools`, label: dict.nav.tools },
+        { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
+        { href: `/${lang}/club`, label: "GoSail Club" },
+        { href: `/${lang}/about`, label: dict.nav.about, matchAlso: [`/${lang}/services`] },
+      ];
+
+  const isNavActive = (item: { href: string; match?: string; matchAlso?: string[] }) =>
+    pathname.startsWith(item.match ?? item.href) ||
+    Boolean(item.matchAlso?.some((p) => pathname.startsWith(p)));
 
   // Build the alternate language URL
   const otherLang = lang === "zh" ? "en" : "zh";
@@ -61,7 +79,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={`px-2.5 xl:px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors relative ${
-                  pathname.startsWith(item.match ?? item.href)
+                  isNavActive(item)
                     ? "text-[var(--primary)] bg-blue-50"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                 }`}
@@ -116,7 +134,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className={`block px-3 py-2 rounded-lg text-sm font-medium ${
-                  pathname.startsWith(item.match ?? item.href)
+                  isNavActive(item)
                     ? "text-[var(--primary)] bg-blue-50"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                 }`}

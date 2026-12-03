@@ -4,11 +4,13 @@ import { useState } from "react";
 
 interface Props {
   command: string;
-  rawUrl: string;
+  rawUrl?: string;
+  githubUrl?: string;
+  label?: string;
   isZh: boolean;
 }
 
-export default function CopyInstallBar({ command, rawUrl, isZh }: Props) {
+export default function CopyInstallBar({ command, rawUrl, githubUrl, label, isZh }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -16,26 +18,53 @@ export default function CopyInstallBar({ command, rawUrl, isZh }: Props) {
       await navigator.clipboard.writeText(command);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      return;
     } catch {
-      // Fallback ignored in restricted contexts
+      // Fallback for restricted clipboard contexts
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = command;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore if copy is completely blocked
     }
   }
 
   return (
     <div className="rounded-xl border border-gray-200 bg-gray-950 text-gray-100 p-4">
-      <div className="flex items-center justify-between gap-2 mb-2">
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
         <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
-          {isZh ? "一键安装到 .claude/skills" : "Install into .claude/skills (1 command)"}
+          {label ?? (isZh ? "一键安装到 .claude/skills" : "Install into .claude/skills (1 command)")}
         </span>
         <div className="flex items-center gap-2">
-          <a
-            href={rawUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-md border border-gray-700 bg-gray-900 px-2.5 py-1 text-xs font-medium text-gray-200 hover:border-emerald-500 hover:text-white transition-colors"
-          >
-            {isZh ? "查看 Raw skill.md ↗" : "Raw skill.md ↗"}
-          </a>
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-gray-700 bg-gray-900 px-2.5 py-1 text-xs font-medium text-gray-200 hover:border-emerald-500 hover:text-white transition-colors"
+            >
+              GitHub ↗
+            </a>
+          )}
+          {rawUrl && (
+            <a
+              href={rawUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-gray-700 bg-gray-900 px-2.5 py-1 text-xs font-medium text-gray-200 hover:border-emerald-500 hover:text-white transition-colors"
+            >
+              {isZh ? "Raw skill.md ↗" : "Raw skill.md ↗"}
+            </a>
+          )}
           <button
             type="button"
             onClick={handleCopy}

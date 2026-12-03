@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
-import { GEO_SKILLS, getGeoSkill } from "@/lib/geo-skills";
+import {
+  GEO_SKILLS,
+  GEO_SKILLS_GITHUB_REPO,
+  GEO_SKILLS_GITHUB_URL,
+  getGeoSkill,
+  getGeoSkillGithubUrl,
+} from "@/lib/geo-skills";
 import CopyInstallBar from "./CopyInstallBar";
 
 export async function generateStaticParams() {
@@ -59,7 +65,9 @@ export default async function GeoSkillDetailPage({
   const isZh = lang === "zh";
   const pageUrl = `${SITE_URL}/${lang}/skills/${skill.slug}`;
   const rawFullUrl = `${SITE_URL}${skill.rawPath}`;
-  const installCmd = `mkdir -p .claude/skills/${skill.slug} && curl -fsSL ${rawFullUrl} -o .claude/skills/${skill.slug}/SKILL.md`;
+  const githubFileUrl = getGeoSkillGithubUrl(skill.slug);
+  const npxInstallCmd = `npx skills add ${GEO_SKILLS_GITHUB_REPO} --skill ${skill.slug}`;
+  const curlInstallCmd = `mkdir -p .claude/skills/${skill.slug} && curl -fsSL ${rawFullUrl} -o .claude/skills/${skill.slug}/SKILL.md`;
   const otherSkills = GEO_SKILLS.filter((s) => s.slug !== skill.slug).slice(0, 6);
 
   const jsonLd = {
@@ -72,7 +80,8 @@ export default async function GeoSkillDetailPage({
         alternateName: skill.name,
         description: skill.summary[lang],
         url: pageUrl,
-        codeRepository: rawFullUrl,
+        codeRepository: GEO_SKILLS_GITHUB_URL,
+        sameAs: [githubFileUrl, rawFullUrl],
         version: skill.version,
         dateModified: skill.updated,
         programmingLanguage: "Markdown",
@@ -120,14 +129,24 @@ export default async function GeoSkillDetailPage({
           <li aria-hidden="true">/</li>
           <li className="text-gray-700 font-mono font-medium">{skill.slug}</li>
         </ol>
-        <a
-          href={skill.rawPath}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-mono font-medium text-gray-700 hover:border-gray-300"
-        >
-          {skill.rawPath} ↗
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href={githubFileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-mono font-medium text-gray-700 hover:border-gray-300"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={skill.rawPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-mono font-medium text-gray-700 hover:border-gray-300"
+          >
+            {skill.rawPath} ↗
+          </a>
+        </div>
       </nav>
 
       {/* Header */}
@@ -163,8 +182,19 @@ export default async function GeoSkillDetailPage({
       </header>
 
       {/* One-command install bar */}
-      <section className="mb-8">
-        <CopyInstallBar command={installCmd} rawUrl={skill.rawPath} isZh={isZh} />
+      <section className="mb-8 space-y-3">
+        <CopyInstallBar
+          command={npxInstallCmd}
+          githubUrl={githubFileUrl}
+          rawUrl={skill.rawPath}
+          label={isZh ? "一键安装（skills CLI · 推荐）" : "One-command install (skills CLI · recommended)"}
+          isZh={isZh}
+        />
+        <CopyInstallBar
+          command={curlInstallCmd}
+          label={isZh ? "或直接 curl 到 .claude/skills" : "Or curl directly into .claude/skills"}
+          isZh={isZh}
+        />
       </section>
 
       {/* Full SKILL.md Viewer */}

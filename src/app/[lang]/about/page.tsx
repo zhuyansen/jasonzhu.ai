@@ -1,5 +1,6 @@
 import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
+import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
 import { ORCID_ID, ORCID_URL, PERSON_ID, SITE_URL } from "@/lib/profiles";
@@ -154,48 +155,154 @@ export default async function AboutPage({
         </p>
       </div>
 
-      {/* What I Do */}
-      <section className="mb-12">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.whatIDo}</h2>
-        <div className="space-y-4">
-          <div className="flex gap-3">
-            <span className="text-xl">✍️</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.contentCreation}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.contentCreationDesc}
-              </p>
+      {/* What I Do (+ Services & Collaboration on non-frozen About pages) */}
+      {aboutFrozen ? (
+        <section className="mb-12">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.whatIDo}</h2>
+          <div className="space-y-4">
+            <div className="flex gap-3">
+              <span className="text-xl">✍️</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.contentCreation}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.contentCreationDesc}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-xl">🎓</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.training}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.trainingDesc}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-xl">📡</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.mcn}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.mcnDesc}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-xl">🛠️</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.dev}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.devDesc}
+                </p>
+              </div>
             </div>
           </div>
-          <div className="flex gap-3">
-            <span className="text-xl">🎓</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.training}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.trainingDesc}
-              </p>
+        </section>
+      ) : (
+        <>
+          <section className="mb-12">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.whatIDo}</h2>
+            <div className="space-y-4">
+              <div className="flex gap-3">
+                <span className="text-xl">✍️</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.contentCreation}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.contentCreationDesc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-xl">🎓</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.training}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.trainingDesc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-xl">📡</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.mcn}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.mcnDesc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-xl">🛠️</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.dev}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.devDesc}
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-xl">📡</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.mcn}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.mcnDesc}
-              </p>
+          </section>
+
+          {/* Services — moved from top nav into About */}
+          <section id="services" className="mb-12">
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <h2 className="text-xl font-bold text-gray-900">{dict.services.title}</h2>
+              <Link
+                href={`/${lang}/services`}
+                className="text-sm font-medium text-[var(--primary)] hover:underline shrink-0"
+              >
+                {lang === "zh" ? "查看完整服务详情 →" : "Full services page →"}
+              </Link>
             </div>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-xl">🛠️</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.dev}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.devDesc}
-              </p>
+            <p className="text-sm text-gray-500 mb-5">{dict.services.desc}</p>
+            <div className="space-y-3">
+              {dict.services.items.map((service) => (
+                <Link
+                  key={service.title}
+                  href={`/${lang}/services`}
+                  className="group block p-5 rounded-xl border border-gray-100 bg-white hover:border-gray-200 hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl shrink-0">{service.icon}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-base font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                          {service.title}
+                        </h3>
+                        <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                      </div>
+                      <p className="text-sm text-gray-500 mt-1 leading-relaxed">
+                        {service.description}
+                      </p>
+                      <p className="text-xs font-medium text-[var(--primary)] mt-2">
+                        {service.highlight}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
             </div>
-          </div>
-        </div>
-      </section>
+            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-gray-600">
+              <span>
+                {lang === "zh"
+                  ? "企业培训 / GEO 咨询 / KOL 合作，工作日通常当天回复："
+                  : "Training, GEO consulting, or partnerships:"}
+              </span>
+              <Link
+                href={`/${lang}/services`}
+                className="font-semibold text-[var(--primary)] hover:underline"
+              >
+                {lang === "zh" ? "服务详情与联系方式 →" : "Services & Contact →"}
+              </Link>
+              <Link
+                href={`/${lang}/contact`}
+                className="font-semibold text-gray-700 hover:text-gray-900 hover:underline"
+              >
+                {lang === "zh" ? "直接联系" : "Contact"}
+              </Link>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Projects */}
       <section className="mb-12">

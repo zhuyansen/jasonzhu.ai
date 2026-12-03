@@ -1,3 +1,10 @@
+export const GEO_SKILLS_GITHUB_REPO = "zhuyansen/geo-seo-skills";
+export const GEO_SKILLS_GITHUB_URL = `https://github.com/${GEO_SKILLS_GITHUB_REPO}`;
+
+export function getGeoSkillGithubUrl(slug: string): string {
+  return `${GEO_SKILLS_GITHUB_URL}/blob/main/skills/${slug}/SKILL.md`;
+}
+
 export interface GeoSkill {
   slug: string;
   name: string;
