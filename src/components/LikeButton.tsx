@@ -1,14 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const subscribeNoop = () => () => {};
+const getServerLiked = () => false;
+
+function readStoredLiked(slug: string): boolean {
+  try {
+    return localStorage.getItem(`liked_${slug}`) === "true";
+  } catch {
+    return false;
+  }
+}
 
 export default function LikeButton({ slug }: { slug: string }) {
   const [count, setCount] = useState<number>(0);
-  const [liked, setLiked] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem(`liked_${slug}`) === "true";
-  });
+  const storedLiked = useSyncExternalStore(subscribeNoop, () => readStoredLiked(slug), getServerLiked);
+  const [clickedLiked, setClickedLiked] = useState(false);
   const [animating, setAnimating] = useState(false);
+  const liked = storedLiked || clickedLiked;
 
   useEffect(() => {
     // Fetch current count
@@ -28,8 +38,12 @@ export default function LikeButton({ slug }: { slug: string }) {
       const res = await fetch(`/api/likes/${slug}`, { method: "POST" });
       const data = await res.json();
       setCount(data.count ?? count + 1);
-      setLiked(true);
-      localStorage.setItem(`liked_${slug}`, "true");
+      setClickedLiked(true);
+      try {
+        localStorage.setItem(`liked_${slug}`, "true");
+      } catch {
+        // ignore storage restrictions
+      }
     } catch {
       // ignore
     }
