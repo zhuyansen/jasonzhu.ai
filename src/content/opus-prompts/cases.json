@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-02T22:42:55.257Z",
- "statsCheckedAt": "2026-12-02T22:42:55.257Z",
+ "updatedAt": "2026-12-04T01:17:19.894Z",
+ "statsCheckedAt": "2026-12-04T01:17:19.894Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -7568,6 +7568,56 @@
    "evidence": {
     "via": "search",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128031229119443229",
+   "url": "https://x.com/konstantinsaifo/status/2128031229119443229",
+   "author": {
+    "handle": "konstantinsaifo",
+    "name": "Konstantin Saifoulline"
+   },
+   "postedAt": "2026-12-02T07:39:16.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "曼哈顿真实比例超级工厂3D场景",
+    "en": "True-scale Terafab 3D placement on Manhattan"
+   },
+   "summary": {
+    "zh": "基于 Claude Opus 5.5 开发的 Three.js 网页应用，支持将按真实比例建模的 Terafab 建筑拖放到任意城市地图中查看。",
+    "en": "An interactive Three.js web app built with Claude Opus 5.5 that lets users place and inspect a true-scale model of the Terafab building on any city."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 388902,
+    "likes": 1982,
+    "replies": 66,
+    "reposts": 184,
+    "bookmarks": 481,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128030799526031360/img/DMiBUSaBeGX385FC.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128030799526031360/vid/avc1/1280x720/iCh0_yOKkb8iE1_N.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 36
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -24485,6 +24535,62 @@
     "width": 1280,
     "height": 720,
     "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128262127496659153",
+   "url": "https://x.com/jsnnsa/status/2128262127496659153",
+   "author": {
+    "handle": "jsnnsa",
+    "name": "jacob"
+   },
+   "postedAt": "2026-12-02T22:56:47.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "spawn7产品15分钟发布会视频",
+    "en": "15-minute spawn7 product launch event"
+   },
+   "summary": {
+    "zh": "由运行 Opus 5.5 的 Savi 在 spawn7 内耗时 3 天、协同超过 1 万个 AI 智能体设计并录制的 15 分钟发布会视频。",
+    "en": "A 15-minute launch event video designed, built, and recorded inside spawn7 by Savi (running Opus 5.5) coordinating over 10,000 AI agents across 3 days."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/jsnnsa/status/2128262127496659153",
+    "text": "make a video showing off spawn7"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Savi",
+    "spawn7"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 126090,
+    "likes": 682,
+    "replies": 81,
+    "reposts": 80,
+    "bookmarks": 194,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128260354396622848/img/UeT9ngTWYGw5sDQd.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128260354396622848/vid/avc1/1280x720/ZnlgR3d8LiwyYycJ.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 883
    },
    "evidence": {
     "via": "daily",
@@ -57191,6 +57297,54 @@
    }
   },
   {
+   "id": "2128121009949556948",
+   "url": "https://x.com/davydavincii/status/2128121009949556948",
+   "author": {
+    "handle": "davydavincii",
+    "name": "Davy ⚡️"
+   },
+   "postedAt": "2026-12-02T13:36:02.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "单提示词自动视频剪辑",
+    "en": "Single-prompt automated video edit"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 通过单条提示词完成剪辑的视频作品。",
+    "en": "A video edited by Claude Opus 5.5 from a single prompt."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 49561,
+    "likes": 1078,
+    "replies": 33,
+    "reposts": 45,
+    "bookmarks": 727,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2077106658300321792/img/rlJdqaTfJMt3aSOh.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2077106658300321792/vid/avc1/1280x720/Djz9SDvqIVhWtigH.mp4?tag=28",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 69
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2117222592536789149",
    "url": "https://x.com/noclipepe/status/2117222592536789149",
    "author": {
@@ -64001,6 +64155,56 @@
     "poster": "https://pbs.twimg.com/amplify_video_thumb/2104093548429852672/img/sY-ZhYdEUTVx2uWC.jpg",
     "mp4": "https://video.twimg.com/amplify_video/2104093548429852672/vid/avc1/1280x720/tCjLVwF91MD3Y-xT.mp4?tag=29",
     "width": 1280,
+    "height": 720,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128142948978356423",
+   "url": "https://x.com/PSDWizzard/status/2128142948978356423",
+   "author": {
+    "handle": "PSDWizzard",
+    "name": "Rabbit"
+   },
+   "postedAt": "2026-12-02T15:03:12.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "赛博朋克摩托游戏资产双版本对比",
+    "en": "Cyberpunk game bike asset comparison"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 和 Gemini Neon 制作的末世赛博朋克摩托资产对比，采用了并行子智能体与评审智能体流程。",
+    "en": "A comparison of post-apocalyptic cyberpunk bike game assets made with Claude Opus 5.5 and Gemini Neon using parallel subagents and a reviewer agent."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43152,
+    "likes": 1306,
+    "replies": 11,
+    "reposts": 11,
+    "bookmarks": 157,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128142696778764288/img/UvdeyvTB5TI9th-e.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128142696778764288/vid/avc1/1440x720/33UyLdzCUvw9lWx2.mp4?tag=29",
+    "width": 1440,
     "height": 720,
     "durationSec": 30
    },
@@ -81330,6 +81534,61 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127963830340698481",
+   "url": "https://x.com/evanpark99/status/2127963830340698481",
+   "author": {
+    "handle": "evanpark99",
+    "name": "Evan James Park"
+   },
+   "postedAt": "2026-12-02T03:11:27.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "单文件塔防游戏模型对比",
+    "en": "Tower defense HTML game comparison"
+   },
+   "summary": {
+    "zh": "使用同一条提示词分别通过 Claude Opus 5.5 和 Amazon Ergo 生成的单文件 HTML 塔防游戏，用于对比耗时、成本与效果。",
+    "en": "A single-file HTML tower defense game generated with Claude Opus 5.5 and Amazon Ergo from the same prompt to compare speed, cost, and output."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/evanpark99/status/2128114577875361987",
+    "text": "Build a tower defense game as a single self-contained HTML file (inline CSS and JS, no external libraries or assets).\n\nRequirements:\n\nEnemies follow a winding path from an entry point to a base.\nThree tower types with distinct behaviour (fast single-target, slow splash, slowing), placeable on any non-path tile, with a range preview before placing.\nTowers cost money, kills earn money, towers can be upgraded and sold.\n10 waves of rising difficulty, at least 3 enemy types, a boss on wave 10.\nHUD showing lives, money and wave; a start-wave button; a 2x speed toggle.\nWin and lose screens with restart.\nMake it look and feel polished: visual style is your choice, with animation and feedback for hits and kills.\n\nReturn only the complete HTML file."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Amazon Ergo"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 28846,
+    "likes": 437,
+    "replies": 20,
+    "reposts": 23,
+    "bookmarks": 84,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127960448980922368/img/2XlyxOk6wO7_IGNA.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127960448980922368/vid/avc1/1280x720/eCzynZhYVdfqjiUe.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 17
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -102773,6 +103032,54 @@
    }
   },
   {
+   "id": "2128266334236495878",
+   "url": "https://x.com/OmedVibeCodes/status/2128266334236495878",
+   "author": {
+    "handle": "OmedVibeCodes",
+    "name": "OmedTheVibeCoder"
+   },
+   "postedAt": "2026-12-02T23:13:30.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "浏览器开放世界地下城战斗游戏",
+    "en": "Browser open-world dungeon combat game"
+   },
+   "summary": {
+    "zh": "历时 3 天使用 Claude Sonnet 5.5 制作的网页游戏，包含开放世界、地下城与完整战斗系统。",
+    "en": "A browser-based game with an open world, dungeons, and full combat built over 3 days using Claude Sonnet 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 19695,
+    "likes": 310,
+    "replies": 32,
+    "reposts": 16,
+    "bookmarks": 215,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128266197397340160/img/7ZmB__DqGi7gsuxM.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128266197397340160/vid/avc1/1280x720/ND8jxp9vVm57Z8Zv.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 52
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126797559599710624",
    "url": "https://x.com/hii_studio_jp/status/2126797559599710624",
    "author": {
@@ -122363,6 +122670,54 @@
    }
   },
   {
+   "id": "2128256082925556106",
+   "url": "https://x.com/ZAKEditing/status/2128256082925556106",
+   "author": {
+    "handle": "ZAKEditing",
+    "name": "ZAK"
+   },
+   "postedAt": "2026-12-02T22:32:45.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "动效设计作品",
+    "en": "Motion design animation"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 搭配自定义 Skill 制作的动态设计作品。",
+    "en": "A motion design piece created with Claude Opus 5.5 and the creator's custom skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13823,
+    "likes": 263,
+    "replies": 13,
+    "reposts": 20,
+    "bookmarks": 202,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128225623986360320/img/jlqTMEvOrrr6zMV_.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128225623986360320/vid/avc1/720x1280/b10utmxAxlbSNkVA.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 17
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113819964536951243",
    "url": "https://x.com/viktoroddy/status/2113819964536951243",
    "author": {
@@ -130595,6 +130950,58 @@
    }
   },
   {
+   "id": "2128186995012698488",
+   "url": "https://x.com/rewind02/status/2128186995012698488",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-02T17:58:14.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "GTA 6 露西亚·玛丽亚 3D 绑定角色",
+    "en": "Rigged 3D character of GTA 6 Lucia Maria"
+   },
+   "summary": {
+    "zh": "作者通过 MCP 流程结合 Claude Opus 5.5、Higgsfield、Blender 和虚幻引擎 5 制作了《GTA 6》角色 Lucia Maria 的绑定 3D 模型。",
+    "en": "A rigged 3D character of GTA 6 Lucia Maria built via an MCP pipeline using Claude Opus 5.5, Higgsfield, Blender, and Unreal Engine 5."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Unreal Engine",
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12036,
+    "likes": 184,
+    "replies": 17,
+    "reposts": 15,
+    "bookmarks": 209,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128186930227523584/img/aEgkFd0oXzuQKn4x.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128186930227523584/vid/avc1/1280x720/TYhdAw_cF7Be3jmB.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 4
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103728863666896933",
    "url": "https://x.com/neka_nat/status/2103728863666896933",
    "author": {
@@ -131619,6 +132026,54 @@
     "width": 720,
     "height": 1268,
     "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128264611313148213",
+   "url": "https://x.com/OmedVibeCodes/status/2128264611313148213",
+   "author": {
+    "handle": "OmedVibeCodes",
+    "name": "OmedTheVibeCoder"
+   },
+   "postedAt": "2026-12-02T23:06:39.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "游戏开发原型演示",
+    "en": "Vibe-coded game development demo"
+   },
+   "summary": {
+    "zh": "作者使用 Sonnet 5.5 进行游戏开发制作的作品。",
+    "en": "A game development project created with Sonnet 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11856,
+    "likes": 179,
+    "replies": 12,
+    "reposts": 11,
+    "bookmarks": 106,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128263793717194752/img/qOGIsLnD3ofMt1rY.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128263793717194752/vid/avc1/1280x720/VyM5waAsdHMFYFni.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 41
    },
    "evidence": {
     "via": "daily",
@@ -134290,6 +134745,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128204313457561749",
+   "url": "https://x.com/0xKapri/status/2128204313457561749",
+   "author": {
+    "handle": "0xKapri",
+    "name": "Kapri"
+   },
+   "postedAt": "2026-12-02T19:07:03.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "es",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "ESP32 交互式 3D 电子实验课",
+    "en": "Interactive 3D ESP32 electronics lab"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 制作的 3D 交互式 ESP32 实验项目，支持在手机浏览器中模拟接线与控制 LED。",
+    "en": "An interactive 3D ESP32 lab built with Claude Opus 5.5 that lets users practice wiring and controlling an LED from a phone browser."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11321,
+    "likes": 283,
+    "replies": 17,
+    "reposts": 47,
+    "bookmarks": 242,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128135948995047426/img/w-l4PevT4VkG_XOV.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128135948995047426/vid/avc1/900x720/CXP-OPRdWZnRmM0Y.mp4?tag=29",
+    "width": 900,
+    "height": 720,
+    "durationSec": 89
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -142376,6 +142879,102 @@
     "width": 1280,
     "height": 720,
     "durationSec": 7
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128164792099918213",
+   "url": "https://x.com/KotechaNiki/status/2128164792099918213",
+   "author": {
+    "handle": "KotechaNiki",
+    "name": "Niki Kotecha"
+   },
+   "postedAt": "2026-12-02T16:30:00.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "倒立摆手写权重强化学习演示",
+    "en": "Hand-written CartPole RL network weights"
+   },
+   "summary": {
+    "zh": "作者让 Claude Opus 5.5 跳过训练过程，直接一次性手写神经网络权重以解决 CartPole 强化学习任务。",
+    "en": "A CartPole reinforcement learning policy whose neural network weights were written directly by Claude Opus 5.5 in one shot without training."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9444,
+    "likes": 124,
+    "replies": 9,
+    "reposts": 4,
+    "bookmarks": 57,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127893084876771328/img/zozjFTkVPQYfFoD-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127893084876771328/vid/avc1/648x584/y_2vwmmr9KHZArBg.mp4?tag=14",
+    "width": 648,
+    "height": 584,
+    "durationSec": 11
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128129598718091716",
+   "url": "https://x.com/averix_official/status/2128129598718091716",
+   "author": {
+    "handle": "averix_official",
+    "name": "Averix"
+   },
+   "postedAt": "2026-12-02T14:10:09.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "25倍慢放人类心脏跳动可视化",
+    "en": "Slow-motion beating human heart simulation"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 制作的放慢 25 倍的人类心脏跳动模拟动画。",
+    "en": "A simulation of a beating human heart slowed down 25 times, created with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9443,
+    "likes": 166,
+    "replies": 5,
+    "reposts": 21,
+    "bookmarks": 137,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128127952982249472/img/JNZhRdpNidV5QMI0.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128127952982249472/vid/avc1/720x900/ZQBFHnOWY-LhC0Rz.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -152078,6 +152677,54 @@
    }
   },
   {
+   "id": "2128153123193495954",
+   "url": "https://x.com/LexnLin/status/2128153123193495954",
+   "author": {
+    "handle": "LexnLin",
+    "name": "Leon Lin"
+   },
+   "postedAt": "2026-12-02T15:43:38.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "fr",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "圣米歇尔山场景",
+    "en": "Mont Saint-Michel scene"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的圣米歇尔山主题作品，作者在回复中附上了 GitHub 仓库链接。",
+    "en": "A Mont Saint-Michel work created with Claude Opus 5.5, with a GitHub repository linked in the reply."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7367,
+    "likes": 193,
+    "replies": 13,
+    "reposts": 8,
+    "bookmarks": 44,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128152871191330816/img/IOUU2pC30XqHyxJz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128152871191330816/vid/avc1/1280x720/fALjXK6dEXu-lwV7.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124718701035553237",
    "url": "https://x.com/euviz/status/2124718701035553237",
    "author": {
@@ -152903,6 +153550,56 @@
     "width": 1200,
     "height": 720,
     "durationSec": 27
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127960953769848955",
+   "url": "https://x.com/NVTDanh/status/2127960953769848955",
+   "author": {
+    "handle": "NVTDanh",
+    "name": "ToaiDanh"
+   },
+   "postedAt": "2026-12-02T03:00:01.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "编剧配音动画短片",
+    "en": "Scripted and narrated animated video"
+   },
+   "summary": {
+    "zh": "由 Claude Opus 5.5 生成脚本、旁白和动画，并在 CapCut 中完成动态图形与语音同步剪辑的动画作品。",
+    "en": "An animation scripted, narrated, and animated with Claude Opus 5.5, then edited for motion graphics and voice sync in CapCut."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "CapCut"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7159,
+    "likes": 164,
+    "replies": 16,
+    "reposts": 17,
+    "bookmarks": 184,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127804675865120770/img/ZXzYF8xj1RK6umH2.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2127804675865120770/vid/avc1/1280x720/WoIW8DdCr_JOHxX_.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 195
    },
    "evidence": {
     "via": "daily",
@@ -155388,6 +156085,57 @@
     "width": 960,
     "height": 720,
     "durationSec": 31
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128121535818776936",
+   "url": "https://x.com/notjazii/status/2128121535818776936",
+   "author": {
+    "handle": "notjazii",
+    "name": "J A Z I I"
+   },
+   "postedAt": "2026-12-02T13:38:07.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "温馨Blender 3D动画",
+    "en": "Cozy 3D Blender animation"
+   },
+   "summary": {
+    "zh": "一段温馨风格动画，作者先让 Claude Opus 5.5 在 Blender 中搭建场景并确认调整，再通过 Higgsfield MCP 生成最终视频。",
+    "en": "A cozy animation where Claude Opus 5.5 built the scene in Blender for user approval and then generated the video via Higgsfield MCP."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6479,
+    "likes": 101,
+    "replies": 35,
+    "reposts": 1,
+    "bookmarks": 22,
+    "checkedAt": "2026-12-04T01:17:19.894Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128119677453058048/img/kemPflt5IEz2jJjM.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128119677453058048/vid/avc1/720x810/S2HlebfCmQHFjz75.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 37
    },
    "evidence": {
     "via": "daily",
