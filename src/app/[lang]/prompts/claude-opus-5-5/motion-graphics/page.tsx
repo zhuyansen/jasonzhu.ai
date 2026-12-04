@@ -7,6 +7,7 @@ import { computeInsights } from "@/lib/opus-insights";
 import PromptLibraryClient from "../PromptLibraryClient";
 import InsightsSection from "../InsightsSection";
 import PromptsSubscribe from "../PromptsSubscribe";
+import PostCopySubscribeToast from "../PostCopySubscribeToast";
 import SubscribeForm from "@/components/SubscribeForm";
 import { heardFromProps } from "@/lib/frozen-pages";
 import { libraryByline } from "@/lib/bio";
@@ -213,6 +214,7 @@ export default async function MotionGraphicsPage({ params }: { params: Promise<{
           {isZh ? `← 看全部 ${lib.cases.length.toLocaleString("en-US")} 个作品（游戏、3D、讲解、产品广告…）` : `← All ${lib.cases.length.toLocaleString("en-US")} works (games, 3D, explainers, ads…)`}
         </Link>
       </p>
+      <PostCopySubscribeToast lang={lang} library="claude" where="motion-graphics" />
     </div>
   );
 }

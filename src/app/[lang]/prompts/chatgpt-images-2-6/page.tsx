@@ -5,6 +5,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { getImageLibrary, IMAGE_LIBRARY_PATH, coverOf, formatCount } from "@/lib/image-prompts";
 import { withSocialCards } from "@/lib/social";
 import PromptsSubscribe from "../claude-opus-5-5/PromptsSubscribe";
+import PostCopySubscribeToast from "../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import ImageLibraryClient from "./ImageLibraryClient";
 
@@ -156,7 +157,10 @@ export default async function ImagePromptsPage({ params }: { params: Promise<{ l
 
       <section className="mt-12 max-w-2xl">
         {isZh ? (
-          <SubscribeForm source="images-2-6" lang={lang} dict={dict} {...heardFromProps(`/${lang}/prompts/chatgpt-images-2-6`)} />
+          <>
+            <SubscribeForm source="images-2-6" lang={lang} dict={dict} {...heardFromProps(`/${lang}/prompts/chatgpt-images-2-6`)} />
+            <PostCopySubscribeToast lang="zh" library="images" where="images-library" />
+          </>
         ) : (
           <PromptsSubscribe lang={lang} where="bottom" library="images" {...heardFromProps(`/${lang}/prompts/chatgpt-images-2-6`)} />
         )}

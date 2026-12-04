@@ -48,7 +48,7 @@ excerpt: "国内董事注册英国 Ltd 后怎么开 Wise Business 企业账户�
 
 - **准备好英国公司注册证书**：公司英文全称、注册号和成立日期务必与 Companies House 一字不差
 - **区分注册地址与经营地址**：这是国内董事开 Wise 最容易卡住的环节——注册地址填英国代理地址没问题，但**实际经营地址必须填你能提供真实地址证明的物理地址**，不能填虚拟办公室或邮件转寄地址
-- **提前备好地址证明与补充文件**：开户过程中或收款后可能触发地址验证或额外身份核验，建议提前备好 3 个月内带姓名与一致地址的银行/信用卡对账单；若已经触发审核或被拒，直接按这篇实测排查：[英国公司 Wise 地址验证怎么过？接受的对账单清单与被拒排查指南](/zh/blog/uk-company-wise-address-verification)
+- **提前备好地址证明与补充文件**：开户过程中或收款后可能触发地址验证或额外身份核验，建议提前备好 3 个月内带姓名与一致地址的银行/信用卡对账单；若已经触发审核或被拒，直接按这篇实测排查：[英国公司 Wise 地址证明怎么过？接受的对账单清单与被拒排查指南](/zh/blog/uk-company-wise-address-verification)
 
 ---
 
@@ -64,7 +64,7 @@ Wise Business **无月费**，只需支付一笔**一次性开户费**（英国�
 
 ### Wise 开户审核时，注册地址和实际经营地址怎么填才不会被拒？
 
-注册地址（Registered Address）填写登记在 Companies House 的英国代理地址；实际经营地址（Trading Address）必须填写你真实办公的物理地址（例如国内居家办公地址），严禁拿代理地址或虚拟办公室充当经营地址。具体可接受的对账单清单与被拒排查见 [Wise 地址验证完整指南](/zh/blog/uk-company-wise-address-verification)。
+注册地址（Registered Address）填写登记在 Companies House 的英国代理地址；实际经营地址（Trading Address）必须填写你真实办公的物理地址（例如国内居家办公地址），严禁拿代理地址或虚拟办公室充当经营地址。具体可接受的对账单清单与被拒排查见 [Wise 地址证明完整指南](/zh/blog/uk-company-wise-address-verification)。
 
 ### 开通 Wise 企业账户后，怎么配合 Stripe 做海外收款？
 
@@ -77,7 +77,7 @@ Wise Business **无月费**，只需支付一笔**一次性开户费**（英国�
 独立开发者从注册到年审的完整实操路径，每篇都是第一手记录：
 
 - [2 小时注册英国公司，只需 £50](/zh/blog/uk-company-registration-2hours)
-- [Wise 地址验证：证明文件要含公司名](/zh/blog/uk-company-wise-address-verification)
+- [英国公司 Wise 地址证明：居家办公账单清单与被拒排查](/zh/blog/uk-company-wise-address-verification)
 - [数据保护费：SaaS 出海合规必缴 £52/年](/zh/blog/uk-company-data-protection-fee)
 - [£148 搞定年审：DIY vs 淘宝同口径对比](/zh/blog/uk-company-annual-review-diy-guide)
 - [年审 + 零申报：自己办省一半费用](/zh/blog/uk-company-annual-review-tax-filing)

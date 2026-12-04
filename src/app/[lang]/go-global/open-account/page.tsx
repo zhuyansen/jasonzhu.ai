@@ -460,9 +460,9 @@ export default async function OpenAccountPage({ params }: { params: Promise<{ la
             </Link>
           </p>
           <p>
-            <strong className="text-gray-900">{isZh ? "英国公司触发 Wise 地址验证？" : "Hit Wise Business address verification on a UK Ltd?"}</strong>{" "}
+            <strong className="text-gray-900">{isZh ? "英国公司触发 Wise 地址证明审核？" : "Hit Wise Business address verification on a UK Ltd?"}</strong>{" "}
             <Link href={`/${lang}/blog/uk-company-wise-address-verification`} className="text-blue-600 font-medium hover:underline">
-              {isZh ? "看英国公司 Wise 地址验证实操指南（居家办公账单清单与被拒排查）→" : "Read our UK Company Wise Address Verification Guide (WFH bills & checklist) →"}
+              {isZh ? "看英国公司 Wise 地址证明实操指南（居家办公账单清单与被拒排查）→" : "Read our UK Company Wise Address Verification Guide (WFH bills & checklist) →"}
             </Link>
           </p>
         </div>
@@ -545,7 +545,7 @@ export default async function OpenAccountPage({ params }: { params: Promise<{ la
                     {isZh ? "用英国公司上架海外版 App →" : "Publishing the overseas app from a UK company →"}
                   </Link>
                   <Link href={`/${lang}/blog/uk-company-wise-address-verification`} className="block text-sm text-blue-600 hover:underline">
-                    {isZh ? "英国公司 Wise 地址验证指南 →" : "UK Ltd Wise address verification guide →"}
+                    {isZh ? "英国公司 Wise 地址证明指南 →" : "UK Ltd Wise address verification guide →"}
                   </Link>
                 </div>
               )}

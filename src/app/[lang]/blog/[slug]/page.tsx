@@ -470,7 +470,9 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Subscribe CTA：未冻结英文博客改用英文 Top 50 提示词订阅框（替代中文手册），冻结页保持原组件不变 */}
       <div className="mt-12">
         {lang === "en" && !frozen ? (
-          <PromptsSubscribe lang="en" where={`blog-${slug}`} {...heardFromProps(`/${lang}/blog/${slug}`)} />
+          <div id="subscribe-cta" className="scroll-mt-24">
+            <PromptsSubscribe lang="en" where={`blog-${slug}`} {...heardFromProps(`/${lang}/blog/${slug}`)} />
+          </div>
         ) : (
           <SubscribeForm source={`blog-${slug}`} lang={lang} dict={dict} {...heardFromProps(`/${lang}/blog/${slug}`)} />
         )}

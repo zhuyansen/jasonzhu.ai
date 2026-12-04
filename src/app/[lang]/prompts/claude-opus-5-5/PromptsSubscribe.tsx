@@ -96,13 +96,41 @@ export default function PromptsSubscribe({
   const [heardFrom, setHeardFrom] = useState("");
   const [heardFromNote, setHeardFromNote] = useState("");
   const mountedAt = useRef(0);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const viewedRef = useRef(false);
+  const focusedRef = useRef(false);
+  const href = `/${lang}/${TOP50_PATH}`;
+  const source = SOURCE[library];
+  const t = COPY[library];
+
   useEffect(() => {
     mountedAt.current = Date.now();
   }, []);
 
-  const href = `/${lang}/${TOP50_PATH}`;
-  const source = SOURCE[library];
-  const t = COPY[library];
+  useEffect(() => {
+    // 仅在非冻结页（askHeardFrom=true）追踪 CTA 曝光，避免冻结页产生任何额外行为
+    if (!askHeardFrom || viewedRef.current || typeof IntersectionObserver === "undefined") return;
+    const node = boxRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && !viewedRef.current) {
+          viewedRef.current = true;
+          track("cta_view", { where: `${source}-${where}`, lang });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [askHeardFrom, lang, source, where]);
+
+  const handleFocus = () => {
+    if (!askHeardFrom || focusedRef.current) return;
+    focusedRef.current = true;
+    track("cta_focus", { where: `${source}-${where}`, lang });
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,6 +179,7 @@ export default function PromptsSubscribe({
         type="email"
         required
         value={email}
+        onFocus={handleFocus}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@example.com"
         aria-label="Email"
@@ -181,7 +210,7 @@ export default function PromptsSubscribe({
 
   if (compact) {
     return (
-      <div className="rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3">
+      <div ref={boxRef} className="rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-sm text-gray-700">{t.pitch}</p>
           <div className="lg:w-[26rem] lg:shrink-0">
@@ -195,7 +224,7 @@ export default function PromptsSubscribe({
   }
 
   return (
-    <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
+    <div ref={boxRef} className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
       <h2 className="text-base font-bold text-gray-900">{t.title}</h2>
       <p className="mt-1 text-sm text-gray-600 leading-relaxed">{t.body}</p>
       {form}

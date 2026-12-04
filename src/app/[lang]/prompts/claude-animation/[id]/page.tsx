@@ -9,6 +9,7 @@ import fullData from "@/generated/animation-prompts-full.json";
 import { withSocialCards, fitDescription } from "@/lib/social";
 import CopyPrompt from "../../claude-opus-5-5/CopyPrompt";
 import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
+import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
 import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
@@ -198,6 +199,7 @@ export default async function AnimationCasePage({ params }: { params: Promise<{ 
       </p>
 
       <GeoCoreLinksCard lang={lang} compact />
+      <PostCopySubscribeToast lang={lang} library="claude" where="animation-detail" />
     </div>
   );
 }
