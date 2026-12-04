@@ -44,6 +44,7 @@ export async function GET() {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=3600",
       "X-Markdown-Tokens": String(Math.max(1, Math.ceil(body.length / 4))),
+      "X-Robots-Tag": "noindex",
     },
   });
 }

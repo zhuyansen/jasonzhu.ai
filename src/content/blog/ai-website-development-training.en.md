@@ -1,6 +1,6 @@
 ---
-title: "AI Website Development Training: 0-to-100 Playbook (2026)"
-excerpt: "Enterprise AI website development training playbook: 4 build paths from 0 to 1, 1-to-100 iteration, SEO/AEO audits, CLAUDE.md red lines, and Codex review."
+title: "AI Website Dev Training: 6-Module 0-to-100 Playbook (2026)"
+excerpt: "Ship production sites with Claude Code & Cursor, not throwaway demos: 6-module training covering 4 build paths, SEO/AEO audits, CLAUDE.md rules & Codex review."
 updated: "2026-11-27"
 ---
 

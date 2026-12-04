@@ -97,10 +97,9 @@ function urlsForFile(file) {
     return [...both(PROMPT_LIBS["gemini-prompts"]), ...both("/prompts")];
   if (file.startsWith("src/app/[lang]/prompts/claude-animation/"))
     return [...both("/prompts/claude-animation"), ...both("/prompts")];
-  // 作品详情页按 public/data/<库>/<id>.json 推：生成脚本只给有提示词的作品写这个文件，正好是有详情页、进 sitemap 的那些
-  // （Claude 库没提示词的详情页 noindex，图片库没提示词的没有详情页、卡片直链 X）。文件只含提示词全文，数据核验改播放量不会动它。
+  // 2026-12-03：推文级提示词详情页已全部移出 sitemap.xml（仅保留聚合 Hub 页），新增作品 JSON 时只推对应聚合 Hub 页，避免白等 15 分钟
   const work = file.match(/^public\/data\/(opus-prompts|image-prompts|gemini-prompts)\/(\d{15,})\.json$/);
-  if (work) return both(`${PROMPT_LIBS[work[1]]}/${work[2]}`).filter((u) => !SKIPPED_PROMPT_URLS.has(u));
+  if (work) return both(PROMPT_LIBS[work[1]]);
 
   // GEO 月榜数据更新
   if (file === "src/generated/ai-visibility-leaderboard.json")
