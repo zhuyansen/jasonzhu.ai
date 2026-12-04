@@ -52,6 +52,8 @@ const STATIC_PATHS = [
   "/geo/payments-mor", // AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（20题×4引擎 + 20万真实收款链接）
   "/geo/china-ai-global", // 中国出海 AI 工具英文 AI 搜索推荐月榜
   "/geo/ai-readiness-100", // Top 100 AI SaaS & 开发工具 AI 可读性月榜（26项实测）
+  "/geo/top50-ai-ceos", // a16z Top 50 Gen AI 产品 CEO 实体健康度月榜 + 免费实体体检
+  "/geo/entity-checker", // 免费创始人与品牌 GEO 实体健康度体检工具（DeepSeek 免费版 + $1 实时 SERP/ChatGPT 高级版）
   "/skills", // 开源 GEO / SEO Agent Skills 落地页索引（il.ly/skills/<slug> 模式）
   "/contact",
   "/sitemap-html",

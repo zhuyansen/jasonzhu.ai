@@ -51,6 +51,14 @@ export const GEO_SKILLS: GeoSkill[] = [
     rawPath: "/skills/geo-entity-gap-audit/skill.md",
     relatedLinks: [
       {
+        href: { en: "/en/geo/entity-checker", zh: "/zh/geo/entity-checker" },
+        label: { en: "Run Live GEO Entity Checker (Free DeepSeek + $1 Pro)", zh: "在线免费跑 GEO 实体健康度体检（DeepSeek 免费 + $1 高级版）" },
+      },
+      {
+        href: { en: "/en/geo/top50-ai-ceos", zh: "/zh/geo/top50-ai-ceos" },
+        label: { en: "a16z Top 50 Gen AI CEOs Entity Health Index", zh: "a16z Top 50 AI 公司 CEO 实体得分榜" },
+      },
+      {
         href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
         label: { en: "Run 26-Check Live AI Readiness Scanner", zh: "跑一次 26 项实时 AI 可读性扫描" },
       },
