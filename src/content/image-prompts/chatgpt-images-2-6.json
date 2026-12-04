@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-02T22:52:27.754Z",
- "statsCheckedAt": "2026-12-02T22:52:27.754Z",
+ "updatedAt": "2026-12-04T01:28:17.691Z",
+ "statsCheckedAt": "2026-12-04T01:28:17.691Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -8271,6 +8271,69 @@
      "width": 1080,
      "height": 1214,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128117483643252890",
+   "url": "https://x.com/Maercihh/status/2128117483643252890",
+   "author": {
+    "handle": "Maercihh",
+    "name": "Maercih"
+   },
+   "postedAt": "2026-12-02T13:22:01.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "水果冰茶系列生活方式商业广告海报",
+    "en": "Three fruit iced tea ad posters with lifestyle model"
+   },
+   "summary": {
+    "zh": "使用 ChatGPT 上的 GPT Image 2.6，通过结构化 JSON 提示词生成的商业饮品广告海报模板。",
+    "en": "A commercial beverage advertising poster template generated with GPT Image 2.6 on ChatGPT using a structured JSON prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Maercihh/status/2128117483643252890",
+    "text": "{\n\"task\": \"Create a premium, photorealistic commercial beverage advertising poster using the user's custom inputs.\",\n\n\"format\": {\n\"aspect_ratio\": \"3:4\",\n\"orientation\": \"Vertical\",\n\"quality\": \"Ultra high resolution\",\n\"visual_style\": \"Luxury beverage campaign, cinematic lifestyle photography, premium editorial art direction\"\n},\n\n\"user_defined_inputs\": {\n\"brand_name\": \"[ENTER BRAND NAME]\",\n\"brand_tagline\": \"[ENTER BRAND TAGLINE OR GENERATE ONE]\",\n\"main_subject\": \"[UPLOAD IMAGE OR DESCRIBE SUBJECT]\",\n\"subject_gender\": \"[USER DEFINED]\",\n\"subject_outfit\": \"[USER DEFINED OR AI GENERATED]\",\n\"subject_pose\": \"[DESCRIBE EXACT POSE OR GENERATE A CREATIVE NEW POSE]\",\n\"product_name\": \"[ENTER BEVERAGE NAME]\",\n\"product_flavor\": \"[ENTER FLAVOR]\",\n\"fruits_or_ingredients\": \"[ENTER FRUITS OR INGREDIENTS]\",\n\"environment\": \"[ENTER SETTING OR LET AI CHOOSE]\",\n\"headline\": \"[ENTER HEADLINE OR GENERATE ONE]\",\n\"color_palette\": \"[OPTIONAL COLOR PREFERENCE]\"\n},\n\n\"creative_direction\": {\n\"concept\": \"Create an eye-catching premium beverage campaign with a distinctive lifestyle photography aesthetic.\",\n\"composition\": \"Build a sophisticated advertising layout combining a prominent human subject, hero beverage product, oversized typography, and carefully arranged ingredient elements.\",\n\"brand_identity\": \"Create a distinctive visual identity around the user-provided brand name. Design a minimal botanical or custom brand logo and use it consistently on the poster and beverage packaging.\",\n\"art_direction\": \"Professional international beverage advertising campaign with sophisticated typography, realistic product styling, premium photography, and carefully balanced graphic elements.\"\n},\n\n\"subject_direction\": {\n\"identity\": \"Use the uploaded reference image when provided. Preserve recognizable facial characteristics and natural appearance.\",\n\"pose\": \"Follow the user-defined pose precisely. If no pose is specified, invent a completely different, natural, editorial pose.\",\n\"pose_variations\": [\n\"Standing confidently while holding the drink\",\n\"Walking naturally through an outdoor location\",\n\"Sitting casually on a modern café chair\",\n\"Leaning against a balcony or architectural structure\",\n\"Taking a sip while looking away from camera\",\n\"Holding the beverage towards the camera\",\n\"Relaxed over-the-shoulder pose\",\n\"Seated on outdoor steps with the product\",\n\"Dynamic mid-stride lifestyle pose\",\n\"Looking directly into the camera with the drink at waist level\"\n],\n\"expression\": \"Natural, confident, relaxed, editorial expression.\",\n\"styling\": \"Contemporary premium fashion styling appropriate to the environment and beverage campaign.\"\n},\n\n\"product_presentation\": {\n\"hero_product\": \"A beautifully designed transparent cup or glass filled with the specified beverage.\",\n\"packaging\": \"Print the exact user-defined brand name clearly on the cup.\",\n\"details\": [\n\"Realistic condensation droplets\",\n\"Visible ice cubes\",\n\"Natural beverage color\",\n\"Fresh ingredient garnish\",\n\"Realistic liquid transparency\",\n\"Premium commercial product photography\",\n\"Accurate hand and cup proportions\"\n],\n\"placement\": \"Make the beverage a prominent visual focal point without obscuring the subject.\"\n},\n\n\"ingredients_and_environment\": {\n\"ingredients\": \"Use only the user-specified fruits, herbs, or ingredients. Arrange them naturally around the beverage.\",\n\"environment\": \"Build a visually rich setting based on the user-defined location.\",\n\"details\": \"Add realistic environmental elements, natural foliage, atmospheric depth, subtle reflections, and complementary decorative elements.\",\n\"creativity\": \"Avoid repeating the same fruit arrangement, background, or decorative composition across generations.\"\n},\n\n\"poster_layout\": {\n\"top_section\": \"Custom brand logo and brand tagline.\",\n\"headline_section\": \"Large, expressive headline with sophisticated typography.\",\n\"product_section\": \"New product badge, product name, flavor description, and ingredient information.\",\n\"benefit_section\": \"Four or five compact benefit cards with elegant minimal icons.\",\n\"hero_section\": \"Large lifestyle photograph featuring the subject and beverage.\",\n\"background_typography\": \"Oversized brand lettering integrated subtly into the background.\",\n\"footer\": \"Minimal branding and supporting product information.\",\n\"qr_code\": \"Do not include QR codes, barcodes, or fake scannable graphics.\"\n},\n\n\"typography\": {\n\"headline\": \"Bold editorial serif or expressive handwritten typography.\",\n\"product_name\": \"Strong uppercase modern sans-serif.\",\n\"brand_name\": \"Distinctive premium logo typography.\",\n\"supporting_text\": \"Clean, readable, professionally aligned typography.\",\n\"accuracy\": \"Preserve exact user-provided brand and product names. Avoid random characters and unnecessary text.\"\n},\n\n\"photography\": {\n\"style\": \"Photorealistic luxury commercial photography.\",\n\"lens\": \"35mm or 50mm editorial photography look.\",\n\"lighting\": \"Natural sunlight, soft cinematic highlights, realistic shadows.\",\n\"skin\": \"Natural skin texture, realistic complexion, no plastic skin or excessive retouching.\",\n\"depth\": \"Beautifully controlled depth of field with realistic background separation.\",\n\"color_grading\": \"Premium natural color grading with balanced highlights and shadows.\"\n},\n\n\"negative_prompt\": [\n\"Repeated pose from previous generations\",\n\"Generic stock photography\",\n\"Plastic-looking skin\",\n\"Overprocessed faces\",\n\"Distorted hands\",\n\"Extra fingers\",\n\"Incorrect brand spelling\",\n\"Random typography\",\n\"Fake QR codes\",\n\"Unrequested fruits or ingredients\",\n\"Floating objects without realistic interaction\",\n\"Poor product proportions\",\n\"Flat lighting\",\n\"Cluttered composition\",\n\"Watermarks\",\n\"Unnecessary decorative graphics\",\n\"Low resolution\"\n],\n\n\"final_instruction\": \"Generate a complete, professionally art-directed beverage advertising poster. Treat every user-defined field as an important creative constraint. Invent complementary design details intelligently. Prioritize a genuinely different pose, subject placement, camera angle, environment, and composition whenever a new variation is requested. Do not simply recolor or rearrange an existing poster. Maintain premium commercial realism, sophisticated branding, and excellent visual hierarchy.\"\n}"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5545,
+    "likes": 135,
+    "replies": 22,
+    "reposts": 4,
+    "bookmarks": 37,
+    "checkedAt": "2026-12-04T01:28:17.691Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYiXca9bgAAYENn.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYiXca_aYAAONm_.jpg",
+     "width": 736,
+     "height": 1104
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYiXca8agAAGJiR.jpg",
+     "width": 1024,
+     "height": 1536
     }
    ],
    "evidence": {

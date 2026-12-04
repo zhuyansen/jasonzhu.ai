@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-03T01:18:14.963Z",
- "statsCheckedAt": "2026-12-02T22:54:17.106Z",
+ "updatedAt": "2026-12-04T01:36:32.907Z",
+ "statsCheckedAt": "2026-12-04T01:28:57.955Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -819,6 +819,56 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128079101349224843",
+   "url": "https://x.com/ianneo_ai/status/2128079101349224843",
+   "author": {
+    "handle": "ianneo_ai",
+    "name": "Ian (伊恩)"
+   },
+   "postedAt": "2026-12-02T10:49:30.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "视觉审美设计作品展示",
+    "en": "Visual design showcase"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon Extra High 制作了视觉页面，并分享了带有微动效的后续版本。",
+    "en": "Built a visual design with Gemini 4 Neon Extra High and shared a follow-up version with micro-animations."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 219690,
+    "likes": 2371,
+    "replies": 134,
+    "reposts": 125,
+    "bookmarks": 1193,
+    "checkedAt": "2026-12-04T01:28:57.955Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYh0LO8b0AEKmHA.jpg",
+     "width": 2880,
+     "height": 2160
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -9990,6 +10040,62 @@
    }
   },
   {
+   "id": "2128232741754097700",
+   "url": "https://x.com/AiNamanari33743/status/2128232741754097700",
+   "author": {
+    "handle": "AiNamanari33743",
+    "name": "なまなり あい"
+   },
+   "postedAt": "2026-12-02T21:00:00.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "黄昏电车与广阔背景 3D 场景建模",
+    "en": "Evening train and landscape 3D scene"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 配合 Blender MCP 完成夕阳电车与大场景的 3D 建模音乐视频，此前还结合 MAGI-2 进行了动画合成测试。",
+    "en": "Modeled a sunset train and large background in Blender using Gemini 4 Neon with Blender MCP for a music video, building on an earlier animation test with MAGI-2."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Blender MCP",
+    "MAGI-2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 30646,
+    "likes": 672,
+    "replies": 7,
+    "reposts": 70,
+    "bookmarks": 302,
+    "checkedAt": "2026-12-04T01:28:57.955Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128195833183318016/vid/avc1/1280x720/n8Dbjk185NeJEKDF.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128195833183318016/img/J3zYu26kRVapMtnK.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 188
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112583451958538598",
    "url": "https://x.com/anxuanng/status/2112583451958538598",
    "author": {
@@ -13418,6 +13524,61 @@
    }
   },
   {
+   "id": "2128263478398095670",
+   "url": "https://x.com/xikhar/status/2128263478398095670",
+   "author": {
+    "handle": "xikhar",
+    "name": "Shikhar"
+   },
+   "postedAt": "2026-12-02T23:02:09.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "贝克街 221B 号纸艺风格 3D 场景",
+    "en": "221B Baker Street papercraft 3D scene"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon、Three.js 以及作者开发的 papercraft 技能制作了贝克街 221B 场景。",
+    "en": "Built a 221B Baker Street scene using Gemini 4 Neon, Three.js, and the creator's papercraft skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "papercraft"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21260,
+    "likes": 602,
+    "replies": 24,
+    "reposts": 36,
+    "bookmarks": 479,
+    "checkedAt": "2026-12-04T01:28:57.955Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128262311387467776/vid/avc1/1280x720/9KAjR8WX2S92uVZW.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128262311387467776/img/4IIm4FXb_gy0Q2Jx.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 23
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126684564907003995",
    "url": "https://x.com/bynia_m/status/2126684564907003995",
    "author": {
@@ -14479,6 +14640,58 @@
      "width": 1080,
      "height": 1350,
      "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128141346666099153",
+   "url": "https://x.com/ianneo_ai/status/2128141346666099153",
+   "author": {
+    "handle": "ianneo_ai",
+    "name": "Ian (伊恩)"
+   },
+   "postedAt": "2026-12-02T14:56:50.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "带微动效的网页界面设计",
+    "en": "Interactive UI design with micro-animations"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon Extra High 为此前生成的视觉设计添加了微动效版本。",
+    "en": "Used Gemini 4 Neon Extra High to add micro-animations to a visual design previously generated with the model."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 18708,
+    "likes": 121,
+    "replies": 7,
+    "reposts": 9,
+    "bookmarks": 90,
+    "checkedAt": "2026-12-04T01:28:57.955Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128140971615653890/vid/avc1/962x720/cA4AmA7HRX5SgYyN.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128140971615653890/img/_MPi1R44zVorwEyw.jpg",
+     "width": 2840,
+     "height": 2124,
+     "durationSec": 16
     }
    ],
    "evidence": {

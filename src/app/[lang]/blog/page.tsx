@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllPosts, getCategories } from "@/lib/mdx";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import BlogListClient from "./BlogListClient";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 import { withSocialCards } from "@/lib/social";
 
 
@@ -36,11 +37,16 @@ export default async function BlogPage({
   const categories = getCategories();
 
   return (
-    <BlogListClient
-      posts={posts}
-      categories={categories}
-      lang={lang}
-      dict={dict.blog}
-    />
+    <>
+      <BlogListClient
+        posts={posts}
+        categories={categories}
+        lang={lang}
+        dict={dict.blog}
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <GeoCoreLinksCard lang={lang} compact />
+      </div>
+    </>
   );
 }

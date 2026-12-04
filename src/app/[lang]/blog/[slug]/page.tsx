@@ -20,6 +20,7 @@ import { extractFaq, faqJsonLd } from "@/lib/faq";
 import { tagLabel } from "@/lib/tag-labels";
 import { AUTHOR_NAME, PERSON_ID, workNode, workRef, worksCitedIn } from "@/lib/profiles";
 import { fitTitle, fitDescription } from "@/lib/social";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 import type { Metadata } from "next";
 
 interface Props {
@@ -502,6 +503,9 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
       )}
+
+      {/* 核心 GEO 月榜、开源研究与服务/工具直达（仅非冻结页显示，严守 GEO 实验冻结边界） */}
+      {!frozen && <GeoCoreLinksCard lang={lang} compact />}
 
       {/* Comments */}
       <div className="mt-12">

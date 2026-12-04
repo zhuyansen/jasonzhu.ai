@@ -7,7 +7,7 @@ import { relatedEnglishArticles } from "@/lib/related-articles";
 import { fitTitle } from "@/lib/social";
 import fullData from "@/generated/opus-prompts-full.json";
 import CaseVideo from "../CaseVideo";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
 import PromptsSubscribe from "../PromptsSubscribe";
 import PostCopySubscribeToast from "../PostCopySubscribeToast";
 import SubscribeForm from "@/components/SubscribeForm";
@@ -15,6 +15,7 @@ import { heardFromProps } from "@/lib/frozen-pages";
 import { libraryByline } from "@/lib/bio";
 import { PERSON_ID } from "@/lib/profiles";
 import CopyPrompt, { PromptTextBox, TryInClaude } from "../CopyPrompt";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = "prompts/claude-opus-5-5";
@@ -54,13 +55,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const modelName = (c.models || ["opus-5.5"]).map((m) => MODEL_LABEL[m]).join(" / ");
   const title = `${isZh ? c.title.zh : c.title.en}${isZh ? `｜${modelName} 提示词` : ` | ${modelName} Prompt`}`;
   const description = describe(isZh, isZh ? c.title.zh : c.title.en, c.author.handle, c.stats.views, c.prompt.kind, modelName);
-  // 同款提示词分组的非主案例（50 页）将 canonical 指向该组最高播放主案例 group.key，避免多页抢同一条提示词查询（2026-11-26）
-  const canonicalId = c.group && c.group.key !== id && getOpusCase(c.group.key)?.prompt ? c.group.key : id;
+  const noindexed = isPromptNoindexed("claude-opus-5-5", id);
+  // 同款提示词分组的非主案例将 canonical 指向该组最高播放主案例 group.key；
+  // 若本页已 noindex 或主案例本身在 noindex 名单里，则保持自指向，避免 canonical 指向 noindex 页的冲突信号。
+  const canonicalId =
+    !noindexed &&
+    c.group &&
+    c.group.key !== id &&
+    getOpusCase(c.group.key)?.prompt &&
+    !isPromptNoindexed("claude-opus-5-5", c.group.key)
+      ? c.group.key
+      : id;
   return {
     title: fitTitle(title),
     description,
-    // 短提示词、3 个月零点击的页面不收录（名单和规则见 src/content/opus-prompts/noindex.json）
-    ...(isPromptNoindexed("claude-opus-5-5", id) ? { robots: NOINDEX_ROBOTS } : {}),
+    // 28 天零点击的推文级详情页标记 noindex, follow（名单和规则见 src/content/opus-prompts/noindex.json）
+    ...(noindexed ? { robots: NOINDEX_ROBOTS } : {}),
     alternates: {
       canonical: `${SITE_URL}/${lang}/${PATH}/${canonicalId}`,
       languages: {
@@ -333,6 +343,7 @@ export default async function OpusCasePage({ params }: Props) {
           </ul>
         </section>
       )}
+      <GeoCoreLinksCard lang={lang} compact />
       <PostCopySubscribeToast lang={lang} library="claude" where="opus-detail" />
     </div>
   );

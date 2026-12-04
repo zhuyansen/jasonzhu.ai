@@ -12,7 +12,8 @@ import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
 import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = GEMINI_LIBRARY_PATH.slice(1);
@@ -181,6 +182,7 @@ export default async function GeminiCasePage({ params }: { params: Promise<{ lan
       <p className="mt-10 text-sm">
         <Link href={`/${lang}/${PATH}`} className="text-[var(--primary)] hover:underline">← {isZh ? "回到 Gemini 4 提示词合集" : "Back to the Gemini 4 library"}</Link>
       </p>
+      <GeoCoreLinksCard lang={lang} compact />
       <PostCopySubscribeToast lang={lang} library="gemini" where="gemini-detail" />
     </div>
   );
