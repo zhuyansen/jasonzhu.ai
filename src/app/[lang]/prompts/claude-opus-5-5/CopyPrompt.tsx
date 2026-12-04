@@ -113,7 +113,15 @@ export function PromptTextBox({ prompt, id, isZh }: { prompt: string; id?: strin
   return (
     <div className="relative group">
       <pre
+        role="button"
+        tabIndex={0}
         onClick={handleBoxClick}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleBoxClick();
+          }
+        }}
         title={isZh ? "点击提示词框直接复制全文" : "Click anywhere in the prompt box to copy"}
         className="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap break-words font-sans bg-gray-50 border border-gray-200/80 hover:border-blue-300 rounded-xl p-5 pt-9 max-h-[70vh] overflow-y-auto cursor-pointer transition-colors"
       >

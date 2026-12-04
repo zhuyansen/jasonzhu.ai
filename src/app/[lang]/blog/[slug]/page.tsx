@@ -12,6 +12,7 @@ import PromptsSubscribe from "@/app/[lang]/prompts/claude-opus-5-5/PromptsSubscr
 import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
 import { personBio } from "@/lib/bio";
 import ArticleActions from "@/components/ArticleActions";
+import ArticleImage from "@/components/ArticleImage";
 import ViewCounter from "@/components/ViewCounter";
 import LikeButton from "@/components/LikeButton";
 import GiscusComments from "@/components/GiscusComments";
@@ -441,17 +442,16 @@ export default async function BlogPostPage({ params }: Props) {
               ) : (
                 <a title={title} {...props} />
               ),
-            img: (props) => (
-              // 正文图原图直出（不走 next/image），懒加载：滚到附近才下载，长文不再一打开就下全部图片
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                {...props}
-                alt={props.alt || ""}
-                src={props.src?.replace(/^public\//, "/") || ""}
-                loading="lazy"
-                decoding="async"
-              />
-            ),
+            img: (props) => {
+              const src = props.src?.replace(/^public\//, "/") || "";
+              const alt = props.alt || "";
+              if (frozen) {
+                // 正文图原图直出（不走 next/image），懒加载：滚到附近才下载，长文不再一打开就下全部图片
+                // eslint-disable-next-line @next/next/no-img-element
+                return <img {...props} alt={alt} src={src} loading="lazy" decoding="async" />;
+              }
+              return <ArticleImage {...props} alt={alt} src={src} lang={lang} />;
+            },
           }}
         />
       </div>

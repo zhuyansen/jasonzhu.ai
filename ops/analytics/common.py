@@ -22,6 +22,25 @@ REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
 CST = timezone(timedelta(hours=8))
 HOST = "jasonzhu.ai"
 
+# AI 引荐来源统一口径（GA4 过滤、日报汇总、Vercel 来源对照共用）
+AI_REFERRERS = (
+    "chatgpt.com", "chat.openai.com", "perplexity.ai", "gemini.google.com", "claude.ai",
+    "doubao.com", "kimi.com", "kimi.moonshot.cn", "deepseek.com", "chat.deepseek.com",
+    "copilot.microsoft.com", "yuanbao.tencent.com", "metaso.cn", "grok.com",
+    "you.com", "phind.com", "poe.com",
+)
+AI_REFERRER_SHORT_NAMES = (
+    "chatgpt", "perplexity", "gemini", "claude", "doubao", "kimi",
+    "deepseek", "copilot", "yuanbao", "metaso", "grok", "phind", "poe",
+)
+
+
+def is_ai_referrer(src):
+    s = (src or "").lower().strip()
+    if not s:
+        return False
+    return any(s == a or s.endswith("." + a) for a in AI_REFERRERS) or s in AI_REFERRER_SHORT_NAMES
+
 # 本机走 Clash 代理会让 googleapis 超时；CI 本来就直连。统一不走代理。
 for _k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy"):
     os.environ.pop(_k, None)

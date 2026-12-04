@@ -611,13 +611,33 @@ def is_ai(source: str) -> bool:
 
 def ai_referrals(ga: dict) -> dict | None:
     """ops/analytics/fetch_ga.py 存下的 ga.json → 近 7 天来自 AI 的会话数，按来源和落地页。"""
-    if not ga.get("ok") or not ga.get("srcLanding7"):
+    if not ga.get("ok"):
+        return None
+    if ga.get("aiSources7"):
+        by_src, by_page = Counter(), Counter()
+        for r in ga["aiSources7"]["rows"]:
+            if is_ai(r["sessionSource"]):
+                by_src[r["sessionSource"]] += r["sessions"]
+        for r in (ga.get("aiLanding7") or ga.get("srcLanding7") or {}).get("rows", []):
+            if is_ai(r["sessionSource"]):
+                by_page[r["landingPage"]] += r["sessions"]
+        return {"total": int(sum(by_src.values())), "sources": [[s, int(n)] for s, n in by_src.most_common(8)],
+                "pages": [[p, int(n)] for p, n in by_page.most_common(8)]}
+    if not ga.get("srcLanding7"):
         return None
     by_src, by_page = Counter(), Counter()
     for r in ga["srcLanding7"]["rows"]:
         if is_ai(r["sessionSource"]):
             by_src[r["sessionSource"]] += r["sessions"]
             by_page[r["landingPage"]] += r["sessions"]
+    # 兜底：若旧版 ga.json 的 srcLanding7 被 Top 250 截断，用 sources7 校准来源总数
+    src_totals = Counter()
+    for r in (ga.get("sources7") or {}).get("rows", []):
+        if is_ai(r["sessionSource"]):
+            src_totals[r["sessionSource"]] += r["sessions"]
+    for src, cnt in src_totals.items():
+        if cnt > by_src[src]:
+            by_src[src] = cnt
     return {"total": int(sum(by_src.values())), "sources": [[s, int(n)] for s, n in by_src.most_common(8)],
             "pages": [[p, int(n)] for p, n in by_page.most_common(8)]}
 

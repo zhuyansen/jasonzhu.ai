@@ -1,11 +1,7 @@
 """out/*.json → Markdown 日报（stdout）。第一屏回答：昨天怎么样、哪里坏了、该做什么。"""
 from datetime import datetime, timedelta
 
-from common import CST, load, today_cst
-
-AI_REFERRERS = ("chatgpt.com", "chat.openai.com", "perplexity.ai", "gemini.google.com", "claude.ai", "doubao.com", "kimi.com",
-                "kimi.moonshot.cn", "deepseek.com", "chat.deepseek.com", "copilot.microsoft.com", "yuanbao.tencent.com",
-                "metaso.cn", "grok.com", "you.com", "phind.com", "poe.com")
+from common import AI_REFERRERS, CST, is_ai_referrer, load, today_cst
 CONVERSIONS = {"newsletter_subscribe": "邮件订阅", "club_apply_submit": "GoSail Club 申请", "checkout_order_created": "创建支付订单",
                "prompt_copy": "复制提示词", "prompt_try_claude": "在 Claude 里试试",
                "github_click": "去 GitHub", "referral_click": "点推荐或合作链接", "payment_picker_result": "收款选择器出结果",
@@ -254,17 +250,34 @@ elif not usage.get("skipped"):
 
 # AI 引荐以 GA4 为准：ChatGPT 打开外链不带 Referer，Vercel 收不到；GA4 靠链接里的 utm_source=chatgpt.com 认得出来
 def is_ai(src):
-    return any(src.endswith(a) or src.endswith(a.split(".")[0]) for a in AI_REFERRERS)
+    return is_ai_referrer(src)
 
 
 ai_ga = None
-if ga.get("ok") and ga.get("srcLanding7"):
+if ga.get("ok"):
     by_src, by_page = {}, {}
-    for r in ga["srcLanding7"]["rows"]:
-        if is_ai(r["sessionSource"]):
-            by_src[r["sessionSource"]] = by_src.get(r["sessionSource"], 0) + r["sessions"]
-            by_page[r["landingPage"]] = by_page.get(r["landingPage"], 0) + r["sessions"]
-    ai_ga = {"total": sum(by_src.values()), "src": sorted(by_src.items(), key=lambda x: -x[1]), "pages": sorted(by_page.items(), key=lambda x: -x[1])}
+    if ga.get("aiSources7"):
+        for r in ga["aiSources7"]["rows"]:
+            if is_ai(r["sessionSource"]):
+                by_src[r["sessionSource"]] = by_src.get(r["sessionSource"], 0) + r["sessions"]
+        for r in (ga.get("aiLanding7") or ga.get("srcLanding7") or {}).get("rows", []):
+            if is_ai(r["sessionSource"]):
+                by_page[r["landingPage"]] = by_page.get(r["landingPage"], 0) + r["sessions"]
+        ai_ga = {"total": sum(by_src.values()), "src": sorted(by_src.items(), key=lambda x: -x[1]), "pages": sorted(by_page.items(), key=lambda x: -x[1])}
+    elif ga.get("srcLanding7"):
+        for r in ga["srcLanding7"]["rows"]:
+            if is_ai(r["sessionSource"]):
+                by_src[r["sessionSource"]] = by_src.get(r["sessionSource"], 0) + r["sessions"]
+                by_page[r["landingPage"]] = by_page.get(r["landingPage"], 0) + r["sessions"]
+        # 兜底：旧版 ga.json 的 srcLanding7 按全站前 250 截断时，按 sources7 还原各 AI 来源真实总量
+        src_totals = {}
+        for r in (ga.get("sources7") or {}).get("rows", []):
+            if is_ai(r["sessionSource"]):
+                src_totals[r["sessionSource"]] = src_totals.get(r["sessionSource"], 0) + r["sessions"]
+        for s, cnt in src_totals.items():
+            if cnt > by_src.get(s, 0):
+                by_src[s] = cnt
+        ai_ga = {"total": sum(by_src.values()), "src": sorted(by_src.items(), key=lambda x: -x[1]), "pages": sorted(by_page.items(), key=lambda x: -x[1])}
 
 # ───────────── 头部 KPI ─────────────
 kpi = []

@@ -94,6 +94,21 @@ const SPECIAL_SECTION: Record<string, { en: string; zh: string }> = {
   "(not a site path)": { en: "Paths that don't exist here (old links, probes)", zh: "本站没有的路径（旧链接、乱试的路径）" },
 };
 
+const LINKABLE_LOCALIZED_SECTIONS = new Set([
+  "/prompts",
+  "/blog",
+  "/news",
+  "/go-global",
+  "/",
+  "/club",
+  "/about",
+  "/backlink-spam-list",
+  "/tools",
+  "/research",
+]);
+
+const ROOT_MACHINE_FILES = new Set(["/robots.txt", "/sitemap.xml", "/llms.txt"]);
+
 const SURFACE_ZH: Record<string, string> = {
   "web interface (logged out, US English)": "网页界面（未登录、美国英文）",
   "Google search results page (US English)": "Google 搜索结果页（美国英文）",
@@ -244,10 +259,10 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
   const td = "px-3 py-2";
 
   const stat = [
-    { n: fmt(ai), label: t(lang, "AI crawler requests", "次 AI 爬虫请求") },
-    { n: share(ai, totals.requests), label: t(lang, "of all crawler requests", "占全部爬虫请求") },
-    { n: share(verified, ai), label: t(lang, "verified by published IP ranges", "能用公布的 IP 段核实") },
-    { n: fmt(totals.by_type.user_triggered), label: t(lang, "fetches for a user's question", "次替用户提问现场读页") },
+    { n: fmt(ai), label: t(lang, "AI crawler requests", "次 AI 爬虫请求"), href: "#daily" },
+    { n: share(ai, totals.requests), label: t(lang, "of all crawler requests", "占全部爬虫请求"), href: "#crawlers" },
+    { n: share(verified, ai), label: t(lang, "verified by published IP ranges", "能用公布的 IP 段核实"), href: "#verification" },
+    { n: fmt(totals.by_type.user_triggered), label: t(lang, "fetches for a user's question", "次替用户提问现场读页"), href: "#citations" },
   ];
 
   return (
@@ -325,15 +340,19 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
 
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
         {stat.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-gray-100 bg-gray-50 p-4">
+          <a
+            key={s.label}
+            href={s.href}
+            className="block rounded-2xl border border-gray-100 bg-gray-50 p-4 transition-colors hover:border-blue-200 hover:bg-blue-50/40"
+          >
             <div className="text-2xl md:text-3xl font-bold text-gray-900">{s.n}</div>
             <div className="text-sm text-gray-500 mt-1 leading-snug">{s.label}</div>
-          </div>
+          </a>
         ))}
       </section>
 
       {/* 每天 */}
-      <section className="mb-12">
+      <section id="daily" className="mb-12 scroll-mt-20">
         <h2 className={h2}>{t(lang, "AI crawler requests per day", "每天的 AI 爬虫请求")}</h2>
         <InteractiveDailySection days={stats.daily_by_type} lang={lang} totals={typeTotals} />
         <p className="text-xs text-gray-500 mt-3">
@@ -380,7 +399,7 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
       </section>
 
       {/* 哪些爬虫 */}
-      <section className="mb-12">
+      <section id="crawlers" className="mb-12 scroll-mt-20">
         <h2 className={h2}>{t(lang, "Which AI crawlers came", "哪些 AI 爬虫来过")}</h2>
         <p className={`${p} mb-4`}>
           {isEn
@@ -464,6 +483,8 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
               {sections.map((s) => {
                 const special = SPECIAL_SECTION[s.section];
                 const note = SECTION_NOTE[s.section];
+                const isLocalizedLink = LINKABLE_LOCALIZED_SECTIONS.has(s.section);
+                const isRootFile = ROOT_MACHINE_FILES.has(s.section);
                 return (
                   <tr key={s.section} className="border-t border-gray-100 align-top">
                     <td className={td}>
@@ -471,7 +492,25 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
                         <span className="text-gray-700">{special[lang]}</span>
                       ) : (
                         <>
-                          <code className="text-gray-900">{s.section}</code>
+                          {isLocalizedLink ? (
+                            <Link
+                              href={s.section === "/" ? `/${lang}` : `/${lang}${s.section}`}
+                              className="text-blue-700 hover:underline"
+                            >
+                              <code>{s.section}</code>
+                            </Link>
+                          ) : isRootFile ? (
+                            <a
+                              href={s.section}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-700 hover:underline"
+                            >
+                              <code>{s.section}</code>
+                            </a>
+                          ) : (
+                            <code className="text-gray-900">{s.section}</code>
+                          )}
                           {note && <div className="text-xs text-gray-500">{note[lang]}</div>}
                         </>
                       )}
@@ -525,7 +564,18 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
               {stats.machine_files.map((f) => (
                 <tr key={f.file} className="border-t border-gray-100 align-top">
                   <td className={td}>
-                    <code className="text-gray-900 break-all">{f.file}</code>
+                    {f.status_2xx > 0 ? (
+                      <a
+                        href={f.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-700 hover:underline"
+                      >
+                        <code className="break-all">{f.file}</code>
+                      </a>
+                    ) : (
+                      <code className="text-gray-900 break-all">{f.file}</code>
+                    )}
                   </td>
                   <td className={`${td} whitespace-nowrap text-gray-700`}>
                     {f.status_2xx > 0 ? t(lang, "Yes", "有") : t(lang, "No (404)", "没有（404）")}
@@ -546,7 +596,7 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
       </section>
 
       {/* 引用 */}
-      <section className="mb-12">
+      <section id="citations" className="mb-12 scroll-mt-20">
         <h2 className={h2}>{t(lang, "Do AI answers cite the site?", "AI 回答引用本站吗")}</h2>
         <p className={`${p} mb-4`}>
           {isEn
@@ -747,7 +797,7 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
           </li>
         </ul>
 
-        <h3 className={h3}>{t(lang, "How requests are verified", "怎么核实身份")}</h3>
+        <h3 id="verification" className={`${h3} scroll-mt-20`}>{t(lang, "How requests are verified", "怎么核实身份")}</h3>
         <p className={p}>
           {isEn
             ? `A user agent is a label anyone can send. For crawlers whose operators publish IP ranges, the request's IP is checked against the published list: inside means verified, outside means the label is doubtful. The rest stay unverified: operators that publish no list the tool uses (${listJoin(noListVendors, "en")}); requests checked while our copy of the list was more than 7 days old (${staleText}), a gap on our side rather than a sign of fakes; and unmapped agents. So ${share(verified, ai)} verified is a floor for genuine AI crawler traffic, not an estimate of spoofing.`
