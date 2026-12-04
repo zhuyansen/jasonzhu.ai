@@ -5,10 +5,12 @@ import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import rawLeaderboard from "@/generated/ai-visibility-leaderboard.json";
 import paymentsData from "@/data/indexes/payments-mor-2026-11.json";
 import readinessData from "@/data/indexes/ai-readiness-100-2026-11.json";
+import top50CeosData from "@/data/indexes/top50-ai-ceos-entity-2026-12.json";
 import { fmt, stats as crawlerStats } from "@/lib/ai-crawler-stats";
 import type { Lang, LeaderboardData } from "./LeaderboardClient";
 import type { AnswerIndexData } from "./payments-mor/AnswerIndexView";
 import type { ReadinessIndexData } from "./ai-readiness-100/ReadinessIndexView";
+import type { Top50CeosIndexData } from "./top50-ai-ceos/Top50CeosView";
 
 const PAGE_PATH = "/geo";
 
@@ -27,11 +29,11 @@ export async function generateMetadata({
   return withSocialCards(
     {
       title: isEn
-        ? "Jason Zhu GEO — Empirical AI Visibility Indices, Top 100 AI Readiness & Audit Tools"
-        : "Jason Zhu GEO — 实证 AI 搜索推荐榜、Top 100 AI 可读性月榜与诊断工具",
+        ? "Jason Zhu GEO — Empirical AI Visibility Indices, Top 50 AI CEOs Entity Index & Audit Tools"
+        : "Jason Zhu GEO — 实证 AI 搜索推荐榜、Top 50 AI CEO 实体榜与诊断工具",
       description: isEn
-        ? "Jason Zhu GEO is an independent empirical GEO research hub: 4-engine AI SaaS Payments & MoR Answer Index, China-Originated Global AI Tools Index, Top 100 AI Readiness Index, free 26-check AI Readiness audit, and live AI crawler telemetry (CC BY 4.0)."
-        : "Jason Zhu GEO 是前搜广推算法工程师 Jason Zhu（祝彦森）维护的独立实证 GEO 中心：收录三大月度榜单（收款/MoR 四引擎推荐榜、中国出海 AI 工具月榜、Top 100 AI 可读性实测）、免费 26 项 AI 网站诊断与真实 AI 爬虫日志（CC BY 4.0）。",
+        ? "Jason Zhu GEO is an independent empirical GEO research hub: a16z Top 50 Gen AI CEOs Entity Health Index, 4-engine AI SaaS Payments & MoR Answer Index, China-Originated Global AI Tools Index, Top 100 AI Readiness Index, and free DeepSeek Entity & 26-check AI Readiness clinics (CC BY 4.0)."
+        : "Jason Zhu GEO 是前搜广推算法工程师 Jason Zhu（祝彦森）维护的独立实证 GEO 中心：收录四大实证榜单（a16z Top 50 AI CEO 实体得分榜、收款/MoR 四引擎推荐榜、中国出海 AI 工具月榜、Top 100 AI 可读性实测）、免费 DeepSeek 实体体检与 26 项 AI 网站诊断（CC BY 4.0）。",
       alternates: {
         canonical: `${SITE_URL}/${lang}${PAGE_PATH}`,
         languages: {
@@ -56,12 +58,16 @@ export default async function JasonZhuGeoHubPage({
 
   const pm = paymentsData as AnswerIndexData;
   const r100 = readinessData as ReadinessIndexData;
+  const ceos50 = top50CeosData as Top50CeosIndexData;
   const chinaBoard = ((rawLeaderboard.boards || []) as LeaderboardData[]).find(
     (b) => b.id === "china-ai-global"
   );
 
   const pmTop3 = pm.rankings.slice(0, 3);
   const r100Top3 = r100.rankings.slice(0, 3);
+  const ceos50Top3 = [...ceos50.rankings]
+    .sort((a, b) => b.total_score - a.total_score || a.a16z_rank - b.a16z_rank)
+    .slice(0, 3);
   const chinaTop3 = (chinaBoard?.rankings || []).slice(0, 3);
 
   const jsonLd = {
@@ -74,11 +80,17 @@ export default async function JasonZhuGeoHubPage({
           ? "Jason Zhu GEO — Empirical AI Visibility & Readiness Hub"
           : "Jason Zhu GEO — 实证 AI 推荐月榜与可读性研究中心",
         description: isEn
-          ? "Independent monthly AI search recommendation indices, Top 100 AI Readiness audits, free 26-check GEO clinic, and live AI crawler logs by Jason Zhu."
-          : "由 Jason Zhu（祝彦森）独立维护的实证 GEO 中心，收录三张月度 AI 推荐与可读性榜单、免费 26 项网站诊断工具与真实 AI 爬虫日志。",
+          ? "Independent monthly AI search recommendation indices, Top 50 AI CEOs Entity Index, Top 100 AI Readiness audits, free GEO clinics, and live AI crawler logs by Jason Zhu."
+          : "由 Jason Zhu（祝彦森）独立维护的实证 GEO 中心，收录四张月度 AI 实体/推荐/可读性榜单、免费实体与网站诊断工具与真实 AI 爬虫日志。",
         url: `${SITE_URL}/${lang}${PAGE_PATH}`,
         author: { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME },
         hasPart: [
+          {
+            "@type": "Dataset",
+            name: ceos50.title[lang],
+            url: `${SITE_URL}/${lang}/geo/top50-ai-ceos`,
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
           {
             "@type": "Dataset",
             name: pm.title[lang],
@@ -158,6 +170,12 @@ export default async function JasonZhuGeoHubPage({
         {/* Quick jump links */}
         <div className="pt-2 flex flex-wrap gap-2.5 text-xs font-medium">
           <Link
+            href={`/${lang}/geo/top50-ai-ceos#entity-checker`}
+            className="rounded-lg bg-emerald-700 text-white px-3.5 py-2 hover:bg-emerald-800 transition-colors"
+          >
+            {isEn ? "Free GEO Entity Checker (DeepSeek + $1 Pro) →" : "免费测 CEO / 品牌 GEO 实体得分 →"}
+          </Link>
+          <Link
             href={`/${lang}/go-global/ai-readiness`}
             className="rounded-lg bg-gray-900 text-white px-3.5 py-2 hover:bg-gray-800 transition-colors"
           >
@@ -180,14 +198,62 @@ export default async function JasonZhuGeoHubPage({
         </div>
       </header>
 
-      {/* Section 1: The 3 Monthly Empirical Indices */}
+      {/* Section 1: The 4 Monthly Empirical Indices */}
       <section className="space-y-5 mb-12">
         <div className="flex items-baseline justify-between border-b border-gray-200 pb-2.5">
           <h2 className="text-lg font-bold text-gray-900">
-            {isEn ? "Monthly Empirical Indices (3 Live Boards)" : "三大月度实证榜单（持续更新）"}
+            {isEn ? "Monthly Empirical Indices (4 Live Boards)" : "四大月度实证榜单（持续更新）"}
           </h2>
-          <span className="text-xs font-mono text-gray-500">Issue {pm.issue}</span>
+          <span className="text-xs font-mono text-gray-500">Issue {ceos50.issue}</span>
         </div>
+
+        {/* Board 4 (Featured New): a16z Top 50 Gen AI CEOs Entity Health Index */}
+        <article className="rounded-2xl border border-emerald-300 bg-gradient-to-br from-emerald-50/40 via-white to-white p-6 hover:border-emerald-400 transition-colors">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span className="text-xs font-mono text-gray-500">
+              {ceos50.issue} ·{" "}
+              {isEn
+                ? `${ceos50.summary.total_products} products · ${ceos50.summary.unique_ceos} unique CEOs · Avg ${ceos50.summary.avg_score_50_products}/100`
+                : `${ceos50.summary.total_products} 款产品 · ${ceos50.summary.unique_ceos} 位独立 CEO · 均分 ${ceos50.summary.avg_score_50_products}/100`}
+            </span>
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-700 text-white">
+              {isEn ? "Index #4 · NEW + Free Tool" : "月榜 #4 · 最新 + 免费实体体检"}
+            </span>
+          </div>
+          <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
+            <Link href={`/${lang}/geo/top50-ai-ceos`} className="hover:text-emerald-700 transition-colors">
+              {ceos50.title[lang]}
+            </Link>
+          </h3>
+          <p className="text-sm text-gray-600 leading-relaxed mb-4">
+            {ceos50.subtitle[lang]}
+          </p>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {ceos50Top3.map((c) => (
+              <span
+                key={c.a16z_rank}
+                className="text-xs font-mono px-2.5 py-1 rounded-md bg-white border border-gray-200 text-gray-800"
+              >
+                {c.product} ({c.ceo}) · {c.total_score}/100
+              </span>
+            ))}
+            <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-rose-50 border border-rose-200 text-rose-700">
+              US {ceos50.summary.us_origin_avg} vs CN {ceos50.summary.cn_origin_avg} · Person LD {ceos50.summary.person_schema_pct}%
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+            <Link href={`/${lang}/geo/top50-ai-ceos`} className="text-emerald-700 hover:underline font-semibold">
+              {isEn ? "Open Top 50 CEOs Leaderboard & Live Entity Checker →" : "进入 Top 50 CEO 实体榜 & 免费实体体检 →"}
+            </Link>
+            <a
+              href="/data/ai-visibility/top50-ai-ceos-entity.csv"
+              download
+              className="text-gray-500 hover:text-gray-900 font-mono"
+            >
+              CSV ↓
+            </a>
+          </div>
+        </article>
 
         {/* Board 1: Payments & MoR */}
         <article className="rounded-2xl border border-gray-200 bg-white p-6 hover:border-emerald-300 transition-colors">
