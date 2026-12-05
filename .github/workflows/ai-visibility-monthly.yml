@@ -1,9 +1,10 @@
 # 每月自动跑英文 AI 推荐月榜（ops/geo/leaderboard_build.py run-aisa）：
-#   - 中国出海 AI 工具（/geo/china-ai-global）：20 题 × 4 引擎 × 3 轮 = 240 条回答（约 $1.10），每月定时跑这一张。
-#   - 出海收款 / MoR（/geo/payments-mor）：**定时任务不跑**，只能手动在 boards 里填 payments-mor。
-#     原因（2026-12-05）：线上这张榜和 /data/ai-visibility/payments-mor.csv 是 ops/geo/indexes/run_answer_index.py 出的
-#     （20 题、16 家），而这里的配置 leaderboard-configs/payments-mor.json 是另一套（10 题、10 家），CSV 列也不一样。
-#     定时跑会用另一套题把已发布的数据整张换掉，环比也是拿两套题在比。先定用哪一套再放回来。
+#   - 中国出海 AI 工具（/geo/china-ai-global）：20 题 × 4 引擎 × 3 轮 = 240 条回答（约 $1.10）。
+#   - 出海收款 / MoR（/geo/payments-mor）：20 题 × 16 家 × 4 引擎 × 2 轮 = 160 条回答，和 11 月发布的那一期同一套题
+#     （2026-12-05 Jason 定的；题和品牌别名在 ops/geo/indexes/payments-mor/questions.json，配置的 rounds 是 2）。
+#     采样通过后，再用 11 月那套打分代码 ops/geo/indexes/run_answer_index.py --rescore-from 给同一批回答重新打分，
+#     出收款榜页面的数据（src/data/indexes/payments-mor-<期>.json 和 -latest.json）和公开 CSV（列和 11 月一样），不再调接口。
+#     总榜 JSON（/geo 总览、MCP 接口）里这张榜的官网被引用率，按回答里的引用链接真正统计（11 月那期这一列是空的）。
 #
 # 四引擎：chatgpt（网页界面）、gemini_app（Gemini App）、ai_mode（Google AI Mode）、perplexity（Perplexity 实时检索）。
 #
@@ -27,11 +28,11 @@ on:
         description: "期数 YYYY-MM（留空 = 当前北京时间年月）"
         default: ""
       boards:
-        description: "跑哪几张榜，逗号分隔（默认 china-ai-global；payments-mor 见文件开头的说明，确定口径前别填）"
-        default: "china-ai-global"
+        description: "跑哪几张榜，逗号分隔（默认两张都跑）"
+        default: "china-ai-global,payments-mor"
       rounds:
-        description: "每题每引擎采样轮次（默认 3）"
-        default: "3"
+        description: "每题每引擎采样轮次（留空 = 用各榜配置：china-ai-global 3 轮、payments-mor 2 轮）"
+        default: ""
       engines:
         description: "引擎列表，逗号分隔（默认 chatgpt,gemini_app,ai_mode,perplexity；某个引擎挂了想先发，就在这里去掉它）"
         default: "chatgpt,gemini_app,ai_mode,perplexity"
@@ -68,7 +69,9 @@ jobs:
         run: pip install -q "backlink-guard>=0.12,<0.13" requests
 
       - name: 自测
-        run: python ops/geo/leaderboard_build.py --selftest
+        run: |
+          python ops/geo/leaderboard_build.py --selftest
+          python ops/geo/indexes/run_answer_index.py --selftest
 
       - name: 4 引擎多轮采样
         id: run
@@ -82,9 +85,11 @@ jobs:
           IN_AI_USD: ${{ inputs.china_ai_max_usd }}
         run: |
           PERIOD="${IN_PERIOD:-$(TZ=Asia/Shanghai date +%Y-%m)}"
-          BOARDS="${IN_BOARDS:-china-ai-global}"
-          ROUNDS="${IN_ROUNDS:-3}"
+          BOARDS="${IN_BOARDS:-china-ai-global,payments-mor}"
           ENGINES="${IN_ENGINES:-chatgpt,gemini_app,ai_mode,perplexity}"
+          # 轮次留空 = 用各榜配置里的 rounds
+          ROUNDS_ARG=()
+          if [ -n "$IN_ROUNDS" ]; then ROUNDS_ARG=(--rounds "$IN_ROUNDS"); fi
           echo "period=$PERIOD" >> "$GITHUB_OUTPUT"
 
           # 每张榜各跑各的，一张没采到不耽误另一张提交。
@@ -96,19 +101,40 @@ jobs:
               china-ai-global) USD="${IN_AI_USD:-2.00}" ;;
               *) echo "::error::不认识的榜单：$b"; CRASHED="$CRASHED $b(不认识的榜单)"; continue ;;
             esac
+            RAW="$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json"
             set +e
             timeout 25m python -u ops/geo/leaderboard_build.py run-aisa \
               --board "$b" \
               --period "$PERIOD" \
-              --rounds "$ROUNDS" \
+              "${ROUNDS_ARG[@]}" \
               --engines "$ENGINES" \
               --max-usd "$USD" \
-              --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json"
+              --raw-out "$RAW"
             RC=$?
             set -e
             if [ "$RC" -eq 0 ]; then OK="$OK $b"
             elif [ "$RC" -eq 2 ]; then REFUSED="$REFUSED $b"
             else CRASHED="$CRASHED $b(退出码 $RC)"
+            fi
+
+            # 收款榜：同一批回答用 11 月那套打分代码再打一遍，出页面数据和公开 CSV（不再调接口）。
+            # 这一步失败时总榜 JSON 已经更新了，页面和 CSV 还是上一期：记进 crashed，告警邮件里会写
+            if [ "$RC" -eq 0 ] && [ "$b" = "payments-mor" ]; then
+              set +e
+              timeout 5m python -u ops/geo/indexes/run_answer_index.py \
+                --config ops/geo/indexes/payments-mor/questions.json \
+                --rescore-from "$RAW" \
+                --issue "$PERIOD" \
+                --out-json "src/data/indexes/payments-mor-$PERIOD.json" \
+                --latest-json src/data/indexes/payments-mor-latest.json \
+                --out-csv public/data/ai-visibility/payments-mor.csv
+              RC2=$?
+              set -e
+              if [ "$RC2" -eq 0 ]; then
+                cp public/data/ai-visibility/payments-mor.csv "ops/geo/indexes/payments-mor/payments-mor-answer-index-$PERIOD.csv"
+              else
+                CRASHED="$CRASHED payments-mor-页面数据(退出码 $RC2)"
+              fi
             fi
           done
 
@@ -146,7 +172,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/generated/ai-visibility-leaderboard.json public/data/ai-visibility/
+          git add src/generated/ai-visibility-leaderboard.json public/data/ai-visibility/ src/data/indexes/ ops/geo/indexes/payments-mor/
           if git diff --cached --quiet; then
             echo "榜单无变化，跳过提交"
             exit 0

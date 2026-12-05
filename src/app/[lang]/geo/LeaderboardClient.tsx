@@ -19,7 +19,8 @@ export interface BrandRow {
   ci95_high: number;
   round_min_pct: number;
   round_max_pct: number;
-  cited_rate_pct: number;
+  /** 官网被引用率。null = 那一期没有统计（payments-mor 2026-11） */
+  cited_rate_pct: number | null;
   first_mention_rate_pct: number;
   by_engine: Record<string, number>;
 }
@@ -325,7 +326,7 @@ export default function LeaderboardClient({
                       {isPublished ? `${row.first_mention_rate_pct.toFixed(1)}%` : "—"}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-gray-700">
-                      {isPublished ? `${row.cited_rate_pct.toFixed(1)}%` : "—"}
+                      {isPublished && row.cited_rate_pct != null ? `${row.cited_rate_pct.toFixed(1)}%` : "—"}
                     </td>
                   </tr>
                 );

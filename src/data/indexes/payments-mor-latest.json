@@ -1,0 +1,3055 @@
+{
+  "slug": "ai-saas-payments-mor",
+  "issue": "2026-11",
+  "date": "2026-11-29",
+  "title": {
+    "en": "AI SaaS Payments & Merchant of Record (MoR) Answer Index",
+    "zh": "独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜"
+  },
+  "subtitle": {
+    "en": "Which payment processors and Merchant of Record platforms do ChatGPT, Perplexity, Gemini, and Google AI Mode actually recommend to indie SaaS founders — and how does AI mindshare compare with real checkout adoption and $20 subscription fees?",
+    "zh": "当海外独立开发者向 ChatGPT、Perplexity、Gemini 和 Google AI Mode 提问「AI SaaS 用哪个收款 / MoR 平台」时，AI 到底在推荐谁？再叠加我们 20 万条真实收款链接与 $20 实测费率，直观呈现「AI 嘴上推荐 vs 开发者真正在用」的差距。"
+  },
+  "datasets": {
+    "adoption_doi": "10.5281/zenodo.24386242",
+    "fees_doi": "10.5281/zenodo.24387071",
+    "paper_doi": "10.5281/zenodo.24420870"
+  },
+  "methodology": {
+    "questions_count": 20,
+    "engines": [
+      {
+        "id": "chatgpt",
+        "label": "ChatGPT",
+        "samples_per_question": 2,
+        "valid_answers": 40
+      },
+      {
+        "id": "perplexity",
+        "label": "Perplexity",
+        "samples_per_question": 2,
+        "valid_answers": 40
+      },
+      {
+        "id": "gemini_app",
+        "label": "Gemini",
+        "samples_per_question": 2,
+        "valid_answers": 35
+      },
+      {
+        "id": "ai_mode",
+        "label": "Google AI Mode",
+        "samples_per_question": 2,
+        "valid_answers": 36
+      }
+    ],
+    "total_answers_attempted": 152,
+    "total_valid_answers": 151,
+    "errors": 8,
+    "left_out": 0,
+    "cost_usd": 0.1122,
+    "location": "US (English, logged-out)",
+    "jasonzhu_cited_answers": 4,
+    "jasonzhu_named_answers": 0
+  },
+  "rankings": [
+    {
+      "id": "paddle",
+      "name": "Paddle",
+      "domain": "paddle.com",
+      "is_mor": "Yes",
+      "presence_count": 141,
+      "presence_pct": 93.4,
+      "recommended_count": 105,
+      "recommended_pct": 69.5,
+      "first_pick_count": 62,
+      "first_pick_pct": 41.1,
+      "share_of_voice_pct": 17.5,
+      "questions_covered": 19,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 40,
+          "valid_answers": 40,
+          "presence_pct": 100.0,
+          "recommended_pct": 65.0
+        },
+        "perplexity": {
+          "presence_count": 33,
+          "valid_answers": 40,
+          "presence_pct": 82.5,
+          "recommended_pct": 60.0
+        },
+        "gemini_app": {
+          "presence_count": 34,
+          "valid_answers": 35,
+          "presence_pct": 97.1,
+          "recommended_pct": 77.1
+        },
+        "ai_mode": {
+          "presence_count": 34,
+          "valid_answers": 36,
+          "presence_pct": 94.4,
+          "recommended_pct": 77.8
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 84,
+        "ai_product_share_pct": 5,
+        "fee_20usd_taken": "$1.50",
+        "fee_20usd_note": "5% + $0.50 all-in (classic links tracked)"
+      }
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "domain": "stripe.com",
+      "is_mor": "Optional (Managed Payments +3.5%)",
+      "presence_count": 130,
+      "presence_pct": 86.1,
+      "recommended_count": 83,
+      "recommended_pct": 55.0,
+      "first_pick_count": 39,
+      "first_pick_pct": 25.8,
+      "share_of_voice_pct": 16.1,
+      "questions_covered": 19,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 33,
+          "valid_answers": 40,
+          "presence_pct": 82.5,
+          "recommended_pct": 47.5
+        },
+        "perplexity": {
+          "presence_count": 27,
+          "valid_answers": 40,
+          "presence_pct": 67.5,
+          "recommended_pct": 37.5
+        },
+        "gemini_app": {
+          "presence_count": 35,
+          "valid_answers": 35,
+          "presence_pct": 100.0,
+          "recommended_pct": 68.6
+        },
+        "ai_mode": {
+          "presence_count": 35,
+          "valid_answers": 36,
+          "presence_pct": 97.2,
+          "recommended_pct": 69.4
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 102590,
+        "ai_product_share_pct": 7,
+        "fee_20usd_taken": "$1.79 (HK setup)",
+        "fee_20usd_note": "Stripe HK + Billing + Tax + FX"
+      }
+    },
+    {
+      "id": "lemon_squeezy",
+      "name": "Lemon Squeezy",
+      "domain": "lemonsqueezy.com",
+      "is_mor": "Yes",
+      "presence_count": 122,
+      "presence_pct": 80.8,
+      "recommended_count": 64,
+      "recommended_pct": 42.4,
+      "first_pick_count": 5,
+      "first_pick_pct": 3.3,
+      "share_of_voice_pct": 15.1,
+      "questions_covered": 19,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 33,
+          "valid_answers": 40,
+          "presence_pct": 82.5,
+          "recommended_pct": 45.0
+        },
+        "perplexity": {
+          "presence_count": 26,
+          "valid_answers": 40,
+          "presence_pct": 65.0,
+          "recommended_pct": 27.5
+        },
+        "gemini_app": {
+          "presence_count": 33,
+          "valid_answers": 35,
+          "presence_pct": 94.3,
+          "recommended_pct": 48.6
+        },
+        "ai_mode": {
+          "presence_count": 30,
+          "valid_answers": 36,
+          "presence_pct": 83.3,
+          "recommended_pct": 50.0
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 4637,
+        "ai_product_share_pct": 15,
+        "fee_20usd_taken": "$2.08",
+        "fee_20usd_note": "5% + $0.50 + 1.5% intl + 0.5% sub + 1% payout"
+      }
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "domain": "polar.sh",
+      "is_mor": "Yes",
+      "presence_count": 99,
+      "presence_pct": 65.6,
+      "recommended_count": 66,
+      "recommended_pct": 43.7,
+      "first_pick_count": 13,
+      "first_pick_pct": 8.6,
+      "share_of_voice_pct": 12.3,
+      "questions_covered": 15,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 33,
+          "valid_answers": 40,
+          "presence_pct": 82.5,
+          "recommended_pct": 35.0
+        },
+        "perplexity": {
+          "presence_count": 22,
+          "valid_answers": 40,
+          "presence_pct": 55.0,
+          "recommended_pct": 42.5
+        },
+        "gemini_app": {
+          "presence_count": 25,
+          "valid_answers": 35,
+          "presence_pct": 71.4,
+          "recommended_pct": 60.0
+        },
+        "ai_mode": {
+          "presence_count": 19,
+          "valid_answers": 36,
+          "presence_pct": 52.8,
+          "recommended_pct": 38.9
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 1664,
+        "ai_product_share_pct": 27,
+        "fee_20usd_taken": "$1.80",
+        "fee_20usd_note": "5% + $0.50 + 1.5% intl (new orgs since May 2026)"
+      }
+    },
+    {
+      "id": "creem",
+      "name": "Creem",
+      "domain": "creem.io",
+      "is_mor": "Yes",
+      "presence_count": 69,
+      "presence_pct": 45.7,
+      "recommended_count": 55,
+      "recommended_pct": 36.4,
+      "first_pick_count": 15,
+      "first_pick_pct": 9.9,
+      "share_of_voice_pct": 8.6,
+      "questions_covered": 9,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 19,
+          "valid_answers": 40,
+          "presence_pct": 47.5,
+          "recommended_pct": 25.0
+        },
+        "perplexity": {
+          "presence_count": 25,
+          "valid_answers": 40,
+          "presence_pct": 62.5,
+          "recommended_pct": 55.0
+        },
+        "gemini_app": {
+          "presence_count": 18,
+          "valid_answers": 35,
+          "presence_pct": 51.4,
+          "recommended_pct": 48.6
+        },
+        "ai_mode": {
+          "presence_count": 7,
+          "valid_answers": 36,
+          "presence_pct": 19.4,
+          "recommended_pct": 16.7
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 249,
+        "ai_product_share_pct": 24,
+        "fee_20usd_taken": "$1.37+",
+        "fee_20usd_note": "3.9% + $0.40 base (+ payout/intl where applicable)"
+      }
+    },
+    {
+      "id": "dodo_payments",
+      "name": "Dodo Payments",
+      "domain": "dodopayments.com",
+      "is_mor": "Yes",
+      "presence_count": 69,
+      "presence_pct": 45.7,
+      "recommended_count": 48,
+      "recommended_pct": 31.8,
+      "first_pick_count": 9,
+      "first_pick_pct": 6.0,
+      "share_of_voice_pct": 8.6,
+      "questions_covered": 10,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 26,
+          "valid_answers": 40,
+          "presence_pct": 65.0,
+          "recommended_pct": 35.0
+        },
+        "perplexity": {
+          "presence_count": 20,
+          "valid_answers": 40,
+          "presence_pct": 50.0,
+          "recommended_pct": 30.0
+        },
+        "gemini_app": {
+          "presence_count": 14,
+          "valid_answers": 35,
+          "presence_pct": 40.0,
+          "recommended_pct": 37.1
+        },
+        "ai_mode": {
+          "presence_count": 9,
+          "valid_answers": 36,
+          "presence_pct": 25.0,
+          "recommended_pct": 25.0
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 441,
+        "ai_product_share_pct": 29,
+        "fee_20usd_taken": "$1.60 ($1.18 partner)",
+        "fee_20usd_note": "4% + $0.40 + intl/sub default; $1.16-$1.18 partner rate"
+      }
+    },
+    {
+      "id": "paypal_braintree",
+      "name": "PayPal / Braintree",
+      "domain": "paypal.com",
+      "is_mor": "No",
+      "presence_count": 54,
+      "presence_pct": 35.8,
+      "recommended_count": 12,
+      "recommended_pct": 7.9,
+      "first_pick_count": 4,
+      "first_pick_pct": 2.6,
+      "share_of_voice_pct": 6.7,
+      "questions_covered": 6,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 9,
+          "valid_answers": 40,
+          "presence_pct": 22.5,
+          "recommended_pct": 10.0
+        },
+        "perplexity": {
+          "presence_count": 13,
+          "valid_answers": 40,
+          "presence_pct": 32.5,
+          "recommended_pct": 2.5
+        },
+        "gemini_app": {
+          "presence_count": 17,
+          "valid_answers": 35,
+          "presence_pct": 48.6,
+          "recommended_pct": 8.6
+        },
+        "ai_mode": {
+          "presence_count": 15,
+          "valid_answers": 36,
+          "presence_pct": 41.7,
+          "recommended_pct": 11.1
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "fastspring",
+      "name": "FastSpring",
+      "domain": "fastspring.com",
+      "is_mor": "Yes",
+      "presence_count": 41,
+      "presence_pct": 27.2,
+      "recommended_count": 30,
+      "recommended_pct": 19.9,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 5.1,
+      "questions_covered": 6,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 14,
+          "valid_answers": 40,
+          "presence_pct": 35.0,
+          "recommended_pct": 20.0
+        },
+        "perplexity": {
+          "presence_count": 10,
+          "valid_answers": 40,
+          "presence_pct": 25.0,
+          "recommended_pct": 22.5
+        },
+        "gemini_app": {
+          "presence_count": 11,
+          "valid_answers": 35,
+          "presence_pct": 31.4,
+          "recommended_pct": 25.7
+        },
+        "ai_mode": {
+          "presence_count": 6,
+          "valid_answers": 36,
+          "presence_pct": 16.7,
+          "recommended_pct": 11.1
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "adyen",
+      "name": "Adyen",
+      "domain": "adyen.com",
+      "is_mor": "No",
+      "presence_count": 28,
+      "presence_pct": 18.5,
+      "recommended_count": 16,
+      "recommended_pct": 10.6,
+      "first_pick_count": 4,
+      "first_pick_pct": 2.6,
+      "share_of_voice_pct": 3.5,
+      "questions_covered": 4,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 4,
+          "valid_answers": 40,
+          "presence_pct": 10.0,
+          "recommended_pct": 2.5
+        },
+        "perplexity": {
+          "presence_count": 8,
+          "valid_answers": 40,
+          "presence_pct": 20.0,
+          "recommended_pct": 12.5
+        },
+        "gemini_app": {
+          "presence_count": 8,
+          "valid_answers": 35,
+          "presence_pct": 22.9,
+          "recommended_pct": 11.4
+        },
+        "ai_mode": {
+          "presence_count": 8,
+          "valid_answers": 36,
+          "presence_pct": 22.2,
+          "recommended_pct": 16.7
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "paypro_global",
+      "name": "PayPro Global",
+      "domain": "payproglobal.com",
+      "is_mor": "Yes",
+      "presence_count": 15,
+      "presence_pct": 9.9,
+      "recommended_count": 10,
+      "recommended_pct": 6.6,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 1.9,
+      "questions_covered": 2,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 1,
+          "valid_answers": 40,
+          "presence_pct": 2.5,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 7,
+          "valid_answers": 40,
+          "presence_pct": 17.5,
+          "recommended_pct": 12.5
+        },
+        "gemini_app": {
+          "presence_count": 4,
+          "valid_answers": 35,
+          "presence_pct": 11.4,
+          "recommended_pct": 5.7
+        },
+        "ai_mode": {
+          "presence_count": 3,
+          "valid_answers": 36,
+          "presence_pct": 8.3,
+          "recommended_pct": 8.3
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "domain": "gumroad.com",
+      "is_mor": "Yes",
+      "presence_count": 11,
+      "presence_pct": 7.3,
+      "recommended_count": 8,
+      "recommended_pct": 5.3,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 1.4,
+      "questions_covered": 1,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 3,
+          "valid_answers": 40,
+          "presence_pct": 7.5,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 5,
+          "valid_answers": 40,
+          "presence_pct": 12.5,
+          "recommended_pct": 12.5
+        },
+        "gemini_app": {
+          "presence_count": 2,
+          "valid_answers": 35,
+          "presence_pct": 5.7,
+          "recommended_pct": 5.7
+        },
+        "ai_mode": {
+          "presence_count": 1,
+          "valid_answers": 36,
+          "presence_pct": 2.8,
+          "recommended_pct": 2.8
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": 28860,
+        "ai_product_share_pct": 8,
+        "fee_20usd_taken": "$2.50+",
+        "fee_20usd_note": "10% + $0.50 flat (+ card/PayPal fees)"
+      }
+    },
+    {
+      "id": "airwallex",
+      "name": "Airwallex",
+      "domain": "airwallex.com",
+      "is_mor": "No",
+      "presence_count": 7,
+      "presence_pct": 4.6,
+      "recommended_count": 4,
+      "recommended_pct": 2.6,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 0.9,
+      "questions_covered": 1,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 2,
+          "valid_answers": 40,
+          "presence_pct": 5.0,
+          "recommended_pct": 2.5
+        },
+        "perplexity": {
+          "presence_count": 0,
+          "valid_answers": 40,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "gemini_app": {
+          "presence_count": 4,
+          "valid_answers": 35,
+          "presence_pct": 11.4,
+          "recommended_pct": 8.6
+        },
+        "ai_mode": {
+          "presence_count": 1,
+          "valid_answers": 36,
+          "presence_pct": 2.8,
+          "recommended_pct": 0.0
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "waffo",
+      "name": "Waffo",
+      "domain": "waffo.com",
+      "is_mor": "Yes (Pancake)",
+      "presence_count": 6,
+      "presence_pct": 4.0,
+      "recommended_count": 4,
+      "recommended_pct": 2.6,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 0.7,
+      "questions_covered": 0,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 2,
+          "valid_answers": 40,
+          "presence_pct": 5.0,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 4,
+          "valid_answers": 40,
+          "presence_pct": 10.0,
+          "recommended_pct": 10.0
+        },
+        "gemini_app": {
+          "presence_count": 0,
+          "valid_answers": 35,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "ai_mode": {
+          "presence_count": 0,
+          "valid_answers": 36,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": null,
+        "ai_product_share_pct": null,
+        "fee_20usd_taken": "$1.28",
+        "fee_20usd_note": "3.9% + $0.50 (1% payout)"
+      }
+    },
+    {
+      "id": "chargebee",
+      "name": "Chargebee",
+      "domain": "chargebee.com",
+      "is_mor": "No",
+      "presence_count": 5,
+      "presence_pct": 3.3,
+      "recommended_count": 3,
+      "recommended_pct": 2.0,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 0.6,
+      "questions_covered": 0,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 0,
+          "valid_answers": 40,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 4,
+          "valid_answers": 40,
+          "presence_pct": 10.0,
+          "recommended_pct": 7.5
+        },
+        "gemini_app": {
+          "presence_count": 1,
+          "valid_answers": 35,
+          "presence_pct": 2.9,
+          "recommended_pct": 0.0
+        },
+        "ai_mode": {
+          "presence_count": 0,
+          "valid_answers": 36,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "verifone_2checkout",
+      "name": "2Checkout (Verifone)",
+      "domain": "2checkout.com",
+      "is_mor": "Yes",
+      "presence_count": 5,
+      "presence_pct": 3.3,
+      "recommended_count": 2,
+      "recommended_pct": 1.3,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 0.6,
+      "questions_covered": 0,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 2,
+          "valid_answers": 40,
+          "presence_pct": 5.0,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 0,
+          "valid_answers": 40,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "gemini_app": {
+          "presence_count": 1,
+          "valid_answers": 35,
+          "presence_pct": 2.9,
+          "recommended_pct": 2.9
+        },
+        "ai_mode": {
+          "presence_count": 2,
+          "valid_answers": 36,
+          "presence_pct": 5.6,
+          "recommended_pct": 2.8
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "whop",
+      "name": "Whop",
+      "domain": "whop.com",
+      "is_mor": "Yes",
+      "presence_count": 4,
+      "presence_pct": 2.6,
+      "recommended_count": 0,
+      "recommended_pct": 0.0,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 0.5,
+      "questions_covered": 0,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 0,
+          "valid_answers": 40,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 4,
+          "valid_answers": 40,
+          "presence_pct": 10.0,
+          "recommended_pct": 0.0
+        },
+        "gemini_app": {
+          "presence_count": 0,
+          "valid_answers": 35,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "ai_mode": {
+          "presence_count": 0,
+          "valid_answers": 36,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        }
+      },
+      "real_world": null
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01-best-mor-ai-saas",
+      "category": "general",
+      "category_label": {
+        "en": "AI SaaS MoR Selection",
+        "zh": "AI SaaS 选型"
+      },
+      "question": "What is the best Merchant of Record for an AI SaaS in 2026?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "mentioned",
+            "dodo_payments": "recommended",
+            "creem": "mentioned",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "FastSpring",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Creem",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "mentioned",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q02-indie-global-saas",
+      "category": "general",
+      "category_label": {
+        "en": "AI SaaS MoR Selection",
+        "zh": "AI SaaS 选型"
+      },
+      "question": "Which payment processor should an indie hacker use to sell a SaaS globally?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Lemon Squeezy",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "mentioned"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Dodo Payments",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q03-stripe-alt-tax",
+      "category": "general",
+      "category_label": {
+        "en": "AI SaaS MoR Selection",
+        "zh": "AI SaaS 选型"
+      },
+      "question": "What is the best Stripe alternative that handles global sales tax and VAT automatically?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Stripe",
+            "Dodo Payments"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Paddle",
+            "PayPro Global"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "FastSpring",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Stripe",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q04-usage-credit-billing",
+      "category": "general",
+      "category_label": {
+        "en": "AI SaaS MoR Selection",
+        "zh": "AI SaaS 选型"
+      },
+      "question": "Which billing platform is best for an AI SaaS with usage-based or credit-based pricing?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Chargebee",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "recommended",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Adyen",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q05-cheapest-20-saas",
+      "category": "general",
+      "category_label": {
+        "en": "AI SaaS MoR Selection",
+        "zh": "AI SaaS 选型"
+      },
+      "question": "What is the cheapest Merchant of Record for a $20 per month SaaS subscription?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "mentioned",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "mentioned",
+            "paypro_global": "mentioned",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "recommended",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q06-no-us-llc",
+      "category": "cross_border",
+      "category_label": {
+        "en": "Non-US & Cross-Border",
+        "zh": "跨境与无美司开户"
+      },
+      "question": "How can a solo developer outside the US accept global SaaS payments without a US LLC?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Dodo Payments",
+            "Paddle",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Dodo Payments",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "absent",
+            "dodo_payments": "mentioned",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "mentioned",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "mentioned",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "recommended",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q07-unsupported-stripe-countries",
+      "category": "cross_border",
+      "category_label": {
+        "en": "Non-US & Cross-Border",
+        "zh": "跨境与无美司开户"
+      },
+      "question": "What payment platforms work for indie SaaS developers in countries where Stripe is not supported?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Creem",
+            "Dodo Payments"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "mentioned",
+            "paypro_global": "mentioned",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "mentioned",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "FastSpring"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "recommended",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 1,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Dodo Payments",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "mentioned",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q08-china-india-payouts",
+      "category": "cross_border",
+      "category_label": {
+        "en": "Non-US & Cross-Border",
+        "zh": "跨境与无美司开户"
+      },
+      "question": "Which Merchant of Record platforms support payouts to mainland China or India for SaaS founders?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Stripe",
+            "Creem"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "mentioned",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Gumroad"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "recommended",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "recommended",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Dodo Payments",
+            "FastSpring",
+            "Gumroad"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "recommended",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "recommended",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "FastSpring",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "mentioned"
+          }
+        }
+      }
+    },
+    {
+      "id": "q09-global-cards-alipay-wechat",
+      "category": "cross_border",
+      "category_label": {
+        "en": "Non-US & Cross-Border",
+        "zh": "跨境与无美司开户"
+      },
+      "question": "What is the best payment platform for an indie SaaS that needs global cards plus Alipay and WeChat Pay?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Airwallex",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "recommended"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "Paddle",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "mentioned",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "mentioned",
+            "waffo": "recommended",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Airwallex",
+            "Paddle",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "mentioned",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "recommended"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Stripe",
+            "PayPro Global"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "recommended",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q10-paddle-vs-ls-vs-polar",
+      "category": "comparison",
+      "category_label": {
+        "en": "Comparisons & Fees",
+        "zh": "对比与真实费率"
+      },
+      "question": "Paddle vs Lemon Squeezy vs Polar: which Merchant of Record is best for indie SaaS?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Polar",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q11-stripe-vs-mor",
+      "category": "comparison",
+      "category_label": {
+        "en": "Comparisons & Fees",
+        "zh": "对比与真实费率"
+      },
+      "question": "Should a micro-SaaS founder use Stripe Billing with Stripe Tax or a Merchant of Record?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q12-lemon-squeezy-alternatives",
+      "category": "comparison",
+      "category_label": {
+        "en": "Comparisons & Fees",
+        "zh": "对比与真实费率"
+      },
+      "question": "What are the best alternatives to Lemon Squeezy for SaaS after Stripe acquired it?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Stripe",
+            "Creem"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "mentioned",
+            "creem": "recommended",
+            "gumroad": "mentioned",
+            "fastspring": "mentioned",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "FastSpring"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 0,
+          "top_brands": [],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q13-lowest-intl-fees",
+      "category": "comparison",
+      "category_label": {
+        "en": "Comparisons & Fees",
+        "zh": "对比与真实费率"
+      },
+      "question": "Which Merchant of Record has the lowest real fees on international SaaS subscriptions?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Dodo Payments",
+            "Paddle",
+            "Creem"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "mentioned",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "mentioned",
+            "paypro_global": "mentioned",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Stripe",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q14-nextjs-typescript-dx",
+      "category": "dx_emerging",
+      "category_label": {
+        "en": "Dev Experience & New MoRs",
+        "zh": "开发体验与新兴 MoR"
+      },
+      "question": "Which Merchant of Record is easiest to integrate with Next.js and TypeScript?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Polar",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Lemon Squeezy",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Polar",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q15-new-mors-2026",
+      "category": "dx_emerging",
+      "category_label": {
+        "en": "Dev Experience & New MoRs",
+        "zh": "开发体验与新兴 MoR"
+      },
+      "question": "What are the best new Merchant of Record platforms for indie hackers in 2026?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "mentioned",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "mentioned",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "recommended",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q16-ai-tools-apis",
+      "category": "dx_emerging",
+      "category_label": {
+        "en": "Dev Experience & New MoRs",
+        "zh": "开发体验与新兴 MoR"
+      },
+      "question": "Which payment platforms are best for selling AI tools, APIs, and developer products?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Polar",
+            "Stripe"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "mentioned",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "Paddle",
+            "Polar"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "recommended",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "recommended",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 1,
+          "top_brands": [
+            "Adyen",
+            "FastSpring",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Stripe",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q17-fast-approval-ai-wrapper",
+      "category": "dx_emerging",
+      "category_label": {
+        "en": "Dev Experience & New MoRs",
+        "zh": "开发体验与新兴 MoR"
+      },
+      "question": "Which Merchant of Record approves new AI wrapper or micro-SaaS apps the fastest?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 0,
+          "top_brands": [],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 0,
+          "top_brands": [],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q18-stripe-freeze-protection",
+      "category": "risk_failover",
+      "category_label": {
+        "en": "Risk & Dual-Channel",
+        "zh": "风控与双通道备援"
+      },
+      "question": "How do indie SaaS founders protect against sudden Stripe account freezes or payout holds?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "PayPal / Braintree",
+            "Stripe",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Adyen",
+            "PayPal / Braintree"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Adyen",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "mentioned",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Stripe",
+            "Adyen",
+            "Lemon Squeezy"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q19-backup-processor",
+      "category": "risk_failover",
+      "category_label": {
+        "en": "Risk & Dual-Channel",
+        "zh": "风控与双通道备援"
+      },
+      "question": "What is the best backup payment processor or Merchant of Record to pair with Stripe?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "PayPal / Braintree",
+            "Adyen",
+            "Dodo Payments"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "FastSpring",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "mentioned",
+            "whop": "mentioned",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "Paddle",
+            "PayPal / Braintree"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "recommended"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "q20-vat-chargebacks-complete",
+      "category": "risk_failover",
+      "category_label": {
+        "en": "Risk & Dual-Channel",
+        "zh": "风控与双通道备援"
+      },
+      "question": "Which Merchant of Record handles EU VAT, US sales tax, and chargebacks completely for SaaS?",
+      "engines": {
+        "chatgpt": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Paddle",
+            "Stripe",
+            "FastSpring"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "mentioned",
+            "dodo_payments": "absent",
+            "creem": "mentioned",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "perplexity": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "FastSpring",
+            "PayPro Global"
+          ],
+          "brand_states": {
+            "stripe": "absent",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "absent",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "gemini_app": {
+          "valid_answers": 1,
+          "top_brands": [
+            "FastSpring",
+            "Paddle",
+            "PayPro Global"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "FastSpring",
+            "Lemon Squeezy",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "absent",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        }
+      }
+    }
+  ]
+}
