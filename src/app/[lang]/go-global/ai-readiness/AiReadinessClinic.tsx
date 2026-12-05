@@ -264,7 +264,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   // 邮箱门禁（规则见 src/lib/clinic-gate.ts）：gate 是当前这份报告的门禁状态；
   // 解锁令牌放 ref 里，请求时带在 x-clinic-unlock 头上（不进网址，网址会被统计记下来）
   const [gate, setGate] = useState<GateState | null>(null);
+  // 以前留过的邮箱（输入框预填用）；hasToken = 手上有解锁令牌。令牌过期或作废时只扔令牌、邮箱留着
   const [unlockedEmail, setUnlockedEmail] = useState<string | null>(null);
+  const [hasToken, setHasToken] = useState(false);
   const [unlockNotice, setUnlockNotice] = useState<string | null>(null);
   // 这次打开页面后，已经留邮箱记过基线的域名（页底那一栏据此显示「已记录」）
   const [recheckSavedDomain, setRecheckSavedDomain] = useState<string | null>(null);
@@ -353,6 +355,22 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       .catch(() => {});
   }, []);
 
+  // 解锁令牌不管用了（过期，或者换了密钥）：扔掉令牌，邮箱留着给解锁卡的输入框预填
+  const forgetToken = useCallback(() => {
+    unlockTokenRef.current = null;
+    setHasToken(false);
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(UNLOCK_STORAGE_KEY) || "null") as { email?: unknown } | null;
+      if (saved && typeof saved.email === "string") {
+        window.localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify({ email: saved.email }));
+      } else {
+        window.localStorage.removeItem(UNLOCK_STORAGE_KEY);
+      }
+    } catch {
+      // 读写不了 localStorage 就只在这次打开的页面里生效
+    }
+  }, []);
+
   // 拉取单个域名的报告：优先读缓存（用于 ?domain= 直达 & 竞品 PK），否则实时扫描
   const fetchDomainReport = useCallback(
     async (
@@ -366,10 +384,14 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       scoreDelta: number | null;
     }> => {
       // 留过邮箱的访客带上解锁令牌，接口返回完整报告；没带的拿到的是按门禁裁剪过的
-      const unlockHeaders: Record<string, string> = unlockTokenRef.current
-        ? { [UNLOCK_HEADER]: unlockTokenRef.current }
-        : {};
-      const gateOf = (d: { gate?: GateState }) => (d?.gate && typeof d.gate === "object" ? d.gate : null);
+      const sentToken = unlockTokenRef.current;
+      const unlockHeaders: Record<string, string> = sentToken ? { [UNLOCK_HEADER]: sentToken } : {};
+      const gateOf = (d: { gate?: GateState }) => {
+        const g = d?.gate && typeof d.gate === "object" ? d.gate : null;
+        // 带了令牌、接口却说没解锁 = 令牌不管用了。比对一下 ref，免得把这期间刚换上的新令牌也扔了
+        if (sentToken && g?.enabled && !g.unlocked && unlockTokenRef.current === sentToken) forgetToken();
+        return g;
+      };
       if (opts.preferCache) {
         try {
           const cacheRes = await fetch(
@@ -413,7 +435,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         scoreDelta: typeof data.scoreDelta === "number" ? data.scoreDelta : null,
       };
     },
-    [isZh, lang]
+    [forgetToken, isZh, lang]
   );
 
   // 执行主域名诊断（preferCache=true 用于分享链接直达或点已测列表）
@@ -561,9 +583,12 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     // 以前留过邮箱：取出解锁令牌，下面读报告时带上（要赶在第一次请求之前）
     try {
       const saved = JSON.parse(window.localStorage.getItem(UNLOCK_STORAGE_KEY) || "null") as { token?: unknown; email?: unknown } | null;
-      if (saved && typeof saved.token === "string" && typeof saved.email === "string") {
-        unlockTokenRef.current = saved.token;
+      if (saved && typeof saved.email === "string") {
         setUnlockedEmail(saved.email);
+        if (typeof saved.token === "string") {
+          unlockTokenRef.current = saved.token;
+          setHasToken(true);
+        }
       }
     } catch {
       // 读不了 localStorage（隐私模式、沙盒 webview）就当没留过
@@ -647,6 +672,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     setRecheckSavedDomain(result.report.domain);
     if (result.token) {
       unlockTokenRef.current = result.token;
+      setHasToken(true);
       try {
         window.localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify({ token: result.token, email: result.email }));
       } catch {
@@ -1035,7 +1061,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         </div>
 
         {/* 免费给什么、留邮箱给什么，体检前就写明白（不搞查完才发现要留邮箱） */}
-        {gateOn && !unlockedEmail && (
+        {gateOn && !hasToken && (
           <p className="mt-2 text-xs text-gray-400 leading-relaxed">
             {isZh
               ? `免费：总分、28 项逐项结果、竞品对比和最该先修的 ${FREE_FIX_COUNT} 项修法。其余修法和一键修复 Prompt 填邮箱解锁，完整报告同时发到邮箱。`
@@ -1530,13 +1556,16 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           )}
           {isLocked && (
             <ClinicUnlockForm
+              key={`unlock-${report.domain}-${unlockedEmail ?? ""}`}
               lang={lang}
               domain={report.domain}
+              scannedAt={report.scannedAt}
               source="matrix"
               attribution={attributionRef.current}
               variant="card"
               lockedCount={lockedCount}
               lockedPoints={lockedPoints}
+              defaultEmail={unlockedEmail ?? ""}
               onUnlocked={(r) => handleUnlocked(r, "matrix")}
             />
           )}
@@ -2174,8 +2203,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 {recheckSavedDomain === report.domain ? (
                   <p className="text-xs text-emerald-700">
                     ✓{" "}
-                    {unlockNotice ||
-                      (isZh ? "当前基线已记录，完整报告已发到你的邮箱。" : "Baseline saved and the full report is in your inbox.")}
+                    {unlockNotice || (isZh ? "当前基线已记录。" : "Baseline saved.")}
                   </p>
                 ) : (
                   <div className="space-y-2">
@@ -2186,6 +2214,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       key={`recheck-${report.domain}-${unlockedEmail ?? ""}`}
                       lang={lang}
                       domain={report.domain}
+                      scannedAt={report.scannedAt}
                       source="recheck"
                       attribution={attributionRef.current}
                       variant="inline"

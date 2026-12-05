@@ -22,6 +22,8 @@ export interface UnlockResult {
 interface Props {
   lang: "zh" | "en";
   domain: string;
+  /** 页面上这份报告的扫描时间：服务端按它找到同一份报告来解锁（不传就取这个域名一小时内最近的一份，再没有就现扫） */
+  scannedAt?: string;
   /** 留邮箱的位置，记进线索：matrix（明细上方的解锁卡）/ recheck（页底 14 天复测） */
   source: string;
   /** 访客进站时的来源域名和 utm_source，页面加载时记下的 */
@@ -37,11 +39,12 @@ interface Props {
 
 /**
  * 急诊室的留邮箱表单：解锁完整报告，同时把报告发到邮箱。规则见 src/lib/clinic-gate.ts。
- * 反 bot 和订阅框一样：看不见的 website 输入框 + 表单出现时间戳，服务端校验。
+ * 反 bot：看不见的 website 输入框 + 表单出现了多久（页面自己算经过的毫秒数，不传时间戳：访客电脑时钟不准会被误拦），服务端校验。
  */
 export default function ClinicUnlockForm({
   lang,
   domain,
+  scannedAt,
   source,
   attribution,
   variant,
@@ -73,11 +76,12 @@ export default function ClinicUnlockForm({
         body: JSON.stringify({
           action: "unlock",
           domain,
+          scannedAt,
           email: addr,
           lang,
           source,
           website,
-          ts: mountedAt.current,
+          elapsed: mountedAt.current ? Date.now() - mountedAt.current : 0,
           ref: attribution.ref,
           utm_source: attribution.utmSource,
         }),
