@@ -82,6 +82,8 @@ export interface ReadinessIndexData {
     experimental_checks: number;
     elapsed_sec: number;
     llm_cost_usd: number;
+    /** 在哪跑的：github = GitHub 的云服务器（2027-01 起），local = 本地电脑（2026-11、12） */
+    vantage?: "github" | "local";
   };
   summary: {
     avg_score: number;
@@ -97,6 +99,8 @@ export interface ReadinessIndexData {
     markdown_neg_passed_pct: number;
     webmcp_passed_pct: number;
     mcp_card_passed_pct: number;
+    /** 跑榜的机器整站读不到的站（被拦，分数只反映「被拦」），run_readiness_100.mjs 的 unreadableDomains() */
+    unreadable_domains?: string[];
     counts: {
       ai_crawlers_blocked_count: number;
       ai_crawlers_partial_count: number;
@@ -153,6 +157,14 @@ export default function ReadinessIndexView({
   const isZh = lang === "zh";
   // 检查项数以这一期的数据为准（11 月 26 项 = 22 + 4，12 月起 28 项 = 24 + 4），别在文案里写死
   const { checks_total: checksTotal, core_checks: coreChecks, experimental_checks: expChecks } = data.methodology;
+  // 整站读不到的站：表格里标出来，表格下面说明。上一期还能读到的单独点名；换了跑榜的机器（本地电脑 → GitHub 云服务器）时说清原因
+  const unreadableList = data.summary.unreadable_domains ?? [];
+  const unreadable = new Set(unreadableList);
+  const prevIssue = history?.issues.filter((i) => i.issue < data.issue).at(-1);
+  const newlyUnreadable = prevIssue?.unreadable_domains
+    ? unreadableList.filter((d) => !prevIssue.unreadable_domains!.includes(d))
+    : [];
+  const movedToCloud = (data.methodology.vantage ?? "local") === "github" && (prevIssue?.vantage ?? "local") !== "github";
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [quickFilter, setQuickFilter] = useState<
     "all" | "grade_a" | "bots_blocked" | "has_llms" | "nojs_fail" | "has_webmcp"
@@ -450,6 +462,14 @@ export default function ReadinessIndexView({
                         <span className="font-sans text-gray-400">
                           {catLabelMap[row.category]?.[lang] || row.category}
                         </span>
+                        {unreadable.has(row.domain) && (
+                          <span
+                            className="ml-1.5 inline-block rounded border border-amber-200 bg-amber-50 px-1.5 py-px font-sans text-[10px] font-medium text-amber-800"
+                            title={isZh ? "整站拦截了跑榜的机器，读不到页面，分数只反映「被拦」" : "The site blocked the scanner entirely, so the score only reflects the block"}
+                          >
+                            {isZh ? "读不到页面" : "Unreadable"}
+                          </span>
+                        )}
                       </div>
                     </td>
                     {row.status === "error" ? (
@@ -510,6 +530,22 @@ export default function ReadinessIndexView({
             </tbody>
           </table>
         </div>
+        {unreadableList.length > 0 && (
+          <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+            {isZh
+              ? `「读不到页面」：这 ${unreadableList.length} 个站整站拦截了跑榜的机器（返回验证页或 403），拿不到页面内容，分数只说明「被拦」，不说明页面本身做得怎么样：${unreadableList.join("、")}。`
+              : `"Unreadable": these ${unreadableList.length} sites blocked the machine that ran the index entirely (a challenge page or 403), so their pages could not be read. Their scores only reflect the block, not the pages themselves: ${unreadableList.join(", ")}.`}
+            {newlyUnreadable.length > 0 &&
+              (isZh
+                ? `其中 ${newlyUnreadable.join("、")} 上一期还能读到。`
+                : ` ${newlyUnreadable.join(", ")} could still be read last issue.`)}
+            {newlyUnreadable.length > 0 &&
+              movedToCloud &&
+              (isZh
+                ? "这一期起改在 GitHub 的云服务器上跑（之前在本地电脑上），它们可能只拦云服务器 IP；ChatGPT、Perplexity 这些 AI 助手抓网页也是从云服务器发出的，同样可能被拦。"
+                : " From this issue the index runs on GitHub's cloud servers (before: a local computer), so they may block cloud IPs only. AI assistants such as ChatGPT and Perplexity also fetch pages from cloud servers and may be blocked the same way.")}
+          </p>
+        )}
       </section>
 
       {/* 4. 100 站最常见失分项 Top 10 */}

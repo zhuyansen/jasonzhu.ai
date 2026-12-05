@@ -13,6 +13,10 @@ export interface ReadinessHistoryIssue {
   grade_a_count: number;
   llms_txt_passed_pct: number;
   ai_crawlers_blocked_pct: number;
+  /** 在哪跑的：github = GitHub 的云服务器（2027-01 起），local = 本地电脑 */
+  vantage?: "github" | "local";
+  /** 跑榜的机器整站读不到的站 */
+  unreadable_domains?: string[];
   /** 这一期 CSV 在公开仓库里的存档地址 */
   csv: string;
 }
@@ -31,6 +35,8 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
   const issues = history.issues;
   if (issues.length < 2) return null;
   const checkCounts = Array.from(new Set(issues.map((i) => i.checks_total)));
+  // 第一期在 GitHub 云服务器上跑的（之前在本地电脑上）：只拦云服务器 IP 的站会变成读不到，均分跟着低一点
+  const firstCloud = issues.find((i, idx) => idx > 0 && i.vantage === "github" && issues[idx - 1].vantage !== "github");
   const th = "py-3 px-3 whitespace-nowrap";
   const td = "py-3 px-3 font-mono text-gray-700 whitespace-nowrap";
 
@@ -50,6 +56,10 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
             : isZh
               ? "每期同一套检查、同一批 100 个网站。"
               : "Same checks and the same 100 sites every issue."}
+          {firstCloud &&
+            (isZh
+              ? `${firstCloud.issue} 起在 GitHub 的云服务器上跑（之前在本地电脑上）：只拦云服务器 IP 的站会变成读不到，均分会因此低一点。`
+              : ` From ${firstCloud.issue} the index runs on GitHub's cloud servers (before: a local computer). Sites that block cloud IPs only become unreadable, which lowers the average a little.`)}
         </p>
       </div>
       <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
@@ -63,6 +73,7 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
               <th className={th}>{isZh ? "A 级站" : "Grade A"}</th>
               <th className={th}>{isZh ? "有 llms.txt" : "Has llms.txt"}</th>
               <th className={th}>{isZh ? "封 AI 爬虫" : "Blocks AI bots"}</th>
+              <th className={th}>{isZh ? "读不到" : "Unreadable"}</th>
               <th className={`${th} pr-5 text-right`}>{isZh ? "数据" : "Data"}</th>
             </tr>
           </thead>
@@ -83,6 +94,7 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
                 </td>
                 <td className={td}>{i.llms_txt_passed_pct}%</td>
                 <td className={td}>{i.ai_crawlers_blocked_pct}%</td>
+                <td className={td}>{i.unreadable_domains ? i.unreadable_domains.length : "—"}</td>
                 <td className={`${td} pr-5 text-right`}>
                   <a href={i.csv} className="underline underline-offset-2 hover:text-gray-900" rel="noopener">
                     CSV

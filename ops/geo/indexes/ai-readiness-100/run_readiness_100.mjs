@@ -13,7 +13,8 @@
  *
  * 不给 --issue 就用当前北京时间的年月，--out-json / --out-csv 不给就按期数命名；--latest-json 再写一份给页面 import
  * （/geo 和 /geo/ai-readiness-100 读 src/data/indexes/ai-readiness-100-latest.json）。--history-json 往往期文件里加一期，
- * --public-csv 再写一份页面上「下载 CSV」那个文件。每月一期的完整跑法：
+ * --public-csv 再写一份页面上「下载 CSV」那个文件。测到的站不到九成（--min-ok 可改）就以 2 退出、不写文件。
+ * 2027-01 起由 .github/workflows/ai-visibility-monthly.yml 每月最后一天自动跑；手动跑一期的完整命令：
  *   node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs --latest-json src/data/indexes/ai-readiness-100-latest.json \
  *     --history-json src/data/indexes/ai-readiness-100-history.json --public-csv public/data/ai-visibility/ai-readiness-100.csv
  * 检查项数从体检程序的 CHECK_CATALOG 里数（2026-12 起 28 项 = 24 核心 + 4 实验；11 月那期是 26 = 22 + 4，分数不能直接比）。
@@ -50,6 +51,7 @@ function parseArgs(argv) {
     latestJson: "",
     historyJson: "",
     publicCsv: "",
+    minOk: 0,
   };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
@@ -63,6 +65,7 @@ function parseArgs(argv) {
     else if (k === "--latest-json" && v) { args.latestJson = v; i++; }
     else if (k === "--history-json" && v) { args.historyJson = v; i++; }
     else if (k === "--public-csv" && v) { args.publicCsv = v; i++; }
+    else if (k === "--min-ok" && v) { args.minOk = Math.max(0, Number(v) || 0); i++; }
   }
   args.outJson ||= `src/data/indexes/ai-readiness-100-${args.issue}.json`;
   args.outCsv ||= `ops/geo/indexes/ai-readiness-100/ai-readiness-100-${args.issue}.csv`;
@@ -216,6 +219,27 @@ function csvEscape(val) {
 }
 
 /** 往期文件里的一期：页面「往期」表要用的汇总数和这期 CSV 的存档地址 */
+/**
+ * 跑榜的机器整站读不到的站：防火墙拦截 + 不带 JS 读不到正文 + 标题和 meta 都读不到（拿到的是验证页或 403），
+ * 分数只反映「被拦」。在本地电脑上跑的 11、12 月是同样 9 个站；在 GitHub 的云服务器上跑多出 futurepedia.io、mcp.so
+ * （它们只拦云服务器 IP，2026-12-05 试跑对比）。页面把这些站列出来、表格里标「读不到页面」。
+ */
+export function unreadableDomains(rows) {
+  return rows
+    .filter(
+      (r) =>
+        r.status === "ok" &&
+        r.signals?.bot_detection === "failed" &&
+        r.signals?.no_js === "failed" &&
+        ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k))
+    )
+    .map((r) => r.domain)
+    .sort();
+}
+
+/** 在哪跑的：GitHub Actions 上是 github（云服务器 IP），否则 local（2026-11、12 两期是 Jason 的电脑，住宅网络） */
+export const VANTAGE = process.env.GITHUB_ACTIONS === "true" ? "github" : "local";
+
 export function historyEntry(report) {
   const m = report.methodology;
   const s = report.summary;
@@ -231,6 +255,8 @@ export function historyEntry(report) {
     grade_a_count: s.grade_a_count,
     llms_txt_passed_pct: s.llms_txt_passed_pct,
     ai_crawlers_blocked_pct: s.ai_crawlers_blocked_pct,
+    vantage: m.vantage ?? "local",
+    unreadable_domains: s.unreadable_domains ?? [],
     csv: `https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-${report.issue}.csv`,
   };
 }
@@ -255,6 +281,13 @@ async function main() {
   const rows = await runPool(sites, args.concurrency, scanOneWithRetry);
 
   const okRows = rows.filter((r) => r.status === "ok");
+  // 测到的站不到九成（跑的机器网络出问题、被大面积拦）就不发布：以 2 退出、一个文件都不写，线上保留上一期。
+  // 和 AI 推荐月榜（leaderboard_build.py）同一个约定，月榜工作流按退出码 2 记成「没发布」并发告警
+  const minOk = args.minOk || Math.ceil(sites.length * 0.9);
+  if (okRows.length < minOk) {
+    console.error(`只测到 ${okRows.length}/${sites.length} 个站，至少要 ${minOk} 个才发布；这一期不写文件`);
+    process.exit(2);
+  }
   // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
   rows.sort((a, b) => {
     if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
@@ -346,6 +379,7 @@ async function main() {
       experimental_checks: CHECK_EXPERIMENTAL,
       elapsed_sec: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
       llm_cost_usd: 0,
+      vantage: VANTAGE,
     },
     summary: {
       avg_score: avgTotal,
@@ -361,6 +395,7 @@ async function main() {
       markdown_neg_passed_pct: pct(signalStats.markdown_neg_passed_count),
       webmcp_passed_pct: pct(signalStats.webmcp_passed_count),
       mcp_card_passed_pct: pct(signalStats.mcp_card_passed_count),
+      unreadable_domains: unreadableDomains(okRows),
       counts: signalStats,
     },
     categories: categorySummary,
