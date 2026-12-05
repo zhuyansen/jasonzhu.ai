@@ -140,6 +140,10 @@
     {
       "date": "2026-12-01",
       "note": "页面改动（非冻结页，冻结页 0 变更，提交 374d0ab8）：本人英文标准简介去掉中文名（英文页不出现中文），ops/geo/entity-bios.json 的 person.en 改成「Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.」，中文那句和 JSON-LD 的 alternateName 不动。页面上变的是英文博客文章页文末作者卡（87 页，非冻结、作者是本人的英文文章）。改前改后同一环境各构建一次：33,149 个 .html/.rsc 里 348 个变，全在 /en/blog/ 下；32 个冻结页 64 个文件归一化后全部一致。页尾和 /en/about 的同一句在分支 entity/gigalinks-frozen-fixes 上同步改，2027-01-02 合并。"
+    },
+    {
+      "date": "2026-12-05",
+      "note": "给机器读的入口和一页非冻结页，不是实验，没改任何题目对应的页面，冻结页 0 变更：/.well-known/mcp/server-card.json 改由 /api/mcp 同一份工具定义（src/lib/mcp-tools.ts）生成，去掉只在浏览器里运行的 classify_geo_keyword，工具说明、annotations、capabilities 和线上 tools/list 一致；/.well-known/agent-card.json 的 skills 补成 4 个、和 MCP 工具一一对应；六层协议栈指南（/zh、/en/go-global/agent-protocol-stack，非冻结页、没有对应题目）更新 A2A Agent Card 一段（dateModified 2026-12-05）；仓库加 MIT LICENSE（只管代码）和 CONTENT-LICENSE.md（内容保留所有权利）。改前改后同一环境各构建一次：32 个冻结页的 345 个文件（.html/.rsc/.meta/.segments）去掉 BUILD_ID 后全部一致，全站预渲染文件里只有两版指南页变了（指南新加的嵌套列表只用已有的 Tailwind 类，全站 CSS 文件名不变）。"
     }
   ],
   "experiments": [
