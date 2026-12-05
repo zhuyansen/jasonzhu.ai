@@ -5,30 +5,337 @@
   "subtitle_en": "Monthly multi-round sampling across ChatGPT, Perplexity, Gemini, and Google AI Mode on real cross-border SaaS payment & Merchant of Record buyer questions.",
   "subtitle_zh": "基于海外真实英文收款与 Merchant of Record 采购提问，跨 ChatGPT、Perplexity、Gemini 与 Google AI Mode 多轮采样，追踪各收款平台在 AI 答案中的真实推荐率与波动区间。",
   "cadence": "monthly",
-  "affiliated_brands": ["jasonzhu.ai"],
-  "question_filter_prefixes": ["real-pay-", "grid-pay-ai-", "grid-pay-course-"],
+  "affiliated_brands": [
+    "jasonzhu.ai"
+  ],
+  "_note": "2026-12-05 起和 11 月发布的那一期同一套题：20 题 16 家，题目和品牌别名来自 ops/geo/indexes/payments-mor/questions.json，品牌编号、显示名、官网沿用 11 月那期（环比按编号对）。改题要同时改那份文件，并在 CLAUDE.md 记一笔。 公开 CSV（/data/ai-visibility/payments-mor.csv）和收款榜页面的数据由 run_answer_index.py --rescore-from 用同一批回答出，所以 write_csv 是 false。",
+  "rounds": 2,
+  "write_csv": false,
   "questions": [
-    {"id": "real-pay-china-founder", "category": "Cross-Border Onboarding", "question": "What is the best Merchant of Record or payment platform for a Chinese indie founder selling an AI SaaS globally?"},
-    {"id": "real-pay-tax-headaches", "category": "MoR vs Stripe", "question": "Best Merchant of Record for indie SaaS to handle global VAT and sales tax automatically in 2026"},
-    {"id": "real-pay-creem-vs-dodo", "category": "MoR Comparison", "question": "Creem vs Dodo Payments vs Paddle for a $20/month AI SaaS subscription: fees and payout comparison"},
-    {"id": "mor-04", "category": "Lemon Squeezy Migration", "question": "Best Lemon Squeezy alternatives in 2026 for indie SaaS and digital products"},
-    {"id": "mor-05", "category": "AI SaaS Billing", "question": "Which payment platform has the highest adoption among solo AI SaaS founders in 2026?"},
-    {"id": "mor-06", "category": "No-LLC Onboarding", "question": "Can an individual indie developer without a US LLC accept Stripe or MoR subscription payments globally?"},
-    {"id": "mor-07", "category": "Pricing & Net Payout", "question": "Compare net take-home payout on a $20 SaaS subscription across Paddle, Polar, Creem, Dodo Payments, and Stripe"},
-    {"id": "mor-08", "category": "Alipay & WeChat Pay", "question": "Which Merchant of Record platforms support Alipay, WeChat Pay, and global credit cards for SaaS?"},
-    {"id": "mor-09", "category": "Open-Source / Dev Tools", "question": "Best developer-friendly Merchant of Record for open-source SaaS and CLI tools"},
-    {"id": "mor-10", "category": "Chargeback & Risk", "question": "Best payment processor for high-growth AI wrapper SaaS to reduce Stripe freeze and chargeback risk"}
+    {
+      "id": "q01-best-mor-ai-saas",
+      "category": "AI SaaS MoR Selection",
+      "question": "What is the best Merchant of Record for an AI SaaS in 2026?"
+    },
+    {
+      "id": "q02-indie-global-saas",
+      "category": "AI SaaS MoR Selection",
+      "question": "Which payment processor should an indie hacker use to sell a SaaS globally?"
+    },
+    {
+      "id": "q03-stripe-alt-tax",
+      "category": "AI SaaS MoR Selection",
+      "question": "What is the best Stripe alternative that handles global sales tax and VAT automatically?"
+    },
+    {
+      "id": "q04-usage-credit-billing",
+      "category": "AI SaaS MoR Selection",
+      "question": "Which billing platform is best for an AI SaaS with usage-based or credit-based pricing?"
+    },
+    {
+      "id": "q05-cheapest-20-saas",
+      "category": "AI SaaS MoR Selection",
+      "question": "What is the cheapest Merchant of Record for a $20 per month SaaS subscription?"
+    },
+    {
+      "id": "q06-no-us-llc",
+      "category": "Non-US & Cross-Border",
+      "question": "How can a solo developer outside the US accept global SaaS payments without a US LLC?"
+    },
+    {
+      "id": "q07-unsupported-stripe-countries",
+      "category": "Non-US & Cross-Border",
+      "question": "What payment platforms work for indie SaaS developers in countries where Stripe is not supported?"
+    },
+    {
+      "id": "q08-china-india-payouts",
+      "category": "Non-US & Cross-Border",
+      "question": "Which Merchant of Record platforms support payouts to mainland China or India for SaaS founders?"
+    },
+    {
+      "id": "q09-global-cards-alipay-wechat",
+      "category": "Non-US & Cross-Border",
+      "question": "What is the best payment platform for an indie SaaS that needs global cards plus Alipay and WeChat Pay?"
+    },
+    {
+      "id": "q10-paddle-vs-ls-vs-polar",
+      "category": "Comparisons & Fees",
+      "question": "Paddle vs Lemon Squeezy vs Polar: which Merchant of Record is best for indie SaaS?"
+    },
+    {
+      "id": "q11-stripe-vs-mor",
+      "category": "Comparisons & Fees",
+      "question": "Should a micro-SaaS founder use Stripe Billing with Stripe Tax or a Merchant of Record?"
+    },
+    {
+      "id": "q12-lemon-squeezy-alternatives",
+      "category": "Comparisons & Fees",
+      "question": "What are the best alternatives to Lemon Squeezy for SaaS after Stripe acquired it?"
+    },
+    {
+      "id": "q13-lowest-intl-fees",
+      "category": "Comparisons & Fees",
+      "question": "Which Merchant of Record has the lowest real fees on international SaaS subscriptions?"
+    },
+    {
+      "id": "q14-nextjs-typescript-dx",
+      "category": "Dev Experience & New MoRs",
+      "question": "Which Merchant of Record is easiest to integrate with Next.js and TypeScript?"
+    },
+    {
+      "id": "q15-new-mors-2026",
+      "category": "Dev Experience & New MoRs",
+      "question": "What are the best new Merchant of Record platforms for indie hackers in 2026?"
+    },
+    {
+      "id": "q16-ai-tools-apis",
+      "category": "Dev Experience & New MoRs",
+      "question": "Which payment platforms are best for selling AI tools, APIs, and developer products?"
+    },
+    {
+      "id": "q17-fast-approval-ai-wrapper",
+      "category": "Dev Experience & New MoRs",
+      "question": "Which Merchant of Record approves new AI wrapper or micro-SaaS apps the fastest?"
+    },
+    {
+      "id": "q18-stripe-freeze-protection",
+      "category": "Risk & Dual-Channel",
+      "question": "How do indie SaaS founders protect against sudden Stripe account freezes or payout holds?"
+    },
+    {
+      "id": "q19-backup-processor",
+      "category": "Risk & Dual-Channel",
+      "question": "What is the best backup payment processor or Merchant of Record to pair with Stripe?"
+    },
+    {
+      "id": "q20-vat-chargebacks-complete",
+      "category": "Risk & Dual-Channel",
+      "question": "Which Merchant of Record handles EU VAT, US sales tax, and chargebacks completely for SaaS?"
+    }
   ],
   "brands": [
-    {"id": "stripe", "name": "Stripe", "origin": "global_incumbent", "category": "PSP", "domains": ["stripe.com"], "aliases": ["stripe", "stripe atlas", "stripe billing"]},
-    {"id": "paddle", "name": "Paddle", "origin": "global_incumbent", "category": "MoR", "domains": ["paddle.com"], "aliases": ["paddle"]},
-    {"id": "lemon-squeezy", "name": "Lemon Squeezy", "origin": "global_incumbent", "category": "MoR (Winding Down 2027)", "domains": ["lemonsqueezy.com"], "aliases": ["lemon squeezy", "lemonsqueezy"]},
-    {"id": "dodo-payments", "name": "Dodo Payments", "origin": "challenger", "category": "MoR", "domains": ["dodopayments.com"], "aliases": ["dodo payments", "dodopayments"]},
-    {"id": "polar", "name": "Polar", "origin": "challenger", "category": "MoR", "domains": ["polar.sh"], "aliases": ["polar.sh", "polar"]},
-    {"id": "creem", "name": "Creem", "origin": "challenger", "category": "MoR", "domains": ["creem.io"], "aliases": ["creem.io", "creem"]},
-    {"id": "waffo", "name": "Waffo", "origin": "cn_global", "category": "MoR / Cross-Border", "domains": ["waffo.com"], "aliases": ["waffo", "waffo pancake"]},
-    {"id": "gumroad", "name": "Gumroad", "origin": "global_incumbent", "category": "Creator MoR", "domains": ["gumroad.com"], "aliases": ["gumroad"]},
-    {"id": "fastspring", "name": "FastSpring", "origin": "global_incumbent", "category": "Enterprise MoR", "domains": ["fastspring.com"], "aliases": ["fastspring"]},
-    {"id": "paypal", "name": "PayPal", "origin": "global_incumbent", "category": "PSP", "domains": ["paypal.com"], "aliases": ["paypal", "braintree"]}
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "origin": "global_incumbent",
+      "category": "PSP / Optional MoR",
+      "domains": [
+        "stripe.com"
+      ],
+      "aliases": [
+        "stripe",
+        "stripe billing",
+        "stripe tax",
+        "stripe managed payments",
+        "stripe atlas",
+        "stripe.com"
+      ]
+    },
+    {
+      "id": "paddle",
+      "name": "Paddle",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "paddle.com"
+      ],
+      "aliases": [
+        "paddle",
+        "paddle.com",
+        "paddle billing"
+      ]
+    },
+    {
+      "id": "lemon-squeezy",
+      "name": "Lemon Squeezy",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "lemonsqueezy.com"
+      ],
+      "aliases": [
+        "lemon squeezy",
+        "lemonsqueezy",
+        "lemonsqueezy.com"
+      ]
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "origin": "challenger",
+      "category": "MoR",
+      "domains": [
+        "polar.sh"
+      ],
+      "aliases": [
+        "polar.sh",
+        "polar",
+        "polar sh"
+      ]
+    },
+    {
+      "id": "dodo-payments",
+      "name": "Dodo Payments",
+      "origin": "challenger",
+      "category": "MoR",
+      "domains": [
+        "dodopayments.com"
+      ],
+      "aliases": [
+        "dodo payments",
+        "dodopayments",
+        "dodopayments.com",
+        "dodo"
+      ]
+    },
+    {
+      "id": "creem",
+      "name": "Creem",
+      "origin": "challenger",
+      "category": "MoR",
+      "domains": [
+        "creem.io"
+      ],
+      "aliases": [
+        "creem",
+        "creem.io"
+      ]
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "gumroad.com"
+      ],
+      "aliases": [
+        "gumroad",
+        "gumroad.com"
+      ]
+    },
+    {
+      "id": "fastspring",
+      "name": "FastSpring",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "fastspring.com"
+      ],
+      "aliases": [
+        "fastspring",
+        "fastspring.com"
+      ]
+    },
+    {
+      "id": "paypro-global",
+      "name": "PayPro Global",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "payproglobal.com"
+      ],
+      "aliases": [
+        "paypro global",
+        "payproglobal",
+        "payproglobal.com"
+      ]
+    },
+    {
+      "id": "paypal-braintree",
+      "name": "PayPal / Braintree",
+      "origin": "global_incumbent",
+      "category": "PSP",
+      "domains": [
+        "paypal.com"
+      ],
+      "aliases": [
+        "paypal",
+        "braintree",
+        "paypal.com",
+        "braintreepayments.com"
+      ]
+    },
+    {
+      "id": "verifone-2checkout",
+      "name": "2Checkout (Verifone)",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "2checkout.com"
+      ],
+      "aliases": [
+        "2checkout",
+        "verifone",
+        "2checkout.com",
+        "verifone.com"
+      ]
+    },
+    {
+      "id": "chargebee",
+      "name": "Chargebee",
+      "origin": "global_incumbent",
+      "category": "PSP",
+      "domains": [
+        "chargebee.com"
+      ],
+      "aliases": [
+        "chargebee",
+        "chargebee.com"
+      ]
+    },
+    {
+      "id": "whop",
+      "name": "Whop",
+      "origin": "global_incumbent",
+      "category": "MoR",
+      "domains": [
+        "whop.com"
+      ],
+      "aliases": [
+        "whop",
+        "whop.com"
+      ]
+    },
+    {
+      "id": "waffo",
+      "name": "Waffo",
+      "origin": "cn_global",
+      "category": "PSP",
+      "domains": [
+        "waffo.com"
+      ],
+      "aliases": [
+        "waffo",
+        "waffo pancake",
+        "waffo.com"
+      ]
+    },
+    {
+      "id": "adyen",
+      "name": "Adyen",
+      "origin": "global_incumbent",
+      "category": "PSP",
+      "domains": [
+        "adyen.com"
+      ],
+      "aliases": [
+        "adyen",
+        "adyen.com"
+      ]
+    },
+    {
+      "id": "airwallex",
+      "name": "Airwallex",
+      "origin": "global_incumbent",
+      "category": "PSP",
+      "domains": [
+        "airwallex.com"
+      ],
+      "aliases": [
+        "airwallex",
+        "airwallex.com"
+      ]
+    }
   ]
 }

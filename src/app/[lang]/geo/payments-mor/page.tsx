@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
-import indexData from "@/data/indexes/payments-mor-2026-11.json";
+// 最新一期（每月任务覆盖 payments-mor-latest.json，按期存档的是 payments-mor-YYYY-MM.json）
+import indexData from "@/data/indexes/payments-mor-latest.json";
 import AnswerIndexView, { type AnswerIndexData } from "./AnswerIndexView";
 import AnswerIndexB2BBar from "@/components/AnswerIndexB2BBar";
 

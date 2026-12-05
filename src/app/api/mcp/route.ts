@@ -125,7 +125,8 @@ async function executeTool(
             mentionRatePct: r.mention_rate_pct,
             ci95: [r.ci95_low, r.ci95_high],
             roundRangePct: [r.round_min_pct, r.round_max_pct],
-            officialDomainCitedPct: r.cited_rate_pct,
+            // null = 那一期没有统计（payments-mor 2026-11 那一列原来误填的是推荐率，已改成空）
+            officialDomainCitedPct: r.cited_rate_pct ?? null,
             firstMentionPct: r.first_mention_rate_pct,
             byEngine: r.by_engine,
           })),

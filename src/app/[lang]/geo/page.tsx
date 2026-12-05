@@ -3,7 +3,8 @@ import Link from "@/components/Link";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import rawLeaderboard from "@/generated/ai-visibility-leaderboard.json";
-import paymentsData from "@/data/indexes/payments-mor-2026-11.json";
+// 收款榜最新一期（每月任务覆盖 payments-mor-latest.json，按期存档的是 payments-mor-YYYY-MM.json）
+import paymentsData from "@/data/indexes/payments-mor-latest.json";
 import readinessData from "@/data/indexes/ai-readiness-100-2026-11.json";
 import top50CeosData from "@/data/indexes/top50-ai-ceos-entity-2026-12.json";
 import { fmt, stats as crawlerStats } from "@/lib/ai-crawler-stats";

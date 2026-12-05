@@ -424,6 +424,9 @@ def publish_board(
             boards[cid] = aggregate_board(c, [], period=board["period"])
     boards[board["id"]] = board
     save_generated(boards, out_json)
+    if (configs.get(board["id"]) or {}).get("write_csv") is False:
+        # 这张榜的公开 CSV 由别的脚本出（payments-mor：run_answer_index.py，列不一样），这里不覆盖
+        return out_csv_dir / f"{board['id']}.csv"
     return write_board_csv(board, out_csv_dir)
 
 
@@ -596,6 +599,8 @@ def cmd_run_aisa(args: argparse.Namespace) -> int:
         raise SystemExit(f"未知榜单 ID: {args.board}（可选：{', '.join(configs.keys())}）")
     cfg = configs[args.board]
     qs = cfg["questions"]
+    # 轮次：命令行没给就用榜单配置里的（payments-mor 2 轮，和 11 月那期一样；没写的默认 3 轮）
+    rounds = int(args.rounds or cfg.get("rounds") or 3)
     by_text = {q["question"]: q for q in qs}
     engines = [e.strip() for e in args.engines.split(",") if e.strip()]
     unknown = [e for e in engines if e not in bg.ENGINES]
@@ -607,7 +612,7 @@ def cmd_run_aisa(args: argparse.Namespace) -> int:
         [q["question"] for q in qs],
         names=["Jason Zhu", "JasonZhu.AI"],
         engines=engines,
-        samples=args.rounds,
+        samples=rounds,
         max_usd=args.max_usd,
         fresh=True,
     )
@@ -625,7 +630,7 @@ def cmd_run_aisa(args: argparse.Namespace) -> int:
                     "board": args.board,
                     "period": args.period,
                     "engines": engines,
-                    "rounds": args.rounds,
+                    "rounds": rounds,
                     "cost_usd": spent_usd,
                     "errors": errors,
                     "left_out": left_out,
@@ -642,8 +647,8 @@ def cmd_run_aisa(args: argparse.Namespace) -> int:
     csv_p = publish_board(
         configs,
         board,
-        expected_answers=len(qs) * len(engines) * args.rounds,
-        expected_per_engine={e: len(qs) * args.rounds for e in engines},
+        expected_answers=len(qs) * len(engines) * rounds,
+        expected_per_engine={e: len(qs) * rounds for e in engines},
     )
     if csv_p is None:
         print(f"[{args.board}] 报错 {len(errors)} 条（{error_summary(errors)}）| 没问的 {len(left_out)} | 花费 ${spent_usd:.4f}", flush=True)
@@ -841,6 +846,31 @@ def selftest() -> int:
             # 日志里只有计数，不出现上游的报错原文
             summary = error_summary(["chatgpt “Best MoR?”: HTTP 402: balance 0.13 acct_8812", "perplexity “x”: timed out"])
             assert summary == "chatgpt 402 × 1，perplexity 其他 × 1", summary
+
+            # 轮次不给就用榜单配置里的 rounds；配置写了 write_csv: false 的榜不写 CSV（payments-mor 的 CSV 由 run_answer_index.py 出）
+            OUT_JSON.write_text(before[0], encoding="utf-8")  # 上面那步故意截断过，换回完好的
+            cfg2 = {**cfg, "id": "csvless", "rounds": 2, "write_csv": False}
+            (CONFIG_DIR / "csvless.json").write_text(json.dumps(cfg2), encoding="utf-8")
+            seen: dict[str, Any] = {}
+
+            def counting_guard(n_per_engine: int) -> types.ModuleType:
+                pkg = fake_guard([], [])
+                def fake_asked(*a: Any, **k: Any) -> dict[str, Any]:
+                    seen["samples"] = k.get("samples")
+                    rows = [{"question": "Best MoR?", "engine": e, "sample": i, "text": "Paddle and Creem are the usual picks." + long_tail, "cited": []}
+                            for e in ("chatgpt", "perplexity") for i in range(1, n_per_engine + 1)]
+                    return {"cost": 0, "answers": rows, "errors": [], "left_out": []}
+                pkg.asked.asked = fake_asked
+                return pkg
+
+            ns2 = argparse.Namespace(board="csvless", period="2026-12", rounds=None, engines="chatgpt,perplexity", max_usd=1.0, raw_out="")
+            sys.modules["backlink_guard"] = counting_guard(2)
+            assert cmd_run_aisa(ns2) == 0 and seen["samples"] == 2, seen
+            csvless = load_existing_boards(OUT_JSON)["csvless"]
+            assert csvless["methodology"]["total_answers"] == 4 and not (OUT_CSV_DIR / "csvless.csv").exists()
+            # 配置 2 轮时只回来 1 轮：每个引擎刚好是预期的一半 → 照样发布（拒绝的门槛是少于一半）
+            sys.modules["backlink_guard"] = counting_guard(1)
+            assert cmd_run_aisa(ns2) == 0
         finally:
             OUT_JSON, OUT_CSV_DIR, CONFIG_DIR = saved[:3]
             if saved[3] is None:
@@ -851,6 +881,13 @@ def selftest() -> int:
     # Verify real configs load cleanly
     real_cfgs = load_all_configs()
     assert "payments-mor" in real_cfgs and "china-ai-global" in real_cfgs
+    # 收款榜和 11 月发布的那期同一套题：20 题、16 家、2 轮，题号和 ops/geo/indexes/payments-mor/questions.json 一致
+    pm = real_cfgs["payments-mor"]
+    idx = json.loads((ROOT / "ops" / "geo" / "indexes" / "payments-mor" / "questions.json").read_text(encoding="utf-8"))
+    assert len(pm["questions"]) == 20 and len(pm["brands"]) == 16 and pm["rounds"] == 2 and pm["write_csv"] is False
+    assert [q["id"] for q in pm["questions"]] == [q["id"] for q in idx["questions"]]
+    assert [" ".join(q["question"].split()) for q in pm["questions"]] == [" ".join(q["question"].split()) for q in idx["questions"]]
+    assert sorted(b["id"] for b in pm["brands"]) == sorted(b["id"].replace("_", "-") for b in idx["brands"])
     print("leaderboard_build selftest ok")
     return 0
 
@@ -881,7 +918,7 @@ def main() -> int:
     ai = sub.add_parser("run-aisa", help="通过 backlink-guard（AIsa）跑 4 引擎多轮采样并聚合（月度 GitHub Actions 默认用）")
     ai.add_argument("--board", required=True)
     ai.add_argument("--period", default=datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m"))
-    ai.add_argument("--rounds", type=int, default=3)
+    ai.add_argument("--rounds", type=int, default=None, help="每题每引擎采样几轮（不给就用榜单配置里的 rounds，再没有是 3）")
     ai.add_argument("--engines", default="chatgpt,gemini_app,ai_mode,perplexity")
     ai.add_argument("--max-usd", type=float, default=1.50)
     ai.add_argument("--raw-out", default="", help="原始回答临时保存路径（供加密上传 Release，绝不进公开库）")
