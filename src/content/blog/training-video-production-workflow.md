@@ -5,6 +5,7 @@ updated: "2026-11-26"
 category: "咨询培训"
 tags: ["培训课程制作", "教学视频制作", "Claude Code", "Skills", "PaddleOCR", "Remotion", "Excalidraw"]
 excerpt: "2026 年如何高效完成培训课程与教学视频制作？用 Claude Code 串联 4 个开源 Agent Skills（PaddleOCR 解析、Excalidraw 图解、Remotion 编程视频、知识库建站），一套 SOP 跑通从 PDF/PPT 课件到练习题、思维导图、视频与在线课程站的完整流水线。"
+coverImage: "/blog/training-video-production-workflow/cover.png"
 ---
 
 **先给结论**：2026 年做培训课程和教学视频，不再需要纯手工剪辑和反复排版。在 Claude Code 等编程 Agent 中串联 **4 个开源 Agent Skills**（`paddleocr-doc-parsing`、`excalidraw-diagram-skill`、`remotion-video-skill`、`knowledge-site-creator`），即可把静态 **PDF/PPT 课件**自动化转为**结构化讲义、架构图/思维导图、带字幕的 Remotion 教学视频与可交互在线知识库**。

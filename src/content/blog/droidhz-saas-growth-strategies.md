@@ -5,6 +5,7 @@ category: "出海"
 tags: ["SaaS", "增长", "出海", "转化率", "流量"]
 excerpt: "独立开发者droidHZ在网站达到阶段性目标后，深度思考如何进一步放大流量价值和拓展新增长渠道，分享SaaS增长的实战策略。"
 slug: "droidhz-saas-growth-strategies"
+coverImage: "/blog/droidhz-saas-growth-strategies/cover.png"
 ---
 
 # droidHZ出海10个月复盘：SaaS流量放大与增长策略
