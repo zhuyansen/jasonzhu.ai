@@ -7,7 +7,22 @@ import {
   runAiReadinessScan,
   type ScanReport,
 } from "@/lib/ai-readiness-scanner";
-import { backupLead, kvCommand } from "@/lib/lead-backup";
+import {
+  UNLOCK_HEADER,
+  classifyLead,
+  gateEnabled,
+  gateFor,
+  gateSecret,
+  isValidEmail,
+  lockReport,
+  maskEmail,
+  signUnlockToken,
+  verifyUnlockToken,
+  type GateInfo,
+} from "@/lib/clinic-gate";
+import { notifyClinicLead, saveClinicLead, sendClinicReportEmail, type ClinicLead } from "@/lib/clinic-lead";
+import { kvCommand } from "@/lib/lead-backup";
+import { overLimit } from "@/lib/lead-magnet-email";
 import { rateLimit } from "@/lib/rate-limit";
 import { getSupabase } from "@/lib/supabase";
 
@@ -15,6 +30,178 @@ export const dynamic = "force-dynamic";
 
 function hashIp(ip: string): string {
   return createHash("sha256").update(`jasonzhu-ai-clinic:${ip}`).digest("hex").slice(0, 16);
+}
+
+// ─── 邮箱门禁（规则见 src/lib/clinic-gate.ts）──────────────────────────────────
+
+type GateState = GateInfo & { enabled: boolean; unlocked: boolean };
+
+/** 这次请求带没带有效的解锁令牌（x-clinic-unlock 头）；有就返回当初留的邮箱 */
+async function unlockedEmail(request: NextRequest): Promise<string | null> {
+  if (!gateEnabled()) return null;
+  return verifyUnlockToken(request.headers.get(UNLOCK_HEADER), gateSecret());
+}
+
+/** 按门禁裁剪要返回的报告。门禁没开、请求已解锁、失败项不超过 5 项时原样返回 */
+function gated(report: ScanReport, unlocked: boolean): { report: ScanReport; gate: GateState } {
+  const gate = gateFor(report);
+  if (!gateEnabled()) return { report, gate: { ...gate, locked: false, enabled: false, unlocked: false } };
+  if (unlocked || !gate.locked) return { report, gate: { ...gate, locked: false, enabled: true, unlocked } };
+  return { report: lockReport(report, gate), gate: { ...gate, enabled: true, unlocked: false } };
+}
+
+/** 这个域名最近一次存下来的完整报告（解锁时用；隐藏的记录也算，解锁的人刚自己扫过） */
+async function latestSavedReport(domain: string): Promise<ScanReport | null> {
+  try {
+    const { data, error } = await getSupabase()
+      .from("ai_readiness_scans")
+      .select("results")
+      .eq("domain", domain)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .abortSignal(AbortSignal.timeout(4000));
+    const saved = !error && Array.isArray(data) ? (data[0]?.results as ScanReport | null | undefined) : null;
+    if (saved && typeof saved === "object" && Array.isArray(saved.categories) && saved.categories.length > 0) return saved;
+  } catch {
+    // 读不到就现扫
+  }
+  return null;
+}
+
+/** 只留像域名、像 utm 值的短字符串，别的当没传 */
+const cleanHost = (v: unknown) => (typeof v === "string" && /^[a-z0-9.-]{1,80}$/i.test(v) ? v.toLowerCase() : null);
+const cleanTag = (v: unknown) => (typeof v === "string" && /^[\w.-]{1,60}$/.test(v) ? v : null);
+
+/** 留邮箱的请求是不是从本站页面发出来的（本地开发、这次部署自己的预览域名也算） */
+function fromOwnPage(request: NextRequest): boolean {
+  const origin = request.headers.get("origin") || "";
+  const referer = request.headers.get("referer") || "";
+  const allowed = ["https://jasonzhu.ai", "https://www.jasonzhu.ai"];
+  for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) if (host) allowed.push(`https://${host}`);
+  if (/^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/localhost(:\d+)?\//.test(referer)) return true;
+  return allowed.some((o) => origin === o || referer.startsWith(o + "/"));
+}
+
+/**
+ * 留邮箱：解锁完整报告（action=unlock），旧页面的「14 天复测」表单（action=monitor）也走这里。
+ * 存线索 → 给对方发完整报告 → 给 Jason 发即时通知 → 返回解锁令牌和完整报告。三件事互不拖累，哪件失败都照样解锁。
+ * 不把人加进 subscribers：对方只同意了收这份报告（以前 monitor 会顺手订阅，中文快讯会发给英文访客）。
+ */
+async function handleEmailCapture(request: NextRequest, body: Record<string, unknown>, lang: "zh" | "en", action: "unlock" | "monitor") {
+  const t = (zh: string, en: string) => (lang === "en" ? en : zh);
+  const email = String(body?.email || "").trim().toLowerCase();
+
+  let domain: string;
+  try {
+    domain = normalizeAndValidateDomain(String(body?.domain || ""));
+  } catch {
+    return NextResponse.json({ error: t("域名不合法，请重新体检后再试", "Invalid domain. Please run the audit again.") }, { status: 400 });
+  }
+
+  // 反 bot（只对新表单：旧页面的 monitor 请求不带这些字段）。honeypot：真人看不见 website 这个输入框；
+  // time-trap：表单出现不到 1.5 秒就提交的是脚本；Origin：只收本站页面发出的请求。
+  if (action === "unlock") {
+    const ts = typeof body?.ts === "number" ? body.ts : 0;
+    const botReason =
+      String(body?.website || "").trim() !== "" ? "honeypot" : !fromOwnPage(request) ? "origin" : !ts || Date.now() - ts < 1500 ? "timetrap" : null;
+    if (botReason) {
+      console.warn("[ai-readiness] unlock blocked", { reason: botReason, lead: maskEmail(email), domain });
+      return NextResponse.json(
+        { error: t("请求没通过校验，请稍等几秒再点一次", "We could not verify this request. Please wait a few seconds and try again.") },
+        { status: 400 }
+      );
+    }
+  }
+
+  if (!isValidEmail(email)) {
+    return NextResponse.json({ error: t("请输入有效的邮箱地址", "Please enter a valid email address.") }, { status: 400 });
+  }
+
+  // 防有人拿这个接口给别人的邮箱刷信：同一 IP 每小时 10 次（计数在 KV，跨实例有效）
+  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
+  if (await overLimit(`cl:ip:${ip}`, 10, 3600)) {
+    return NextResponse.json({ error: t("请求太频繁了，请稍后再试", "Too many requests. Please try again later.") }, { status: 429 });
+  }
+
+  // 完整报告以服务端为准（分数、等级不信页面传来的）：先读库里最近一次，读不到就现扫
+  let report = await latestSavedReport(domain);
+  if (!report) {
+    try {
+      report = await runAiReadinessScan(domain);
+    } catch (e) {
+      return NextResponse.json(
+        { error: e instanceof Error ? e.message : t("没取到这份报告，请重新体检后再试", "Could not load this report. Please run the audit again.") },
+        { status: 400 }
+      );
+    }
+  }
+
+  const signals = classifyLead(email, domain);
+  const lead: ClinicLead = {
+    email,
+    domain,
+    score: report.score,
+    grade: report.grade,
+    failedCount: report.failedKeys.length,
+    lang,
+    source: action === "monitor" ? "monitor" : String(body?.source || "matrix").replace(/[^a-z0-9_-]/gi, "").slice(0, 24) || "matrix",
+    signals,
+    country: cleanTag(request.headers.get("x-vercel-ip-country")),
+    referrer: cleanHost(body?.ref),
+    utmSource: cleanTag(body?.utm_source),
+    ts: new Date().toISOString(),
+  };
+
+  // 14 天复测档案（沿用原来的 KV 结构，复测提醒任务以后读它）
+  const recheckDate = new Date(Date.now() + 14 * 86400_000).toISOString().slice(0, 10);
+  const [saved, , reportEmailed] = await Promise.all([
+    saveClinicLead(lead),
+    kvCommand([
+      "HSET",
+      "ai_clinic_monitors",
+      `${domain}:${email}`,
+      JSON.stringify({ domain, email, score: lead.score, grade: lead.grade, lang, recheckDueAt: `${recheckDate}T00:00:00.000Z`, ts: lead.ts }),
+    ]),
+    // 同一个邮箱 24 小时最多发 3 封报告；超了照样解锁，只是不再发信
+    (async () => {
+      if (await overLimit(`cl:e:${email}`, 3, 86400)) return false;
+      const sent = await sendClinicReportEmail(lead, report);
+      if (!sent.ok) console.error("[ai-readiness] 报告邮件没发出去", { lead: maskEmail(email), domain, error: sent.error });
+      return sent.ok;
+    })(),
+  ]);
+
+  // 同一个邮箱 + 域名 24 小时只通知 Jason 一次（对方反复点不刷屏）
+  if (!(await overLimit(`cl:n:${email}:${domain}`, 1, 86400))) {
+    const notified = await notifyClinicLead(lead, report, saved, reportEmailed);
+    if (!notified.ok) {
+      console.error("[ai-readiness] 线索通知没发出去", { lead: maskEmail(email), domain, saved, error: notified.error });
+      // 库、KV、通知邮件三处都没留下这条线索：把完整邮箱打进服务端日志（只有自己看得到），这是最后一份记录
+      if (!saved.kv && !saved.supabase) console.error("[ai-readiness] LEAD_NOT_SAVED", JSON.stringify(lead));
+    }
+  }
+
+  const secret = gateSecret();
+  const token = gateEnabled() && secret ? await signUnlockToken(email, secret) : null;
+  return NextResponse.json({
+    success: true,
+    token,
+    report,
+    gate: { ...gateFor(report), locked: false, enabled: gateEnabled(), unlocked: true } satisfies GateState,
+    emailed: reportEmailed,
+    emailType: signals.emailType,
+    domainMatch: signals.domainMatch,
+    recheckDate,
+    message: reportEmailed
+      ? t(
+          `完整报告已发到 ${email}，${domain} 当前基线 ${lead.score} 分已记录（建议 ${recheckDate} 复测）。`,
+          `The full report is on its way to ${email}. Baseline ${lead.score}/100 saved for ${domain} (suggested re-check: ${recheckDate}).`
+        )
+      : t(
+          `已解锁完整报告，${domain} 当前基线 ${lead.score} 分已记录（建议 ${recheckDate} 复测）。`,
+          `Full report unlocked. Baseline ${lead.score}/100 saved for ${domain} (suggested re-check: ${recheckDate}).`
+        ),
+  });
 }
 
 /**
@@ -52,6 +239,8 @@ async function persistScanRecord(
     userAgent: string;
     previousScore: number | null;
     scoreDelta: number | null;
+    /** 这次请求带了有效的解锁令牌时，令牌里的邮箱（看得出「这个人还扫了哪些站」） */
+    notifyEmail: string | null;
   }
 ): Promise<{ savedToSupabase: boolean; savedToKv: boolean }> {
   const categoryScores = Object.fromEntries(
@@ -96,6 +285,7 @@ async function persistScanRecord(
       lang: meta.lang,
       ip_hash: meta.ipHash,
       user_agent: meta.userAgent.slice(0, 250),
+      ...(meta.notifyEmail ? { notify_email: meta.notifyEmail } : {}),
     });
     if (error) {
       console.warn("[ai-readiness] Supabase insert warning:", error.message);
@@ -119,92 +309,10 @@ export async function POST(request: NextRequest) {
     const lang = body?.lang === "en" ? "en" : "zh";
 
     // ─────────────────────────────────────────────────────────────────────
-    // 分支 A：用户提交邮箱开启「掉分守护 & 复诊提醒 + 病历留档」
+    // 分支 A：留邮箱。unlock = 解锁完整报告（门禁）；monitor = 旧页面的「14 天复测」表单，同一套处理
     // ─────────────────────────────────────────────────────────────────────
-    if (action === "monitor") {
-      const rawEmail = String(body?.email || "").trim().toLowerCase();
-      const rawDomain = String(body?.domain || "").trim();
-      const score = Number(body?.score ?? 0);
-      const grade = String(body?.grade || "F");
-
-      if (!rawEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
-        return NextResponse.json(
-          { error: lang === "en" ? "Please enter a valid email address." : "请输入有效的邮箱地址" },
-          { status: 400 }
-        );
-      }
-
-      const domain = normalizeAndValidateDomain(rawDomain);
-      const leadSource = `ai-clinic:${domain}:${score}`;
-      const recheckDateObj = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
-      const recheckDueAt = recheckDateObj.toISOString();
-      const recheckDateStr = recheckDueAt.slice(0, 10);
-
-      // 1) KV 备份线索 + 14 天复测监控哈希
-      await backupLead(rawEmail, leadSource);
-      await kvCommand([
-        "HSET",
-        "ai_clinic_monitors",
-        `${domain}:${rawEmail}`,
-        JSON.stringify({
-          domain,
-          email: rawEmail,
-          score,
-          grade,
-          lang,
-          recheckDueAt,
-          ts: new Date().toISOString(),
-        }),
-      ]);
-
-      // 2) Supabase 写入 ai_readiness_monitors + subscribers + 更新最近一条体检记录
-      try {
-        const supabase = getSupabase();
-        await supabase.from("ai_readiness_monitors").upsert(
-          {
-            domain,
-            email: rawEmail,
-            baseline_score: score,
-            baseline_grade: grade,
-            lang,
-            active: true,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: "domain,email" }
-        );
-
-        await supabase
-          .from("ai_readiness_scans")
-          .update({ notify_email: rawEmail, monitor_enabled: true })
-          .eq("domain", domain)
-          .is("notify_email", null);
-
-        // 同步沉淀进主订阅表 subscribers（若尚未订阅）
-        const { data: existingSub } = await supabase
-          .from("subscribers")
-          .select("id")
-          .eq("email", rawEmail)
-          .single();
-
-        if (!existingSub) {
-          await supabase.from("subscribers").insert({
-            email: rawEmail,
-            source: leadSource,
-            subscribed_at: new Date().toISOString(),
-          });
-        }
-      } catch (e) {
-        console.warn("[ai-readiness] monitor supabase warning:", e);
-      }
-
-      return NextResponse.json({
-        success: true,
-        recheckDate: recheckDateStr,
-        message:
-          lang === "en"
-            ? `14-day re-check scheduled for ${domain} (baseline ${score}/100 → target re-check ${recheckDateStr}, bound to ${rawEmail}).`
-            : `已为 ${domain} 建立「14 天复测档案」（当前基线 ${score} 分 → 预约复测日 ${recheckDateStr}，绑定邮箱：${rawEmail}）！`,
-      });
+    if (action === "unlock" || action === "monitor") {
+      return await handleEmailCapture(request, body, lang, action);
     }
 
     // ─────────────────────────────────────────────────────────────────────
@@ -234,6 +342,7 @@ export async function POST(request: NextRequest) {
       "unknown";
     const userAgent = request.headers.get("user-agent") || "";
 
+    const leadEmail = await unlockedEmail(request);
     const persistence = await persistScanRecord(report, {
       lang,
       source,
@@ -241,11 +350,14 @@ export async function POST(request: NextRequest) {
       userAgent,
       previousScore,
       scoreDelta,
+      notifyEmail: leadEmail,
     });
 
+    const out = gated(report, Boolean(leadEmail));
     return NextResponse.json({
       success: true,
-      report,
+      report: out.report,
+      gate: out.gate,
       previousScore,
       scoreDelta,
       persistence,
@@ -293,10 +405,12 @@ export async function GET(request: NextRequest) {
           Array.isArray(savedReport.categories) &&
           savedReport.categories.length > 0
         ) {
+          const out = gated(savedReport, Boolean(await unlockedEmail(request)));
           return NextResponse.json({
             found: true,
             cached: true,
-            report: savedReport,
+            report: out.report,
+            gate: out.gate,
             previousScore: typeof row.previous_score === "number" ? row.previous_score : null,
             scoreDelta: typeof row.score_delta === "number" ? row.score_delta : null,
             scannedAt: row.created_at || savedReport.scannedAt,
@@ -449,6 +563,7 @@ export async function GET(request: NextRequest) {
     benchmarks,
     recentScans,
     totalScans,
+    gateEnabled: gateEnabled(),
     insights: {
       analyzedDomainsCount,
       avgScore,
