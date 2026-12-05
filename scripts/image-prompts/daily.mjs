@@ -303,6 +303,6 @@ wr("classified.json", "{\n" + Object.entries(classified).map(([k, v]) => `${JSON
 wr("extracted.json", "[\n" + extracted.map((e) => JSON.stringify(e)).join(",\n") + "\n]\n");
 wr("pending.json", pending);
 wr("seen.json", "[" + [...seen].sort().map((s) => JSON.stringify(s)).join(",") + "]\n");
-if (!MANUAL) wr("state.json", { windowEnd: new Date(to).toISOString(), lastRunAt: nowISO, lastRun: { searched: raw.length, processed: picked.length, published: stat.published.length + stat.publishedNoPrompt.length, held: stat.held.length, credits: (cost.aisa.tweets + cost.direct.tweets) * 15, xData: { aisa: cost.aisa.tweets, direct: cost.direct.tweets, ...(cost.aisaDown ? { aisaDown: cost.aisaDown } : {}) } } });
+if (!MANUAL) wr("state.json", { windowEnd: new Date(to).toISOString(), lastRunAt: nowISO, lastRun: { searched: raw.length, processed: picked.length, published: stat.published.length + stat.publishedNoPrompt.length, held: stat.held.length, credits: (cost.aisa.tweets + cost.direct.tweets) * 15, xdataCredits: cost.xdata.credits, xData: { direct: cost.direct.tweets, xdata: cost.xdata.tweets, aisa: cost.aisa.tweets, ...(cost.directDown ? { directDown: cost.directDown } : {}), ...(cost.xdataDown ? { xdataDown: cost.xdataDown } : {}), ...(cost.aisaDown ? { aisaDown: cost.aisaDown } : {}) } } });
 fs.rmSync(WORK, { recursive: true, force: true });
 log("\n✅ 已写入 data/");
