@@ -67,7 +67,8 @@ export default async function ChinaAiGlobalGeoPage({
         url: `${SITE_URL}/${lang}${PATH}`,
         license: "https://creativecommons.org/licenses/by/4.0/",
         creator: { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME },
-        dateModified: rawLeaderboard.generated_at,
+        // generated_at 是哪张榜一更新就变；另一张榜发布时这页的数据没变，不能跟着改日期
+        dateModified: board.updated_at || rawLeaderboard.generated_at,
         distribution: [
           {
             "@type": "DataDownload",
