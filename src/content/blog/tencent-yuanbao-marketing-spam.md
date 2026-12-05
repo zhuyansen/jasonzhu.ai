@@ -4,6 +4,7 @@ date: "2026-02-01"
 category: "营销增长"
 tags: ["腾讯元宝", "营销", "反面案例", "社群运营"]
 excerpt: "腾讯元宝的营销方式令人反感，群发式推广只会招来拉黑。"
+coverImage: "/blog/tencent-yuanbao-marketing-spam/cover.png"
 ---
 
 腾讯元宝的营销真恶心

@@ -1,6 +1,7 @@
 ---
 title: "UK Data Protection Fee: The £52/Year Compliance Must-Pay for SaaS Businesses"
 excerpt: "If your overseas company is registered in the UK and you're running a SaaS business, the data protection fee is a mandatory compliance requirement. Miss the deadline and you're looking at a £4,000 fine."
+coverImage: "/blog/uk-company-data-protection-fee/cover-en.png"
 ---
 
 ## UK Data Protection Fee

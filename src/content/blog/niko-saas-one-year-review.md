@@ -5,6 +5,7 @@ category: "出海"
 tags: ["SaaS", "独立开发", "出海", "SEO", "增长"]
 excerpt: "独立开发者Niko出海一年完整复盘，从105天首单到稳定盈利。拆解需求选品、SEO优化、外链建设、Stripe支付、转化率提升和Reddit增长策略。"
 slug: "niko-saas-one-year-review"
+coverImage: "/blog/niko-saas-one-year-review/cover.png"
 ---
 
 # Niko SaaS出海一年复盘：从0到盈利的完整路径

@@ -5,6 +5,7 @@ updated: "2026-11-29"
 category: "教程"
 tags: ["X增长", "出海", "AIP", "自媒体", "变现"]
 excerpt: "Jason Zhu（jasonzhu.ai）105 页《AIP 出海自媒体实战手册》核心框架：基于 68.7% 训练营完课实操与 GoSail Lab 15+ 期商单经验，14 天跑通 X 平台 0→100 种子粉与 500 粉起接商单闭环。"
+coverImage: "/blog/x-growth-handbook/cover.png"
 ---
 
 **《AIP 出海自媒体实战手册》（105 页，核实更新于 2026-11-29）由 Jason Zhu（jasonzhu.ai）基于 GoSail 写作训练营 68.7% 完课打卡实测与 GoSail Lab 15+ 期出海 AI 商单经验总结**：聚焦 **X（Twitter）平台 14 天冷启动与变现闭环**——前 7 天完成垂直定位与 **0→100 精准种子粉**，后 7 天建立 AI 辅助日更流水线，达到 **500 粉即可对接海外 AI 产品推广商单**或为独立 SaaS 导流。

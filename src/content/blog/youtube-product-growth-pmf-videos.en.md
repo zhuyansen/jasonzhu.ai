@@ -3,6 +3,7 @@ title: '10 Must-Watch YouTube Videos to Master Product, Growth, and PMF'
 excerpt: >-
   A curated list of 10 high-quality YouTube videos to help you systematically
   master product management, growth, and PMF.
+coverImage: "/blog/youtube-product-growth-pmf-videos/cover-en.png"
 ---
 
 I recently dug up 10 exceptional YouTube videos on product fundamentals — covering product management, growth, and PMF. Pure signal, no fluff.

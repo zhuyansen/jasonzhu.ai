@@ -5,6 +5,7 @@ updated: "2026-10-20"
 category: "出海"
 tags: ["英国公司", "数据保护", "合规", "SaaS", "ICO"]
 excerpt: "如果你的海外公司注册在英国且做SaaS业务，数据保护费是合规必缴项，不按时缴纳会面临4000英镑罚款。"
+coverImage: "/blog/uk-company-data-protection-fee/cover.png"
 ---
 
 ## 英国公司数据保护费

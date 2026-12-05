@@ -4,6 +4,7 @@ date: "2026-03-17"
 category: "出入金"
 tags: ["Bitget", "Claude", "订阅", "USDT", "教程"]
 excerpt: "用Bitget Wallet半价订阅Claude的实操教程，IP、地址、卡三件事对齐即可。"
+coverImage: "/blog/bitget-wallet-subscribe-claude/cover.png"
 ---
 
 实操 | 用 Bitget Wallet 半价订阅 Claude

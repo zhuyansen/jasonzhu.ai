@@ -4,6 +4,7 @@ date: "2026-02-17"
 category: "出入金"
 tags: ["LemFi", "出金", "Kraken", "iFast", "套利"]
 excerpt: "发现不错的出金中转方LemFi，首笔汇款手续费免，更能拿10%返现激励，净赚约400+人民币。"
+coverImage: "/blog/lemfi-withdrawal-transit/cover.png"
 ---
 
 最近发现个不错的出金中转方：LemFi（套利拿奖励，首笔汇款LemFi 手续费免，更能拿10%返现激励，净赚 48英镑，约 400+人民币）

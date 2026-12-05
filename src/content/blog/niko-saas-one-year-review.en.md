@@ -1,6 +1,7 @@
 ---
 title: "Niko's One-Year SaaS Journey: The Complete Path from Zero to Profitability"
 excerpt: "Indie developer Niko's full one-year retrospective on building a global SaaS product — from landing his first sale on day 105 to achieving steady profitability. Covers product validation, SEO, link building, Stripe payments, conversion rate optimization, and Reddit growth strategies."
+coverImage: "/blog/niko-saas-one-year-review/cover-en.png"
 ---
 
 # Niko's One-Year SaaS Journey: The Complete Path from Zero to Profitability

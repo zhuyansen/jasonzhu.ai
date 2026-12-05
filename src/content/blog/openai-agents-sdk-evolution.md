@@ -5,6 +5,7 @@ updated: "2026-11-28"
 category: "AI Agent"
 tags: ["AI Agent", "OpenAI", "Anthropic", "SDK", "Harness", "开发者工具"]
 excerpt: "OpenAI 给 Agents SDK 做了一次大升级，核心是把 harness 和 sandbox 做进了 SDK。Anthropic Claude Agent SDK 走的路线刚好是对立的方向——一个「帮你搭好」，一个「给你工具箱」。"
+coverImage: "/blog/openai-agents-sdk-evolution/cover.png"
 ---
 
 **2026-11-28 实测补充（选型边界与供应链安全红线）**：我在企业 AI 工程工作坊与自身自动化流水线里长期对比 OpenAI Agents SDK 与 Claude Agent SDK 两条路线，发现真正决定团队能不能稳定跑进生产的，不只是 Harness 是托管还是自搭，而是**外部 Skills/MCP 挂载前的安全隔离**。我们公开发布的 130,173 个开源 Agent Skill 静态审计研究（工作论文 DOI：`10.5281/zenodo.24420919`，详见 [开源研究与数据集](/zh/research)）实测显示，即便是 ≥5 Star 的热门仓库，也有 **3.3%（约 1/30）** 触发了高危安全评级。

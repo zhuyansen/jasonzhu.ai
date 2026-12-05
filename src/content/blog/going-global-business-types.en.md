@@ -1,6 +1,7 @@
 ---
 title: "Overseas Business Models: SaaS vs. Cross-Border E-Commerce"
 excerpt: "The two main overseas business models are SaaS and cross-border e-commerce — each with its own cost structure and path to profitability."
+coverImage: "/blog/going-global-business-types/cover-en.png"
 ---
 
 Overseas business generally falls into two categories: SaaS (web or app products) and cross-border e-commerce.

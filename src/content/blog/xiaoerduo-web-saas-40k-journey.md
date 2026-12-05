@@ -5,6 +5,7 @@ category: "出海"
 tags: ["SaaS", "出海", "独立开发", "SEO", "Google Ads"]
 excerpt: "小耳朵sir出海Web产品月入4万美元的完整复盘，从需求挖掘到流量增长，从SEO到付费投流，拆解一个全球化SaaS自动赚钱机器的打造过程。"
 slug: "xiaoerduo-web-saas-40k-journey"
+coverImage: "/blog/xiaoerduo-web-saas-40k-journey/cover.png"
 ---
 
 # 小耳朵sir出海Web月入4万刀：从0到全球自动贩卖机的完整历程

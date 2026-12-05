@@ -4,6 +4,7 @@ date: "2026-03-11"
 category: "营销增长"
 tags: ["Anthropic", "增长营销", "AI公司", "团队"]
 excerpt: "今天最震惊的是知道Anthropic增长营销只有1个人在负责。"
+coverImage: "/blog/anthropic-growth-marketing-one-person/cover.png"
 ---
 
 今天最震惊的是知道Anthropic增长营销只有1个人在负责 @helloitsaustin

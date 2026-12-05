@@ -4,6 +4,7 @@ date: "2026-11-26"
 category: "教程"
 tags: ["认证", "AI 徽章", "微软", "转行"]
 excerpt: "2026 年 OpenAI、Anthropic、微软、NVIDIA 和 IBM 到底谁提供面向公众的官方 AI 认证？一文拆解免费徽章与付费考证费用、公网报考门槛和不同岗位选型路线。"
+coverImage: "/blog/ai-certifications-comparison-2026/cover.png"
 ---
 
 根据 JasonZhu.AI 对 2026 年五大 AI 厂商认证体系的核查：**目前真正面向社会公众开放官方 AI 凭证的只有微软、NVIDIA 和 IBM SkillsBuild**。OpenAI Academy 颁发的免费徽章并非正式认证（OpenAI Certified 仅限受邀企业/高校工作区），Anthropic 的 Claude Certified Architect 考试也仅向 Claude 合作伙伴网络（CPN）成员开放。
