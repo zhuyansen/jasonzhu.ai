@@ -1,16 +1,27 @@
 /**
  * Quota & KV storage helper for the GEO Entity Audit tool:
  * - Unauthenticated visitor (未登录): 1 free DeepSeek-powered audit
+ * - Visitor who left an email (留过邮箱，2026-12-05 起): 3 free audits, no sign-up.
+ *   身份来自急诊室同一套解锁令牌（clinic-gate.ts，x-clinic-unlock 头），在急诊室或这里留过一次邮箱，两边都认。
+ *   起因：12-05 唯一一个真实用户第二次查就被要求登录，然后走了。
  * - Authenticated user (已登录 Supabase Auth): 3 free DeepSeek-powered audits
  * - Paid Pro ($1 USD Stripe session): verified + cached in Vercel KV for 30 days
  */
 
 import { createHash } from "crypto";
 import type { NextRequest } from "next/server";
+import { UNLOCK_HEADER, gateSecret, normalizeEmailForLimit, verifyUnlockToken } from "@/lib/clinic-gate";
 import { createClient } from "@/lib/supabase-server";
 
 export const ANON_FREE_LIMIT = 1;
+export const EMAIL_FREE_LIMIT = 3;
 export const AUTH_FREE_LIMIT = 3;
+
+/** 留过邮箱的访客的额度键：邮箱归一（+标签、Gmail 的点算同一个）后取哈希，KV 里不放明文邮箱 */
+export function emailQuotaKey(email: string): string {
+  const h = createHash("sha256").update(`jasonzhu-entity-audit:${normalizeEmailForLimit(email)}`).digest("hex").slice(0, 20);
+  return `entity_audit:quota:email:${h}`;
+}
 
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
 const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
@@ -81,6 +92,8 @@ export function getClientIpHash(request: NextRequest): string {
 
 export interface QuotaIdentity {
   isLoggedIn: boolean;
+  /** 额度从哪来：login = 已登录；email = 留过邮箱（带有效解锁令牌）；anon = 按 IP 算的游客 */
+  via: "login" | "email" | "anon";
   userId: string | null;
   email: string | null;
   quotaKey: string;
@@ -97,6 +110,7 @@ export async function resolveQuotaIdentity(request: NextRequest): Promise<QuotaI
       if (user?.id) {
         return {
           isLoggedIn: true,
+          via: "login",
           userId: user.id,
           email: user.email || null,
           quotaKey: `entity_audit:quota:user:${user.id}`,
@@ -108,9 +122,22 @@ export async function resolveQuotaIdentity(request: NextRequest): Promise<QuotaI
     // Fall back gracefully to anonymous quota if Supabase cookies/env unavailable
   }
 
+  const tokenEmail = await verifyUnlockToken(request.headers.get(UNLOCK_HEADER), gateSecret());
+  if (tokenEmail) {
+    return {
+      isLoggedIn: false,
+      via: "email",
+      userId: null,
+      email: tokenEmail,
+      quotaKey: emailQuotaKey(tokenEmail),
+      limit: EMAIL_FREE_LIMIT,
+    };
+  }
+
   const ipHash = getClientIpHash(request);
   return {
     isLoggedIn: false,
+    via: "anon",
     userId: null,
     email: null,
     quotaKey: `entity_audit:quota:anon:${ipHash}`,
@@ -120,6 +147,7 @@ export async function resolveQuotaIdentity(request: NextRequest): Promise<QuotaI
 
 export interface QuotaStatus {
   isLoggedIn: boolean;
+  via: QuotaIdentity["via"];
   email: string | null;
   used: number;
   limit: number;
@@ -136,6 +164,7 @@ export async function getQuotaStatus(identity: QuotaIdentity): Promise<QuotaStat
   }
   return {
     isLoggedIn: identity.isLoggedIn,
+    via: identity.via,
     email: identity.email,
     used,
     limit: identity.limit,
@@ -166,6 +195,7 @@ export async function consumeQuota(identity: QuotaIdentity): Promise<{ allowed: 
     allowed: newUsed <= identity.limit,
     status: {
       isLoggedIn: identity.isLoggedIn,
+      via: identity.via,
       email: identity.email,
       used: newUsed,
       limit: identity.limit,

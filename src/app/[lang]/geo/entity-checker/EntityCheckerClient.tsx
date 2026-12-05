@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
 import QuickAttributionBanner from "@/components/QuickAttributionBanner";
+import { UNLOCK_HEADER } from "@/lib/clinic-gate";
+import EntityEmailUnlock, { type EntityUnlockResult } from "./EntityEmailUnlock";
 import { ENTITY_DEMO_PRESETS, type EntityDemoPreset } from "@/lib/entity-demo-presets";
 import { track } from "@/lib/track";
 import type {
@@ -11,8 +13,13 @@ import type {
   ProEntityAuditExtras,
 } from "@/lib/geo-entity-auditor";
 
+/** 和急诊室共用的解锁令牌（留过一次邮箱，两个工具都认）：{ token, email }，请求时 token 放 x-clinic-unlock 头 */
+const UNLOCK_STORAGE_KEY = "clinic_unlock_v1";
+
 interface QuotaInfo {
   isLoggedIn: boolean;
+  /** login = 已登录；email = 留过邮箱；anon = 游客（按 IP） */
+  via?: "login" | "email" | "anon";
   email: string | null;
   used: number;
   limit: number;
@@ -73,6 +80,11 @@ export default function EntityCheckerClient({
 
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [gateCode, setGateCode] = useState<"LOGIN_REQUIRED" | "UPGRADE_REQUIRED" | null>(null);
+  // 留邮箱换次数（2026-12-05 起）：令牌放 ref，邮箱留着给输入框预填
+  const unlockTokenRef = useRef<string | null>(null);
+  const [savedEmail, setSavedEmail] = useState<string | null>(null);
+  const [unlockNotice, setUnlockNotice] = useState<string | null>(null);
+  const source = currentPath.includes("top50-ai-ceos") ? "top50-ai-ceos" : "entity-checker";
 
   const [loading, setLoading] = useState(false);
   const [proLoading, setProLoading] = useState(false);
@@ -86,15 +98,47 @@ export default function EntityCheckerClient({
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
 
-  // Load current user's quota on mount
+  const unlockHeaders = useCallback(
+    (): Record<string, string> => (unlockTokenRef.current ? { [UNLOCK_HEADER]: unlockTokenRef.current } : {}),
+    []
+  );
+
+  // 带了令牌、接口却按游客算 = 令牌过期或换了密钥：扔掉令牌，邮箱留着预填。比对 ref，免得把这期间刚换上的新令牌也扔了
+  const dropStaleToken = useCallback((sent: string | null, q: QuotaInfo | undefined) => {
+    if (!sent || q?.via !== "anon" || unlockTokenRef.current !== sent) return;
+    unlockTokenRef.current = null;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(UNLOCK_STORAGE_KEY) || "null") as { email?: unknown } | null;
+      if (saved && typeof saved.email === "string") {
+        window.localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify({ email: saved.email }));
+      } else {
+        window.localStorage.removeItem(UNLOCK_STORAGE_KEY);
+      }
+    } catch {
+      // 读写不了 localStorage 就只在这次打开的页面里生效
+    }
+  }, []);
+
+  // Load current user's quota on mount（先取出留过邮箱时存的令牌，第一次请求就带上）
   useEffect(() => {
-    fetch("/api/entity-audit")
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(UNLOCK_STORAGE_KEY) || "null") as { token?: unknown; email?: unknown } | null;
+      if (saved && typeof saved.email === "string") setSavedEmail(saved.email);
+      if (saved && typeof saved.token === "string") unlockTokenRef.current = saved.token;
+    } catch {
+      // 读不了 localStorage（隐私模式）就当没留过
+    }
+    const sent = unlockTokenRef.current;
+    fetch("/api/entity-audit", { headers: unlockHeaders() })
       .then((r) => r.json())
       .then((d) => {
-        if (d?.quota) setQuota(d.quota);
+        if (d?.quota) {
+          setQuota(d.quota);
+          dropStaleToken(sent, d.quota);
+        }
       })
       .catch(() => {});
-  }, []);
+  }, [dropStaleToken, unlockHeaders]);
 
   const runFreeAudit = useCallback(
     async (params: { entityName: string; companyName: string; domain: string; altName: string }) => {
@@ -106,14 +150,17 @@ export default function EntityCheckerClient({
       setError(null);
       setGateCode(null);
       try {
-        const source = currentPath.includes("top50-ai-ceos") ? "top50-ai-ceos" : "entity-checker";
+        const sent = unlockTokenRef.current;
         const res = await fetch("/api/entity-audit", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...unlockHeaders() },
           body: JSON.stringify({ ...params, lang, source }),
         });
         const data = await res.json();
-        if (data?.quota) setQuota(data.quota);
+        if (data?.quota) {
+          setQuota(data.quota);
+          dropStaleToken(sent, data.quota);
+        }
         if (!res.ok || !data.success) {
           if (data?.code === "LOGIN_REQUIRED" || data?.code === "UPGRADE_REQUIRED") {
             setGateCode(data.code);
@@ -124,14 +171,33 @@ export default function EntityCheckerClient({
         setIsDemoPreview(false);
         setReport(data.report);
         setProData(null);
+        setUnlockNotice(null);
       } catch {
         setError(isZh ? "网络超时，请稍后重试" : "Network error — please try again.");
       } finally {
         setLoading(false);
       }
     },
-    [currentPath, isZh, lang]
+    [dropStaleToken, isZh, lang, source, unlockHeaders]
   );
+
+  // 留邮箱成功：记住令牌（下次来、在急诊室也不用再填），接着把刚才被拦下的那次体检跑完
+  function handleEmailUnlocked(result: EntityUnlockResult) {
+    unlockTokenRef.current = result.token;
+    setSavedEmail(result.email);
+    try {
+      window.localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify({ token: result.token, email: result.email }));
+    } catch {
+      // 存不了就只在这次打开的页面里有效
+    }
+    setQuota(result.quota);
+    setGateCode(null);
+    setError(null);
+    setUnlockNotice(result.message);
+    // 统计里不带邮箱，只记是哪类邮箱、和填的网站是不是同一个域名
+    track("entity_email_unlock", { email_type: result.emailType, domain_match: result.domainMatch, source });
+    if (result.quota.remaining > 0) void runFreeAudit({ entityName, companyName, domain, altName });
+  }
 
   // If returning from Stripe Checkout with ?pro_session=cs_..., unlock and load the Pro report automatically!
   useEffect(() => {
@@ -256,14 +322,18 @@ export default function EntityCheckerClient({
                 ? isZh
                   ? `已登录 · 免费剩余 ${quota.remaining}/${quota.limit} 次`
                   : `Signed In · ${quota.remaining}/${quota.limit} Free Left`
-                : isZh
-                  ? `游客 · 免费剩余 ${quota.remaining}/${quota.limit} 次`
-                  : `Guest · ${quota.remaining}/${quota.limit} Free Left`}
+                : quota.via === "email"
+                  ? isZh
+                    ? `已留邮箱 · 免费剩余 ${quota.remaining}/${quota.limit} 次`
+                    : `Email · ${quota.remaining}/${quota.limit} Free Left`
+                  : isZh
+                    ? `游客 · 免费剩余 ${quota.remaining}/${quota.limit} 次`
+                    : `Guest · ${quota.remaining}/${quota.limit} Free Left`}
             </span>
           )}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className={`rounded-xl border p-3.5 ${!quota?.isLoggedIn ? "border-emerald-300 bg-white" : "border-gray-200 bg-white/80"}`}>
+          <div className={`rounded-xl border p-3.5 ${!quota?.isLoggedIn && quota?.via !== "email" ? "border-emerald-300 bg-white" : "border-gray-200 bg-white/80"}`}>
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-gray-900">
                 {isZh ? "① 游客免登录" : "1. Guest (No Login)"}
@@ -279,13 +349,13 @@ export default function EntityCheckerClient({
             </p>
           </div>
 
-          <div className={`rounded-xl border p-3.5 ${quota?.isLoggedIn ? "border-emerald-300 bg-white" : "border-gray-200 bg-white/80"}`}>
+          <div className={`rounded-xl border p-3.5 ${quota?.isLoggedIn || quota?.via === "email" ? "border-emerald-300 bg-white" : "border-gray-200 bg-white/80"}`}>
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold text-gray-900">
-                {isZh ? "② 免费注册 / 登录" : "2. Signed-In Free"}
+                {isZh ? "② 留邮箱或登录" : "2. Email or Sign In"}
               </span>
               <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                {quota?.isLoggedIn
+                {quota?.isLoggedIn || quota?.via === "email"
                   ? isZh
                     ? `剩 ${quota.remaining}/${quota.limit} 次`
                     : `${quota.remaining}/${quota.limit} Left`
@@ -299,9 +369,15 @@ export default function EntityCheckerClient({
                 isZh
                   ? `已登录（${quota.email || "会员"}），享 3 次免费 DeepSeek 实体体检 + 全部 JSON-LD 修复代码。`
                   : `Signed in (${quota.email || "user"}) with 3 free DeepSeek entity audits + JSON-LD patches.`
+              ) : quota?.via === "email" ? (
+                isZh
+                  ? "已留邮箱，享 3 次免费 DeepSeek 实体体检，不用注册。"
+                  : "Email added: 3 free DeepSeek entity audits, no sign-up."
               ) : (
                 <>
-                  {isZh ? "免费登录立享 3 次 DeepSeek 实时体检，适合连续对比竞品。" : "Sign in free for 3 live DeepSeek audits to benchmark competitors."}{" "}
+                  {isZh
+                    ? "游客的 1 次用完后，留个邮箱就能再查 3 次，不用注册；免费登录也是 3 次。"
+                    : "After your guest audit, enter your email for 3 more, no sign-up. Signing in free also gives 3."}{" "}
                   <Link href={loginUrl} className="font-semibold text-emerald-700 hover:underline">
                     {isZh ? "去登录 →" : "Sign in →"}
                   </Link>
@@ -474,6 +550,12 @@ export default function EntityCheckerClient({
         </form>
 
         {/* Quota Gate or Error Banner */}
+        {unlockNotice && (
+          <div role="status" className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800 font-medium">
+            ✓ {unlockNotice}
+            {loading && (isZh ? " 正在接着查刚才那个名字…" : " Running your audit now…")}
+          </div>
+        )}
         {proLoading && (
           <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800 font-medium">
             {isZh
@@ -486,21 +568,15 @@ export default function EntityCheckerClient({
           <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800 space-y-2.5">
             <p>{error}</p>
             {gateCode === "LOGIN_REQUIRED" && (
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={loginUrl}
-                  className="inline-flex items-center rounded-lg bg-gray-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-gray-800"
-                >
-                  {isZh ? "免费登录解锁 3 次额度 →" : "Sign In Free for 3 Audits →"}
-                </Link>
-                <button
-                  type="button"
-                  onClick={startProCheckout}
-                  className="inline-flex items-center rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 cursor-pointer"
-                >
-                  {isZh ? "或 $1 直接解锁高级版" : "Or Unlock $1 Pro Now"}
-                </button>
-              </div>
+              <EntityEmailUnlock
+                lang={lang}
+                fields={{ entityName, companyName, domain, altName }}
+                source={source}
+                defaultEmail={savedEmail ?? ""}
+                loginUrl={loginUrl}
+                onUnlocked={handleEmailUnlocked}
+                onPro={startProCheckout}
+              />
             )}
             {gateCode === "UPGRADE_REQUIRED" && (
               <div className="flex flex-wrap items-center gap-2">

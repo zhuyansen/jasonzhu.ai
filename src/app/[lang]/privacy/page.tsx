@@ -62,8 +62,8 @@ export default async function PrivacyPage({
             </li>
             <li>
               {isZh
-                ? "邮箱地址和您体检的域名（当您在「AI 网站急诊室」填邮箱解锁完整报告时）；同时记录体检得分、访问来源和大致所在国家"
-                : "Email address and the domain you audited (when you enter your email in the AI Website Clinic to unlock a full report), together with the audit score, the referring site and your approximate country"}
+                ? "邮箱地址和您体检的域名（当您在「AI 网站急诊室」填邮箱解锁完整报告时）；同时记录体检得分、访问来源和大致所在国家。在「GEO 实体检查器」留邮箱换免费次数时，记录邮箱和您当时填的名字、公司、网站"
+                : "Email address and the domain you audited (when you enter your email in the AI Website Clinic to unlock a full report), together with the audit score, the referring site and your approximate country. When you enter your email in the GEO Entity Checker for more free audits, we record it with the name, company and website you entered"}
             </li>
             <li>
               {isZh
@@ -84,8 +84,8 @@ export default async function PrivacyPage({
           </h2>
           <p className="text-gray-600 leading-relaxed">
             {isZh
-              ? "我们收集的信息仅用于以下目的：发送 Newsletter 邮件、改善网站内容和用户体验、统计网站访问数据。在「AI 网站急诊室」留的邮箱只用来把完整报告发给您，Jason 可能就体检结果亲自给您回一封邮件，不会因此把您加入 Newsletter 或任何邮件列表；想删除这条记录，回复那封报告邮件，或者按页底的联系方式告诉我们。我们不出售你的个人信息；访问数据由上面列出的统计服务（Google、PostHog、Microsoft、Vercel）按各自的隐私政策处理。"
-              : "We use collected information solely for: sending newsletter emails, improving website content and user experience, and analyzing website traffic. An email address entered in the AI Website Clinic is used to send you the full report, and Jason may follow up personally about your results; it does not subscribe you to the newsletter or any mailing list, and you can have the record deleted by replying to the report email or through the contact details at the end of this page. We do not sell your personal information; visit data is processed by the analytics providers listed above (Google, PostHog, Microsoft, Vercel) under their own privacy policies."}
+              ? "我们收集的信息仅用于以下目的：发送 Newsletter 邮件、改善网站内容和用户体验、统计网站访问数据。在「AI 网站急诊室」留的邮箱只用来把完整报告发给您，在「GEO 实体检查器」留的邮箱只用来开通免费次数，Jason 可能就体检结果亲自给您回一封邮件，不会因此把您加入 Newsletter 或任何邮件列表；想删除这条记录，回复那封报告邮件，或者按页底的联系方式告诉我们。我们不出售你的个人信息；访问数据由上面列出的统计服务（Google、PostHog、Microsoft、Vercel）按各自的隐私政策处理。"
+              : "We use collected information solely for: sending newsletter emails, improving website content and user experience, and analyzing website traffic. An email address entered in the AI Website Clinic is used to send you the full report, one entered in the GEO Entity Checker only unlocks free audits, and Jason may follow up personally about your results; it does not subscribe you to the newsletter or any mailing list, and you can have the record deleted by replying to the report email or through the contact details at the end of this page. We do not sell your personal information; visit data is processed by the analytics providers listed above (Google, PostHog, Microsoft, Vercel) under their own privacy policies."}
           </p>
         </section>
 

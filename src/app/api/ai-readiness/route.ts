@@ -26,6 +26,7 @@ import { notifyClinicLead, saveClinicLead, sendClinicReportEmail, type ClinicLea
 import { kvCommand, kvHit } from "@/lib/lead-backup";
 import { overLimit } from "@/lib/lead-magnet-email";
 import { rateLimit } from "@/lib/rate-limit";
+import { fromOwnPage } from "@/lib/request-origin";
 import { getSupabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -101,16 +102,6 @@ async function reportForUnlock(domain: string, scannedAt: string | null): Promis
 /** 只留像域名、像 utm 值的短字符串，别的当没传 */
 const cleanHost = (v: unknown) => (typeof v === "string" && /^[a-z0-9.-]{1,80}$/i.test(v) ? v.toLowerCase() : null);
 const cleanTag = (v: unknown) => (typeof v === "string" && /^[\w.-]{1,60}$/.test(v) ? v : null);
-
-/** 留邮箱的请求是不是从本站页面发出来的（本地开发、这次部署自己的预览域名也算） */
-function fromOwnPage(request: NextRequest): boolean {
-  const origin = request.headers.get("origin") || "";
-  const referer = request.headers.get("referer") || "";
-  const allowed = ["https://jasonzhu.ai", "https://www.jasonzhu.ai"];
-  for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) if (host) allowed.push(`https://${host}`);
-  if (/^http:\/\/localhost(:\d+)?$/.test(origin) || /^http:\/\/localhost(:\d+)?\//.test(referer)) return true;
-  return allowed.some((o) => origin === o || referer.startsWith(o + "/"));
-}
 
 /**
  * 发信上限（KV 计数，跨实例有效）。超了照样解锁，只是不发信。

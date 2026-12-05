@@ -13,7 +13,9 @@ import { kvCommand } from "@/lib/lead-backup";
 import { getClientIpHash } from "@/lib/entity-audit-quota";
 import type { EntityAuditReport, ProEntityAuditExtras } from "@/lib/geo-entity-auditor";
 
-export type EntityAuditEventType = "free_audit" | "quota_hit" | "pro_checkout" | "pro_audit";
+/** email_unlock（2026-12-05 起）：游客额度用完后留邮箱换 3 次。Supabase 要先跑 supabase/entity-audit-email-unlock.sql 放开约束，
+ *  没跑时这一种写不进 entity_audit_logs（只记日志），KV 的滚动日志照样有 */
+export type EntityAuditEventType = "free_audit" | "quota_hit" | "pro_checkout" | "pro_audit" | "email_unlock";
 export type EntityAuditTier = "anon_free" | "auth_free" | "pro_paid";
 
 export interface EntityAuditLogInput {
