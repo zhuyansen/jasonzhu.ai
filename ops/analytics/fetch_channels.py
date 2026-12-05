@@ -16,9 +16,11 @@ APIMART = "https://api.apimart.ai"
 FLATROUTER = (os.environ.get("FLATROUTER_BASE_URL") or "https://api.apimart.ai/v1").removesuffix("/v1").rstrip("/")
 IMAGE_MODEL = os.environ.get("APIMART_IMAGE_MODEL") or "gpt-image-2.5-flare"   # 和封面脚本用同一个模型
 AISA_BALANCE = "https://api.aisa.one/v1/credits/balance"
+DATAFORSEO_USER_DATA = "https://api.dataforseo.com/v3/appendix/user_data"
 GLASSER_BALANCE = "https://api.glasser.ai/v1/balance"
 TWITTERAPI_INFO = "https://api.twitterapi.io/oapi/my/info"
 MIN_USD = 1.0   # 主通道一天约 0.1 美元，低于 1 美元时还够用一周多，留出充值的时间
+DATAFORSEO_MIN_USD = 5.0   # GEO 面板周跑约 $5–$6、月度全量约 $15–$22，低于 $5 留出充值预警时间
 
 
 def anthropic_ping(base, key, model):
@@ -38,6 +40,32 @@ def aisa_balance(key):
     r = requests.get(AISA_BALANCE, timeout=30, headers={"Authorization": f"Bearer {key}"})
     micros = r.json().get("available_balance_micros_usd") if r.status_code == 200 else None
     return r.status_code, (micros / 1e6 if isinstance(micros, (int, float)) else None), r.text[:160]
+
+
+def dataforseo_balance(b64):
+    r = requests.get(
+        DATAFORSEO_USER_DATA,
+        timeout=30,
+        headers={
+            "Authorization": f"Basic {b64}",
+            "User-Agent": "JasonZhu-HealthWatch/1.0",
+            "Accept": "application/json",
+        },
+    )
+    if r.status_code != 200:
+        return r.status_code, None, r.text[:160]
+    d = r.json()
+    task = (d.get("tasks") or [{}])[0]
+    if d.get("status_code") != 20000 or task.get("status_code") != 20000:
+        msg = str(task.get("status_message") or d.get("status_message") or r.text)[:160]
+        return 502, None, msg
+    result = (task.get("result") or [{}])[0] or {}
+    raw = (result.get("money") or {}).get("balance")
+    try:
+        usd = float(raw) if raw is not None else None
+    except (TypeError, ValueError):
+        usd = None
+    return 200, usd, r.text[:160]
 
 
 def glasser_balance(key):
@@ -89,8 +117,8 @@ def main():
         checks.append({"channel": channel, "used_by": used_by, "model": model, "ok": code in ok_codes, "status": code,
                        "detail": "" if code in ok_codes else body})
 
-    def add_balance(channel, used_by, env, fetch):
-        """查余额：key 没配、请求失败、余额不到 MIN_USD 都算异常"""
+    def add_balance(channel, used_by, env, fetch, min_usd=MIN_USD):
+        """查余额：key 没配、请求失败、余额不到 min_usd 都算异常"""
         key = secret(env)
         if not key:
             checks.append({"channel": channel, "used_by": used_by, "model": "余额", "ok": False, "status": 0, "detail": f"{env} 没配或为空"})
@@ -99,8 +127,8 @@ def main():
             code, usd, body = fetch(key)
         except Exception as e:  # noqa: BLE001
             code, usd, body = 0, None, f"{type(e).__name__}: {e}"[:160]
-        ok = code == 200 and usd is not None and usd >= MIN_USD
-        detail = "" if ok else (f"余额只剩 ${usd:.2f}，不到 ${MIN_USD:.0f}，该充值了" if code == 200 and usd is not None else body)
+        ok = code == 200 and usd is not None and usd >= min_usd
+        detail = "" if ok else (f"余额只剩 ${usd:.2f}，不到 ${min_usd:.0f}，该充值了" if code == 200 and usd is not None else body)
         checks.append({"channel": channel, "used_by": used_by, "model": f"余额 ${usd:,.2f}" if usd is not None else "余额",
                        "ok": ok, "status": code, "detail": detail})
 
@@ -146,7 +174,8 @@ def main():
             f"余额 ${rem:,.2f}（已用 ${used or 0:,.2f}）" if (code == 200 and rem is not None) else "额度")
         detail = "" if ok else (f"余额只剩 ${rem:.2f}，不到 ${MIN_USD:.0f}，该充值了" if code == 200 and rem is not None else body)
         checks.append({"channel": label, "used_by": used_by, "model": model_txt, "ok": ok, "status": code, "detail": detail})
-    # 数据网关与 X 数据通道查余额：配了 GLASSER_API_KEY 后以 Glasser（DataForSEO / 选品周报）+ twitterapi.io（X 数据主通道）为准
+    # 数据网关与 X 数据通道查余额：DataForSEO 直连（GEO 面板 / Entity Checker）+ Glasser（选品周报）+ twitterapi.io（X 数据主通道）
+    add_balance("DataForSEO 直连", "GEO 面板 + Entity Checker", "DATAFORSEO_B64", dataforseo_balance, min_usd=DATAFORSEO_MIN_USD)
     if secret("GLASSER_API_KEY"):
         add_balance("Glasser · DataForSEO 网关", "出海选品周报（seller-weekly）", "GLASSER_API_KEY", glasser_balance)
         add_balance("twitterapi.io · X 数据（主）", "提示词库收录", "TWITTERAPI_IO_KEY", twitterapi_balance)

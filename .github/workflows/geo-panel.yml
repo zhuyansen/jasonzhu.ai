@@ -78,7 +78,7 @@ env:
 jobs:
   panel:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330   # 月度全量 104 题 + Claude + Gemini 子查询 + 中文检查较贴近 240m；单 job 上限 360m
     steps:
       - uses: actions/checkout@v4
 
