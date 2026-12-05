@@ -98,15 +98,26 @@
       "post": {
         "operationId": "runAiReadinessAudit",
         "summary": "Audit any domain across 26+ AI agent & crawler readiness checks",
+        "description": "Runs a live audit and records the domain in the public clinic directory. Every check comes back with its status and score. When more than 5 checks fail, only the 5 highest-priority failed checks include evidence (`detail`) and a fix prompt; the other failed checks come back with an empty `detail` and a null `prompt`, unless the request carries a valid `x-clinic-unlock` token (issued when a visitor enters an email on the clinic page). The `gate` object in the response says which checks are open and which are locked.",
+        "parameters": [
+          {
+            "name": "x-clinic-unlock",
+            "in": "header",
+            "required": false,
+            "description": "Optional unlock token from the clinic page's email form. Returns the full report.",
+            "schema": { "type": "string" }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["url"],
+                "required": ["domain"],
                 "properties": {
-                  "url": { "type": "string", "format": "uri" }
+                  "domain": { "type": "string", "description": "Bare domain or URL of the site to audit", "examples": ["example.com"] },
+                  "lang": { "type": "string", "enum": ["zh", "en"], "default": "zh" }
                 }
               }
             }
@@ -114,9 +125,33 @@
         },
         "responses": {
           "200": {
-            "description": "AI readiness scorecard and per-check evidence",
-            "content": { "application/json": { "schema": { "type": "object" } } }
-          }
+            "description": "AI readiness scorecard, per-check results and gate state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": { "type": "object", "description": "Score, grade and per-check results grouped by category" },
+                    "gate": {
+                      "type": "object",
+                      "properties": {
+                        "enabled": { "type": "boolean" },
+                        "unlocked": { "type": "boolean", "description": "True when a valid x-clinic-unlock token was sent" },
+                        "locked": { "type": "boolean", "description": "True when some failed checks come without evidence and fix prompt" },
+                        "freeKeys": { "type": "array", "items": { "type": "string" } },
+                        "lockedKeys": { "type": "array", "items": { "type": "string" } },
+                        "lockedPoints": { "type": "number" }
+                      }
+                    },
+                    "previousScore": { "type": ["number", "null"] },
+                    "scoreDelta": { "type": ["number", "null"] }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid or unreachable domain" },
+          "429": { "description": "Too many requests" }
         }
       }
     },

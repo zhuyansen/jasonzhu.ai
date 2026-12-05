@@ -84,8 +84,8 @@ export default async function PrivacyPage({
           </h2>
           <p className="text-gray-600 leading-relaxed">
             {isZh
-              ? "我们收集的信息仅用于以下目的：发送 Newsletter 邮件、改善网站内容和用户体验、统计网站访问数据。在「AI 网站急诊室」留的邮箱只用来把完整报告发给您，Jason 可能就体检结果亲自给您回一封邮件，不会因此把您加入 Newsletter 或任何邮件列表；想删除这条记录，回复那封报告邮件即可。我们不出售你的个人信息；访问数据由上面列出的统计服务（Google、PostHog、Microsoft、Vercel）按各自的隐私政策处理。"
-              : "We use collected information solely for: sending newsletter emails, improving website content and user experience, and analyzing website traffic. An email address entered in the AI Website Clinic is used to send you the full report, and Jason may follow up personally about your results; it does not subscribe you to the newsletter or any mailing list, and you can have the record deleted by replying to the report email. We do not sell your personal information; visit data is processed by the analytics providers listed above (Google, PostHog, Microsoft, Vercel) under their own privacy policies."}
+              ? "我们收集的信息仅用于以下目的：发送 Newsletter 邮件、改善网站内容和用户体验、统计网站访问数据。在「AI 网站急诊室」留的邮箱只用来把完整报告发给您，Jason 可能就体检结果亲自给您回一封邮件，不会因此把您加入 Newsletter 或任何邮件列表；想删除这条记录，回复那封报告邮件，或者按页底的联系方式告诉我们。我们不出售你的个人信息；访问数据由上面列出的统计服务（Google、PostHog、Microsoft、Vercel）按各自的隐私政策处理。"
+              : "We use collected information solely for: sending newsletter emails, improving website content and user experience, and analyzing website traffic. An email address entered in the AI Website Clinic is used to send you the full report, and Jason may follow up personally about your results; it does not subscribe you to the newsletter or any mailing list, and you can have the record deleted by replying to the report email or through the contact details at the end of this page. We do not sell your personal information; visit data is processed by the analytics providers listed above (Google, PostHog, Microsoft, Vercel) under their own privacy policies."}
           </p>
         </section>
 

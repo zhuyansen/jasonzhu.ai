@@ -360,11 +360,14 @@ def clinic_leads_part(d):
 
 cl = site.get("clinic") if site.get("ok") else None
 w("## 🩺 急诊室线索")
-if cl:
-    rate = f"，留邮箱率 {cl['leads_7d']['total'] / cl['domains_7d'] * 100:.0f}%" if cl["domains_7d"] else ""
-    w(f"昨天（{cl['date'][5:]}）：体检 {cl['scans_y']} 次 / {len(cl['domains_y'])} 个域名 · 留邮箱 {clinic_leads_part(cl['leads_y'])}")
-    w(f"近 7 天：体检 {cl['scans_7d']} 次 / {cl['domains_7d']} 个域名 · 留邮箱 {clinic_leads_part(cl['leads_7d'])}{rate}")
-    w("留邮箱的人是谁，看当时收到的「🩺 急诊室线索」邮件或 Supabase `ai_readiness_monitors`（这封日报的内容是公开的，不写邮箱）。")
+if not site.get("ok"):
+    w("> ⚠️ 没取到站内数据（fetch_site 整体失败，见上面的报错），这一节空着")
+elif cl:
+    leads = cl["leads_7d"]
+    rate = f"，留邮箱率 {leads['scanned_domains'] / cl['domains_7d'] * 100:.0f}%（{leads['scanned_domains']}/{cl['domains_7d']} 个访客扫过的站）" if cl["domains_7d"] else ""
+    w(f"昨天（{cl['date'][5:]}）：体检 {cl['scans_y']} 次 / {len(cl['domains_y'])} 个域名")
+    w(f"近 7 天：体检 {cl['scans_7d']} 次 / {cl['domains_7d']} 个域名 · 留邮箱 {clinic_leads_part(leads)}{rate}")
+    w("留邮箱的人是谁，看当时收到的「🩺 急诊室线索」邮件或 Supabase `ai_readiness_monitors`。这封日报的内容是公开的：不写邮箱，留邮箱也只给 7 天合计，不按天拆。")
     low = [x for x in cl["domains_y"] if x["score"] < CLINIC_LOW_SCORE]
     if low:
         w()
