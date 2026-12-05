@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/Link";
 import { track } from "@/lib/track";
 import {
@@ -11,8 +11,12 @@ import {
   type CheckResult,
   type ScanReport,
 } from "@/lib/ai-readiness-scanner";
+import { FREE_FIX_COUNT, UNLOCK_HEADER } from "@/lib/clinic-gate";
+import ClinicUnlockForm, { type GateState, type UnlockResult } from "./ClinicUnlockForm";
 
 const SITE_ORIGIN = "https://jasonzhu.ai";
+/** 解锁令牌和当时留的邮箱存在访客自己的浏览器里，下次来不用再填 */
+const UNLOCK_STORAGE_KEY = "clinic_unlock_v1";
 
 interface RecentScanRow {
   domain: string;
@@ -257,11 +261,18 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     topFailedChecks: [],
   });
 
-  // 掉分邮件提醒
-  const [monitorEmail, setMonitorEmail] = useState("");
-  const [monitorSubmitting, setMonitorSubmitting] = useState(false);
-  const [monitorMsg, setMonitorMsg] = useState<string | null>(null);
-  const [monitorErr, setMonitorErr] = useState<string | null>(null);
+  // 邮箱门禁（规则见 src/lib/clinic-gate.ts）：gate 是当前这份报告的门禁状态；
+  // 解锁令牌放 ref 里，请求时带在 x-clinic-unlock 头上（不进网址，网址会被统计记下来）
+  const [gate, setGate] = useState<GateState | null>(null);
+  const [unlockedEmail, setUnlockedEmail] = useState<string | null>(null);
+  const [unlockNotice, setUnlockNotice] = useState<string | null>(null);
+  // 这次打开页面后，已经留邮箱记过基线的域名（页底那一栏据此显示「已记录」）
+  const [recheckSavedDomain, setRecheckSavedDomain] = useState<string | null>(null);
+  // 门禁开没开，以接口说的为准（CLINIC_GATE=off 时不显示「留邮箱解锁」的说明）
+  const [gateOn, setGateOn] = useState(true);
+  const unlockTokenRef = useRef<string | null>(null);
+  // 访客进站时的来源域名和 utm_source，留邮箱时一起记进线索
+  const attributionRef = useRef<{ ref: string | null; utmSource: string | null }>({ ref: null, utmSource: null });
 
   // 7 关互动沙盒
   const [sandboxChecked, setSandboxChecked] = useState<Record<string, boolean>>({
@@ -337,6 +348,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         if (Array.isArray(d?.recentScans)) setRecentScans(d.recentScans);
         if (typeof d?.totalScans === "number") setTotalScans(d.totalScans);
         if (d?.insights) setInsights(d.insights);
+        if (typeof d?.gateEnabled === "boolean") setGateOn(d.gateEnabled);
       })
       .catch(() => {});
   }, []);
@@ -348,20 +360,28 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       opts: { preferCache: boolean; source: string }
     ): Promise<{
       report: ScanReport;
+      gate: GateState | null;
       cached: boolean;
       previousScore: number | null;
       scoreDelta: number | null;
     }> => {
+      // 留过邮箱的访客带上解锁令牌，接口返回完整报告；没带的拿到的是按门禁裁剪过的
+      const unlockHeaders: Record<string, string> = unlockTokenRef.current
+        ? { [UNLOCK_HEADER]: unlockTokenRef.current }
+        : {};
+      const gateOf = (d: { gate?: GateState }) => (d?.gate && typeof d.gate === "object" ? d.gate : null);
       if (opts.preferCache) {
         try {
           const cacheRes = await fetch(
-            `/api/ai-readiness?domain=${encodeURIComponent(targetDomain)}`
+            `/api/ai-readiness?domain=${encodeURIComponent(targetDomain)}`,
+            { headers: unlockHeaders }
           );
           if (cacheRes.ok) {
             const cacheData = await cacheRes.json();
             if (cacheData?.found && cacheData?.report) {
               return {
                 report: cacheData.report as ScanReport,
+                gate: gateOf(cacheData),
                 cached: true,
                 previousScore:
                   typeof cacheData.previousScore === "number" ? cacheData.previousScore : null,
@@ -376,7 +396,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
 
       const res = await fetch("/api/ai-readiness", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...unlockHeaders },
         body: JSON.stringify({ domain: targetDomain, lang, source: opts.source }),
       });
       const data = await res.json();
@@ -387,6 +407,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       }
       return {
         report: data.report as ScanReport,
+        gate: gateOf(data),
         cached: false,
         previousScore: typeof data.previousScore === "number" ? data.previousScore : null,
         scoreDelta: typeof data.scoreDelta === "number" ? data.scoreDelta : null,
@@ -405,8 +426,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       setView("report");
       setLoading(true);
       setError(null);
-      setMonitorMsg(null);
-      setMonitorErr(null);
+      setUnlockNotice(null);
       setScanStepIdx(0);
 
       const timer = setInterval(() => {
@@ -419,6 +439,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           source: "ai-clinic-page",
         });
         setReport(result.report);
+        setGate(result.gate);
         setIsCachedReport(result.cached);
         setPreviousScore(result.previousScore);
         setScoreDelta(result.scoreDelta);
@@ -537,7 +558,26 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     refreshDashboard();
 
     if (typeof window === "undefined") return;
+    // 以前留过邮箱：取出解锁令牌，下面读报告时带上（要赶在第一次请求之前）
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(UNLOCK_STORAGE_KEY) || "null") as { token?: unknown; email?: unknown } | null;
+      if (saved && typeof saved.token === "string" && typeof saved.email === "string") {
+        unlockTokenRef.current = saved.token;
+        setUnlockedEmail(saved.email);
+      }
+    } catch {
+      // 读不了 localStorage（隐私模式、沙盒 webview）就当没留过
+    }
     const params = new URLSearchParams(window.location.search);
+    try {
+      const refHost = document.referrer ? new URL(document.referrer).hostname : "";
+      attributionRef.current = {
+        ref: refHost && refHost !== window.location.hostname ? refHost : null,
+        utmSource: params.get("utm_source"),
+      };
+    } catch {
+      // 来源解析不了就不记
+    }
     const initialDomain = (params.get("domain") || "").trim();
     const initialVs = (params.get("vs") || "")
       .split(",")
@@ -556,6 +596,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             source: "ai-clinic-share-link",
           });
           setReport(res.report);
+          setGate(res.gate);
           setIsCachedReport(res.cached);
           setPreviousScore(res.previousScore);
           setScoreDelta(res.scoreDelta);
@@ -597,37 +638,37 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function handleMonitorSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!report || !monitorEmail.trim()) return;
-    setMonitorSubmitting(true);
-    setMonitorErr(null);
-    setMonitorMsg(null);
-    try {
-      const res = await fetch("/api/ai-readiness", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "monitor",
-          domain: report.domain,
-          email: monitorEmail.trim(),
-          score: report.score,
-          grade: report.grade,
-          lang,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || data?.error) {
-        setMonitorErr(data?.error || (isZh ? "提交失败，请重试" : "Failed to save email"));
-      } else {
-        setMonitorMsg(data?.message || (isZh ? "已开启掉分邮件提醒" : "Alerts enabled"));
-        setMonitorEmail("");
+  // 留邮箱成功：换成完整报告，记住令牌（下次来、换个域名体检都不用再填）
+  function handleUnlocked(result: UnlockResult, placement: string) {
+    setReport(result.report);
+    setGate(result.gate);
+    setUnlockedEmail(result.email);
+    setUnlockNotice(result.message);
+    setRecheckSavedDomain(result.report.domain);
+    if (result.token) {
+      unlockTokenRef.current = result.token;
+      try {
+        window.localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify({ token: result.token, email: result.email }));
+      } catch {
+        // 存不了就只在这次打开的页面里有效
       }
-    } catch {
-      setMonitorErr(isZh ? "网络错误，请稍后重试" : "Network error");
-    } finally {
-      setMonitorSubmitting(false);
     }
+    // 统计里不带邮箱，只记是哪类邮箱、和体检的网站是不是同一个域名
+    track("ai_readiness_unlock", {
+      domain: result.report.domain,
+      score: result.report.score,
+      grade: result.report.grade,
+      failed_count: result.report.failedKeys.length,
+      email_type: result.emailType,
+      domain_match: result.domainMatch,
+      placement,
+    });
+  }
+
+  function scrollToUnlock() {
+    const card = document.getElementById("clinic-unlock");
+    card?.scrollIntoView({ behavior: "smooth", block: "center" });
+    card?.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });
   }
 
   function copyText(key: string, text: string) {
@@ -779,6 +820,27 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     };
   }, [customCompetitors, report]);
 
+  // 门禁：这份报告还有没给全的失败项时，lockedKeys 里的项只有标题和状态，没有实测证据和修复指令
+  const isLocked = Boolean(report && gate?.locked);
+  const lockedKeys = useMemo(() => new Set(isLocked ? gate?.lockedKeys ?? [] : []), [gate, isLocked]);
+  const lockedCount = lockedKeys.size;
+  const lockedPoints = isLocked ? gate?.lockedPoints ?? 0 : 0;
+  // 免费给全的那几项，按该先修的顺序（接口排好的）。只在有门禁时单独列出来，免得混在 28 行里找不到
+  const freeChecks = useMemo(() => {
+    if (!isLocked || !reportStats) return [];
+    const byKey = new Map(reportStats.allChecks.map((c) => [c.key, c]));
+    return (gate?.freeKeys ?? []).flatMap((k) => byKey.get(k) ?? []);
+  }, [gate, isLocked, reportStats]);
+  const freeKeys = useMemo(() => new Set(freeChecks.map((c) => c.key)), [freeChecks]);
+
+  function openCheck(key: string) {
+    setStatusFilter("all");
+    setCategoryFilter("all");
+    setExpandedChecks((prev) => ({ ...prev, [key]: true }));
+    // 等筛选条件生效、这一行渲染出来再滚过去
+    window.setTimeout(() => document.getElementById(`check-${key}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  }
+
   return (
     <div className="space-y-10">
       {/* 申请隐藏域名 / 隐私保护轻量弹窗 */}
@@ -909,8 +971,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     grade: res.grade,
                     passedChecks: allChecks.filter((c) => c.status === "passed").length,
                     totalChecks: allChecks.length,
+                    // 没解锁的报告里，锁住的项没有 detail；只回给得出实测结果的那几项
                     topIssues: allChecks
-                      .filter((c) => c.status !== "passed")
+                      .filter((c) => c.status !== "passed" && c.detail)
                       .slice(0, 5)
                       .map((c) => ({ key: c.key, status: c.status, detail: c.detail })),
                     reportUrl: `https://jasonzhu.ai/${lang}/go-global/ai-readiness?domain=${encodeURIComponent(res.domain)}`,
@@ -970,6 +1033,15 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
             </button>
           ))}
         </div>
+
+        {/* 免费给什么、留邮箱给什么，体检前就写明白（不搞查完才发现要留邮箱） */}
+        {gateOn && !unlockedEmail && (
+          <p className="mt-2 text-xs text-gray-400 leading-relaxed">
+            {isZh
+              ? `免费：总分、28 项逐项结果、竞品对比和最该先修的 ${FREE_FIX_COUNT} 项修法。其余修法和一键修复 Prompt 填邮箱解锁，完整报告同时发到邮箱。`
+              : `Free: your score, all 28 check results, competitor comparison and your top ${FREE_FIX_COUNT} fixes. The remaining fixes and the one-click fix prompt unlock with your email, and the full report is sent to your inbox.`}
+          </p>
+        )}
 
         {/* 极简扫描进度条 */}
         {loading && (
@@ -1078,11 +1150,26 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   >
                     {copiedKey === "hero-prompt"
                       ? isZh
-                        ? "✓ 已复制全套 AI 修复指令"
+                        ? isLocked
+                          ? `✓ 已复制前 ${FREE_FIX_COUNT} 项修复指令`
+                          : "✓ 已复制全套 AI 修复指令"
                         : "✓ Fix prompt copied"
+                      : isLocked
+                      ? isZh
+                        ? `复制前 ${FREE_FIX_COUNT} 项修复指令 →`
+                        : `Copy top-${FREE_FIX_COUNT} fix prompt →`
                       : isZh
                       ? "复制一键修复指令 →"
                       : "Copy AI fix prompt →"}
+                  </button>
+                )}
+                {isLocked && (
+                  <button
+                    type="button"
+                    onClick={scrollToUnlock}
+                    className="font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 decoration-emerald-300 cursor-pointer"
+                  >
+                    {isZh ? `解锁其余 ${lockedCount} 项修法 ↓` : `Unlock ${lockedCount} more ${lockedCount === 1 ? "fix" : "fixes"} ↓`}
                   </button>
                 )}
                 <Link
@@ -1403,6 +1490,63 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           </section>
 
           {/* ═══════════════════════════════════════════════════════════════════
+              3.5 邮箱门禁：最该先修的 5 项免费给全，其余修法留邮箱解锁（规则见 src/lib/clinic-gate.ts）
+              ═══════════════════════════════════════════════════════════════════ */}
+          {isLocked && freeChecks.length > 0 && (
+            <section className="rounded-2xl border border-gray-200 bg-white p-6 space-y-3">
+              <div>
+                <h3 className="text-lg font-bold text-gray-900">
+                  {isZh ? `先修这 ${freeChecks.length} 项` : `Fix these ${freeChecks.length} first`}
+                </h3>
+                <p className="mt-1 text-sm text-gray-500">
+                  {isZh
+                    ? "核心检查里失分最多的几项，实测证据和修复指令都已给全，点开就能看。"
+                    : "Your highest-impact core checks. Evidence and the fix prompt are open for each one."}
+                </p>
+              </div>
+              <ol className="divide-y divide-gray-100">
+                {freeChecks.map((chk, idx) => (
+                  <li key={chk.key} className="flex items-center justify-between gap-4 py-2.5">
+                    <div className="min-w-0 flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-gray-400">{idx + 1}</span>
+                      <span className="text-sm font-medium text-gray-900">{chk.title[lang]}</span>
+                    </div>
+                    <div className="flex items-center gap-4 flex-none">
+                      <span className="font-mono text-xs text-emerald-700">
+                        +{chk.maxScore - chk.score} {isZh ? "分" : "pts"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openCheck(chk.key)}
+                        className="text-xs font-medium text-gray-700 underline underline-offset-4 hover:text-gray-900 cursor-pointer whitespace-nowrap"
+                      >
+                        {isZh ? "看修法 ↓" : "View fix ↓"}
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {isLocked && (
+            <ClinicUnlockForm
+              lang={lang}
+              domain={report.domain}
+              source="matrix"
+              attribution={attributionRef.current}
+              variant="card"
+              lockedCount={lockedCount}
+              lockedPoints={lockedPoints}
+              onUnlocked={(r) => handleUnlocked(r, "matrix")}
+            />
+          )}
+          {unlockNotice && !isLocked && (
+            <div role="status" className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-800">
+              ✓ {unlockNotice}
+            </div>
+          )}
+
+          {/* ═══════════════════════════════════════════════════════════════════
               4. 28 项检查明细矩阵（对标 aeoengine.ai 第 3–5 页的极简胶囊行，点击展开证据与修法）
               ═══════════════════════════════════════════════════════════════════ */}
           <section id="checks-matrix" className="space-y-4">
@@ -1482,7 +1626,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       : "Missing";
 
                   return (
-                    <div key={chk.key}>
+                    <div key={chk.key} id={`check-${chk.key}`} className="scroll-mt-24">
                       <button
                         type="button"
                         onClick={() =>
@@ -1500,6 +1644,16 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         </div>
 
                         <div className="flex items-center gap-3 flex-none">
+                          {lockedKeys.has(chk.key) && (
+                            <span className="hidden sm:inline rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] font-medium text-gray-500 whitespace-nowrap">
+                              {isZh ? "修法在完整报告里" : "Fix in full report"}
+                            </span>
+                          )}
+                          {freeKeys.has(chk.key) && (
+                            <span className="hidden sm:inline rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 whitespace-nowrap">
+                              {isZh ? "先修这项" : "Fix first"}
+                            </span>
+                          )}
                           <span className="hidden sm:inline font-mono text-xs text-gray-400">
                             {chk.score}/{chk.maxScore}
                           </span>
@@ -1521,10 +1675,27 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                           <p className="text-xs text-gray-600 leading-relaxed">
                             {chk.whyItMatters[lang]}
                           </p>
-                          <p className="text-xs font-mono text-gray-700 bg-white border border-gray-200 rounded-lg px-3 py-2">
-                            {isZh ? "实测结果：" : "Evidence: "}
-                            {chk.detail}
-                          </p>
+                          {lockedKeys.has(chk.key) ? (
+                            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-white px-3 py-2.5">
+                              <p className="text-xs text-gray-600">
+                                {isZh
+                                  ? "这一项的实测结果和修复指令在完整报告里，填邮箱即可解锁。"
+                                  : "The evidence and fix prompt for this check are in the full report. Unlock it with your email."}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={scrollToUnlock}
+                                className="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer whitespace-nowrap"
+                              >
+                                {isZh ? "解锁完整报告 ↑" : "Unlock full report ↑"}
+                              </button>
+                            </div>
+                          ) : (
+                            <p className="text-xs font-mono text-gray-700 bg-white border border-gray-200 rounded-lg px-3 py-2">
+                              {isZh ? "实测结果：" : "Evidence: "}
+                              {chk.detail}
+                            </p>
+                          )}
                           {chk.prompt && (
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
@@ -1689,14 +1860,33 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     {isZh ? "直接开始修复" : "Fix it automatically"}
                   </p>
                   <h3 className="text-lg font-bold text-gray-900">
-                    {isZh
+                    {isLocked
+                      ? isZh
+                        ? `把最该先修的 ${FREE_FIX_COUNT} 项交给 Cursor 或 Claude Code`
+                        : `Hand your top ${FREE_FIX_COUNT} fixes to Cursor or Claude Code`
+                      : isZh
                       ? `把这 ${reportStats.failedCount} 项缺口打包交给 Cursor 或 Claude Code`
                       : `Hand all ${reportStats.failedCount} fixes to Cursor or Claude Code`}
                   </h3>
                   <p className="text-sm text-gray-500 mt-0.5">
-                    {isZh
+                    {isLocked
+                      ? isZh
+                        ? `下面的指令包含最该先修的 ${FREE_FIX_COUNT} 项。`
+                        : `The prompt below covers your top ${FREE_FIX_COUNT} fixes. `
+                      : isZh
                       ? "已根据本次实测结果自动生成完整修改指令，复制后直接粘贴执行即可。"
                       : "Pre-filled with your exact audit results. Paste directly into your AI coding assistant."}
+                    {isLocked && (
+                      <button
+                        type="button"
+                        onClick={scrollToUnlock}
+                        className="font-medium text-emerald-700 hover:underline cursor-pointer"
+                      >
+                        {isZh
+                          ? `解锁包含全部 ${reportStats.failedCount} 项的完整指令 ↑`
+                          : `Unlock the full prompt for all ${reportStats.failedCount} ↑`}
+                      </button>
+                    )}
                   </p>
                 </div>
 
@@ -1708,8 +1898,12 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   >
                     {copiedKey === "master-prompt"
                       ? isZh
-                        ? "✓ 已复制完整指令"
-                        : "✓ Copied full prompt"
+                        ? "✓ 已复制指令"
+                        : "✓ Prompt copied"
+                      : isLocked
+                      ? isZh
+                        ? `复制前 ${FREE_FIX_COUNT} 项修复 Prompt`
+                        : `Copy top-${FREE_FIX_COUNT} fix prompt`
                       : isZh
                       ? "复制完整修复 Prompt"
                       : "Copy full fix prompt"}
@@ -1755,6 +1949,10 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     ? isZh
                       ? "收起指令预览"
                       : "Hide prompt preview"
+                    : isLocked
+                    ? isZh
+                      ? `展开查看这 ${FREE_FIX_COUNT} 项的修复指令`
+                      : `Preview the top-${FREE_FIX_COUNT} fix prompt`
                     : isZh
                     ? "展开查看完整修复指令内容"
                     : "Preview full fix prompt"}
@@ -1972,41 +2170,29 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   </div>
                 </div>
 
-                <form
-                  onSubmit={handleMonitorSubmit}
-                  className="flex flex-col sm:flex-row sm:items-center gap-2.5"
-                >
-                  <label className="text-xs text-gray-600 sm:mr-2 whitespace-nowrap">
-                    {isZh ? "预约 14 天复测与掉分提醒：" : "Schedule 14-day re-check:"}
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={monitorEmail}
-                    onChange={(e) => setMonitorEmail(e.target.value)}
-                    placeholder={isZh ? "输入邮箱，保存当前基线并预约 14 天复测" : "you@company.com"}
-                    disabled={monitorSubmitting}
-                    className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={monitorSubmitting}
-                    className="rounded-xl bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-50 cursor-pointer whitespace-nowrap"
-                  >
-                    {monitorSubmitting
-                      ? isZh
-                        ? "保存中..."
-                        : "Saving..."
-                      : isZh
-                      ? "开启 14 天复测"
-                      : "Start 14-day loop"}
-                  </button>
-                </form>
-                {monitorMsg && (
-                  <p className="mt-2 text-xs text-emerald-700">✓ {monitorMsg}</p>
-                )}
-                {monitorErr && (
-                  <p className="mt-2 text-xs text-rose-600">{monitorErr}</p>
+                {/* 留邮箱：记下当前基线、把完整报告发过去（和上面的解锁是同一个接口，留过一次两处都生效） */}
+                {recheckSavedDomain === report.domain ? (
+                  <p className="text-xs text-emerald-700">
+                    ✓{" "}
+                    {unlockNotice ||
+                      (isZh ? "当前基线已记录，完整报告已发到你的邮箱。" : "Baseline saved and the full report is in your inbox.")}
+                  </p>
+                ) : (
+                  <div className="space-y-2">
+                    <p className="text-xs text-gray-600">
+                      {isZh ? "把当前基线和完整报告发到邮箱，14 天后回来对比：" : "Email me this baseline and the full report to compare in 14 days:"}
+                    </p>
+                    <ClinicUnlockForm
+                      key={`recheck-${report.domain}-${unlockedEmail ?? ""}`}
+                      lang={lang}
+                      domain={report.domain}
+                      source="recheck"
+                      attribution={attributionRef.current}
+                      variant="inline"
+                      defaultEmail={unlockedEmail ?? ""}
+                      onUnlocked={(r) => handleUnlocked(r, "recheck")}
+                    />
+                  </div>
                 )}
               </div>
             </div>
