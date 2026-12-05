@@ -159,7 +159,20 @@ export async function GET(request: Request) {
     "",
   ];
 
-  const body = lines.join("\n");
+  const frontmatter = wantsMarkdown
+    ? [
+        "---",
+        "agent:",
+        '  instructions: "Use this search API to find relevant content across jasonzhu.ai with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."',
+        '  endpoint: "https://jasonzhu.ai/.well-known/search?q={query}"',
+        '  method: "GET"',
+        '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+        "---",
+        "",
+      ].join("\n")
+    : "";
+
+  const body = frontmatter + lines.join("\n");
   const headers: Record<string, string> = {
     "Content-Type": wantsMarkdown
       ? "text/markdown; charset=utf-8"

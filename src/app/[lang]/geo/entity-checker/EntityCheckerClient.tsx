@@ -2,6 +2,9 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "@/components/Link";
+import QuickAttributionBanner from "@/components/QuickAttributionBanner";
+import { ENTITY_DEMO_PRESETS, type EntityDemoPreset } from "@/lib/entity-demo-presets";
+import { track } from "@/lib/track";
 import type {
   CombinedProReport,
   EntityAuditReport,
@@ -28,13 +31,6 @@ interface Props {
     proSession?: string;
   };
 }
-
-const PRESETS = [
-  { name: "Dario Amodei", company: "Anthropic", domain: "anthropic.com", alt: "" },
-  { name: "Mati Staniszewski", company: "ElevenLabs", domain: "elevenlabs.io", alt: "" },
-  { name: "Red Xiao", company: "Manus", domain: "manus.im", alt: "Xiao Hong" },
-  { name: "Jason Zhu", company: "JasonZhu.AI", domain: "jasonzhu.ai", alt: "Yansen Zhu" },
-];
 
 function gradeStyle(grade: string) {
   switch (grade) {
@@ -84,6 +80,7 @@ export default function EntityCheckerClient({
   const [error, setError] = useState<string | null>(null);
 
   const [report, setReport] = useState<EntityAuditReport | null>(null);
+  const [isDemoPreview, setIsDemoPreview] = useState(false);
   const [proData, setProData] = useState<ProEntityAuditExtras | null>(null);
   const [copiedJsonLd, setCopiedJsonLd] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -124,6 +121,7 @@ export default function EntityCheckerClient({
           setError(data?.error || (isZh ? "体检请求失败，请检查域名格式" : "Audit failed — check domain format."));
           return;
         }
+        setIsDemoPreview(false);
         setReport(data.report);
         setProData(null);
       } catch {
@@ -162,6 +160,7 @@ export default function EntityCheckerClient({
           return;
         }
         const combined = data.report as CombinedProReport;
+        setIsDemoPreview(false);
         setReport(combined.base);
         setProData(combined.pro);
         setEntityName(combined.base.entityName);
@@ -213,17 +212,17 @@ export default function EntityCheckerClient({
     runFreeAudit({ entityName, companyName, domain, altName });
   }
 
-  function applyPreset(p: (typeof PRESETS)[number]) {
+  function previewDemo(p: EntityDemoPreset) {
     setEntityName(p.name);
     setCompanyName(p.company);
     setDomain(p.domain);
     setAltName(p.alt);
-    runFreeAudit({
-      entityName: p.name,
-      companyName: p.company,
-      domain: p.domain,
-      altName: p.alt,
-    });
+    setError(null);
+    setGateCode(null);
+    setProData(null);
+    setIsDemoPreview(true);
+    setReport(p.report);
+    track("entity_demo_preview", { entity: p.name, score: p.score });
   }
 
   function copyText(text: string, which: "jsonld" | "prompt" | "share") {
@@ -245,69 +244,87 @@ export default function EntityCheckerClient({
 
   return (
     <div id="entity-checker" className="space-y-8 scroll-mt-20">
-      {/* 3-Tier Access Strip: Anon 1x Free | Login 3x Free | $1 Pro */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className={`rounded-xl border p-4 ${!quota?.isLoggedIn ? "border-emerald-300 bg-emerald-50/40" : "border-gray-200 bg-white"}`}>
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-semibold text-gray-900">
-              {isZh ? "游客免费体验" : "Guest Free Trial"}
-            </span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
-              {isZh ? "1 次免费" : "1 Free Run"}
-            </span>
-          </div>
-          <p className="text-xs text-gray-600 leading-relaxed">
-            {isZh
-              ? "免登录立测：DeepSeek 无联网盲测 + Wikidata/Wiki + 零 JS JSON-LD + AI 爬虫实测。"
-              : "No login needed: DeepSeek blind recall + Wikidata/Wiki + zero-JS JSON-LD + live AI bot probes."}
-          </p>
-        </div>
-
-        <div className={`rounded-xl border p-4 ${quota?.isLoggedIn ? "border-emerald-300 bg-emerald-50/40" : "border-gray-200 bg-white"}`}>
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-semibold text-gray-900">
-              {isZh ? "登录用户免费版" : "Signed-In Free Tier"}
-            </span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-              {quota?.isLoggedIn
+      {/* Pixno-style Transparent Free vs $1 Pro Boundary Strip (Prevents Surprise Paywall / Pogo-Sticking) */}
+      <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-gray-800">
+            {isZh ? "透明额度与能力边界（先看清再测，无隐藏付费墙）" : "Transparent Free vs $1 Pro Boundary (No Surprise Paywall)"}
+          </span>
+          {quota && (
+            <span className="text-xs font-mono px-2.5 py-0.5 rounded-full border border-gray-200 bg-white text-gray-700">
+              {quota.isLoggedIn
                 ? isZh
-                  ? `剩余 ${quota.remaining}/${quota.limit} 次`
-                  : `${quota.remaining}/${quota.limit} Left`
+                  ? `已登录 · 免费剩余 ${quota.remaining}/${quota.limit} 次`
+                  : `Signed In · ${quota.remaining}/${quota.limit} Free Left`
                 : isZh
-                  ? "3 次免费"
-                  : "3 Free Runs"}
+                  ? `游客 · 免费剩余 ${quota.remaining}/${quota.limit} 次`
+                  : `Guest · ${quota.remaining}/${quota.limit} Free Left`}
             </span>
-          </div>
-          <p className="text-xs text-gray-600 leading-relaxed">
-            {quota?.isLoggedIn ? (
-              isZh
-                ? `已登录（${quota.email || "会员"}），享 3 次免费 DeepSeek 实体体检 + 一键 JSON-LD 补丁。`
-                : `Signed in (${quota.email || "user"}) with 3 free DeepSeek entity audits + JSON-LD patches.`
-            ) : (
-              <>
-                {isZh ? "免费注册/登录即可解锁 3 次 DeepSeek 体检额度。" : "Sign in free to unlock 3 DeepSeek-powered entity audits."}{" "}
-                <Link href={loginUrl} className="font-semibold text-emerald-700 hover:underline">
-                  {isZh ? "去登录 →" : "Sign in →"}
-                </Link>
-              </>
-            )}
-          </p>
+          )}
         </div>
-
-        <div className="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50/70 via-white to-white p-4">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-semibold text-gray-900">
-              {isZh ? "高级实测版（Pro）" : "Pro Multi-Engine Audit"}
-            </span>
-            <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-gray-900 text-white">
-              $1 / {isZh ? "次" : "run"}
-            </span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className={`rounded-xl border p-3.5 ${!quota?.isLoggedIn ? "border-emerald-300 bg-white" : "border-gray-200 bg-white/80"}`}>
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-gray-900">
+                {isZh ? "① 游客免登录" : "1. Guest (No Login)"}
+              </span>
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
+                {isZh ? "免费 1 次" : "1 Free"}
+              </span>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              {isZh
+                ? "DeepSeek 无联网盲测 + Wikidata/Wiki + 零 JS JSON-LD + AI 爬虫实测 + 一键补丁（下方 4 个预设 Demo 不耗额度）。"
+                : "DeepSeek blind recall + Wikidata/Wiki + zero-JS JSON-LD + AI bot probes + JSON-LD patch (4 instant demos use 0 quota)."}
+            </p>
           </div>
-          <p className="text-xs text-gray-600 leading-relaxed">
-            {isZh
-              ? "解锁实时 Google SERP 前10 & 知识面板 + ChatGPT 联网召回 vs 无联网参数记忆实测 + Google KG API。"
-              : "Unlocks live Google SERP Top-10 & Knowledge Panel + ChatGPT Web Search vs No-Web Parametric Memory Delta + Google KG."}
-          </p>
+
+          <div className={`rounded-xl border p-3.5 ${quota?.isLoggedIn ? "border-emerald-300 bg-white" : "border-gray-200 bg-white/80"}`}>
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-gray-900">
+                {isZh ? "② 免费注册 / 登录" : "2. Signed-In Free"}
+              </span>
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                {quota?.isLoggedIn
+                  ? isZh
+                    ? `剩 ${quota.remaining}/${quota.limit} 次`
+                    : `${quota.remaining}/${quota.limit} Left`
+                  : isZh
+                    ? "免费 3 次"
+                    : "3 Free"}
+              </span>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              {quota?.isLoggedIn ? (
+                isZh
+                  ? `已登录（${quota.email || "会员"}），享 3 次免费 DeepSeek 实体体检 + 全部 JSON-LD 修复代码。`
+                  : `Signed in (${quota.email || "user"}) with 3 free DeepSeek entity audits + JSON-LD patches.`
+              ) : (
+                <>
+                  {isZh ? "免费登录立享 3 次 DeepSeek 实时体检，适合连续对比竞品。" : "Sign in free for 3 live DeepSeek audits to benchmark competitors."}{" "}
+                  <Link href={loginUrl} className="font-semibold text-emerald-700 hover:underline">
+                    {isZh ? "去登录 →" : "Sign in →"}
+                  </Link>
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-amber-300 bg-gradient-to-br from-amber-50/80 via-white to-white p-3.5">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-semibold text-gray-900">
+                {isZh ? "③ Pro 深度实测" : "3. Pro Multi-Engine"}
+              </span>
+              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-gray-900 text-white">
+                $1 / {isZh ? "次 · 免订阅" : "run · No Sub"}
+              </span>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              {isZh
+                ? "含免费版全部 + 实时 Google SERP 前 10 & 知识面板 + ChatGPT 联网召回 vs 无联网参数记忆对照 + Google KG API。"
+                : "Everything in Free + live Google SERP Top-10 & Knowledge Panel + ChatGPT Web vs No-Web Parametric Memory + Google KG."}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -320,21 +337,10 @@ export default function EntityCheckerClient({
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
               {isZh
-                ? "免费版由 DeepSeek API + 实时 HTTP/Wikidata 驱动；高级版 $1 加测实时 Google SERP + ChatGPT 联网与参数记忆对照。"
-                : "Free tier powered by DeepSeek API + live HTTP/Wikidata; $1 Pro adds live Google SERP + ChatGPT Web vs Parametric probes."}
+                ? "约 6–10 秒出分｜先点下方 4 个预设 Demo 0 秒预览完整报告，或直接输入你的姓名与域名开始实时探测。"
+                : "~6–10s live audit · Preview any of the 4 instant demos below with 0 quota used, or enter your own details."}
             </p>
           </div>
-          {quota && (
-            <span className="text-xs font-mono px-2.5 py-1 rounded-full border border-gray-200 bg-gray-50 text-gray-700">
-              {quota.isLoggedIn
-                ? isZh
-                  ? `已登录 · 免费剩余 ${quota.remaining}/${quota.limit}`
-                  : `Signed In · ${quota.remaining}/${quota.limit} Free Left`
-                : isZh
-                  ? `未登录 · 免费剩余 ${quota.remaining}/${quota.limit}`
-                  : `Guest · ${quota.remaining}/${quota.limit} Free Left`}
-            </span>
-          )}
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -393,23 +399,49 @@ export default function EntityCheckerClient({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-gray-400">{isZh ? "一键试测：" : "Try:"}</span>
-              {PRESETS.map((p) => (
-                <button
-                  key={p.name}
-                  type="button"
-                  disabled={loading || proLoading}
-                  onClick={() => applyPreset(p)}
-                  className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-gray-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  {p.name}
-                </button>
-              ))}
+          {/* NoteGPT-style 4 Zero-Quota Instant Demo Cards */}
+          <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50/70 p-3 space-y-2">
+            <div className="flex items-center justify-between flex-wrap gap-1">
+              <span className="text-[11px] font-semibold text-gray-700">
+                {isZh
+                  ? "⚡ 零门槛预设 Demo（一键秒看真实体检报告，不消耗免费次数）："
+                  : "⚡ Instant Demo Snapshots (click to preview real reports with 0 quota used):"}
+              </span>
+              <span className="text-[11px] text-gray-400">
+                {isZh ? "数据源自 a16z Top 50 实测" : "From Dec 2026 a16z Top 50 dataset"}
+              </span>
             </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              {ENTITY_DEMO_PRESETS.map((p) => {
+                const isSelected = isDemoPreview && report?.entityName === p.name;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    disabled={loading || proLoading}
+                    onClick={() => previewDemo(p)}
+                    className={`text-left rounded-lg border px-3 py-2 transition-colors cursor-pointer disabled:opacity-50 ${
+                      isSelected
+                        ? "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500/30"
+                        : "border-gray-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-semibold text-gray-900 truncate">{p.name}</span>
+                      <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${gradeStyle(p.grade)}`}>
+                        {p.score} {p.grade}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                      {p.company} · {isZh ? p.tag.zh.split("·")[1]?.trim() : p.tag.en.split("·")[1]?.trim()}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
               <button
                 type="submit"
                 disabled={loading || proLoading}
@@ -438,7 +470,6 @@ export default function EntityCheckerClient({
                     ? "$1 解锁高级版（SERP + ChatGPT）"
                     : "Unlock $1 Pro (SERP + ChatGPT)"}
               </button>
-            </div>
           </div>
         </form>
 
@@ -495,6 +526,34 @@ export default function EntityCheckerClient({
       {/* Live Report Results */}
       {report && (
         <div className="space-y-6">
+          {/* 1-Question AI Attribution Survey on Pro Checkout Success or Live Free Audit */}
+          {!isDemoPreview && (
+            <QuickAttributionBanner
+              lang={lang}
+              surface={proData ? "entity_pro_success" : "entity_free_welcome"}
+              sessionId={initialQuery?.proSession}
+            />
+          )}
+
+          {/* Instant Demo Notice Bar (0 Quota Used) */}
+          {isDemoPreview && (
+            <div className="rounded-xl border border-sky-200 bg-sky-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-sky-900">
+              <span>
+                {isZh
+                  ? "⚡ 当前为预设演示快照（来自 2026-12 a16z Top 50 实测，未消耗你的免费体验额度）。替换上方姓名即可免费实测你自己或竞品。"
+                  : "⚡ Instant demo snapshot from our Dec 2026 a16z Top 50 audit (0 free quota used). Edit the fields above to run a live audit on yourself."}
+              </span>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => runFreeAudit({ entityName, companyName, domain, altName })}
+                className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer shrink-0"
+              >
+                {isZh ? "对当前人物跑实时探测 →" : "Run Live Probe Now →"}
+              </button>
+            </div>
+          )}
+
           {/* Top Scorecard Banner */}
           <section className="rounded-2xl border border-gray-200 bg-white p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-gray-100">
@@ -506,6 +565,10 @@ export default function EntityCheckerClient({
                   {proData ? (
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gray-900 text-white">
                       {isZh ? "★ $1 高级实测版" : "★ $1 PRO REPORT"}
+                    </span>
+                  ) : isDemoPreview ? (
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                      {isZh ? "⚡ 演示样例 · 0 额度消耗" : "⚡ INSTANT DEMO · 0 QUOTA"}
                     </span>
                   ) : (
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">

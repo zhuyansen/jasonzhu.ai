@@ -76,6 +76,33 @@ const nextConfig: NextConfig = {
         destination: "https://jasonzhu.ai/:path*",
         permanent: true,
       },
+      // 2026-12-05 AI 幻觉常见 404 路径 301 接回（实测 AI 送进 404 概率为传统搜索 2.87x）
+      { source: "/pricing", destination: "/en/services", statusCode: 301 },
+      { source: "/:lang(zh|en)/pricing", destination: "/:lang/services", statusCode: 301 },
+      { source: "/plans", destination: "/zh/club", statusCode: 301 },
+      { source: "/:lang(zh|en)/plans", destination: "/:lang/club", statusCode: 301 },
+      { source: "/entity-checker", destination: "/en/geo/entity-checker", statusCode: 301 },
+      { source: "/:lang(zh|en)/entity-checker", destination: "/:lang/geo/entity-checker", statusCode: 301 },
+      { source: "/checker", destination: "/en/geo/entity-checker", statusCode: 301 },
+      { source: "/:lang(zh|en)/checker", destination: "/:lang/geo/entity-checker", statusCode: 301 },
+      { source: "/top50", destination: "/en/geo/top50-ai-ceos", statusCode: 301 },
+      { source: "/:lang(zh|en)/top50", destination: "/:lang/geo/top50-ai-ceos", statusCode: 301 },
+      { source: "/top-50", destination: "/en/geo/top50-ai-ceos", statusCode: 301 },
+      { source: "/:lang(zh|en)/top-50", destination: "/:lang/geo/top50-ai-ceos", statusCode: 301 },
+      { source: "/leaderboard", destination: "/en/geo/top50-ai-ceos", statusCode: 301 },
+      { source: "/:lang(zh|en)/leaderboard", destination: "/:lang/geo/top50-ai-ceos", statusCode: 301 },
+      { source: "/about-us", destination: "/en/about", statusCode: 301 },
+      { source: "/:lang(zh|en)/about-us", destination: "/:lang/about", statusCode: 301 },
+      { source: "/contact", destination: "/en/services", statusCode: 301 },
+      { source: "/:lang(zh|en)/contact", destination: "/:lang/services", statusCode: 301 },
+      { source: "/contact-us", destination: "/en/services", statusCode: 301 },
+      { source: "/:lang(zh|en)/contact-us", destination: "/:lang/services", statusCode: 301 },
+      { source: "/ai-readiness", destination: "/en/go-global/ai-readiness", statusCode: 301 },
+      { source: "/:lang(zh|en)/ai-readiness", destination: "/:lang/go-global/ai-readiness", statusCode: 301 },
+      { source: "/payments", destination: "/en/go-global/payments", statusCode: 301 },
+      { source: "/:lang(zh|en)/payments", destination: "/:lang/go-global/payments", statusCode: 301 },
+      { source: "/mcp", destination: "/en/go-global/agent-protocol-stack", statusCode: 301 },
+      { source: "/:lang(zh|en)/mcp", destination: "/:lang/go-global/agent-protocol-stack", statusCode: 301 },
       // 提示词库没有详情页的旧编号 → 列表页（说明见文件开头）
       ...promptDetailRedirects(),
     ];
@@ -93,10 +120,18 @@ const nextConfig: NextConfig = {
     ];
     return {
       beforeFiles: [
-        // Explicit .md twin URLs (Google docs .md.txt / Joker log pattern: AI bots & Googlebot fetch .md directly from llms.txt)
+        // Explicit .md twin URLs & well-known Agent Discovery endpoints
         {
           source: "/.well-known/search",
           destination: "/api/well-known-search",
+        },
+        {
+          source: "/.well-known/agent-skills/index.json",
+          destination: "/api/well-known-agent-skills",
+        },
+        {
+          source: "/.well-known/api-catalog",
+          destination: "/api/well-known-api-catalog",
         },
         {
           source: "/:lang(zh|en)/blog/:slug.md",
@@ -159,13 +194,13 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
-        // RFC 8288 Link header for AI agent discovery (llms.txt + MCP Server Card)
+        // RFC 8288 Link header for AI agent discovery (llms.txt + MCP Server Card + RFC 9727 API Catalog)
         source: "/:path(|zh|en)",
         headers: [
           {
             key: "Link",
             value:
-              '</llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+              '</llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
           },
         ],
       },
@@ -173,6 +208,13 @@ const nextConfig: NextConfig = {
         source: "/.well-known/mcp/server-card.json",
         headers: [
           { key: "Content-Type", value: "application/json; charset=utf-8" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+      {
+        source: "/openapi.json",
+        headers: [
+          { key: "Content-Type", value: "application/openapi+json; charset=utf-8" },
           { key: "Access-Control-Allow-Origin", value: "*" },
         ],
       },

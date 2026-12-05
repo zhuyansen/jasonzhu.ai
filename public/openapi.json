@@ -1,0 +1,148 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JasonZhu.AI Public Agent & GEO Audit API",
+    "version": "1.0.0",
+    "description": "Read-only search, AI readiness auditing, GEO entity health diagnostics, and Streamable HTTP MCP endpoints operated by JasonZhu.AI.",
+    "contact": {
+      "name": "Jason Zhu",
+      "url": "https://jasonzhu.ai/en/about"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://jasonzhu.ai",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchSitePassages",
+        "summary": "Search JasonZhu.AI articles and interactive tools",
+        "description": "Returns H2-bounded Markdown passages or structured JSON matching a keyword or natural-language query.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "maxLength": 200 },
+            "description": "Search query string"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["zh", "en", "all"], "default": "all" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1, "maximum": 10, "default": 5 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked Markdown passages or JSON search hits",
+            "content": {
+              "text/markdown": { "schema": { "type": "string" } },
+              "application/json": { "schema": { "type": "object" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/entity-audit": {
+      "get": {
+        "operationId": "getEntityAuditQuota",
+        "summary": "Inspect remaining free GEO entity audit quota",
+        "responses": {
+          "200": {
+            "description": "Quota state for current caller",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      },
+      "post": {
+        "operationId": "runFreeEntityAudit",
+        "summary": "Run a live GEO Entity Health Audit (Free Tier)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["entityName"],
+                "properties": {
+                  "entityName": { "type": "string", "minLength": 2, "maxLength": 80 },
+                  "companyName": { "type": "string", "maxLength": 80 },
+                  "domain": { "type": "string", "maxLength": 120 },
+                  "altName": { "type": "string", "maxLength": 80 },
+                  "lang": { "type": "string", "enum": ["zh", "en"], "default": "zh" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scored GEO entity health audit report",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "429": { "description": "Free tier quota exhausted" }
+        }
+      }
+    },
+    "/api/ai-readiness": {
+      "post": {
+        "operationId": "runAiReadinessAudit",
+        "summary": "Audit any domain across 26+ AI agent & crawler readiness checks",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["url"],
+                "properties": {
+                  "url": { "type": "string", "format": "uri" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "AI readiness scorecard and per-check evidence",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/api/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "Stateless Streamable HTTP MCP JSON-RPC 2.0 endpoint",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 MCP response",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getHealthStatus",
+        "summary": "Service health check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    }
+  }
+}
