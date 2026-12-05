@@ -148,6 +148,10 @@
     {
       "date": "2026-12-04",
       "note": "冻结页改动（12-05 补记）：91ee32b1（PR #10，12-04 04:42 UTC 合并上线）在 /en/services 顶部加了 GeoSprintOffer（免费体检 → 深度诊断 PDF → $3,500–$6,000 30 天冲刺三档），英文 title、description 改成「B2B AEO & GEO Audit Sprint ($3,500 Fixed)」，没有按冻结页隔离，/en/services 渲染出来的内容变了（12-05 抓线上核对过）。对应冻结组 brand-ai-consulting 一道（品牌题，不在 gigalinks-jasonzhu、bluf、cegad 任何一组的处理组或对照组里），12-15、01-01 两次读数这道题算作变量。新加的链接只有 /go-global/ai-readiness（不是任何题目的目标页）和 mailto，没有新增指向实验页面的链接。11-29 的 7f478796 只改了中文那句，/en/services 当时没变。"
+    },
+    {
+      "date": "2026-12-05",
+      "note": "事故（不是实验，没改任何页面，冻结页 0 变更）：12-05 约 15:12–20:02 UTC，浏览器端的 PostHog 事件全部没收到，这 4 小时 50 分的访问、漏斗和 AI 引荐数据是空的，不是没人来。原因在 agentskillshub.top 那边：agent-skills-hub 的 088cf6ad（#118，12-04）把它的边缘 Worker 路由改成通配 agentskillshub.top/*，Cloudflare Workers 免费版的额度（账号级，10 万次/天）在 15:12 UTC 用完；本站的 jasonzhu-posthog-proxy 在同一个 Cloudflare 账号下，共用这份额度，之后对所有请求返回 Error 1027。Cloudflare 的调用统计：这个代理 15:00–15:15 那一刻钟成功 309 次，此后到 20:00 之前是 0，20:00–20:15 恢复；代理前四天每天 2.5–2.7 万次请求。本站页面由 Vercel 直出（域名不在那个 Cloudflare 账号里，DNS 在 Spaceship），不经过任何 Worker，页面本身没受影响。处理（Jason 当晚定）：20:02 UTC 账号升级 Workers Paid（$5/月，每月含 1000 万次，没有每日上限）；agentskillshub 那条路由另外改成超限放行。读数时：12-05 的 PostHog 数字不能和别的日子直接比，周报里这天按缺 5 小时算；GEO 面板采的是引擎回答，不受影响。agentskillshub 那边的记录在它的 ops/geo/experiments.json 和 ops/edge-proxy/README.md。"
     }
   ],
   "experiments": [
