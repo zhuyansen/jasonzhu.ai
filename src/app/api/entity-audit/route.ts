@@ -5,6 +5,7 @@ import {
   getQuotaStatus,
   resolveQuotaIdentity,
 } from "@/lib/entity-audit-quota";
+import { recordEntityAuditEvent } from "@/lib/entity-audit-analytics";
 import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +28,7 @@ export async function POST(request: NextRequest) {
     const domain = String(body?.domain || "").trim();
     const altName = String(body?.altName || "").trim();
     const role = String(body?.role || "").trim();
+    const source = String(body?.source || "entity-checker").trim().slice(0, 60);
 
     if (!entityName || entityName.length < 2 || entityName.length > 80) {
       return NextResponse.json(
@@ -42,9 +44,26 @@ export async function POST(request: NextRequest) {
 
     const identity = await resolveQuotaIdentity(request);
     const quotaResult = await consumeQuota(identity);
+    const tier = identity.isLoggedIn ? "auth_free" : "anon_free";
 
     if (!quotaResult.allowed) {
       const code = identity.isLoggedIn ? "UPGRADE_REQUIRED" : "LOGIN_REQUIRED";
+      await recordEntityAuditEvent({
+        eventType: "quota_hit",
+        tier,
+        entityName,
+        companyName: companyName.slice(0, 80),
+        domain: domain.slice(0, 120),
+        altName: altName.slice(0, 80),
+        role: role.slice(0, 80),
+        quotaCode: code,
+        userId: identity.userId,
+        userEmail: identity.email,
+        isLoggedIn: identity.isLoggedIn,
+        lang,
+        source,
+        request,
+      });
       return NextResponse.json(
         {
           success: false,
@@ -68,6 +87,23 @@ export async function POST(request: NextRequest) {
       domain: domain.slice(0, 120),
       altName: altName.slice(0, 80),
       role: role.slice(0, 80),
+    });
+
+    await recordEntityAuditEvent({
+      eventType: "free_audit",
+      tier,
+      entityName,
+      companyName: companyName.slice(0, 80),
+      domain: domain.slice(0, 120),
+      altName: altName.slice(0, 80),
+      role: role.slice(0, 80),
+      report,
+      userId: identity.userId,
+      userEmail: identity.email,
+      isLoggedIn: identity.isLoggedIn,
+      lang,
+      source,
+      request,
     });
 
     return NextResponse.json({

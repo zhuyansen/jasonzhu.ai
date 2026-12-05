@@ -4,7 +4,8 @@ import {
   runProEntityAudit,
   type CombinedProReport,
 } from "@/lib/geo-entity-auditor";
-import { kvGetJson, kvSetJson } from "@/lib/entity-audit-quota";
+import { kvGetJson, kvSetJson, resolveQuotaIdentity } from "@/lib/entity-audit-quota";
+import { recordEntityAuditEvent } from "@/lib/entity-audit-analytics";
 import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -81,6 +82,7 @@ export async function POST(request: NextRequest) {
     const companyName = String(meta.companyName || body?.companyName || "").trim();
     const domain = String(meta.domain || body?.domain || "").trim();
     const altName = String(meta.altName || body?.altName || "").trim();
+    const source = String(meta.source || body?.source || "entity-checker").trim().slice(0, 60);
 
     if (!entityName) {
       return NextResponse.json(
@@ -97,6 +99,30 @@ export async function POST(request: NextRequest) {
 
     const combined: CombinedProReport = { sessionId, base, pro };
     await kvSetJson(cacheKey, combined, 60 * 60 * 24 * 30);
+
+    const identity = await resolveQuotaIdentity(request);
+    const customerEmail =
+      String(session?.customer_details?.email || session?.customer_email || "").trim() ||
+      identity.email;
+
+    await recordEntityAuditEvent({
+      eventType: "pro_audit",
+      tier: "pro_paid",
+      entityName,
+      companyName,
+      domain,
+      altName,
+      report: base,
+      proExtras: pro,
+      stripeSessionId: sessionId,
+      amountCents: Number(session?.amount_total || 100),
+      userId: identity.userId,
+      userEmail: customerEmail || null,
+      isLoggedIn: identity.isLoggedIn,
+      lang,
+      source,
+      request,
+    });
 
     return NextResponse.json({ success: true, cached: false, report: combined });
   } catch (err) {

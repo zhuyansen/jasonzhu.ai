@@ -307,7 +307,9 @@ async function queryWikidata(entityName: string, altName: string, companyKeyword
   const techWords = [
     "ceo", "founder", "co-founder", "entrepreneur", "executive",
     "software", "tech", "chief executive", "billionaire", "investor",
-    "企业家", "创始人", "首席执行官",
+    "businessman", "businessperson", "businesswoman", "industrialist",
+    "business magnate", "ai researcher", "computer scientist", "data scientist",
+    "企业家", "创始人", "首席执行官", "商人",
   ];
 
   let qid = "";

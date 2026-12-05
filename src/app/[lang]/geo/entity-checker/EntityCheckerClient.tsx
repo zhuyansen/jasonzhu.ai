@@ -109,10 +109,11 @@ export default function EntityCheckerClient({
       setError(null);
       setGateCode(null);
       try {
+        const source = currentPath.includes("top50-ai-ceos") ? "top50-ai-ceos" : "entity-checker";
         const res = await fetch("/api/entity-audit", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...params, lang }),
+          body: JSON.stringify({ ...params, lang, source }),
         });
         const data = await res.json();
         if (data?.quota) setQuota(data.quota);
@@ -131,7 +132,7 @@ export default function EntityCheckerClient({
         setLoading(false);
       }
     },
-    [isZh, lang]
+    [currentPath, isZh, lang]
   );
 
   // If returning from Stripe Checkout with ?pro_session=cs_..., unlock and load the Pro report automatically!
@@ -140,6 +141,7 @@ export default function EntityCheckerClient({
     if (!proSession) return;
     setProLoading(true);
     setError(null);
+    const source = currentPath.includes("top50-ai-ceos") ? "top50-ai-ceos" : "entity-checker";
     fetch("/api/entity-audit/pro", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -150,6 +152,7 @@ export default function EntityCheckerClient({
         domain: initialQuery?.domain || "",
         altName: initialQuery?.alt || "",
         lang,
+        source,
       }),
     })
       .then((r) => r.json())

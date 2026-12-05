@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/profiles";
 import { normalizeAndValidateDomain } from "@/lib/ai-readiness-scanner";
+import { resolveQuotaIdentity } from "@/lib/entity-audit-quota";
+import { recordEntityAuditEvent } from "@/lib/entity-audit-analytics";
 import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +21,7 @@ export async function POST(request: NextRequest) {
     const altName = String(body?.altName || "").trim().slice(0, 80);
     const rawDomain = String(body?.domain || "").trim().slice(0, 120);
     const returnPath = String(body?.returnPath || `/${lang}/geo/top50-ai-ceos`);
+    const source = returnPath.includes("top50-ai-ceos") ? "top50-ai-ceos" : "entity-checker";
 
     if (!entityName || entityName.length < 2) {
       return NextResponse.json(
@@ -91,6 +94,7 @@ export async function POST(request: NextRequest) {
     form.set("metadata[domain]", domain);
     form.set("metadata[altName]", altName);
     form.set("metadata[lang]", lang);
+    form.set("metadata[source]", source);
 
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
@@ -115,6 +119,24 @@ export async function POST(request: NextRequest) {
         { status: 502 }
       );
     }
+
+    const identity = await resolveQuotaIdentity(request);
+    await recordEntityAuditEvent({
+      eventType: "pro_checkout",
+      tier: "pro_paid",
+      entityName,
+      companyName,
+      domain,
+      altName,
+      stripeSessionId: String(session.id || ""),
+      amountCents: 0,
+      userId: identity.userId,
+      userEmail: identity.email,
+      isLoggedIn: identity.isLoggedIn,
+      lang,
+      source,
+      request,
+    });
 
     return NextResponse.json({
       success: true,
