@@ -78,7 +78,7 @@
 - **落地页**：`https://jasonzhu.ai/en/lp/geo-playbook`（中文版 `/zh/lp/geo-playbook`）
 - **旧资产拼装结构**：
   - `Read This First`：透明交代方法论与实测样本（100 家 AI SaaS 26 项实测 + 151 条 4 引擎 AI 实时回答 + 20 万条真实收款链接）。
-  - `Chapter 1`：**5 分钟接入 `https://jasonzhu.ai/api/mcp`**（Claude Code / Cursor / ChatGPT Custom Connector 配置步骤 + 3 个必跑工具：`scan_ai_readiness`、`get_ai_visibility_index`、`pick_payment_platform`）。
+  - `Chapter 1`：**5 分钟接入 `https://jasonzhu.ai/api/mcp`**（Claude Code / Cursor / ChatGPT Custom Connector 配置步骤 + 3 个必跑工具：`scan_ai_readiness`、`get_ai_visibility_index`、`recommend_payment_mor`）。
   - `Chapter 2`：六层 Agent 友好协议栈（L1–L6）完整落地模板（`robots.txt`、`llms.txt`、`/.well-known/mcp/server-card.json`、WebMCP、`Content-Signal`、`Markdown` 端点）。
   - `Chapter 3`：26 项 AI 可读性自查清单 + **可直接复制进 Cursor / Claude Code 的一键修复 Prompt 包**。
   - `Chapter 4`：Top 100 AI SaaS 实测基准拆解（为什么 Dev Infra 均分 86.0 而 AI Apps 只有 57.0、35% 误拦 AI 爬虫）。
@@ -88,7 +88,7 @@
 #### 诱饵 #2（面向独立开发者 / 出海冷启动人群）
 - **标题**：`The 2026 Indie SaaS Global Payments & MoR Field Guide (200k Checkouts + 4-Engine AI Benchmark)`
 - **落地页**：`https://jasonzhu.ai/en/lp/indie-payments-guide`
-- **拼装资产**：20 万收款链接数据集 + \$20 订阅真实到手费率表 + 4 大 AI 推荐差异 + 主体开户防坑清单 + `pick_payment_platform` MCP 工具配置。
+- **拼装资产**：20 万收款链接数据集 + \$20 订阅真实到手费率表 + 4 大 AI 推荐差异 + 主体开户防坑清单 + `recommend_payment_mor` MCP 工具配置。
 
 ---
 

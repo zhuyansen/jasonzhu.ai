@@ -6,16 +6,17 @@ import { runAiReadinessScan } from "@/lib/ai-readiness-scanner";
 import { rateLimit } from "@/lib/rate-limit";
 import rawLeaderboard from "@/generated/ai-visibility-leaderboard.json";
 import type { LeaderboardData } from "@/app/[lang]/geo/LeaderboardClient";
+// 工具定义和 /.well-known/mcp/server-card.json 共用一份（src/lib/mcp-tools.ts），两边不会再对不上。
+import {
+  MCP_CAPABILITIES,
+  MCP_PROTOCOL_VERSION as PROTOCOL_VERSION,
+  MCP_SERVER_INFO as SERVER_INFO,
+  MCP_TOOLS as TOOLS,
+} from "@/lib/mcp-tools";
 
 export const dynamic = "force-dynamic";
 
 const SITE_URL = "https://jasonzhu.ai";
-const PROTOCOL_VERSION = "2025-06-18";
-const SERVER_INFO = {
-  name: "jasonzhu-ai",
-  title: "JasonZhu.AI MCP Server",
-  version: "1.0.0",
-};
 
 const ALL_BOARDS = (rawLeaderboard.boards || []) as LeaderboardData[];
 
@@ -32,147 +33,6 @@ interface JsonRpcRequest {
   method?: string;
   params?: Record<string, unknown>;
 }
-
-const TOOLS = [
-  {
-    name: "recommend_payment_mor",
-    title: "Recommend SaaS Payment / MoR Platforms & Net Payouts",
-    description:
-      "Compare cross-border payment and Merchant of Record (MoR) platforms (Stripe, Paddle, Creem, Dodo Payments, Polar, Waffo, PayPal, Gumroad, Lemon Squeezy) for a founder's entity and product type, returning deterministic $20 net take-home figures, eligibility, exclusions, and official sources.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        who: {
-          type: "string",
-          enum: ["cn-individual", "cn-company", "hk-company", "us-company", "uk-company"],
-          description: "Founder entity holding the payout account.",
-        },
-        sell: {
-          type: "string",
-          enum: [
-            "saas",
-            "software",
-            "ai-app",
-            "ai-media",
-            "template",
-            "course",
-            "ebook",
-            "service",
-            "physical",
-            "donation",
-          ],
-          description: "Type of product being sold.",
-        },
-        lang: {
-          type: "string",
-          enum: ["zh", "en"],
-          description: "Language for notes and interactive URLs (default: en).",
-        },
-      },
-      required: ["who", "sell"],
-    },
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    },
-  },
-  {
-    name: "get_ai_visibility_index",
-    title: "Get Monthly AI Visibility Index (Payments/MoR or China AI Tools)",
-    description:
-      "Return the latest monthly empirical AI Visibility Index from jasonzhu.ai ('payments-mor' or 'china-ai-global'), including mention rates, Wilson 95% confidence intervals, official domain citation rates, first-mention rates, methodology, and open CC-BY-4.0 CSV URL.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        board: {
-          type: "string",
-          enum: ["payments-mor", "china-ai-global"],
-          description: "Which standalone monthly leaderboard to inspect.",
-        },
-        origin: {
-          type: "string",
-          enum: ["all", "cn_global", "challenger", "global_incumbent"],
-          description: "Optional filter by brand origin cohort.",
-        },
-        limit: {
-          type: "integer",
-          minimum: 1,
-          maximum: 50,
-          description: "Maximum number of ranked brands to return (default: 20).",
-        },
-      },
-      required: ["board"],
-    },
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    },
-  },
-  {
-    name: "scan_ai_readiness",
-    title: "Run Live 28-Check AI Readiness & GEO Audit",
-    description:
-      "Probe 28 live HTTP, crawl-access (including live AI Assistants fetch & Cloudflare Managed robots.txt trap), structured-data, Markdown, and WebMCP signals on any public domain and return a 100-point AI Readiness score, grade, passed/failed check keys, and report link.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        domain: {
-          type: "string",
-          description: "Public website domain or URL to audit (e.g. 'stripe.com' or 'jasonzhu.ai').",
-        },
-        lang: {
-          type: "string",
-          enum: ["zh", "en"],
-          description: "Language preference for the returned report link (default: en).",
-        },
-      },
-      required: ["domain"],
-    },
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: false,
-      openWorldHint: true,
-    },
-  },
-  {
-    name: "search_jasonzhu_articles",
-    title: "Search JasonZhu.AI Research, Guides & Playbooks",
-    description:
-      "Search Jason Zhu's published research reports, AI coding tutorials, going-global payment/company guides, and SEO/GEO playbooks by keyword or tag.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: {
-          type: "string",
-          description: "Keyword or topic (e.g. 'MoR', 'UK company', 'GEO', 'Claude Code').",
-        },
-        lang: {
-          type: "string",
-          enum: ["zh", "en"],
-          description: "Preferred output language ('zh' or 'en', default: zh).",
-        },
-        limit: {
-          type: "integer",
-          minimum: 1,
-          maximum: 20,
-          description: "Maximum articles to return (default: 10).",
-        },
-      },
-      required: ["query"],
-    },
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    },
-  },
-];
 
 async function executeTool(
   name: string,
@@ -386,9 +246,7 @@ async function handleJsonRpc(msg: JsonRpcRequest): Promise<Record<string, unknow
         id,
         result: {
           protocolVersion: requested || PROTOCOL_VERSION,
-          capabilities: {
-            tools: { listChanged: false },
-          },
+          capabilities: MCP_CAPABILITIES,
           serverInfo: SERVER_INFO,
           instructions:
             "JasonZhu.AI stateless remote MCP server. Use recommend_payment_mor for deterministic SaaS payment/MoR comparisons, get_ai_visibility_index for monthly AI visibility benchmarks, scan_ai_readiness for live 28-check GEO audits, and search_jasonzhu_articles to locate guides.",

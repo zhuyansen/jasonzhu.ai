@@ -2,7 +2,7 @@
   "name": "JasonZhu.AI Cross-Border & GEO Intelligence Agent",
   "version": "1.0.0",
   "protocolVersion": "0.3.0",
-  "description": "Independent research, SaaS payment/MoR comparison, AI Visibility Index, and GEO Entity/AI-Readiness audit agent for global builders and SaaS founders. Connect via Streamable HTTP MCP at https://jasonzhu.ai/api/mcp or Search for Agents at https://jasonzhu.ai/.well-known/search?q={query} (no authentication required).",
+  "description": "Independent research search, SaaS payment/MoR comparison, AI Visibility Index, and AI-Readiness audit agent for global builders and SaaS founders. Its four skills are the four tools of the Streamable HTTP MCP server at https://jasonzhu.ai/api/mcp (no authentication required); Search for Agents is at https://jasonzhu.ai/.well-known/search?q={query}. There is no A2A task endpoint (message/send).",
   "url": "https://jasonzhu.ai/api/mcp",
   "preferredTransport": "MCP-STREAMABLE-HTTP",
   "supportedInterfaces": [
@@ -36,18 +36,25 @@
       "examples": ["Best MoR for a Hong Kong company selling a $20 SaaS", "Compare Paddle vs Creem vs Stripe net payout"]
     },
     {
+      "id": "get-ai-visibility-index",
+      "name": "Get Monthly AI Visibility Index (Payments/MoR or China AI Tools)",
+      "description": "Return the latest monthly AI Visibility Index for the payments-mor or china-ai-global board: mention rates with Wilson 95% confidence intervals, official-domain citation rates, first-mention rates, methodology, and the CC-BY-4.0 CSV.",
+      "tags": ["geo", "benchmark", "ai-visibility", "leaderboard"],
+      "examples": ["Get latest payments-mor AI visibility index"]
+    },
+    {
       "id": "scan-ai-readiness",
       "name": "Run Live 28-Check AI Readiness & GEO Audit",
-      "description": "Probe live HTTP, crawl-access, structured data, Markdown negotiation, and WebMCP signals on any public domain.",
+      "description": "Probe live HTTP, crawl-access, structured data, Markdown negotiation, and WebMCP signals on any public domain and return a 100-point AI Readiness score.",
       "tags": ["geo", "ai-readiness", "seo", "audit", "crawler"],
       "examples": ["Run an AI Readiness audit on example.com"]
     },
     {
-      "id": "get-ai-visibility-index",
-      "name": "Query Monthly AI Visibility Index",
-      "description": "Inspect monthly empirical AI Visibility leaderboards (Payments/MoR, China AI Tools, a16z Top 50 Gen AI Product CEOs).",
-      "tags": ["geo", "benchmark", "ai-visibility", "leaderboard"],
-      "examples": ["Get latest payments-mor AI visibility index"]
+      "id": "search-jasonzhu-articles",
+      "name": "Search JasonZhu.AI Research, Guides & Playbooks",
+      "description": "Search Jason Zhu's published research reports, AI coding tutorials, going-global payment/company guides, and SEO/GEO playbooks by keyword or tag.",
+      "tags": ["search", "research", "guides", "go-global", "geo"],
+      "examples": ["Find jasonzhu.ai guides on registering a UK company", "Search jasonzhu.ai for GEO playbooks"]
     }
   ]
 }
