@@ -169,7 +169,7 @@ export default async function ContactPage({
             className="p-3.5 rounded-lg bg-white border border-blue-100 hover:border-blue-300 transition-colors"
           >
             <p className="font-semibold text-gray-900">
-              {isZh ? "开源 AI Agent Skills 供应链安全论文（130K 快照）" : "AI Agent Skills & MCP Supply-Chain Security (130K)"}
+              {isZh ? "开源 AI Agent Skills 供应链安全论文（105K 快照）" : "AI Agent Skills & MCP Supply-Chain Security (105K)"}
             </p>
             <p className="font-mono text-blue-700 mt-1">DOI: 10.5281/zenodo.24420919</p>
             <p className="text-gray-500 mt-0.5">

@@ -84,7 +84,7 @@ const LAYER_MATRIX: LayerRow[] = [
     question: { zh: "模型凭什么认得出你是谁，并在生成答案后把链接挂给你？", en: "Why will models identify your brand and attach your link to claims?" },
     specs: { zh: "JSON-LD sameAs + ORCID / Zenodo DOI / Wikidata + 允许摘要（无 nosnippet）+ 首段前 50 词 BLUF + 站外多源共现", en: "JSON-LD sameAs + ORCID / Zenodo DOI / Wikidata + snippet eligibility + lead-50-word BLUF + off-site co-citation" },
     jza: { zh: "站内实体与 Top 5 核心长文首段打磨完毕；站外推进 GitHub / Dev.to / IndieHackers / X 共现", en: "Entities, SSRN/Zenodo DOIs & Top-5 leads polished; expanding off-site co-citation" },
-    ash: { zh: "/ai-info/ 权威事实页 + Wikidata Q141986406 + 130K 公开数据集 + 4 个 Awesome PR", en: "/ai-info/ + Wikidata Q141986406 + 130K CC-BY-4.0 dataset + 4 Awesome PRs" },
+    ash: { zh: "/ai-info/ 权威事实页 + 130K 公开数据集 + 4 个 Awesome PR", en: "/ai-info/ + 130K CC-BY-4.0 dataset + 4 Awesome PRs" },
     priority: { zh: "P0 · 最高 ROI", en: "P0 · Highest ROI" },
   },
   {
