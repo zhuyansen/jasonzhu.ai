@@ -158,9 +158,11 @@ def aggregate_board(
 
     prev_rates: dict[str, float] = {}
     prev_period = ""
+    prev_engines: list[str] = []
     if prev_board and prev_board.get("status") == "published":
         if prev_board.get("period") != period:
             prev_period = str(prev_board.get("period") or "")
+            prev_engines = list((prev_board.get("methodology") or {}).get("engines") or [])
             for r in prev_board.get("rankings") or []:
                 prev_rates[r["brand_id"]] = float(r.get("mention_rate_pct") or 0.0)
         else:
@@ -168,10 +170,17 @@ def aggregate_board(
             older = sorted((h for h in prev_board.get("history") or [] if h.get("period") and h["period"] < period), key=lambda h: h["period"])
             if older:
                 prev_period = str(older[-1]["period"])
+                prev_engines = list(older[-1].get("engines") or [])
                 prev_rates = {k: float(v or 0.0) for k, v in (older[-1].get("top_rates") or {}).items()}
 
     n_total = len(matched)
     engines = sorted({r["engine"] for r in matched})
+    # 两期问的引擎不一样，推荐率不能直接比，不算环比（china-ai-global 11 月只问了 Perplexity，12 月起问 4 个引擎）
+    mom_note = ""
+    if prev_rates and prev_engines and n_total > 0 and sorted(set(prev_engines)) != engines:
+        mom_note = (f"上一期（{prev_period}）问的是 {', '.join(sorted(set(prev_engines)))}，这一期是 {', '.join(engines)}，"
+                    "引擎不同，推荐率不能直接比，不算环比")
+        prev_rates, prev_period = {}, ""
     answers_by_engine = {e: sum(1 for r in matched if r["engine"] == e) for e in engines}
     rounds = sorted({r["round_key"] for r in matched})
     qids_covered = sorted({r["question_id"] for r in matched})
@@ -295,6 +304,7 @@ def aggregate_board(
             "rounds": len(rounds),
             "engines": engines,
             "answers_by_engine": answers_by_engine,
+            **({"mom_note": mom_note} if mom_note else {}),
             "self_rank_policy": "Affiliated domains/products are disclosed and excluded from #1 self-promotion.",
             "noise_disclosure": "AI recommendations vary up to ~50-60% across single-day runs; we publish Wilson 95% CI and cross-round min-max spread.",
         },
@@ -741,8 +751,8 @@ def selftest() -> int:
     assert by_id["creem"]["first_mention_rate_pct"] == 50.0
     assert by_id["paddle"]["round_min_pct"] == 100.0 and by_id["paddle"]["round_max_pct"] == 100.0
 
-    # Verify MoM delta computation
-    board_dec = aggregate_board(cfg, raw[:1], period="2026-12", prev_board=board)
+    # Verify MoM delta computation（两期同样的引擎才算环比，见下面「引擎不一样」那条）
+    board_dec = aggregate_board(cfg, raw, period="2026-12", prev_board=board)
     assert board_dec["prev_period"] == "2026-11"
     dec_by_id = {r["brand_id"]: r for r in board_dec["rankings"]}
     assert dec_by_id["paddle"]["mom_delta"] == 0.0
@@ -883,6 +893,12 @@ def selftest() -> int:
                 sys.modules.pop("backlink_guard", None)
             else:
                 sys.modules["backlink_guard"] = saved[3]
+
+    # 两期问的引擎不一样（11 月只有 perplexity，12 月 chatgpt+perplexity）：不算环比，写明原因
+    nov_only_pplx = aggregate_board(cfg, [r for r in normalize_answers([{"question_id": "q-1", "engine": "perplexity", "sample": 1, "text": "Paddle is the usual pick." + " filler words" * 30, "cited": []}], "x")], period="2026-11")
+    two_engines = aggregate_board(cfg, normalize_answers([{"question_id": "q-1", "engine": e, "sample": 1, "text": "Paddle is the usual pick." + " filler words" * 30, "cited": []} for e in ("chatgpt", "perplexity")], "y"), period="2026-12", prev_board=nov_only_pplx)
+    assert two_engines["prev_period"] == "" and all(r["mom_delta"] is None for r in two_engines["rankings"]), "引擎不同还算了环比"
+    assert "不算环比" in two_engines["methodology"]["mom_note"]
 
     # Verify real configs load cleanly
     real_cfgs = load_all_configs()

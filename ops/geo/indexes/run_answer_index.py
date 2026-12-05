@@ -394,6 +394,33 @@ def write_csv(report: dict, out_csv: Path) -> None:
             )
 
 
+def history_entry(report: dict, board: str) -> dict:
+    """往期文件里的一期：只留页面「往期对比」要用的数（每家的出现率、推荐名单率、首推率）和这期的 CSV 存档地址。
+    board = 题库所在目录名（payments-mor），存档 CSV 在 ops/geo/indexes/<board>/<board>-answer-index-<期>.csv（工作流这么存的）。"""
+    m = report["methodology"]
+    return {
+        "issue": report["issue"],
+        "date": report["date"],
+        "total_valid_answers": m["total_valid_answers"],
+        "engines": [e["id"] for e in m["engines"]],
+        "csv": f"https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/{board}/{board}-answer-index-{report['issue']}.csv",
+        "brands": [
+            {"id": r["id"], "name": r["name"], "presence_pct": r["presence_pct"],
+             "recommended_pct": r["recommended_pct"], "first_pick_pct": r["first_pick_pct"]}
+            for r in report["rankings"]
+        ],
+    }
+
+
+def upsert_history(path: Path, report: dict, board: str) -> None:
+    """把这一期写进往期文件：同一期重跑就替换，按期数排序（页面按这个顺序一期一列）。"""
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"slug": report["slug"], "issues": []}
+    issues = [i for i in data.get("issues") or [] if i.get("issue") != report["issue"]] + [history_entry(report, board)]
+    data["issues"] = sorted(issues, key=lambda i: i["issue"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def refuse_reason(report: dict, plan: dict[str, int], n_questions: int) -> str | None:
     """采样不够就不发布，线上保留上一期。和 ops/geo/leaderboard_build.py 的 refuse_reason 同一个规矩
     （2026-12-05 起；起因是 12-03 月榜那次 360 次请求全报错，照样提交了全 0 的空榜）。"""
@@ -443,6 +470,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rescore-from", default="", help="Re-score an existing --full JSON without calling APIs")
     ap.add_argument("--workers", type=int, default=6, help="Concurrent API workers for backlink_guard.asked")
     ap.add_argument("--latest-json", default="", help="Also write the same report here (the page imports the latest issue from it)")
+    ap.add_argument("--history-json", default="", help="Add (or replace) this issue in the past-issues file the page compares months with")
     ap.add_argument("--selftest", action="store_true", help="Run offline checks and exit (needs no other flags)")
     args = ap.parse_args(argv)
 
@@ -563,6 +591,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.latest_json:
         Path(args.latest_json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.latest_json).write_text(body, encoding="utf-8")
+    if args.history_json:
+        upsert_history(Path(args.history_json), report, Path(args.config).resolve().parent.name)
 
     if args.out_csv:
         write_csv(report, Path(args.out_csv))
@@ -607,8 +637,16 @@ def selftest() -> int:
         out = lambda n: str(Path(td) / n)
         base = ["--config", str(cfg_path), "--issue", "2026-12"]
         good = raw_file(td, "good.json", ["chatgpt", "perplexity"], "Top picks:\n1. **Paddle** — MoR.\n2. **Stripe** — PSP." + tail)
-        rc = main(base + ["--rescore-from", good, "--out-json", out("ok.json"), "--latest-json", out("latest.json"), "--out-csv", out("ok.csv")])
+        rc = main(base + ["--rescore-from", good, "--out-json", out("ok.json"), "--latest-json", out("latest.json"), "--out-csv", out("ok.csv"),
+                          "--history-json", out("history.json")])
         assert rc == 0, rc
+        # 往期文件：同一期重跑是替换不是追加，下一期按期数排在后面
+        main(base + ["--rescore-from", good, "--out-json", out("ok.json"), "--history-json", out("history.json")])
+        main(["--config", str(cfg_path), "--issue", "2027-01", "--rescore-from", good, "--out-json", out("jan.json"), "--history-json", out("history.json")])
+        hist = json.loads(Path(out("history.json")).read_text(encoding="utf-8"))
+        assert [i["issue"] for i in hist["issues"]] == ["2026-12", "2027-01"], hist["issues"]
+        assert hist["issues"][0]["brands"][0].keys() >= {"id", "presence_pct", "recommended_pct", "first_pick_pct"}
+        assert hist["issues"][0]["csv"].endswith("/payments-mor/payments-mor-answer-index-2026-12.csv")
         rep = json.loads(Path(out("ok.json")).read_text(encoding="utf-8"))
         assert Path(out("latest.json")).read_text(encoding="utf-8") == Path(out("ok.json")).read_text(encoding="utf-8")
         assert Path(out("ok.csv")).exists()
@@ -627,9 +665,11 @@ def selftest() -> int:
         refused["一个引擎全挂"] = out("half.json")
         for label, path in refused.items():
             target = out(f"refused-{len(label)}.json")
-            rc = main(base + ["--rescore-from", path, "--out-json", target, "--latest-json", out("latest-refused.json")])
+            rc = main(base + ["--rescore-from", path, "--out-json", target, "--latest-json", out("latest-refused.json"),
+                              "--history-json", out("history-refused.json")])
             assert rc == 2, (label, rc)
-            assert not Path(target).exists() and not Path(out("latest-refused.json")).exists(), f"{label}：拒绝了还写了文件"
+            assert not Path(target).exists() and not Path(out("latest-refused.json")).exists() and not Path(out("history-refused.json")).exists(), \
+                f"{label}：拒绝了还写了文件"
     print("run_answer_index selftest ok")
     return 0
 

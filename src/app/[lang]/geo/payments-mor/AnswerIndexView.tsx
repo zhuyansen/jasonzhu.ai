@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "@/components/Link";
+import IndexHistoryTable, { type IndexHistory } from "./IndexHistoryTable";
 
 export interface EngineBrandMetric {
   presence_count: number;
@@ -99,9 +100,15 @@ function formatNum(n: number | null | undefined) {
 export default function AnswerIndexView({
   data,
   lang,
+  history,
+  clinicChecks,
 }: {
   data: AnswerIndexData;
   lang: "zh" | "en";
+  /** 往期（每月任务往 payments-mor-history.json 里追加）；两期以上才显示「往期对比」 */
+  history?: IndexHistory;
+  /** 急诊室现在跑几项检查（页面从 @/lib/check-counts 传进来；这里是客户端组件，不能直接引扫描器） */
+  clinicChecks: number;
 }) {
   const isZh = lang === "zh";
   const [engineTab, setEngineTab] = useState<string>("all");
@@ -422,6 +429,9 @@ export default function AnswerIndexView({
         </p>
       </section>
 
+      {/* 2.5 往期对比：每家每期的出现率 / 推荐名单 / 首推，和上一期比变了多少 */}
+      {history && <IndexHistoryTable history={history} order={data.rankings.map((r) => r.id)} lang={lang} />}
+
       {/* 3. 四大引擎横向对比小表（看不同大模型的偏好差异） */}
       <section className="space-y-4">
         <div>
@@ -663,8 +673,8 @@ export default function AnswerIndexView({
           </h2>
           <p className="mt-3 text-sm md:text-base text-gray-600 leading-relaxed">
             {isZh
-              ? "用我们的免费 AI 网站诊断工具，3 秒检测 26 项 AI 抓取、可读性、Schema 与 Agent 协议指标，并支持输入竞品域名同屏 PK。"
-              : "Run our free 3-second AI Readiness Audit across 26 crawl, readability, Schema & agent signals — with live competitor comparison and a ready-to-paste fix prompt."}
+              ? `用我们的免费 AI 网站诊断工具，3 秒检测 ${clinicChecks} 项 AI 抓取、可读性、Schema 与 Agent 协议指标，并支持输入竞品域名同屏 PK。`
+              : `Run our free 3-second AI Readiness Audit across ${clinicChecks} crawl, readability, Schema & agent signals — with live competitor comparison and a ready-to-paste fix prompt.`}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link

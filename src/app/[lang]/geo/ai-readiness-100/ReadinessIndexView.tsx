@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "@/components/Link";
+import ReadinessHistoryTable, { type ReadinessHistory } from "./ReadinessHistoryTable";
 
 export type SignalState = "passed" | "partial" | "failed";
 
@@ -142,11 +143,16 @@ function scoreColor(score: number) {
 export default function ReadinessIndexView({
   data,
   lang,
+  history,
 }: {
   data: ReadinessIndexData;
   lang: "zh" | "en";
+  /** 往期（run_readiness_100.mjs --history-json 追加）；两期以上才显示 */
+  history?: ReadinessHistory;
 }) {
   const isZh = lang === "zh";
+  // 检查项数以这一期的数据为准（11 月 26 项 = 22 + 4，12 月起 28 项 = 24 + 4），别在文案里写死
+  const { checks_total: checksTotal, core_checks: coreChecks, experimental_checks: expChecks } = data.methodology;
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [quickFilter, setQuickFilter] = useState<
     "all" | "grade_a" | "bots_blocked" | "has_llms" | "nojs_fail" | "has_webmcp"
@@ -219,8 +225,8 @@ export default function ReadinessIndexView({
             </p>
             <p className="text-xs text-gray-500 mt-1.5">
               {isZh
-                ? `22 项核心基础均分 ${data.summary.avg_core_score}`
-                : `Core 22-check avg ${data.summary.avg_core_score}/100`}
+                ? `${coreChecks} 项核心基础均分 ${data.summary.avg_core_score}`
+                : `Core ${coreChecks}-check avg ${data.summary.avg_core_score}/100`}
             </p>
           </div>
 
@@ -271,8 +277,8 @@ export default function ReadinessIndexView({
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-3.5 text-xs text-gray-500">
           <span>
             {isZh
-              ? `实测日期 ${data.date} · 有效探测 ${data.methodology.total_sites_ok}/${data.methodology.total_sites_attempted} 站 · 26 项真实 HTTP 检查 · 点击任意站点直达完整诊断报告`
-              : `Audited ${data.date} · ${data.methodology.total_sites_ok}/${data.methodology.total_sites_attempted} sites reached · 26 live HTTP checks · Click any site for its full report`}
+              ? `实测日期 ${data.date} · 有效探测 ${data.methodology.total_sites_ok}/${data.methodology.total_sites_attempted} 站 · ${checksTotal} 项真实 HTTP 检查 · 点击任意站点直达完整诊断报告`
+              : `Audited ${data.date} · ${data.methodology.total_sites_ok}/${data.methodology.total_sites_attempted} sites reached · ${checksTotal} live HTTP checks · Click any site for its full report`}
           </span>
           <button
             type="button"
@@ -283,6 +289,9 @@ export default function ReadinessIndexView({
           </button>
         </div>
       </section>
+
+      {/* 1.5 往期：每期的检查项数、均分、A 级站数、单项比例 */}
+      {history && <ReadinessHistoryTable history={history} lang={lang} />}
 
       {/* 2. 六大细分赛道横向对比 */}
       <section>
@@ -341,8 +350,8 @@ export default function ReadinessIndexView({
             </h2>
             <p className="text-sm text-gray-600 mt-1">
               {isZh
-                ? "每行同时列出 100 分总分、22 项核心基础分（/100）与 4 项实验标准（/17），支持一键进入实时诊断或与你的网站 PK。"
-                : "Total score (/100), Core 22-check score (/100), and Experimental agent protocols (/17). Open any site's full report or compare against yours."}
+                ? `每行同时列出 100 分总分、${coreChecks} 项核心基础分（/100）与 ${expChecks} 项实验标准（/17），支持一键进入实时诊断或与你的网站 PK。`
+                : `Total score (/100), Core ${coreChecks}-check score (/100), and Experimental agent protocols (/17). Open any site's full report or compare against yours.`}
             </p>
           </div>
 
@@ -363,7 +372,7 @@ export default function ReadinessIndexView({
               className="rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:border-gray-900 focus:outline-none"
             >
               <option value="score">{isZh ? "按总分排序" : "Sort: Total"}</option>
-              <option value="core_score">{isZh ? "按核心基础分" : "Sort: Core 22"}</option>
+              <option value="core_score">{isZh ? "按核心基础分" : `Sort: Core ${coreChecks}`}</option>
               <option value="experimental_earned">{isZh ? "按实验标准 (/17)" : "Sort: Agent (/17)"}</option>
             </select>
           </div>
@@ -413,7 +422,7 @@ export default function ReadinessIndexView({
                 <th className="py-3 pl-4 pr-2">#</th>
                 <th className="py-3 px-2">{isZh ? "产品 / 域名" : "Product"}</th>
                 <th className="py-3 px-2 text-right">{isZh ? "总分" : "Total"}</th>
-                <th className="py-3 px-2 text-right">{isZh ? "核心22" : "Core"}</th>
+                <th className="py-3 px-2 text-right">{isZh ? `核心${coreChecks}` : "Core"}</th>
                 <th className="py-3 px-2 text-right">{isZh ? "实验/17" : "Exp/17"}</th>
                 <th className="py-3 px-2 text-center">{isZh ? "AI爬虫" : "Bots"}</th>
                 <th className="py-3 px-2 text-center">{isZh ? "无JS" : "No-JS"}</th>
@@ -510,7 +519,7 @@ export default function ReadinessIndexView({
         </h2>
         <p className="text-xs text-gray-500 mb-5">
           {isZh
-            ? "基于本次实际可达站点的 26 项 HTTP 探测统计。"
+            ? `基于本次实际可达站点的 ${checksTotal} 项 HTTP 探测统计。`
             : "Failure rate across all reachable domains in this issue."}
         </p>
         <div className="space-y-3">

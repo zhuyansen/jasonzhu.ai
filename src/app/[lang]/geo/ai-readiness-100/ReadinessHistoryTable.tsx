@@ -1,0 +1,98 @@
+import React from "react";
+
+/** 往期文件里的一期（ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs --history-json 写的） */
+export interface ReadinessHistoryIssue {
+  issue: string;
+  date: string;
+  checks_total: number;
+  core_checks: number;
+  experimental_checks: number;
+  sites_ok: number;
+  avg_score: number;
+  avg_core_score: number;
+  grade_a_count: number;
+  llms_txt_passed_pct: number;
+  ai_crawlers_blocked_pct: number;
+  /** 这一期 CSV 在公开仓库里的存档地址 */
+  csv: string;
+}
+
+export interface ReadinessHistory {
+  slug: string;
+  issues: ReadinessHistoryIssue[];
+}
+
+/**
+ * 可读性榜往期：每期的检查项数、均分、A 级站数、llms.txt 和封 AI 爬虫的比例。少于两期不显示。
+ * 两期检查项数不一样（11 月 26 项，12 月起 28 项）时，总分不能直接比，表下面写明。
+ */
+export default function ReadinessHistoryTable({ history, lang }: { history: ReadinessHistory; lang: "zh" | "en" }) {
+  const isZh = lang === "zh";
+  const issues = history.issues;
+  if (issues.length < 2) return null;
+  const checkCounts = Array.from(new Set(issues.map((i) => i.checks_total)));
+  const th = "py-3 px-3 whitespace-nowrap";
+  const td = "py-3 px-3 font-mono text-gray-700 whitespace-nowrap";
+
+  return (
+    <section id="history" className="scroll-mt-24 space-y-3">
+      <div>
+        <h2 className="text-lg font-bold text-gray-900">
+          {isZh
+            ? `往期（${issues[0].issue} → ${issues[issues.length - 1].issue}）`
+            : `Past issues (${issues[0].issue} → ${issues[issues.length - 1].issue})`}
+        </h2>
+        <p className="text-xs text-gray-500 mt-1 leading-relaxed max-w-3xl">
+          {checkCounts.length > 1
+            ? isZh
+              ? `几期的检查项数不一样（${issues.map((i) => `${i.issue} ${i.checks_total} 项`).join("，")}），满分的构成变了，总分和核心分不能直接比；看同一项指标（有 llms.txt、封 AI 爬虫的比例）更可靠。`
+              : `The number of checks changed between issues (${issues.map((i) => `${i.issue}: ${i.checks_total}`).join(", ")}), so total and core scores are not directly comparable. Single-signal rates (llms.txt, AI crawlers blocked) are.`
+            : isZh
+              ? "每期同一套检查、同一批 100 个网站。"
+              : "Same checks and the same 100 sites every issue."}
+        </p>
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+        <table className="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-gray-200 text-xs font-medium text-gray-500">
+              <th className={`${th} pl-5`}>{isZh ? "期数" : "Issue"}</th>
+              <th className={th}>{isZh ? "检查项" : "Checks"}</th>
+              <th className={th}>{isZh ? "均分" : "Avg score"}</th>
+              <th className={th}>{isZh ? "核心均分" : "Core avg"}</th>
+              <th className={th}>{isZh ? "A 级站" : "Grade A"}</th>
+              <th className={th}>{isZh ? "有 llms.txt" : "Has llms.txt"}</th>
+              <th className={th}>{isZh ? "封 AI 爬虫" : "Blocks AI bots"}</th>
+              <th className={`${th} pr-5 text-right`}>{isZh ? "数据" : "Data"}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {[...issues].reverse().map((i) => (
+              <tr key={i.issue}>
+                <td className={`${td} pl-5 font-medium text-gray-900`}>{i.issue}</td>
+                <td className={td}>
+                  {i.checks_total}
+                  <span className="hidden sm:inline text-gray-400">
+                    {isZh ? `（${i.core_checks} 核心 + ${i.experimental_checks} 实验）` : ` (${i.core_checks} core + ${i.experimental_checks})`}
+                  </span>
+                </td>
+                <td className={td}>{i.avg_score.toFixed(1)}</td>
+                <td className={td}>{i.avg_core_score.toFixed(1)}</td>
+                <td className={td}>
+                  {i.grade_a_count}/{i.sites_ok}
+                </td>
+                <td className={td}>{i.llms_txt_passed_pct}%</td>
+                <td className={td}>{i.ai_crawlers_blocked_pct}%</td>
+                <td className={`${td} pr-5 text-right`}>
+                  <a href={i.csv} className="underline underline-offset-2 hover:text-gray-900" rel="noopener">
+                    CSV
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

@@ -5,6 +5,7 @@ import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import rawLeaderboard from "@/generated/ai-visibility-leaderboard.json";
 import LeaderboardClient, { type Lang, type LeaderboardData } from "../LeaderboardClient";
+import { CLINIC_CHECKS, READINESS_LATEST } from "@/lib/check-counts";
 
 const PATH = "/geo/china-ai-global";
 const ALL_BOARDS = (rawLeaderboard.boards || []) as LeaderboardData[];
@@ -143,7 +144,7 @@ export default async function ChinaAiGlobalGeoPage({
         </p>
       </header>
 
-      <LeaderboardClient board={board} lang={lang} />
+      <LeaderboardClient board={board} lang={lang} clinicChecks={CLINIC_CHECKS} />
 
       {/* Methodology & Restraint Guardrails */}
       <section className="mt-10 rounded-xl border border-gray-200 bg-gray-50 p-6 space-y-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -203,7 +204,7 @@ export default async function ChinaAiGlobalGeoPage({
               {isEn ? "Index #2: Top 100 AI SaaS Readiness" : "月榜 #2：Top 100 AI SaaS 可读性实测"}
             </div>
             <div className="text-xs text-gray-500 mt-1">
-              {isEn ? "100 third-party domains · 26 live HTTP checks" : "100 个第三方知名域名 · 26 项真实 HTTP 探测"}
+              {isEn ? `100 third-party domains · ${READINESS_LATEST.checks} live HTTP checks` : `100 个第三方知名域名 · ${READINESS_LATEST.checks} 项真实 HTTP 探测`}
             </div>
           </Link>
         </div>
