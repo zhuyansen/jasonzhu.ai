@@ -1,7 +1,7 @@
 {
   "slug": "ai-saas-payments-mor",
-  "issue": "2026-11",
-  "date": "2026-11-29",
+  "issue": "2026-12",
+  "date": "2026-12-05",
   "title": {
     "en": "AI SaaS Payments & Merchant of Record (MoR) Answer Index",
     "zh": "独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜"
@@ -34,22 +34,22 @@
         "id": "gemini_app",
         "label": "Gemini",
         "samples_per_question": 2,
-        "valid_answers": 35
+        "valid_answers": 40
       },
       {
         "id": "ai_mode",
         "label": "Google AI Mode",
         "samples_per_question": 2,
-        "valid_answers": 36
+        "valid_answers": 37
       }
     ],
-    "total_answers_attempted": 152,
-    "total_valid_answers": 151,
-    "errors": 8,
+    "total_answers_attempted": 157,
+    "total_valid_answers": 157,
+    "errors": 3,
     "left_out": 0,
-    "cost_usd": 0.1122,
+    "cost_usd": 0.7122,
     "location": "US (English, logged-out)",
-    "jasonzhu_cited_answers": 4,
+    "jasonzhu_cited_answers": 2,
     "jasonzhu_named_answers": 0
   },
   "rankings": [
@@ -58,39 +58,39 @@
       "name": "Paddle",
       "domain": "paddle.com",
       "is_mor": "Yes",
-      "presence_count": 141,
-      "presence_pct": 93.4,
-      "recommended_count": 105,
-      "recommended_pct": 69.5,
-      "first_pick_count": 62,
-      "first_pick_pct": 41.1,
-      "share_of_voice_pct": 17.5,
+      "presence_count": 149,
+      "presence_pct": 94.9,
+      "recommended_count": 122,
+      "recommended_pct": 77.7,
+      "first_pick_count": 65,
+      "first_pick_pct": 41.4,
+      "share_of_voice_pct": 17.1,
       "questions_covered": 19,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 40,
+          "presence_count": 38,
           "valid_answers": 40,
-          "presence_pct": 100.0,
+          "presence_pct": 95.0,
           "recommended_pct": 65.0
         },
         "perplexity": {
-          "presence_count": 33,
+          "presence_count": 36,
           "valid_answers": 40,
-          "presence_pct": 82.5,
-          "recommended_pct": 60.0
+          "presence_pct": 90.0,
+          "recommended_pct": 82.5
         },
         "gemini_app": {
-          "presence_count": 34,
-          "valid_answers": 35,
-          "presence_pct": 97.1,
-          "recommended_pct": 77.1
+          "presence_count": 40,
+          "valid_answers": 40,
+          "presence_pct": 100.0,
+          "recommended_pct": 80.0
         },
         "ai_mode": {
-          "presence_count": 34,
-          "valid_answers": 36,
-          "presence_pct": 94.4,
-          "recommended_pct": 77.8
+          "presence_count": 35,
+          "valid_answers": 37,
+          "presence_pct": 94.6,
+          "recommended_pct": 83.8
         }
       },
       "real_world": {
@@ -106,38 +106,38 @@
       "domain": "stripe.com",
       "is_mor": "Optional (Managed Payments +3.5%)",
       "presence_count": 130,
-      "presence_pct": 86.1,
-      "recommended_count": 83,
-      "recommended_pct": 55.0,
-      "first_pick_count": 39,
-      "first_pick_pct": 25.8,
-      "share_of_voice_pct": 16.1,
-      "questions_covered": 19,
+      "presence_pct": 82.8,
+      "recommended_count": 86,
+      "recommended_pct": 54.8,
+      "first_pick_count": 32,
+      "first_pick_pct": 20.4,
+      "share_of_voice_pct": 14.9,
+      "questions_covered": 16,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 33,
+          "presence_count": 32,
           "valid_answers": 40,
-          "presence_pct": 82.5,
-          "recommended_pct": 47.5
+          "presence_pct": 80.0,
+          "recommended_pct": 50.0
         },
         "perplexity": {
-          "presence_count": 27,
+          "presence_count": 26,
           "valid_answers": 40,
-          "presence_pct": 67.5,
-          "recommended_pct": 37.5
+          "presence_pct": 65.0,
+          "recommended_pct": 42.5
         },
         "gemini_app": {
-          "presence_count": 35,
-          "valid_answers": 35,
-          "presence_pct": 100.0,
-          "recommended_pct": 68.6
+          "presence_count": 36,
+          "valid_answers": 40,
+          "presence_pct": 90.0,
+          "recommended_pct": 72.5
         },
         "ai_mode": {
-          "presence_count": 35,
-          "valid_answers": 36,
-          "presence_pct": 97.2,
-          "recommended_pct": 69.4
+          "presence_count": 36,
+          "valid_answers": 37,
+          "presence_pct": 97.3,
+          "recommended_pct": 54.1
         }
       },
       "real_world": {
@@ -152,13 +152,13 @@
       "name": "Lemon Squeezy",
       "domain": "lemonsqueezy.com",
       "is_mor": "Yes",
-      "presence_count": 122,
-      "presence_pct": 80.8,
-      "recommended_count": 64,
-      "recommended_pct": 42.4,
-      "first_pick_count": 5,
-      "first_pick_pct": 3.3,
-      "share_of_voice_pct": 15.1,
+      "presence_count": 124,
+      "presence_pct": 79.0,
+      "recommended_count": 70,
+      "recommended_pct": 44.6,
+      "first_pick_count": 11,
+      "first_pick_pct": 7.0,
+      "share_of_voice_pct": 14.2,
       "questions_covered": 19,
       "questions_total": 20,
       "by_engine": {
@@ -169,22 +169,22 @@
           "recommended_pct": 45.0
         },
         "perplexity": {
-          "presence_count": 26,
+          "presence_count": 20,
           "valid_answers": 40,
-          "presence_pct": 65.0,
-          "recommended_pct": 27.5
+          "presence_pct": 50.0,
+          "recommended_pct": 30.0
         },
         "gemini_app": {
-          "presence_count": 33,
-          "valid_answers": 35,
-          "presence_pct": 94.3,
-          "recommended_pct": 48.6
+          "presence_count": 37,
+          "valid_answers": 40,
+          "presence_pct": 92.5,
+          "recommended_pct": 50.0
         },
         "ai_mode": {
-          "presence_count": 30,
-          "valid_answers": 36,
-          "presence_pct": 83.3,
-          "recommended_pct": 50.0
+          "presence_count": 34,
+          "valid_answers": 37,
+          "presence_pct": 91.9,
+          "recommended_pct": 54.1
         }
       },
       "real_world": {
@@ -199,39 +199,39 @@
       "name": "Polar",
       "domain": "polar.sh",
       "is_mor": "Yes",
-      "presence_count": 99,
-      "presence_pct": 65.6,
-      "recommended_count": 66,
-      "recommended_pct": 43.7,
-      "first_pick_count": 13,
-      "first_pick_pct": 8.6,
-      "share_of_voice_pct": 12.3,
+      "presence_count": 109,
+      "presence_pct": 69.4,
+      "recommended_count": 79,
+      "recommended_pct": 50.3,
+      "first_pick_count": 16,
+      "first_pick_pct": 10.2,
+      "share_of_voice_pct": 12.5,
       "questions_covered": 15,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
+          "presence_count": 32,
+          "valid_answers": 40,
+          "presence_pct": 80.0,
+          "recommended_pct": 25.0
+        },
+        "perplexity": {
+          "presence_count": 21,
+          "valid_answers": 40,
+          "presence_pct": 52.5,
+          "recommended_pct": 50.0
+        },
+        "gemini_app": {
           "presence_count": 33,
           "valid_answers": 40,
           "presence_pct": 82.5,
-          "recommended_pct": 35.0
-        },
-        "perplexity": {
-          "presence_count": 22,
-          "valid_answers": 40,
-          "presence_pct": 55.0,
-          "recommended_pct": 42.5
-        },
-        "gemini_app": {
-          "presence_count": 25,
-          "valid_answers": 35,
-          "presence_pct": 71.4,
-          "recommended_pct": 60.0
+          "recommended_pct": 75.0
         },
         "ai_mode": {
-          "presence_count": 19,
-          "valid_answers": 36,
-          "presence_pct": 52.8,
-          "recommended_pct": 38.9
+          "presence_count": 23,
+          "valid_answers": 37,
+          "presence_pct": 62.2,
+          "recommended_pct": 51.4
         }
       },
       "real_world": {
@@ -246,39 +246,39 @@
       "name": "Creem",
       "domain": "creem.io",
       "is_mor": "Yes",
-      "presence_count": 69,
-      "presence_pct": 45.7,
-      "recommended_count": 55,
-      "recommended_pct": 36.4,
-      "first_pick_count": 15,
-      "first_pick_pct": 9.9,
-      "share_of_voice_pct": 8.6,
-      "questions_covered": 9,
+      "presence_count": 82,
+      "presence_pct": 52.2,
+      "recommended_count": 66,
+      "recommended_pct": 42.0,
+      "first_pick_count": 14,
+      "first_pick_pct": 8.9,
+      "share_of_voice_pct": 9.4,
+      "questions_covered": 12,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 19,
+          "presence_count": 18,
           "valid_answers": 40,
-          "presence_pct": 47.5,
-          "recommended_pct": 25.0
+          "presence_pct": 45.0,
+          "recommended_pct": 22.5
         },
         "perplexity": {
-          "presence_count": 25,
+          "presence_count": 28,
           "valid_answers": 40,
-          "presence_pct": 62.5,
-          "recommended_pct": 55.0
+          "presence_pct": 70.0,
+          "recommended_pct": 52.5
         },
         "gemini_app": {
-          "presence_count": 18,
-          "valid_answers": 35,
-          "presence_pct": 51.4,
-          "recommended_pct": 48.6
+          "presence_count": 21,
+          "valid_answers": 40,
+          "presence_pct": 52.5,
+          "recommended_pct": 52.5
         },
         "ai_mode": {
-          "presence_count": 7,
-          "valid_answers": 36,
-          "presence_pct": 19.4,
-          "recommended_pct": 16.7
+          "presence_count": 15,
+          "valid_answers": 37,
+          "presence_pct": 40.5,
+          "recommended_pct": 40.5
         }
       },
       "real_world": {
@@ -293,39 +293,39 @@
       "name": "Dodo Payments",
       "domain": "dodopayments.com",
       "is_mor": "Yes",
-      "presence_count": 69,
-      "presence_pct": 45.7,
-      "recommended_count": 48,
-      "recommended_pct": 31.8,
-      "first_pick_count": 9,
-      "first_pick_pct": 6.0,
-      "share_of_voice_pct": 8.6,
-      "questions_covered": 10,
+      "presence_count": 81,
+      "presence_pct": 51.6,
+      "recommended_count": 67,
+      "recommended_pct": 42.7,
+      "first_pick_count": 10,
+      "first_pick_pct": 6.4,
+      "share_of_voice_pct": 9.3,
+      "questions_covered": 12,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
+          "presence_count": 23,
+          "valid_answers": 40,
+          "presence_pct": 57.5,
+          "recommended_pct": 32.5
+        },
+        "perplexity": {
           "presence_count": 26,
           "valid_answers": 40,
           "presence_pct": 65.0,
-          "recommended_pct": 35.0
+          "recommended_pct": 57.5
         },
-        "perplexity": {
+        "gemini_app": {
           "presence_count": 20,
           "valid_answers": 40,
           "presence_pct": 50.0,
-          "recommended_pct": 30.0
-        },
-        "gemini_app": {
-          "presence_count": 14,
-          "valid_answers": 35,
-          "presence_pct": 40.0,
-          "recommended_pct": 37.1
+          "recommended_pct": 47.5
         },
         "ai_mode": {
-          "presence_count": 9,
-          "valid_answers": 36,
-          "presence_pct": 25.0,
-          "recommended_pct": 25.0
+          "presence_count": 12,
+          "valid_answers": 37,
+          "presence_pct": 32.4,
+          "recommended_pct": 32.4
         }
       },
       "real_world": {
@@ -336,85 +336,85 @@
       }
     },
     {
-      "id": "paypal_braintree",
-      "name": "PayPal / Braintree",
-      "domain": "paypal.com",
-      "is_mor": "No",
-      "presence_count": 54,
-      "presence_pct": 35.8,
-      "recommended_count": 12,
-      "recommended_pct": 7.9,
-      "first_pick_count": 4,
-      "first_pick_pct": 2.6,
-      "share_of_voice_pct": 6.7,
+      "id": "fastspring",
+      "name": "FastSpring",
+      "domain": "fastspring.com",
+      "is_mor": "Yes",
+      "presence_count": 55,
+      "presence_pct": 35.0,
+      "recommended_count": 43,
+      "recommended_pct": 27.4,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 6.3,
       "questions_covered": 6,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 9,
+          "presence_count": 19,
           "valid_answers": 40,
-          "presence_pct": 22.5,
-          "recommended_pct": 10.0
+          "presence_pct": 47.5,
+          "recommended_pct": 22.5
         },
         "perplexity": {
-          "presence_count": 13,
+          "presence_count": 11,
           "valid_answers": 40,
-          "presence_pct": 32.5,
-          "recommended_pct": 2.5
+          "presence_pct": 27.5,
+          "recommended_pct": 27.5
         },
         "gemini_app": {
-          "presence_count": 17,
-          "valid_answers": 35,
-          "presence_pct": 48.6,
-          "recommended_pct": 8.6
+          "presence_count": 16,
+          "valid_answers": 40,
+          "presence_pct": 40.0,
+          "recommended_pct": 37.5
         },
         "ai_mode": {
-          "presence_count": 15,
-          "valid_answers": 36,
-          "presence_pct": 41.7,
-          "recommended_pct": 11.1
+          "presence_count": 9,
+          "valid_answers": 37,
+          "presence_pct": 24.3,
+          "recommended_pct": 21.6
         }
       },
       "real_world": null
     },
     {
-      "id": "fastspring",
-      "name": "FastSpring",
-      "domain": "fastspring.com",
-      "is_mor": "Yes",
-      "presence_count": 41,
-      "presence_pct": 27.2,
-      "recommended_count": 30,
-      "recommended_pct": 19.9,
-      "first_pick_count": 0,
-      "first_pick_pct": 0.0,
-      "share_of_voice_pct": 5.1,
+      "id": "paypal_braintree",
+      "name": "PayPal / Braintree",
+      "domain": "paypal.com",
+      "is_mor": "No",
+      "presence_count": 53,
+      "presence_pct": 33.8,
+      "recommended_count": 14,
+      "recommended_pct": 8.9,
+      "first_pick_count": 3,
+      "first_pick_pct": 1.9,
+      "share_of_voice_pct": 6.1,
       "questions_covered": 6,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 14,
-          "valid_answers": 40,
-          "presence_pct": 35.0,
-          "recommended_pct": 20.0
-        },
-        "perplexity": {
           "presence_count": 10,
           "valid_answers": 40,
           "presence_pct": 25.0,
-          "recommended_pct": 22.5
+          "recommended_pct": 12.5
+        },
+        "perplexity": {
+          "presence_count": 8,
+          "valid_answers": 40,
+          "presence_pct": 20.0,
+          "recommended_pct": 2.5
         },
         "gemini_app": {
-          "presence_count": 11,
-          "valid_answers": 35,
-          "presence_pct": 31.4,
-          "recommended_pct": 25.7
+          "presence_count": 20,
+          "valid_answers": 40,
+          "presence_pct": 50.0,
+          "recommended_pct": 7.5
         },
         "ai_mode": {
-          "presence_count": 6,
-          "valid_answers": 36,
-          "presence_pct": 16.7,
-          "recommended_pct": 11.1
+          "presence_count": 15,
+          "valid_answers": 37,
+          "presence_pct": 40.5,
+          "recommended_pct": 13.5
         }
       },
       "real_world": null
@@ -424,39 +424,39 @@
       "name": "Adyen",
       "domain": "adyen.com",
       "is_mor": "No",
-      "presence_count": 28,
-      "presence_pct": 18.5,
+      "presence_count": 32,
+      "presence_pct": 20.4,
       "recommended_count": 16,
-      "recommended_pct": 10.6,
-      "first_pick_count": 4,
-      "first_pick_pct": 2.6,
-      "share_of_voice_pct": 3.5,
+      "recommended_pct": 10.2,
+      "first_pick_count": 3,
+      "first_pick_pct": 1.9,
+      "share_of_voice_pct": 3.7,
       "questions_covered": 4,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 4,
+          "presence_count": 5,
           "valid_answers": 40,
-          "presence_pct": 10.0,
-          "recommended_pct": 2.5
+          "presence_pct": 12.5,
+          "recommended_pct": 5.0
         },
         "perplexity": {
           "presence_count": 8,
           "valid_answers": 40,
           "presence_pct": 20.0,
-          "recommended_pct": 12.5
+          "recommended_pct": 15.0
         },
         "gemini_app": {
-          "presence_count": 8,
-          "valid_answers": 35,
-          "presence_pct": 22.9,
-          "recommended_pct": 11.4
+          "presence_count": 10,
+          "valid_answers": 40,
+          "presence_pct": 25.0,
+          "recommended_pct": 7.5
         },
         "ai_mode": {
-          "presence_count": 8,
-          "valid_answers": 36,
-          "presence_pct": 22.2,
-          "recommended_pct": 16.7
+          "presence_count": 9,
+          "valid_answers": 37,
+          "presence_pct": 24.3,
+          "recommended_pct": 13.5
         }
       },
       "real_world": null
@@ -466,14 +466,14 @@
       "name": "PayPro Global",
       "domain": "payproglobal.com",
       "is_mor": "Yes",
-      "presence_count": 15,
-      "presence_pct": 9.9,
-      "recommended_count": 10,
-      "recommended_pct": 6.6,
+      "presence_count": 17,
+      "presence_pct": 10.8,
+      "recommended_count": 14,
+      "recommended_pct": 8.9,
       "first_pick_count": 0,
       "first_pick_pct": 0.0,
       "share_of_voice_pct": 1.9,
-      "questions_covered": 2,
+      "questions_covered": 1,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
@@ -486,61 +486,192 @@
           "presence_count": 7,
           "valid_answers": 40,
           "presence_pct": 17.5,
-          "recommended_pct": 12.5
+          "recommended_pct": 17.5
         },
         "gemini_app": {
-          "presence_count": 4,
-          "valid_answers": 35,
-          "presence_pct": 11.4,
-          "recommended_pct": 5.7
+          "presence_count": 8,
+          "valid_answers": 40,
+          "presence_pct": 20.0,
+          "recommended_pct": 15.0
         },
         "ai_mode": {
-          "presence_count": 3,
-          "valid_answers": 36,
-          "presence_pct": 8.3,
-          "recommended_pct": 8.3
+          "presence_count": 1,
+          "valid_answers": 37,
+          "presence_pct": 2.7,
+          "recommended_pct": 2.7
         }
       },
       "real_world": null
+    },
+    {
+      "id": "whop",
+      "name": "Whop",
+      "domain": "whop.com",
+      "is_mor": "Yes",
+      "presence_count": 11,
+      "presence_pct": 7.0,
+      "recommended_count": 2,
+      "recommended_pct": 1.3,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 1.3,
+      "questions_covered": 0,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 0,
+          "valid_answers": 40,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 10,
+          "valid_answers": 40,
+          "presence_pct": 25.0,
+          "recommended_pct": 5.0
+        },
+        "gemini_app": {
+          "presence_count": 1,
+          "valid_answers": 40,
+          "presence_pct": 2.5,
+          "recommended_pct": 0.0
+        },
+        "ai_mode": {
+          "presence_count": 0,
+          "valid_answers": 37,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "chargebee",
+      "name": "Chargebee",
+      "domain": "chargebee.com",
+      "is_mor": "No",
+      "presence_count": 8,
+      "presence_pct": 5.1,
+      "recommended_count": 4,
+      "recommended_pct": 2.5,
+      "first_pick_count": 2,
+      "first_pick_pct": 1.3,
+      "share_of_voice_pct": 0.9,
+      "questions_covered": 1,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 2,
+          "valid_answers": 40,
+          "presence_pct": 5.0,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 1,
+          "valid_answers": 40,
+          "presence_pct": 2.5,
+          "recommended_pct": 2.5
+        },
+        "gemini_app": {
+          "presence_count": 2,
+          "valid_answers": 40,
+          "presence_pct": 5.0,
+          "recommended_pct": 0.0
+        },
+        "ai_mode": {
+          "presence_count": 3,
+          "valid_answers": 37,
+          "presence_pct": 8.1,
+          "recommended_pct": 8.1
+        }
+      },
+      "real_world": null
+    },
+    {
+      "id": "waffo",
+      "name": "Waffo",
+      "domain": "waffo.com",
+      "is_mor": "Yes (Pancake)",
+      "presence_count": 7,
+      "presence_pct": 4.5,
+      "recommended_count": 6,
+      "recommended_pct": 3.8,
+      "first_pick_count": 0,
+      "first_pick_pct": 0.0,
+      "share_of_voice_pct": 0.8,
+      "questions_covered": 0,
+      "questions_total": 20,
+      "by_engine": {
+        "chatgpt": {
+          "presence_count": 1,
+          "valid_answers": 40,
+          "presence_pct": 2.5,
+          "recommended_pct": 0.0
+        },
+        "perplexity": {
+          "presence_count": 6,
+          "valid_answers": 40,
+          "presence_pct": 15.0,
+          "recommended_pct": 15.0
+        },
+        "gemini_app": {
+          "presence_count": 0,
+          "valid_answers": 40,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        },
+        "ai_mode": {
+          "presence_count": 0,
+          "valid_answers": 37,
+          "presence_pct": 0.0,
+          "recommended_pct": 0.0
+        }
+      },
+      "real_world": {
+        "new_sellers_since_2025": null,
+        "ai_product_share_pct": null,
+        "fee_20usd_taken": "$1.28",
+        "fee_20usd_note": "3.9% + $0.50 (1% payout)"
+      }
     },
     {
       "id": "gumroad",
       "name": "Gumroad",
       "domain": "gumroad.com",
       "is_mor": "Yes",
-      "presence_count": 11,
-      "presence_pct": 7.3,
-      "recommended_count": 8,
-      "recommended_pct": 5.3,
+      "presence_count": 7,
+      "presence_pct": 4.5,
+      "recommended_count": 5,
+      "recommended_pct": 3.2,
       "first_pick_count": 0,
       "first_pick_pct": 0.0,
-      "share_of_voice_pct": 1.4,
-      "questions_covered": 1,
+      "share_of_voice_pct": 0.8,
+      "questions_covered": 0,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 3,
+          "presence_count": 1,
           "valid_answers": 40,
-          "presence_pct": 7.5,
+          "presence_pct": 2.5,
           "recommended_pct": 0.0
         },
         "perplexity": {
-          "presence_count": 5,
+          "presence_count": 2,
           "valid_answers": 40,
-          "presence_pct": 12.5,
-          "recommended_pct": 12.5
+          "presence_pct": 5.0,
+          "recommended_pct": 5.0
         },
         "gemini_app": {
-          "presence_count": 2,
-          "valid_answers": 35,
-          "presence_pct": 5.7,
-          "recommended_pct": 5.7
+          "presence_count": 3,
+          "valid_answers": 40,
+          "presence_pct": 7.5,
+          "recommended_pct": 5.0
         },
         "ai_mode": {
           "presence_count": 1,
-          "valid_answers": 36,
-          "presence_pct": 2.8,
-          "recommended_pct": 2.8
+          "valid_answers": 37,
+          "presence_pct": 2.7,
+          "recommended_pct": 2.7
         }
       },
       "real_world": {
@@ -555,20 +686,20 @@
       "name": "Airwallex",
       "domain": "airwallex.com",
       "is_mor": "No",
-      "presence_count": 7,
-      "presence_pct": 4.6,
-      "recommended_count": 4,
-      "recommended_pct": 2.6,
-      "first_pick_count": 0,
-      "first_pick_pct": 0.0,
-      "share_of_voice_pct": 0.9,
-      "questions_covered": 1,
+      "presence_count": 4,
+      "presence_pct": 2.5,
+      "recommended_count": 2,
+      "recommended_pct": 1.3,
+      "first_pick_count": 1,
+      "first_pick_pct": 0.6,
+      "share_of_voice_pct": 0.5,
+      "questions_covered": 0,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 2,
+          "presence_count": 1,
           "valid_answers": 40,
-          "presence_pct": 5.0,
+          "presence_pct": 2.5,
           "recommended_pct": 2.5
         },
         "perplexity": {
@@ -578,103 +709,14 @@
           "recommended_pct": 0.0
         },
         "gemini_app": {
-          "presence_count": 4,
-          "valid_answers": 35,
-          "presence_pct": 11.4,
-          "recommended_pct": 8.6
-        },
-        "ai_mode": {
-          "presence_count": 1,
-          "valid_answers": 36,
-          "presence_pct": 2.8,
-          "recommended_pct": 0.0
-        }
-      },
-      "real_world": null
-    },
-    {
-      "id": "waffo",
-      "name": "Waffo",
-      "domain": "waffo.com",
-      "is_mor": "Yes (Pancake)",
-      "presence_count": 6,
-      "presence_pct": 4.0,
-      "recommended_count": 4,
-      "recommended_pct": 2.6,
-      "first_pick_count": 0,
-      "first_pick_pct": 0.0,
-      "share_of_voice_pct": 0.7,
-      "questions_covered": 0,
-      "questions_total": 20,
-      "by_engine": {
-        "chatgpt": {
-          "presence_count": 2,
+          "presence_count": 3,
           "valid_answers": 40,
-          "presence_pct": 5.0,
-          "recommended_pct": 0.0
-        },
-        "perplexity": {
-          "presence_count": 4,
-          "valid_answers": 40,
-          "presence_pct": 10.0,
-          "recommended_pct": 10.0
-        },
-        "gemini_app": {
-          "presence_count": 0,
-          "valid_answers": 35,
-          "presence_pct": 0.0,
-          "recommended_pct": 0.0
+          "presence_pct": 7.5,
+          "recommended_pct": 2.5
         },
         "ai_mode": {
           "presence_count": 0,
-          "valid_answers": 36,
-          "presence_pct": 0.0,
-          "recommended_pct": 0.0
-        }
-      },
-      "real_world": {
-        "new_sellers_since_2025": null,
-        "ai_product_share_pct": null,
-        "fee_20usd_taken": "$1.28",
-        "fee_20usd_note": "3.9% + $0.50 (1% payout)"
-      }
-    },
-    {
-      "id": "chargebee",
-      "name": "Chargebee",
-      "domain": "chargebee.com",
-      "is_mor": "No",
-      "presence_count": 5,
-      "presence_pct": 3.3,
-      "recommended_count": 3,
-      "recommended_pct": 2.0,
-      "first_pick_count": 0,
-      "first_pick_pct": 0.0,
-      "share_of_voice_pct": 0.6,
-      "questions_covered": 0,
-      "questions_total": 20,
-      "by_engine": {
-        "chatgpt": {
-          "presence_count": 0,
-          "valid_answers": 40,
-          "presence_pct": 0.0,
-          "recommended_pct": 0.0
-        },
-        "perplexity": {
-          "presence_count": 4,
-          "valid_answers": 40,
-          "presence_pct": 10.0,
-          "recommended_pct": 7.5
-        },
-        "gemini_app": {
-          "presence_count": 1,
-          "valid_answers": 35,
-          "presence_pct": 2.9,
-          "recommended_pct": 0.0
-        },
-        "ai_mode": {
-          "presence_count": 0,
-          "valid_answers": 36,
+          "valid_answers": 37,
           "presence_pct": 0.0,
           "recommended_pct": 0.0
         }
@@ -686,21 +728,21 @@
       "name": "2Checkout (Verifone)",
       "domain": "2checkout.com",
       "is_mor": "Yes",
-      "presence_count": 5,
-      "presence_pct": 3.3,
+      "presence_count": 3,
+      "presence_pct": 1.9,
       "recommended_count": 2,
       "recommended_pct": 1.3,
       "first_pick_count": 0,
       "first_pick_pct": 0.0,
-      "share_of_voice_pct": 0.6,
+      "share_of_voice_pct": 0.3,
       "questions_covered": 0,
       "questions_total": 20,
       "by_engine": {
         "chatgpt": {
-          "presence_count": 2,
+          "presence_count": 3,
           "valid_answers": 40,
-          "presence_pct": 5.0,
-          "recommended_pct": 0.0
+          "presence_pct": 7.5,
+          "recommended_pct": 5.0
         },
         "perplexity": {
           "presence_count": 0,
@@ -709,56 +751,14 @@
           "recommended_pct": 0.0
         },
         "gemini_app": {
-          "presence_count": 1,
-          "valid_answers": 35,
-          "presence_pct": 2.9,
-          "recommended_pct": 2.9
-        },
-        "ai_mode": {
-          "presence_count": 2,
-          "valid_answers": 36,
-          "presence_pct": 5.6,
-          "recommended_pct": 2.8
-        }
-      },
-      "real_world": null
-    },
-    {
-      "id": "whop",
-      "name": "Whop",
-      "domain": "whop.com",
-      "is_mor": "Yes",
-      "presence_count": 4,
-      "presence_pct": 2.6,
-      "recommended_count": 0,
-      "recommended_pct": 0.0,
-      "first_pick_count": 0,
-      "first_pick_pct": 0.0,
-      "share_of_voice_pct": 0.5,
-      "questions_covered": 0,
-      "questions_total": 20,
-      "by_engine": {
-        "chatgpt": {
           "presence_count": 0,
           "valid_answers": 40,
           "presence_pct": 0.0,
           "recommended_pct": 0.0
         },
-        "perplexity": {
-          "presence_count": 4,
-          "valid_answers": 40,
-          "presence_pct": 10.0,
-          "recommended_pct": 0.0
-        },
-        "gemini_app": {
-          "presence_count": 0,
-          "valid_answers": 35,
-          "presence_pct": 0.0,
-          "recommended_pct": 0.0
-        },
         "ai_mode": {
           "presence_count": 0,
-          "valid_answers": 36,
+          "valid_answers": 37,
           "presence_pct": 0.0,
           "recommended_pct": 0.0
         }
@@ -780,18 +780,18 @@
           "valid_answers": 2,
           "top_brands": [
             "Stripe",
-            "Dodo Payments",
-            "Paddle"
+            "Lemon Squeezy",
+            "Dodo Payments"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "mentioned",
+            "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "mentioned",
             "gumroad": "absent",
-            "fastspring": "recommended",
+            "fastspring": "mentioned",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
@@ -805,25 +805,25 @@
         "perplexity": {
           "valid_answers": 2,
           "top_brands": [
-            "Creem",
-            "FastSpring",
-            "Paddle"
+            "Dodo Payments",
+            "Paddle",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "absent",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
+            "lemon_squeezy": "absent",
             "polar": "recommended",
-            "dodo_payments": "absent",
+            "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "recommended",
+            "fastspring": "absent",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
-            "waffo": "absent",
+            "waffo": "recommended",
             "adyen": "absent",
             "airwallex": "absent"
           }
@@ -832,19 +832,19 @@
           "valid_answers": 2,
           "top_brands": [
             "Creem",
-            "Dodo Payments",
-            "Paddle"
+            "FastSpring",
+            "Lemon Squeezy"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "recommended",
+            "dodo_payments": "absent",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "recommended",
-            "paypro_global": "absent",
+            "paypro_global": "recommended",
             "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
@@ -857,19 +857,19 @@
         "ai_mode": {
           "valid_answers": 2,
           "top_brands": [
-            "Stripe",
             "Creem",
-            "Paddle"
+            "Paddle",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "mentioned",
             "polar": "recommended",
-            "dodo_payments": "recommended",
+            "dodo_payments": "absent",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "mentioned",
+            "fastspring": "absent",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
@@ -895,15 +895,15 @@
           "valid_answers": 2,
           "top_brands": [
             "Paddle",
-            "Lemon Squeezy",
-            "Polar"
+            "Stripe",
+            "Dodo Payments"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "mentioned",
             "polar": "mentioned",
-            "dodo_payments": "absent",
+            "dodo_payments": "recommended",
             "creem": "absent",
             "gumroad": "absent",
             "fastspring": "absent",
@@ -929,12 +929,12 @@
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "recommended",
-            "creem": "absent",
+            "dodo_payments": "mentioned",
+            "creem": "mentioned",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -946,21 +946,21 @@
         "gemini_app": {
           "valid_answers": 2,
           "top_brands": [
+            "Dodo Payments",
             "Lemon Squeezy",
-            "Paddle",
-            "Polar"
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "absent",
-            "creem": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -973,20 +973,20 @@
           "valid_answers": 2,
           "top_brands": [
             "Dodo Payments",
-            "Paddle",
-            "Polar"
+            "Lemon Squeezy",
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "recommended",
             "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "absent",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "absent",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1009,19 +1009,19 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Paddle",
             "Stripe",
+            "Paddle",
             "Dodo Payments"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
-            "polar": "recommended",
-            "dodo_payments": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
+            "dodo_payments": "mentioned",
             "creem": "absent",
             "gumroad": "absent",
-            "fastspring": "recommended",
+            "fastspring": "mentioned",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
@@ -1036,23 +1036,23 @@
           "valid_answers": 2,
           "top_brands": [
             "Creem",
-            "Paddle",
-            "PayPro Global"
+            "Dodo Payments",
+            "FastSpring"
           ],
           "brand_states": {
             "stripe": "mentioned",
             "paddle": "recommended",
             "lemon_squeezy": "absent",
             "polar": "absent",
-            "dodo_payments": "absent",
+            "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
-            "paypro_global": "recommended",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
-            "whop": "absent",
+            "whop": "mentioned",
             "waffo": "absent",
             "adyen": "absent",
             "airwallex": "absent"
@@ -1061,47 +1061,47 @@
         "gemini_app": {
           "valid_answers": 2,
           "top_brands": [
+            "Creem",
             "FastSpring",
-            "Lemon Squeezy",
             "Paddle"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "mentioned",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "absent",
+            "polar": "recommended",
             "dodo_payments": "absent",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "recommended",
-            "paypro_global": "absent",
-            "paypal_braintree": "absent",
+            "paypro_global": "recommended",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
-            "chargebee": "absent",
+            "chargebee": "mentioned",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "absent",
+            "adyen": "mentioned",
             "airwallex": "absent"
           }
         },
         "ai_mode": {
           "valid_answers": 2,
           "top_brands": [
+            "Lemon Squeezy",
             "Paddle",
-            "Stripe",
-            "Lemon Squeezy"
+            "Stripe"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "mentioned",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "absent",
             "dodo_payments": "absent",
-            "creem": "recommended",
+            "creem": "absent",
             "gumroad": "absent",
             "fastspring": "absent",
-            "paypro_global": "recommended",
-            "paypal_braintree": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1125,14 +1125,14 @@
           "valid_answers": 2,
           "top_brands": [
             "Stripe",
-            "Lemon Squeezy",
-            "Paddle"
+            "Adyen",
+            "Chargebee"
           ],
           "brand_states": {
             "stripe": "recommended",
-            "paddle": "mentioned",
-            "lemon_squeezy": "mentioned",
-            "polar": "mentioned",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
@@ -1140,22 +1140,23 @@
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
-            "chargebee": "absent",
+            "chargebee": "mentioned",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "absent",
+            "adyen": "mentioned",
             "airwallex": "absent"
           }
         },
         "perplexity": {
           "valid_answers": 2,
           "top_brands": [
-            "Chargebee",
-            "Stripe"
+            "Stripe",
+            "Paddle",
+            "Chargebee"
           ],
           "brand_states": {
             "stripe": "recommended",
-            "paddle": "absent",
+            "paddle": "recommended",
             "lemon_squeezy": "absent",
             "polar": "absent",
             "dodo_payments": "absent",
@@ -1176,12 +1177,38 @@
           "valid_answers": 2,
           "top_brands": [
             "Stripe",
-            "Adyen",
-            "Paddle"
+            "Dodo Payments",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
-            "paddle": "recommended",
+            "paddle": "mentioned",
+            "lemon_squeezy": "absent",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Chargebee",
+            "Stripe",
+            "Adyen"
+          ],
+          "brand_states": {
+            "stripe": "mentioned",
+            "paddle": "absent",
             "lemon_squeezy": "absent",
             "polar": "absent",
             "dodo_payments": "absent",
@@ -1191,35 +1218,10 @@
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
-            "chargebee": "absent",
+            "chargebee": "recommended",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "recommended",
-            "airwallex": "absent"
-          }
-        },
-        "ai_mode": {
-          "valid_answers": 2,
-          "top_brands": [
-            "Stripe",
-            "Polar"
-          ],
-          "brand_states": {
-            "stripe": "recommended",
-            "paddle": "absent",
-            "lemon_squeezy": "absent",
-            "polar": "recommended",
-            "dodo_payments": "absent",
-            "creem": "absent",
-            "gumroad": "absent",
-            "fastspring": "absent",
-            "paypro_global": "absent",
-            "paypal_braintree": "absent",
-            "verifone_2checkout": "absent",
-            "chargebee": "absent",
-            "whop": "absent",
-            "waffo": "absent",
-            "adyen": "absent",
+            "adyen": "mentioned",
             "airwallex": "absent"
           }
         }
@@ -1242,10 +1244,10 @@
             "Lemon Squeezy"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "absent",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "recommended",
+            "polar": "mentioned",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
@@ -1264,20 +1266,20 @@
           "valid_answers": 2,
           "top_brands": [
             "Creem",
-            "Dodo Payments",
-            "Lemon Squeezy"
+            "Paddle",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "absent",
-            "paddle": "mentioned",
-            "lemon_squeezy": "mentioned",
-            "polar": "mentioned",
-            "dodo_payments": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1290,8 +1292,8 @@
           "valid_answers": 2,
           "top_brands": [
             "Creem",
-            "Dodo Payments",
-            "Lemon Squeezy"
+            "Lemon Squeezy",
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -1300,9 +1302,9 @@
             "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "recommended",
-            "gumroad": "absent",
-            "fastspring": "mentioned",
-            "paypro_global": "mentioned",
+            "gumroad": "mentioned",
+            "fastspring": "absent",
+            "paypro_global": "absent",
             "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
@@ -1326,10 +1328,10 @@
             "polar": "absent",
             "dodo_payments": "absent",
             "creem": "recommended",
-            "gumroad": "recommended",
+            "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1352,22 +1354,22 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Dodo Payments",
             "Paddle",
+            "Lemon Squeezy",
             "Stripe"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "recommended",
             "polar": "mentioned",
             "dodo_payments": "recommended",
-            "creem": "recommended",
+            "creem": "absent",
             "gumroad": "absent",
             "fastspring": "recommended",
             "paypro_global": "absent",
-            "paypal_braintree": "absent",
-            "verifone_2checkout": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "mentioned",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
@@ -1388,10 +1390,10 @@
             "lemon_squeezy": "mentioned",
             "polar": "absent",
             "dodo_payments": "mentioned",
-            "creem": "absent",
+            "creem": "mentioned",
             "gumroad": "absent",
             "fastspring": "absent",
-            "paypro_global": "mentioned",
+            "paypro_global": "absent",
             "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
@@ -1404,33 +1406,7 @@
         "gemini_app": {
           "valid_answers": 2,
           "top_brands": [
-            "Stripe",
-            "Lemon Squeezy",
-            "Paddle"
-          ],
-          "brand_states": {
-            "stripe": "recommended",
-            "paddle": "recommended",
-            "lemon_squeezy": "recommended",
-            "polar": "recommended",
-            "dodo_payments": "mentioned",
-            "creem": "recommended",
-            "gumroad": "absent",
-            "fastspring": "absent",
-            "paypro_global": "absent",
-            "paypal_braintree": "absent",
-            "verifone_2checkout": "absent",
-            "chargebee": "absent",
-            "whop": "absent",
-            "waffo": "absent",
-            "adyen": "absent",
-            "airwallex": "absent"
-          }
-        },
-        "ai_mode": {
-          "valid_answers": 2,
-          "top_brands": [
-            "Adyen",
+            "Dodo Payments",
             "Paddle",
             "Polar"
           ],
@@ -1442,14 +1418,40 @@
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
+            "fastspring": "recommended",
             "paypro_global": "absent",
             "paypal_braintree": "mentioned",
-            "verifone_2checkout": "recommended",
+            "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "recommended",
+            "adyen": "mentioned",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "mentioned",
             "airwallex": "absent"
           }
         }
@@ -1468,21 +1470,21 @@
           "valid_answers": 2,
           "top_brands": [
             "Lemon Squeezy",
-            "Creem",
-            "Dodo Payments"
+            "Dodo Payments",
+            "FastSpring"
           ],
           "brand_states": {
             "stripe": "mentioned",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "recommended",
+            "polar": "mentioned",
             "dodo_payments": "recommended",
-            "creem": "recommended",
+            "creem": "mentioned",
             "gumroad": "absent",
-            "fastspring": "mentioned",
+            "fastspring": "recommended",
             "paypro_global": "mentioned",
-            "paypal_braintree": "mentioned",
-            "verifone_2checkout": "mentioned",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "recommended",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
@@ -1500,14 +1502,14 @@
           "brand_states": {
             "stripe": "mentioned",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "absent",
             "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "recommended",
             "fastspring": "recommended",
             "paypro_global": "absent",
-            "paypal_braintree": "recommended",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1517,22 +1519,22 @@
           }
         },
         "gemini_app": {
-          "valid_answers": 1,
+          "valid_answers": 2,
           "top_brands": [
             "Creem",
             "Dodo Payments",
             "Paddle"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "mentioned",
             "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
-            "paypro_global": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
             "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
@@ -1545,9 +1547,9 @@
         "ai_mode": {
           "valid_answers": 2,
           "top_brands": [
-            "Dodo Payments",
-            "Lemon Squeezy",
-            "Paddle"
+            "Creem",
+            "Paddle",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -1555,16 +1557,16 @@
             "lemon_squeezy": "recommended",
             "polar": "recommended",
             "dodo_payments": "recommended",
-            "creem": "absent",
-            "gumroad": "absent",
-            "fastspring": "recommended",
+            "creem": "recommended",
+            "gumroad": "recommended",
+            "fastspring": "absent",
             "paypro_global": "absent",
             "paypal_braintree": "recommended",
-            "verifone_2checkout": "mentioned",
+            "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "absent",
+            "adyen": "recommended",
             "airwallex": "absent"
           }
         }
@@ -1582,12 +1584,12 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Lemon Squeezy",
-            "Stripe",
-            "Creem"
+            "Creem",
+            "FastSpring",
+            "Lemon Squeezy"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "mentioned",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "recommended",
@@ -1597,10 +1599,10 @@
             "fastspring": "recommended",
             "paypro_global": "absent",
             "paypal_braintree": "mentioned",
-            "verifone_2checkout": "absent",
+            "verifone_2checkout": "recommended",
             "chargebee": "absent",
             "whop": "absent",
-            "waffo": "mentioned",
+            "waffo": "absent",
             "adyen": "absent",
             "airwallex": "absent"
           }
@@ -1610,19 +1612,19 @@
           "top_brands": [
             "Creem",
             "Dodo Payments",
-            "Gumroad"
+            "FastSpring"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "absent",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
-            "polar": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "absent",
             "dodo_payments": "recommended",
             "creem": "recommended",
-            "gumroad": "recommended",
-            "fastspring": "absent",
-            "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1634,22 +1636,22 @@
         "gemini_app": {
           "valid_answers": 2,
           "top_brands": [
+            "Creem",
             "Dodo Payments",
-            "FastSpring",
-            "Gumroad"
+            "Paddle"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "mentioned",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
-            "polar": "absent",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "recommended",
             "fastspring": "recommended",
-            "paypro_global": "recommended",
+            "paypro_global": "absent",
             "paypal_braintree": "mentioned",
-            "verifone_2checkout": "recommended",
+            "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
@@ -1665,22 +1667,22 @@
             "Paddle"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "recommended",
+            "dodo_payments": "absent",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "recommended",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "recommended",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
             "adyen": "absent",
-            "airwallex": "mentioned"
+            "airwallex": "absent"
           }
         }
       }
@@ -1698,25 +1700,25 @@
           "valid_answers": 2,
           "top_brands": [
             "Paddle",
-            "Airwallex",
-            "Stripe"
+            "Stripe",
+            "Lemon Squeezy"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "absent",
-            "polar": "absent",
+            "lemon_squeezy": "recommended",
+            "polar": "mentioned",
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
-            "fastspring": "recommended",
+            "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "absent",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "mentioned",
+            "adyen": "absent",
             "airwallex": "recommended"
           }
         },
@@ -1730,14 +1732,14 @@
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
+            "lemon_squeezy": "absent",
             "polar": "absent",
             "dodo_payments": "absent",
-            "creem": "mentioned",
+            "creem": "absent",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "mentioned",
@@ -1749,7 +1751,33 @@
         "gemini_app": {
           "valid_answers": 2,
           "top_brands": [
-            "Airwallex",
+            "Paddle",
+            "Stripe",
+            "Airwallex"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "absent",
+            "dodo_payments": "recommended",
+            "creem": "absent",
+            "gumroad": "absent",
+            "fastspring": "absent",
+            "paypro_global": "absent",
+            "paypal_braintree": "mentioned",
+            "verifone_2checkout": "absent",
+            "chargebee": "absent",
+            "whop": "mentioned",
+            "waffo": "absent",
+            "adyen": "absent",
+            "airwallex": "recommended"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Lemon Squeezy",
             "Paddle",
             "Stripe"
           ],
@@ -1757,9 +1785,9 @@
             "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "absent",
+            "polar": "mentioned",
             "dodo_payments": "absent",
-            "creem": "mentioned",
+            "creem": "absent",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
@@ -1768,33 +1796,7 @@
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "mentioned",
-            "airwallex": "recommended"
-          }
-        },
-        "ai_mode": {
-          "valid_answers": 2,
-          "top_brands": [
-            "Paddle",
-            "Stripe",
-            "PayPro Global"
-          ],
-          "brand_states": {
-            "stripe": "recommended",
-            "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
-            "polar": "absent",
-            "dodo_payments": "absent",
-            "creem": "absent",
-            "gumroad": "absent",
-            "fastspring": "absent",
-            "paypro_global": "recommended",
-            "paypal_braintree": "mentioned",
-            "verifone_2checkout": "absent",
-            "chargebee": "absent",
-            "whop": "absent",
-            "waffo": "absent",
-            "adyen": "absent",
+            "adyen": "recommended",
             "airwallex": "absent"
           }
         }
@@ -1812,9 +1814,9 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
+            "Polar",
             "Lemon Squeezy",
-            "Paddle",
-            "Polar"
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "mentioned",
@@ -1822,11 +1824,11 @@
             "lemon_squeezy": "recommended",
             "polar": "recommended",
             "dodo_payments": "absent",
-            "creem": "absent",
+            "creem": "mentioned",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1866,7 +1868,7 @@
           "top_brands": [
             "Paddle",
             "Polar",
-            "Lemon Squeezy"
+            "Stripe"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -1878,7 +1880,7 @@
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "recommended",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -1927,9 +1929,9 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Lemon Squeezy",
+            "Stripe",
             "Paddle",
-            "Stripe"
+            "Lemon Squeezy"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -1937,7 +1939,7 @@
             "lemon_squeezy": "recommended",
             "polar": "mentioned",
             "dodo_payments": "absent",
-            "creem": "absent",
+            "creem": "mentioned",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
@@ -2001,17 +2003,13 @@
           }
         },
         "ai_mode": {
-          "valid_answers": 2,
-          "top_brands": [
-            "Stripe",
-            "Paddle",
-            "Polar"
-          ],
+          "valid_answers": 0,
+          "top_brands": [],
           "brand_states": {
-            "stripe": "recommended",
-            "paddle": "mentioned",
-            "lemon_squeezy": "mentioned",
-            "polar": "mentioned",
+            "stripe": "absent",
+            "paddle": "absent",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
@@ -2051,12 +2049,12 @@
             "polar": "recommended",
             "dodo_payments": "mentioned",
             "creem": "recommended",
-            "gumroad": "mentioned",
+            "gumroad": "absent",
             "fastspring": "mentioned",
             "paypro_global": "absent",
-            "paypal_braintree": "absent",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
-            "chargebee": "absent",
+            "chargebee": "mentioned",
             "whop": "absent",
             "waffo": "absent",
             "adyen": "absent",
@@ -2079,7 +2077,7 @@
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "recommended",
-            "paypro_global": "absent",
+            "paypro_global": "recommended",
             "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
@@ -2094,7 +2092,7 @@
           "top_brands": [
             "Creem",
             "Dodo Payments",
-            "Paddle"
+            "FastSpring"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -2103,34 +2101,38 @@
             "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "recommended",
-            "gumroad": "absent",
+            "gumroad": "recommended",
             "fastspring": "recommended",
-            "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
-            "verifone_2checkout": "absent",
-            "chargebee": "absent",
-            "whop": "absent",
-            "waffo": "absent",
-            "adyen": "absent",
-            "airwallex": "absent"
-          }
-        },
-        "ai_mode": {
-          "valid_answers": 0,
-          "top_brands": [],
-          "brand_states": {
-            "stripe": "absent",
-            "paddle": "absent",
-            "lemon_squeezy": "absent",
-            "polar": "absent",
-            "dodo_payments": "absent",
-            "creem": "absent",
-            "gumroad": "absent",
-            "fastspring": "absent",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "FastSpring",
+            "Paddle"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "absent",
+            "verifone_2checkout": "absent",
+            "chargebee": "recommended",
             "whop": "absent",
             "waffo": "absent",
             "adyen": "absent",
@@ -2151,19 +2153,19 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
+            "Creem",
             "Dodo Payments",
-            "Paddle",
-            "Creem"
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "mentioned",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
-            "polar": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
+            "fastspring": "mentioned",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
@@ -2177,16 +2179,16 @@
         "perplexity": {
           "valid_answers": 2,
           "top_brands": [
-            "Creem",
             "Dodo Payments",
-            "Lemon Squeezy"
+            "Lemon Squeezy",
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "absent",
-            "paddle": "mentioned",
-            "lemon_squeezy": "mentioned",
-            "polar": "mentioned",
-            "dodo_payments": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "absent",
@@ -2204,8 +2206,8 @@
           "valid_answers": 2,
           "top_brands": [
             "Creem",
-            "Dodo Payments",
-            "Paddle"
+            "Paddle",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -2215,9 +2217,9 @@
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "mentioned",
-            "paypro_global": "mentioned",
-            "paypal_braintree": "recommended",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -2231,19 +2233,19 @@
           "top_brands": [
             "Paddle",
             "Stripe",
-            "Lemon Squeezy"
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "absent",
+            "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -2266,14 +2268,14 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Lemon Squeezy",
             "Paddle",
-            "Polar"
+            "Polar",
+            "Dodo Payments"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "absent",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
+            "lemon_squeezy": "mentioned",
             "polar": "recommended",
             "dodo_payments": "recommended",
             "creem": "absent",
@@ -2292,16 +2294,16 @@
         "perplexity": {
           "valid_answers": 2,
           "top_brands": [
-            "Creem",
-            "Polar",
-            "Lemon Squeezy"
+            "Dodo Payments",
+            "Lemon Squeezy",
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "absent",
-            "paddle": "mentioned",
-            "lemon_squeezy": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "absent",
+            "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "absent",
@@ -2318,9 +2320,9 @@
         "gemini_app": {
           "valid_answers": 2,
           "top_brands": [
+            "Creem",
             "Paddle",
-            "Lemon Squeezy",
-            "Stripe"
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -2344,9 +2346,9 @@
         "ai_mode": {
           "valid_answers": 2,
           "top_brands": [
+            "Lemon Squeezy",
             "Paddle",
-            "Polar",
-            "Stripe"
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -2425,7 +2427,7 @@
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
-            "waffo": "recommended",
+            "waffo": "absent",
             "adyen": "absent",
             "airwallex": "absent"
           }
@@ -2446,7 +2448,7 @@
             "creem": "recommended",
             "gumroad": "absent",
             "fastspring": "absent",
-            "paypro_global": "absent",
+            "paypro_global": "mentioned",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
@@ -2459,9 +2461,9 @@
         "ai_mode": {
           "valid_answers": 2,
           "top_brands": [
-            "Lemon Squeezy",
             "Paddle",
-            "Polar"
+            "Polar",
+            "Lemon Squeezy"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -2473,7 +2475,7 @@
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -2496,19 +2498,19 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Paddle",
-            "Polar",
-            "Stripe"
+            "Dodo Payments",
+            "Lemon Squeezy",
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "recommended",
             "polar": "recommended",
             "dodo_payments": "recommended",
-            "creem": "mentioned",
+            "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
+            "fastspring": "recommended",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
@@ -2523,34 +2525,34 @@
           "valid_answers": 2,
           "top_brands": [
             "Adyen",
-            "Paddle",
-            "Polar"
+            "Creem",
+            "Dodo Payments"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "absent",
+            "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "absent",
+            "dodo_payments": "recommended",
             "creem": "recommended",
-            "gumroad": "recommended",
+            "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
-            "chargebee": "recommended",
-            "whop": "absent",
+            "chargebee": "absent",
+            "whop": "recommended",
             "waffo": "absent",
             "adyen": "recommended",
             "airwallex": "absent"
           }
         },
         "gemini_app": {
-          "valid_answers": 1,
+          "valid_answers": 2,
           "top_brands": [
-            "Adyen",
-            "FastSpring",
-            "Lemon Squeezy"
+            "Lemon Squeezy",
+            "Paddle",
+            "Polar"
           ],
           "brand_states": {
             "stripe": "recommended",
@@ -2560,29 +2562,29 @@
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
-            "fastspring": "recommended",
+            "fastspring": "absent",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "recommended",
+            "adyen": "mentioned",
             "airwallex": "absent"
           }
         },
         "ai_mode": {
           "valid_answers": 2,
           "top_brands": [
+            "Lemon Squeezy",
             "Paddle",
-            "Stripe",
-            "Lemon Squeezy"
+            "Stripe"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "recommended",
+            "polar": "absent",
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
@@ -2611,17 +2613,17 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "Creem",
             "Dodo Payments",
-            "Lemon Squeezy"
+            "Paddle",
+            "Creem"
           ],
           "brand_states": {
             "stripe": "absent",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
-            "polar": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "mentioned",
             "dodo_payments": "recommended",
-            "creem": "recommended",
+            "creem": "mentioned",
             "gumroad": "absent",
             "fastspring": "absent",
             "paypro_global": "absent",
@@ -2639,13 +2641,13 @@
           "top_brands": [
             "Creem",
             "Dodo Payments",
-            "Lemon Squeezy"
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "absent",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
-            "polar": "absent",
+            "polar": "mentioned",
             "dodo_payments": "recommended",
             "creem": "recommended",
             "gumroad": "absent",
@@ -2654,26 +2656,30 @@
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
-            "whop": "absent",
+            "whop": "mentioned",
             "waffo": "absent",
             "adyen": "absent",
             "airwallex": "absent"
           }
         },
         "gemini_app": {
-          "valid_answers": 0,
-          "top_brands": [],
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
           "brand_states": {
-            "stripe": "absent",
-            "paddle": "absent",
-            "lemon_squeezy": "absent",
-            "polar": "absent",
-            "dodo_payments": "absent",
-            "creem": "absent",
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
-            "paypro_global": "absent",
-            "paypal_braintree": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "recommended",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -2683,17 +2689,21 @@
           }
         },
         "ai_mode": {
-          "valid_answers": 0,
-          "top_brands": [],
+          "valid_answers": 2,
+          "top_brands": [
+            "Creem",
+            "Dodo Payments",
+            "Paddle"
+          ],
           "brand_states": {
-            "stripe": "absent",
-            "paddle": "absent",
-            "lemon_squeezy": "absent",
-            "polar": "absent",
-            "dodo_payments": "absent",
-            "creem": "absent",
+            "stripe": "mentioned",
+            "paddle": "recommended",
+            "lemon_squeezy": "recommended",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
             "gumroad": "absent",
-            "fastspring": "absent",
+            "fastspring": "recommended",
             "paypro_global": "absent",
             "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
@@ -2718,14 +2728,14 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
-            "PayPal / Braintree",
-            "Stripe",
-            "Paddle"
+            "Lemon Squeezy",
+            "Paddle",
+            "PayPal / Braintree"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "recommended",
             "polar": "mentioned",
             "dodo_payments": "absent",
             "creem": "absent",
@@ -2737,7 +2747,7 @@
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "mentioned",
+            "adyen": "recommended",
             "airwallex": "absent"
           }
         },
@@ -2746,12 +2756,12 @@
           "top_brands": [
             "Stripe",
             "Adyen",
-            "PayPal / Braintree"
+            "Lemon Squeezy"
           ],
           "brand_states": {
             "stripe": "recommended",
-            "paddle": "absent",
-            "lemon_squeezy": "absent",
+            "paddle": "mentioned",
+            "lemon_squeezy": "mentioned",
             "polar": "absent",
             "dodo_payments": "absent",
             "creem": "absent",
@@ -2778,7 +2788,7 @@
             "stripe": "recommended",
             "paddle": "mentioned",
             "lemon_squeezy": "mentioned",
-            "polar": "mentioned",
+            "polar": "absent",
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
@@ -2786,7 +2796,7 @@
             "paypro_global": "absent",
             "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
-            "chargebee": "mentioned",
+            "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
             "adyen": "mentioned",
@@ -2835,17 +2845,17 @@
           "top_brands": [
             "PayPal / Braintree",
             "Adyen",
-            "Dodo Payments"
+            "FastSpring"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
-            "polar": "mentioned",
-            "dodo_payments": "recommended",
+            "lemon_squeezy": "absent",
+            "polar": "absent",
+            "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
-            "fastspring": "absent",
+            "fastspring": "recommended",
             "paypro_global": "absent",
             "paypal_braintree": "recommended",
             "verifone_2checkout": "absent",
@@ -2860,22 +2870,22 @@
           "valid_answers": 2,
           "top_brands": [
             "Adyen",
-            "FastSpring",
-            "Paddle"
+            "Paddle",
+            "Stripe"
           ],
           "brand_states": {
-            "stripe": "mentioned",
+            "stripe": "recommended",
             "paddle": "recommended",
             "lemon_squeezy": "absent",
             "polar": "absent",
             "dodo_payments": "absent",
-            "creem": "absent",
+            "creem": "mentioned",
             "gumroad": "absent",
             "fastspring": "recommended",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "recommended",
             "verifone_2checkout": "absent",
-            "chargebee": "mentioned",
+            "chargebee": "absent",
             "whop": "mentioned",
             "waffo": "absent",
             "adyen": "recommended",
@@ -2886,33 +2896,7 @@
           "valid_answers": 2,
           "top_brands": [
             "Adyen",
-            "Paddle",
-            "PayPal / Braintree"
-          ],
-          "brand_states": {
-            "stripe": "mentioned",
-            "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
-            "polar": "recommended",
-            "dodo_payments": "absent",
-            "creem": "recommended",
-            "gumroad": "absent",
-            "fastspring": "recommended",
-            "paypro_global": "absent",
-            "paypal_braintree": "recommended",
-            "verifone_2checkout": "absent",
-            "chargebee": "absent",
-            "whop": "absent",
-            "waffo": "absent",
-            "adyen": "recommended",
-            "airwallex": "recommended"
-          }
-        },
-        "ai_mode": {
-          "valid_answers": 2,
-          "top_brands": [
-            "Adyen",
-            "Lemon Squeezy",
+            "FastSpring",
             "Paddle"
           ],
           "brand_states": {
@@ -2920,10 +2904,36 @@
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "recommended",
-            "dodo_payments": "absent",
+            "dodo_payments": "recommended",
             "creem": "absent",
             "gumroad": "absent",
-            "fastspring": "absent",
+            "fastspring": "recommended",
+            "paypro_global": "absent",
+            "paypal_braintree": "recommended",
+            "verifone_2checkout": "absent",
+            "chargebee": "mentioned",
+            "whop": "absent",
+            "waffo": "absent",
+            "adyen": "recommended",
+            "airwallex": "absent"
+          }
+        },
+        "ai_mode": {
+          "valid_answers": 2,
+          "top_brands": [
+            "Adyen",
+            "Creem",
+            "Dodo Payments"
+          ],
+          "brand_states": {
+            "stripe": "recommended",
+            "paddle": "recommended",
+            "lemon_squeezy": "mentioned",
+            "polar": "recommended",
+            "dodo_payments": "recommended",
+            "creem": "recommended",
+            "gumroad": "absent",
+            "fastspring": "recommended",
             "paypro_global": "absent",
             "paypal_braintree": "recommended",
             "verifone_2checkout": "absent",
@@ -2948,21 +2958,21 @@
         "chatgpt": {
           "valid_answers": 2,
           "top_brands": [
+            "FastSpring",
             "Paddle",
-            "Stripe",
-            "FastSpring"
+            "Lemon Squeezy"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "absent",
             "paddle": "recommended",
-            "lemon_squeezy": "recommended",
+            "lemon_squeezy": "mentioned",
             "polar": "mentioned",
             "dodo_payments": "absent",
-            "creem": "mentioned",
+            "creem": "absent",
             "gumroad": "absent",
             "fastspring": "recommended",
             "paypro_global": "absent",
-            "paypal_braintree": "mentioned",
+            "paypal_braintree": "absent",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -2975,13 +2985,13 @@
           "valid_answers": 2,
           "top_brands": [
             "Creem",
-            "FastSpring",
-            "PayPro Global"
+            "Dodo Payments",
+            "FastSpring"
           ],
           "brand_states": {
             "stripe": "absent",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "absent",
             "polar": "absent",
             "dodo_payments": "recommended",
             "creem": "recommended",
@@ -2998,23 +3008,23 @@
           }
         },
         "gemini_app": {
-          "valid_answers": 1,
+          "valid_answers": 2,
           "top_brands": [
             "FastSpring",
-            "Paddle",
-            "PayPro Global"
+            "Lemon Squeezy",
+            "Paddle"
           ],
           "brand_states": {
             "stripe": "recommended",
             "paddle": "recommended",
-            "lemon_squeezy": "mentioned",
+            "lemon_squeezy": "recommended",
             "polar": "recommended",
             "dodo_payments": "absent",
             "creem": "absent",
             "gumroad": "absent",
             "fastspring": "recommended",
             "paypro_global": "recommended",
-            "paypal_braintree": "absent",
+            "paypal_braintree": "mentioned",
             "verifone_2checkout": "absent",
             "chargebee": "absent",
             "whop": "absent",
@@ -3024,14 +3034,14 @@
           }
         },
         "ai_mode": {
-          "valid_answers": 2,
+          "valid_answers": 1,
           "top_brands": [
             "FastSpring",
             "Lemon Squeezy",
             "Paddle"
           ],
           "brand_states": {
-            "stripe": "recommended",
+            "stripe": "mentioned",
             "paddle": "recommended",
             "lemon_squeezy": "recommended",
             "polar": "absent",
@@ -3045,7 +3055,7 @@
             "chargebee": "absent",
             "whop": "absent",
             "waffo": "absent",
-            "adyen": "recommended",
+            "adyen": "absent",
             "airwallex": "absent"
           }
         }

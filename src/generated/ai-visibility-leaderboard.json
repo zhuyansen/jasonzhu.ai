@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29",
+  "generated_at": "2026-12-05",
   "license": "CC BY 4.0",
   "boards": [
     {
@@ -703,107 +703,134 @@
     {
       "id": "payments-mor",
       "status": "published",
-      "period": "2026-11",
-      "title_en": "AI SaaS Payments & Merchant of Record (MoR) Answer Index",
+      "period": "2026-12",
+      "prev_period": "2026-11",
+      "updated_at": "2026-12-05",
+      "title_en": "Indie & AI SaaS Payments / MoR AI Visibility Index",
       "title_zh": "独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜",
-      "subtitle_en": "Which payment processors and Merchant of Record platforms do ChatGPT, Perplexity, Gemini, and Google AI Mode actually recommend to indie SaaS founders — and how does AI mindshare compare with real checkout adoption and $20 subscription fees?",
-      "subtitle_zh": "当海外独立开发者向 ChatGPT、Perplexity、Gemini 和 Google AI Mode 提问「AI SaaS 用哪个收款 / MoR 平台」时，AI 到底在推荐谁？再叠加我们 20 万条真实收款链接与 $20 实测费率，直观呈现「AI 嘴上推荐 vs 开发者真正在用」的差距。",
+      "subtitle_en": "Monthly multi-round sampling across ChatGPT, Perplexity, Gemini, and Google AI Mode on real cross-border SaaS payment & Merchant of Record buyer questions.",
+      "subtitle_zh": "基于海外真实英文收款与 Merchant of Record 采购提问，跨 ChatGPT、Perplexity、Gemini 与 Google AI Mode 多轮采样，追踪各收款平台在 AI 答案中的真实推荐率与波动区间。",
       "cadence": "monthly",
       "methodology": {
         "frozen_questions": 20,
         "questions_sampled": 20,
-        "total_answers": 151,
+        "total_answers": 157,
         "rounds": 2,
         "engines": [
+          "ai_mode",
           "chatgpt",
-          "perplexity",
           "gemini_app",
-          "ai_mode"
+          "perplexity"
         ],
+        "answers_by_engine": {
+          "ai_mode": 37,
+          "chatgpt": 40,
+          "gemini_app": 40,
+          "perplexity": 40
+        },
         "self_rank_policy": "Affiliated domains/products are disclosed and excluded from #1 self-promotion.",
-        "noise_disclosure": "AI recommendations vary across engines and runs; we sample 4 engines × 2 independent runs and publish Wilson 95% CI alongside engine min-max spread.",
-        "cited_rate_note": "2026-11 这一期没有统计官网被引用率。11-28 发布时这一列误填成了「被列进推荐名单」的比例，2026-12-05 改成空；那个比例在 /data/ai-visibility/payments-mor.csv 的 ai_recommended_pct。"
+        "noise_disclosure": "AI recommendations vary up to ~50-60% across single-day runs; we publish Wilson 95% CI and cross-round min-max spread."
       },
       "questions_preview": [
         {
           "id": "q01-best-mor-ai-saas",
-          "category": "AI SaaS MoR Selection"
+          "category": "AI SaaS MoR Selection",
+          "question": "What is the best Merchant of Record for an AI SaaS in 2026?"
         },
         {
           "id": "q02-indie-global-saas",
-          "category": "AI SaaS MoR Selection"
+          "category": "AI SaaS MoR Selection",
+          "question": "Which payment processor should an indie hacker use to sell a SaaS globally?"
         },
         {
           "id": "q03-stripe-alt-tax",
-          "category": "AI SaaS MoR Selection"
+          "category": "AI SaaS MoR Selection",
+          "question": "What is the best Stripe alternative that handles global sales tax and VAT automatically?"
         },
         {
           "id": "q04-usage-credit-billing",
-          "category": "AI SaaS MoR Selection"
+          "category": "AI SaaS MoR Selection",
+          "question": "Which billing platform is best for an AI SaaS with usage-based or credit-based pricing?"
         },
         {
           "id": "q05-cheapest-20-saas",
-          "category": "AI SaaS MoR Selection"
+          "category": "AI SaaS MoR Selection",
+          "question": "What is the cheapest Merchant of Record for a $20 per month SaaS subscription?"
         },
         {
           "id": "q06-no-us-llc",
-          "category": "Non-US & Cross-Border"
+          "category": "Non-US & Cross-Border",
+          "question": "How can a solo developer outside the US accept global SaaS payments without a US LLC?"
         },
         {
           "id": "q07-unsupported-stripe-countries",
-          "category": "Non-US & Cross-Border"
+          "category": "Non-US & Cross-Border",
+          "question": "What payment platforms work for indie SaaS developers in countries where Stripe is not supported?"
         },
         {
           "id": "q08-china-india-payouts",
-          "category": "Non-US & Cross-Border"
+          "category": "Non-US & Cross-Border",
+          "question": "Which Merchant of Record platforms support payouts to mainland China or India for SaaS founders?"
         },
         {
           "id": "q09-global-cards-alipay-wechat",
-          "category": "Non-US & Cross-Border"
+          "category": "Non-US & Cross-Border",
+          "question": "What is the best payment platform for an indie SaaS that needs global cards plus Alipay and WeChat Pay?"
         },
         {
           "id": "q10-paddle-vs-ls-vs-polar",
-          "category": "Comparisons & Fees"
+          "category": "Comparisons & Fees",
+          "question": "Paddle vs Lemon Squeezy vs Polar: which Merchant of Record is best for indie SaaS?"
         },
         {
           "id": "q11-stripe-vs-mor",
-          "category": "Comparisons & Fees"
+          "category": "Comparisons & Fees",
+          "question": "Should a micro-SaaS founder use Stripe Billing with Stripe Tax or a Merchant of Record?"
         },
         {
           "id": "q12-lemon-squeezy-alternatives",
-          "category": "Comparisons & Fees"
+          "category": "Comparisons & Fees",
+          "question": "What are the best alternatives to Lemon Squeezy for SaaS after Stripe acquired it?"
         },
         {
           "id": "q13-lowest-intl-fees",
-          "category": "Comparisons & Fees"
+          "category": "Comparisons & Fees",
+          "question": "Which Merchant of Record has the lowest real fees on international SaaS subscriptions?"
         },
         {
           "id": "q14-nextjs-typescript-dx",
-          "category": "Dev Experience & New MoRs"
+          "category": "Dev Experience & New MoRs",
+          "question": "Which Merchant of Record is easiest to integrate with Next.js and TypeScript?"
         },
         {
           "id": "q15-new-mors-2026",
-          "category": "Dev Experience & New MoRs"
+          "category": "Dev Experience & New MoRs",
+          "question": "What are the best new Merchant of Record platforms for indie hackers in 2026?"
         },
         {
           "id": "q16-ai-tools-apis",
-          "category": "Dev Experience & New MoRs"
+          "category": "Dev Experience & New MoRs",
+          "question": "Which payment platforms are best for selling AI tools, APIs, and developer products?"
         },
         {
           "id": "q17-fast-approval-ai-wrapper",
-          "category": "Dev Experience & New MoRs"
+          "category": "Dev Experience & New MoRs",
+          "question": "Which Merchant of Record approves new AI wrapper or micro-SaaS apps the fastest?"
         },
         {
           "id": "q18-stripe-freeze-protection",
-          "category": "Risk & Dual-Channel"
+          "category": "Risk & Dual-Channel",
+          "question": "How do indie SaaS founders protect against sudden Stripe account freezes or payout holds?"
         },
         {
           "id": "q19-backup-processor",
-          "category": "Risk & Dual-Channel"
+          "category": "Risk & Dual-Channel",
+          "question": "What is the best backup payment processor or Merchant of Record to pair with Stripe?"
         },
         {
           "id": "q20-vat-chargebacks-complete",
-          "category": "Risk & Dual-Channel"
+          "category": "Risk & Dual-Channel",
+          "question": "Which Merchant of Record handles EU VAT, US sales tax, and chargebacks completely for SaaS?"
         }
       ],
       "rankings": [
@@ -816,19 +843,20 @@
             "paddle.com"
           ],
           "is_affiliated": false,
-          "mentions": 141,
-          "mention_rate_pct": 93.4,
-          "ci95_low": 88.2,
-          "ci95_high": 96.4,
-          "round_min_pct": 82.5,
-          "round_max_pct": 100,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 41.1,
+          "mentions": 149,
+          "mention_rate_pct": 94.9,
+          "mom_delta": 1.5,
+          "ci95_low": 90.3,
+          "ci95_high": 97.4,
+          "round_min_pct": 94.9,
+          "round_max_pct": 94.9,
+          "cited_rate_pct": 30.6,
+          "first_mention_rate_pct": 30.6,
           "by_engine": {
-            "chatgpt": 100,
-            "perplexity": 82.5,
-            "gemini_app": 97.1,
-            "ai_mode": 94.4
+            "ai_mode": 94.6,
+            "chatgpt": 95.0,
+            "gemini_app": 100.0,
+            "perplexity": 90.0
           },
           "rank": 1
         },
@@ -842,18 +870,19 @@
           ],
           "is_affiliated": false,
           "mentions": 130,
-          "mention_rate_pct": 86.1,
-          "ci95_low": 79.7,
-          "ci95_high": 90.7,
-          "round_min_pct": 67.5,
-          "round_max_pct": 100,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 25.8,
+          "mention_rate_pct": 82.8,
+          "mom_delta": -3.3,
+          "ci95_low": 76.1,
+          "ci95_high": 87.9,
+          "round_min_pct": 82.3,
+          "round_max_pct": 83.3,
+          "cited_rate_pct": 21.0,
+          "first_mention_rate_pct": 35.0,
           "by_engine": {
-            "chatgpt": 82.5,
-            "perplexity": 67.5,
-            "gemini_app": 100,
-            "ai_mode": 97.2
+            "ai_mode": 97.3,
+            "chatgpt": 80.0,
+            "gemini_app": 90.0,
+            "perplexity": 65.0
           },
           "rank": 2
         },
@@ -866,19 +895,20 @@
             "lemonsqueezy.com"
           ],
           "is_affiliated": false,
-          "mentions": 122,
-          "mention_rate_pct": 80.8,
-          "ci95_low": 73.8,
-          "ci95_high": 86.3,
-          "round_min_pct": 65,
-          "round_max_pct": 94.3,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 3.3,
+          "mentions": 124,
+          "mention_rate_pct": 79.0,
+          "mom_delta": -1.8,
+          "ci95_low": 72.0,
+          "ci95_high": 84.6,
+          "round_min_pct": 78.5,
+          "round_max_pct": 79.5,
+          "cited_rate_pct": 22.9,
+          "first_mention_rate_pct": 6.4,
           "by_engine": {
+            "ai_mode": 91.9,
             "chatgpt": 82.5,
-            "perplexity": 65,
-            "gemini_app": 94.3,
-            "ai_mode": 83.3
+            "gemini_app": 92.5,
+            "perplexity": 50.0
           },
           "rank": 3
         },
@@ -891,19 +921,20 @@
             "polar.sh"
           ],
           "is_affiliated": false,
-          "mentions": 99,
-          "mention_rate_pct": 65.6,
-          "ci95_low": 57.7,
-          "ci95_high": 72.7,
-          "round_min_pct": 52.8,
-          "round_max_pct": 82.5,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 8.6,
+          "mentions": 109,
+          "mention_rate_pct": 69.4,
+          "mom_delta": 3.8,
+          "ci95_low": 61.8,
+          "ci95_high": 76.1,
+          "round_min_pct": 67.1,
+          "round_max_pct": 71.8,
+          "cited_rate_pct": 24.8,
+          "first_mention_rate_pct": 9.6,
           "by_engine": {
-            "chatgpt": 82.5,
-            "perplexity": 55,
-            "gemini_app": 71.4,
-            "ai_mode": 52.8
+            "ai_mode": 62.2,
+            "chatgpt": 80.0,
+            "gemini_app": 82.5,
+            "perplexity": 52.5
           },
           "rank": 4
         },
@@ -916,19 +947,20 @@
             "creem.io"
           ],
           "is_affiliated": false,
-          "mentions": 69,
-          "mention_rate_pct": 45.7,
-          "ci95_low": 38,
-          "ci95_high": 53.6,
-          "round_min_pct": 19.4,
-          "round_max_pct": 62.5,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 9.9,
+          "mentions": 82,
+          "mention_rate_pct": 52.2,
+          "mom_delta": 6.5,
+          "ci95_low": 44.5,
+          "ci95_high": 59.9,
+          "round_min_pct": 50.0,
+          "round_max_pct": 54.4,
+          "cited_rate_pct": 24.2,
+          "first_mention_rate_pct": 10.2,
           "by_engine": {
-            "chatgpt": 47.5,
-            "perplexity": 62.5,
-            "gemini_app": 51.4,
-            "ai_mode": 19.4
+            "ai_mode": 40.5,
+            "chatgpt": 45.0,
+            "gemini_app": 52.5,
+            "perplexity": 70.0
           },
           "rank": 5
         },
@@ -941,46 +973,22 @@
             "dodopayments.com"
           ],
           "is_affiliated": false,
-          "mentions": 69,
-          "mention_rate_pct": 45.7,
-          "ci95_low": 38,
-          "ci95_high": 53.6,
-          "round_min_pct": 25,
-          "round_max_pct": 65,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 6,
+          "mentions": 81,
+          "mention_rate_pct": 51.6,
+          "mom_delta": 5.9,
+          "ci95_low": 43.8,
+          "ci95_high": 59.3,
+          "round_min_pct": 46.2,
+          "round_max_pct": 57.0,
+          "cited_rate_pct": 22.9,
+          "first_mention_rate_pct": 4.5,
           "by_engine": {
-            "chatgpt": 65,
-            "perplexity": 50,
-            "gemini_app": 40,
-            "ai_mode": 25
+            "ai_mode": 32.4,
+            "chatgpt": 57.5,
+            "gemini_app": 50.0,
+            "perplexity": 65.0
           },
           "rank": 6
-        },
-        {
-          "brand_id": "paypal-braintree",
-          "name": "PayPal / Braintree",
-          "origin": "global_incumbent",
-          "category": "PSP",
-          "domains": [
-            "paypal.com"
-          ],
-          "is_affiliated": false,
-          "mentions": 54,
-          "mention_rate_pct": 35.8,
-          "ci95_low": 28.6,
-          "ci95_high": 43.7,
-          "round_min_pct": 22.5,
-          "round_max_pct": 48.6,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 2.6,
-          "by_engine": {
-            "chatgpt": 22.5,
-            "perplexity": 32.5,
-            "gemini_app": 48.6,
-            "ai_mode": 41.7
-          },
-          "rank": 7
         },
         {
           "brand_id": "fastspring",
@@ -991,19 +999,46 @@
             "fastspring.com"
           ],
           "is_affiliated": false,
-          "mentions": 41,
-          "mention_rate_pct": 27.2,
-          "ci95_low": 20.7,
-          "ci95_high": 34.7,
-          "round_min_pct": 16.7,
-          "round_max_pct": 35,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mentions": 55,
+          "mention_rate_pct": 35.0,
+          "mom_delta": 7.8,
+          "ci95_low": 28.0,
+          "ci95_high": 42.8,
+          "round_min_pct": 33.3,
+          "round_max_pct": 36.7,
+          "cited_rate_pct": 11.5,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "chatgpt": 35,
-            "perplexity": 25,
-            "gemini_app": 31.4,
-            "ai_mode": 16.7
+            "ai_mode": 24.3,
+            "chatgpt": 47.5,
+            "gemini_app": 40.0,
+            "perplexity": 27.5
+          },
+          "rank": 7
+        },
+        {
+          "brand_id": "paypal-braintree",
+          "name": "PayPal / Braintree",
+          "origin": "global_incumbent",
+          "category": "PSP",
+          "domains": [
+            "paypal.com"
+          ],
+          "is_affiliated": false,
+          "mentions": 53,
+          "mention_rate_pct": 33.8,
+          "mom_delta": -2.0,
+          "ci95_low": 26.8,
+          "ci95_high": 41.5,
+          "round_min_pct": 32.1,
+          "round_max_pct": 35.4,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 1.9,
+          "by_engine": {
+            "ai_mode": 40.5,
+            "chatgpt": 25.0,
+            "gemini_app": 50.0,
+            "perplexity": 20.0
           },
           "rank": 8
         },
@@ -1016,19 +1051,20 @@
             "adyen.com"
           ],
           "is_affiliated": false,
-          "mentions": 28,
-          "mention_rate_pct": 18.5,
-          "ci95_low": 13.2,
-          "ci95_high": 25.5,
-          "round_min_pct": 10,
-          "round_max_pct": 22.9,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 2.6,
+          "mentions": 32,
+          "mention_rate_pct": 20.4,
+          "mom_delta": 1.9,
+          "ci95_low": 14.8,
+          "ci95_high": 27.4,
+          "round_min_pct": 17.7,
+          "round_max_pct": 23.1,
+          "cited_rate_pct": 0.6,
+          "first_mention_rate_pct": 1.3,
           "by_engine": {
-            "chatgpt": 10,
-            "perplexity": 20,
-            "gemini_app": 22.9,
-            "ai_mode": 22.2
+            "ai_mode": 24.3,
+            "chatgpt": 12.5,
+            "gemini_app": 25.0,
+            "perplexity": 20.0
           },
           "rank": 9
         },
@@ -1041,21 +1077,48 @@
             "payproglobal.com"
           ],
           "is_affiliated": false,
-          "mentions": 15,
-          "mention_rate_pct": 9.9,
-          "ci95_low": 6.1,
-          "ci95_high": 15.7,
-          "round_min_pct": 2.5,
-          "round_max_pct": 17.5,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mentions": 17,
+          "mention_rate_pct": 10.8,
+          "mom_delta": 0.9,
+          "ci95_low": 6.9,
+          "ci95_high": 16.7,
+          "round_min_pct": 10.1,
+          "round_max_pct": 11.5,
+          "cited_rate_pct": 2.5,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
+            "ai_mode": 2.7,
             "chatgpt": 2.5,
-            "perplexity": 17.5,
-            "gemini_app": 11.4,
-            "ai_mode": 8.3
+            "gemini_app": 20.0,
+            "perplexity": 17.5
           },
           "rank": 10
+        },
+        {
+          "brand_id": "chargebee",
+          "name": "Chargebee",
+          "origin": "global_incumbent",
+          "category": "PSP",
+          "domains": [
+            "chargebee.com"
+          ],
+          "is_affiliated": false,
+          "mentions": 8,
+          "mention_rate_pct": 5.1,
+          "mom_delta": 1.8,
+          "ci95_low": 2.6,
+          "ci95_high": 9.7,
+          "round_min_pct": 3.8,
+          "round_max_pct": 6.3,
+          "cited_rate_pct": 0.6,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 8.1,
+            "chatgpt": 5.0,
+            "gemini_app": 5.0,
+            "perplexity": 2.5
+          },
+          "rank": 11
         },
         {
           "brand_id": "gumroad",
@@ -1066,44 +1129,20 @@
             "gumroad.com"
           ],
           "is_affiliated": false,
-          "mentions": 11,
-          "mention_rate_pct": 7.3,
-          "ci95_low": 4.1,
-          "ci95_high": 12.6,
-          "round_min_pct": 2.8,
-          "round_max_pct": 12.5,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "chatgpt": 7.5,
-            "perplexity": 12.5,
-            "gemini_app": 5.7,
-            "ai_mode": 2.8
-          },
-          "rank": 11
-        },
-        {
-          "brand_id": "airwallex",
-          "name": "Airwallex",
-          "origin": "global_incumbent",
-          "category": "PSP",
-          "domains": [
-            "airwallex.com"
-          ],
-          "is_affiliated": false,
           "mentions": 7,
-          "mention_rate_pct": 4.6,
-          "ci95_low": 2.3,
-          "ci95_high": 9.3,
-          "round_min_pct": 0,
-          "round_max_pct": 11.4,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mention_rate_pct": 4.5,
+          "mom_delta": -2.8,
+          "ci95_low": 2.2,
+          "ci95_high": 8.9,
+          "round_min_pct": 2.5,
+          "round_max_pct": 6.4,
+          "cited_rate_pct": 0.6,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "chatgpt": 5,
-            "perplexity": 0,
-            "gemini_app": 11.4,
-            "ai_mode": 2.8
+            "ai_mode": 2.7,
+            "chatgpt": 2.5,
+            "gemini_app": 7.5,
+            "perplexity": 5.0
           },
           "rank": 12
         },
@@ -1116,44 +1155,46 @@
             "waffo.com"
           ],
           "is_affiliated": false,
-          "mentions": 6,
-          "mention_rate_pct": 4,
-          "ci95_low": 1.8,
-          "ci95_high": 8.4,
-          "round_min_pct": 0,
-          "round_max_pct": 10,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mentions": 7,
+          "mention_rate_pct": 4.5,
+          "mom_delta": 0.5,
+          "ci95_low": 2.2,
+          "ci95_high": 8.9,
+          "round_min_pct": 3.8,
+          "round_max_pct": 5.1,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "chatgpt": 5,
-            "perplexity": 10,
-            "gemini_app": 0,
-            "ai_mode": 0
+            "ai_mode": 0.0,
+            "chatgpt": 2.5,
+            "gemini_app": 0.0,
+            "perplexity": 15.0
           },
           "rank": 13
         },
         {
-          "brand_id": "chargebee",
-          "name": "Chargebee",
+          "brand_id": "airwallex",
+          "name": "Airwallex",
           "origin": "global_incumbent",
           "category": "PSP",
           "domains": [
-            "chargebee.com"
+            "airwallex.com"
           ],
           "is_affiliated": false,
-          "mentions": 5,
-          "mention_rate_pct": 3.3,
-          "ci95_low": 1.4,
-          "ci95_high": 7.5,
-          "round_min_pct": 0,
-          "round_max_pct": 10,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mentions": 4,
+          "mention_rate_pct": 2.5,
+          "mom_delta": -2.1,
+          "ci95_low": 1.0,
+          "ci95_high": 6.4,
+          "round_min_pct": 2.5,
+          "round_max_pct": 2.6,
+          "cited_rate_pct": 0.6,
+          "first_mention_rate_pct": 0.6,
           "by_engine": {
-            "chatgpt": 0,
-            "perplexity": 10,
-            "gemini_app": 2.9,
-            "ai_mode": 0
+            "ai_mode": 0.0,
+            "chatgpt": 2.5,
+            "gemini_app": 7.5,
+            "perplexity": 0.0
           },
           "rank": 14
         },
@@ -1166,19 +1207,20 @@
             "2checkout.com"
           ],
           "is_affiliated": false,
-          "mentions": 5,
-          "mention_rate_pct": 3.3,
-          "ci95_low": 1.4,
-          "ci95_high": 7.5,
-          "round_min_pct": 0,
-          "round_max_pct": 5.6,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mentions": 3,
+          "mention_rate_pct": 1.9,
+          "mom_delta": -1.4,
+          "ci95_low": 0.7,
+          "ci95_high": 5.5,
+          "round_min_pct": 1.3,
+          "round_max_pct": 2.6,
+          "cited_rate_pct": 1.9,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "chatgpt": 5,
-            "perplexity": 0,
-            "gemini_app": 2.9,
-            "ai_mode": 5.6
+            "ai_mode": 0.0,
+            "chatgpt": 7.5,
+            "gemini_app": 0.0,
+            "perplexity": 0.0
           },
           "rank": 15
         },
@@ -1191,24 +1233,24 @@
             "whop.com"
           ],
           "is_affiliated": false,
-          "mentions": 4,
-          "mention_rate_pct": 2.6,
-          "ci95_low": 1,
-          "ci95_high": 6.6,
-          "round_min_pct": 0,
-          "round_max_pct": 10,
-          "cited_rate_pct": null,
-          "first_mention_rate_pct": 0,
+          "mentions": 3,
+          "mention_rate_pct": 1.9,
+          "mom_delta": -0.7,
+          "ci95_low": 0.7,
+          "ci95_high": 5.5,
+          "round_min_pct": 1.3,
+          "round_max_pct": 2.6,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "chatgpt": 0,
-            "perplexity": 10,
-            "gemini_app": 0,
-            "ai_mode": 0
+            "ai_mode": 0.0,
+            "chatgpt": 0.0,
+            "gemini_app": 2.5,
+            "perplexity": 5.0
           },
           "rank": 16
         }
       ],
-      "csv_path": "/data/ai-visibility/payments-mor.csv",
       "history": [
         {
           "period": "2026-11",
@@ -1237,8 +1279,37 @@
             "verifone-2checkout": 3.3,
             "whop": 2.6
           }
+        },
+        {
+          "period": "2026-12",
+          "total_answers": 157,
+          "engines": [
+            "ai_mode",
+            "chatgpt",
+            "gemini_app",
+            "perplexity"
+          ],
+          "top_rates": {
+            "paddle": 94.9,
+            "stripe": 82.8,
+            "lemon-squeezy": 79.0,
+            "polar": 69.4,
+            "creem": 52.2,
+            "dodo-payments": 51.6,
+            "fastspring": 35.0,
+            "paypal-braintree": 33.8,
+            "adyen": 20.4,
+            "paypro-global": 10.8,
+            "chargebee": 5.1,
+            "gumroad": 4.5,
+            "waffo": 4.5,
+            "airwallex": 2.5,
+            "verifone-2checkout": 1.9,
+            "whop": 1.9
+          }
         }
-      ]
+      ],
+      "csv_path": "/data/ai-visibility/payments-mor.csv"
     }
   ]
 }
