@@ -1,31 +1,44 @@
 /**
  * X 数据（搜索、作者回复）+ 归一化。本机设 OPUS_TRANSPORT=curl。
  *
- * 两个通道（2026-11-07 起）：先走 AIsa（AISA_API_KEY），出错就改走 twitterapi.io 直连（TWITTERAPI_IO_KEY），
- * 余额不足、限流、超时都算出错。AIsa 的 X 工具底层就是 twitterapi.io：参数、返回格式都一样，价格也一样
- * （每条 $0.00015 = 15 credits），只是从 AIsa 的余额里扣。两边各有各的钱包，一边用完另一边顶上
- * （11-06 twitterapi.io 余额用完，两个库停了一天）。
+ * 三通道容灾（2026-12-05 起）：
+ * 1. 主通道：twitterapi.io 直连（TWITTERAPI_IO_KEY，每条 15 credits ≈ $0.00015）
+ * 2. 备用 1：xdataapi.io 直连（XDATAAPI_IO_KEY，独立上游，每条 1 credit，空结果/失败免费；受 1 QPS 节流保护）
+ * 3. 备用 2：AIsa tool router（AISA_API_KEY，底层同样是 twitterapi.io）
+ * 设 X_PROVIDER=xdataapi 可临时将 xdataapi.io 切为优先通道。任一通道遇到余额不足（402）、鉴权失败（401/403）、
+ * 限流或连续失败，自动在本次运行中无感降级到下一可用通道。
  */
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 const run = promisify(execFile);
 const CURL = process.env.OPUS_TRANSPORT === "curl" || process.env.CLAUDE_TRANSPORT === "curl";
 const KEY = process.env.TWITTERAPI_IO_KEY;
+const XDATA_KEY = process.env.XDATAAPI_IO_KEY;
 const AISA_KEY = process.env.AISA_API_KEY;
+const X_PROVIDER = (process.env.X_PROVIDER || "").trim().toLowerCase();
 const AISA_URL = `${(process.env.AISA_ROUTER_BASE_URL || "https://tools.aisa.one").replace(/\/+$/, "")}/v1/tool-router/aisa-batch-use`;
+const XDATA_BASE = (process.env.XDATAAPI_BASE_URL || "https://api.xdataapi.io").replace(/\/+$/, "");
 // twitterapi.io 的接口路径 → AIsa 上对应的工具
 const AISA_TOOLS = { "/twitter/tweet/advanced_search": "get_twitter_tweet_advanced_search" };
 
-/** 用量，两个通道分开记。directDown / aisaDown 记录主通道未能命中的原因 */
-export const cost = { aisa: { tweets: 0, usd: 0 }, direct: { tweets: 0 }, directDown: "", aisaDown: "" };
-/** 运行摘要里的两行用量（三个提示词库共用） */
+/** 用量，三个通道分开记。*Down 记录通道未能命中的原因 */
+export const cost = {
+  direct: { tweets: 0 },
+  xdata: { tweets: 0, credits: 0, balance: null },
+  aisa: { tweets: 0, usd: 0 },
+  directDown: "",
+  xdataDown: "",
+  aisaDown: "",
+};
+/** 运行摘要里的三行用量（三个提示词库共用） */
 export const costRows = () => [
-  `| X 数据：twitterapi.io 直连（主） | ${cost.direct.tweets} 条 ≈ ${(cost.direct.tweets * 15).toLocaleString("en-US")} credits${cost.directDown ? `（直连异常：${cost.directDown.slice(0, 100)}）` : ""} |`,
-  `| X 数据：AIsa（备） | ${cost.aisa.tweets} 条 · $${cost.aisa.usd.toFixed(4)} |`,
+  `| X 数据：twitterapi.io 直连（主） | ${cost.direct.tweets} 条 ≈ ${(cost.direct.tweets * 15).toLocaleString("en-US")} credits${cost.directDown ? `（异常：${cost.directDown.slice(0, 100)}）` : ""} |`,
+  `| X 数据：xdataapi.io（备 1） | ${cost.xdata.tweets} 条 · ${cost.xdata.credits.toLocaleString("en-US")} credits${cost.xdata.balance !== null ? `（剩 ${cost.xdata.balance.toLocaleString("en-US")}）` : ""}${cost.xdataDown ? `（异常：${cost.xdataDown.slice(0, 100)}）` : ""} |`,
+  `| X 数据：AIsa（备 2） | ${cost.aisa.tweets} 条 · $${cost.aisa.usd.toFixed(4)}${cost.aisaDown ? `（异常：${cost.aisaDown.slice(0, 100)}）` : ""} |`,
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// 401 / 402 / 403：key 不对、余额不足、没权限，重试没用（twitterapi.io 文档也让遇到 402 就停）
+// 401 / 402 / 403：key 不对、余额不足、没权限，重试没用（twitterapi.io / xdataapi.io 遇到 402 均应停用）
 const fatal = (status) => status === 401 || status === 402 || status === 403;
 const fail = (msg, status) => Object.assign(new Error(msg), { fatal: fatal(status) });
 // 报错原文取出人话：twitterapi.io 是 {"error":"Unauthorized","message":"Credits is not enough…"}，
@@ -62,6 +75,92 @@ async function http(url, { header, body }) {
   return { status: r.status, text: await r.text() };
 }
 
+/** 将 xdataapi.io 扁平 Tweet 对象转为与 twitterapi.io 同构的字段（供 Opus/Images/Gemini 三库无感复用） */
+export function fromXDataTweet(t) {
+  if (!t || typeof t !== "object") return t;
+  const media = (t.media || []).map((m) => {
+    if (!m || !m.type) return null;
+    const original_info = { width: m.width || 0, height: m.height || 0 };
+    if (m.type === "photo") {
+      return { type: "photo", media_url_https: m.url || "", original_info };
+    }
+    if (m.type === "video" || m.type === "animated_gif") {
+      return {
+        type: m.type,
+        media_url_https: m.preview_image_url || "",
+        original_info,
+        video_info: {
+          duration_millis: m.duration_ms || 0,
+          aspect_ratio: [m.width || 0, m.height || 0],
+          variants: m.url ? [{ url: m.url, bitrate: 0, content_type: "video/mp4" }] : [],
+        },
+      };
+    }
+    return null;
+  }).filter(Boolean);
+  return {
+    id: t.id,
+    text: t.text || "",
+    lang: t.lang || "",
+    createdAt: t.created_at,
+    conversationId: t.conversation_id || t.id,
+    inReplyToId: t.in_reply_to_id || null,
+    viewCount: t.views || 0,
+    likeCount: t.likes || 0,
+    replyCount: t.replies || 0,
+    retweetCount: t.retweets || 0,
+    quoteCount: t.quotes || 0,
+    bookmarkCount: t.bookmarks || 0,
+    author: {
+      userName: t.author?.handle || "",
+      name: t.author?.name || "",
+      followers: t.author?.followers || 0,
+      isBlueVerified: !!t.author?.verified,
+    },
+    entities: {
+      urls: (t.urls || []).map((u) => (typeof u === "string" ? { expanded_url: u } : u)),
+    },
+    extendedEntities: media.length ? { media } : undefined,
+    quoted_tweet: t.quoted_tweet ? fromXDataTweet(t.quoted_tweet) : null,
+  };
+}
+
+let lastXDataAt = 0;
+const XDATA_MIN_INTERVAL_MS = 1100; // 当前 key rate_limit_qps=1，保守留 1.1s 间隔防 429
+
+/** xdataapi.io 直连（GET /v1/tweets/search） */
+async function viaXData(pathname, params) {
+  if (pathname !== "/twitter/tweet/advanced_search") {
+    throw fail(`xdataapi.io 暂未映射路径 ${pathname}`, 400);
+  }
+  const q = new URLSearchParams({
+    q: params.query,
+    product: params.queryType || "Latest",
+    count: String(params.count || 50),
+    ...(params.cursor ? { cursor: params.cursor } : {}),
+  });
+  const url = `${XDATA_BASE}/v1/tweets/search?${q}`;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const wait = XDATA_MIN_INTERVAL_MS - (Date.now() - lastXDataAt);
+      if (wait > 0) await sleep(wait);
+      lastXDataAt = Date.now();
+      const { status, text } = await http(url, { header: `x-api-key: ${XDATA_KEY}` });
+      if (status !== 200) throw fail(`HTTP ${status}：${reason(text)}`, status);
+      const j = JSON.parse(text);
+      if (!Array.isArray(j.data)) throw fail(`响应缺少 data 数组：${reason(text)}`, 502);
+      cost.xdata.tweets += j.data.length;
+      cost.xdata.credits += Number(j.credits_charged || 0);
+      if (typeof j.balance_remaining === "number") cost.xdata.balance = j.balance_remaining;
+      return {
+        tweets: j.data.map(fromXDataTweet),
+        has_next_page: Boolean(j.next_cursor),
+        next_cursor: j.next_cursor || "",
+      };
+    } catch (e) { if (e.fatal || attempt >= 3) throw e; await sleep(2000 * attempt); }
+  }
+}
+
 /** AIsa tool router：一次调一个工具，data 就是 twitterapi.io 原样的返回 */
 async function viaAisa(tool, params) {
   const body = JSON.stringify({ calls: [{ call_id: "x", tool, arguments: params }] });
@@ -95,28 +194,74 @@ async function viaDirect(pathname, params) {
 
 async function api(pathname, params) {
   const tool = AISA_TOOLS[pathname];
-  // 2026-12-02 起优先走 twitterapi.io 直连（余额充足），出错再退回 AIsa 备用通道
-  if (!KEY) cost.directDown ||= "没配 TWITTERAPI_IO_KEY";
-  else if (!cost.directDown) {
-    try { return await viaDirect(pathname, params); }
-    catch (e) {
-      cost.directDown = String(e.message).slice(0, 200);
-      if (!AISA_KEY || !tool) throw new Error(`twitterapi.io 出错，且无法回退 AIsa：${cost.directDown}`);
-      console.log(`::warning::X 数据：twitterapi.io 直连出错（${cost.directDown.slice(0, 120)}），改走 AIsa 备用通道`);
+  const order = X_PROVIDER === "xdataapi" ? ["xdata", "direct", "aisa"] : ["direct", "xdata", "aisa"];
+  const providers = {
+    direct: {
+      label: "twitterapi.io 直连",
+      ready: () => Boolean(KEY),
+      missing: "没配 TWITTERAPI_IO_KEY",
+      downKey: "directDown",
+      call: (p) => viaDirect(pathname, p),
+    },
+    xdata: {
+      label: "xdataapi.io",
+      ready: () => Boolean(XDATA_KEY && pathname === "/twitter/tweet/advanced_search"),
+      missing: "没配 XDATAAPI_IO_KEY",
+      downKey: "xdataDown",
+      call: (p) => viaXData(pathname, p),
+    },
+    aisa: {
+      label: "AIsa",
+      ready: () => Boolean(AISA_KEY && tool),
+      missing: "没配 AISA_API_KEY",
+      downKey: "aisaDown",
+      call: (p) => viaAisa(tool, p),
+    },
+  };
+
+  let switched = false;
+  for (const name of order) {
+    const pv = providers[name];
+    if (!pv.ready()) {
+      cost[pv.downKey] ||= pv.missing;
+      continue;
+    }
+    if (cost[pv.downKey]) continue;
+    // 若翻页中途切换了通道，丢弃上一通道的 cursor（不同上游的 cursor 不互通）
+    const reqParams = switched && params.cursor ? { ...params, cursor: undefined } : params;
+    if (reqParams.cursor === undefined) delete reqParams.cursor;
+    try {
+      const res = await pv.call(reqParams);
+      return { ...res, _provider: name };
+    } catch (e) {
+      cost[pv.downKey] = String(e.message).slice(0, 200);
+      switched = true;
+      console.log(`::warning::X 数据：${pv.label} 出错（${cost[pv.downKey].slice(0, 120)}），尝试下一备用通道`);
     }
   }
-  if (!AISA_KEY || !tool) throw new Error("TWITTERAPI_IO_KEY 和 AISA_API_KEY 均不可用，取不了 X 数据");
-  return viaAisa(tool, params);
+  throw new Error(
+    `全部 X 数据通道均不可用（twitterapi.io: ${cost.directDown || "未知"}；xdataapi.io: ${cost.xdataDown || "未知"}；AIsa: ${cost.aisaDown || "未知"}）`
+  );
 }
 
 export async function paged(query, maxTweets, maxPages = 25) {
-  const out = []; let cursor = "";
+  const out = [];
+  const seenIds = new Set();
+  let cursor = "";
+  let prevProvider = "";
   for (let p = 0; p < maxPages && out.length < maxTweets; p++) {
     const j = await api("/twitter/tweet/advanced_search", { query, queryType: "Latest", ...(cursor ? { cursor } : {}) });
     // 接口出错（限流、余额、参数）时返回的 JSON 没有 tweets 数组。以前把它当成「0 条」静默继续，
     // 调用方会照常推进时间窗口，那段时间就被永久跳过了（2026-09-30 差点发生）。
     if (!Array.isArray(j.tweets)) throw new Error(`search API error: ${JSON.stringify(j).slice(0, 200)}`);
-    const ts = j.tweets; out.push(...ts);
+    if (prevProvider && j._provider && j._provider !== prevProvider) cursor = "";
+    prevProvider = j._provider || prevProvider;
+    const ts = j.tweets;
+    for (const t of ts) {
+      if (t?.id && seenIds.has(t.id)) continue;
+      if (t?.id) seenIds.add(t.id);
+      out.push(t);
+    }
     if (!j.has_next_page || !j.next_cursor || !ts.length) break;
     cursor = j.next_cursor;
   }

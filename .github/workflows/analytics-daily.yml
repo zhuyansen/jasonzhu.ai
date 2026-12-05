@@ -72,6 +72,7 @@ jobs:
       GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}
       AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
       TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+      XDATAAPI_IO_KEY: ${{ secrets.XDATAAPI_IO_KEY }}
     steps:
       - uses: actions/checkout@v4
 
