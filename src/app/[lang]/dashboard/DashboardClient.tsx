@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase-browser";
 import { identifyUser, resetUser } from "@/lib/track";
+import QuickAttributionBanner from "@/components/QuickAttributionBanner";
 
 interface SimpleUser {
   id: string;
@@ -165,7 +166,7 @@ export default function DashboardClient({ lang, initialUser, initialProfile, sug
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-14">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{isZh ? "会员中心" : "Dashboard"}</h1>
           <p className="text-sm text-gray-400 mt-1">{user.email}</p>
@@ -173,6 +174,10 @@ export default function DashboardClient({ lang, initialUser, initialProfile, sug
         <button onClick={handleSignOut} className="text-xs text-gray-400 hover:text-gray-600">
           {isZh ? "退出登录" : "Sign out"}
         </button>
+      </div>
+
+      <div className="mb-6">
+        <QuickAttributionBanner lang={lang} surface="dashboard_welcome" compact />
       </div>
 
       {isMember ? (

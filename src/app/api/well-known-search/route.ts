@@ -245,6 +245,7 @@ function buildResponse(query: string, lang: "zh" | "en" | "all", limit: number, 
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Accept",
+    "Accept-Query": "q",
     "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
     "X-Agent-Search": "self-hosted-h2-passages",
     Vary: "Accept",
@@ -317,9 +318,9 @@ function buildResponse(query: string, lang: "zh" | "en" | "all", limit: number, 
   }
 
   const lines = [
-    `# Search Results on jasonzhu.ai for: ${query}`,
+    `# Search results for: "${query}"`,
     "",
-    `Matches: ${results.length} (semantic H2 passages · canonical links included)`,
+    `Matches: ${results.length} on jasonzhu.ai (semantic H2 passages · canonical links included)`,
     "",
   ];
 

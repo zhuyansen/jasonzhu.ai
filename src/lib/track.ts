@@ -19,7 +19,9 @@ export type TrackEvent = "newsletter_subscribe" | "club_apply_submit" | "checkou
   // 提示词宇宙（不是转化，看点击用）：点星打开作品、点「全屏看」
   | "universe_star" | "universe_fullscreen"
   // 订阅 CTA 漏斗诊断（仅非冻结页触发）：曝光与输入框聚焦
-  | "cta_view" | "cta_focus";
+  | "cta_view" | "cta_focus"
+  // GEO 实体工具预设演示与 1 题来源归因
+  | "entity_demo_preview" | "ai_attribution_submitted";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 
