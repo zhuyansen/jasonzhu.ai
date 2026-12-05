@@ -93,7 +93,8 @@ export default function Footer({ lang, dict }: FooterProps) {
         </div>
 
         {/* 声明式 WebMCP 工具：给浏览器里的 AI Agent 用。名字不能和 WebMcpRegister 里脚本注册的工具重名（以前都叫
-            search_jasonzhu_articles，同名的两个工具浏览器只能留一个）。改名字或功能时同步改 public/.well-known/mcp/server-card.json */}
+            search_jasonzhu_articles，同名的两个工具浏览器只能留一个）。它只在页面里运行，不属于远程 MCP 服务，
+            不要写进 /.well-known/mcp/server-card.json（卡片只列 /api/mcp 的 tools/list，由 src/lib/mcp-tools.ts 生成） */}
         <form
           action={`/${lang}/blog`}
           method="get"

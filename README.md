@@ -197,4 +197,6 @@ node scripts/collect-news.mjs
 
 ## License
 
-Private project. All rights reserved.
+源代码采用 [MIT 许可](LICENSE)；网站内容（文章、图片、数据等）不适用 MIT，除文件另有说明外 © Jason Zhu 保留所有权利，详见 [CONTENT-LICENSE.md](CONTENT-LICENSE.md)。
+
+Source code is [MIT](LICENSE). Site content (articles, images, data) is not MIT: it is © Jason Zhu, all rights reserved, unless a file says otherwise. See [CONTENT-LICENSE.md](CONTENT-LICENSE.md).

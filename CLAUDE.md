@@ -140,7 +140,7 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
 - 文章里写 `## 常见问题`（或英文 `## FAQ`）段 + `### 问题`，src/lib/faq.ts 自动生成 FAQPage JSON-LD——写内容时优先带上。
 - 博客里的推广链接（带邀请码、有返佣）写成 `[文字](网址 "sponsored")`，博客页渲染成 `rel="sponsored"`、不显示这个 title；正文写明哪些链接有返佣（2026-11-25 起，中转站那篇原来写「纯推荐无广」，其实 5 个链接带邀请码）。别写成 `<a>` 标签，generate-posts 会把 href、rel 收进搜索关键词。
 - app/llms.txt/route.ts 动态生成 LLM 爬虫导览；/feed/blog.xml、/feed/news.xml 双 RSS。
-- `public/.well-known/mcp/server-card.json` 照实写（2026-11-25 重写）：本站没有远程 MCP 服务，卡片不写 transport / endpoint，只列浏览器端 WebMCP 工具（`WebMcpRegister.tsx` 和页脚搜索表单）和只读文件。11-19 版把 llms.txt 写成了 MCP 端点，还列了两个没有服务端的工具，别改回去。
+- MCP 服务卡片 `/.well-known/mcp/server-card.json` 照实写（2026-12-05 起）：远程 MCP 服务是 `POST /api/mcp`（11-28 上线），卡片不再是 public/ 里的手写 JSON，而是 `src/app/api/well-known-mcp-server-card` 用 `src/lib/mcp-tools.ts` 生成，和 tools/list 同一份工具定义，改工具只改 `mcp-tools.ts`。浏览器端 WebMCP 工具（`WebMcpRegister.tsx`、页脚搜索表单）不属于这个服务，不进卡片（11-30 把 `classify_geo_keyword` 写进卡片，线上 tools/list 没有它）。A2A 名片 `public/.well-known/agent-card.json` 的 skills 和这些工具一一对应（id 是工具名把 `_` 换成 `-`），`public/auth.md`、llms.txt 里的工具名单也一样；改工具后跑 `node --test tests/agent-manifests.test.mjs`，上线后用 tools/list 核对。
 - 急诊室（`src/lib/ai-readiness-scanner.ts` 第 7 关 7.2）给别的网站的修复建议（2026-11-25 起）：有远程 MCP 服务才发卡片。模板按 MCP 的 SEP-2127 写（name + remotes，不列工具；规范在 github.com/modelcontextprotocol/experimental-ext-server-card），评分多认 `remotes`、分值不变；没有远程 MCP 服务的建议不发，空着这 4 分。以前给每个网站一张带 `search_site` 工具的模板，别加回来。
 - 博客封面用 next/image + priority（勿改回裸 img，LCP 曾 13.8s）。作者中文名是**祝彦森**（不是朱延森）。
 - 标题：站名由 layout 的标题模板加，页面标题里不要再写「— JasonZhu.AI」（联系页、全站目录页写过，成了「… — JasonZhu.AI | JasonZhu.AI」）。标题加站名超过 60 个字符时自动不带站名：`withSocialCards` 统一处理，没走它的页面（博客文章、Claude 库详情页）自己调 `fitTitle`（`src/lib/social.ts`）。提示词详情页和博客的 meta description 超过 160 个字符时用 `fitDescription` 截到完整句子。

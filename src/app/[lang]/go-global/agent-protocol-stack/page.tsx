@@ -10,6 +10,8 @@ import { BOX, OUT, PANEL } from "../ui";
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = "/agent-protocol-stack";
 const PUBLISHED = "2026-11-29";
+// 2026-12-05 更新 A2A Agent Card 一段（两站都已发布 /.well-known/agent-card.json）
+const UPDATED = "2026-12-05";
 
 export async function generateMetadata({
   params,
@@ -110,9 +112,9 @@ const LAYER_MATRIX: LayerRow[] = [
     name: { zh: "前沿生态观察层", en: "Frontier Watchlist" },
     question: { zh: "未来多 Agent 异步协作、按次微支付与加密爬虫身份怎么提前占位？", en: "How to track multi-agent tasks, micropayments, and signed bots without overbuilding?" },
     specs: { zh: "A2A Agent Card（/.well-known/agent-card.json）· x402 微支付（HTTP 402）· Web Bot Auth（RFC 9421）· /.well-known/search（HTTP GET / RFC 10008 QUERY，2026-11 新兴约定）", en: "A2A Agent Card · x402 Micropayments (HTTP 402) · Web Bot Auth (RFC 9421) · /.well-known/search (GET / RFC 10008 QUERY, Nov 2026 convention)" },
-    jza: { zh: "已上线 $0 自托管 /.well-known/search 语义检索端点，且急诊室已内置全部 4 项 L6 0 分实时探针（A2A/x402/Web Bot Auth 不发假卡片）", en: "Live $0 self-hosted /.well-known/search endpoint + all 4 L6 probes at 0 pts in AI Readiness Clinic (no fake A2A/x402 manifests)" },
-    ash: { zh: "暂留观察位；未来深度审计 API 出现真实付费 Agent 需求时优先接 x402", en: "Watchlist only; x402 earmarked for future paid deep-audit agent APIs" },
-    priority: { zh: "P2 · 观察占位", en: "P2 · Watchlist Only" },
+    jza: { zh: "已上线 $0 自托管 /.well-known/search 语义检索端点与 A2A Agent Card（4 个 skills 对应 /api/mcp 的 4 个 MCP 工具）；x402 / Web Bot Auth 只放探针，急诊室内置全部 4 项 L6 0 分实时探针（2026-12-05 核实）", en: "Live $0 self-hosted /.well-known/search endpoint + A2A Agent Card (4 skills = the 4 MCP tools at /api/mcp); x402 & Web Bot Auth probe-only; all 4 L6 probes at 0 pts in AI Readiness Clinic (verified 2026-12-05)" },
+    ash: { zh: "A2A Agent Card 已上线（3 个 skills 对应 /mcp 的 3 个 MCP 工具）；x402 暂留观察位，未来深度审计 API 出现真实付费 Agent 需求时优先接（2026-12-05 核实）", en: "A2A Agent Card live (3 skills = the 3 MCP tools at /mcp); x402 earmarked for future paid deep-audit agent APIs (verified 2026-12-05)" },
+    priority: { zh: "P2 · 可选 / 观察", en: "P2 · Optional / Watchlist" },
   },
 ];
 
@@ -137,7 +139,7 @@ export default async function AgentProtocolStackPage({
       : "Empirical engineering guide to the 6-layer agent-friendly protocol stack tested on jasonzhu.ai and agentskillshub.top.",
     url: canonicalUrl,
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: UPDATED,
     inLanguage: isZh ? "zh-CN" : "en-US",
     author: PERSON_REF,
     publisher: {
@@ -162,7 +164,9 @@ export default async function AgentProtocolStackPage({
 
       <header className="mb-8 space-y-4">
         <p className="text-sm font-medium text-blue-600">
-          {isZh ? "出海专题 · GEO 与 Agent 工程哲学（2026-11-29 核实）" : "Going Global · GEO & Agent Engineering Philosophy (Verified 2026-11-29)"}
+          {isZh
+            ? `出海专题 · GEO 与 Agent 工程哲学（${PUBLISHED} 核实 · ${UPDATED} 更新 A2A 部分）`
+            : `Going Global · GEO & Agent Engineering Philosophy (Verified ${PUBLISHED} · A2A section updated ${UPDATED})`}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
           {isZh
@@ -236,8 +240,8 @@ export default async function AgentProtocolStackPage({
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               {isZh
-                ? "A2A 多 Agent 协作、x402（HTTP 402）按次微支付、Web Bot Auth（RFC 9421 签名）代表 2027+ 的 Agent 协作与商业结算层。正确的做法是在检测工具里放进「0 分实时探针观察位」持续追踪，绝不发连不上的空卡片，等真实付费 Agent 需求成熟时第一时间接入。"
-                : "A2A, x402 micropayments, and RFC 9421 Web Bot Auth represent the 2027+ collaboration and settlement layer. Track them via 0-point live probes in your audit tool, never publish dead manifests, and ship real endpoints only when genuine agent demand arrives."}
+                ? "A2A 多 Agent 协作、x402（HTTP 402）按次微支付、Web Bot Auth（RFC 9421 签名）代表 2027+ 的 Agent 协作与商业结算层。正确的做法是在检测工具里放进「0 分实时探针观察位」持续追踪，绝不发连不上的空卡片，等真实付费 Agent 需求成熟时第一时间接入。（例外：已有真实 MCP / API 端点的站，A2A Agent Card 只是一份静态 JSON，现在就可以发，见下文 L6。）"
+                : "A2A, x402 micropayments, and RFC 9421 Web Bot Auth represent the 2027+ collaboration and settlement layer. Track them via 0-point live probes in your audit tool, never publish dead manifests, and ship real endpoints only when genuine agent demand arrives. (Exception: if you already run real MCP/API endpoints, an A2A Agent Card is a static JSON file you can publish now — see L6 below.)"}
             </p>
           </div>
         </div>
@@ -250,8 +254,8 @@ export default async function AgentProtocolStackPage({
         </h2>
         <p className="text-sm text-gray-600 mb-4">
           {isZh
-            ? "下表记录 JasonZhu.AI（内容研究 + 工具站）与 Agent Skills Hub（28.8 万+ 开源 Skill/MCP 安全目录站）在每一层的真实生产部署状态（核实于 2026-11-29）："
-            : "Live production status across JasonZhu.AI (research & tools) and Agent Skills Hub (288K+ security-graded skills & MCP directory), verified 2026-11-29:"}
+            ? "下表记录 JasonZhu.AI（内容研究 + 工具站）与 Agent Skills Hub（28.8 万+ 开源 Skill/MCP 安全目录站）在每一层的真实生产部署状态（核实于 2026-11-29；L6 一行 2026-12-05 复核）："
+            : "Live production status across JasonZhu.AI (research & tools) and Agent Skills Hub (288K+ security-graded skills & MCP directory), verified 2026-11-29 (L6 row re-checked 2026-12-05):"}
         </p>
 
         <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
@@ -406,12 +410,28 @@ export default async function AgentProtocolStackPage({
 
         <article className={BOX}>
           <h3 className="text-base font-bold text-gray-900 mb-2">
-            {isZh ? "L6 · 前沿生态观察位（A2A / x402 / Web Bot Auth）—— 为什么现在只放探针不抢跑？" : "L6 · Frontier Watchlist (A2A / x402 / Web Bot Auth) — Why Probe Now, Build Later?"}
+            {isZh ? "L6 · 前沿生态观察位（A2A / x402 / Web Bot Auth）—— A2A 名片已发，x402 与 Web Bot Auth 仍只放探针" : "L6 · Frontier Watchlist (A2A / x402 / Web Bot Auth) — Agent Card Shipped; x402 & Web Bot Auth Still Probe-Only"}
           </h3>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
             {isZh ? (
               <>
-                <li><strong>A2A Agent Card（<code>/.well-known/agent-card.json</code>）</strong>：面向企业级多 Agent 异步任务编排；对只读内容站和目录站来说，今天 L5 远程 MCP 已经完全覆盖，发一张空 A2A 卡片只会让 Agent 空跑。</li>
+                <li>
+                  <strong>A2A Agent Card（<code>/.well-known/agent-card.json</code>）· {UPDATED} 更新：两站都已发布</strong>
+                  <ul className="list-disc pl-5 mt-1.5 space-y-1">
+                    <li><strong>是什么</strong>：
+                      <a href="https://a2a-protocol.org/latest/specification/" {...OUT} className="text-blue-600 hover:underline">A2A（Agent2Agent）</a>
+                      是 Google 发起、现由 Linux 基金会托管的开放协议。Agent Card 是放在固定地址的一份 JSON「名片」：写明 Agent 叫什么、由谁提供、能做哪些事（skills）、去哪个地址用什么协议调用、要不要鉴权。别的 Agent 读它，决定要不要把任务交给你、怎么交。
+                    </li>
+                    <li><strong>什么时候值得发</strong>：你已经有 Agent 能真正调用的端点（A2A 服务端，或者像我们这样的远程 MCP / HTTP API），并且卡片上的每个 skill 都对应端点真实提供的能力。只有文章、没有可调用端点的站可以不发；卡片指向 404 或不存在的工具，就是第四节避坑第 2 条。</li>
+                    <li><strong>评分里可选，但不是零影响</strong>：在我们自己的 AI 网站急诊室里，它是 0 分的 L6 探针。Cloudflare 的{" "}
+                      <a href="https://isitagentready.com/llms-full.txt" {...OUT} className="text-blue-600 hover:underline">isitagentready.com</a>{" "}
+                      把它标为可选（opt-in），不发也能到 4 级：4 级只要 MCP Server Card、A2A Agent Card、Agent Skills、API Catalog 四选一。5 级「Agent-Native」则把「四项都有」列为条件之一。2026-12-05 实测：除了没有 Agent Card、计入等级的其余检查和我们结果相同的 developers.cloudflare.com 与 isitagentready.com 是 4/5，jasonzhu.ai 与 agentskillshub.top 是 5/5。
+                    </li>
+                    <li><strong>它本身不提升 AI 搜索排名</strong>：Google AI 概览 / AI Mode、ChatGPT Search、Perplexity 都没有说过用 Agent Card 挑选或排序引用来源，被引用的仍是已收录的网页（第一段 L0–L3 的事）。Agent Card 只帮「正在找工具来调用」的 Agent 找到你。</li>
+                    <li><strong>我们两站怎么用</strong>：jasonzhu.ai 的卡片列 4 个 skills，正好是 <code>POST /api/mcp</code> 的 4 个 MCP 工具；agentskillshub.top 列 3 个，对应 <code>POST /mcp</code> 的 3 个工具。两张卡片的 <code>url</code> 都指向自己的 MCP 端点，另列 <code>/.well-known/search</code> 作为第二个接口，免鉴权，不开流式。两站都没有 A2A 任务端点：对这两个地址发 A2A 的 <code>message/send</code>，返回的是「Method not found」。所以这张名片是路标：告诉认 A2A 的 Agent 我们能做什么、去哪里用 MCP 调用。</li>
+                    <li><strong>卡片要和端点对得上</strong>：skills 以 <code>tools/list</code> 的实际返回为准。2026-12-05 我们发现 jasonzhu.ai 的 MCP Server Card 多列了一个只在浏览器里运行的 WebMCP 工具，现在卡片和 <code>tools/list</code> 由同一份代码生成。</li>
+                  </ul>
+                </li>
                 <li><strong>x402 微支付协议（<code>HTTP 402 Payment Required</code>）</strong>：最值得押注的 Agent 商业结算协议。当高价值能力（例如深度供应链安全审计、实时全库检索）出现真实付费 Agent 调用需求时，按次 USDC/稳定币微支付无需订阅开户摩擦即可变现。</li>
                 <li><strong>Web Bot Auth（<code>RFC 9421</code> 加密签名）</strong>：用 HTTP 报文签名彻底替代易伪造的 <code>User-Agent</code>。在主流大模型厂商全面切签名之前，边缘侧的官方 IP CIDR 核验已经足够精准。</li>
                 <li><strong>我们的做法</strong>：已在{" "}
@@ -423,7 +443,23 @@ export default async function AgentProtocolStackPage({
               </>
             ) : (
               <>
-                <li><strong>A2A Agent Card (<code>/.well-known/agent-card.json</code>)</strong>: Built for async multi-agent enterprise workflows; read-only sites are better served by L5 Remote MCP today rather than shipping empty A2A manifests.</li>
+                <li>
+                  <strong>A2A Agent Card (<code>/.well-known/agent-card.json</code>) · updated {UPDATED}: both our sites now publish one</strong>
+                  <ul className="list-disc pl-5 mt-1.5 space-y-1">
+                    <li><strong>What it is</strong>:{" "}
+                      <a href="https://a2a-protocol.org/latest/specification/" {...OUT} className="text-blue-600 hover:underline">A2A (Agent2Agent)</a>{" "}
+                      is an open protocol started by Google and now hosted by the Linux Foundation. The Agent Card is a JSON &quot;business card&quot; at a fixed URL: the agent&apos;s name, who runs it, what it can do (skills), where and over which protocol to call it, and whether it needs auth. Other agents read it to decide whether and how to hand you a task.
+                    </li>
+                    <li><strong>When it&apos;s worth publishing</strong>: when you already run endpoints that agents can actually call (an A2A server, or a remote MCP / HTTP API like ours) and every skill on the card maps to something those endpoints really do. A content-only site with nothing to call can skip it; a card that points at a 404 or at tools that don&apos;t exist is anti-pattern #2 in section 4.</li>
+                    <li><strong>Optional for scoring, but not zero-impact</strong>: In our own AI Readiness Clinic it is a 0-point L6 probe. Cloudflare&apos;s{" "}
+                      <a href="https://isitagentready.com/llms-full.txt" {...OUT} className="text-blue-600 hover:underline">isitagentready.com</a>{" "}
+                      marks it opt-in, and you can reach Level 4 without it: Level 4 needs any one of MCP Server Card, A2A Agent Card, Agent Skills and API Catalog. Level 5 &quot;Agent-Native&quot;, however, lists &quot;all four&quot; as one of its conditions. In our 2026-12-05 scans, developers.cloudflare.com and isitagentready.com, which match our results on every level check except the missing agent card, scored 4/5; jasonzhu.ai and agentskillshub.top scored 5/5.
+                    </li>
+                    <li><strong>It does not improve AI search ranking by itself</strong>: Google AI Overviews / AI Mode, ChatGPT Search and Perplexity don&apos;t say they use agent cards to pick or rank sources; what they cite is still indexed web pages (Tier 1, L0–L3). An agent card only helps agents that are looking for something to call.</li>
+                    <li><strong>How our two sites use it</strong>: jasonzhu.ai&apos;s card lists 4 skills, one per MCP tool at <code>POST /api/mcp</code>; agentskillshub.top&apos;s lists 3, one per tool at <code>POST /mcp</code>. Both cards point their <code>url</code> at that MCP endpoint, list <code>/.well-known/search</code> as a second interface, and need no auth (streaming off). Neither site runs an A2A task endpoint: an A2A <code>message/send</code> to either address returns &quot;Method not found&quot;. So the card is a signpost: it tells A2A-aware agents what we do and where to call it over MCP.</li>
+                    <li><strong>Keep the card in sync with the endpoint</strong>: skills should match what <code>tools/list</code> actually returns. On 2026-12-05 we found jasonzhu.ai&apos;s MCP Server Card listing a browser-only WebMCP tool; the card is now generated from the same code as <code>tools/list</code>.</li>
+                  </ul>
+                </li>
                 <li><strong>x402 Micropayments (<code>HTTP 402</code>)</strong>: The highest-upside monetization protocol for agent-native APIs (e.g., pay-per-call deep security audits) once real paid-agent demand arrives.</li>
                 <li><strong>Web Bot Auth (<code>RFC 9421</code>)</strong>: Replaces spoofable User-Agent strings with cryptographic message signatures; official IP CIDR checks remain sufficient until major crawlers finish rollout.</li>
                 <li><strong>Our stance</strong>: All three are probed live at <strong>0 points</strong> inside our{" "}

@@ -62,8 +62,9 @@ async function loadPaymentGuardData(signal?: AbortSignal): Promise<GuardData> {
   return data;
 }
 
-// 浏览器端 WebMCP 工具（遵循 Chrome 149+ document.modelContext 规范，无远程 MCP 服务端）。
-// 改名字或功能时同步更新 public/.well-known/mcp/server-card.json。
+// 浏览器端 WebMCP 工具（遵循 Chrome 149+ document.modelContext 规范，只在页面里运行）。
+// 这些不是远程 MCP 服务（/api/mcp）的工具，不要写进 /.well-known/mcp/server-card.json：卡片由 src/lib/mcp-tools.ts 生成，
+// 只列 tools/list 真正返回的工具（2026-12-05 起；以前把 classify_geo_keyword 写进卡片，和服务端对不上）。
 const BASE_TOOLS: ModelContextTool[] = [
   {
     name: "search_jasonzhu_articles",

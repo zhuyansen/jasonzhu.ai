@@ -134,6 +134,11 @@ const nextConfig: NextConfig = {
           destination: "/api/well-known-api-catalog",
         },
         {
+          // MCP 服务卡片：和 /api/mcp 的 tools/list 用同一份工具定义（src/lib/mcp-tools.ts），不再手写
+          source: "/.well-known/mcp/server-card.json",
+          destination: "/api/well-known-mcp-server-card",
+        },
+        {
           source: "/:lang(zh|en)/blog/:slug.md",
           destination: "/api/md/:lang/blog/:slug",
         },
