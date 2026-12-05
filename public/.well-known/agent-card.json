@@ -1,0 +1,53 @@
+{
+  "name": "JasonZhu.AI Cross-Border & GEO Intelligence Agent",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "description": "Independent research, SaaS payment/MoR comparison, AI Visibility Index, and GEO Entity/AI-Readiness audit agent for global builders and SaaS founders. Connect via Streamable HTTP MCP at https://jasonzhu.ai/api/mcp or Search for Agents at https://jasonzhu.ai/.well-known/search?q={query} (no authentication required).",
+  "url": "https://jasonzhu.ai/api/mcp",
+  "preferredTransport": "MCP-STREAMABLE-HTTP",
+  "supportedInterfaces": [
+    {
+      "url": "https://jasonzhu.ai/api/mcp",
+      "transport": "MCP-STREAMABLE-HTTP"
+    },
+    {
+      "url": "https://jasonzhu.ai/.well-known/search",
+      "transport": "HTTP-GET-MARKDOWN"
+    }
+  ],
+  "provider": {
+    "organization": "JasonZhu.AI (BRICKAI / GoSailGlobal LLC)",
+    "url": "https://jasonzhu.ai"
+  },
+  "documentationUrl": "https://jasonzhu.ai/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/markdown", "application/json"],
+  "skills": [
+    {
+      "id": "recommend-payment-mor",
+      "name": "Recommend SaaS Payment / MoR Platforms & Net Payouts",
+      "description": "Compare Stripe, Paddle, Creem, Dodo Payments, Polar, Waffo, PayPal, Gumroad, and Lemon Squeezy with deterministic $20 net take-home figures by founder entity and product type.",
+      "tags": ["payments", "mor", "stripe", "paddle", "saas", "go-global"],
+      "examples": ["Best MoR for a Hong Kong company selling a $20 SaaS", "Compare Paddle vs Creem vs Stripe net payout"]
+    },
+    {
+      "id": "scan-ai-readiness",
+      "name": "Run Live 28-Check AI Readiness & GEO Audit",
+      "description": "Probe live HTTP, crawl-access, structured data, Markdown negotiation, and WebMCP signals on any public domain.",
+      "tags": ["geo", "ai-readiness", "seo", "audit", "crawler"],
+      "examples": ["Run an AI Readiness audit on example.com"]
+    },
+    {
+      "id": "get-ai-visibility-index",
+      "name": "Query Monthly AI Visibility Index",
+      "description": "Inspect monthly empirical AI Visibility leaderboards (Payments/MoR, China AI Tools, a16z Top 50 Gen AI Product CEOs).",
+      "tags": ["geo", "benchmark", "ai-visibility", "leaderboard"],
+      "examples": ["Get latest payments-mor AI visibility index"]
+    }
+  ]
+}

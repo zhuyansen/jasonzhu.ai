@@ -457,6 +457,10 @@ export async function GET() {
       transport: "streamable-http",
       endpoint: `${SITE_URL}/api/mcp`,
       serverCard: `${SITE_URL}/.well-known/mcp/server-card.json`,
+      install: {
+        claude_code: `claude mcp add --transport http jasonzhu-ai ${SITE_URL}/api/mcp`,
+        url: `${SITE_URL}/api/mcp`,
+      },
       usage: "Send MCP JSON-RPC 2.0 POST requests (initialize, tools/list, tools/call) to this endpoint.",
       tools: TOOLS.map((t) => ({ name: t.name, title: t.title })),
     },
