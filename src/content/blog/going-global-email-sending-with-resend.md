@@ -4,6 +4,7 @@ date: "2026-03-12"
 category: "出海"
 tags: ["出海", "邮件", "Resend", "SMTP", "Supabase", "基础设施"]
 excerpt: "做出海产品，邮件是基础设施。平台自带SMTP送达率差，推荐使用Resend提升邮件送达率。"
+coverImage: "/blog/going-global-email-sending-with-resend/cover.png"
 ---
 
 做出海产品，邮件几乎是基础设施。用户注册验证、付款成功收据、密码重置、后面的 Newsletter，都离不开邮件。

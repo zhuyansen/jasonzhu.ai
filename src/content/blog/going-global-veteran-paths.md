@@ -4,6 +4,7 @@ date: "2025-08-01"
 category: "出海"
 tags: ["出海路径", "SEO", "独立开发", "流量", "Indie Hacker"]
 excerpt: "总结出海前辈们的不同打法路径，帮你找到最适合自己的出海方式。"
+coverImage: "/blog/going-global-veteran-paths/cover.png"
 ---
 
 出海前辈之路，你适合哪种？

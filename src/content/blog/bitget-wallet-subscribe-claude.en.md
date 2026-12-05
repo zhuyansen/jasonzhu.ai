@@ -1,6 +1,7 @@
 ---
 title: "How to Subscribe to Claude at Half Price with Bitget Wallet"
 excerpt: "A step-by-step guide to subscribing to Claude at half price using Bitget Wallet — just align three things: IP, address, and card."
+coverImage: "/blog/bitget-wallet-subscribe-claude/cover-en.png"
 ---
 
 How to Subscribe to Claude at Half Price with Bitget Wallet

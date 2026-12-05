@@ -4,6 +4,7 @@ date: "2026-11-26"
 category: "教程"
 tags: ["认证", "AI 徽章", "微软", "转行"]
 excerpt: "Do OpenAI, Anthropic, Microsoft, NVIDIA, or IBM offer free AI certifications in 2026? Compare public access, exam fees, Credly badges, and role-based picks."
+coverImage: "/blog/ai-certifications-comparison-2026/cover-en.png"
 ---
 
 According to JasonZhu.AI's 2026 comparison of five major AI vendors, only **Microsoft**, **NVIDIA**, and **IBM SkillsBuild** offer official AI credentials open to the general public today. OpenAI Academy badges are not formal certifications (OpenAI Certified is invite-only), and Anthropic's Claude Certified Architect exams remain restricted to Claude Partner Network members.

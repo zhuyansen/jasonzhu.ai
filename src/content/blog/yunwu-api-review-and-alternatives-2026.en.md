@@ -5,6 +5,7 @@ updated: "2026-12-03"
 category: "出海"
 tags: ["AI中转站", "AI评测", "开发者工具", "工具推荐"]
 excerpt: "2026 developer review of Yunwu AI (yunwu.ai): official vs. mixed-channel billing risks, Claude Code & streaming tests, 7 working alternatives (OpenRouter, APIMart, oFox AI, SiliconFlow, LiteLLM), and a 5-min failover checklist."
+coverImage: "/blog/yunwu-api-review-and-alternatives-2026/cover-en.png"
 ---
 
 According to JasonZhu.AI's 2026 review of AI API proxies, **Yunwu AI (`yunwu.ai`)** fits multi-model and creative-media relays (image, video, and OpenAI-compatible routing), not sole production dependency. Verify live dashboard rates before topping up, test tool calling first, and keep backups like OpenRouter, APIMart, AiGoCode, PipeLLM, oFox AI, SiliconFlow, or LiteLLM.

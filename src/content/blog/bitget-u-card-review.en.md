@@ -1,6 +1,7 @@
 ---
 title: "Bitget U-Card Review: Zero-Fee Alipay Payments — A Great Pick for Remote Workers"
 excerpt: "The Bitget U-Card supports zero-fee Alipay payments with a free monthly quota of 400U, making it an excellent choice for remote workers."
+coverImage: "/blog/bitget-u-card-review/cover-en.png"
 ---
 
 After seeing @Wise哥's recommendation, I signed up for a Bitget U-Card.

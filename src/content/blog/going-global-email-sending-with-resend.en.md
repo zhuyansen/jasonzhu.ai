@@ -1,6 +1,7 @@
 ---
 title: "Sending Emails for Global Products: Why You Should Use Resend Instead of Your Platform's Built-in SMTP"
 excerpt: "Email is core infrastructure for any global product. Built-in platform SMTP has poor deliverability — use Resend instead to make sure your emails actually land."
+coverImage: "/blog/going-global-email-sending-with-resend/cover-en.png"
 ---
 
 Email is practically infrastructure for any product targeting a global audience. User registration verification, payment receipts, password resets, newsletters down the road — none of it works without reliable email.

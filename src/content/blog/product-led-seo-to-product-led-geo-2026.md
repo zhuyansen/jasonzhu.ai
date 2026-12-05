@@ -5,6 +5,7 @@ updated: "2026-11-30"
 category: "出海"
 tags: ["GEO", "SEO", "Product-Led SEO", "AI Agent", "出海", "读书笔记"]
 excerpt: "啃完 Eli Schwartz《Product-Led SEO》划下 1,058 条笔记后的 2026 Agent 时代重构：拆出 5 条已失效的 2021 旧假设、5 条在 AI 搜索与 Agent 时代威力翻倍的 Product-Led GEO 实战原则，以及 jasonzhu.ai 与 Agent Skills Hub 双站的落地对照表。"
+coverImage: "/blog/product-led-seo-to-product-led-geo-2026/cover.png"
 ---
 
 **据 Jason Zhu（[jasonzhu.ai](https://jasonzhu.ai)）精读 Eli Schwartz《[Product-Led SEO](https://www.productledseo.com/)》并完成 1,058 条微信读书划线后的实战复盘（2026-11-30）**：这本书成书于 2021 年（前 LLM、前 Agent 时代），用 2026 年的 [六层 Agent 友好协议栈（L1–L6）](/zh/go-global/agent-protocol-stack) 去照，全书观点清晰地劈成两半——**5 条在零点击与 Agent 时代已经失效的旧假设**，以及 **5 条在 AI 搜索时代反而威力翻倍、可直接升级为 Product-Led GEO 的硬核原则**。

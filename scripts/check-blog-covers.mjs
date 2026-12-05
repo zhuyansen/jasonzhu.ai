@@ -74,9 +74,12 @@ function extractCoverImage(mdPath) {
   return line ? line[1].trim() : null;
 }
 
-function checkFile(mdPath) {
+function checkFile(mdPath, { requireCover = true } = {}) {
   const cover = extractCoverImage(mdPath);
-  if (!cover) return { ok: false, file: mdPath, reason: "missing coverImage in frontmatter" };
+  if (!cover) {
+    if (!requireCover) return { ok: true, warn: true, file: mdPath, reason: "legacy post modified without coverImage" };
+    return { ok: false, file: mdPath, reason: "missing coverImage in frontmatter" };
+  }
   if (/^https?:\/\//i.test(cover)) return { ok: true, file: mdPath, cover, note: "external URL" };
   const abs = path.join("public", cover.replace(/^\/+/, ""));
   if (!fs.existsSync(abs)) return { ok: false, file: mdPath, reason: `cover file not found: ${abs}` };
@@ -88,6 +91,14 @@ function checkFile(mdPath) {
   return { ok: true, file: mdPath, cover, width: dim.width, height: dim.height };
 }
 
+function gitDiffMd(filter, ref) {
+  const out = execSync(`git diff --name-only --diff-filter=${filter} ${ref} -- ${BLOG_DIR}`, { encoding: "utf8" });
+  return out
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter((s) => s.endsWith(".md") && fs.existsSync(s));
+}
+
 const args = process.argv.slice(2);
 if (args.includes("--report") || args.length === 0) {
   const all = fs
@@ -95,7 +106,7 @@ if (args.includes("--report") || args.length === 0) {
     .filter((f) => f.endsWith(".md"))
     .sort()
     .map((f) => path.join(BLOG_DIR, f));
-  const results = all.map(checkFile);
+  const results = all.map((f) => checkFile(f));
   const ok = results.filter((r) => r.ok);
   const bad = results.filter((r) => !r.ok);
   const pct = ((ok.length / all.length) * 100).toFixed(1);
@@ -103,15 +114,46 @@ if (args.includes("--report") || args.length === 0) {
   process.exit(0);
 }
 
+const ciDiffIdx = args.indexOf("--ci-diff");
+if (ciDiffIdx !== -1) {
+  const ref = args[ciDiffIdx + 1] || "origin/main...HEAD";
+  const added = gitDiffMd("A", ref);
+  const modified = gitDiffMd("M", ref);
+  const failures = [];
+  const warnings = [];
+
+  for (const f of added) {
+    const res = checkFile(f, { requireCover: true });
+    if (!res.ok) failures.push(res);
+  }
+  for (const f of modified) {
+    const res = checkFile(f, { requireCover: false });
+    if (!res.ok) failures.push(res);
+    else if (res.warn) warnings.push(res);
+  }
+
+  for (const w of warnings) {
+    console.warn(`⚠️  ${w.file}: ${w.reason} (non-blocking for legacy edits; add a 1536x1024 cover when refreshing)`);
+  }
+  if (failures.length > 0) {
+    console.error(`❌ Discover cover CI gate FAILED (${failures.length} error(s)):`);
+    for (const fail of failures) {
+      console.error(`   - ${fail.file}: ${fail.reason}`);
+    }
+    console.error(`   Tip: generate a 1536x1024 cover with scripts/render-blog-cover.py and set coverImage in frontmatter.`);
+    process.exit(1);
+  }
+  console.log(
+    `✅ Discover cover CI gate PASS: ${added.length} added (strict), ${modified.length} modified verified (>=${MIN_WIDTH}px).`
+  );
+  process.exit(0);
+}
+
 let targets = [];
 const diffIdx = args.indexOf("--diff");
 if (diffIdx !== -1) {
   const ref = args[diffIdx + 1] || "origin/main";
-  const out = execSync(`git diff --name-only --diff-filter=AM ${ref} -- ${BLOG_DIR}`, { encoding: "utf8" });
-  targets = out
-    .split(/\r?\n/)
-    .map((s) => s.trim())
-    .filter((s) => s.endsWith(".md"));
+  targets = gitDiffMd("AM", ref);
 } else {
   targets = args.filter((s) => s.endsWith(".md"));
 }

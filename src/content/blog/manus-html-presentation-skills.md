@@ -4,6 +4,7 @@ date: "2026-03-21"
 category: "教程"
 tags: ["Manus", "Skills", "演讲稿", "HTML", "Zara Zhang"]
 excerpt: "用Zara Zhang的html来制作演讲稿的skills，已部署到manus，网页可访问学习。"
+coverImage: "/blog/manus-html-presentation-skills/cover.png"
 ---
 
 今天下午的skills分享。

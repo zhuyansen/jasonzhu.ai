@@ -6,6 +6,7 @@ excerpt: >-
   A complete retrospective on how Xiaoerduo Sir built a global web product
   earning $40,000/month — covering demand discovery, traffic growth, SEO, and
   paid ads to dissect the making of a globally automated SaaS money machine.
+coverImage: "/blog/xiaoerduo-web-saas-40k-journey/cover-en.png"
 ---
 
 # Xiaoerduo Sir's Global Web Journey: From Zero to a $40K/Month Worldwide Vending Machine

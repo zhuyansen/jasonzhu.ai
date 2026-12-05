@@ -4,6 +4,7 @@ date: "2026-03-20"
 category: "出海"
 tags: ["出海业务", "SaaS", "跨境电商", "独立开发", "SEO"]
 excerpt: "出海业务主要分为SaaS出海和跨境电商，了解各自的成本结构和盈利途径。"
+coverImage: "/blog/going-global-business-types/cover.png"
 ---
 
 出海业务主要分为 SaaS 出海（网站或 APP 出海）和跨境电商：

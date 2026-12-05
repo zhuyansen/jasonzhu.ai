@@ -4,6 +4,7 @@ date: "2026-11-26"
 category: "出海"
 tags: ["AI中转站", "AI评测", "开发者工具", "工具推荐"]
 excerpt: "2026 年云雾 AI（yunwu.ai）API 中转站实测解析：覆盖多模型聚合优势、官转与逆向稳定性取舍，对比 OpenRouter、硅基流动、oFox AI、APIMart、AiGoCode、PipeLLM 与 LiteLLM，并附 5 分钟 OpenAI SDK 迁移清单。"
+coverImage: "/blog/yunwu-api-review-and-alternatives-2026/cover.png"
 ---
 
 根据 JasonZhu.AI 2026 年对主流 AI API 中转站与网关的实测整理：**云雾 AI（`yunwu.ai`）更适合作为多模型聚合与生图/生视频创意类 API 中转站，而不适合作为生产业务的单一依赖**。充值前务必在官方后台核对实时费率与渠道状态，先跑通工具调用实测，并搭配 OpenRouter、APIMart、AiGoCode、PipeLLM、oFox AI、硅基流动或自建 LiteLLM 作为备份。

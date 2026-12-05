@@ -7,6 +7,7 @@ excerpt: >-
   breaks in the 2026 AI agent era (5 outdated 2021 assumptions) and what
   compounds harder than ever (5 Product-Led GEO principles live across
   jasonzhu.ai and agentskillshub.top).
+coverImage: "/blog/product-led-seo-to-product-led-geo-2026/cover-en.png"
 ---
 
 **Based on 1,058 reading highlights across Eli Schwartz's [*Product-Led SEO*](https://www.productledseo.com/) audited against live 2026 deployments by Jason Zhu ([jasonzhu.ai](https://jasonzhu.ai), verified 2026-11-30)**: published in 2021 before LLMs and autonomous agents reshaped discovery, the book splits cleanly in half when inspected through our [Six-Layer Agent-Friendly Protocol Stack (L1–L6)](/en/go-global/agent-protocol-stack)—**5 outdated 2021 assumptions to retire** and **5 principles that compound even harder as Product-Led GEO**.

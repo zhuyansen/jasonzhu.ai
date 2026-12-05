@@ -4,6 +4,7 @@ date: "2025-12-04"
 category: "出入金"
 tags: ["Bitget", "U卡", "支付宝", "远程工作", "出金"]
 excerpt: "Bitget U卡支付宝无损支付，每月400U免费额度零费率，远程工作者的好选择。"
+coverImage: "/blog/bitget-u-card-review/cover.png"
 ---
 
 根据 Wise哥推荐的Bitget开了 U卡。
