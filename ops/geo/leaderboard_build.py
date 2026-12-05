@@ -12,6 +12,8 @@
   3. 隐私合规：仅把聚合统计写入公开仓库 `src/generated/ai-visibility-leaderboard.json` 与 `public/data/ai-visibility/*.csv`，
      原始 AI 回答文本与付费接口原始日志绝不进入公开仓库（仅可写本地 `--raw-out /Users/zhuyansen/出海/specs/...`）。
   4. 零伪造红线：未喂入真实采样文件时，自动导出 `status: "awaiting_first_run"` 骨架（不含任何假数字），页面透明展示题库与方法论原型。
+  5. 采样失败不覆盖线上（2026-12-05 起）：有效回答为 0、或不到预期的一半，run-aisa / run-live / aggregate 都不写 JSON 和 CSV、以 2 退出，
+     线上保留上一期已发布的数据；init-skeleton 也不会把已发布的榜改成空骨架。
 
 用法：
   python3 ops/geo/leaderboard_build.py --selftest
@@ -310,9 +312,9 @@ def write_board_csv(board: dict[str, Any], out_dir: Path = OUT_CSV_DIR) -> Path:
     return p
 
 
-def load_all_configs(cfg_dir: Path = CONFIG_DIR) -> dict[str, dict[str, Any]]:
+def load_all_configs(cfg_dir: Path | None = None) -> dict[str, dict[str, Any]]:
     out = {}
-    for p in sorted(cfg_dir.glob("*.json")):
+    for p in sorted((cfg_dir or CONFIG_DIR).glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         out[d["id"]] = d
     return out
@@ -338,6 +340,49 @@ def load_existing_boards(out_json: Path = OUT_JSON) -> dict[str, dict[str, Any]]
         return {b["id"]: b for b in data.get("boards") or []}
     except Exception:
         return {}
+
+
+# 有效回答不到预期的一半，就当这次采样失败
+MIN_COVERAGE = 0.5
+
+
+def refuse_reason(board: dict[str, Any], expected_answers: int = 0) -> str | None:
+    """这一期的采样够不够格写进公开榜单。够格返回 None，不够返回原因。
+
+    2026-12-03 的月度任务里 AIsa 那边 360 次请求全部报错、0 条有效回答，脚本照样把结果写成
+    `awaiting_first_run` 的空壳并提交，线上 11 月已发布的两张榜被清成 0.0%（/geo 首屏直接显示「#1 Canva · 0.0%」）。
+    上游出错必须停住，不能把 0 条当成一期新数据。"""
+    n = int(board["methodology"]["total_answers"])
+    if n == 0:
+        return "一条有效回答都没有"
+    if expected_answers and n < expected_answers * MIN_COVERAGE:
+        return f"有效回答只有 {n} 条，不到预期 {expected_answers} 条的一半"
+    return None
+
+
+def publish_board(
+    configs: dict[str, dict[str, Any]],
+    board: dict[str, Any],
+    expected_answers: int = 0,
+    out_json: Path | None = None,
+    out_csv_dir: Path | None = None,
+) -> Path | None:
+    """把一张榜写进公开 JSON 和 CSV；采样不够格时什么都不写，返回 None（调用方以非 0 退出）。"""
+    out_json = out_json or OUT_JSON
+    out_csv_dir = out_csv_dir or OUT_CSV_DIR
+    why = refuse_reason(board, expected_answers)
+    if why:
+        prev = load_existing_boards(out_json).get(board["id"]) or {}
+        kept = f"线上保留 {prev.get('period')} 那一期" if prev.get("status") == "published" else "线上原样不动"
+        print(f"[拒绝发布] {board['id']} {board['period']}：{why}。不写 JSON、不写 CSV，{kept}。", flush=True)
+        return None
+    boards = load_existing_boards(out_json)
+    for cid, c in configs.items():
+        if cid not in boards:
+            boards[cid] = aggregate_board(c, [], period=board["period"])
+    boards[board["id"]] = board
+    save_generated(boards, out_json)
+    return write_board_csv(board, out_csv_dir)
 
 
 def load_env_key(name: str) -> str:
@@ -473,14 +518,11 @@ def cmd_run_live(args: argparse.Namespace) -> int:
         print(f"已将原始采样写入本地（不进公开库）：{rp}", flush=True)
 
     normalized = normalize_answers(raw_answers, source_label="live")
-    boards = load_existing_boards()
-    board = aggregate_board(cfg, normalized, period=args.period, prev_board=boards.get(args.board))
-    for cid, c in configs.items():
-        if cid not in boards:
-            boards[cid] = aggregate_board(c, [], period=args.period)
-    boards[args.board] = board
-    save_generated(boards)
-    csv_p = write_board_csv(board)
+    board = aggregate_board(cfg, normalized, period=args.period, prev_board=load_existing_boards(OUT_JSON).get(args.board))
+    csv_p = publish_board(configs, board, expected_answers=len(jobs))
+    if csv_p is None:
+        print(f"[{args.board}] 采样失败 {errors} 次，花费=${total_cost:.4f}", flush=True)
+        return 2
     print(f"完成实时采样聚合：{args.board}，样本={board['methodology']['total_answers']}，花费=${total_cost:.4f}，CSV={csv_p}", flush=True)
     return 0
 
@@ -539,19 +581,36 @@ def cmd_run_aisa(args: argparse.Namespace) -> int:
         print(f"已将原始采样写入临时文件（加密存档，绝不进公开库）：{rp}", flush=True)
 
     normalized = normalize_answers(answers, source_label="aisa")
-    boards = load_existing_boards()
-    board = aggregate_board(cfg, normalized, period=args.period, prev_board=boards.get(args.board))
-    for cid, c in configs.items():
-        if cid not in boards:
-            boards[cid] = aggregate_board(c, [], period=args.period)
-    boards[args.board] = board
-    save_generated(boards)
-    csv_p = write_board_csv(board)
+    board = aggregate_board(cfg, normalized, period=args.period, prev_board=load_existing_boards(OUT_JSON).get(args.board))
+    csv_p = publish_board(configs, board, expected_answers=len(qs) * len(engines) * args.rounds)
+    if csv_p is None:
+        # 报错原因只打前 3 条的类型和开头，够判断是余额、鉴权还是超时；不打回答原文
+        for e in errors[:3]:
+            print(f"[{args.board}] 报错样例：{json.dumps(e, ensure_ascii=False)[:300]}", flush=True)
+        print(f"[{args.board}] 报错={len(errors)} | 没问的={len(left_out)} | 花费=${spent_usd:.4f}", flush=True)
+        return 2
     print(
         f"完成 4 引擎采样聚合：{args.board} | 引擎={','.join(board['methodology']['engines'])} "
         f"| 样本={board['methodology']['total_answers']} | 报错={len(errors)} | 花费=${spent_usd:.4f} | CSV={csv_p}",
         flush=True,
     )
+    return 0
+
+
+def cmd_init_skeleton(configs: dict[str, dict[str, Any]], period: str) -> int:
+    """给还没有数据的榜写零假数据骨架；已经发布过的榜原样保留。"""
+    boards = load_existing_boards(OUT_JSON)
+    made = []
+    for cid, cfg in configs.items():
+        if (boards.get(cid) or {}).get("status") == "published":
+            print(f"{cid} 已有发布的数据（{boards[cid].get('period')}），不改成空骨架")
+            continue
+        b = aggregate_board(cfg, [], period=period)
+        boards[cid] = b
+        write_board_csv(b, OUT_CSV_DIR)
+        made.append(cid)
+    save_generated(boards, OUT_JSON)
+    print(f"已初始化 {len(made)} 个榜单零假数据骨架：{OUT_JSON}")
     return 0
 
 
@@ -596,6 +655,72 @@ def selftest() -> int:
     assert dec_by_id["paddle"]["mom_delta"] == 0.0
     assert len(board_dec["history"]) == 2
 
+    # 空采样、采样不到一半都不许发布；已发布的那一期原样留在文件里（2026-12-03 事故）
+    import tempfile
+
+    assert refuse_reason(board) is None
+    empty = aggregate_board(cfg, [], period="2026-12", prev_board=board)
+    assert empty["status"] == "awaiting_first_run" and refuse_reason(empty) == "一条有效回答都没有"
+    assert refuse_reason(board_dec, expected_answers=12) is not None  # 1 条 / 预期 12 条
+    assert refuse_reason(board, expected_answers=4) is None           # 2 条 / 预期 4 条，刚好一半
+    with tempfile.TemporaryDirectory() as td:
+        tj, tc = Path(td) / "lb.json", Path(td) / "csv"
+        assert publish_board({cfg["id"]: cfg}, board, out_json=tj, out_csv_dir=tc) is not None
+        before = tj.read_text(encoding="utf-8")
+        assert publish_board({cfg["id"]: cfg}, empty, out_json=tj, out_csv_dir=tc) is None
+        assert tj.read_text(encoding="utf-8") == before, "空采样改动了已发布的榜单文件"
+        kept = load_existing_boards(tj)[cfg["id"]]
+        assert kept["status"] == "published" and kept["period"] == "2026-11"
+        assert "2026-11,published" in (tc / "test-board.csv").read_text(encoding="utf-8")
+
+    # 重演 12-03：run-aisa 的请求全部报错（0 条回答）→ 以 2 退出，已发布的 JSON / CSV 一个字节都不变；
+    # 换成采样正常 → 写出新一期；init-skeleton 不把已发布的榜改成空骨架
+    import sys
+    import types
+
+    global OUT_JSON, OUT_CSV_DIR, CONFIG_DIR
+    saved = (OUT_JSON, OUT_CSV_DIR, CONFIG_DIR, sys.modules.get("backlink_guard"))
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            OUT_JSON, OUT_CSV_DIR, CONFIG_DIR = Path(td) / "lb.json", Path(td) / "csv", Path(td) / "cfg"
+            CONFIG_DIR.mkdir()
+            (CONFIG_DIR / "test-board.json").write_text(json.dumps(cfg), encoding="utf-8")
+            assert publish_board({cfg["id"]: cfg}, board) is not None
+            json_before = OUT_JSON.read_text(encoding="utf-8")
+            csv_before = (OUT_CSV_DIR / "test-board.csv").read_text(encoding="utf-8")
+            ns = argparse.Namespace(board="test-board", period="2026-12", rounds=3, engines="chatgpt,perplexity", max_usd=1.0, raw_out="")
+
+            def fake_guard(answers: list[dict[str, Any]], errors: list[str]) -> types.ModuleType:
+                pkg, mod = types.ModuleType("backlink_guard"), types.ModuleType("backlink_guard.asked")
+                mod.ENGINES = {"chatgpt": {}, "perplexity": {}}
+                mod.asked = lambda *a, **k: {"cost": 0, "answers": answers, "errors": errors, "left_out": []}
+                pkg.asked = mod
+                return pkg
+
+            # backlink-guard 的 errors 是一行一条的字符串：引擎 “问题”: 报错
+            sys.modules["backlink_guard"] = fake_guard([], ["chatgpt “Best MoR?”: 402 insufficient balance"] * 6)
+            assert cmd_run_aisa(ns) == 2
+            assert OUT_JSON.read_text(encoding="utf-8") == json_before, "全部报错的运行改动了已发布的 JSON"
+            assert (OUT_CSV_DIR / "test-board.csv").read_text(encoding="utf-8") == csv_before, "全部报错的运行改动了已发布的 CSV"
+
+            ok = [{"question": "Best MoR?", "engine": e, "sample": i, "text": "Paddle and Creem.", "cited": []}
+                  for e in ("chatgpt", "perplexity") for i in (1, 2, 3)]
+            sys.modules["backlink_guard"] = fake_guard(ok, [])
+            assert cmd_run_aisa(ns) == 0
+            dec = load_existing_boards(OUT_JSON)["test-board"]
+            assert dec["status"] == "published" and dec["period"] == "2026-12" and dec["prev_period"] == "2026-11"
+            assert dec["methodology"]["total_answers"] == 6 and [h["period"] for h in dec["history"]] == ["2026-11", "2026-12"]
+
+            json_before = OUT_JSON.read_text(encoding="utf-8")
+            assert cmd_init_skeleton({cfg["id"]: cfg}, "2027-01") == 0
+            assert load_existing_boards(OUT_JSON)["test-board"]["period"] == "2026-12", "init-skeleton 把已发布的榜清空了"
+        finally:
+            OUT_JSON, OUT_CSV_DIR, CONFIG_DIR = saved[:3]
+            if saved[3] is None:
+                sys.modules.pop("backlink_guard", None)
+            else:
+                sys.modules["backlink_guard"] = saved[3]
+
     # Verify real configs load cleanly
     real_cfgs = load_all_configs()
     assert "payments-mor" in real_cfgs and "china-ai-global" in real_cfgs
@@ -637,15 +762,7 @@ def main() -> int:
     if args.selftest:
         return selftest()
     if args.cmd == "init-skeleton":
-        configs = load_all_configs()
-        boards = {}
-        for cid, cfg in configs.items():
-            b = aggregate_board(cfg, [], period=args.period)
-            boards[cid] = b
-            write_board_csv(b)
-        save_generated(boards)
-        print(f"已初始化 {len(boards)} 个榜单零假数据骨架：{OUT_JSON}")
-        return 0
+        return cmd_init_skeleton(load_all_configs(), args.period)
     if args.cmd == "aggregate":
         configs = load_all_configs()
         if args.board not in configs:
@@ -654,14 +771,10 @@ def main() -> int:
         for idx, inp in enumerate(args.inputs, start=1):
             raw = json.loads(Path(inp).read_text(encoding="utf-8"))
             all_recs.extend(normalize_answers(raw, source_label=f"f{idx}"))
-        boards = load_existing_boards()
-        board = aggregate_board(configs[args.board], all_recs, period=args.period, prev_board=boards.get(args.board))
-        for cid, c in configs.items():
-            if cid not in boards:
-                boards[cid] = aggregate_board(c, [], period=args.period)
-        boards[args.board] = board
-        save_generated(boards)
-        csv_p = write_board_csv(board)
+        board = aggregate_board(configs[args.board], all_recs, period=args.period, prev_board=load_existing_boards(OUT_JSON).get(args.board))
+        csv_p = publish_board(configs, board)
+        if csv_p is None:
+            return 2
         print(f"聚合完成：{args.board}（{board['status']}，样本={board['methodology']['total_answers']}），输出 {OUT_JSON} 与 {csv_p}")
         return 0
     if args.cmd == "run-live":

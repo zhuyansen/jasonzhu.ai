@@ -74,13 +74,17 @@ jobs:
           ENGINES="${IN_ENGINES:-chatgpt,gemini_app,ai_mode,perplexity}"
           echo "period=$PERIOD" >> "$GITHUB_OUTPUT"
 
+          # 两张榜各跑各的：一张没采到数据（脚本以 2 退出、不写文件，线上保留上一期），不耽误另一张提交。
+          # 没采到的记进 failed，后面「采样失败告警」那一步发邮件并让这次运行变红。
+          # 2026-12-03 那次 360 次请求全报错，脚本照样写了一份全 0 的空榜并提交，线上两张榜被清空。
+          FAILED=""
           python -u ops/geo/leaderboard_build.py run-aisa \
             --board payments-mor \
             --period "$PERIOD" \
             --rounds "$ROUNDS" \
             --engines "$ENGINES" \
             --max-usd "${IN_PAY_USD:-1.20}" \
-            --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-payments-mor.json"
+            --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-payments-mor.json" || FAILED="$FAILED payments-mor"
 
           python -u ops/geo/leaderboard_build.py run-aisa \
             --board china-ai-global \
@@ -88,7 +92,9 @@ jobs:
             --rounds "$ROUNDS" \
             --engines "$ENGINES" \
             --max-usd "${IN_AI_USD:-2.00}" \
-            --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-china-ai-global.json"
+            --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-china-ai-global.json" || FAILED="$FAILED china-ai-global"
+
+          echo "failed=${FAILED# }" >> "$GITHUB_OUTPUT"
 
       - name: 加密存档原始回答（不进公开仓库）
         if: (inputs.publish || '1') != '0'
@@ -139,13 +145,21 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           PERIOD: ${{ steps.run.outputs.period }}
+          FAILED: ${{ steps.run.outputs.failed }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, sys, urllib.request
           from pathlib import Path
           data = json.loads(Path("src/generated/ai-visibility-leaderboard.json").read_text(encoding="utf-8"))
+          # 只报这一期真的更新了的榜；没采到数据的榜线上还是上一期，由「采样失败告警」那一步单独发
+          updated = [b for b in data.get("boards") or [] if b.get("period") == os.environ["PERIOD"] and b.get("status") == "published"]
+          if not updated:
+              print("这一期没有榜单更新，不发「已更新」邮件")
+              sys.exit(0)
           lines = [f"<h2>AI 推荐月榜已自动更新（{os.environ['PERIOD']}）</h2>"]
-          for b in data.get("boards") or []:
+          if os.environ.get("FAILED"):
+              lines.append(f"<p>⚠️ 没更新的榜：{os.environ['FAILED']}（采样失败，线上保留上一期）</p>")
+          for b in updated:
               m = b["methodology"]
               top3 = ", ".join(f"#{r['rank']} {r['name']} ({r['mention_rate_pct']}%)" for r in (b["rankings"] or [])[:3])
               lines.append(
@@ -169,8 +183,44 @@ jobs:
           print(urllib.request.urlopen(req, timeout=30).read().decode())
           PY
 
+      - name: 采样失败告警
+        if: always() && steps.run.outputs.failed != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          PERIOD: ${{ steps.run.outputs.period }}
+          FAILED: ${{ steps.run.outputs.failed }}
+          PUBLISH: ${{ inputs.publish || '1' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo "::error::这些榜没采到足够的回答，没有发布：${FAILED}（线上保留上一期）"
+          if [ "$PUBLISH" != "0" ] && [ -n "$RESEND_API_KEY" ] && [ -n "$ALERT_EMAIL" ]; then
+            python3 - <<'PY' || echo "告警邮件没发出去"
+          import json, os, urllib.request
+          req = urllib.request.Request(
+              "https://api.resend.com/emails",
+              method="POST",
+              data=json.dumps({
+                  "from": "GEO 月度榜单 <news@jasonzhu.ai>",
+                  "to": [os.environ["ALERT_EMAIL"]],
+                  "subject": f"AI 推荐月榜 {os.environ['PERIOD']} 没采到数据：{os.environ['FAILED']}",
+                  "html": (
+                      f"<p>{os.environ['PERIOD']} 这一期，下面的榜没采到足够的有效回答，<b>没有发布</b>，线上保留上一期的数据：</p>"
+                      f"<p><b>{os.environ['FAILED']}</b></p>"
+                      "<p>常见原因：AIsa / DataForSEO 余额不足、key 失效、上游超时。日志里有前 3 条报错样例。修好后在 Actions 里手动 Run workflow 重跑。</p>"
+                      f"<p><a href='{os.environ['RUN_URL']}'>{os.environ['RUN_URL']}</a></p>"
+                  ),
+              }).encode("utf-8"),
+              headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Content-Type": "application/json", "User-Agent": "jasonzhu-ai-visibility"},
+          )
+          print(urllib.request.urlopen(req, timeout=30).read().decode())
+          PY
+          fi
+          exit 1
+
       - name: 失败告警
-        if: failure() && (inputs.publish || '1') != '0'
+        # 采样失败上面那一步已经发过邮件了，这里只管别的失败（提交、存档、脚本崩溃）
+        if: failure() && steps.run.outputs.failed == '' && (inputs.publish || '1') != '0'
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
