@@ -34,6 +34,7 @@ import json
 import math
 import os
 import re
+import sys
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -593,6 +594,11 @@ def cmd_run_aisa(args: argparse.Namespace) -> int:
         from backlink_guard import asked as bg
     except ImportError:
         raise SystemExit('缺少 backlink-guard：pip install "backlink-guard>=0.12,<0.13"')
+    # 配了 DATAFORSEO_B64 就直连 DataForSEO（同一套接口，不经 AIsa；AIsa 余额 11-30 前后见底），见 ops/geo/dfs_direct.py
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from dfs_direct import use_dataforseo_direct
+    if use_dataforseo_direct():
+        print("采样直连 DataForSEO（不经 AIsa）", flush=True)
 
     configs = load_all_configs()
     if args.board not in configs:

@@ -469,14 +469,19 @@ def main(argv: list[str] | None = None) -> int:
             plan = {e: int(raw.get("rounds") or 2) for e in eng} if isinstance(eng, list) else {k: int(v) for k, v in eng.items()}
     else:
         load_env_key_if_missing()
-        if not os.environ.get("AISA_API_KEY"):
-            raise SystemExit("AISA_API_KEY is not set.")
+        if not os.environ.get("AISA_API_KEY") and not os.environ.get("DATAFORSEO_B64"):
+            raise SystemExit("Neither DATAFORSEO_B64 nor AISA_API_KEY is set.")
 
         bg_path = Path("/Users/zhuyansen/content/backlink-guard")
         if bg_path.exists() and str(bg_path) not in sys.path:
             sys.path.insert(0, str(bg_path))
         from backlink_guard import asked as bg
         bg.WORKERS = max(1, args.workers)
+        # 配了 DATAFORSEO_B64 就直连 DataForSEO（同一套接口，不经 AIsa），见 ops/geo/dfs_direct.py
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from dfs_direct import use_dataforseo_direct
+        if use_dataforseo_direct():
+            print("Sampling DataForSEO directly (not through AIsa)", file=sys.stderr, flush=True)
 
         questions_text = [" ".join(q["question"].split()) for q in cfg["questions"]]
         spent_micro = 0
