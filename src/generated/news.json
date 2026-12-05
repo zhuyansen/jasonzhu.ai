@@ -1,5 +1,107 @@
 [
   {
+    "slug": "2026-12-06",
+    "date": "2026-12-06",
+    "title": "AI 快讯 · 12月6日",
+    "items": [
+      {
+        "title": "OpenAI 与 Anthropic 罕见联合呼吁加速后量子加密迁移",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "summary": "OpenAI 与 Anthropic 发布罕见联合声明，指出当前部分在线加密技术存在脆弱性，并共同支持加速采用未受影响的 NIST 后量子加密标准，提醒行业尽早升级安全基础设施。",
+        "titleEn": "OpenAI and Anthropic Issue Joint Warning on Cryptography Risks",
+        "summaryEn": "OpenAI and Anthropic released a rare joint statement highlighting weaknesses in certain online cryptographic schemes and urging faster adoption of NIST's unaffected post-quantum standards. The coordinated move signals growing urgency for AI platforms and developers to harden security infrastructure ahead of emerging decryption threats."
+      },
+      {
+        "title": "Anthropic 公开预训练曲线，跟进 OpenAI 透明化披露",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+        "summary": "Anthropic 继 OpenAI 和 MAI 之后，对外展示了其大模型的预训练损失曲线。头部实验室接连公开核心训练动态，有助于开发者与研究社区更直观地评估缩放规律与模型迭代效率。",
+        "titleEn": "Anthropic Shares Pretraining Curves Alongside OpenAI and MAI",
+        "summaryEn": "Anthropic has followed OpenAI and MAI in publicly sharing its model pretraining loss curves. Having top frontier labs reveal these core training dynamics gives researchers and AI engineers clearer benchmarks to evaluate scaling laws, training stability, and generational compute efficiency."
+      },
+      {
+        "title": "Cursor 工程师拆解 Grok Bot 1.0 知识库实战落地",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
+        "summary": "来自 SpaceXSI 与 Cursor 的工程师深度分享了早期 Grok Bot 1.0 在团队入职与内部知识库检索中的实战应用，展示了如何让 AI 机器人自主沉淀并串联工程上下文，大幅减少团队沟通摩擦。",
+        "titleEn": "Deep Dive on Grok Bot 1.0 for Team Knowledge Workflows",
+        "summaryEn": "Engineers from SpaceXSI and Cursor break down how an early Grok Bot 1.0 was wired into internal team knowledge bases to accelerate onboarding without constant manager pings. The case offers a practical blueprint for turning conversational bots into autonomous organizational context layers."
+      },
+      {
+        "title": "Sierra 用 Codex 将三月研发量缩至两天建内部 AI 平台",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+        "summary": "企业级 AI 客服公司 Sierra 借助 OpenAI Codex，仅用两天就完成了原需三个月的内部 AI 平台开发工作，用于自动检索答案、准备会议与交付代码，印证了编码智能体在内部工具研发中的提效上限。",
+        "titleEn": "Sierra Compresses Three Months of Engineering into Two Days with Codex",
+        "summaryEn": "Sierra used OpenAI Codex to build and scale an internal AI platform in two days instead of three months, enabling employees to retrieve answers, prep meetings, and ship code. The deployment highlights how coding agents are compressing enterprise internal tooling timelines."
+      },
+      {
+        "title": "AI 与生物科技融合爆发，年内融资达 150 亿美元创新高",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/health-wellness-biotech/startup-funding-2026-ai-isomorphic-data/",
+        "summary": "Crunchbase 数据显示，今年处于 AI 与生物科技交叉领域的初创公司融资额已达约 150 亿美元，较去年翻倍以上并创下四年及历史新高，显示垂直科学计算与药物研发正成为资本核心押注方向。",
+        "titleEn": "AI Biotech Startup Funding Doubles to Record $15B This Year",
+        "summaryEn": "Startups operating at the intersection of AI and biotech have raised roughly $15 billion this year, more than double last year's total and the highest level on record. The surge underscores sustained investor appetite for vertical AI applications in drug discovery and biological modeling."
+      },
+      {
+        "title": "Copanion 论文：为自主科研智能体建立可验证防幻觉框架",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.04936",
+        "summary": "针对自主科研智能体易陷入局部死胡同和产生幻觉的痛点，Copanion 提出三大可信原则，让长周期探索轨迹可审计、证据可追溯且支持人类中途干预，帮助开发者构建真正可靠的自动化研发 Agent。",
+        "titleEn": "Copanion Proposes Framework for Trustworthy Autonomous Research Agents",
+        "summaryEn": "Autonomous research agents often get stuck in local loops or hallucinate poorly validated results. Copanion introduces three core design principles that make long-horizon agent trajectories transparent, evidence-auditable, and easy for humans to steer, giving developers a blueprint for reliable scientific and R&D agents."
+      },
+      {
+        "title": "ARC3D 论文：智能体闭环将多视角视频重建为可拆解 3D 场景",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.02599",
+        "summary": "ARC3D 让大语言模型智能体通过“构建-审计-修复”循环，从多视角视频与激光雷达重建完整且可拆分为独立物体的户外 3D 场景，为自动驾驶仿真与具身智能开发者提供了可控的自动化建图管线。",
+        "titleEn": "ARC3D Uses Agentic Loops to Reconstruct Decomposable 3D Scenes",
+        "summaryEn": "ARC3D puts an LLM agent inside a build-audit-fix loop to turn multi-view video and LiDAR into complete 3D environments decomposed into individual objects. For robotics and autonomous driving developers, it shows how agentic controllers can automate complex 3D simulation asset creation."
+      },
+      {
+        "title": "IPE 论文：无需场景拟合的端到端视频逆向物理引擎",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.06280",
+        "summary": "IPE 无需为每个场景单独拟合仿真器，即可通过前馈网络与跨帧贝叶斯融合直接从真实视频反推出像素级物理属性，大幅降低世界模型与具身控制开发者获取真实环境物理参数的算力与标注成本。",
+        "titleEn": "IPE Recovers Dense Physical Properties Directly from Real Videos",
+        "summaryEn": "IPE is a feed-forward network that extracts pixel-aligned physical properties directly from real videos via cross-frame Bayesian fusion, eliminating per-scene simulator fitting. This gives world-model and robotics developers a fast way to infer real-world dynamics without manual physics calibration."
+      }
+    ],
+    "funding": [
+      {
+        "company": "Fly Media",
+        "url": "https://news.crunchbase.com/media-entertainment/fly-media-brazil-malu-sinistra-ai-youtube-influencers/",
+        "round": "$10M",
+        "amount": "",
+        "valuation": "",
+        "investors": "",
+        "pitch": "巴西 AI 虚拟网红与动画内容工作室，以 YouTube 长剧集模式打造虚拟角色并进军美国市场。",
+        "en": {
+          "company": "Fly Media",
+          "round": "$10M",
+          "pitch": "Brazilian AI virtual-influencer and animation studio that builds virtual characters through long-form YouTube series and is expanding into the US market."
+        }
+      }
+    ],
+    "jasonSays": "OpenAI 与 Anthropic 罕见联合呼吁迁移至后量子加密，同时各大实验室透明化训练曲线，AI 行业的安全基建与工程实战同步进入深水区。",
+    "jasonSaysEn": "OpenAI and Anthropic issued a rare joint push for post-quantum cryptography alongside new pretraining curve disclosures, signaling maturing AI infrastructure and engineering rigor.",
+    "filename": "2026-12-06.md",
+    "coverImage": "/news/2026-12-06.png",
+    "coverImageEn": "/news/en/2026-12-06.png",
+    "coverWebp": "/news/2026-12-06.webp",
+    "coverWebpEn": "/news/en/2026-12-06.webp"
+  },
+  {
     "slug": "2026-12-05",
     "date": "2026-12-05",
     "title": "AI 快讯 · 12月5日",
