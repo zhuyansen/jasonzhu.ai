@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-04T01:17:19.894Z",
- "statsCheckedAt": "2026-12-04T01:17:19.894Z",
+ "updatedAt": "2026-12-05T01:17:13.084Z",
+ "statsCheckedAt": "2026-12-05T01:17:13.084Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -25996,6 +25996,58 @@
    }
   },
   {
+   "id": "2128319961458167876",
+   "url": "https://x.com/SPAC89/status/2128319961458167876",
+   "author": {
+    "handle": "SPAC89",
+    "name": "Iam_"
+   },
+   "postedAt": "2026-12-03T02:46:35.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D光照与细节模型对比测试",
+    "en": "3D lighting and detail benchmark comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词对 MiniMax M4、Fable 5.2、Opus 5.5 和 Gemini 4 Neon 进行 3D 渲染基准测试对比。",
+    "en": "A 3D benchmark comparison across MiniMax M4, Fable 5.2, Opus 5.5, and Gemini 4 Neon using the same prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4",
+    "Fable 5.2",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 118985,
+    "likes": 490,
+    "replies": 60,
+    "reposts": 22,
+    "bookmarks": 108,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128316304406851584/img/Exc3DYRsbj461p1f.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128316304406851584/vid/avc1/1280x720/YW74-Ab-1O9V8cXW.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2117313324576821613",
    "url": "https://x.com/naometzger/status/2117313324576821613",
    "author": {
@@ -27514,6 +27566,59 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128353925380080013",
+   "url": "https://x.com/iamchuck504/status/2128353925380080013",
+   "author": {
+    "handle": "iamchuck504",
+    "name": "Chuck"
+   },
+   "postedAt": "2026-12-03T05:01:33.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "浏览器端程序化科幻射击游戏",
+    "en": "Procedural browser sci-fi FPS game"
+   },
+   "summary": {
+    "zh": "基于 TypeScript 和 Three.js 开发的网页端 3D 第一人称射击游戏 CRASHTERRA，由 Claude Fable 5.2 协调 Opus 5.5 与 Astra 6.2 通过单次提示词生成，所有素材与音乐均由代码生成。",
+    "en": "A browser-based 3D FPS game called CRASHTERRA built in TypeScript and Three.js from a single prompt using Claude Fable 5.2, Opus 5.5, and Astra 6.2, with all assets generated in code."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Fable 5.2",
+    "Astra 6.2",
+    "TypeScript",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 113047,
+    "likes": 424,
+    "replies": 18,
+    "reposts": 19,
+    "bookmarks": 113,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128352672092741632/img/97GuvQJCZmEzHH82.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128352672092741632/vid/avc1/1306x720/G4e7mR6RBadVVCZA.mp4",
+    "width": 1306,
+    "height": 720,
+    "durationSec": 78
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -31758,6 +31863,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 87
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128570585823543714",
+   "url": "https://x.com/mojunel/status/2128570585823543714",
+   "author": {
+    "handle": "mojunel",
+    "name": "Mojunel.eth"
+   },
+   "postedAt": "2026-12-03T19:22:29.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "湖畔车内场景模型对比",
+    "en": "Car interior lakeside scene comparison"
+   },
+   "summary": {
+    "zh": "对比 Opus 5.5 与 Fable 5.1 生成车内情侣与两只狗的 Blender 粗模场景，再由 Seedance 2.5 拍摄渲染为视频的效果。",
+    "en": "A comparison between Opus 5.5 and Fable 5.1 generating a Blender blockout of a car scene with dogs and a couple, then filmed with Seedance 2.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Seedance 2.5",
+    "Fable 5.1"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 97079,
+    "likes": 115,
+    "replies": 20,
+    "reposts": 10,
+    "bookmarks": 116,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128570397813583873/img/olKf_qVpehJ3uHP6.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128570397813583873/vid/avc1/720x1280/EkSBWQm8-1BDz1IH.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -54380,6 +54537,57 @@
    }
   },
   {
+   "id": "2128480680418144363",
+   "url": "https://x.com/SUOHA_AI/status/2128480680418144363",
+   "author": {
+    "handle": "SUOHA_AI",
+    "name": "梭哈.AI"
+   },
+   "postedAt": "2026-12-03T13:25:14.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "纯代码生成视频多模型对比",
+    "en": "Code-generated video model comparison"
+   },
+   "summary": {
+    "zh": "对比 MiniMax M4、Gemini 4 和 Opus 5.5 使用同一提示词纯代码生成视频的效果，展示其在 3D 渲染与多步骤代码任务上的表现。",
+    "en": "A video generation comparison of MiniMax M4, Gemini 4, and Opus 5.5 creating videos purely with code using the same prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4",
+    "Gemini 4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 53078,
+    "likes": 305,
+    "replies": 40,
+    "reposts": 20,
+    "bookmarks": 149,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128442320332673024/img/T0yU1orEoaClTk1t.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128442320332673024/vid/avc1/720x1280/Y0Shak9LICi4gx-x.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 61
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113312553560687101",
    "url": "https://x.com/long_jingai/status/2113312553560687101",
    "author": {
@@ -64215,6 +64423,56 @@
    }
   },
   {
+   "id": "2128579369773961417",
+   "url": "https://x.com/CelticMatheus/status/2128579369773961417",
+   "author": {
+    "handle": "CelticMatheus",
+    "name": "Matheus Celtic"
+   },
+   "postedAt": "2026-12-03T19:57:23.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "pt",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "动画短视频生成模型对比",
+    "en": "Animated short generation model comparison"
+   },
+   "summary": {
+    "zh": "对比 Muse 与 Claude Opus 5.5 在相同请求、技能模板和旁白下独立制作完整动画短视频的效果。",
+    "en": "A comparison of Muse and Claude Opus 5.5 generating a full animated Short using the same request, skill, and narration."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Muse"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43145,
+    "likes": 559,
+    "replies": 210,
+    "reposts": 22,
+    "bookmarks": 532,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128578711855202304/img/HtzrtBYpND5ymXYR.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128578711855202304/vid/avc1/810x720/tlc_Nwzwf2R4ppLH.mp4",
+    "width": 810,
+    "height": 720,
+    "durationSec": 10
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103622389573505119",
    "url": "https://x.com/VORTEX_Promos/status/2103622389573505119",
    "author": {
@@ -73579,6 +73837,57 @@
    }
   },
   {
+   "id": "2128501624524157120",
+   "url": "https://x.com/egebese/status/2128501624524157120",
+   "author": {
+    "handle": "egebese",
+    "name": "Ege Beşe"
+   },
+   "postedAt": "2026-12-03T14:48:27.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "实时视频重打光工具",
+    "en": "Real-time video relighting tool"
+   },
+   "summary": {
+    "zh": "使用 Fable 5.2、Gemini 4 Neon 和 Opus 5.5 开发的实时视频重打光工具，无需重新生成视频帧即可调整光影。",
+    "en": "A real-time video relighting tool that adjusts lighting without regenerating frames, built with Fable 5.2, Gemini 4 Neon, and Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Fable 5.2",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 34512,
+    "likes": 426,
+    "replies": 27,
+    "reposts": 25,
+    "bookmarks": 386,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128500941712240640/img/kgIiqjCa1SDEGkU3.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128500941712240640/vid/avc1/1280x720/ybxXQilQtgKDa7-j.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 22
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2108223333431193770",
    "url": "https://x.com/nicekate8888/status/2108223333431193770",
    "author": {
@@ -77837,6 +78146,54 @@
    }
   },
   {
+   "id": "2128581214688715224",
+   "url": "https://x.com/Solvaix/status/2128581214688715224",
+   "author": {
+    "handle": "Solvaix",
+    "name": "Solvaix"
+   },
+   "postedAt": "2026-12-03T20:04:43.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "滑雪屋三维机电管线仿真",
+    "en": "3D ski house MEP plan simulation"
+   },
+   "summary": {
+    "zh": "五个 Claude Opus 5.5 智能体为犹他州帕克城一栋 15,000 平方英尺的滑雪别墅绘制了机电管线综合平面图并转为 3D 模型，通过了 22 项规范与管线检查。",
+    "en": "Five Claude Opus 5.5 agents generated a 2D composite MEP plan and 3D model for a 15,000 sq ft Park City ski house, running 22 automated code and routing checks."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 31165,
+    "likes": 215,
+    "replies": 14,
+    "reposts": 21,
+    "bookmarks": 302,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128581088247193600/img/ZvApE5YkihFfn__g.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128581088247193600/vid/avc1/1280x720/MM5LzjKrakF102At.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120875907476783361",
    "url": "https://x.com/Lummox_eth/status/2120875907476783361",
    "author": {
@@ -81438,6 +81795,56 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128409157476753453",
+   "url": "https://x.com/pr0mptcat/status/2128409157476753453",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-03T08:41:01.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "模型输出质量与成本对比",
+    "en": "Model output quality and cost comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词对 MiniMax M4 与 Opus 5.5 进行对比测试，展示了两者的成本、耗时与生成效果差异。",
+    "en": "A side-by-side comparison of MiniMax M4 and Opus 5.5 run on the same prompt, listing their API costs and completion times."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 28892,
+    "likes": 264,
+    "replies": 58,
+    "reposts": 19,
+    "bookmarks": 42,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128408472555323392/img/1LznRtca3tGlV4W9.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128408472555323392/vid/avc1/720x898/LpbUwATQgsYINkFK.mp4",
+    "width": 720,
+    "height": 898,
+    "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -95945,6 +96352,56 @@
    }
   },
   {
+   "id": "2128422037442212064",
+   "url": "https://x.com/vib3coded/status/2128422037442212064",
+   "author": {
+    "handle": "vib3coded",
+    "name": "Vib3Coded"
+   },
+   "postedAt": "2026-12-03T09:32:12.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "模型生成效果对比视频",
+    "en": "Model output comparison video"
+   },
+   "summary": {
+    "zh": "对比展示了 MiniMax M4 与 Sonnet 5.5 的生成效果与费用差异，作者提到对花朵物理效果进行了微调。",
+    "en": "A cost and output comparison between MiniMax M4 and Sonnet 5.5, with the creator noting minor manual tweaks to flower physics."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 22203,
+    "likes": 162,
+    "replies": 39,
+    "reposts": 21,
+    "bookmarks": 34,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128421076287787008/img/boESIh9A8249sMSY.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128421076287787008/vid/avc1/720x900/Dcloe8DUQcOeLcgL.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 19
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2107155466987987309",
    "url": "https://x.com/solotechdev/status/2107155466987987309",
    "author": {
@@ -101505,6 +101962,58 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128592603335798876",
+   "url": "https://x.com/Bhavani_00007/status/2128592603335798876",
+   "author": {
+    "handle": "Bhavani_00007",
+    "name": "Bhavy☄️"
+   },
+   "postedAt": "2026-12-03T20:49:58.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "鲸鱼跃出海面场景多模型对比",
+    "en": "Whale-breaching scene model comparison"
+   },
+   "summary": {
+    "zh": "使用同一个鲸鱼跃水场景提示词，对比了 MiniMax M4、Opus 5.5、Gemini 4 Neon 与 Kimi K3.1 的生成效果、费用及耗时。",
+    "en": "A four-way comparison of MiniMax M4, Opus 5.5, Gemini 4 Neon, and Kimi K3.1 on a whale-breaching scene prompt with cost and runtime metrics."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4",
+    "Gemini 4 Neon",
+    "Kimi K3.1"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20247,
+    "likes": 212,
+    "replies": 28,
+    "reposts": 6,
+    "bookmarks": 30,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128591599705927680/img/82j7TkqqSOZ6jdIg.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128591599705927680/vid/avc1/720x720/OEJ79gNlq7K_disX.mp4",
+    "width": 720,
+    "height": 720,
+    "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -111748,6 +112257,58 @@
    }
   },
   {
+   "id": "2128594031512822015",
+   "url": "https://x.com/ridark_eth/status/2128594031512822015",
+   "author": {
+    "handle": "ridark_eth",
+    "name": "Ridark"
+   },
+   "postedAt": "2026-12-03T20:55:39.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5",
+    "sonnet-5.5",
+    "haiku-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "体素城市多模型生成对比",
+    "en": "Voxel city multi-model comparison"
+   },
+   "summary": {
+    "zh": "用同一体素城提示词对比了 Haiku 5.5、Sonnet 5.5、Opus 5.5 与 Fable 5.2 的生成效果、耗时与成本差异。",
+    "en": "A comparison of Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2 generating a voxel city from the same prompt, noting costs, runtimes, and a failed run."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16917,
+    "likes": 104,
+    "replies": 14,
+    "reposts": 7,
+    "bookmarks": 57,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128593878391341057/img/V1FL6RpRemeBtAiK.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128593878391341057/vid/avc1/720x1280/qHZw-E5DZIJmq-G-.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112250287369204095",
    "url": "https://x.com/higgsfield_ai/status/2112250287369204095",
    "author": {
@@ -113597,6 +114158,56 @@
    }
   },
   {
+   "id": "2128541614973043103",
+   "url": "https://x.com/marcthecreatorr/status/2128541614973043103",
+   "author": {
+    "handle": "marcthecreatorr",
+    "name": "Marcel"
+   },
+   "postedAt": "2026-12-03T17:27:22.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D与前端设计模型对比",
+    "en": "3D and frontend design model comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词和参考素材对比了 MiniMax M4 与 Opus 5.5 的 3D 及前端设计表现，作者在回复中附上了在线演示链接与提示词截图。",
+    "en": "A 3D and frontend design comparison between MiniMax M4 and Opus 5.5 using the same prompt and reference, with live demos and prompt images posted in the thread."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16368,
+    "likes": 230,
+    "replies": 28,
+    "reposts": 13,
+    "bookmarks": 47,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128541490372603904/img/m60THgI6Jn_LHCHe.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128541490372603904/vid/avc1/720x720/T4-i7XJlKPZ9gUIz.mp4",
+    "width": 720,
+    "height": 720,
+    "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119991792053387264",
    "url": "https://x.com/getviewgum/status/2119991792053387264",
    "author": {
@@ -115132,6 +115743,57 @@
     "width": 1280,
     "height": 720,
     "durationSec": 41
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128361732221599880",
+   "url": "https://x.com/chetaslua/status/2128361732221599880",
+   "author": {
+    "handle": "chetaslua",
+    "name": "Chetaslua"
+   },
+   "postedAt": "2026-12-03T05:32:34.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "纯代码 Blender 3D 渲染场景",
+    "en": "Procedural Blender code-to-video scene"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 生成代码并结合 Blender 制作的作品，通过 Higgsfield 的 GPU 服务在 NVIDIA H200 上完成渲染。",
+    "en": "A video or visual work created using Opus 5.5 with code and Blender, rendered on an NVIDIA H200 via Higgsfield's GPU service."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15988,
+    "likes": 275,
+    "replies": 34,
+    "reposts": 8,
+    "bookmarks": 65,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128360541391630336/img/RFNhsBY4SRkAyPip.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128360541391630336/vid/avc1/1280x720/T5kVf88hDDDupOdB.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 66
    },
    "evidence": {
     "via": "daily",
@@ -128604,6 +129266,60 @@
    }
   },
   {
+   "id": "2128520591854428449",
+   "url": "https://x.com/RezAIT00/status/2128520591854428449",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-03T16:03:49.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "光影主题公园多模型生成对比",
+    "en": "Light theme park multi-model comparison"
+   },
+   "summary": {
+    "zh": "将 Opus 5.5 与 MiniMax M4、Gemini Neon 及 GPT 6.2 Astra 对比生成的灯光主题公园作品。",
+    "en": "A comparison of a light theme park generated by Opus 5.5 alongside MiniMax M4, Gemini Neon, and GPT 6.2 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4",
+    "Gemini Neon",
+    "GPT 6.2 Astra"
+   ],
+   "resources": [
+    "https://github.com/RezAIT00/agent-demos/tree/main/prompts/light-park"
+   ],
+   "stats": {
+    "views": 12521,
+    "likes": 111,
+    "replies": 18,
+    "reposts": 9,
+    "bookmarks": 24,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128520321477033984/img/KQ9HnbXWuBj7nB1S.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128520321477033984/vid/avc1/1280x720/utIjMOCzhfSGAB0t.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120542368827097253",
    "url": "https://x.com/fuckscales/status/2120542368827097253",
    "author": {
@@ -135751,6 +136467,54 @@
    }
   },
   {
+   "id": "2128452012979126311",
+   "url": "https://x.com/dokaNjs/status/2128452012979126311",
+   "author": {
+    "handle": "dokaNjs",
+    "name": "dokaN"
+   },
+   "postedAt": "2026-12-03T11:31:19.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "极简风格网站首屏界面设计",
+    "en": "Minimalist website hero section design"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 在 3 分钟内完成的网页首屏设计。",
+    "en": "A hero section built in 3 minutes using Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11168,
+    "likes": 146,
+    "replies": 2,
+    "reposts": 4,
+    "bookmarks": 80,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128451711706566657/img/G0vpvMPHWoWUCzVT.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128451711706566657/vid/avc1/1280x720/I64rvTPUU_U4pHUk.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 19
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103566030916239768",
    "url": "https://x.com/gizakdag/status/2103566030916239768",
    "author": {
@@ -141560,6 +142324,54 @@
    }
   },
   {
+   "id": "2128612491114774810",
+   "url": "https://x.com/JohnKlerAI/status/2128612491114774810",
+   "author": {
+    "handle": "JohnKlerAI",
+    "name": "John Kler"
+   },
+   "postedAt": "2026-12-03T22:09:00.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "并行开发的Roblox游戏原型",
+    "en": "Roblox game prototype built in parallel"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 并行运行约 20 分钟并结合建模插件制作的 Roblox 生物模型。",
+    "en": "Creatures for Roblox made with Opus 5.5 and a modeling plugin in about 20 minutes of parallel runs."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9848,
+    "likes": 202,
+    "replies": 8,
+    "reposts": 6,
+    "bookmarks": 183,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128589811912941568/img/WkXld0mTA49nkvc7.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128589811912941568/vid/avc1/1280x720/0nimMs_mxf-15s0Z.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 5
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113557631025455294",
    "url": "https://x.com/0xbobaaa/status/2113557631025455294",
    "author": {
@@ -144207,6 +145019,58 @@
     "width": 1434,
     "height": 720,
     "durationSec": 99
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128504450230927645",
+   "url": "https://x.com/gamemangaanime/status/2128504450230927645",
+   "author": {
+    "handle": "gamemangaanime",
+    "name": "ち～ぽん✨🤔"
+   },
+   "postedAt": "2026-12-03T14:59:41.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "ja",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "2D像素风游戏演示",
+    "en": "2D pixel art game demo"
+   },
+   "summary": {
+    "zh": "使用 Sonnet 5.5（含 Sonnet 5.6 路由）制作的 2D 像素风游戏演示，由 Claude Code 负责剧本，Sonnet 5.6 负责作曲，并调用 gpt-image-2.6 生成动画。",
+    "en": "A 2D pixel-art game demo created with Sonnet 5.5 (with Sonnet 5.6 routing), Claude Code for the script, Sonnet 5.6 for music, and gpt-image-2.6 for animations."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sonnet 5.6",
+    "Claude Code",
+    "gpt-image-2.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9195,
+    "likes": 177,
+    "replies": 4,
+    "reposts": 11,
+    "bookmarks": 145,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128502811109605376/img/N3L4LNALKMBwZL2z.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128502811109605376/vid/avc1/1028x720/eMMMMafhihhBkNrB.mp4",
+    "width": 1028,
+    "height": 720,
+    "durationSec": 101
    },
    "evidence": {
     "via": "daily",
@@ -150015,6 +150879,59 @@
    }
   },
   {
+   "id": "2128462106370748661",
+   "url": "https://x.com/AbirOnAI/status/2128462106370748661",
+   "author": {
+    "handle": "AbirOnAI",
+    "name": "Abir Rahman"
+   },
+   "postedAt": "2026-12-03T12:11:25.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "膝关节运动学剖面动画",
+    "en": "Knee joint kinematics cutaway animation"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的半剖膝关节运动学动画，展示了 0 至 90 度屈曲的实时追踪与力学过程。",
+    "en": "An anatomical animation of a halved knee showing realistic kinematics and live flexion tracking from 0 to 90 degrees, made with Claude Opus 5.5."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/AbirOnAI/status/2128462106370748661",
+    "text": "animate a real knee cut in half with real kinematics: the femur rolls back on the tibia (7 mm medial, 12.6 mm lateral), the menisci glide with it, the patella sinks into its groove and its contact area triples to ~6 cm² at 90°, and the knee screws home and locks in the last 20° of extension. Flexion tracked live: 0 -> 90°."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7895,
+    "likes": 123,
+    "replies": 37,
+    "reposts": 54,
+    "bookmarks": 78,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128461985658576896/img/5F_uiOgPDfebvAYB.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128461985658576896/vid/avc1/720x900/C9YrRxSSd2KmpdQ-.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112599376438907310",
    "url": "https://x.com/wizardbrainz/status/2112599376438907310",
    "author": {
@@ -154274,6 +155191,56 @@
    }
   },
   {
+   "id": "2128504056285212907",
+   "url": "https://x.com/pr0mptcat/status/2128504056285212907",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-03T14:58:07.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "编程任务模型对比测试",
+    "en": "Side-by-side coding task comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词对 MiniMax M4 与 Opus 5.5 进行单次运行对比测试，并记录了各自的耗时与费用。",
+    "en": "A comparison test between MiniMax M4 and Opus 5.5 run on the same prompt, noting the runtime and cost of each model."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7016,
+    "likes": 121,
+    "replies": 13,
+    "reposts": 12,
+    "bookmarks": 21,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128501378783817728/img/ZdGHJRjnG_ML5f0P.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128501378783817728/vid/avc1/720x898/fExdGLdD32oAQhKH.mp4",
+    "width": 720,
+    "height": 898,
+    "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2107769950068998375",
    "url": "https://x.com/kepochnik/status/2107769950068998375",
    "author": {
@@ -157526,6 +158493,54 @@
    }
   },
   {
+   "id": "2128514997688975625",
+   "url": "https://x.com/pradeepXkapoor/status/2128514997688975625",
+   "author": {
+    "handle": "pradeepXkapoor",
+    "name": "Pradeep Kapoor"
+   },
+   "postedAt": "2026-12-03T15:41:36.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "纯代码生成30万动态元素动画",
+    "en": "Code-generated animation with 300k elements"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 从零编写代码生成的动画，未使用图像或视频模型，每帧至少包含 30 万个移动元素。",
+    "en": "A code-generated animation created from scratch with Opus 5.5 without image or video models, featuring at least 300,000 moving elements per frame."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6048,
+    "likes": 111,
+    "replies": 10,
+    "reposts": 7,
+    "bookmarks": 68,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128514917896462336/img/Njv_hqg_SO9SMPT9.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128514917896462336/vid/avc1/720x1280/_cL3IYR75sEAORs-.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 40
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113682278261944511",
    "url": "https://x.com/ForkedPush/status/2113682278261944511",
    "author": {
@@ -158518,6 +159533,58 @@
    }
   },
   {
+   "id": "2128465701849424260",
+   "url": "https://x.com/marcthecreatorr/status/2128465701849424260",
+   "author": {
+    "handle": "marcthecreatorr",
+    "name": "Marcel"
+   },
+   "postedAt": "2026-12-03T12:25:42.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D圣诞剖面娃娃屋生成对比",
+    "en": "3D Christmas dollhouse generation comparison"
+   },
+   "summary": {
+    "zh": "在 Arena 上对比 Sonnet 5.5 与 Gemini 4 Helium 使用 Three.js 构建 3D 圣诞剖面娃娃屋，记录了运行时间、token 消耗和费用。",
+    "en": "A 3D Christmas cutaway dollhouse built in Three.js comparing Sonnet 5.5 and Gemini 4 Helium on Arena, reporting runtime, token usage, and cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Gemini 4 Helium",
+    "Arena"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5670,
+    "likes": 116,
+    "replies": 18,
+    "reposts": 3,
+    "bookmarks": 21,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128463630404341761/img/Ko8NchEq6PbAFzti.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128463630404341761/vid/avc1/960x720/a4dMmUyKdSwyPohG.mp4",
+    "width": 960,
+    "height": 720,
+    "durationSec": 54
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103449301838078098",
    "url": "https://x.com/sino1782013/status/2103449301838078098",
    "author": {
@@ -159164,6 +160231,63 @@
    }
   },
   {
+   "id": "2128635532985135196",
+   "url": "https://x.com/nakazakifam/status/2128635532985135196",
+   "author": {
+    "handle": "nakazakifam",
+    "name": "中崎工房 | AIで1時間の仕事を5分で終わらせる人"
+   },
+   "postedAt": "2026-12-03T23:40:33.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "怀旧手绘风回忆动画短片",
+    "en": "Nostalgic cel-animated flashback story"
+   },
+   "summary": {
+    "zh": "未使用视频生成 AI 制作的赛璐珞风格动画，讲述祖父母相识的虚构回忆故事，结合 Claude Code、Codex、语音合成及后期处理工具完成。",
+    "en": "A cel-style animation depicting a fictional flashback story of grandparents meeting, produced without video generation AI using Claude Code, Codex, TTS, and compositing tools."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Code",
+    "Fable 5.2",
+    "Codex",
+    "GPT-Image",
+    "Gemini TTS",
+    "Soniox",
+    "BiRefNet",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5345,
+    "likes": 103,
+    "replies": 4,
+    "reposts": 8,
+    "bookmarks": 78,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128635299391774720/img/DsqiBRpdVqqGe9lM.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128635299391774720/vid/avc1/1280x720/4zM-2i51yFOrlmLA.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 28
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105765253799903602",
    "url": "https://x.com/HarshithLucky3/status/2105765253799903602",
    "author": {
@@ -159204,6 +160328,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 40
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128532071731880303",
+   "url": "https://x.com/naxweb3/status/2128532071731880303",
+   "author": {
+    "handle": "naxweb3",
+    "name": "NAX"
+   },
+   "postedAt": "2026-12-03T16:49:26.000Z",
+   "addedAt": "2026-12-05",
+   "lang": "in",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "迪延火山口悲剧3D叙事短片",
+    "en": "Dieng Crater 3D narrative short"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的 3D 视频，通过参考视频生成镜头和角色技能以及 Blender 渲染脚本，并结合 Poly Haven 3D 模型资产和 ElevenLabs 音效完成。",
+    "en": "A 3D video created using Claude Opus 5.5 to build character and camera skills from a reference video and generate Blender render scripts, with Poly Haven assets and ElevenLabs audio."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Poly Haven",
+    "ElevenLabs",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5065,
+    "likes": 120,
+    "replies": 33,
+    "reposts": 10,
+    "bookmarks": 82,
+    "checkedAt": "2026-12-05T01:17:13.084Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128526604091666435/img/S25lNjVnkHFzYQer.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128526604091666435/vid/avc1/720x1280/eY9LPj2Qphjq-9Tn.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 50
    },
    "evidence": {
     "via": "daily",
