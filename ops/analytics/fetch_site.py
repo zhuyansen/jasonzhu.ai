@@ -20,7 +20,7 @@ from common import CST, REPO_ROOT, STATE, redact, run, save, secret, today_cst
 WORKFLOWS = {"daily-news.yml": "快讯采集", "opus-prompts-daily.yml": "提示词库每日收录",
              "opus-prompts-refresh.yml": "提示词库每周核验", "geo-panel.yml": "GEO 引用面板",
              "seller-weekly.yml": "卖家周报", "referral-monthly.yml": "引荐月报",
-             "indexnow.yml": "IndexNow 推送"}
+             "indexnow.yml": "IndexNow 推送", "ai-visibility-monthly.yml": "GEO 月榜"}
 AWESOME = "zhuyansen/awesome-opus-5.5-video"
 AWESOME_REPOS = ("zhuyansen/awesome-opus-5.5-video", "zhuyansen/awesome-chatgpt-images-2.6", "zhuyansen/awesome-gemini-4-prompts")
 
@@ -341,6 +341,15 @@ def workflows():
     return out
 
 
+def monthly_indices():
+    """GEO 月榜每月最后一天自动跑（2027-01 起，ai-visibility-monthly.yml）。记下三张榜线上各是哪一期，
+    digest 在月初 3 天里看上个月那期发了没有：GitHub 把月底那两次定时整次丢掉时，月榜工作流自己不会告警。"""
+    import sys
+    sys.path.insert(0, os.path.join(REPO_ROOT, "ops", "geo"))
+    import monthly_plan
+    return {"start": monthly_plan.START, "published": {b: monthly_plan.published_period(b) for b in monthly_plan.BOARDS}}
+
+
 def cron_triggers():
     repo = os.environ.get("GITHUB_REPOSITORY", "zhuyansen/jasonzhu.ai")
     now = datetime.now(CST)
@@ -404,7 +413,7 @@ def main():
                     ("orders_heard_from", orders_heard_from), ("clinic", lambda: clinic(get) if get else None),
                     ("page_views", lambda: page_views(get) if get else None),
                     ("kv_pending", lambda: kv_pending(get) if get else None), ("news", news), ("prompt_library", prompt_library),
-                    ("workflows", workflows), ("cron_triggers", cron_triggers), ("awesome", awesome), ("sitemap", sitemap)):
+                    ("workflows", workflows), ("monthly_indices", monthly_indices), ("cron_triggers", cron_triggers), ("awesome", awesome), ("sitemap", sitemap)):
         try:
             out[key] = fn()
         except Exception as e:  # noqa: BLE001 — 单项失败只标这一项

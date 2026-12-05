@@ -13,7 +13,8 @@
  *
  * 不给 --issue 就用当前北京时间的年月，--out-json / --out-csv 不给就按期数命名；--latest-json 再写一份给页面 import
  * （/geo 和 /geo/ai-readiness-100 读 src/data/indexes/ai-readiness-100-latest.json）。--history-json 往往期文件里加一期，
- * --public-csv 再写一份页面上「下载 CSV」那个文件。每月一期的完整跑法：
+ * --public-csv 再写一份页面上「下载 CSV」那个文件。测到的站不到九成（--min-ok 可改）就以 2 退出、不写文件。
+ * 2027-01 起由 .github/workflows/ai-visibility-monthly.yml 每月最后一天自动跑；手动跑一期的完整命令：
  *   node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs --latest-json src/data/indexes/ai-readiness-100-latest.json \
  *     --history-json src/data/indexes/ai-readiness-100-history.json --public-csv public/data/ai-visibility/ai-readiness-100.csv
  * 检查项数从体检程序的 CHECK_CATALOG 里数（2026-12 起 28 项 = 24 核心 + 4 实验；11 月那期是 26 = 22 + 4，分数不能直接比）。
@@ -50,6 +51,7 @@ function parseArgs(argv) {
     latestJson: "",
     historyJson: "",
     publicCsv: "",
+    minOk: 0,
   };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
@@ -63,6 +65,7 @@ function parseArgs(argv) {
     else if (k === "--latest-json" && v) { args.latestJson = v; i++; }
     else if (k === "--history-json" && v) { args.historyJson = v; i++; }
     else if (k === "--public-csv" && v) { args.publicCsv = v; i++; }
+    else if (k === "--min-ok" && v) { args.minOk = Math.max(0, Number(v) || 0); i++; }
   }
   args.outJson ||= `src/data/indexes/ai-readiness-100-${args.issue}.json`;
   args.outCsv ||= `ops/geo/indexes/ai-readiness-100/ai-readiness-100-${args.issue}.csv`;
@@ -255,6 +258,13 @@ async function main() {
   const rows = await runPool(sites, args.concurrency, scanOneWithRetry);
 
   const okRows = rows.filter((r) => r.status === "ok");
+  // 测到的站不到九成（跑的机器网络出问题、被大面积拦）就不发布：以 2 退出、一个文件都不写，线上保留上一期。
+  // 和 AI 推荐月榜（leaderboard_build.py）同一个约定，月榜工作流按退出码 2 记成「没发布」并发告警
+  const minOk = args.minOk || Math.ceil(sites.length * 0.9);
+  if (okRows.length < minOk) {
+    console.error(`只测到 ${okRows.length}/${sites.length} 个站，至少要 ${minOk} 个才发布；这一期不写文件`);
+    process.exit(2);
+  }
   // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
   rows.sort((a, b) => {
     if (a.status !== b.status) return a.status === "ok" ? -1 : 1;

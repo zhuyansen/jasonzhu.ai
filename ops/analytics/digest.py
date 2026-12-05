@@ -141,6 +141,15 @@ if site.get("ok"):
         elif wf.get("conclusion") == "success":
             at = datetime.fromisoformat(wf["at"].replace("Z", "+00:00")).astimezone(CST).strftime("%m-%d %H:%M")
             health.append(f"✅ {wf['label']}（{at}）")
+    # GEO 月榜：月底那两次定时被 GitHub 整次丢掉时没有运行记录，上面那条查不出来；月初 3 天看上个月那期发了没有
+    mi = site.get("monthly_indices") or {}
+    if mi.get("published"):
+        now = datetime.now(CST)
+        last_month = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+        missing = [b for b, p in mi["published"].items() if (p or "") < last_month]
+        if now.day <= 3 and last_month >= mi.get("start", "9999") and missing:
+            alerts.append(f"上个月（{last_month}）的 GEO 月榜没发布：{', '.join(missing)}。月底那两次定时可能被 GitHub 丢了，"
+                          f"手动补跑：gh workflow run ai-visibility-monthly.yml -f period={last_month} -f boards={','.join(missing)}")
     # 定时触发：Vercel Cron 按点触发三个任务（2026-11-09 起）；没按点就是落回了 GitHub 自己晚几小时的定时
     ct = site.get("cron_triggers")
     if ct:
