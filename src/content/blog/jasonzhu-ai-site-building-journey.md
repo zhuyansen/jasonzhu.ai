@@ -5,6 +5,7 @@ category: "Vibe Coding"
 tags: ["建站", "Next.js", "Claude Code", "Vercel", "Supabase"]
 excerpt: "完整记录 JasonZhu.AI 个人品牌网站的搭建过程，从技术选型到上线运营，包含技术栈、实现框架、开发工具和费用统计。一个AI博主用AI工具建站的全过程。"
 slug: "jasonzhu-ai-site-building-journey"
+coverImage: "/blog/jasonzhu-ai-site-building-journey/cover.png"
 ---
 
 # JasonZhu.AI 搭建之路：技术栈、实现框架与费用全记录

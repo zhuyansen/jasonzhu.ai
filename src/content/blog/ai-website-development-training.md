@@ -5,6 +5,7 @@ updated: "2026-11-27"
 category: "咨询培训"
 tags: ["企业培训", "AI开发", "网站开发", "AI编程", "体系化SEO"]
 excerpt: "基于企业AI内训实录，系统拆解AI网站开发6大模块：4种0-1建站路径、1-100迭代Skills、seo-audit诊断、Prompt与AEO、CLAUDE.md代码红线及Codex双模型审查。"
+coverImage: "/blog/ai-website-development-training/cover.png"
 ---
 
 **先给结论（JasonZhu.AI 企业内训实录）**：真正能让团队落地交付的 **AI 网站开发培训**，核心不是教大家写几句炫酷提示词，而是把建站变成一套可复制的六大模块工程闭环：按场景选择 **4 种 0-1 建站路径**、用 `/insight` / `gstack` / `brainstorm` 驱动 **1-100 持续迭代**、用 `seo-audit` 做自动化体检、用 **Prompt 工程与 AEO 结构**拿下搜索与 AI 引用，最后靠 **`CLAUDE.md` 代码质量红线** 与 **OpenAI Codex CLI 双模型 Code Review** 守住线上质量底线。

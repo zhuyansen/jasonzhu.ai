@@ -3,6 +3,7 @@ title: Essential Tools for Indie Developers Going Global
 excerpt: >-
   A curated toolkit for indie developers expanding internationally, covering
   three key phases: market research, product development, and growth marketing.
+coverImage: "/blog/indie-dev-going-global-tool-collection/cover-en.png"
 ---
 
 # Essential Tools for Indie Developers Going Global

@@ -1,6 +1,7 @@
 ---
 title: "Payment Solutions for Individual Developers in China: Integrating WeChat Pay and Alipay via Zpay"
 excerpt: "How can individual developers in China accept payments? Open an account with Zpay for just ¥88 and start accepting WeChat Pay and Alipay — a much cheaper alternative to registering a sole proprietorship."
+coverImage: "/blog/china-individual-payment-zpay/cover-en.png"
 ---
 
 ## The Pain Points of Accepting Payments as an Individual

@@ -1,6 +1,7 @@
 ---
 title: "How I Built JasonZhu.AI: Tech Stack, Architecture, and Full Cost Breakdown"
 excerpt: "A complete record of building the JasonZhu.AI personal brand website — from choosing the tech stack to going live, including the full stack, implementation details, development tools, and cost breakdown. How an AI blogger built a website using AI tools."
+coverImage: "/blog/jasonzhu-ai-site-building-journey/cover-en.png"
 ---
 
 > A former AI algorithm engineer's complete record of building a personal brand website using AI tools. Built from scratch, live in 2 days, and continuously improving.

@@ -1,6 +1,7 @@
 ---
 title: "The Complete Workflow for Creating Educational Training Videos: Four Skills to Take You from Slides to Video"
 excerpt: "Use four Skills to build a complete pipeline from course PDF to content extraction, quiz generation, mind maps, and video."
+coverImage: "/blog/training-video-production-workflow/cover-en.png"
 ---
 
 The complete workflow for producing educational/training materials and teaching videos

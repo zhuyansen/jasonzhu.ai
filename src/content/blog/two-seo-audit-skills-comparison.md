@@ -6,6 +6,7 @@ category: "AI工具"
 tags: ["Claude Code", "Skills", "SEO", "Agent"]
 excerpt: "Claude Code Skills生态越来越丰富，连skill都开始重名了。本文对比两个同名seo-audit skill，并补充2026年11月16项植错测试站实测边界。"
 slug: "two-seo-audit-skills-comparison"
+coverImage: "/blog/two-seo-audit-skills-comparison/cover.png"
 ---
 
 # 同名不同命：两个SEO Audit Skills的定位差异与推荐

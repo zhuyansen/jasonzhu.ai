@@ -1,6 +1,7 @@
 ---
 title: "Wise Account Address Verification for UK Companies: Your Proof of Address Must Include the Company Name"
 excerpt: When your Wise account triggers an address verification, the supporting document must include your UK company name. A CMB (China Merchants Bank) credit card statement may be worth trying.
+coverImage: "/blog/uk-company-wise-address-verification/cover-en.png"
 ---
 
 ## The Problem

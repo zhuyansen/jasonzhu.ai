@@ -1,6 +1,7 @@
 ---
 title: "Same Name, Different Game: Comparing Two SEO Audit Skills and Which to Use"
 excerpt: The Claude Code Skills ecosystem is growing fast — fast enough that naming collisions are starting to happen. Two skills both called seo-audit exist, and they take completely different approaches. Here's a side-by-side breakdown and recommendation.
+coverImage: "/blog/two-seo-audit-skills-comparison/cover-en.png"
 ---
 
 # Same Name, Different Game: Comparing Two SEO Audit Skills and Which to Use

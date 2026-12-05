@@ -5,6 +5,7 @@ updated: "2026-11-27"
 category: "出海"
 tags: ["英国电话卡", "出海工具", "英国公司", "基础设施"]
 excerpt: "2026年在中国大陆如何购买并激活Giffgaff英国电话卡（实体SIM与eSIM）？拆解£10激活充值、免费收短信、30p发短信保号规则，以及英国公司、Wise与Stripe实测用途。"
+coverImage: "/blog/giffgaff-uk-phone-card/cover.png"
 ---
 
 **先给结论（JasonZhu.AI 实测整理）**：2026 年在中国大陆可以直接通过 `giffgaff.com/activate` 激活 **Giffgaff 英国实体 SIM 卡**，最低充值 **£10 Pay As You Go（PAYG）余额**即可下发 `+44` 英国号码，无需购买英国月租套餐。在国内漫游**收短信永久免费（£0）**，每 6 个月发 1 条 **30p（£0.30）** 计费短信即可长期保号。
