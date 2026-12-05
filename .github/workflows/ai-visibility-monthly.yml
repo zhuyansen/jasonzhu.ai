@@ -7,6 +7,8 @@
 #     总榜 JSON（/geo 总览、MCP 接口）里这张榜的官网被引用率，按回答里的引用链接真正统计（11 月那期这一列是空的）。
 #
 # 四引擎：chatgpt（网页界面）、gemini_app（Gemini App）、ai_mode（Google AI Mode）、perplexity（Perplexity 实时检索）。
+# 采样直连 DataForSEO（DATAFORSEO_B64，2026-12-05 起，ops/geo/dfs_direct.py）：backlink-guard 问的本来就是 DataForSEO 的接口，
+# AIsa 只是转发，直连拿到的是同一份回答。AIsa 余额 11-30 前后见底，12-03 那次 360 次请求、12-05 补跑 160 次请求全是 402。
 #
 # 采样不够就不发布（2026-12-05 起）：有效回答为 0、少于预期一半、任何一个引擎少于它那份的一半、或者一个品牌都没提到，
 # 脚本以 2 退出、不写文件，线上保留上一期；这一步记进 refused，发告警邮件、这次运行标红。其他非 0 退出（脚本出错、
@@ -77,6 +79,7 @@ jobs:
         id: run
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           IN_PERIOD: ${{ inputs.period }}
           IN_BOARDS: ${{ inputs.boards }}
           IN_ROUNDS: ${{ inputs.rounds }}
