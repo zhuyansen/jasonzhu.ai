@@ -95,8 +95,8 @@ const HOW_TO_STEPS = [
     step: "03",
     title: { zh: "一键复制修复处方交给 Cursor / Claude Code，上线后复诊验分", en: "Paste the generated fix prompt into Cursor / Claude Code & re-scan" },
     desc: {
-      zh: "每个扣分项都附带可执行代码修改指令，支持一键汇总复制或直达 Cursor。部署后回到本页重新体检，自动对比上次得分显示复诊涨分（+X 分）。",
-      en: "Every failed check includes an actionable code-change prompt (copy all or open in Cursor). Re-scan after deploying to automatically measure your score delta.",
+      zh: "最该先修的 5 项直接给出实测证据和可执行的代码修改指令；其余扣分项的修法和合并好的一键修复 Prompt 填邮箱解锁，完整报告同时发到邮箱。部署后回到本页重新体检，自动对比上次得分显示复诊涨分（+X 分）。",
+      en: "Your top 5 fixes come with live evidence and a ready-to-run code-change prompt. The remaining fixes and the combined one-click prompt unlock with your email, and the full report is sent to your inbox. Re-scan after deploying to measure your score delta.",
     },
   },
 ];
@@ -140,6 +140,16 @@ const CLINIC_FAQ = [
     a: {
       zh: "Cloudflare 的部分安全规则（如 Bot Fight Mode、开启“屏蔽 AI 爬虫”或对非常规 User-Agent 弹出 403 / Just a moment 质询页）会把 ChatGPT-User、PerplexityBot 一起拦下。检查 Cloudflare Security → Bots 与 WAF 自定义规则，放行你要获取流量的搜索型 AI 爬虫即可。",
       en: "Cloudflare Bot Fight Mode, 'Block AI Bots', or aggressive Managed Challenges return HTTP 403 or 'Just a moment' interstitials to ChatGPT-User and PerplexityBot. Review Cloudflare Security → Bots and allow search/citation crawlers you want traffic from.",
+    },
+  },
+  {
+    q: {
+      zh: "体检是免费的吗？为什么看完整整改清单要填邮箱？",
+      en: "Is the audit free? Why does the full fix list ask for my email?",
+    },
+    a: {
+      zh: "体检本身免费、不用注册：总分、28 项逐项结果、竞品对比，以及最该先修的 5 项的实测证据和修复指令，都直接给。其余扣分项的修法和合并好的一键修复 Prompt 需要填一个邮箱解锁，完整报告会同时发到这个邮箱，方便转给开发同事。邮箱只用来发这份报告，Jason 可能就体检结果给你回一封邮件；不会把你加进任何邮件列表。",
+      en: "The audit is free with no sign-up: your score, all 28 check results, the competitor comparison, and the evidence and fix prompt for your 5 highest-priority issues are shown right away. The fixes for the remaining issues and the combined one-click fix prompt unlock when you enter an email address, and the full report is sent to that address so you can forward it to your developer. The email is used to send this report, and Jason may follow up personally about your results. You are not added to any mailing list.",
     },
   },
   {

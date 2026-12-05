@@ -2,7 +2,7 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const FROM = "GoSail Club <gosail_club@jasonzhu.ai>";
 const SITE_URL = "https://jasonzhu.ai";
 // 进阶版申请审核通知收件人——目前站内唯一管理员邮箱，跟"📊 数据日报"用的是同一个
-const ADMIN_EMAIL = "m17551076169@gmail.com";
+export const ADMIN_EMAIL = "m17551076169@gmail.com";
 
 async function sendEmail(params: {
   to: string[];

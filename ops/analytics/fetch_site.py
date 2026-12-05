@@ -99,6 +99,74 @@ def heard_from(get):
     return {"column": True, "total": sum(c.values()), "counts": c.most_common()}
 
 
+# 只数访客自己在输入框里填域名发起的体检（接口记的 source）。打开别人的报告链接（ai-clinic-share-link）、
+# 加竞品对比（ai-clinic-pk）、标杆同步和巡检都会写体检记录，但那不是「有人来查自己的站」：
+# 11-29 一天就有约 100 条 share-link 记录，是 Top 100 榜单页的报告链接被逐个打开。
+CLINIC_VISITOR_SOURCES = {"ai-clinic-page", "ai-clinic-game", "webmcp-imperative"}
+# 自己的站，不算线索
+CLINIC_OWN_DOMAINS = {"jasonzhu.ai", "www.jasonzhu.ai", "agentskillshub.top", "www.agentskillshub.top"}
+
+
+def clinic(get):
+    """AI 网站急诊室近 7 天的体检和留邮箱（2026-12-05 起有邮箱门禁：留邮箱解锁完整报告）。
+
+    这份数据会进公开仓库的 Actions 摘要和 artifact，所以**不取邮箱**：体检记录只取域名、分数（本来就在站内公开目录里，
+    申请隐藏的不取），留邮箱的只取 7 天合计和分级（不按天拆：哪天只有一个站来扫，按天的数会把那个站和留邮箱的人对上）。
+    邮箱在给 Jason 的即时线索邮件和 Supabase ai_readiness_monitors 里。"""
+    today = today_cst()
+    start = datetime.combine(today - timedelta(days=7), datetime.min.time(), CST)
+    end = datetime.combine(today, datetime.min.time(), CST)
+    y = today - timedelta(days=1)
+
+    def fetch_all(table, params):
+        """分页取全：Supabase 一次最多返回 1000 行，只发一次会悄悄截断"""
+        out, off = [], 0
+        while True:
+            r = get(table, params=params + [("offset", off), ("limit", 1000)])
+            r.raise_for_status()
+            batch = r.json(); out += batch; off += len(batch)
+            if len(batch) < 1000:
+                return out
+
+    # 只取访客自己发起的体检（source 在查询里就筛掉，不然分享链接、标杆同步的记录会占满分页）
+    scans = fetch_all("ai_readiness_scans", [
+        ("select", "domain,score,grade,failed_checks,source,created_at"),
+        ("source", f"in.({','.join(sorted(CLINIC_VISITOR_SOURCES))})"),
+        ("created_at", f"gte.{start.isoformat()}"), ("created_at", f"lt.{end.isoformat()}"),
+        ("or", "(is_hidden.is.null,is_hidden.eq.false)"), ("order", "created_at.asc")])
+    scans7, domains7, yrows = 0, set(), {}
+    for row in scans:
+        if row["domain"] in CLINIC_OWN_DOMAINS:
+            continue
+        d = datetime.fromisoformat(row["created_at"].replace("Z", "+00:00")).astimezone(CST).date()
+        scans7 += 1
+        domains7.add(row["domain"])
+        if d == y:
+            cur = yrows.setdefault(row["domain"], {"domain": row["domain"], "scans": 0})
+            failed = row.get("failed_checks") or []
+            # 同一个域名昨天扫了几次，分数取最后一次
+            cur.update(score=row["score"], grade=row["grade"], failed=len(failed), scans=cur["scans"] + 1,
+                       priced="commercial_legibility.pricing" not in failed)
+
+    # 近 7 天留邮箱的（按 updated_at：同一个人重复留只算最近一次）。没跑 supabase/add-clinic-lead-columns.sql（没有 lead_tier 列）时只有总数
+    window = [("updated_at", f"gte.{start.isoformat()}"), ("updated_at", f"lt.{end.isoformat()}")]
+    try:
+        leads = fetch_all("ai_readiness_monitors", [("select", "domain,lead_tier")] + window)
+        tiered = True
+    except requests.HTTPError as e:
+        if not (e.response is not None and e.response.status_code == 400 and "lead_tier" in e.response.text):  # PostgREST 42703：列还没加
+            raise
+        leads = fetch_all("ai_readiness_monitors", [("select", "domain")] + window)
+        tiered = False
+    leads = [x for x in leads if x["domain"] not in CLINIC_OWN_DOMAINS]   # 自己测的不算
+    return {"date": str(y), "scans_y": sum(v["scans"] for v in yrows.values()), "domains_y": sorted(yrows.values(), key=lambda v: (v["score"], v["domain"])),
+            "scans_7d": scans7, "domains_7d": len(domains7),
+            "leads_7d": {"total": len(leads),
+                         "tiers": Counter(x.get("lead_tier") or "unknown" for x in leads).most_common() if tiered else None,
+                         # 留邮箱率的分子：这 7 天访客自己扫过、又有人留了邮箱的域名数（分母是访客扫过的域名数，口径一致）
+                         "scanned_domains": len({x["domain"] for x in leads} & domains7)}}
+
+
 def orders_heard_from():
     """虎皮椒付费订单的「从哪知道这里」（下单时记在 KV 订单 xhpay_order:<单号> 的 heardFrom，2026-11-26 起）：
     近 7 天（按下单时间，窗口同上）付了钱的订单按来源计数。没付款的订单 24 小时就过期，付过的留 30 天，所以只数 paid / completed。
@@ -333,7 +401,8 @@ def main():
     out = {"ok": True, "errors": {}}
     get = supa()
     for key, fn in (("subscribers", lambda: subscribers(get) if get else None), ("heard_from", lambda: heard_from(get) if get else None),
-                    ("orders_heard_from", orders_heard_from), ("page_views", lambda: page_views(get) if get else None),
+                    ("orders_heard_from", orders_heard_from), ("clinic", lambda: clinic(get) if get else None),
+                    ("page_views", lambda: page_views(get) if get else None),
                     ("kv_pending", lambda: kv_pending(get) if get else None), ("news", news), ("prompt_library", prompt_library),
                     ("workflows", workflows), ("cron_triggers", cron_triggers), ("awesome", awesome), ("sitemap", sitemap)):
         try:

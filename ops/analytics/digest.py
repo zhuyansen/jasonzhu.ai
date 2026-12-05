@@ -5,7 +5,8 @@ from common import AI_REFERRERS, CST, is_ai_referrer, load, today_cst
 CONVERSIONS = {"newsletter_subscribe": "邮件订阅", "club_apply_submit": "GoSail Club 申请", "checkout_order_created": "创建支付订单",
                "prompt_copy": "复制提示词", "prompt_try_claude": "在 Claude 里试试",
                "github_click": "去 GitHub", "referral_click": "点推荐或合作链接", "payment_picker_result": "收款选择器出结果",
-               "ai_readiness_scan": "AI 网站急诊室查站", "wechat_copy": "复制微信号", "contact_click": "点邮箱或 X 私信"}  # 和 src/lib/track.ts 的 TrackEvent 对应
+               "ai_readiness_scan": "AI 网站急诊室查站", "ai_readiness_unlock": "急诊室留邮箱解锁完整报告",
+               "wechat_copy": "复制微信号", "contact_click": "点邮箱或 X 私信"}  # 和 src/lib/track.ts 的 TrackEvent 对应
 # 「从哪知道这里」的值 → 日报里的叫法，和 src/lib/heard-from.ts 的 HEARD_FROM_OPTIONS 对应；"" 是没填
 HEARD_FROM_LABELS = {"chatgpt": "ChatGPT", "perplexity": "Perplexity", "gemini": "Gemini/AI 模式", "claude": "Claude",
                      "doubao": "豆包", "kimi": "Kimi", "deepseek": "DeepSeek", "other_ai": "其他 AI",
@@ -341,6 +342,44 @@ if sub:
         w("> 用的是 anon key 读的（本地调试）；CI 用 service key。")
 else:
     w("> ⚠️ 没取到订阅数据")
+w()
+
+# ───────────── 急诊室线索 ─────────────
+# 2026-12-05 起急诊室有邮箱门禁。这一节进公开仓库的 Actions 摘要，所以只写数量和本来就公开的域名，不写邮箱
+CLINIC_TIER = {"hot": "热", "warm": "温", "cool": "凉", "unknown": "未分级"}
+CLINIC_LOW_SCORE = 75      # 低于这个分数的站值得主动联系
+
+
+def clinic_leads_part(d):
+    if not d["total"]:
+        return "0"
+    if not d["tiers"]:
+        return f"{d['total']}（没分级：先跑 supabase/add-clinic-lead-columns.sql）"
+    return f"{d['total']}（" + " · ".join(f"{CLINIC_TIER.get(k, k)} {v}" for k, v in d["tiers"]) + "）"
+
+
+cl = site.get("clinic") if site.get("ok") else None
+w("## 🩺 急诊室线索")
+if not site.get("ok"):
+    w("> ⚠️ 没取到站内数据（fetch_site 整体失败，见上面的报错），这一节空着")
+elif cl:
+    leads = cl["leads_7d"]
+    rate = f"，留邮箱率 {leads['scanned_domains'] / cl['domains_7d'] * 100:.0f}%（{leads['scanned_domains']}/{cl['domains_7d']} 个访客扫过的站）" if cl["domains_7d"] else ""
+    w(f"昨天（{cl['date'][5:]}）：体检 {cl['scans_y']} 次 / {len(cl['domains_y'])} 个域名")
+    w(f"近 7 天：体检 {cl['scans_7d']} 次 / {cl['domains_7d']} 个域名 · 留邮箱 {clinic_leads_part(leads)}{rate}")
+    w("留邮箱的人是谁，看当时收到的「🩺 急诊室线索」邮件或 Supabase `ai_readiness_monitors`。这封日报的内容是公开的：不写邮箱，留邮箱也只给 7 天合计，不按天拆。")
+    low = [x for x in cl["domains_y"] if x["score"] < CLINIC_LOW_SCORE]
+    if low:
+        w()
+        w(f"昨天体检、低于 {CLINIC_LOW_SCORE} 分的站（站内公开目录里本来就有；💰 = 页面上读得到价格，多半在卖东西）：")
+        for x in low[:15]:
+            w(f"- {'💰 ' if x['priced'] else ''}`{x['domain']}` {x['score']} 分 {x['grade']} 级 · 待修 {x['failed']} 项" + (f" · 扫了 {x['scans']} 次" if x["scans"] > 1 else ""))
+        if len(low) > 15:
+            w(f"- …还有 {len(low) - 15} 个")
+elif (site.get("errors") or {}).get("clinic"):
+    w(f"> ⚠️ 没取到急诊室数据：{site['errors']['clinic']}")
+else:
+    w("> ⏸ 未接入（没配 Supabase）")
 w()
 
 # ───────────── 文章阅读（站内计数器） ─────────────
