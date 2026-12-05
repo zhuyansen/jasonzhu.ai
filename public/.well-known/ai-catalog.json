@@ -1,0 +1,51 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "JasonZhu.AI",
+    "identifier": "did:web:jasonzhu.ai",
+    "url": "https://jasonzhu.ai"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:jasonzhu.ai:mcp:server",
+      "displayName": "JasonZhu.AI Remote MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://jasonzhu.ai/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "compare SaaS Merchant of Record net payouts for $20",
+        "run 28-check AI readiness and GEO audit on a domain",
+        "query monthly AI visibility index leaderboard"
+      ]
+    },
+    {
+      "identifier": "urn:air:jasonzhu.ai:skills:index",
+      "displayName": "JasonZhu.AI Agent Skills Discovery Index",
+      "type": "application/json",
+      "url": "https://jasonzhu.ai/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "load open-source GEO entity gap audit SKILL.md",
+        "verify SHA-256 digests for JasonZhu.AI skills"
+      ]
+    },
+    {
+      "identifier": "urn:air:jasonzhu.ai:search:markdown",
+      "displayName": "JasonZhu.AI Search for Agents",
+      "type": "text/markdown",
+      "url": "https://jasonzhu.ai/.well-known/search?q={query}",
+      "representativeQueries": [
+        "search jasonzhu.ai articles on GEO, Stripe, and MoR",
+        "find guides on going global for indie SaaS founders"
+      ]
+    },
+    {
+      "identifier": "urn:air:jasonzhu.ai:api:catalog",
+      "displayName": "JasonZhu.AI API Catalog & OpenAPI 3.1",
+      "type": "application/linkset+json",
+      "url": "https://jasonzhu.ai/.well-known/api-catalog",
+      "representativeQueries": [
+        "inspect JasonZhu.AI public read-only API endpoints",
+        "read OpenAPI 3.1 specification for jasonzhu.ai"
+      ]
+    }
+  ]
+}
