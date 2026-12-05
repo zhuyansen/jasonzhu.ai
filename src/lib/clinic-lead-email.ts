@@ -12,12 +12,14 @@ import type { LeadSignals } from "./clinic-gate";
 const SITE_URL = "https://jasonzhu.ai";
 
 /**
- * 报告邮件结尾的种子案例邀请。只说在找 3 个品牌做首批案例、怎么报名，不写价格和折扣：
- * 条件由 Jason 回信时按对方情况谈。要改说法、或者名额满了要撤掉，改这里（设成 null 就不出现）。
+ * 报告邮件结尾的种子案例邀请：在找 3 个品牌做首批案例、按成本价收多少、怎么报名。
+ * 价格一次写清（2026-12-05 Jason 定的：首批按成本价 $500–$1,000 换公开署名案例）：不写的话对方会当成免费，
+ * 回信再报价就像先免费后收费；付过钱的客户才会安排人改站，没人改站就没有「改造后」那次测量。
+ * 要改说法、或者名额满了要撤掉，改这里（设成 null 就不出现）。
  */
 const SEED_CASE_INVITE: { zh: string; en: string } | null = {
-  zh: "这份体检只看技术底座：AI 爬虫和助手能不能进来、读不读得懂。它不回答「买家问 ChatGPT、Perplexity、Google AI 时会不会推荐你」，那要拿你这个品类的真实问题去实测。我正在找 3 个出海品牌做首批 GEO 案例：30 天，改造前后各测一次，结果经你同意后公开。想让 {domain} 进来的话，直接回这封邮件，告诉我 3 个你的买家会问 AI 的问题。",
-  en: "This audit covers the technical base: whether AI crawlers and assistants can get in and read the site. It does not tell you whether ChatGPT, Perplexity or Google AI recommend you when buyers ask. That takes a prompt panel run on real questions from your category. I am looking for 3 brands to work with as founding GEO case studies: 30 days, measured before and after, published only with your permission. If you would like {domain} considered, reply to this email with 3 questions your buyers ask AI.",
+  zh: "这份体检只看技术底座：AI 爬虫和助手能不能进来、读不读得懂。它不回答「买家问 ChatGPT、Perplexity、Google AI 时会不会推荐你」，那要拿你这个品类的真实问题去实测。我正在找 3 个出海品牌做首批 GEO 案例：30 天，改造前后各测一次，结果经你同意后署名公开。首批按成本价收 $500–$1,000（覆盖测量接口费用和工时），正式的 30 天冲刺是 $3,500 起。想让 {domain} 进来的话，直接回这封邮件，告诉我 3 个你的买家会问 AI 的问题。",
+  en: "This audit covers the technical base: whether AI crawlers and assistants can get in and read the site. It does not tell you whether ChatGPT, Perplexity or Google AI recommend you when buyers ask. That takes a prompt panel run on real questions from your category. I am looking for 3 brands to work with as founding GEO case studies: 30 days, measured before and after, published under your brand name only with your permission. Founding cases are priced at cost, $500–$1,000 (measurement API fees and working hours); the regular 30-day sprint starts at $3,500. If you would like {domain} considered, reply to this email with 3 questions your buyers ask AI.",
 };
 
 export interface ClinicLead {

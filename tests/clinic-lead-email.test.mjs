@@ -76,6 +76,7 @@ test("报告邮件：英文版列全部失败项、带完整修复 Prompt，对�
   assert.ok(html.includes("FULL PROMPT"), "缺合并好的修复 Prompt");
   assert.ok(html.includes("https://jasonzhu.ai/en/go-global/ai-readiness?domain=sifely.com"));
   assert.ok(html.includes("founding GEO case studies") && html.includes("sifely.com considered"), "缺种子案例邀请");
+  assert.ok(html.includes("$500–$1,000") && text.includes("$500–$1,000"), "种子案例的成本价要一次写清");
   assert.ok(html.includes("you have not been added to any mailing list"));
   assert.ok(!html.includes("{domain}"), "占位符没替换");
   assertNoInjectedMarkup(html);
@@ -88,7 +89,7 @@ test("报告邮件：中文版、全部通过的报告", () => {
   const zh = renderClinicReportEmail(lead({ lang: "zh" }), r, failedByPriority(r));
   assert.equal(zh.subject, "sifely.com 的 AI 可读性体检：70 分，完整整改清单在这里");
   assert.ok(zh.html.includes("得分 70/100（B 级）· 8 项检查通过 1 项 · 待修 7 项"));
-  assert.ok(zh.html.includes("完整指令") && zh.html.includes("首批 GEO 案例"));
+  assert.ok(zh.html.includes("完整指令") && zh.html.includes("首批 GEO 案例") && zh.html.includes("成本价收 $500–$1,000"));
   assert.ok(zh.html.includes("https://jasonzhu.ai/zh/go-global/ai-readiness?domain=sifely.com"));
   assertNoInjectedMarkup(zh.html);
 
