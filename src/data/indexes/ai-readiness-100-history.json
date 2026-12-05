@@ -1,0 +1,33 @@
+{
+  "slug": "ai-readiness-100",
+  "issues": [
+    {
+      "issue": "2026-11",
+      "date": "2026-11-29",
+      "checks_total": 26,
+      "core_checks": 22,
+      "experimental_checks": 4,
+      "sites_ok": 100,
+      "avg_score": 68.5,
+      "avg_core_score": 75.6,
+      "grade_a_count": 18,
+      "llms_txt_passed_pct": 70,
+      "ai_crawlers_blocked_pct": 12,
+      "csv": "https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-11.csv"
+    },
+    {
+      "issue": "2026-12",
+      "date": "2026-12-05",
+      "checks_total": 28,
+      "core_checks": 24,
+      "experimental_checks": 4,
+      "sites_ok": 100,
+      "avg_score": 69.8,
+      "avg_core_score": 77,
+      "grade_a_count": 23,
+      "llms_txt_passed_pct": 71,
+      "ai_crawlers_blocked_pct": 10,
+      "csv": "https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-12.csv"
+    }
+  ]
+}

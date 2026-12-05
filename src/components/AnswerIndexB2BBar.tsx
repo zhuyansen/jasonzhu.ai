@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { CLINIC_CHECKS } from "@/lib/check-counts";
 
 interface Props {
   lang: "zh" | "en";
@@ -36,8 +37,8 @@ export default function AnswerIndexB2BBar({ lang, indexLabel }: Props) {
           </h2>
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
             {isZh
-              ? "输入域名立即跑 26 项零 JS AI 可读性扫描；或直接预约 Jason Zhu (Yansen Zhu) 获取 1 页实体缺口 + 品牌词归因诊断书，也可直接拿走开源 SKILL.md 自己跑。"
-              : "Run an instant 26-check zero-JS AI Readiness scan on your domain, grab our open-source GEO SKILL.md playbooks, or book a 1-page Entity Gap & AEO Sprint diagnostic with Jason Zhu (Yansen Zhu)."}
+              ? `输入域名立即跑 ${CLINIC_CHECKS} 项零 JS AI 可读性扫描；或直接预约 Jason Zhu (Yansen Zhu) 获取 1 页实体缺口 + 品牌词归因诊断书，也可直接拿走开源 SKILL.md 自己跑。`
+              : `Run an instant ${CLINIC_CHECKS}-check zero-JS AI Readiness scan on your domain, grab our open-source GEO SKILL.md playbooks, or book a 1-page Entity Gap & AEO Sprint diagnostic with Jason Zhu (Yansen Zhu).`}
           </p>
         </div>
 

@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
-import indexData from "@/data/indexes/ai-readiness-100-2026-11.json";
+// 最新一期（run_readiness_100.mjs --latest-json 覆盖），按期存档的是 ai-readiness-100-YYYY-MM.json；往期表读 -history.json
+import indexData from "@/data/indexes/ai-readiness-100-latest.json";
+import historyData from "@/data/indexes/ai-readiness-100-history.json";
 import ReadinessIndexView, { type ReadinessIndexData } from "./ReadinessIndexView";
+import type { ReadinessHistory } from "./ReadinessHistoryTable";
 import AnswerIndexB2BBar from "@/components/AnswerIndexB2BBar";
 
 const PATH = "/geo/ai-readiness-100";
@@ -29,8 +32,8 @@ export async function generateMetadata({
         ? `Top 100 AI SaaS 与开发工具「AI 可读性」月榜（${data.issue}）— Jason Zhu GEO`
         : `Top 100 AI SaaS & Dev Tools AI Readiness Index (${data.issue}) — Jason Zhu GEO`,
       description: isZh
-        ? `26 项真实 HTTP 探测 ${data.methodology.total_sites_ok} 个第三方知名 AI 产品、MoR 收款、开发基建、MCP 目录与 GEO 工具站：平均总分 ${data.summary.avg_score}/100，${data.summary.llms_txt_passed_pct}% 已上线 /llms.txt，${data.summary.ai_crawlers_blocked_pct}% 封禁 AI 爬虫。`
-        : `Live 26-check HTTP audit of ${data.methodology.total_sites_ok} third-party AI apps, payment platforms, dev infra, MCP directories, and GEO tools: ${data.summary.avg_score}/100 avg score, ${data.summary.llms_txt_passed_pct}% shipping /llms.txt, ${data.summary.ai_crawlers_blocked_pct}% blocking AI bots.`,
+        ? `${data.methodology.checks_total} 项真实 HTTP 探测 ${data.methodology.total_sites_ok} 个第三方知名 AI 产品、MoR 收款、开发基建、MCP 目录与 GEO 工具站：平均总分 ${data.summary.avg_score}/100，${data.summary.llms_txt_passed_pct}% 已上线 /llms.txt，${data.summary.ai_crawlers_blocked_pct}% 封禁 AI 爬虫。`
+        : `Live ${data.methodology.checks_total}-check HTTP audit of ${data.methodology.total_sites_ok} third-party AI apps, payment platforms, dev infra, MCP directories, and GEO tools: ${data.summary.avg_score}/100 avg score, ${data.summary.llms_txt_passed_pct}% shipping /llms.txt, ${data.summary.ai_crawlers_blocked_pct}% blocking AI bots.`,
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {
@@ -82,8 +85,8 @@ export default async function AiReadiness100GeoPage({
           },
         ],
         variableMeasured: [
-          "Total AI Readiness Score (0–100 across 26 live HTTP checks)",
-          "Core AI Search Score (0–100 across 22 core checks)",
+          `Total AI Readiness Score (0–100 across ${data.methodology.checks_total} live HTTP checks)`,
+          `Core AI Search Score (0–100 across ${data.methodology.core_checks} core checks)`,
           "Experimental Agent Protocol Score (0–17 across llms.txt, WebMCP, MCP Server Card)",
           "AI Crawler Access & WAF Bot Detection",
           "Zero-JS HTML Readability & Schema.org JSON-LD",
@@ -163,7 +166,7 @@ export default async function AiReadiness100GeoPage({
 
       <AnswerIndexB2BBar lang={lang} indexLabel={{ zh: "Top 100 AI SaaS 可读性月榜", en: "AI Readiness 100 Index" }} />
 
-      <ReadinessIndexView data={data} lang={lang} />
+      <ReadinessIndexView data={data} lang={lang} history={historyData as ReadinessHistory} />
 
       {/* Sibling GEO Indices */}
       <section className="mt-12 pt-6 border-t border-gray-200">

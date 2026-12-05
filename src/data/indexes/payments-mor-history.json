@@ -1,0 +1,257 @@
+{
+  "slug": "ai-saas-payments-mor",
+  "issues": [
+    {
+      "issue": "2026-11",
+      "date": "2026-11-29",
+      "total_valid_answers": 151,
+      "engines": [
+        "chatgpt",
+        "perplexity",
+        "gemini_app",
+        "ai_mode"
+      ],
+      "csv": "https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/payments-mor/payments-mor-answer-index-2026-11.csv",
+      "brands": [
+        {
+          "id": "paddle",
+          "name": "Paddle",
+          "presence_pct": 93.4,
+          "recommended_pct": 69.5,
+          "first_pick_pct": 41.1
+        },
+        {
+          "id": "stripe",
+          "name": "Stripe",
+          "presence_pct": 86.1,
+          "recommended_pct": 55.0,
+          "first_pick_pct": 25.8
+        },
+        {
+          "id": "lemon_squeezy",
+          "name": "Lemon Squeezy",
+          "presence_pct": 80.8,
+          "recommended_pct": 42.4,
+          "first_pick_pct": 3.3
+        },
+        {
+          "id": "polar",
+          "name": "Polar",
+          "presence_pct": 65.6,
+          "recommended_pct": 43.7,
+          "first_pick_pct": 8.6
+        },
+        {
+          "id": "creem",
+          "name": "Creem",
+          "presence_pct": 45.7,
+          "recommended_pct": 36.4,
+          "first_pick_pct": 9.9
+        },
+        {
+          "id": "dodo_payments",
+          "name": "Dodo Payments",
+          "presence_pct": 45.7,
+          "recommended_pct": 31.8,
+          "first_pick_pct": 6.0
+        },
+        {
+          "id": "paypal_braintree",
+          "name": "PayPal / Braintree",
+          "presence_pct": 35.8,
+          "recommended_pct": 7.9,
+          "first_pick_pct": 2.6
+        },
+        {
+          "id": "fastspring",
+          "name": "FastSpring",
+          "presence_pct": 27.2,
+          "recommended_pct": 19.9,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "adyen",
+          "name": "Adyen",
+          "presence_pct": 18.5,
+          "recommended_pct": 10.6,
+          "first_pick_pct": 2.6
+        },
+        {
+          "id": "paypro_global",
+          "name": "PayPro Global",
+          "presence_pct": 9.9,
+          "recommended_pct": 6.6,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "gumroad",
+          "name": "Gumroad",
+          "presence_pct": 7.3,
+          "recommended_pct": 5.3,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "airwallex",
+          "name": "Airwallex",
+          "presence_pct": 4.6,
+          "recommended_pct": 2.6,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "waffo",
+          "name": "Waffo",
+          "presence_pct": 4.0,
+          "recommended_pct": 2.6,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "chargebee",
+          "name": "Chargebee",
+          "presence_pct": 3.3,
+          "recommended_pct": 2.0,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "verifone_2checkout",
+          "name": "2Checkout (Verifone)",
+          "presence_pct": 3.3,
+          "recommended_pct": 1.3,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "whop",
+          "name": "Whop",
+          "presence_pct": 2.6,
+          "recommended_pct": 0.0,
+          "first_pick_pct": 0.0
+        }
+      ]
+    },
+    {
+      "issue": "2026-12",
+      "date": "2026-12-05",
+      "total_valid_answers": 157,
+      "engines": [
+        "chatgpt",
+        "perplexity",
+        "gemini_app",
+        "ai_mode"
+      ],
+      "csv": "https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/payments-mor/payments-mor-answer-index-2026-12.csv",
+      "brands": [
+        {
+          "id": "paddle",
+          "name": "Paddle",
+          "presence_pct": 94.9,
+          "recommended_pct": 77.7,
+          "first_pick_pct": 41.4
+        },
+        {
+          "id": "stripe",
+          "name": "Stripe",
+          "presence_pct": 82.8,
+          "recommended_pct": 54.8,
+          "first_pick_pct": 20.4
+        },
+        {
+          "id": "lemon_squeezy",
+          "name": "Lemon Squeezy",
+          "presence_pct": 79.0,
+          "recommended_pct": 44.6,
+          "first_pick_pct": 7.0
+        },
+        {
+          "id": "polar",
+          "name": "Polar",
+          "presence_pct": 69.4,
+          "recommended_pct": 50.3,
+          "first_pick_pct": 10.2
+        },
+        {
+          "id": "creem",
+          "name": "Creem",
+          "presence_pct": 52.2,
+          "recommended_pct": 42.0,
+          "first_pick_pct": 8.9
+        },
+        {
+          "id": "dodo_payments",
+          "name": "Dodo Payments",
+          "presence_pct": 51.6,
+          "recommended_pct": 42.7,
+          "first_pick_pct": 6.4
+        },
+        {
+          "id": "fastspring",
+          "name": "FastSpring",
+          "presence_pct": 35.0,
+          "recommended_pct": 27.4,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "paypal_braintree",
+          "name": "PayPal / Braintree",
+          "presence_pct": 33.8,
+          "recommended_pct": 8.9,
+          "first_pick_pct": 1.9
+        },
+        {
+          "id": "adyen",
+          "name": "Adyen",
+          "presence_pct": 20.4,
+          "recommended_pct": 10.2,
+          "first_pick_pct": 1.9
+        },
+        {
+          "id": "paypro_global",
+          "name": "PayPro Global",
+          "presence_pct": 10.8,
+          "recommended_pct": 8.9,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "whop",
+          "name": "Whop",
+          "presence_pct": 7.0,
+          "recommended_pct": 1.3,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "chargebee",
+          "name": "Chargebee",
+          "presence_pct": 5.1,
+          "recommended_pct": 2.5,
+          "first_pick_pct": 1.3
+        },
+        {
+          "id": "waffo",
+          "name": "Waffo",
+          "presence_pct": 4.5,
+          "recommended_pct": 3.8,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "gumroad",
+          "name": "Gumroad",
+          "presence_pct": 4.5,
+          "recommended_pct": 3.2,
+          "first_pick_pct": 0.0
+        },
+        {
+          "id": "airwallex",
+          "name": "Airwallex",
+          "presence_pct": 2.5,
+          "recommended_pct": 1.3,
+          "first_pick_pct": 0.6
+        },
+        {
+          "id": "verifone_2checkout",
+          "name": "2Checkout (Verifone)",
+          "presence_pct": 1.9,
+          "recommended_pct": 1.3,
+          "first_pick_pct": 0.0
+        }
+      ]
+    }
+  ]
+}

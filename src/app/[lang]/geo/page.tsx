@@ -5,7 +5,9 @@ import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import rawLeaderboard from "@/generated/ai-visibility-leaderboard.json";
 // 收款榜最新一期（每月任务覆盖 payments-mor-latest.json，按期存档的是 payments-mor-YYYY-MM.json）
 import paymentsData from "@/data/indexes/payments-mor-latest.json";
-import readinessData from "@/data/indexes/ai-readiness-100-2026-11.json";
+// 可读性榜最新一期（run_readiness_100.mjs --latest-json 覆盖）
+import readinessData from "@/data/indexes/ai-readiness-100-latest.json";
+import { CLINIC_CHECKS, CLINIC_EXPERIMENTAL_CHECKS as CLINIC_EXPERIMENTAL } from "@/lib/check-counts";
 import top50CeosData from "@/data/indexes/top50-ai-ceos-entity-2026-12.json";
 import { fmt, stats as crawlerStats } from "@/lib/ai-crawler-stats";
 import type { Lang, LeaderboardData } from "./LeaderboardClient";
@@ -14,6 +16,7 @@ import type { ReadinessIndexData } from "./ai-readiness-100/ReadinessIndexView";
 import type { Top50CeosIndexData } from "./top50-ai-ceos/Top50CeosView";
 
 const PAGE_PATH = "/geo";
+
 
 export async function generateStaticParams() {
   return [{ lang: "zh" }, { lang: "en" }];
@@ -33,8 +36,8 @@ export async function generateMetadata({
         ? "Jason Zhu GEO — Empirical AI Visibility Indices, Top 50 AI CEOs Entity Index & Audit Tools"
         : "Jason Zhu GEO — 实证 AI 搜索推荐榜、Top 50 AI CEO 实体榜与诊断工具",
       description: isEn
-        ? "Jason Zhu GEO is an independent empirical GEO research hub: a16z Top 50 Gen AI CEOs Entity Health Index, 4-engine AI SaaS Payments & MoR Answer Index, China-Originated Global AI Tools Index, Top 100 AI Readiness Index, and free DeepSeek Entity & 26-check AI Readiness clinics (CC BY 4.0)."
-        : "Jason Zhu GEO 是前搜广推算法工程师 Jason Zhu（祝彦森）维护的独立实证 GEO 中心：收录四大实证榜单（a16z Top 50 AI CEO 实体得分榜、收款/MoR 四引擎推荐榜、中国出海 AI 工具月榜、Top 100 AI 可读性实测）、免费 DeepSeek 实体体检与 26 项 AI 网站诊断（CC BY 4.0）。",
+        ? `Jason Zhu GEO is an independent empirical GEO research hub: a16z Top 50 Gen AI CEOs Entity Health Index, 4-engine AI SaaS Payments & MoR Answer Index, China-Originated Global AI Tools Index, Top 100 AI Readiness Index, and free DeepSeek Entity & ${CLINIC_CHECKS}-check AI Readiness clinics (CC BY 4.0).`
+        : `Jason Zhu GEO 是前搜广推算法工程师 Jason Zhu（祝彦森）维护的独立实证 GEO 中心：收录四大实证榜单（a16z Top 50 AI CEO 实体得分榜、收款/MoR 四引擎推荐榜、中国出海 AI 工具月榜、Top 100 AI 可读性实测）、免费 DeepSeek 实体体检与 ${CLINIC_CHECKS} 项 AI 网站诊断（CC BY 4.0）。`,
       alternates: {
         canonical: `${SITE_URL}/${lang}${PAGE_PATH}`,
         languages: {
@@ -180,7 +183,7 @@ export default async function JasonZhuGeoHubPage({
             href={`/${lang}/go-global/ai-readiness`}
             className="rounded-lg bg-gray-900 text-white px-3.5 py-2 hover:bg-gray-800 transition-colors"
           >
-            {isEn ? "Run Free 26-Check AI Readiness Audit →" : "免费跑 26 项 AI 网站诊断 →"}
+            {isEn ? `Run Free ${CLINIC_CHECKS}-Check AI Readiness Audit →` : `免费跑 ${CLINIC_CHECKS} 项 AI 网站诊断 →`}
           </Link>
           <Link
             href={`/${lang}/research/ai-crawlers`}
@@ -310,8 +313,8 @@ export default async function JasonZhuGeoHubPage({
             <span className="text-xs font-mono text-gray-500">
               {r100.issue} ·{" "}
               {isEn
-                ? `${r100.methodology.total_sites_ok} third-party domains · 26 live HTTP checks · Avg ${r100.summary.avg_score}/100`
-                : `${r100.methodology.total_sites_ok} 个第三方域名 · 26 项实时探测 · 均分 ${r100.summary.avg_score}/100`}
+                ? `${r100.methodology.total_sites_ok} third-party domains · ${r100.methodology.checks_total} live HTTP checks · Avg ${r100.summary.avg_score}/100`
+                : `${r100.methodology.total_sites_ok} 个第三方域名 · ${r100.methodology.checks_total} 项实时探测 · 均分 ${r100.summary.avg_score}/100`}
             </span>
             <span className="text-[11px] px-2.5 py-0.5 rounded-full font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
               {isEn ? "Index #2 · Live" : "月榜 #2 · 已发布"}
@@ -418,14 +421,14 @@ export default async function JasonZhuGeoHubPage({
             href={`/${lang}/go-global/ai-readiness`}
             className="rounded-2xl border border-gray-200 bg-white p-5 hover:border-gray-300 transition-colors"
           >
-            <p className="text-xs font-mono text-emerald-700 mb-1">26 CHECKS · FREE</p>
+            <p className="text-xs font-mono text-emerald-700 mb-1">{CLINIC_CHECKS} CHECKS · FREE</p>
             <h3 className="text-base font-bold text-gray-900 mb-1.5">
               {isEn ? "AI Readiness & GEO Audit Clinic" : "AI 网站可读性与 GEO 急诊室"}
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed">
               {isEn
-                ? "Enter any domain for 26 live HTTP checks (22 Core + 4 Experimental + L6 Watchlist), head-to-head competitor PK, permanent ?domain= report URLs, and Cursor/Claude Code fix prompts."
-                : "输入任意域名 3 秒实测 26 项 AI 抓取与可读性指标，支持竞品同屏 PK、生成永久 ?domain= 分享链接和一键 Cursor / Claude Code 修复指令。"}
+                ? `Enter any domain for ${CLINIC_CHECKS} live HTTP checks (${CLINIC_CHECKS - CLINIC_EXPERIMENTAL} Core + ${CLINIC_EXPERIMENTAL} Experimental + L6 Watchlist), head-to-head competitor PK, permanent ?domain= report URLs, and Cursor/Claude Code fix prompts.`
+                : `输入任意域名 3 秒实测 ${CLINIC_CHECKS} 项 AI 抓取与可读性指标，支持竞品同屏 PK、生成永久 ?domain= 分享链接和一键 Cursor / Claude Code 修复指令。`}
             </p>
           </Link>
 

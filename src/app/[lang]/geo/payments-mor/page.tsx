@@ -4,8 +4,12 @@ import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 // 最新一期（每月任务覆盖 payments-mor-latest.json，按期存档的是 payments-mor-YYYY-MM.json）
 import indexData from "@/data/indexes/payments-mor-latest.json";
+// 往期（每月任务往里追加一期），页面上的「往期对比」用它
+import historyData from "@/data/indexes/payments-mor-history.json";
 import AnswerIndexView, { type AnswerIndexData } from "./AnswerIndexView";
+import type { IndexHistory } from "./IndexHistoryTable";
 import AnswerIndexB2BBar from "@/components/AnswerIndexB2BBar";
+import { CLINIC_CHECKS, READINESS_LATEST } from "@/lib/check-counts";
 
 const PATH = "/geo/payments-mor";
 const CSV_PATH = "/data/ai-visibility/payments-mor.csv";
@@ -54,6 +58,7 @@ export default async function PaymentsMorGeoPage({
   const lang: "zh" | "en" = rawLang === "en" ? "en" : "zh";
   const isZh = lang === "zh";
   const data = indexData as AnswerIndexData;
+  const history = historyData as IndexHistory;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -142,13 +147,25 @@ export default async function PaymentsMorGeoPage({
             {isZh ? `收款与 MoR 月榜 · ${data.issue}` : `Payments & MoR · ${data.issue}`}
           </li>
         </ol>
-        <a
-          href={CSV_PATH}
-          download
-          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300"
-        >
-          {isZh ? "下载原始 CSV (CC BY 4.0) ↓" : "Download CSV (CC BY 4.0) ↓"}
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          {history.issues.length > 1 && (
+            <a
+              href="#history"
+              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300"
+            >
+              {isZh
+                ? `往期对比（${history.issues.map((i) => i.issue).join(" / ")}）↓`
+                : `Past issues (${history.issues.map((i) => i.issue).join(" / ")}) ↓`}
+            </a>
+          )}
+          <a
+            href={CSV_PATH}
+            download
+            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300"
+          >
+            {isZh ? "下载原始 CSV (CC BY 4.0) ↓" : "Download CSV (CC BY 4.0) ↓"}
+          </a>
+        </div>
       </nav>
 
       {/* Header */}
@@ -168,7 +185,7 @@ export default async function PaymentsMorGeoPage({
 
       <AnswerIndexB2BBar lang={lang} indexLabel={{ zh: "收款与 MoR 四引擎月榜", en: "Payments & MoR Answer Index" }} />
 
-      <AnswerIndexView data={data} lang={lang} />
+      <AnswerIndexView data={data} lang={lang} history={history} clinicChecks={CLINIC_CHECKS} />
 
       {/* Sibling GEO Indices */}
       <section className="mt-12 pt-6 border-t border-gray-200">
@@ -184,7 +201,7 @@ export default async function PaymentsMorGeoPage({
               {isZh ? "月榜 #2：Top 100 AI SaaS 可读性实测" : "Index #2: Top 100 AI SaaS Readiness"}
             </div>
             <div className="text-xs text-gray-500 mt-1">
-              {isZh ? "100 个第三方知名域名 · 26 项真实 HTTP 探测" : "100 third-party domains · 26 live HTTP checks"}
+              {isZh ? `100 个第三方知名域名 · ${READINESS_LATEST.checks} 项真实 HTTP 探测` : `100 third-party domains · ${READINESS_LATEST.checks} live HTTP checks`}
             </div>
           </Link>
           <Link

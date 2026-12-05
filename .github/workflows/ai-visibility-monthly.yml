@@ -130,6 +130,7 @@ jobs:
                 --issue "$PERIOD" \
                 --out-json "src/data/indexes/payments-mor-$PERIOD.json" \
                 --latest-json src/data/indexes/payments-mor-latest.json \
+                --history-json src/data/indexes/payments-mor-history.json \
                 --out-csv public/data/ai-visibility/payments-mor.csv
               RC2=$?
               set -e

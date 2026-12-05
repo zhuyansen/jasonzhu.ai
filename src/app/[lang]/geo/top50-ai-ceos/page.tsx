@@ -5,6 +5,7 @@ import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import rawData from "@/data/indexes/top50-ai-ceos-entity-2026-12.json";
 import Top50CeosView, { type Top50CeosIndexData } from "./Top50CeosView";
 import EntityCheckerClient from "../entity-checker/EntityCheckerClient";
+import { READINESS_LATEST } from "@/lib/check-counts";
 
 const PATH = "/geo/top50-ai-ceos";
 const CSV_PATH = "/data/ai-visibility/top50-ai-ceos-entity.csv";
@@ -209,7 +210,7 @@ export default async function Top50AiCeosGeoPage({
               {isZh ? "月榜 #2：Top 100 AI 可读性榜" : "Index #2: AI Readiness 100"}
             </div>
             <div className="text-xs text-gray-500 mt-1">
-              {isZh ? "100 站 × 26 项实时 HTTP 探测" : "100 sites × 26 live HTTP probes"}
+              {isZh ? `100 站 × ${READINESS_LATEST.checks} 项实时 HTTP 探测` : `100 sites × ${READINESS_LATEST.checks} live HTTP probes`}
             </div>
           </Link>
           <Link
