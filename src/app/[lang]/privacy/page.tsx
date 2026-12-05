@@ -41,7 +41,7 @@ export default async function PrivacyPage({
         {isZh ? "隐私政策" : "Privacy Policy"}
       </h1>
       <p className="text-sm text-gray-400 mb-8">
-        {isZh ? "最后更新：2026年11月21日" : "Last updated: November 21, 2026"}
+        {isZh ? "最后更新：2026年12月5日" : "Last updated: December 5, 2026"}
       </p>
 
       <div className="prose prose-gray max-w-none space-y-6">
@@ -62,6 +62,11 @@ export default async function PrivacyPage({
             </li>
             <li>
               {isZh
+                ? "邮箱地址和您体检的域名（当您在「AI 网站急诊室」填邮箱解锁完整报告时）；同时记录体检得分、访问来源和大致所在国家"
+                : "Email address and the domain you audited (when you enter your email in the AI Website Clinic to unlock a full report), together with the audit score, the referring site and your approximate country"}
+            </li>
+            <li>
+              {isZh
                 ? "访问数据：用 Vercel Analytics（不用 Cookie）、Google Analytics 4、PostHog（无第三方 Cookie）和 Microsoft Clarity 统计访问来源、浏览的页面和站内操作；Clarity 会录下页面上的点击和滚动（会话录屏），表单输入会被遮挡"
                 : "Visit data: we use Vercel Analytics (cookieless), Google Analytics 4, PostHog (cookieless localStorage/memory) and Microsoft Clarity to see where visits come from, which pages are viewed and what is clicked; Clarity records clicks and scrolling on the page (session replays) with form input masked"}
             </li>
@@ -79,8 +84,8 @@ export default async function PrivacyPage({
           </h2>
           <p className="text-gray-600 leading-relaxed">
             {isZh
-              ? "我们收集的信息仅用于以下目的：发送 Newsletter 邮件、改善网站内容和用户体验、统计网站访问数据。我们不出售你的个人信息；访问数据由上面列出的统计服务（Google、PostHog、Microsoft、Vercel）按各自的隐私政策处理。"
-              : "We use collected information solely for: sending newsletter emails, improving website content and user experience, and analyzing website traffic. We do not sell your personal information; visit data is processed by the analytics providers listed above (Google, PostHog, Microsoft, Vercel) under their own privacy policies."}
+              ? "我们收集的信息仅用于以下目的：发送 Newsletter 邮件、改善网站内容和用户体验、统计网站访问数据。在「AI 网站急诊室」留的邮箱只用来把完整报告发给您，Jason 可能就体检结果亲自给您回一封邮件，不会因此把您加入 Newsletter 或任何邮件列表；想删除这条记录，回复那封报告邮件即可。我们不出售你的个人信息；访问数据由上面列出的统计服务（Google、PostHog、Microsoft、Vercel）按各自的隐私政策处理。"
+              : "We use collected information solely for: sending newsletter emails, improving website content and user experience, and analyzing website traffic. An email address entered in the AI Website Clinic is used to send you the full report, and Jason may follow up personally about your results; it does not subscribe you to the newsletter or any mailing list, and you can have the record deleted by replying to the report email. We do not sell your personal information; visit data is processed by the analytics providers listed above (Google, PostHog, Microsoft, Vercel) under their own privacy policies."}
           </p>
         </section>
 
