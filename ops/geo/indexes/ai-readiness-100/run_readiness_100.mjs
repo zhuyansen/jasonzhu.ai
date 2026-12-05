@@ -219,6 +219,27 @@ function csvEscape(val) {
 }
 
 /** 往期文件里的一期：页面「往期」表要用的汇总数和这期 CSV 的存档地址 */
+/**
+ * 跑榜的机器整站读不到的站：防火墙拦截 + 不带 JS 读不到正文 + 标题和 meta 都读不到（拿到的是验证页或 403），
+ * 分数只反映「被拦」。在本地电脑上跑的 11、12 月是同样 9 个站；在 GitHub 的云服务器上跑多出 futurepedia.io、mcp.so
+ * （它们只拦云服务器 IP，2026-12-05 试跑对比）。页面把这些站列出来、表格里标「读不到页面」。
+ */
+export function unreadableDomains(rows) {
+  return rows
+    .filter(
+      (r) =>
+        r.status === "ok" &&
+        r.signals?.bot_detection === "failed" &&
+        r.signals?.no_js === "failed" &&
+        ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k))
+    )
+    .map((r) => r.domain)
+    .sort();
+}
+
+/** 在哪跑的：GitHub Actions 上是 github（云服务器 IP），否则 local（2026-11、12 两期是 Jason 的电脑，住宅网络） */
+export const VANTAGE = process.env.GITHUB_ACTIONS === "true" ? "github" : "local";
+
 export function historyEntry(report) {
   const m = report.methodology;
   const s = report.summary;
@@ -234,6 +255,8 @@ export function historyEntry(report) {
     grade_a_count: s.grade_a_count,
     llms_txt_passed_pct: s.llms_txt_passed_pct,
     ai_crawlers_blocked_pct: s.ai_crawlers_blocked_pct,
+    vantage: m.vantage ?? "local",
+    unreadable_domains: s.unreadable_domains ?? [],
     csv: `https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-${report.issue}.csv`,
   };
 }
@@ -356,6 +379,7 @@ async function main() {
       experimental_checks: CHECK_EXPERIMENTAL,
       elapsed_sec: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
       llm_cost_usd: 0,
+      vantage: VANTAGE,
     },
     summary: {
       avg_score: avgTotal,
@@ -371,6 +395,7 @@ async function main() {
       markdown_neg_passed_pct: pct(signalStats.markdown_neg_passed_count),
       webmcp_passed_pct: pct(signalStats.webmcp_passed_count),
       mcp_card_passed_pct: pct(signalStats.mcp_card_passed_count),
+      unreadable_domains: unreadableDomains(okRows),
       counts: signalStats,
     },
     categories: categorySummary,

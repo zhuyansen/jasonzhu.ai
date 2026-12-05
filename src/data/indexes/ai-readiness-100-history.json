@@ -13,6 +13,18 @@
       "grade_a_count": 18,
       "llms_txt_passed_pct": 70,
       "ai_crawlers_blocked_pct": 12,
+      "vantage": "local",
+      "unreadable_domains": [
+        "alternativeto.net",
+        "g2.com",
+        "gamma.app",
+        "lovable.dev",
+        "mcpservers.org",
+        "midjourney.com",
+        "producthunt.com",
+        "screamingfrog.co.uk",
+        "theresanaiforthat.com"
+      ],
       "csv": "https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-11.csv"
     },
     {
@@ -27,6 +39,18 @@
       "grade_a_count": 23,
       "llms_txt_passed_pct": 71,
       "ai_crawlers_blocked_pct": 10,
+      "vantage": "local",
+      "unreadable_domains": [
+        "alternativeto.net",
+        "g2.com",
+        "gamma.app",
+        "lovable.dev",
+        "mcpservers.org",
+        "midjourney.com",
+        "producthunt.com",
+        "screamingfrog.co.uk",
+        "theresanaiforthat.com"
+      ],
       "csv": "https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-12.csv"
     }
   ]
