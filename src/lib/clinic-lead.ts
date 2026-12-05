@@ -106,7 +106,8 @@ export async function saveClinicLead(lead: ClinicLead): Promise<{ kv: boolean; s
   return { kv, supabase };
 }
 
-async function resendSend(payload: Record<string, unknown>): Promise<{ ok: boolean; error?: string }> {
+/** 用 Resend 发一封信（实体检查器的线索通知也用它） */
+export async function resendSend(payload: Record<string, unknown>): Promise<{ ok: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { ok: false, error: "RESEND_API_KEY 未配置" };
   try {

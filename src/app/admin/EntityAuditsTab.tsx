@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 
 interface AuditRow {
   id: string;
-  event_type: "free_audit" | "quota_hit" | "pro_checkout" | "pro_audit";
+  event_type: "free_audit" | "quota_hit" | "pro_checkout" | "pro_audit" | "email_unlock";
   tier: "anon_free" | "auth_free" | "pro_paid";
   entity_name: string;
   company_name: string;
@@ -53,6 +53,7 @@ interface Summary {
 const EVENT_LABELS: Record<string, { label: string; cls: string }> = {
   free_audit: { label: "免费体检", cls: "bg-blue-100 text-blue-800" },
   quota_hit: { label: "触发限额", cls: "bg-amber-100 text-amber-800" },
+  email_unlock: { label: "留邮箱换 3 次", cls: "bg-teal-100 text-teal-800" },
   pro_checkout: { label: "发起$1结账", cls: "bg-purple-100 text-purple-800" },
   pro_audit: { label: "已付$1 Pro", cls: "bg-emerald-100 text-emerald-800" },
 };
@@ -281,6 +282,7 @@ export default function EntityAuditsTab() {
           <option value="">全部事件</option>
           <option value="free_audit">免费体检</option>
           <option value="quota_hit">触发限额</option>
+          <option value="email_unlock">留邮箱换 3 次</option>
           <option value="pro_checkout">发起 $1 结账</option>
           <option value="pro_audit">已付 $1 Pro</option>
         </select>

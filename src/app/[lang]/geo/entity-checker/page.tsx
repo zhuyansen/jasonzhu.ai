@@ -22,8 +22,8 @@ export async function generateMetadata({
         ? "免费创始人与品牌 GEO 实体体检工具（DeepSeek 免费版 + $1 实时 SERP / ChatGPT 深度版）— Jason Zhu GEO"
         : "Free Founder & Brand GEO Entity Checker (DeepSeek Free + $1 Live SERP & ChatGPT Pro) — Jason Zhu GEO",
       description: isZh
-        ? "未登录免费体验 1 次、登录立享 3 次免费 DeepSeek 实体体检（含零 JS JSON-LD、Wikidata、AI 爬虫与一键补丁）；$1 升级高级版解锁实时 Google SERP 前10、知识面板与 ChatGPT 联网 vs 无联网参数记忆实测。"
-        : "1 free guest run or 3 free signed-in runs powered by DeepSeek + live Wikidata, zero-JS JSON-LD & AI bot probes. Upgrade for $1 to unlock live Google SERP Top-10, Knowledge Panel, and ChatGPT Web Search vs Parametric Memory delta.",
+        ? "未登录免费体验 1 次，留邮箱或登录再享 3 次免费 DeepSeek 实体体检（含零 JS JSON-LD、Wikidata、AI 爬虫与一键补丁）；$1 升级高级版解锁实时 Google SERP 前10、知识面板与 ChatGPT 联网 vs 无联网参数记忆实测。"
+        : "1 free guest run, then 3 more with just an email or a free sign-in, powered by DeepSeek + live Wikidata, zero-JS JSON-LD & AI bot probes. Upgrade for $1 to unlock live Google SERP Top-10, Knowledge Panel, and ChatGPT Web Search vs Parametric Memory delta.",
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {
@@ -58,7 +58,7 @@ export default async function GeoEntityCheckerPage({
     ? [
         {
           q: "GEO 实体体检工具是免费的吗？免费版与 $1 高级版有什么区别？",
-          a: "免费版无需订阅：未登录访客可免费体验 1 次实时体检，登录账号后可免费体验 3 次；页面首屏还提供 4 个不扣额度的预设 Demo（Dario Amodei、Mati Staniszewski、Liang Wenfeng、Red Xiao）。免费版由 DeepSeek 驱动无联网参数盲测，并实时核验 Wikidata、官网零 JS JSON-LD、AI 爬虫放行情况与一键修复补丁。$1 为单次付费解锁（非自动续费订阅），额外解锁实时 Google SERP 前 10 名、Google 知识面板核验，以及 ChatGPT 联网搜索召回 vs 无联网参数记忆的双通道对比实测。",
+          a: "免费版无需订阅：未登录访客可免费体验 1 次实时体检，之后留个邮箱（不用注册）或登录账号，再免费体验 3 次；页面首屏还提供 4 个不扣额度的预设 Demo（Dario Amodei、Mati Staniszewski、Liang Wenfeng、Red Xiao）。免费版由 DeepSeek 驱动无联网参数盲测，并实时核验 Wikidata、官网零 JS JSON-LD、AI 爬虫放行情况与一键修复补丁。$1 为单次付费解锁（非自动续费订阅），额外解锁实时 Google SERP 前 10 名、Google 知识面板核验，以及 ChatGPT 联网搜索召回 vs 无联网参数记忆的双通道对比实测。",
         },
         {
           q: "评分和底层实测数据来自哪里？什么时候发布的？",
@@ -76,7 +76,7 @@ export default async function GeoEntityCheckerPage({
     : [
         {
           q: "Is the GEO Entity Checker free? What is the exact boundary between Free and $1 Pro?",
-          a: "Yes — no subscription is required. Guests get 1 free live audit, signed-in users get 3 free live audits, and anyone can click 4 instant zero-quota demo snapshots (Dario Amodei, Mati Staniszewski, Liang Wenfeng, Red Xiao) right above the fold. The Free tier runs DeepSeek blind parametric recall plus live Wikidata, zero-JS JSON-LD, and AI crawler probes with copy-paste fix patches. The $1 Pro upgrade is a one-time payment (not recurring) that unlocks live Google SERP Top-10, Knowledge Panel checks, and ChatGPT Web Search vs No-Web Parametric Memory delta testing.",
+          a: "Yes — no subscription is required. Guests get 1 free live audit, then 3 more with just an email (no sign-up) or a free sign-in, and anyone can click 4 instant zero-quota demo snapshots (Dario Amodei, Mati Staniszewski, Liang Wenfeng, Red Xiao) right above the fold. The Free tier runs DeepSeek blind parametric recall plus live Wikidata, zero-JS JSON-LD, and AI crawler probes with copy-paste fix patches. The $1 Pro upgrade is a one-time payment (not recurring) that unlocks live Google SERP Top-10, Knowledge Panel checks, and ChatGPT Web Search vs No-Web Parametric Memory delta testing.",
         },
         {
           q: "What live data sources power the score, and when was this benchmark published?",
@@ -105,7 +105,7 @@ export default async function GeoEntityCheckerPage({
         url: `${SITE_URL}/${lang}${PATH}`,
         author: { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME },
         offers: [
-          { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Free Tier (1 guest / 3 signed-in runs, DeepSeek + Live HTTP/Wikidata)" },
+          { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Free Tier (1 guest run, then 3 with email or sign-in; DeepSeek + Live HTTP/Wikidata)" },
           { "@type": "Offer", price: "1.00", priceCurrency: "USD", name: "Pro One-Time Audit (Live Google SERP + ChatGPT Web vs Parametric)" },
         ],
       },
@@ -169,8 +169,8 @@ export default async function GeoEntityCheckerPage({
         </h1>
         <p className="text-base text-gray-600 leading-relaxed max-w-3xl">
           {isZh
-            ? "基于开源 geo-entity-gap-audit 技能：未登录可免费体验 1 次、登录后免费体验 3 次（DeepSeek 无联网盲测 + Wikidata + 零 JS JSON-LD + AI 爬虫实测 + 一键 JSON-LD 补丁）；升级 $1 解锁实时 Google SERP 前10、知识面板与 ChatGPT 联网召回 vs 无联网参数记忆双通道实测。"
-            : "Powered by our open-source geo-entity-gap-audit skill: 1 free guest audit or 3 free signed-in audits (DeepSeek blind recall + Wikidata + zero-JS JSON-LD + AI bot probes + copy-paste patch). Unlock $1 Pro for live Google SERP Top-10, Knowledge Panel, and ChatGPT Web Search vs No-Web Parametric Memory."}
+            ? "基于开源 geo-entity-gap-audit 技能：未登录可免费体验 1 次，留邮箱或登录再体验 3 次（DeepSeek 无联网盲测 + Wikidata + 零 JS JSON-LD + AI 爬虫实测 + 一键 JSON-LD 补丁）；升级 $1 解锁实时 Google SERP 前10、知识面板与 ChatGPT 联网召回 vs 无联网参数记忆双通道实测。"
+            : "Powered by our open-source geo-entity-gap-audit skill: 1 free guest audit, then 3 more with an email or a free sign-in (DeepSeek blind recall + Wikidata + zero-JS JSON-LD + AI bot probes + copy-paste patch). Unlock $1 Pro for live Google SERP Top-10, Knowledge Panel, and ChatGPT Web Search vs No-Web Parametric Memory."}
         </p>
       </header>
 
