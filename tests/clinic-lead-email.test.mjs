@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyLead, failedByPriority } from "../src/lib/clinic-gate.ts";
+import { classifyLead, emailSafeReport, failedByPriority } from "../src/lib/clinic-gate.ts";
 import { renderClinicLeadNotification, renderClinicReportEmail } from "../src/lib/clinic-lead-email.ts";
 
 // 被体检的网站能控制的字符串：标题、JSON-LD 里的公司名、robots.txt 片段都会进 detail 和修复指令
@@ -48,6 +48,7 @@ function lead(over = {}) {
     country: "US",
     referrer: "t.co",
     utmSource: null,
+    scannedAt: "2026-12-05T00:00:00.000Z",
     ts: "2026-12-05T08:30:00.000Z",
     ...over,
   };
@@ -102,6 +103,7 @@ test("线索通知：分级、邮箱、最该先修的 5 项，回信提示；�
   const hot = renderClinicLeadNotification(lead(), r, failedByPriority(r), { kv: true, supabase: true }, true);
   assert.equal(hot.subject, "🩺 急诊室线索［热］sifely.com 70 分 · jane@sifely.com");
   assert.ok(hot.html.includes("邮箱和网站同域名"));
+  assert.ok(hot.html.includes("邮箱没验证过"), "要提醒邮箱可能是别人填的");
   assert.ok(hot.html.includes('href="mailto:jane@sifely.com"') && hot.html.includes("公司邮箱"));
   assert.ok(hot.html.includes("70 分 / B 级 · 待修 7 项"));
   assert.ok(hot.html.includes("t.co") && hot.html.includes("US"));
@@ -125,4 +127,16 @@ test("线索通知：邮箱本身带特殊字符也转义", () => {
   const weird = `"><img src=x onerror=1>@sifely.com`;
   const n = renderClinicLeadNotification(lead({ email: weird }), r, failedByPriority(r), { kv: true, supabase: true }, true);
   assert.ok(!/<img[^>]+onerror=1/.test(n.html));
+});
+
+test("发信前过 emailSafeReport：对方网站写的外站链接连文字都不出现在邮件里", () => {
+  for (const lang of ["en", "zh"]) {
+    const safe = emailSafeReport(report(), lang);
+    const { html, text } = renderClinicReportEmail(lead({ lang }), safe, failedByPriority(safe));
+    assert.ok(!html.includes("evil.example") && !text.includes("evil.example"), lang);
+    assert.ok(!/<img[^>]+onerror/i.test(html), "转义还在");
+  }
+  const safeZh = emailSafeReport(report(), "zh");
+  const n = renderClinicLeadNotification(lead(), safeZh, failedByPriority(safeZh), { kv: true, supabase: true }, true);
+  assert.ok(!n.html.includes("evil.example"));
 });

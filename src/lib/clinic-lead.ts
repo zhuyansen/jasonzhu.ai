@@ -8,11 +8,12 @@
  *      中文快讯每天发给 subscribers 最新的 1000 人，英文访客解锁一份报告就开始天天收中文快讯是不对的。
  *   3. 给 Jason 发即时线索通知（回信地址是线索的邮箱，直接点「回复」就是在联系对方）。
  *
- * 两封邮件的内容在 clinic-lead-email.ts（来自被体检网站的文字在那里统一转义）。
+ * 两封邮件的内容在 clinic-lead-email.ts（HTML 转义在那里做）。进邮件前报告先过 emailSafeReport（clinic-gate.ts）：
+ * 实测证据里有对方网站自己写的文字，不属于那个网站的网址和域名隐去、证据截短，免得有人借我们的发信域名发钓鱼链接。
  * 完整邮箱只进数据库、KV 和给 Jason 的那封邮件；日志只打掩码后的。数据日报的输出在公开仓库的 Actions 里人人可见，只放数量。
  */
 import type { ScanReport } from "@/lib/ai-readiness-scanner";
-import { failedByPriority, maskEmail } from "@/lib/clinic-gate";
+import { emailSafeReport, failedByPriority, maskEmail } from "@/lib/clinic-gate";
 import { renderClinicLeadNotification, renderClinicReportEmail, type ClinicLead } from "@/lib/clinic-lead-email";
 import { kvCommand } from "@/lib/lead-backup";
 import { ADMIN_EMAIL } from "@/lib/resend";
@@ -41,6 +42,7 @@ export async function saveClinicLead(lead: ClinicLead): Promise<{ kv: boolean; s
       country: lead.country,
       referrer: lead.referrer,
       utmSource: lead.utmSource,
+      scannedAt: lead.scannedAt,
       ts: lead.ts,
     }),
   ]);
@@ -86,14 +88,17 @@ export async function saveClinicLead(lead: ClinicLead): Promise<{ kv: boolean; s
       if (extraError) {
         console.warn("[clinic-lead] 线索附加字段没写进（先跑 supabase/add-clinic-lead-columns.sql）", { error: extraError.message });
       }
-      // 这个域名最近一天内还没人认领的体检记录，记上这个邮箱（看得出「这个人扫了哪些站」）
-      await db
-        .from("ai_readiness_scans")
-        .update({ notify_email: lead.email, monitor_enabled: true })
-        .eq("domain", lead.domain)
-        .is("notify_email", null)
-        .gte("created_at", new Date(Date.now() - 86400_000).toISOString())
-        .abortSignal(AbortSignal.timeout(3000));
+      // 解锁的是库里哪一次体检，就在那一行记上这个邮箱（看得出「这个人扫了哪些站」）。
+      // 只记这一行：同一个域名别人扫的记录不能算到这个人头上。现扫的报告没有对应的行，不记
+      if (lead.scannedAt) {
+        await db
+          .from("ai_readiness_scans")
+          .update({ notify_email: lead.email, monitor_enabled: true })
+          .eq("domain", lead.domain)
+          .eq("results->>scannedAt", lead.scannedAt)
+          .is("notify_email", null)
+          .abortSignal(AbortSignal.timeout(3000));
+      }
     }
   } catch (e) {
     console.warn("[clinic-lead] Supabase 不可用", { lead: maskEmail(lead.email), error: e instanceof Error ? e.message : String(e) });
@@ -120,7 +125,8 @@ async function resendSend(payload: Record<string, unknown>): Promise<{ ok: boole
 
 /** 给对方发完整报告，回信地址是 Jason 的邮箱 */
 export function sendClinicReportEmail(lead: ClinicLead, report: ScanReport): Promise<{ ok: boolean; error?: string }> {
-  const { subject, html, text } = renderClinicReportEmail(lead, report, failedByPriority(report));
+  const safe = emailSafeReport(report, lead.lang);
+  const { subject, html, text } = renderClinicReportEmail(lead, safe, failedByPriority(safe));
   return resendSend({ from: FROM, reply_to: ADMIN_EMAIL, to: [lead.email], subject, html, text });
 }
 
@@ -131,6 +137,7 @@ export function notifyClinicLead(
   saved: { kv: boolean; supabase: boolean },
   reportEmailed: boolean
 ): Promise<{ ok: boolean; error?: string }> {
-  const { subject, html } = renderClinicLeadNotification(lead, report, failedByPriority(report), saved, reportEmailed);
+  const safe = emailSafeReport(report, "zh");
+  const { subject, html } = renderClinicLeadNotification(lead, safe, failedByPriority(safe), saved, reportEmailed);
   return resendSend({ from: FROM, reply_to: lead.email, to: [ADMIN_EMAIL], subject, html });
 }

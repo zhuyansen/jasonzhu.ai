@@ -16,12 +16,14 @@ import {
   isValidEmail,
   lockReport,
   maskEmail,
+  normalizeEmailForLimit,
+  registrableDomain,
   signUnlockToken,
   verifyUnlockToken,
   type GateInfo,
 } from "@/lib/clinic-gate";
 import { notifyClinicLead, saveClinicLead, sendClinicReportEmail, type ClinicLead } from "@/lib/clinic-lead";
-import { kvCommand } from "@/lib/lead-backup";
+import { kvCommand, kvHit } from "@/lib/lead-backup";
 import { overLimit } from "@/lib/lead-magnet-email";
 import { rateLimit } from "@/lib/rate-limit";
 import { getSupabase } from "@/lib/supabase";
@@ -50,22 +52,50 @@ function gated(report: ScanReport, unlocked: boolean): { report: ScanReport; gat
   return { report: lockReport(report, gate), gate: { ...gate, enabled: true, unlocked: false } };
 }
 
-/** 这个域名最近一次存下来的完整报告（解锁时用；隐藏的记录也算，解锁的人刚自己扫过） */
-async function latestSavedReport(domain: string): Promise<ScanReport | null> {
+const isFullReport = (r: unknown): r is ScanReport =>
+  Boolean(r && typeof r === "object" && Array.isArray((r as ScanReport).categories) && (r as ScanReport).categories.length > 0);
+
+/** 页面传来的 scannedAt（报告里记的扫描时间，ISO 格式）。不像的当没传 */
+const cleanScannedAt = (v: unknown) =>
+  typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/.test(v) ? v : null;
+
+/**
+ * 解锁时给哪份报告，依次找：
+ *   1. 页面上正显示的那份（按 scannedAt 对上）。隐藏的记录也算：那次的 scannedAt 只有自己扫的人拿得到，公开接口不返回隐藏记录。
+ *   2. 这个域名一小时内最近一份公开记录（页面没传 scannedAt，或者那次没存进库）。
+ *   3. 都没有就现扫。
+ * fromDb = 报告是库里的某一行（线索记到那一行上）；现扫的是 false。
+ */
+async function reportForUnlock(domain: string, scannedAt: string | null): Promise<{ report: ScanReport; fromDb: boolean }> {
   try {
-    const { data, error } = await getSupabase()
+    const db = getSupabase();
+    if (scannedAt) {
+      const { data, error } = await db
+        .from("ai_readiness_scans")
+        .select("results")
+        .eq("domain", domain)
+        .eq("results->>scannedAt", scannedAt)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .abortSignal(AbortSignal.timeout(4000));
+      const saved = !error && Array.isArray(data) ? data[0]?.results : null;
+      if (isFullReport(saved)) return { report: saved, fromDb: true };
+    }
+    const { data, error } = await db
       .from("ai_readiness_scans")
       .select("results")
       .eq("domain", domain)
+      .or("is_hidden.is.null,is_hidden.eq.false")
+      .gte("created_at", new Date(Date.now() - 3600_000).toISOString())
       .order("created_at", { ascending: false })
       .limit(1)
       .abortSignal(AbortSignal.timeout(4000));
-    const saved = !error && Array.isArray(data) ? (data[0]?.results as ScanReport | null | undefined) : null;
-    if (saved && typeof saved === "object" && Array.isArray(saved.categories) && saved.categories.length > 0) return saved;
+    const recent = !error && Array.isArray(data) ? data[0]?.results : null;
+    if (isFullReport(recent)) return { report: recent, fromDb: true };
   } catch {
     // 读不到就现扫
   }
-  return null;
+  return { report: await runAiReadinessScan(domain), fromDb: false };
 }
 
 /** 只留像域名、像 utm 值的短字符串，别的当没传 */
@@ -83,8 +113,37 @@ function fromOwnPage(request: NextRequest): boolean {
 }
 
 /**
+ * 发信上限（KV 计数，跨实例有效）。超了照样解锁，只是不发信。
+ * 报告邮件发到没验证过的邮箱（谁都能填别人的邮箱），内容里还有对方网站自己写的东西（进邮件前已按 emailSafeReport 处理），
+ * 所以 KV 数不了就不发。给 Jason 的通知收件人固定，KV 不通时照发：库和 KV 都没存进时，它是这条线索唯一的记录。
+ */
+const MAIL_CAPS = {
+  /** 同一个邮箱一天几封（a+1@、Gmail 加点的写法算同一个） */
+  reportPerEmail: 3,
+  /** 同一个被体检网站一天发给几个人：防有人拿自己控制的站往很多邮箱群发 */
+  reportPerSite: 10,
+  /** 全站一天最多几封报告邮件 */
+  reportPerDay: 150,
+  /** 给 Jason 的线索通知一小时最多几封 */
+  notifyPerHour: 20,
+};
+
+/** 这封报告邮件能不能发：三道上限依次数，任何一道数不了（KV 不通）或超了都不发 */
+async function reportMailAllowed(email: string, domain: string): Promise<boolean> {
+  const within = async (key: string, max: number, windowSec: number) => {
+    const n = await kvHit(key, windowSec);
+    return n !== null && n <= max;
+  };
+  return (
+    (await within(`cl:mail:e:${normalizeEmailForLimit(email)}`, MAIL_CAPS.reportPerEmail, 86400)) &&
+    (await within(`cl:mail:s:${registrableDomain(domain)}`, MAIL_CAPS.reportPerSite, 86400)) &&
+    (await within(`cl:mail:d:${new Date().toISOString().slice(0, 10)}`, MAIL_CAPS.reportPerDay, 2 * 86400))
+  );
+}
+
+/**
  * 留邮箱：解锁完整报告（action=unlock），旧页面的「14 天复测」表单（action=monitor）也走这里。
- * 存线索 → 给对方发完整报告 → 给 Jason 发即时通知 → 返回解锁令牌和完整报告。三件事互不拖累，哪件失败都照样解锁。
+ * 存线索 → 给对方发完整报告（只有 unlock）→ 给 Jason 发即时通知 → 返回解锁令牌和完整报告。三件事互不拖累，哪件失败都照样解锁。
  * 不把人加进 subscribers：对方只同意了收这份报告（以前 monitor 会顺手订阅，中文快讯会发给英文访客）。
  */
 async function handleEmailCapture(request: NextRequest, body: Record<string, unknown>, lang: "zh" | "en", action: "unlock" | "monitor") {
@@ -98,43 +157,46 @@ async function handleEmailCapture(request: NextRequest, body: Record<string, unk
     return NextResponse.json({ error: t("域名不合法，请重新体检后再试", "Invalid domain. Please run the audit again.") }, { status: 400 });
   }
 
-  // 反 bot（只对新表单：旧页面的 monitor 请求不带这些字段）。honeypot：真人看不见 website 这个输入框；
-  // time-trap：表单出现不到 1.5 秒就提交的是脚本；Origin：只收本站页面发出的请求。
-  if (action === "unlock") {
-    const ts = typeof body?.ts === "number" ? body.ts : 0;
-    const botReason =
-      String(body?.website || "").trim() !== "" ? "honeypot" : !fromOwnPage(request) ? "origin" : !ts || Date.now() - ts < 1500 ? "timetrap" : null;
-    if (botReason) {
-      console.warn("[ai-readiness] unlock blocked", { reason: botReason, lead: maskEmail(email), domain });
-      return NextResponse.json(
-        { error: t("请求没通过校验，请稍等几秒再点一次", "We could not verify this request. Please wait a few seconds and try again.") },
-        { status: 400 }
-      );
-    }
+  // 反 bot。Origin 两种都查：只收本站页面发出的请求（别的网站能让访客的浏览器悄悄往这里提交表单）。
+  // 新表单另有 honeypot（真人看不见 website 这个输入框）和 time-trap（表单出现不到 1.5 秒就提交的是脚本；
+  // 用页面自己算的经过时间，不拿两边的时钟比，访客电脑时间不准也不会被误拦）。旧页面的 monitor 请求不带这两个字段。
+  const elapsed = typeof body?.elapsed === "number" ? body.elapsed : NaN;
+  const botReason = !fromOwnPage(request)
+    ? "origin"
+    : action === "unlock" && String(body?.website || "").trim() !== ""
+    ? "honeypot"
+    : action === "unlock" && !(Number.isFinite(elapsed) && elapsed >= 1500)
+    ? "timetrap"
+    : null;
+  if (botReason) {
+    console.warn("[ai-readiness] email capture blocked", { action, reason: botReason, lead: maskEmail(email), domain });
+    return NextResponse.json(
+      { error: t("请求没通过校验，请稍等几秒再点一次", "We could not verify this request. Please wait a few seconds and try again.") },
+      { status: 400 }
+    );
   }
 
   if (!isValidEmail(email)) {
     return NextResponse.json({ error: t("请输入有效的邮箱地址", "Please enter a valid email address.") }, { status: 400 });
   }
 
-  // 防有人拿这个接口给别人的邮箱刷信：同一 IP 每小时 10 次（计数在 KV，跨实例有效）
+  // 同一 IP 每小时 10 次（计数在 KV，跨实例有效）
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
   if (await overLimit(`cl:ip:${ip}`, 10, 3600)) {
     return NextResponse.json({ error: t("请求太频繁了，请稍后再试", "Too many requests. Please try again later.") }, { status: 429 });
   }
 
-  // 完整报告以服务端为准（分数、等级不信页面传来的）：先读库里最近一次，读不到就现扫
-  let report = await latestSavedReport(domain);
-  if (!report) {
-    try {
-      report = await runAiReadinessScan(domain);
-    } catch (e) {
-      return NextResponse.json(
-        { error: e instanceof Error ? e.message : t("没取到这份报告，请重新体检后再试", "Could not load this report. Please run the audit again.") },
-        { status: 400 }
-      );
-    }
+  // 完整报告以服务端为准（分数、等级不信页面传来的）
+  let picked: { report: ScanReport; fromDb: boolean };
+  try {
+    picked = await reportForUnlock(domain, cleanScannedAt(body?.scannedAt));
+  } catch (e) {
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : t("没取到这份报告，请重新体检后再试", "Could not load this report. Please run the audit again.") },
+      { status: 400 }
+    );
   }
+  const { report, fromDb } = picked;
 
   const signals = classifyLead(email, domain);
   const lead: ClinicLead = {
@@ -149,6 +211,7 @@ async function handleEmailCapture(request: NextRequest, body: Record<string, unk
     country: cleanTag(request.headers.get("x-vercel-ip-country")),
     referrer: cleanHost(body?.ref),
     utmSource: cleanTag(body?.utm_source),
+    scannedAt: fromDb ? report.scannedAt : null,
     ts: new Date().toISOString(),
   };
 
@@ -162,27 +225,34 @@ async function handleEmailCapture(request: NextRequest, body: Record<string, unk
       `${domain}:${email}`,
       JSON.stringify({ domain, email, score: lead.score, grade: lead.grade, lang, recheckDueAt: `${recheckDate}T00:00:00.000Z`, ts: lead.ts }),
     ]),
-    // 同一个邮箱 24 小时最多发 3 封报告；超了照样解锁，只是不再发信
+    // 报告邮件只给新表单发：旧页面的 monitor 表单没有 honeypot / time-trap，也没说过会发邮件
     (async () => {
-      if (await overLimit(`cl:e:${email}`, 3, 86400)) return false;
+      if (action !== "unlock" || !(await reportMailAllowed(email, domain))) return false;
       const sent = await sendClinicReportEmail(lead, report);
       if (!sent.ok) console.error("[ai-readiness] 报告邮件没发出去", { lead: maskEmail(email), domain, error: sent.error });
       return sent.ok;
     })(),
   ]);
 
-  // 同一个邮箱 + 域名 24 小时只通知 Jason 一次（对方反复点不刷屏）
-  if (!(await overLimit(`cl:n:${email}:${domain}`, 1, 86400))) {
-    const notified = await notifyClinicLead(lead, report, saved, reportEmailed);
-    if (!notified.ok) {
-      console.error("[ai-readiness] 线索通知没发出去", { lead: maskEmail(email), domain, saved, error: notified.error });
-      // 库、KV、通知邮件三处都没留下这条线索：把完整邮箱打进服务端日志（只有自己看得到），这是最后一份记录
-      if (!saved.kv && !saved.supabase) console.error("[ai-readiness] LEAD_NOT_SAVED", JSON.stringify(lead));
-    }
+  // 给 Jason 的即时通知：同一个邮箱 + 域名 24 小时一次（对方反复点不刷屏），全站一小时最多 notifyPerHour 封
+  let notified = false;
+  if (
+    !(await overLimit(`cl:n:${normalizeEmailForLimit(email)}:${domain}`, 1, 86400)) &&
+    !(await overLimit(`cl:n:h:${new Date().toISOString().slice(0, 13)}`, MAIL_CAPS.notifyPerHour, 7200))
+  ) {
+    const sent = await notifyClinicLead(lead, report, saved, reportEmailed);
+    notified = sent.ok;
+    if (!sent.ok) console.error("[ai-readiness] 线索通知没发出去", { lead: maskEmail(email), domain, saved, error: sent.error });
   }
+  // 库、KV 都没存进，通知也没发：把完整邮箱打进服务端日志（只有自己看得到），这是最后一份记录
+  if (!notified && !saved.kv && !saved.supabase) console.error("[ai-readiness] LEAD_NOT_SAVED", JSON.stringify(lead));
 
   const secret = gateSecret();
   const token = gateEnabled() && secret ? await signUnlockToken(email, secret) : null;
+  const baseline = t(
+    `${domain} 当前基线 ${lead.score} 分已记录（建议 ${recheckDate} 复测）。`,
+    `Baseline ${lead.score}/100 saved for ${domain} (suggested re-check: ${recheckDate}).`
+  );
   return NextResponse.json({
     success: true,
     token,
@@ -192,15 +262,16 @@ async function handleEmailCapture(request: NextRequest, body: Record<string, unk
     emailType: signals.emailType,
     domainMatch: signals.domainMatch,
     recheckDate,
-    message: reportEmailed
-      ? t(
-          `完整报告已发到 ${email}，${domain} 当前基线 ${lead.score} 分已记录（建议 ${recheckDate} 复测）。`,
-          `The full report is on its way to ${email}. Baseline ${lead.score}/100 saved for ${domain} (suggested re-check: ${recheckDate}).`
-        )
-      : t(
-          `已解锁完整报告，${domain} 当前基线 ${lead.score} 分已记录（建议 ${recheckDate} 复测）。`,
-          `Full report unlocked. Baseline ${lead.score}/100 saved for ${domain} (suggested re-check: ${recheckDate}).`
-        ),
+    // 不写邮箱：这段话会显示在页面上，会话录屏（Clarity）会把页面文字录下来
+    message:
+      action === "monitor"
+        ? baseline
+        : reportEmailed
+        ? t(`完整报告已发到你的邮箱。${baseline}`, `The full report is on its way to your inbox. ${baseline}`)
+        : t(
+            `已解锁完整报告（这次没能发邮件，页面上就是完整内容）。${baseline}`,
+            `Full report unlocked (we could not email it this time; everything is on this page). ${baseline}`
+          ),
   });
 }
 

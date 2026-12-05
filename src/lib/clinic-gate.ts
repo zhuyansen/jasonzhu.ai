@@ -110,15 +110,15 @@ export function lockReport(report: ScanReport, gate: GateInfo = gateFor(report))
 type Env = Record<string, string | undefined>;
 
 /**
- * 签令牌的密钥。没单独配 CLINIC_UNLOCK_SECRET 时借用线上已有的 DOWNLOAD_LINK_SECRET / UNSUBSCRIBE_SECRET：
- * 签名内容带 "clinic-unlock:v1:" 前缀，和下载链接、退订链接的签名互不通用。
+ * 签令牌的密钥。没单独配 CLINIC_UNLOCK_SECRET 时借用线上已有的 DOWNLOAD_LINK_SECRET：
+ * 签名内容带 "clinic-unlock:v1:" 前缀，和下载链接的签名互不通用。不借 UNSUBSCRIBE_SECRET：那个永远不能换，
+ * 这里的密钥要能换（换了所有解锁令牌作废，访客重新填一次邮箱，输入框会预填上次的邮箱）。
  * 本地开发（非 production）没配任何密钥时用固定值，方便调页面；线上没有密钥就返回 null，门禁整个不启用。
  */
 export function gateSecret(env: Env = process.env): string | null {
   return (
     env.CLINIC_UNLOCK_SECRET ||
     env.DOWNLOAD_LINK_SECRET ||
-    env.UNSUBSCRIBE_SECRET ||
     (env.NODE_ENV !== "production" ? "dev-only-clinic-unlock-secret" : null)
   );
 }
@@ -229,8 +229,103 @@ export function classifyLead(email: string, scannedDomain: string): LeadSignals 
   return { emailDomain, emailType, domainMatch, tier: domainMatch ? "hot" : emailType === "work" ? "warm" : "cool" };
 }
 
+/**
+ * 发信计数用的邮箱：小写、去掉 +标签，Gmail 再去掉点（googlemail.com 算 gmail.com）。
+ * 这些写法收件箱是同一个，不归一的话「同一个邮箱一天 3 封」能被 a+1@、a.b@ 这样绕过去。只用来计数，存和发信都用原邮箱。
+ */
+export function normalizeEmailForLimit(email: string): string {
+  const [rawName, rawDomain = ""] = email.trim().toLowerCase().split("@");
+  const domain = rawDomain === "googlemail.com" ? "gmail.com" : rawDomain;
+  let name = rawName.split("+")[0];
+  if (domain === "gmail.com") name = name.replace(/\./g, "");
+  return `${name}@${domain}`;
+}
+
 /** 写日志、进公开日报用：ja***@zeelool.com。完整邮箱只进给 Jason 的即时邮件和数据库 */
 export function maskEmail(email: string): string {
   const [name, domain = ""] = email.trim().toLowerCase().split("@");
   return `${name.slice(0, 2)}***@${domain}`;
+}
+
+// ─── 邮件里来自被体检网站的文字 ─────────────────────────────────────────────
+
+/*
+ * 报告邮件发到访客填的邮箱，而邮箱没验证过：谁都能填别人的邮箱，体检的网站也是他自己选的。
+ * 实测证据里有对方网站自己写的东西（JSON-LD 的公司名和 @type、robots.txt 里的 Sitemap 地址、Link 头、MCP / A2A 卡片的名字、
+ * 跳转后的网址），不处理的话，有人可以在自己网站上写一句钓鱼文案加链接，再借我们的发信域名发给任何人。
+ * 所以进邮件前：不属于被体检网站的网址和域名一律隐去，实测证据截短。页面上不用处理（只给扫的人自己看）。
+ */
+
+/** 规范网站和本站：扫描器写的实测证据里会提到（「符合 llmstxt.org 标准结构」） */
+const SPEC_HOSTS = ["jasonzhu.ai", "llmstxt.org", "schema.org", "modelcontextprotocol.io"];
+/** 修复指令里还会提到的官方文档和目录站。进邮件时只保留这些和被体检网站自己的链接 */
+const PROMPT_SAFE_HOSTS = [...SPEC_HOSTS, "github.com", "openai.com", "anthropic.com", "perplexity.ai", "smithery.ai", "skills.sh", "glama.ai", "hostinger.com"];
+/** 扫描器文案里长得像域名的浏览器接口名（实测证据「未检测到 … navigator.modelContext.registerTool()」） */
+const CODE_TOKENS = ["navigator.modelContext"];
+/** 长得像域名、其实是文件名（robots.txt、server-card.json、Next.js）：没有这些顶级域名，不用隐去 */
+const FILE_EXT = new Set(["txt", "xml", "json", "html", "htm", "js", "mjs", "css", "ics", "png", "jpg", "jpeg", "webp", "svg", "gif", "pdf", "ico", "yaml", "yml"]);
+const WITH_SCHEME = /\bhttps?:\/\/[^\s"'<>()（），。；、]+/gi;
+const BARE_HOST = /\b((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62})\b(?::\d{1,5})?(?:\/[^\s"'<>()（），。；、]*)?/gi;
+/** 零宽字符和改变文字方向的控制符：能把网址藏起来或倒着显示 */
+const INVISIBLE = /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
+
+/**
+ * 一段要进邮件的文字：隐去不属于被体检网站（和 allowHosts）的网址、域名，去掉零宽字符和控制字符。
+ * multiline = 修复指令（保留换行和缩进，只限总长）；否则是一行实测证据（空白压成一个空格，截到 max 个字）。
+ * 修复指令是扫描器的模板写的，里面有代码，所以多放过两类：大小写混写的（navigator.modelContext 是代码不是域名）、
+ * 反写的被体检域名（MCP 卡片名 com.example/mcp）。实测证据里是对方网站的原文，不放过。
+ * 只处理文字本身，HTML 转义还是渲染邮件时做。
+ */
+export function emailSafeText(
+  text: string,
+  opts: { domain: string; lang: "zh" | "en"; multiline?: boolean; max?: number; allowHosts?: string[] }
+): string {
+  const own = registrableDomain(opts.domain);
+  const allowed = [own, ...(opts.allowHosts ?? [])];
+  const isAllowed = (host: string) => {
+    const h = host.toLowerCase().replace(/\.$/, "");
+    return allowed.some((d) => h === d || h.endsWith(`.${d}`));
+  };
+  const hidden = opts.lang === "zh" ? "[链接已隐去]" : "[link removed]";
+  let t = String(text ?? "").replace(INVISIBLE, "").replace(CONTROL, " ");
+  t = opts.multiline ? t.replace(/\r\n?/g, "\n") : t.replace(/\s+/g, " ").trim();
+  t = t.replace(WITH_SCHEME, (m) => {
+    // 「https://...」这种占位写法没有主机名，不是链接
+    if (!/[a-z0-9]/i.test(m.replace(/^https?:\/\//i, "").split(/[/?#]/)[0])) return m;
+    try {
+      return isAllowed(new URL(m).hostname) ? m : hidden;
+    } catch {
+      return hidden;
+    }
+  });
+  t = t.replace(BARE_HOST, (m, host: string) => {
+    const tld = host.slice(host.lastIndexOf(".") + 1).toLowerCase();
+    if (FILE_EXT.has(tld) || isAllowed(host) || CODE_TOKENS.some((c) => host.startsWith(c))) return m;
+    if (opts.multiline && (/[A-Z]/.test(host) || isAllowed(host.split(".").reverse().join(".")))) return m;
+    return hidden;
+  });
+  const max = opts.max ?? (opts.multiline ? 4000 : 240);
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+}
+
+/**
+ * 要进邮件的报告：每项实测证据和修复指令按 emailSafeText 处理过，一键修复 Prompt 用处理过的内容重新拼（顺序同扫描器）。
+ * 返回新对象，不改传进来的报告。
+ */
+export function emailSafeReport(report: ScanReport, lang: "zh" | "en"): ScanReport {
+  const domain = report.domain;
+  const safePrompt = (p: string, l: "zh" | "en") =>
+    emailSafeText(p, { domain, lang: l, multiline: true, allowHosts: PROMPT_SAFE_HOSTS });
+  const categories = report.categories.map((cat) => ({
+    ...cat,
+    checks: cat.checks.map((c) => ({
+      ...c,
+      detail: emailSafeText(c.detail || "", { domain, lang, allowHosts: SPEC_HOSTS }),
+      prompt: c.prompt ? { zh: safePrompt(c.prompt.zh || "", "zh"), en: safePrompt(c.prompt.en || "", "en") } : c.prompt,
+    })),
+  }));
+  const safe = { ...report, categories };
+  const failedInReportOrder = categories.flatMap((cat) => cat.checks).filter((c) => c.status !== "passed");
+  return failedInReportOrder.length ? { ...safe, combinedPrompt: combinedPromptFor(safe, failedInReportOrder) } : safe;
 }

@@ -5,6 +5,8 @@ import {
   UNLOCK_TTL_DAYS,
   classifyLead,
   combinedPromptFor,
+  emailSafeReport,
+  emailSafeText,
   failedByPriority,
   gateEnabled,
   gateFor,
@@ -12,6 +14,7 @@ import {
   isValidEmail,
   lockReport,
   maskEmail,
+  normalizeEmailForLimit,
   registrableDomain,
   signUnlockToken,
   verifyUnlockToken,
@@ -168,6 +171,13 @@ test("combinedPromptFor 和体检脚本自己拼的一键修复 Prompt 一字不
       assert.ok(all[key].prompt?.en, `${key} 没有修复指令`);
       assert.ok(!JSON.stringify(locked).includes(JSON.stringify(all[key].prompt.en).slice(1, -1)), `${key} 的修复指令漏出去了`);
     }
+    // 扫描器自己写的修复指令和证据进邮件时一个都不该被隐去（提到的外站都要在 SPEC_HOSTS / PROMPT_SAFE_HOSTS 里）
+    for (const lang of ["zh", "en"]) {
+      const marker = lang === "zh" ? "[链接已隐去]" : "[link removed]";
+      const checks = emailSafeReport(report, lang).categories.flatMap((c) => c.checks);
+      assert.ok(!JSON.stringify(checks.map((k) => k.prompt)).includes(marker), `${lang} 修复指令里有链接被隐去了`);
+      for (const k of checks) assert.ok(!k.detail.includes(marker), `${k.key} 的证据被误隐去：${k.detail}`);
+    }
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -208,7 +218,7 @@ test("gateSecret / gateEnabled：线上没密钥就不启用，CLINIC_GATE=off �
   assert.equal(gateEnabled({ NODE_ENV: "production" }), false);
   assert.equal(gateSecret({ NODE_ENV: "production", DOWNLOAD_LINK_SECRET: "d" }), "d");
   assert.equal(gateSecret({ NODE_ENV: "production", DOWNLOAD_LINK_SECRET: "d", CLINIC_UNLOCK_SECRET: "c" }), "c");
-  assert.equal(gateSecret({ NODE_ENV: "production", UNSUBSCRIBE_SECRET: "u" }), "u");
+  assert.equal(gateSecret({ NODE_ENV: "production", UNSUBSCRIBE_SECRET: "u" }), null, "不借退订密钥：它永远不能换，这里的要能换");
   assert.equal(gateEnabled({ NODE_ENV: "production", DOWNLOAD_LINK_SECRET: "d" }), true);
   assert.equal(gateEnabled({ NODE_ENV: "production", DOWNLOAD_LINK_SECRET: "d", CLINIC_GATE: "off" }), false);
   assert.ok(gateSecret({ NODE_ENV: "development" }), "本地开发要有默认密钥");
@@ -258,4 +268,65 @@ test("isValidEmail / maskEmail", () => {
   for (const bad of ["", "a", "a@b", "a b@c.com", "a@b .com", `${"x".repeat(250)}@b.com`]) assert.equal(isValidEmail(bad), false, bad);
   assert.equal(maskEmail("Jane.Doe@Sifely.com"), "ja***@sifely.com");
   assert.equal(maskEmail("a@b.com"), "a***@b.com");
+});
+
+test("normalizeEmailForLimit：同一个收件箱的不同写法算同一个", () => {
+  assert.equal(normalizeEmailForLimit("Jane.Doe+promo@GoogleMail.com"), "janedoe@gmail.com");
+  assert.equal(normalizeEmailForLimit("j.a.n.e@gmail.com"), "jane@gmail.com");
+  assert.equal(normalizeEmailForLimit(" Jane@Sifely.com "), "jane@sifely.com");
+  // 公司邮箱的点不去：jane.doe@ 和 janedoe@ 可能是两个人
+  assert.equal(normalizeEmailForLimit("jane.doe+x@sifely.com"), "jane.doe@sifely.com");
+});
+
+test("emailSafeText：不属于被体检网站的网址、域名隐去，自己的网址和文件名留着", () => {
+  const en = { domain: "shop.com", lang: "en" };
+  // 对方在 JSON-LD 公司名里写钓鱼文案
+  const org = 'Organization（name="Account locked. Verify at https://evil.example/login or paypal-verify.com/reset"）';
+  const out = emailSafeText(org, en);
+  assert.ok(!out.includes("evil.example") && !out.includes("paypal-verify"), out);
+  assert.equal((out.match(/\[link removed\]/g) || []).length, 2);
+  assert.ok(emailSafeText("https://evil.example/x", { domain: "www.shop.com", lang: "zh" }).includes("[链接已隐去]"));
+  // 自己的网址（含子域名）、文件名、版本号、数字不动
+  for (const keep of [
+    "已声明：Sitemap: https://www.shop.com/sitemap.xml",
+    "HTTPS 200 (https://shop.com/)，允许收录与展示摘要",
+    'Link: <https://cdn.shop.com/llms.txt>; rel="describedby"',
+    "robots.txt / llms.txt / server-card.json / Next.js / v1.0.0 / 12.5 KB",
+  ]) assert.equal(emailSafeText(keep, en), keep);
+  // 扫描器证据模板里的规范网站和浏览器接口名
+  const strict = { ...en, allowHosts: ["llmstxt.org"] };
+  assert.equal(emailSafeText("符合 llmstxt.org 标准结构", strict), "符合 llmstxt.org 标准结构");
+  assert.equal(emailSafeText("未检测到 navigator.modelContext.registerTool()", en), "未检测到 navigator.modelContext.registerTool()");
+  assert.ok(emailSafeText("Visit SecureLogin.com", en).includes("[link removed]"), "证据里大小写混写的域名照样隐去");
+  // 藏起来的写法
+  assert.ok(!emailSafeText("pay\u200bpal-verify\u202e.com", en).includes("verify"), "零宽字符、反向控制符");
+  assert.ok(emailSafeText("http://203.0.113.5/login", en).includes("[link removed]"), "IP 网址");
+  assert.ok(!emailSafeText("https://shop.com.evil.example/", en).includes("evil.example"), "拿被体检的域名当前缀的假冒站");
+  assert.ok(!emailSafeText("write to support@evil.example", en).includes("evil.example"), "邮箱里的域名");
+  // 一行证据：空白压平、截短
+  const long = emailSafeText(`a\n\n${"x".repeat(500)}`, en);
+  assert.ok(long.length <= 240 && long.endsWith("…") && !long.includes("\n"));
+  // 修复指令：保留换行缩进，允许的规范网站留着
+  const prompt =
+    '{\n  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",\n  "websiteUrl": "https://shop.com"\n}\n参考 https://llmstxt.org 和 https://evil.example';
+  const safePrompt = emailSafeText(prompt, { ...en, multiline: true, allowHosts: ["modelcontextprotocol.io", "llmstxt.org"] });
+  assert.ok(safePrompt.startsWith('{\n  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",\n  "websiteUrl"'));
+  assert.ok(safePrompt.includes("https://llmstxt.org") && !safePrompt.includes("evil.example"));
+});
+
+test("emailSafeReport：外站链接隐去，一键修复 Prompt 用处理过的内容重拼，原报告不动", () => {
+  const r = fakeReport([8, 7, 6, 5, 4, 3, 2]);
+  r.categories[0].checks[1].detail = 'name="Verify at https://evil.example/login"';
+  const before = JSON.stringify(r);
+  for (const lang of ["zh", "en"]) {
+    const safe = emailSafeReport(r, lang);
+    assert.equal(JSON.stringify(r), before, "原报告被改了");
+    assert.ok(!JSON.stringify(safe).includes("evil.example"), lang);
+    const failedInReportOrder = safe.categories.flatMap((c) => c.checks).filter((c) => c.status !== "passed");
+    assert.deepEqual(safe.combinedPrompt, combinedPromptFor(safe, failedInReportOrder));
+    assert.equal(safe.score, r.score);
+  }
+  // 全部通过的报告：没有可拼的，一键修复 Prompt 原样保留（是「恭喜」那句）
+  const clean = fakeReport([]);
+  assert.deepEqual(emailSafeReport(clean, "en").combinedPrompt, clean.combinedPrompt);
 });

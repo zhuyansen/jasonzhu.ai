@@ -2,7 +2,8 @@
  * 急诊室两封邮件的内容：给对方的完整报告、给 Jason 的即时线索通知。发信和存线索在 clinic-lead.ts。
  *
  * 邮件里所有来自被体检网站的文字（实测证据、修复指令里会带对方的标题、robots.txt 片段、JSON-LD 里的公司名）
- * 都当不可信内容转义：对方完全控制这些字符串，不转义就能往 Jason 的收件箱里塞链接和假按钮。
+ * 都当不可信内容转义：对方完全控制这些字符串，不转义就能往收件箱里塞链接和假按钮。
+ * 传进来的报告要先过 clinic-gate.ts 的 emailSafeReport（隐去不属于那个网站的网址、截短证据），clinic-lead.ts 发信前做了。
  * 这个文件不引任何模块（类型除外），node --test 能直接 import（tests/clinic-lead-email.test.mjs）。
  */
 import type { CheckResult, ScanReport } from "./ai-readiness-scanner";
@@ -33,6 +34,8 @@ export interface ClinicLead {
   /** 访客进站时的来源域名（t.co、chatgpt.com…），页面传过来的 */
   referrer: string | null;
   utmSource: string | null;
+  /** 解锁的是库里哪一次体检（报告的 scannedAt）；现扫、库里没有对应记录的是 null */
+  scannedAt: string | null;
   ts: string;
 }
 
@@ -160,7 +163,8 @@ export function renderClinicLeadNotification(
   const notSaved = !saved.kv && !saved.supabase;
   const html = `<div style="font-family:-apple-system,'PingFang SC',sans-serif;max-width:600px;margin:0 auto;color:#111;font-size:14px;line-height:1.6">
 <p style="margin:0 0 6px;font-size:16px"><b>🩺 急诊室新线索 · ${esc(lead.domain)}</b></p>
-<p style="margin:0 0 14px;color:#374151">${TIER_LABEL[lead.signals.tier]}</p>
+<p style="margin:0 0 4px;color:#374151">${TIER_LABEL[lead.signals.tier]}</p>
+<p style="margin:0 0 14px;font-size:12px;color:#9ca3af">邮箱没验证过：表单里谁都能填别人的邮箱。回信别默认对方主动要过这份报告，先问一句。</p>
 <table style="border-collapse:collapse;font-size:14px;color:#1f2937">
 ${row("邮箱", `<a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a>（${lead.signals.emailType === "work" ? "公司邮箱" : "个人邮箱"}）`)}
 ${row("体检的网站", `<a href="https://${esc(lead.domain)}">${esc(lead.domain)}</a> · <a href="${esc(url)}">看报告</a>`)}
