@@ -54,6 +54,44 @@ export default async function GeoEntityCheckerPage({
     return typeof v === "string" ? v : undefined;
   };
 
+  const faqs = isZh
+    ? [
+        {
+          q: "GEO 实体体检工具是免费的吗？免费版与 $1 高级版有什么区别？",
+          a: "免费版无需订阅：未登录访客可免费体验 1 次实时体检，登录账号后可免费体验 3 次；页面首屏还提供 4 个不扣额度的预设 Demo（Dario Amodei、Mati Staniszewski、Liang Wenfeng、Red Xiao）。免费版由 DeepSeek 驱动无联网参数盲测，并实时核验 Wikidata、官网零 JS JSON-LD、AI 爬虫放行情况与一键修复补丁。$1 为单次付费解锁（非自动续费订阅），额外解锁实时 Google SERP 前 10 名、Google 知识面板核验，以及 ChatGPT 联网搜索召回 vs 无联网参数记忆的双通道对比实测。",
+        },
+        {
+          q: "评分和底层实测数据来自哪里？什么时候发布的？",
+          a: "本工具与 a16z Top 50 Gen AI 产品 CEO 实体健康度榜于 2026 年 12 月发布，基于开源技能 geo-entity-gap-audit。所有得分均由实时 HTTP/API 探针计算，不编造数据：包括官方域名零 JS HTML 解析（Person/Organization/sameAs JSON-LD）、Wikidata 实体 QID 与 Wikipedia 词条核验、robots.txt AI 爬虫策略探测、DeepSeek 无联网盲测，以及（Pro 版）实时 Google SERP 与 OpenAI ChatGPT 联网/无联网对照实测。",
+        },
+        {
+          q: "这个工具适合谁？有哪些明确不做的边界？",
+          a: "适合独立开发者、SaaS 创始人、出海 AI 产品团队与需要排查「AI 认错创始人/品牌撞名」的 B2B 团队。本工具明确不做黑帽外链群发、不保证立即修改第三方模型权重、也不会在未经授权时替你注册账号或提交 Wikidata 词条；它提供可验证的差距诊断与可复制的 JSON-LD / 同义消歧修复代码。",
+        },
+        {
+          q: "为什么我的品牌在 Google 能搜到，但 ChatGPT / DeepSeek 仍然答错或张冠李戴？",
+          a: "因为传统搜索依赖页面关键词匹配，而大模型在无联网参数记忆与 RAG 检索中高度依赖「实体锚点」（Wikidata QID、跨平台 sameAs 图谱、中英文译名一致性与官网零 JS 结构化 Schema）。缺少这些锚点时，模型容易把同名人物或相近品牌混为一谈。",
+        },
+      ]
+    : [
+        {
+          q: "Is the GEO Entity Checker free? What is the exact boundary between Free and $1 Pro?",
+          a: "Yes — no subscription is required. Guests get 1 free live audit, signed-in users get 3 free live audits, and anyone can click 4 instant zero-quota demo snapshots (Dario Amodei, Mati Staniszewski, Liang Wenfeng, Red Xiao) right above the fold. The Free tier runs DeepSeek blind parametric recall plus live Wikidata, zero-JS JSON-LD, and AI crawler probes with copy-paste fix patches. The $1 Pro upgrade is a one-time payment (not recurring) that unlocks live Google SERP Top-10, Knowledge Panel checks, and ChatGPT Web Search vs No-Web Parametric Memory delta testing.",
+        },
+        {
+          q: "What live data sources power the score, and when was this benchmark published?",
+          a: "Released in December 2026 alongside the a16z Top 50 Gen AI Web Product CEOs Entity Health Index and powered by the open-source geo-entity-gap-audit skill. Every score is computed from live checks: zero-JS HTML inspection of Person/Organization/sameAs JSON-LD, live Wikidata QID and Wikipedia lookup, robots.txt AI crawler access checks, DeepSeek no-web recall, and (in Pro) live Google SERP plus dual-channel ChatGPT web-enabled vs no-web memory probes.",
+        },
+        {
+          q: "Who is this tool built for, and what does it explicitly NOT do?",
+          a: "It is built for indie founders, SaaS CEOs, global AI product teams, and marketers diagnosing brand or founder entity collisions in AI answers. It explicitly does NOT sell backlink spam, does NOT promise instant changes to frozen LLM weights, and does NOT auto-submit Wikipedia/Wikidata edits on your behalf; it outputs verifiable gap evidence and copy-ready JSON-LD and disambiguation patches.",
+        },
+        {
+          q: "Why does Google rank my site while ChatGPT or DeepSeek still misidentifies my brand or founder?",
+          a: "Traditional search matches keywords on pages, whereas LLMs rely heavily on canonical entity anchors (Wikidata QIDs, cross-platform sameAs graphs, bilingual alias consistency, and zero-JS structured Schema). When those anchors are missing or fragmented, models merge homonyms or attribute products to the wrong founder.",
+        },
+      ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -63,12 +101,25 @@ export default async function GeoEntityCheckerPage({
         name: isZh ? "Jason Zhu GEO 实体健康度体检工具" : "Jason Zhu GEO Entity Health Checker",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
+        datePublished: "2026-12-04",
         url: `${SITE_URL}/${lang}${PATH}`,
         author: { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME },
         offers: [
-          { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Free Tier (DeepSeek + Live HTTP/Wikidata)" },
-          { "@type": "Offer", price: "1.00", priceCurrency: "USD", name: "Pro Multi-Engine Audit (Live Google SERP + ChatGPT Web vs Parametric)" },
+          { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Free Tier (1 guest / 3 signed-in runs, DeepSeek + Live HTTP/Wikidata)" },
+          { "@type": "Offer", price: "1.00", priceCurrency: "USD", name: "Pro One-Time Audit (Live Google SERP + ChatGPT Web vs Parametric)" },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/${lang}${PATH}#faq`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -135,6 +186,28 @@ export default async function GeoEntityCheckerPage({
           proSession: getStr("pro_session"),
         }}
       />
+
+      <section
+        aria-labelledby="entity-checker-faq-heading"
+        className="mt-14 pt-10 border-t border-gray-200 space-y-6"
+      >
+        <div className="space-y-1">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+            {isZh ? "官方事实与边界说明 · 2026-12 更新" : "OFFICIAL FACTS & SCOPE · UPDATED DEC 2026"}
+          </p>
+          <h2 id="entity-checker-faq-heading" className="text-xl md:text-2xl font-bold text-gray-900">
+            {isZh ? "常见问题（定价、实测数据源与适用边界）" : "Frequently Asked Questions (Pricing, Live Data Sources & Scope)"}
+          </h2>
+        </div>
+        <dl className="space-y-4">
+          {faqs.map((item) => (
+            <div key={item.q} className="rounded-xl border border-gray-200 bg-white p-5">
+              <dt className="text-sm md:text-base font-semibold text-gray-900">{item.q}</dt>
+              <dd className="mt-2 text-sm text-gray-600 leading-relaxed">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   );
 }
