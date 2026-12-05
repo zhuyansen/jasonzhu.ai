@@ -6,7 +6,9 @@
     {
       "id": "china-ai-global",
       "status": "published",
-      "period": "2026-11",
+      "period": "2026-12",
+      "prev_period": "",
+      "updated_at": "2026-12-05",
       "title_en": "China-Originated Global AI Tools: English AI Visibility Index",
       "title_zh": "中国出海 AI 工具英文 AI 搜索推荐月榜",
       "subtitle_en": "Tracking how often China-originated global AI products vs. Western incumbents are recommended in English ChatGPT, Perplexity, Gemini, and Google AI Mode buyer answers.",
@@ -15,11 +17,21 @@
       "methodology": {
         "frozen_questions": 20,
         "questions_sampled": 20,
-        "total_answers": 60,
+        "total_answers": 238,
         "rounds": 3,
         "engines": [
+          "ai_mode",
+          "chatgpt",
+          "gemini_app",
           "perplexity"
         ],
+        "answers_by_engine": {
+          "ai_mode": 58,
+          "chatgpt": 60,
+          "gemini_app": 60,
+          "perplexity": 60
+        },
+        "mom_note": "上一期（2026-11）问的是 perplexity，这一期是 ai_mode, chatgpt, gemini_app, perplexity，引擎不同，推荐率不能直接比，不算环比",
         "self_rank_policy": "Affiliated domains/products are disclosed and excluded from #1 self-promotion.",
         "noise_disclosure": "AI recommendations vary up to ~50-60% across single-day runs; we publish Wilson 95% CI and cross-round min-max spread."
       },
@@ -136,40 +148,22 @@
             "claude.ai"
           ],
           "is_affiliated": false,
-          "mentions": 25,
-          "mention_rate_pct": 41.7,
-          "ci95_low": 30.1,
-          "ci95_high": 54.3,
-          "round_min_pct": 40,
-          "round_max_pct": 45,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 18.3,
+          "mentions": 113,
+          "mention_rate_pct": 47.5,
+          "mom_delta": null,
+          "ci95_low": 41.2,
+          "ci95_high": 53.8,
+          "round_min_pct": 47.4,
+          "round_max_pct": 47.5,
+          "cited_rate_pct": 8.8,
+          "first_mention_rate_pct": 24.4,
           "by_engine": {
-            "perplexity": 41.7
+            "ai_mode": 44.8,
+            "chatgpt": 48.3,
+            "gemini_app": 46.7,
+            "perplexity": 50.0
           },
           "rank": 1
-        },
-        {
-          "brand_id": "capcut",
-          "name": "CapCut",
-          "origin": "cn_global",
-          "category": "AI Video & Avatar",
-          "domains": [
-            "capcut.com"
-          ],
-          "is_affiliated": false,
-          "mentions": 21,
-          "mention_rate_pct": 35,
-          "ci95_low": 24.2,
-          "ci95_high": 47.6,
-          "round_min_pct": 35,
-          "round_max_pct": 35,
-          "cited_rate_pct": 35,
-          "first_mention_rate_pct": 3.3,
-          "by_engine": {
-            "perplexity": 35
-          },
-          "rank": 2
         },
         {
           "brand_id": "canva",
@@ -180,18 +174,22 @@
             "canva.com"
           ],
           "is_affiliated": false,
-          "mentions": 16,
-          "mention_rate_pct": 26.7,
-          "ci95_low": 17.1,
-          "ci95_high": 39,
-          "round_min_pct": 25,
-          "round_max_pct": 30,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 13.3,
+          "mentions": 61,
+          "mention_rate_pct": 25.6,
+          "mom_delta": null,
+          "ci95_low": 20.5,
+          "ci95_high": 31.5,
+          "round_min_pct": 23.8,
+          "round_max_pct": 26.9,
+          "cited_rate_pct": 8.8,
+          "first_mention_rate_pct": 13.0,
           "by_engine": {
-            "perplexity": 26.7
+            "ai_mode": 17.2,
+            "chatgpt": 30.0,
+            "gemini_app": 26.7,
+            "perplexity": 28.3
           },
-          "rank": 3
+          "rank": 2
         },
         {
           "brand_id": "runway",
@@ -202,18 +200,22 @@
             "runwayml.com"
           ],
           "is_affiliated": false,
-          "mentions": 14,
-          "mention_rate_pct": 23.3,
-          "ci95_low": 14.4,
-          "ci95_high": 35.4,
-          "round_min_pct": 20,
-          "round_max_pct": 25,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 11.7,
+          "mentions": 60,
+          "mention_rate_pct": 25.2,
+          "mom_delta": null,
+          "ci95_low": 20.1,
+          "ci95_high": 31.1,
+          "round_min_pct": 25.0,
+          "round_max_pct": 25.6,
+          "cited_rate_pct": 5.0,
+          "first_mention_rate_pct": 13.4,
           "by_engine": {
-            "perplexity": 23.3
+            "ai_mode": 22.4,
+            "chatgpt": 26.7,
+            "gemini_app": 25.0,
+            "perplexity": 26.7
           },
-          "rank": 4
+          "rank": 3
         },
         {
           "brand_id": "perplexity",
@@ -224,40 +226,22 @@
             "perplexity.ai"
           ],
           "is_affiliated": false,
-          "mentions": 12,
-          "mention_rate_pct": 20,
-          "ci95_low": 11.8,
-          "ci95_high": 31.8,
-          "round_min_pct": 20,
-          "round_max_pct": 20,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 13.3,
+          "mentions": 52,
+          "mention_rate_pct": 21.8,
+          "mom_delta": null,
+          "ci95_low": 17.1,
+          "ci95_high": 27.5,
+          "round_min_pct": 18.8,
+          "round_max_pct": 23.8,
+          "cited_rate_pct": 8.4,
+          "first_mention_rate_pct": 7.6,
           "by_engine": {
-            "perplexity": 20
+            "ai_mode": 20.7,
+            "chatgpt": 25.0,
+            "gemini_app": 18.3,
+            "perplexity": 23.3
           },
-          "rank": 5
-        },
-        {
-          "brand_id": "heygen",
-          "name": "HeyGen",
-          "origin": "cn_global",
-          "category": "AI Video & Avatar",
-          "domains": [
-            "heygen.com"
-          ],
-          "is_affiliated": false,
-          "mentions": 12,
-          "mention_rate_pct": 20,
-          "ci95_low": 11.8,
-          "ci95_high": 31.8,
-          "round_min_pct": 20,
-          "round_max_pct": 20,
-          "cited_rate_pct": 20,
-          "first_mention_rate_pct": 6.7,
-          "by_engine": {
-            "perplexity": 20
-          },
-          "rank": 6
+          "rank": 4
         },
         {
           "brand_id": "cursor",
@@ -269,18 +253,22 @@
             "cursor.sh"
           ],
           "is_affiliated": false,
-          "mentions": 9,
-          "mention_rate_pct": 15,
-          "ci95_low": 8.1,
-          "ci95_high": 26.1,
-          "round_min_pct": 10,
-          "round_max_pct": 20,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 11.7,
+          "mentions": 46,
+          "mention_rate_pct": 19.3,
+          "mom_delta": null,
+          "ci95_low": 14.8,
+          "ci95_high": 24.8,
+          "round_min_pct": 18.8,
+          "round_max_pct": 20.0,
+          "cited_rate_pct": 3.4,
+          "first_mention_rate_pct": 13.9,
           "by_engine": {
-            "perplexity": 15
+            "ai_mode": 20.7,
+            "chatgpt": 16.7,
+            "gemini_app": 20.0,
+            "perplexity": 20.0
           },
-          "rank": 7
+          "rank": 5
         },
         {
           "brand_id": "kling",
@@ -291,18 +279,48 @@
             "klingai.com"
           ],
           "is_affiliated": false,
-          "mentions": 9,
-          "mention_rate_pct": 15,
-          "ci95_low": 8.1,
-          "ci95_high": 26.1,
-          "round_min_pct": 15,
-          "round_max_pct": 15,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 1.7,
+          "mentions": 42,
+          "mention_rate_pct": 17.6,
+          "mom_delta": null,
+          "ci95_low": 13.3,
+          "ci95_high": 23.0,
+          "round_min_pct": 16.2,
+          "round_max_pct": 18.8,
+          "cited_rate_pct": 3.4,
+          "first_mention_rate_pct": 5.0,
           "by_engine": {
-            "perplexity": 15
+            "ai_mode": 13.8,
+            "chatgpt": 21.7,
+            "gemini_app": 25.0,
+            "perplexity": 10.0
           },
-          "rank": 8
+          "rank": 6
+        },
+        {
+          "brand_id": "heygen",
+          "name": "HeyGen",
+          "origin": "cn_global",
+          "category": "AI Video & Avatar",
+          "domains": [
+            "heygen.com"
+          ],
+          "is_affiliated": false,
+          "mentions": 40,
+          "mention_rate_pct": 16.8,
+          "mom_delta": null,
+          "ci95_low": 12.6,
+          "ci95_high": 22.1,
+          "round_min_pct": 15.0,
+          "round_max_pct": 20.5,
+          "cited_rate_pct": 11.8,
+          "first_mention_rate_pct": 9.7,
+          "by_engine": {
+            "ai_mode": 8.6,
+            "chatgpt": 15.0,
+            "gemini_app": 23.3,
+            "perplexity": 20.0
+          },
+          "rank": 7
         },
         {
           "brand_id": "sora",
@@ -314,241 +332,48 @@
             "openai.com"
           ],
           "is_affiliated": false,
-          "mentions": 7,
-          "mention_rate_pct": 11.7,
-          "ci95_low": 5.8,
-          "ci95_high": 22.2,
-          "round_min_pct": 10,
-          "round_max_pct": 15,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 1.7,
+          "mentions": 35,
+          "mention_rate_pct": 14.7,
+          "mom_delta": null,
+          "ci95_low": 10.8,
+          "ci95_high": 19.8,
+          "round_min_pct": 12.5,
+          "round_max_pct": 16.2,
+          "cited_rate_pct": 7.1,
+          "first_mention_rate_pct": 1.3,
           "by_engine": {
+            "ai_mode": 13.8,
+            "chatgpt": 28.3,
+            "gemini_app": 5.0,
             "perplexity": 11.7
           },
+          "rank": 8
+        },
+        {
+          "brand_id": "capcut",
+          "name": "CapCut",
+          "origin": "cn_global",
+          "category": "AI Video & Avatar",
+          "domains": [
+            "capcut.com"
+          ],
+          "is_affiliated": false,
+          "mentions": 29,
+          "mention_rate_pct": 12.2,
+          "mom_delta": null,
+          "ci95_low": 8.6,
+          "ci95_high": 17.0,
+          "round_min_pct": 10.0,
+          "round_max_pct": 16.7,
+          "cited_rate_pct": 5.5,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 1.7,
+            "chatgpt": 15.0,
+            "gemini_app": 11.7,
+            "perplexity": 20.0
+          },
           "rank": 9
-        },
-        {
-          "brand_id": "deepseek",
-          "name": "DeepSeek",
-          "origin": "cn_global",
-          "category": "AI Search & Productivity",
-          "domains": [
-            "deepseek.com"
-          ],
-          "is_affiliated": false,
-          "mentions": 6,
-          "mention_rate_pct": 10,
-          "ci95_low": 4.7,
-          "ci95_high": 20.1,
-          "round_min_pct": 10,
-          "round_max_pct": 10,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 3.3,
-          "by_engine": {
-            "perplexity": 10
-          },
-          "rank": 10
-        },
-        {
-          "brand_id": "manus",
-          "name": "Manus",
-          "origin": "cn_global",
-          "category": "AI Coding & Agents",
-          "domains": [
-            "manus.im"
-          ],
-          "is_affiliated": false,
-          "mentions": 6,
-          "mention_rate_pct": 10,
-          "ci95_low": 4.7,
-          "ci95_high": 20.1,
-          "round_min_pct": 10,
-          "round_max_pct": 10,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 1.7,
-          "by_engine": {
-            "perplexity": 10
-          },
-          "rank": 11
-        },
-        {
-          "brand_id": "kimi",
-          "name": "Kimi (Moonshot)",
-          "origin": "cn_global",
-          "category": "AI Search & Productivity",
-          "domains": [
-            "kimi.com",
-            "moonshot.ai"
-          ],
-          "is_affiliated": false,
-          "mentions": 6,
-          "mention_rate_pct": 10,
-          "ci95_low": 4.7,
-          "ci95_high": 20.1,
-          "round_min_pct": 10,
-          "round_max_pct": 10,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "perplexity": 10
-          },
-          "rank": 12
-        },
-        {
-          "brand_id": "synthesia",
-          "name": "Synthesia",
-          "origin": "global_incumbent",
-          "category": "AI Video & Avatar",
-          "domains": [
-            "synthesia.io"
-          ],
-          "is_affiliated": false,
-          "mentions": 6,
-          "mention_rate_pct": 10,
-          "ci95_low": 4.7,
-          "ci95_high": 20.1,
-          "round_min_pct": 5,
-          "round_max_pct": 15,
-          "cited_rate_pct": 1.7,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "perplexity": 10
-          },
-          "rank": 13
-        },
-        {
-          "brand_id": "genspark",
-          "name": "Genspark",
-          "origin": "cn_global",
-          "category": "AI Coding & Agents",
-          "domains": [
-            "genspark.ai"
-          ],
-          "is_affiliated": false,
-          "mentions": 6,
-          "mention_rate_pct": 10,
-          "ci95_low": 4.7,
-          "ci95_high": 20.1,
-          "round_min_pct": 10,
-          "round_max_pct": 10,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "perplexity": 10
-          },
-          "rank": 14
-        },
-        {
-          "brand_id": "lovart",
-          "name": "Lovart",
-          "origin": "cn_global",
-          "category": "AI Design & Creative",
-          "domains": [
-            "lovart.ai"
-          ],
-          "is_affiliated": false,
-          "mentions": 3,
-          "mention_rate_pct": 5,
-          "ci95_low": 1.7,
-          "ci95_high": 13.7,
-          "round_min_pct": 5,
-          "round_max_pct": 5,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 5,
-          "by_engine": {
-            "perplexity": 5
-          },
-          "rank": 15
-        },
-        {
-          "brand_id": "gamma",
-          "name": "Gamma",
-          "origin": "global_incumbent",
-          "category": "AI Design & Creative",
-          "domains": [
-            "gamma.app"
-          ],
-          "is_affiliated": false,
-          "mentions": 3,
-          "mention_rate_pct": 5,
-          "ci95_low": 1.7,
-          "ci95_high": 13.7,
-          "round_min_pct": 5,
-          "round_max_pct": 5,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 5,
-          "by_engine": {
-            "perplexity": 5
-          },
-          "rank": 16
-        },
-        {
-          "brand_id": "pixverse",
-          "name": "PixVerse",
-          "origin": "cn_global",
-          "category": "AI Design & Creative",
-          "domains": [
-            "pixverse.ai"
-          ],
-          "is_affiliated": false,
-          "mentions": 3,
-          "mention_rate_pct": 5,
-          "ci95_low": 1.7,
-          "ci95_high": 13.7,
-          "round_min_pct": 5,
-          "round_max_pct": 5,
-          "cited_rate_pct": 5,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "perplexity": 5
-          },
-          "rank": 17
-        },
-        {
-          "brand_id": "devin",
-          "name": "Devin",
-          "origin": "global_incumbent",
-          "category": "AI Coding & Agents",
-          "domains": [
-            "devin.ai",
-            "cognition.ai"
-          ],
-          "is_affiliated": false,
-          "mentions": 3,
-          "mention_rate_pct": 5,
-          "ci95_low": 1.7,
-          "ci95_high": 13.7,
-          "round_min_pct": 5,
-          "round_max_pct": 5,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "perplexity": 5
-          },
-          "rank": 18
-        },
-        {
-          "brand_id": "hailuo",
-          "name": "Hailuo AI (MiniMax)",
-          "origin": "cn_global",
-          "category": "AI Video & Avatar",
-          "domains": [
-            "hailuoai.video",
-            "minimax.io"
-          ],
-          "is_affiliated": false,
-          "mentions": 3,
-          "mention_rate_pct": 5,
-          "ci95_low": 1.7,
-          "ci95_high": 13.7,
-          "round_min_pct": 5,
-          "round_max_pct": 5,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
-          "by_engine": {
-            "perplexity": 5
-          },
-          "rank": 19
         },
         {
           "brand_id": "windsurf",
@@ -560,18 +385,207 @@
             "codeium.com"
           ],
           "is_affiliated": false,
-          "mentions": 3,
-          "mention_rate_pct": 5,
-          "ci95_low": 1.7,
-          "ci95_high": 13.7,
-          "round_min_pct": 5,
-          "round_max_pct": 5,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
+          "mentions": 26,
+          "mention_rate_pct": 10.9,
+          "mom_delta": null,
+          "ci95_low": 7.6,
+          "ci95_high": 15.5,
+          "round_min_pct": 10.0,
+          "round_max_pct": 11.5,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "perplexity": 5
+            "ai_mode": 8.6,
+            "chatgpt": 15.0,
+            "gemini_app": 11.7,
+            "perplexity": 8.3
           },
-          "rank": 20
+          "rank": 10
+        },
+        {
+          "brand_id": "deepseek",
+          "name": "DeepSeek",
+          "origin": "cn_global",
+          "category": "AI Search & Productivity",
+          "domains": [
+            "deepseek.com"
+          ],
+          "is_affiliated": false,
+          "mentions": 22,
+          "mention_rate_pct": 9.2,
+          "mom_delta": null,
+          "ci95_low": 6.2,
+          "ci95_high": 13.6,
+          "round_min_pct": 7.5,
+          "round_max_pct": 10.3,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 0.8,
+          "by_engine": {
+            "ai_mode": 12.1,
+            "chatgpt": 8.3,
+            "gemini_app": 11.7,
+            "perplexity": 5.0
+          },
+          "rank": 11
+        },
+        {
+          "brand_id": "hailuo",
+          "name": "Hailuo AI (MiniMax)",
+          "origin": "cn_global",
+          "category": "AI Video & Avatar",
+          "domains": [
+            "hailuoai.video",
+            "minimax.io"
+          ],
+          "is_affiliated": false,
+          "mentions": 20,
+          "mention_rate_pct": 8.4,
+          "mom_delta": null,
+          "ci95_low": 5.5,
+          "ci95_high": 12.6,
+          "round_min_pct": 7.5,
+          "round_max_pct": 9.0,
+          "cited_rate_pct": 1.3,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 3.4,
+            "chatgpt": 11.7,
+            "gemini_app": 6.7,
+            "perplexity": 11.7
+          },
+          "rank": 12
+        },
+        {
+          "brand_id": "gamma",
+          "name": "Gamma",
+          "origin": "global_incumbent",
+          "category": "AI Design & Creative",
+          "domains": [
+            "gamma.app"
+          ],
+          "is_affiliated": false,
+          "mentions": 18,
+          "mention_rate_pct": 7.6,
+          "mom_delta": null,
+          "ci95_low": 4.8,
+          "ci95_high": 11.6,
+          "round_min_pct": 6.4,
+          "round_max_pct": 8.8,
+          "cited_rate_pct": 2.1,
+          "first_mention_rate_pct": 5.0,
+          "by_engine": {
+            "ai_mode": 8.6,
+            "chatgpt": 6.7,
+            "gemini_app": 10.0,
+            "perplexity": 5.0
+          },
+          "rank": 13
+        },
+        {
+          "brand_id": "kimi",
+          "name": "Kimi (Moonshot)",
+          "origin": "cn_global",
+          "category": "AI Search & Productivity",
+          "domains": [
+            "kimi.com",
+            "moonshot.ai"
+          ],
+          "is_affiliated": false,
+          "mentions": 17,
+          "mention_rate_pct": 7.1,
+          "mom_delta": null,
+          "ci95_low": 4.5,
+          "ci95_high": 11.1,
+          "round_min_pct": 6.2,
+          "round_max_pct": 7.7,
+          "cited_rate_pct": 1.3,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 5.2,
+            "chatgpt": 5.0,
+            "gemini_app": 8.3,
+            "perplexity": 10.0
+          },
+          "rank": 14
+        },
+        {
+          "brand_id": "manus",
+          "name": "Manus",
+          "origin": "cn_global",
+          "category": "AI Coding & Agents",
+          "domains": [
+            "manus.im"
+          ],
+          "is_affiliated": false,
+          "mentions": 16,
+          "mention_rate_pct": 6.7,
+          "mom_delta": null,
+          "ci95_low": 4.2,
+          "ci95_high": 10.6,
+          "round_min_pct": 5.1,
+          "round_max_pct": 8.8,
+          "cited_rate_pct": 2.9,
+          "first_mention_rate_pct": 1.3,
+          "by_engine": {
+            "ai_mode": 3.4,
+            "chatgpt": 10.0,
+            "gemini_app": 6.7,
+            "perplexity": 6.7
+          },
+          "rank": 15
+        },
+        {
+          "brand_id": "synthesia",
+          "name": "Synthesia",
+          "origin": "global_incumbent",
+          "category": "AI Video & Avatar",
+          "domains": [
+            "synthesia.io"
+          ],
+          "is_affiliated": false,
+          "mentions": 15,
+          "mention_rate_pct": 6.3,
+          "mom_delta": null,
+          "ci95_low": 3.9,
+          "ci95_high": 10.1,
+          "round_min_pct": 6.2,
+          "round_max_pct": 6.4,
+          "cited_rate_pct": 3.4,
+          "first_mention_rate_pct": 0.4,
+          "by_engine": {
+            "ai_mode": 8.6,
+            "chatgpt": 5.0,
+            "gemini_app": 6.7,
+            "perplexity": 5.0
+          },
+          "rank": 16
+        },
+        {
+          "brand_id": "devin",
+          "name": "Devin",
+          "origin": "global_incumbent",
+          "category": "AI Coding & Agents",
+          "domains": [
+            "devin.ai",
+            "cognition.ai"
+          ],
+          "is_affiliated": false,
+          "mentions": 14,
+          "mention_rate_pct": 5.9,
+          "mom_delta": null,
+          "ci95_low": 3.5,
+          "ci95_high": 9.6,
+          "round_min_pct": 5.0,
+          "round_max_pct": 6.4,
+          "cited_rate_pct": 1.7,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 1.7,
+            "chatgpt": 8.3,
+            "gemini_app": 8.3,
+            "perplexity": 5.0
+          },
+          "rank": 17
         },
         {
           "brand_id": "midjourney",
@@ -582,18 +596,48 @@
             "midjourney.com"
           ],
           "is_affiliated": false,
-          "mentions": 2,
-          "mention_rate_pct": 3.3,
-          "ci95_low": 0.9,
-          "ci95_high": 11.4,
-          "round_min_pct": 0,
-          "round_max_pct": 5,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
+          "mentions": 12,
+          "mention_rate_pct": 5.0,
+          "mom_delta": null,
+          "ci95_low": 2.9,
+          "ci95_high": 8.6,
+          "round_min_pct": 2.5,
+          "round_max_pct": 7.5,
+          "cited_rate_pct": 0.4,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "perplexity": 3.3
+            "ai_mode": 1.7,
+            "chatgpt": 5.0,
+            "gemini_app": 8.3,
+            "perplexity": 5.0
           },
-          "rank": 21
+          "rank": 18
+        },
+        {
+          "brand_id": "genspark",
+          "name": "Genspark",
+          "origin": "cn_global",
+          "category": "AI Coding & Agents",
+          "domains": [
+            "genspark.ai"
+          ],
+          "is_affiliated": false,
+          "mentions": 9,
+          "mention_rate_pct": 3.8,
+          "mom_delta": null,
+          "ci95_low": 2.0,
+          "ci95_high": 7.0,
+          "round_min_pct": 2.5,
+          "round_max_pct": 6.2,
+          "cited_rate_pct": 1.3,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 1.7,
+            "chatgpt": 5.0,
+            "gemini_app": 3.3,
+            "perplexity": 5.0
+          },
+          "rank": 19
         },
         {
           "brand_id": "monica",
@@ -604,40 +648,74 @@
             "monica.im"
           ],
           "is_affiliated": false,
-          "mentions": 0,
-          "mention_rate_pct": 0,
-          "ci95_low": 0,
-          "ci95_high": 6,
-          "round_min_pct": 0,
-          "round_max_pct": 0,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
+          "mentions": 8,
+          "mention_rate_pct": 3.4,
+          "mom_delta": null,
+          "ci95_low": 1.7,
+          "ci95_high": 6.5,
+          "round_min_pct": 2.5,
+          "round_max_pct": 3.8,
+          "cited_rate_pct": 1.7,
+          "first_mention_rate_pct": 1.7,
           "by_engine": {
-            "perplexity": 0
+            "ai_mode": 5.2,
+            "chatgpt": 3.3,
+            "gemini_app": 5.0,
+            "perplexity": 0.0
           },
-          "rank": 22
+          "rank": 20
         },
         {
-          "brand_id": "trae",
-          "name": "Trae",
+          "brand_id": "lovart",
+          "name": "Lovart",
           "origin": "cn_global",
-          "category": "AI Coding & Agents",
+          "category": "AI Design & Creative",
           "domains": [
-            "trae.ai"
+            "lovart.ai"
           ],
           "is_affiliated": false,
-          "mentions": 0,
-          "mention_rate_pct": 0,
-          "ci95_low": 0,
-          "ci95_high": 6,
-          "round_min_pct": 0,
-          "round_max_pct": 0,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
+          "mentions": 5,
+          "mention_rate_pct": 2.1,
+          "mom_delta": null,
+          "ci95_low": 0.9,
+          "ci95_high": 4.8,
+          "round_min_pct": 1.2,
+          "round_max_pct": 3.8,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 1.7,
           "by_engine": {
-            "perplexity": 0
+            "ai_mode": 1.7,
+            "chatgpt": 0.0,
+            "gemini_app": 1.7,
+            "perplexity": 5.0
           },
-          "rank": 23
+          "rank": 21
+        },
+        {
+          "brand_id": "pixverse",
+          "name": "PixVerse",
+          "origin": "cn_global",
+          "category": "AI Design & Creative",
+          "domains": [
+            "pixverse.ai"
+          ],
+          "is_affiliated": false,
+          "mentions": 5,
+          "mention_rate_pct": 2.1,
+          "mom_delta": null,
+          "ci95_low": 0.9,
+          "ci95_high": 4.8,
+          "round_min_pct": 1.2,
+          "round_max_pct": 2.6,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 0.0,
+            "chatgpt": 1.7,
+            "gemini_app": 1.7,
+            "perplexity": 5.0
+          },
+          "rank": 22
         },
         {
           "brand_id": "vidu",
@@ -649,21 +727,50 @@
             "vidu.studio"
           ],
           "is_affiliated": false,
-          "mentions": 0,
-          "mention_rate_pct": 0,
-          "ci95_low": 0,
-          "ci95_high": 6,
-          "round_min_pct": 0,
-          "round_max_pct": 0,
-          "cited_rate_pct": 0,
-          "first_mention_rate_pct": 0,
+          "mentions": 3,
+          "mention_rate_pct": 1.3,
+          "mom_delta": null,
+          "ci95_low": 0.4,
+          "ci95_high": 3.6,
+          "round_min_pct": 1.2,
+          "round_max_pct": 1.3,
+          "cited_rate_pct": 0.8,
+          "first_mention_rate_pct": 0.0,
           "by_engine": {
-            "perplexity": 0
+            "ai_mode": 0.0,
+            "chatgpt": 5.0,
+            "gemini_app": 0.0,
+            "perplexity": 0.0
+          },
+          "rank": 23
+        },
+        {
+          "brand_id": "trae",
+          "name": "Trae",
+          "origin": "cn_global",
+          "category": "AI Coding & Agents",
+          "domains": [
+            "trae.ai"
+          ],
+          "is_affiliated": false,
+          "mentions": 1,
+          "mention_rate_pct": 0.4,
+          "mom_delta": null,
+          "ci95_low": 0.1,
+          "ci95_high": 2.3,
+          "round_min_pct": 0.0,
+          "round_max_pct": 1.3,
+          "cited_rate_pct": 0.0,
+          "first_mention_rate_pct": 0.0,
+          "by_engine": {
+            "ai_mode": 0.0,
+            "chatgpt": 0.0,
+            "gemini_app": 1.7,
+            "perplexity": 0.0
           },
           "rank": 24
         }
       ],
-      "csv_path": "/data/ai-visibility/china-ai-global.csv",
       "history": [
         {
           "period": "2026-11",
@@ -697,8 +804,45 @@
             "trae": 0,
             "vidu": 0
           }
+        },
+        {
+          "period": "2026-12",
+          "total_answers": 238,
+          "engines": [
+            "ai_mode",
+            "chatgpt",
+            "gemini_app",
+            "perplexity"
+          ],
+          "top_rates": {
+            "claude-code": 47.5,
+            "canva": 25.6,
+            "runway": 25.2,
+            "perplexity": 21.8,
+            "cursor": 19.3,
+            "kling": 17.6,
+            "heygen": 16.8,
+            "sora": 14.7,
+            "capcut": 12.2,
+            "windsurf": 10.9,
+            "deepseek": 9.2,
+            "hailuo": 8.4,
+            "gamma": 7.6,
+            "kimi": 7.1,
+            "manus": 6.7,
+            "synthesia": 6.3,
+            "devin": 5.9,
+            "midjourney": 5.0,
+            "genspark": 3.8,
+            "monica": 3.4,
+            "lovart": 2.1,
+            "pixverse": 2.1,
+            "vidu": 1.3,
+            "trae": 0.4
+          }
         }
-      ]
+      ],
+      "csv_path": "/data/ai-visibility/china-ai-global.csv"
     },
     {
       "id": "payments-mor",
