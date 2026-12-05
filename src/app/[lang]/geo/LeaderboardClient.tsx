@@ -45,6 +45,8 @@ export interface LeaderboardData {
   questions_preview: Array<{ id: string; category: string; question: string }>;
   rankings: BrandRow[];
   csv_path: string;
+  /** 这张榜自己最后一次发布的日期（2026-12 起由 leaderboard_build.py 写）；老数据没有，用文件顶上的 generated_at */
+  updated_at?: string | null;
 }
 
 const ORIGIN_META: Record<string, { zh: string; en: string; cls: string }> = {

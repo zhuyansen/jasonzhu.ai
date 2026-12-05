@@ -144,6 +144,10 @@
     {
       "date": "2026-12-05",
       "note": "给机器读的入口和一页非冻结页，不是实验，没改任何题目对应的页面，冻结页 0 变更：/.well-known/mcp/server-card.json 改由 /api/mcp 同一份工具定义（src/lib/mcp-tools.ts）生成，去掉只在浏览器里运行的 classify_geo_keyword，工具说明、annotations、capabilities 和线上 tools/list 一致；/.well-known/agent-card.json 的 skills 补成 4 个、和 MCP 工具一一对应；六层协议栈指南（/zh、/en/go-global/agent-protocol-stack，非冻结页、没有对应题目）更新 A2A Agent Card 一段（dateModified 2026-12-05）；仓库加 MIT LICENSE（只管代码）和 CONTENT-LICENSE.md（内容保留所有权利）。改前改后同一环境各构建一次：32 个冻结页的 345 个文件（.html/.rsc/.meta/.segments）去掉 BUILD_ID 后全部一致，全站预渲染文件里只有两版指南页变了（指南新加的嵌套列表只用已有的 Tailwind 类，全站 CSS 文件名不变）。"
+    },
+    {
+      "date": "2026-12-04",
+      "note": "冻结页改动（12-05 补记）：91ee32b1（PR #10，12-04 04:42 UTC 合并上线）在 /en/services 顶部加了 GeoSprintOffer（免费体检 → 深度诊断 PDF → $3,500–$6,000 30 天冲刺三档），英文 title、description 改成「B2B AEO & GEO Audit Sprint ($3,500 Fixed)」，没有按冻结页隔离，/en/services 渲染出来的内容变了（12-05 抓线上核对过）。对应冻结组 brand-ai-consulting 一道（品牌题，不在 gigalinks-jasonzhu、bluf、cegad 任何一组的处理组或对照组里），12-15、01-01 两次读数这道题算作变量。新加的链接只有 /go-global/ai-readiness（不是任何题目的目标页）和 mailto，没有新增指向实验页面的链接。11-29 的 7f478796 只改了中文那句，/en/services 当时没变。"
     }
   ],
   "experiments": [
