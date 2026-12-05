@@ -14,12 +14,12 @@
   "summary": {
     "total_products": 50,
     "unique_ceos": 44,
-    "avg_score_50_products": 53.0,
-    "avg_score_44_ceos": 50.2,
+    "avg_score_50_products": 54.2,
+    "avg_score_44_ceos": 51.8,
     "kg_mid_ceos": 27,
     "kg_mid_pct": 61.4,
-    "wikidata_ceos": 21,
-    "enwiki_ceos": 14,
+    "wikidata_ceos": 27,
+    "enwiki_ceos": 19,
     "person_schema_products": 4,
     "person_schema_pct": 8.0,
     "ceo_in_ssr_products": 8,
@@ -27,16 +27,16 @@
     "llms_txt_pct": 36.0,
     "ai_bots_blocked_products": 22,
     "ai_bots_blocked_pct": 44.0,
-    "high_collision_ceos": 17,
-    "llm_missed_ceo_products": 18,
-    "cn_origin_avg": 37.8,
-    "us_origin_avg": 57.7,
-    "eu_other_avg": 55.9,
+    "high_collision_ceos": 16,
+    "llm_missed_ceo_products": 22,
+    "cn_origin_avg": 40.0,
+    "us_origin_avg": 58.7,
+    "eu_other_avg": 56.3,
     "grade_counts_50": {
       "A": 8,
       "B": 10,
-      "C": 10,
-      "D": 10,
+      "C": 12,
+      "D": 8,
       "F": 12
     }
   },
@@ -340,12 +340,12 @@
       "origin": "CN",
       "category": "General Assistant",
       "note": "",
-      "total_score": 50,
+      "total_score": 62,
       "grade": "C",
       "scores": {
         "entity_home": 5,
         "same_as_graph": 0,
-        "knowledge_graph": 8,
+        "knowledge_graph": 20,
         "ai_crawler_access": 17,
         "ai_recall_disambig": 20
       },
@@ -359,12 +359,17 @@
         "top1_bare_collision": ""
       },
       "wikidata": {
-        "qid": "",
-        "sitelinks": 0,
-        "enwiki": "",
-        "zhwiki": "",
-        "authority_ids": [],
-        "linked_to_org": false
+        "qid": "Q131847088",
+        "sitelinks": 22,
+        "enwiki": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E6%A2%81%E6%96%87%E9%94%8B",
+        "authority_ids": [
+          "VIAF",
+          "GND",
+          "ORCID",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
       },
       "site": {
         "audited_domain": "deepseek.com",
@@ -391,8 +396,6 @@
         "product_snippet": "The CEO of DeepSeek is Liang Wenfeng (梁文锋), who also founded the company."
       },
       "gaps": [
-        "No Wikidata Q-ID",
-        "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
         "No /llms.txt"
@@ -409,12 +412,12 @@
       "origin": "US",
       "category": "General Assistant",
       "note": "",
-      "total_score": 49,
-      "grade": "D",
+      "total_score": 61,
+      "grade": "C",
       "scores": {
         "entity_home": 9,
         "same_as_graph": 6,
-        "knowledge_graph": 8,
+        "knowledge_graph": 20,
         "ai_crawler_access": 6,
         "ai_recall_disambig": 20
       },
@@ -428,12 +431,20 @@
         "top1_bare_collision": ""
       },
       "wikidata": {
-        "qid": "",
-        "sitelinks": 0,
-        "enwiki": "",
-        "zhwiki": "",
-        "authority_ids": [],
-        "linked_to_org": false
+        "qid": "Q317521",
+        "sitelinks": 204,
+        "enwiki": "https://en.wikipedia.org/wiki/Elon_Musk",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%9F%83%E9%9A%86%C2%B7%E9%A9%AC%E6%96%AF%E5%85%8B",
+        "authority_ids": [
+          "VIAF",
+          "GND",
+          "LCAuth",
+          "ISNI",
+          "ORCID",
+          "Freebase",
+          "X/Twitter"
+        ],
+        "linked_to_org": true
       },
       "site": {
         "audited_domain": "x.ai",
@@ -460,8 +471,6 @@
         "product_snippet": "Grok is a chatbot developed by xAI, and xAI's CEO is Elon Musk. (I'm not aware of Grok having a separate CEO of its own.)"
       },
       "gaps": [
-        "No Wikidata Q-ID",
-        "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
         "AI Bots WAF/HTTP Blocked",
@@ -838,12 +847,12 @@
       "origin": "US",
       "category": "AI Search",
       "note": "",
-      "total_score": 50,
+      "total_score": 60,
       "grade": "C",
       "scores": {
         "entity_home": 5,
         "same_as_graph": 0,
-        "knowledge_graph": 8,
+        "knowledge_graph": 18,
         "ai_crawler_access": 17,
         "ai_recall_disambig": 20
       },
@@ -857,12 +866,16 @@
         "top1_bare_collision": ""
       },
       "wikidata": {
-        "qid": "",
-        "sitelinks": 0,
-        "enwiki": "",
+        "qid": "Q120492201",
+        "sitelinks": 9,
+        "enwiki": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
         "zhwiki": "",
-        "authority_ids": [],
-        "linked_to_org": false
+        "authority_ids": [
+          "Google KG ID",
+          "X/Twitter",
+          "LinkedIn"
+        ],
+        "linked_to_org": true
       },
       "site": {
         "audited_domain": "perplexity.ai",
@@ -889,8 +902,6 @@
         "product_snippet": "The CEO of Perplexity AI is Aravind Srinivas, who co-founded the company and has served as its CEO since 2022."
       },
       "gaps": [
-        "No Wikidata Q-ID",
-        "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
         "No /llms.txt"
@@ -907,12 +918,12 @@
       "origin": "EU",
       "category": "Image & Video",
       "note": "Freepik acquired Magnific.ai in 2024 and rebranded parent company to Magnific in Apr 2026",
-      "total_score": 28,
+      "total_score": 32,
       "grade": "F",
       "scores": {
         "entity_home": 0,
         "same_as_graph": 0,
-        "knowledge_graph": 8,
+        "knowledge_graph": 12,
         "ai_crawler_access": 6,
         "ai_recall_disambig": 14
       },
@@ -926,12 +937,12 @@
         "top1_bare_collision": ""
       },
       "wikidata": {
-        "qid": "",
-        "sitelinks": 0,
+        "qid": "Q141899185",
+        "sitelinks": 1,
         "enwiki": "",
         "zhwiki": "",
         "authority_ids": [],
-        "linked_to_org": false
+        "linked_to_org": true
       },
       "site": {
         "audited_domain": "magnific.ai",
@@ -958,7 +969,6 @@
         "product_snippet": "I'm not certain who the current CEO of Magnific is. Magnific was acquired by Freepik in 2024, and its founder is Javi Lopez, but I can't confirm the exact current CEO title/role with confidence."
       },
       "gaps": [
-        "No Wikidata Q-ID",
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
@@ -1475,12 +1485,12 @@
       "origin": "CN",
       "category": "General Assistant",
       "note": "",
-      "total_score": 47,
-      "grade": "D",
+      "total_score": 59,
+      "grade": "C",
       "scores": {
         "entity_home": 9,
         "same_as_graph": 0,
-        "knowledge_graph": 8,
+        "knowledge_graph": 20,
         "ai_crawler_access": 10,
         "ai_recall_disambig": 20
       },
@@ -1494,12 +1504,15 @@
         "top1_bare_collision": ""
       },
       "wikidata": {
-        "qid": "",
-        "sitelinks": 0,
-        "enwiki": "",
-        "zhwiki": "",
-        "authority_ids": [],
-        "linked_to_org": false
+        "qid": "Q130865273",
+        "sitelinks": 5,
+        "enwiki": "https://en.wikipedia.org/wiki/Yang_Zhilin",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E6%A5%8A%E6%A4%8D%E9%BA%9F",
+        "authority_ids": [
+          "ORCID",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
       },
       "site": {
         "audited_domain": "moonshot.cn",
@@ -1526,8 +1539,6 @@
         "product_snippet": "The CEO of Moonshot AI (Kimi) is Yang Zhilin (杨植麟)."
       },
       "gaps": [
-        "No Wikidata Q-ID",
-        "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "AI Bots WAF/HTTP Blocked",
         "No /llms.txt"
@@ -2027,16 +2038,16 @@
       "origin": "US",
       "category": "Developer Platform",
       "note": "Nvidia acquisition announced Sep 2026 (pending close); Delangue remains CEO",
-      "total_score": 36,
+      "total_score": 44,
       "grade": "D",
       "scores": {
         "entity_home": 5,
         "same_as_graph": 0,
-        "knowledge_graph": 0,
+        "knowledge_graph": 8,
         "ai_crawler_access": 17,
         "ai_recall_disambig": 14
       },
-      "collision_risk": "high",
+      "collision_risk": "low",
       "kg": {
         "found": false,
         "bare_rank": null,
@@ -2046,12 +2057,14 @@
         "top1_bare_collision": ""
       },
       "wikidata": {
-        "qid": "",
-        "sitelinks": 0,
-        "enwiki": "",
+        "qid": "Q140527842",
+        "sitelinks": 4,
+        "enwiki": "https://en.wikipedia.org/wiki/Cl%C3%A9ment_Delangue",
         "zhwiki": "",
-        "authority_ids": [],
-        "linked_to_org": false
+        "authority_ids": [
+          "LinkedIn"
+        ],
+        "linked_to_org": true
       },
       "site": {
         "audited_domain": "huggingface.co",
@@ -2079,12 +2092,9 @@
       },
       "gaps": [
         "No Google KG MID",
-        "No Wikidata Q-ID",
-        "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "No /llms.txt",
-        "High Name Collision"
+        "No /llms.txt"
       ]
     },
     {
