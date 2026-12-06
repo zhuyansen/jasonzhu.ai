@@ -212,7 +212,7 @@ export default async function OpusCasePage({ params }: Props) {
       <dl className="grid grid-cols-4 mt-4 text-center border border-gray-100 rounded-xl py-3">
         {stats.map(([k, v]) => (
           <div key={k} className="border-l first:border-l-0 border-gray-100">
-            <dt className="text-xs text-gray-400">{k}</dt>
+            <dt className="text-xs text-gray-500">{k}</dt>
             <dd className="text-base font-semibold text-gray-800 tabular-nums">{formatCount(v, lang)}</dd>
           </div>
         ))}

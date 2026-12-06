@@ -308,7 +308,8 @@ export default async function AiReadinessPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-gray-500">
+      {/* 月榜入口：手机上不放这里（会折成三行、行尾挂着「·」，还把输入框往下挤），挪到体检工具下面 */}
+      <div className="mb-6 hidden sm:flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-gray-500">
         <Link
           href={`/${lang}/geo`}
           className="inline-flex items-center gap-1 hover:text-gray-900 transition-colors"
@@ -366,6 +367,33 @@ export default async function AiReadinessPage({
       </header>
 
       <AiReadinessClinic lang={lang} />
+
+      {/* 手机上的月榜入口（电脑上在页面最上面） */}
+      <nav
+        aria-label={isZh ? "GEO 月榜" : "GEO indices"}
+        className="sm:hidden mt-6 rounded-xl border border-gray-200 divide-y divide-gray-100 text-sm"
+      >
+        {[
+          { href: `/${lang}/geo`, label: isZh ? "Jason Zhu GEO 实证月榜" : "Jason Zhu GEO" },
+          {
+            href: `/${lang}/geo/payments-mor`,
+            label: isZh ? "月榜 #1：AI 收款与 MoR 推荐榜" : "Index #1: Payments & MoR Answer Index",
+          },
+          {
+            href: `/${lang}/geo/ai-readiness-100`,
+            label: isZh ? "月榜 #2：Top 100 AI SaaS 可读性实测" : "Index #2: Top 100 AI SaaS Readiness",
+          },
+        ].map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="flex items-center justify-between gap-3 px-4 py-3 text-gray-700 hover:text-gray-900 transition-colors"
+          >
+            <span>{l.label}</span>
+            <span aria-hidden="true" className="text-gray-400">→</span>
+          </Link>
+        ))}
+      </nav>
 
       {/* 进阶技术参考：默认折叠，不打断主阅读流 */}
       <details className="mt-12 group rounded-2xl border border-gray-200 bg-white">

@@ -227,6 +227,18 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   const [scanStepIdx, setScanStepIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<ScanReport | null>(null);
+  // 报告出在表单下面，手机上首屏看不见，点完「免费诊断」像没反应：出结果后把报告顶部滚进视野（已在视野里就不动）
+  const revealReportRef = useRef(false);
+  useEffect(() => {
+    if (!report || !revealReportRef.current) return;
+    revealReportRef.current = false;
+    const el = document.getElementById("clinic-report");
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top >= 0 && top <= window.innerHeight * 0.6) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [report]);
   const [isCachedReport, setIsCachedReport] = useState(false);
   const [previousScore, setPreviousScore] = useState<number | null>(null);
   const [scoreDelta, setScoreDelta] = useState<number | null>(null);
@@ -460,6 +472,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           preferCache,
           source: "ai-clinic-page",
         });
+        revealReportRef.current = true;
+        // 输入框前面固定显示「https://」，用户粘贴整条网址时会变成两个 https://；出结果后换成规整的域名
+        setDomainInput(result.report.domain);
         setReport(result.report);
         setGate(result.gate);
         setIsCachedReport(result.cached);
@@ -1099,7 +1114,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           2A. 主报告视图（对标 aeoengine.ai 的极简咨询报告体验）
           ═══════════════════════════════════════════════════════════════════════ */}
       {view === "report" && report && reportStats && (
-        <article className="space-y-10">
+        <article id="clinic-report" className="space-y-10 scroll-mt-20">
           {/* 1. 报告标题 + 顶部轻操作栏 */}
           <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 space-y-8">
             <div>
