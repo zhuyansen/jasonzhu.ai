@@ -40,6 +40,10 @@ export default function GoogleOneTap() {
     } catch {
       return;
     }
+    // 手机、平板上不自动弹：底部弹层盖住首屏约 22%（正好压在视频封面、体检输入框、作品卡上），
+    // 也是全站手机端 CLS 的唯一来源（2026-12-06 实测：弹层 0.063，屏蔽后 0）。电脑上 One Tap 在右上角、不挡正文，照旧。
+    // 手机上要登录点页头的「登录」。
+    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) return;
     attempted.current = true;
 
     let supabase: ReturnType<typeof createClient>;
