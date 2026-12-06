@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-05T01:17:13.084Z",
- "statsCheckedAt": "2026-12-05T01:17:13.084Z",
+ "updatedAt": "2026-12-06T01:17:15.897Z",
+ "statsCheckedAt": "2026-12-06T01:17:15.897Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -17077,6 +17077,61 @@
    }
   },
   {
+   "id": "2128853260698017919",
+   "url": "https://x.com/bynia_m/status/2128853260698017919",
+   "author": {
+    "handle": "bynia_m",
+    "name": "Marta Byczek"
+   },
+   "postedAt": "2026-12-04T14:05:44.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "pl",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "站姿哑铃推举动作分析视频",
+    "en": "Dumbbell overhead press form analysis"
+   },
+   "summary": {
+    "zh": "使用 Claude Code 中的 Claude Opus 5.5 制作的站姿哑铃推举双机位动作分析，结合 Python、MediaPipe、OpenCV、NumPy 和 FFmpeg 生成标注视频及 9 页 PDF 报告。",
+    "en": "Dual-angle AI form analysis of a standing dumbbell overhead press made with Claude Opus 5.5 in Claude Code, using Python, MediaPipe, OpenCV, NumPy, and FFmpeg to output annotated videos and a 9-page PDF report."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Python",
+    "MediaPipe",
+    "OpenCV",
+    "NumPy",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 176520,
+    "likes": 2023,
+    "replies": 87,
+    "reposts": 185,
+    "bookmarks": 2174,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128852669942910976/img/LAW9cToii8xj3bOL.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128852669942910976/vid/avc1/720x1044/xaxAvjfG4TDxJmke.mp4",
+    "width": 720,
+    "height": 1044,
+    "durationSec": 13
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103423427939897781",
    "url": "https://x.com/maxt3chno/status/2103423427939897781",
    "author": {
@@ -21825,6 +21880,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128818501569921314",
+   "url": "https://x.com/manju_summoner/status/2128818501569921314",
+   "author": {
+    "handle": "manju_summoner",
+    "name": "饅頭遣い"
+   },
+   "postedAt": "2026-12-04T11:47:36.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "动态文字PV风格宣传视频",
+    "en": "Kinetic typography promotional video"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 耗时 15 分钟制作的文字 PV 风格视频。",
+    "en": "A text-PV style video created with Claude Opus 5.5 in 15 minutes."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 142945,
+    "likes": 365,
+    "replies": 0,
+    "reposts": 24,
+    "bookmarks": 135,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128818241237823488/img/pC1HOJiHeOpPND_f.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128818241237823488/vid/avc1/1280x720/lg_VoY91a_y-E5LK.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -34015,6 +34118,64 @@
     "width": 1280,
     "height": 720,
     "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128829087271797029",
+   "url": "https://x.com/AndyL5cc/status/2128829087271797029",
+   "author": {
+    "handle": "AndyL5cc",
+    "name": "Andy L"
+   },
+   "postedAt": "2026-12-04T12:29:40.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "中国主题宣传片",
+    "en": "China promotional video"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 制作的关于中国的宣传片，结合 GPT 生成的 14 张圆弧构图关键帧、Google Flow Omni 生成的 15 段无缝变形视频及代码编排的 Gemini/Lyria 配乐。",
+    "en": "A promotional video about China made with Opus 5.5, combining 14 GPT-generated arc-aligned keyframes, 15 Google Flow Omni morphing clips, and Gemini/Lyria music arranged by code."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/AndyL5cc/status/2128894656121618534",
+    "text": "Composition must follow image 1 exactly: image 1 is only a layout mask, do not draw it. The main subject fills the dark lower region of the mask; the subject's top outline is ONE smooth round dome that matches the mask curve exactly (highest point at the horizontal center, slightly above the middle of the frame, curving down smoothly to the bottom-left and bottom-right corners). The light upper region is calm, simple, uncluttered background (it will hold a title later). Photorealistic cinematic film still, shot on ARRI Alexa with a long lens, 16:9 widescreen, rich natural color, fine detail, subtle film grain. No text, no letters, no watermark, no border, no logo.\n\nK00 月出古人：山脊后升起的大满月，亭子和一位唐装古人的剪影在望月\nA gigantic full moon rising behind a black mountain ridge at blue hour: only the upper part of the moon is visible, and the glowing round top edge of the moon IS the dome. The moon's craters and maria are crisp and detailed, pale silver-gold. On the black ridge line in front of the lower part of the moon stand the tiny silhouettes of an ancient Chinese pavilion with upturned eaves and one lone figure in long flowing Tang-dynasty robes, looking up at the moon. Deep navy-blue sky above.\n\nK01 青花盘：明代青花瓷盘竖着放，只露上半，盘沿就是那道弧\nA large Ming-dynasty blue-and-white porcelain plate standing upright on its edge, face toward the camera, only its upper half visible: the round rim forms the dome. Cobalt-blue lotus scroll and wave patterns on glossy white glaze, concentric bands, a soft glossy highlight along the rim, deep midnight-blue gradient background.\n\nK02 水墨圆：宣纸上一笔画成的墨圈，毛笔刚提起\nA huge Chinese ink brush circle (enso) painted with one stroke on textured cream-colored rice paper, only its upper half visible: the thick black ink stroke follows the dome. Dry-brush streaks at the edges, ink softly bleeding into the paper fibers, a wolf-hair calligraphy brush just lifting off at the right end of the stroke. Soft window daylight.\n\nK03 熊猫背：熊猫蜷着睡的圆背，逆光毛边，后面竹林虚化\nExtreme close-up of a giant panda curled up asleep, seen from behind: only its round fluffy back is visible and forms the dome, soft white fur with the black shoulder band, every hair crisp in gentle morning backlight that rims the dome with light, a lush green bamboo forest softly out of focus behind.\n\nK04 梯田：元阳梯田日出，圆丘顶成弧，水面映粉金天空\nYuanyang rice terraces at sunrise in Yunnan: one huge rounded terraced hill fills the lower frame and its rounded top forms the dome, curving terrace lines echoing the dome, water in the terraces mirroring a golden-pink sky, soft mist in the valley behind.\n\nK05 土楼：福建客家圆土楼斜俯拍，远侧屋顶环成弧\nAerial oblique view of a giant round Fujian Hakka tulou earth building, camera close so the circular dark-grey tiled roof ring fills the frame width: the far side of the roof ring forms the dome. Rammed-earth walls, small wooden windows, red lanterns in the round inner courtyard, misty green tea hills behind in soft morning light.\n\nK06 玉带桥：汉白玉高拱桥侧面，晨雾静湖里有倒影\nA high-arched white marble Chinese moon bridge (like the Jade Belt Bridge of the Summer Palace) over a perfectly still lake in morning mist, seen from the side: the bridge's high round arch forms the dome, carved white marble balustrades along the top, its mirror reflection in the water below, faint willows in the soft white mist.\n\nK07 油纸伞：雨里红油纸伞的伞顶侧面，后面江南巷子虚化\nClose-up of a red Chinese oil-paper umbrella canopy seen from the side in the rain: only the domed top of the umbrella is visible and forms the dome, translucent red paper glowing with fine bamboo ribs, raindrops bouncing off it, a misty grey Jiangnan water-town alley with white walls and black tiles softly blurred behind.\n\nK08 大鼓：红色大鼓正面上半，铜钉鼓沿，暖金色庙堂\nA giant red Chinese ceremonial drum seen face-on, only its upper half visible: the round rim forms the dome, red-lacquered wooden rim ringed with brass nails around a tan cowhide drumhead, warm golden light, a dark ancient temple interior behind.\n\nK09 铜镜：古铜镜背面上半，云纹瑞兽浮雕，铜绿带金光\nThe back of an ancient Chinese bronze mirror standing upright, only its upper half visible: the round rim forms the dome. Intricate cast relief of swirling clouds and auspicious beasts, green patina with polished gold highlights, dramatic low-key light, pure black background.\n\nK10 天眼：贵州 FAST 射电望远镜航拍，远侧锅沿成弧，六座塔和馈源舱都写明了\nAerial view at dawn of the FAST giant radio telescope dish in the green karst hills of Guizhou, China: the far rim of the enormous dish forms the dome, thousands of silver mesh panels catching the sunrise light, the six support towers and a small suspended receiver cabin, mist between the cone-shaped green hills behind.\n\nK11 火箭：远看火箭发射，圆顶状白烟尾焰，火箭从顶上升起\nA rocket launch at dawn seen from far away: a gigantic dome-shaped billowing cloud of white exhaust smoke and steam fills the lower frame and forms the dome, glowing orange from the fire inside; a white rocket rises from the top center of the cloud on a brilliant pillar of flame into a clear pale-blue sky.\n\nK12 地球夜景：近地轨道看地球夜面，东亚城市灯光，一道蓝色大气线\nEarth seen from low orbit at night: the curved limb of the planet forms the dome, a thin glowing blue atmosphere line traces the dome, glittering city lights of East Asia and a few moonlit clouds below, black starry space above with a tiny silhouette of a space station high in the upper right.\n\nK13 月面＋地球：月面地平线成弧，上空挂一整个地球，正对中国（这张重出过一次，让地球转到中国这面）\nThe grey cratered lunar horizon seen from low lunar orbit forms the dome, crisp low sunlight raking across craters and long black shadows, pure black space above; the full Earth, a complete small blue-and-white disk about one fifth of the frame height, hangs in the black sky above the horizon at the upper center. The Earth shows the daylit side of Asia: the whole of China and East Asia clearly visible in the center of the disk, the Pacific Ocean on the right edge, India and the Himalayas at lower left, swirls of white cloud.\n\n四、变形视频提示词（15 段，Flow Omni 首尾帧，每段 5 秒）\nM01–M12 后面都接同一段公共尾巴：\nLocked-off camera, no camera movement. The round dome outline stays in exactly the same place and size for the whole shot; only what the dome is made of changes. One continuous take: a seamless physical morph, NOT a cut, NOT a crossfade, NOT a dissolve. Smooth, elegant, slow-motion transformation. No text.\n\nM00 开场静止段（首尾帧都是 K00）：月亮不动，云丝飘过，古人衣袖飘动\nThe moon stays perfectly still in place. Thin wisps of silver cloud drift slowly across the deep blue sky in front of the moon; the robed figure on the ridge stands still while her long sleeves and sash flutter gently in the night breeze; the pine trees sway very slightly. Locked-off telephoto camera, the first and last frame are identical. Calm, majestic, cinematic. No text.\n\nM01 月亮 → 青花瓷\nThe glowing full moon slowly transforms into glossy white porcelain: cobalt-blue lotus scrolls and wave patterns bloom across its surface like ink spreading on glaze, the craters melt into the painted patterns, the pavilion, trees and the robed figure on the ridge sink into the pattern and disappear, the deep blue night sky darkens into a smooth midnight-blue studio backdrop.\n\nM02 青花 → 墨\nThe blue-and-white porcelain plate turns into wet black ink: the cobalt-blue patterns run and bleed, darkening into thick black ink that floods the whole dome, glossy glaze turns into a raw brush stroke with dry-brush streaks, the midnight-blue backdrop brightens into textured cream rice paper in soft daylight, a calligraphy brush slides in from the right and lifts off at the end of the stroke.\n\nM03 墨 → 熊猫毛\nThe thick black ink dome softens into fur: the brush strokes turn into soft white panda fur with a black shoulder band, the cream rice paper behind turns into a softly blurred green bamboo forest in morning light, the calligraphy brush fades away, warm backlight rims the furry dome.\n\nM04 熊猫背 → 梯田\nThe panda's fluffy round back turns into a rounded terraced hillside: the fur flattens into curving terrace lines filled with water that mirrors a golden-pink sky, the bamboo forest behind melts into a soft pink sunrise sky, the sun appears at the top of the dome.\n\nM05 梯田 → 土楼\nThe rounded terraced hill grows into a giant round Hakka tulou earth building seen from above: the terrace lines become rings of dark grey roof tiles and wooden balconies, the water reflections become red lanterns in the round inner courtyard, the pink sunrise sky fades into soft grey morning mist over tea hills.\n\nM06 土楼屋顶 → 玉带桥\nThe ring of tulou roof tiles stretches and lifts into the high arch of a white marble moon bridge: the rammed-earth walls whiten into carved marble balustrades, the courtyard opens into a perfectly still misty lake that reflects the arch, weeping willows appear softly in the white mist.\n\nM07 下雨，桥拱 → 油纸伞\nRain begins to fall. The white marble arch of the bridge fills in and swells into the domed red canopy of an oil-paper umbrella: the balustrade posts become the umbrella's fine bamboo ribs, the lake and willows blur into a misty Jiangnan water-town alley with white walls and black tiles, raindrops bounce off the glowing red paper.\n\nM08 油纸伞 → 大鼓\nThe red oil-paper umbrella canopy turns into the face of a giant red Chinese drum: the bamboo ribs become a ring of brass nails along a red-lacquered rim, the translucent red paper becomes a tan cowhide drumhead, the rain stops and the misty alley darkens into a warm, golden-lit ancient temple hall with lanterns.\n\nM09 大鼓 → 铜镜\nThe drum hardens into ancient bronze: the cowhide drumhead becomes the back of a bronze mirror covered in cast relief of swirling clouds, dragons and phoenixes, the brass nails melt into the mirror's rim, green patina spreads with polished gold highlights, the temple hall fades away into a plain soft grey backdrop.\n\nM10 铜镜纹样 → 天眼面板\nThe bronze mirror's relief patterns flatten and multiply into thousands of silver mesh panels: the bronze disk becomes the giant FAST radio telescope dish seen from the air, the grey backdrop brightens into a peach dawn sky over green karst hills with mist, support towers rise around the rim.\n\nM11 天眼涌出白汽 → 火箭发射云\nThe silver telescope dish fills with billowing white steam: it erupts into a gigantic dome-shaped cloud of rocket exhaust glowing orange from inside, a white rocket rises from the top of the cloud on a brilliant pillar of flame, the karst hills vanish and the sky turns clear pale blue.\n\nM12 尾焰云 → 地球夜面\nThe glowing dome of exhaust cloud turns into the curved limb of the Earth seen from orbit at night: the blue sky darkens into black space full of stars, the orange glow becomes the glittering city lights of East Asia, a thin blue atmosphere line traces the dome, the rocket shrinks into a tiny space station far away.\n\nM13 地球夜面 → 月面，整个地球升起（这段没锁机位那句，尾巴单独写）\nThe night Earth below turns grey and cratered: the city lights fade out and the planet's surface becomes the lunar horizon with sharp craters in crisp low sunlight, while the full blue-and-white Earth, showing China and East Asia, emerges and rises into the black sky above the lunar horizon. The round dome outline stays in exactly the same place and size for the whole shot. One continuous take: a seamless physical morph, NOT a cut, NOT a crossfade. Smooth, majestic, slow-motion. No text.\n\nM14 收尾静止段（首尾帧都是 K13）：地球静挂在月面上空，云慢慢飘\nThe full Earth hangs still above the lunar horizon; the white clouds on Earth drift very slowly; sunlight shimmers subtly across the lunar craters. Locked-off camera, the first and last frame are identical. Serene, majestic, cinematic. No text."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "GPT",
+    "Google Flow",
+    "Gemini",
+    "Lyria"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 89616,
+    "likes": 913,
+    "replies": 108,
+    "reposts": 56,
+    "bookmarks": 404,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128828795033628672/img/Z5bNG9MlXK6EOZr6.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128828795033628672/vid/avc1/1280x720/v21urZWyVVAIjoTK.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 26
    },
    "evidence": {
     "via": "daily",
@@ -49627,6 +49788,59 @@
    }
   },
   {
+   "id": "2128982460939616686",
+   "url": "https://x.com/Flikore/status/2128982460939616686",
+   "author": {
+    "handle": "Flikore",
+    "name": "Flikore"
+   },
+   "postedAt": "2026-12-04T22:39:07.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5",
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "乐高钢铁侠三维模型对比",
+    "en": "LEGO Iron Man 3D model comparison"
+   },
+   "summary": {
+    "zh": "基于同一份乐高钢铁侠参考图对比制作的 3D 模型：Opus 5.5 在 Blender 中搭建并通过 Cycles 渲染，Sonnet 5.5 则使用 WebGL 建模并直接绘制贴图。",
+    "en": "A comparison of 3D LEGO Iron Man models built from the same reference: Opus 5.5 modeled and rendered it in Blender Cycles, while Sonnet 5.5 built and textured it in WebGL."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Cycles",
+    "WebGL"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 59377,
+    "likes": 419,
+    "replies": 26,
+    "reposts": 17,
+    "bookmarks": 345,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128982368170004480/img/vQADcejhO6ZxZ4_7.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128982368170004480/vid/avc1/720x826/6uLhrNKRNKRG7EkM.mp4",
+    "width": 720,
+    "height": 826,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2106638839666373114",
    "url": "https://x.com/abhinavflac/status/2106638839666373114",
    "author": {
@@ -63910,6 +64124,63 @@
    }
   },
   {
+   "id": "2128998434380091488",
+   "url": "https://x.com/aifindr/status/2128998434380091488",
+   "author": {
+    "handle": "aifindr",
+    "name": "Findr"
+   },
+   "postedAt": "2026-12-04T23:42:36.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "北极熊睡前故事模型效果对比",
+    "en": "Polar bear bedtime story model comparison"
+   },
+   "summary": {
+    "zh": "使用同一参考素材与单行提示词，对比 MiniMax 4、Opus 5.5、Kimi K3.1 Pro 和 DeepSeek V4.1 Flash 生成“儿童骑北极熊”动画的效果。",
+    "en": "A comparison of animations of a child riding a polar bear generated from the same reference and one-line prompt across MiniMax 4, Opus 5.5, Kimi K3.1 Pro, and DeepSeek V4.1 Flash."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/aifindr/status/2129286610046816342",
+    "text": "a child riding a polar bear, winter, sunset, side view, cinematic."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "MiniMax 4",
+    "Kimi K3.1 Pro",
+    "DeepSeek V4.1 Flash"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43502,
+    "likes": 154,
+    "replies": 8,
+    "reposts": 7,
+    "bookmarks": 49,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128998322840944640/img/M3tkudaW4TrpUVBs.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128998322840944640/vid/avc1/720x1280/lh33O16LeRs0zSp5.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 10
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103862188624785635",
    "url": "https://x.com/patchy_dog/status/2103862188624785635",
    "author": {
@@ -65379,6 +65650,56 @@
     "width": 1318,
     "height": 720,
     "durationSec": 40
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128900930049589309",
+   "url": "https://x.com/Vexo200/status/2128900930049589309",
+   "author": {
+    "handle": "Vexo200",
+    "name": "Vexo"
+   },
+   "postedAt": "2026-12-04T17:15:09.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "Godot钢铁巨人飞行玩法演示",
+    "en": "Iron giant flight gameplay in Godot"
+   },
+   "summary": {
+    "zh": "一段 Godot 游戏实机画面，展示带有火箭靴的铁巨人与肩上法师在云间飞行的玩法，其中飞行机制使用 Claude Opus 5.5 在 Godot 引擎内开发与调试。",
+    "en": "A Godot gameplay clip featuring a flying iron giant with rocket boots and a mage, with flight gameplay built and tuned using Claude Opus 5.5 inside Godot."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Godot"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 42100,
+    "likes": 653,
+    "replies": 8,
+    "reposts": 25,
+    "bookmarks": 527,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128900819000963072/img/jy82qrwiqiAXMc-n.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128900819000963072/vid/avc1/1280x720/6g4jjQE90-QXhzmQ.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 22
    },
    "evidence": {
     "via": "daily",
@@ -72800,6 +73121,54 @@
    }
   },
   {
+   "id": "2128989350129959041",
+   "url": "https://x.com/OmedVibeCodes/status/2128989350129959041",
+   "author": {
+    "handle": "OmedVibeCodes",
+    "name": "OmedTheVibeCoder"
+   },
+   "postedAt": "2026-12-04T23:06:30.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "浏览器射击游戏演示",
+    "en": "Browser-based shooter game"
+   },
+   "summary": {
+    "zh": "一款使用 Claude Opus 5.5 制作的网页端射击游戏，可直接在浏览器中运行。",
+    "en": "A browser-based shooter game created with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 35360,
+    "likes": 397,
+    "replies": 38,
+    "reposts": 22,
+    "bookmarks": 173,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128989102435381248/img/07fQOwqG5_bzp793.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128989102435381248/vid/avc1/1280x720/dFyAx_nDtv-NkBtQ.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119941490969624679",
    "url": "https://x.com/muku_sns/status/2119941490969624679",
    "author": {
@@ -74083,6 +74452,56 @@
     "width": 720,
     "height": 1220,
     "durationSec": 28
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128710425822871570",
+   "url": "https://x.com/Stargridcompass/status/2128710425822871570",
+   "author": {
+    "handle": "Stargridcompass",
+    "name": "高运通"
+   },
+   "postedAt": "2026-12-04T04:38:09.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "鹈鹕雨天骑车送外卖效果对比",
+    "en": "Pelican food delivery in rain comparison"
+   },
+   "summary": {
+    "zh": "对比展示了 Claude Opus 5.5 与 MiniMax M4 在同一测试场景（鹈鹕雨天骑车送外卖）下的前端画面效果与自行车结构等细节差异。",
+    "en": "A frontend visual comparison between Claude Opus 5.5 and MiniMax M4 depicting a pelican riding a bicycle to deliver food in the rain."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 34183,
+    "likes": 186,
+    "replies": 55,
+    "reposts": 5,
+    "bookmarks": 24,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128709710865944576/img/QRyy3-uc6tSjflSj.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128709710865944576/vid/avc1/720x960/_kCR0M1ZiufnVctP.mp4",
+    "width": 720,
+    "height": 960,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -76167,6 +76586,61 @@
     "width": 1280,
     "height": 720,
     "durationSec": 27
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128814137581125744",
+   "url": "https://x.com/itsshara_ai/status/2128814137581125744",
+   "author": {
+    "handle": "itsshara_ai",
+    "name": "Shara"
+   },
+   "postedAt": "2026-12-04T11:30:16.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "AI视频生成短片展示",
+    "en": "Generative AI short video showcase"
+   },
+   "summary": {
+    "zh": "一部使用 Claude Opus 5.5 与 Seedance 2.5 制作的中式奇幻动作 AI 视频，呈现女僵尸战士与妖兽群战斗的场景，作者在回复中发布了完整的两段式分镜提示词。",
+    "en": "A Chinese fantasy action AI video of a female jiangshi warrior fighting demon beasts, created with Claude Opus 5.5 and Seedance 2.5 using a two-part shot-by-shot prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/itsshara_ai/status/2128814150096957625",
+    "text": "CHARACTER + STYLE LOCK (paste at the top of both parts)\nPhotorealistic Chinese fantasy action film, AAA game-cinematic quality (Black Myth: Wukong look), ARRI Alexa anamorphic lens, stormy overcast sky with dark blue-grey clouds, cold teal colour grade with bright electric-blue lightning and warm golden talisman light as accent colours, heavy wind, flying grass, dust and paper, film grain, fast dynamic handheld and drone camera, slow-motion impact moments, hyper-detailed.\n\nCHARACTER: a young female jiangshi (Chinese hopping vampire) warrior: very pale white skin, long straight black hair blowing in the wind, a yellow paper talisman with red ink calligraphy stuck on her forehead covering part of her face, dark lips; wears a Qing-dynasty official's robe in deep navy blue with a square embroidered mandarin badge on the chest, crimson-red inner robe and wide sleeves, a black round Qing official hat with a red tassel top; her hands crackle with electric-blue lightning.\nENEMIES: a massive horde of dark demon beasts — hulking black wolf-ox monsters, horned demons with glowing eyes — charging across a grassland.\nLOCATION: wide windswept green grassland in a valley ringed by dark mountains, and a ruined ancient stone plaza with broken carved stone pillars, a Chinese pavilion in the distance.\nNo text, no subtitles, no watermark, no logo, no cartoon, no anime look.\n\nNegative prompt: cartoon, anime, 2D, plastic skin, modern clothes, missing talisman, blurry face, extra fingers, text, watermark, logo, oversaturated, flat lighting, morphing face\n\nPART 1 (0:00–0:15)\n[CHARACTER + STYLE LOCK]\nShot 1 (0-1.5s): Low ground-level tracking shot from behind: the jiangshi girl sprints through tall green grass toward the demon horde, robe and hair whipping; a black demon beast slams into frame and knocks her rolling across the grass.\nShot 2 (1.5-3.5s): She rises on one knee and fires a blast of electric-blue lightning from her palm; it hits the beasts and an explosion of hundreds of burning yellow paper talismans and orange sparks bursts toward the camera.\nShot 3 (3.5-5s): A giant black beast tackles her; the screen goes dark with dust; cut to the ruined stone plaza where she lies face-down on cracked stone slabs glowing with teal-cyan energy cracks.\nShot 4 (5-7.5s): She stands up slowly, blue lightning around her fists; behind her a wall of thousands of yellow paper talismans lines up in the sky in a perfect grid, glowing gold.\nShot 5 (7.5-10s): A huge white spiral tornado of water and wind erupts behind her and spins toward the beasts; she walks forward through it, face lit blue, talisman fluttering on her forehead.\nShot 6 (10-11.5s): A massive dark-teal shockwave of earth and rock explodes from the ground around her, debris flying.\nShot 7 (11.5-13s): Back on the grassland, she kneels and slams one hand into the ground; blue lightning cracks spread out across the grass.\nShot 8 (13-15s): Extreme wide: a gigantic golden glowing Bagua array (octagonal Taoist diagram with trigrams and runes) appears in the sky over the entire battlefield like a dome; a white tornado and bolts of lightning strike down into the demon army while she stands tiny in the middle.\nAUDIO: running footsteps, wind, monster roars, electric crackle, paper fluttering, explosion booms, deep epic Chinese drums with erhu and choir. Loud, crisp, full-range.\nPART 2 (0:15–0:30)\n[CHARACTER + STYLE LOCK]\nShot 1 (0-2s): Low FPV drone rushing over the grass through the stampeding black demon horde at high speed.\nShot 2 (2-3s): Top-down: a glowing golden Bagua circle forms on the ground around the girl, the beasts closing in.\nShot 3 (3-5s): Wide: a golden glowing Taoist barrier with pillars of light rises around the plaza, trapping hundreds of demons inside; lightning strikes down inside it.\nShot 4 (5-7s): Ultra-wide: dozens of white lightning bolts rain down across the whole battlefield, the screen almost white, the tiny girl in the centre.\nShot 5 (7-9s): Close tracking: she runs through black smoke and fire, blue lightning on both hands, demons exploding around her.\nShot 6 (9-10s): Whip-pan blur as a beast swings at her.\nShot 7 (10-13s): On the ruined stone plaza she kneels on cracked glowing-teal stone, then rises holding a single yellow talisman between two fingers in front of her face; branching blue lightning shoots across the ground around her; broken stone pillars and mountains behind.\nShot 8 (13-15s): She raises one arm to the sky; the clouds spin into a giant storm vortex with lightning; the camera flies up into the eye of the vortex, which turns into a glowing green-teal Bagua tunnel of Chinese rune characters, ending in a pure white flash.\nAUDIO: stampede thunder, lightning cracks, choir rising, talisman whoosh, giant thunderclap, final bright boom fading into wind."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32506,
+    "likes": 586,
+    "replies": 95,
+    "reposts": 65,
+    "bookmarks": 319,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128814117159129088/img/U3do3O6lOky3fTEa.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128814117159129088/vid/avc1/1280x720/TF2zeBV1Wfowptay.mp4?tag=16",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -98441,6 +98915,61 @@
    }
   },
   {
+   "id": "2128859940739822078",
+   "url": "https://x.com/RatteSub/status/2128859940739822078",
+   "author": {
+    "handle": "RatteSub",
+    "name": "Ratte*【らて☕】🎬AI動画クリエイター"
+   },
+   "postedAt": "2026-12-04T14:32:16.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "手机中被困堕天使动画故事",
+    "en": "Animated story about a trapped dark angel"
+   },
+   "summary": {
+    "zh": "AI 系列动画第 9 集，讲述被困在智能手机中的堕天使的故事，使用 Claude Opus 5.5、Fable 5.2、Seedance 2.5、GPT Sunburst 2.6、Nano Banana Pro、Suno 和 ElevenLabs 制作。",
+    "en": "Episode 9 of an AI-animated series about a fallen angel trapped in a smartphone, made with Seedance 2.5, GPT Sunburst 2.6, Nano Banana Pro, Suno, ElevenLabs, Claude Opus 5.5, and Fable 5.2."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5",
+    "GPT Sunburst 2.6",
+    "Nano Banana Pro",
+    "Suno",
+    "ElevenLabs",
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21498,
+    "likes": 816,
+    "replies": 34,
+    "reposts": 163,
+    "bookmarks": 26,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128858190549004288/img/Lu9o6G0sKGfmbM3R.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128858190549004288/vid/avc1/1280x720/ut8dtRvf1cfvW3jH.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 456
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118041539180130607",
    "url": "https://x.com/scottstts/status/2118041539180130607",
    "author": {
@@ -105074,6 +105603,54 @@
    }
   },
   {
+   "id": "2128697574857339029",
+   "url": "https://x.com/gavinpurcell/status/2128697574857339029",
+   "author": {
+    "handle": "gavinpurcell",
+    "name": "Gavin Purcell"
+   },
+   "postedAt": "2026-12-04T03:47:05.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "一键生成的像素风动画",
+    "en": "One-shot pixel art animation"
+   },
+   "summary": {
+    "zh": "作者将引用推文中的像素艺术技能交给自己的 Claude 智能体，使用 Claude Opus 5.5 一次性生成的浏览器像素艺术作品。",
+    "en": "A one-shot pixel art browser work generated with Claude Opus 5.5 via the creator's Claude agent using a quoted third-party pixel art skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 19184,
+    "likes": 338,
+    "replies": 15,
+    "reposts": 22,
+    "bookmarks": 328,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128697372444332032/img/Kl1-qBASw_ZfYmfy.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128697372444332032/vid/avc1/1280x720/GxlptDYRtf4t9xbx.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 36
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103964599737536831",
    "url": "https://x.com/higgsfield_ai/status/2103964599737536831",
    "author": {
@@ -111245,6 +111822,56 @@
    }
   },
   {
+   "id": "2128794743891210510",
+   "url": "https://x.com/wholyv/status/2128794743891210510",
+   "author": {
+    "handle": "wholyv",
+    "name": "Lxyv"
+   },
+   "postedAt": "2026-12-04T10:13:12.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "2.5D平台跳跃游戏原型",
+    "en": "2.5D platformer game prototype"
+   },
+   "summary": {
+    "zh": "一款使用 Sonnet 5.5 制作的 2.5D 平台跳跃游戏，制作时先通过 Dots 生成参考图和风格 DNA，再将其附带在提示词中生成。",
+    "en": "A 2.5D platformer game built with Sonnet 5.5 using reference images and a Style DNA generated with Dots."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Dots"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17343,
+    "likes": 287,
+    "replies": 22,
+    "reposts": 9,
+    "bookmarks": 294,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128786886626078720/img/zk2Df5D8lXUesz6d.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128786886626078720/vid/avc1/1280x720/Vw_JCZ6pgsXMFp7h.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 59
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103681377862582573",
    "url": "https://x.com/KanaWorks_AI/status/2103681377862582573",
    "author": {
@@ -115394,6 +116021,56 @@
    }
   },
   {
+   "id": "2128801312058020129",
+   "url": "https://x.com/manju_summoner/status/2128801312058020129",
+   "author": {
+    "handle": "manju_summoner",
+    "name": "饅頭遣い"
+   },
+   "postedAt": "2026-12-04T10:39:18.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "动态SVG演示视频",
+    "en": "Animated SVG presentation video"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 花费约一小时制作的动画视频，通过生成动画 SVG 素材并经由 YMM4 导出。",
+    "en": "An animated video created with Opus 5.5 in about one hour by generating animated SVG materials and exporting them through YMM4."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "YMM4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16073,
+    "likes": 227,
+    "replies": 6,
+    "reposts": 23,
+    "bookmarks": 70,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128799439846600704/img/8CflPQD2FdRYgItS.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128799439846600704/vid/avc1/1280x720/H0WWf8i_mF9DwSFF.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 583
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126968854505300365",
    "url": "https://x.com/kakowara24/status/2126968854505300365",
    "author": {
@@ -116096,6 +116773,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128783618621513833",
+   "url": "https://x.com/pr0mptcat/status/2128783618621513833",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-04T09:29:00.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "AI 模型接口成本与速度对比",
+    "en": "AI model API cost and speed comparison"
+   },
+   "summary": {
+    "zh": "一项将 MiniMax M4 与 Opus 5.5 在 API 费用和耗时方面进行对比的测试。",
+    "en": "A side-by-side API test comparing MiniMax M4 and Opus 5.5 on cost and completion time."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15808,
+    "likes": 109,
+    "replies": 17,
+    "reposts": 13,
+    "bookmarks": 22,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128736633545457664/img/cvAnmUlViD3mzZqz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128736633545457664/vid/avc1/720x898/Ve2ICR7l12M0QeVi.mp4",
+    "width": 720,
+    "height": 898,
+    "durationSec": 23
    },
    "evidence": {
     "via": "daily",
@@ -135311,6 +136038,64 @@
    }
   },
   {
+   "id": "2128960467322253804",
+   "url": "https://x.com/0xKense1/status/2128960467322253804",
+   "author": {
+    "handle": "0xKense1",
+    "name": "Kensei"
+   },
+   "postedAt": "2026-12-04T21:11:44.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "三维角色建模双方案对比",
+    "en": "3D character modeling workflow comparison"
+   },
+   "summary": {
+    "zh": "基于三视图概念图以两种方式制作的 3D 角色模型：其一结合 Tripo 与 Opus 5.5，其二使用 Claude Code 和 Fable 5.2 通过 Python 在 Blender 中生成。",
+    "en": "A 3D character model built in two ways from 3-view concept sheets: using Tripo with Opus 5.5, and via Python in Blender using Claude Code and Fable 5.2."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/0xKense1/status/2128960566454808851",
+    "text": "1. Inputs\n- concept/warden2-sheet.png (my sheet; swap in yours and your own view boxes) (1536x1024): 3 orthographic views, A-pose.\n- Background: flat grey ~190. Use a mask threshold of about 30 summed RGB difference.\n- View boxes (x, y in px):\n- front x70-584, y18-1004;\n- side x687-946, y21-1003. This is his LEFT side: he faces image-left.\n- back x989-1480, y23-1004.\n- There is no right-side view. Mirror the side view for his right side.\n- concept/dagger-sheet.png (1536x1024): one curved dagger, 2 views, background ~188.\n- Flat view: x491-872, y31-987.\n- Edge view: x991-1114, y32-985.\n- Real sizes: character 1.85 m tall, A-pose as on the sheet. Dagger 0.45 m long (pommel to blade tip). He holds two identical daggers.\n\n2. Rules\n- Load nothing from outside: no imported meshes, no outside images.\n- The concept sheets are used for two things only:\n- silhouette fit (IoU on matched ortho cameras);\n- the paint pass, projected from the matched views with an occlusion test, and with the grey background masked out.\n- Anything the code creates in Blender is allowed:\n- textures baked from procedural nodes;\n- normal and bump maps, displacement;\n- cloth sims;\n- multires and code-sculpt brush passes.\n- Log every operation to ops.json with a short label and a snapshot. --replay N must rebuild any op. Check it at 3 points.\n\n3. What to build\n1. Body proxy. An athletic man in A-pose: legs, arms, hands with 5 fingers each, boots. Build it from a vertex skeleton + skin modifier or metaballs, then code-sculpt fit to the 3 views.\n2. Bandage wraps (the main look).\n- Flat ribbon strips (curves with a flat bevel profile, about 3-5 cm wide) wound by code around the limbs, torso, neck and head.\n- Make the wraps helical with crossing and overlapping layers, slight random twist, and frayed or loose ends (some strips hanging, as on the forearms and the belt on the sheet).\n- Real thickness, so the wraps cast small shadows.\n3. Hood + tattered cape.\n- Real cloth sim, pinned at the hood rim and shoulders. Then bake it.\n- Cape to the calves with a jagged torn hem: strips + holes cut by code.\n- Hood deep, with the bandaged face inside.\n4. Face. Bandaged mask face. Two glowing white eyes (emission).\n5. Gold trims.\n- Thin metallic gold arc plates on the shoulders, forearms (bracers), knees and boots.\n- Chest emblem: a round dark disc with a gold ring.\n- A round belt buckle.\n- Front and back cloth panels hanging from the belt.\n6. Daggers (separate objects).\n- Curved crescent blade: dark cracked stone/obsidian, with thin glowing amber veins (procedural Voronoi cracks + emission).\n- Spiky gold guard.\n- Grip wrapped in bandage ribbons, with loose torn ends.\n- Pommel: dark disc with a gold ring and crescent prongs.\n- Fit both dagger views (IoU >= 0.85).\n- Add sockets: socket_hand_r and socket_hand_l (empties) on the character's hands; place the daggers there only for the beauty still.\n7. Materials (procedural on top of the paint pass):\n- Bandage cloth: off-white grey, fine weave bump, dirt in the crevices.\n- Gold: brushed, slightly worn.\n- Dark disc: matte black stone.\n- Eye emission.\n\n4. Checks (numbers only from files)\n- Silhouette IoU front, side and back. Measure after block-in, after the cloth sim, and at the end.\n- Target >= 0.85 per view, max 3 fit rounds.\n- Keep a round only if it improves the result.\n- Also report the IoU of the bottom 20% band (the cape hem).\n- Dagger IoU for the flat view and the edge view.\n- Counts: ops, pieces, tris, bandage strips, script lines, build seconds, wall minutes.\n- Hands: 5 fingers each, counted in a still."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Tripo",
+    "Claude Code",
+    "Blender",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11371,
+    "likes": 139,
+    "replies": 10,
+    "reposts": 14,
+    "bookmarks": 186,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128960147460378624/img/Czscr4e-CaGuk3Lu.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128960147460378624/vid/avc1/1280x720/IvfJMlwaqG6UbwKl.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120135112876580869",
    "url": "https://x.com/CanItCode/status/2120135112876580869",
    "author": {
@@ -137030,6 +137815,56 @@
    "video": {
     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111632447934791681/img/r0KkJIdxs-BR7kDQ.jpg",
     "mp4": "https://video.twimg.com/amplify_video/2111632447934791681/vid/avc1/1280x720/JcEV62bWrHTamKBj.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128711325144478161",
+   "url": "https://x.com/SammmAing/status/2128711325144478161",
+   "author": {
+    "handle": "SammmAing",
+    "name": "Samnang Aing"
+   },
+   "postedAt": "2026-12-04T04:41:44.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "滚动交互式建筑平面图与木屋生成",
+    "en": "Scroll-animated architectural cabin floor plan"
+   },
+   "summary": {
+    "zh": "一个随页面滚动自动搭建的交互式网页场景，展示书桌上的建筑图纸与三座木屋，使用 Opus 5.5 制作。",
+    "en": "An interactive scroll-driven web scene showing an architect's drawings on a desk and three self-building cabins, created with Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [
+    "https://sam1983aing.github.io/ferrow-3d-landing/"
+   ],
+   "stats": {
+    "views": 11001,
+    "likes": 242,
+    "replies": 6,
+    "reposts": 20,
+    "bookmarks": 264,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128709630154936320/img/lXSDvbO07BAa6DWc.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128709630154936320/vid/avc1/1280x720/1R3vmU1Z0Rrpc_VV.mp4",
     "width": 1280,
     "height": 720,
     "durationSec": 20
@@ -147786,6 +148621,61 @@
    }
   },
   {
+   "id": "2128873658202419338",
+   "url": "https://x.com/iiamjeph/status/2128873658202419338",
+   "author": {
+    "handle": "iiamjeph",
+    "name": "Jeph"
+   },
+   "postedAt": "2026-12-04T15:26:47.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "AI 机器人输出效果对比",
+    "en": "AI bot output comparison"
+   },
+   "summary": {
+    "zh": "一项使用相同提示词、音频和图片素材，对比 Grok 与 Claude Opus 5.5 生成竖屏手机视频效果的测试。",
+    "en": "A comparison of vertical smartphone videos generated from the same prompt, audio, and images by Grok and Claude Opus 5.5."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/iiamjeph/status/2128874553669530092",
+    "text": "VIDEO FORMAT — STRICT REQUIREMENT\n\nThe video MUST be created in vertical smartphone format (9:16 portrait).\n\n* Aspect ratio: 9:16\n* Resolution: 1080 × 1920 pixels\n* Orientation: Vertical / Portrait\n* Duration: 20–30 seconds\n* Format: MP4\n* Frame rate: 30 or 60 FPS\n\nIMPORTANT:\n\n* This is NOT a landscape video.\n* Do NOT use 1920 × 1080.\n* Design specifically for full-screen smartphone viewing.\n* All profile elements, text, statistics and animations must fit naturally within the vertical frame.\n* Keep important text and visuals away from the extreme top and bottom edges.\n* Use the entire vertical canvas creatively. Avoid placing a landscape video inside a vertical frame with empty spaces.\n\nThe final result should look like a premium cinematic vertical video optimized for viewing on a phone."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Grok"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8604,
+    "likes": 149,
+    "replies": 79,
+    "reposts": 12,
+    "bookmarks": 8,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128873520541171712/img/22rrnDUy_D-8GLFS.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128873520541171712/vid/avc1/1080x720/tCiJxASpgBQ2Ms2G.mp4",
+    "width": 1080,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2114404473644908614",
    "url": "https://x.com/scottstts/status/2114404473644908614",
    "author": {
@@ -152935,6 +153825,56 @@
    }
   },
   {
+   "id": "2128672793286123701",
+   "url": "https://x.com/LottieFiles/status/2128672793286123701",
+   "author": {
+    "handle": "LottieFiles",
+    "name": "LottieFiles"
+   },
+   "postedAt": "2026-12-04T02:08:37.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "矢量圣诞老人动画成本与效果对比",
+    "en": "Vector Santa animation cost and quality comparison"
+   },
+   "summary": {
+    "zh": "对比使用 Claude Opus 5.5 与 Lottie AI 为同一圣诞老人矢量图制作动画的结果，指出后者保留了原画且成本更低。",
+    "en": "A comparison between Claude Opus 5.5 and Lottie AI for animating the same Santa vector artwork, stating that Lottie AI preserved the artwork at lower cost."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Lottie AI"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7542,
+    "likes": 116,
+    "replies": 9,
+    "reposts": 11,
+    "bookmarks": 71,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128670334186655744/img/8mEIpnvhpmWUWbnP.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128670334186655744/vid/avc1/960x720/EEK_rnUQ7X7B9KS3.mp4",
+    "width": 960,
+    "height": 720,
+    "durationSec": 9
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118674355735667135",
    "url": "https://x.com/basit_designs/status/2118674355735667135",
    "author": {
@@ -155751,6 +156691,56 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128857658073416085",
+   "url": "https://x.com/Octoberry/status/2128857658073416085",
+   "author": {
+    "handle": "Octoberry",
+    "name": "O🌷"
+   },
+   "postedAt": "2026-12-04T14:23:12.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "SVG 动画生成效果对比",
+    "en": "Animated SVG output comparison"
+   },
+   "summary": {
+    "zh": "使用 MiniMax M4 与 Claude Opus 5.5 纯代码生成动态 SVG 动画的效果对比。",
+    "en": "An animated SVG comparison generated purely in code using MiniMax M4 and Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6888,
+    "likes": 150,
+    "replies": 16,
+    "reposts": 8,
+    "bookmarks": 23,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128855146138329088/img/1vQpi8Eh4hDF7npS.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128855146138329088/vid/avc1/846x720/jcvI93QaCpPp_r60.mp4",
+    "width": 846,
+    "height": 720,
+    "durationSec": 58
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -159884,6 +160874,61 @@
    }
   },
   {
+   "id": "2128889598332043716",
+   "url": "https://x.com/itsshara_ai/status/2128889598332043716",
+   "author": {
+    "handle": "itsshara_ai",
+    "name": "Shara"
+   },
+   "postedAt": "2026-12-04T16:30:07.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "水墨神话：天王大战微型军队",
+    "en": "Ink Myth: Heavenly King vs Tiny Army"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 与 Seedance 2.5 结合参考帧和分段提示词制作的东方神话风格 AI 视频。",
+    "en": "A Chinese mythology AI video made with Claude Opus 5.5 and Seedance 2.5 using reference frames and a multi-part image-to-video prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/itsshara_ai/status/2128889611137253800",
+    "text": "Ink Myth — Giant Heavenly King vs Tiny Army · Seedance 2.5 Prompt\n\nAnalysed from the original: 17.8s, 16:9, 24fps, 7 cuts. Story: a colossal Chinese Heavenly King wades through a misty valley river. Tiny soldiers climb onto him and one stabs him near the eye. He flicks them off, strums his pipa lute, and fireballs burn the entire army.\n\nHow to get the closest result (100% identical is not possible with any AI):\n\nSettings: Image-to-Video · 16:9 · 1080p · 24fps · 15s · Multi-shot ON · Audio ON\nUse a screenshot of the original video's first frame (feet in the river) as the start frame. Even better, use the face close-up at 0:04 as a character reference image.\nIf Seedance can only make 15 seconds, run Part A (0–15s) and Part B (the 3-second ending) separately and join them.\nPART A (0:00–0:15) — paste the full block\nPhotorealistic epic Chinese mythology film, Ink-Myth style, AAA cinematic, ARRI Alexa 65 anamorphic, cold blue-grey dawn light, heavy mist in a mountain valley, muted teal-steel colour grade with deep crimson and gold accents, rich film grain, shallow depth of field, huge sense of scale (the king is 60 metres tall, soldiers are tiny like ants on him), smooth handheld-drone camera, slow motion on key beats, hyper-detailed textures.\n\nCHARACTER: a colossal ancient Chinese Heavenly Guardian King (Tianwang): chalk-white cracked face like a painted Chinese opera mask with deep wrinkles and a red mark on the forehead, stern frowning old man, long grey-black hair tied up under a small ornate golden crown, flowing long white silk ribbons (pibo) floating around his shoulders, crimson silk war robe embroidered with gold over heavy carved gold armour plates, massive gold-plated boots. He carries a giant ancient pipa lute of carved dark wood with a red-and-gold rosette.\nSOLDIERS: hundreds of tiny ancient warriors in black lamellar armour, black flowing capes and helmets with bright red horsehair plumes, holding spears and swords.\n\nShot 1 (0-2s): Low ground-level tracking shot of the giant's gold-armoured boots and the hem of his torn crimson robe stomping slowly through a shallow misty river, huge water splashes in slow motion, dark forest behind.\nShot 2 (2-3s): Low angle up from the forest: tiny soldiers launch and leap through the air toward the giant, capes flying, one tumbles past the lens.\nShot 3 (3-6s): Medium close-up on the giant's shoulder and face, cloudy mountain sky behind: tiny red-plumed soldiers cling to his robe and crawl up his white ribbons; one soldier stands on his cheek and drives a sword next to his eye; the giant's face wrinkles in pain and anger, eyes squeezed shut, white ribbons whipping in the wind.\nShot 4 (6-9s): Fast handheld: the giant swats with his massive hand; soldiers are flung off his shoulder into the misty air; his calm, cold face in profile looking down, a tiny soldier still hanging from his collar.\nShot 5 (9-10.5s): Wide establishing: a long misty valley between dark forested mountains, terraced fields and a muddy road leading toward the horizon, low fog.\nShot 6 (10.5-12s): Extreme close-up: the giant's wrinkled grey hand grips the strings of the carved pipa lute and strikes them hard, the wood vibrates.\nShot 7 (12-15s): A blazing orange fireball bursts from the lute strings, flies across the valley leaving a long smoke trail, and smashes into a huge army of thousands of tiny soldiers marching through the field; a towering wall of fire and burning soldiers erupts across the army.\n\nAUDIO: heavy slow footsteps and river splashes, war cries of the tiny army, sword scrape, a deep angry grunt from the giant, then a loud resonant pipa twang that turns into a fireball roar, huge explosion boom, epic Chinese orchestral percussion (big drums, erhu) building to a climax. Loud, crisp, full-range sound.\nNo text, no subtitles, no watermark, no logo, no cartoon or anime look.\nPART B (0:15–0:18) — ending (3s)\nSame style and same characters as before. Shot 1 (0-1s): The giant's hand strums the pipa again, a second fireball launches toward camera, fast push-in. Shot 2 (1-2s): FPV camera rushes through the burning army at extreme speed, the screen fills with white-orange fire. Shot 3 (2-3s): High wide drone shot of the misty valley: a long line of massive fire explosions rolls across the battlefield from left to right, the colossal king stands in the middle of the road in front of the fire wall, holding the lute, mountains and clouds behind. Audio: second pipa twang, whoosh, chain of thunderous explosions, final drum hit.\n\nNegative prompt (both parts): cartoon, anime, 2D, normal-sized giant, modern clothes, plastic skin, blurry face, extra fingers, text, watermark, logo, oversaturated, flat lighting, morphing face"
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5543,
+    "likes": 159,
+    "replies": 56,
+    "reposts": 11,
+    "bookmarks": 60,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2128889577473765376/img/FMaxn9fgdTxoJJB0.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128889577473765376/vid/avc1/1278x720/lzTN_PRj9VJ94XNh.mp4?tag=16",
+    "width": 1278,
+    "height": 720,
+    "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2111004303075000494",
    "url": "https://x.com/Madariyanhadi/status/2111004303075000494",
    "author": {
@@ -160380,6 +161425,54 @@
     "width": 720,
     "height": 1280,
     "durationSec": 50
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128894909562372540",
+   "url": "https://x.com/Aygramm_/status/2128894909562372540",
+   "author": {
+    "handle": "Aygramm_",
+    "name": "Ayomide Adeji"
+   },
+   "postedAt": "2026-12-04T16:51:14.000Z",
+   "addedAt": "2026-12-06",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "纯代码生成配乐动态视频",
+    "en": "Code-generated motion video with music"
+   },
+   "summary": {
+    "zh": "未使用任何剪辑软件，完全由 Claude Opus 5.5 编写代码生成的视频作品。",
+    "en": "A video created entirely in code written by Claude Opus 5.5 without opening any editing software."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5003,
+    "likes": 107,
+    "replies": 24,
+    "reposts": 10,
+    "bookmarks": 56,
+    "checkedAt": "2026-12-06T01:17:15.897Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/media/HYtanGdWYAAd1IW.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2128894876796284928/vid/avc1/1280x720/OkUum0JY0MjYcgxq.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
