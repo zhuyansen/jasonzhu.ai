@@ -152,6 +152,10 @@
     {
       "date": "2026-12-05",
       "note": "事故（不是实验，没改任何页面，冻结页 0 变更）：12-05 约 15:12–20:02 UTC，浏览器端的 PostHog 事件全部没收到，这 4 小时 50 分的访问、漏斗和 AI 引荐数据是空的，不是没人来。原因在 agentskillshub.top 那边：agent-skills-hub 的 088cf6ad（#118，12-04）把它的边缘 Worker 路由改成通配 agentskillshub.top/*，Cloudflare Workers 免费版的额度（账号级，10 万次/天）在 15:12 UTC 用完；本站的 jasonzhu-posthog-proxy 在同一个 Cloudflare 账号下，共用这份额度，之后对所有请求返回 Error 1027。Cloudflare 的调用统计：这个代理 15:00–15:15 那一刻钟成功 309 次，此后到 20:00 之前是 0，20:00–20:15 恢复；代理前四天每天 2.5–2.7 万次请求。本站页面由 Vercel 直出（域名不在那个 Cloudflare 账号里，DNS 在 Spaceship），不经过任何 Worker，页面本身没受影响。处理（Jason 当晚定）：20:02 UTC 账号升级 Workers Paid（$5/月，每月含 1000 万次，没有每日上限）；agentskillshub 那条路由另外改成超限放行。读数时：12-05 的 PostHog 数字不能和别的日子直接比，周报里这天按缺 5 小时算；GEO 面板采的是引擎回答，不受影响。agentskillshub 那边的记录在它的 ops/geo/experiments.json 和 ops/edge-proxy/README.md。"
+    },
+    {
+      "date": "2026-12-06",
+      "note": "全站浏览器端改动 + 两页非冻结页（不是实验，没改任何题目对应页面的正文，冻结页服务端 HTML 0 变更；合并上线日以 PR 合并为准）：UI/UX 巡检 PR。(1) Google One Tap 在手机、平板上不再自动弹（底部弹层盖住首屏约 22%，也是全站手机端 CLS 0.063 的唯一来源；电脑照旧）——会影响手机端的登录数和停留类指标，读 GA4/PostHog 时算作变量；(2) 页头冻结判断按中间件 rewrite 之后的路径算：/ 在浏览器里不再从冻结版导航换成新导航（修 React #418），服务端渲染不变；(3) /go-global/ai-readiness（中英）手机上月榜入口挪到体检工具下面、出结果后自动滚到报告、输入框换成规整域名；(4) Claude 库详情页数据标签 gray-400 → gray-500（白底 2.60:1 → 4.84:1）。"
     }
   ],
   "experiments": [
