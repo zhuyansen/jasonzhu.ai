@@ -6,7 +6,9 @@ import { getImageLibrary, IMAGE_LIBRARY_PATH, coverOf, formatCount } from "@/lib
 import { withSocialCards } from "@/lib/social";
 import PromptsSubscribe from "../claude-opus-5-5/PromptsSubscribe";
 import PostCopySubscribeToast from "../claude-opus-5-5/PostCopySubscribeToast";
-import { heardFromProps } from "@/lib/frozen-pages";
+import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
+import { libraryByline } from "@/lib/bio";
+import { PERSON_ID } from "@/lib/profiles";
 import ImageLibraryClient from "./ImageLibraryClient";
 
 const SITE_URL = "https://jasonzhu.ai";
@@ -42,6 +44,8 @@ export default async function ImagePromptsPage({ params }: { params: Promise<{ l
   const { lang: rawLang } = await params;
   const lang = (rawLang === "en" ? "en" : "zh") as Locale;
   const isZh = lang === "zh";
+  // 署名句和页面级 author（2026-12-06）：AI 现场读得最多的页之一，中文页补上；/en 这页是冻结页，不加
+  const frozen = isFrozenPath(`/${lang}/${PATH}`);
   const dict = await getDictionary(lang);
   const lib = getImageLibrary();
   const cases = lib.cases;
@@ -79,6 +83,7 @@ export default async function ImagePromptsPage({ params }: { params: Promise<{ l
       description: c.desc,
       url: `${SITE_URL}/${lang}/${PATH}`,
       inLanguage: isZh ? "zh-CN" : "en",
+      ...(!frozen ? { author: { "@id": PERSON_ID } } : {}),
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: cases.length,
@@ -105,7 +110,15 @@ export default async function ImagePromptsPage({ params }: { params: Promise<{ l
 
       <header className="mb-8">
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">{isZh ? "ChatGPT Images 2.6 提示词合集" : "ChatGPT Images 2.6 Prompt Library"}</h1>
-        <p className="text-gray-500 max-w-3xl leading-relaxed">{c.desc}</p>
+        {/* 冻结页这一格只放原来那段描述（写成 {!frozen && …} 会在 RSC 里多一个 false，冻结页就变了） */}
+        {frozen ? (
+          <p className="text-gray-500 max-w-3xl leading-relaxed">{c.desc}</p>
+        ) : (
+          <>
+            <p className="text-sm text-gray-500 max-w-3xl leading-relaxed mb-2">{libraryByline("images", "library", lang)}</p>
+            <p className="text-gray-500 max-w-3xl leading-relaxed">{c.desc}</p>
+          </>
+        )}
         <div className="flex flex-wrap gap-6 mt-5 text-sm">
           {[
             [formatCount(cases.length, lang), isZh ? "个作品" : "works"],
