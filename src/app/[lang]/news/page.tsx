@@ -4,7 +4,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { getDigestsForList } from "@/lib/news";
 import NewsListClient from "@/components/NewsListClient";
 import { withSocialCards } from "@/lib/social";
-import { ACTION_PILL, PreferredSourceLink } from "@/components/ArticleActions";
+import { ACTION_PILL, GoogleFavoritesLink } from "@/components/ArticleActions";
 
 const SITE_URL = "https://jasonzhu.ai";
 
@@ -52,7 +52,7 @@ export default async function NewsPage({
               : "Daily curated AI updates: Skills ecosystem, going global, tool releases"}
           </p>
           <div className="flex items-center gap-2.5 shrink-0">
-          <PreferredSourceLink lang={lang} />
+          <GoogleFavoritesLink lang={lang} />
           <a
             href="/feed/news.xml"
             target="_blank"

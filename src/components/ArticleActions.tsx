@@ -1,14 +1,16 @@
 /**
  * 文章标题下面的一排按钮，照 Similarweb 博客的做法：
- * 1. 「设为 Google 首选来源」：读者点开后在 Google 的来源偏好工具里勾选本站，之后本站在他的
- *    Top Stories、AI Mode 和 AI 概览里优先出现。用 Google 官方的链接做法，不加第三方脚本。
+ * 1. 「添加到 Google 收藏夹」：读者点开后在 Google 的收藏夹工具里添加本站，之后本站在他的
+ *    Top Stories、AI Mode、AI 概览和 Discover 里更容易出现，并带「收藏夹」标记。用 Google 官方的链接做法，不加第三方脚本。
+ *    2026-12-01 之前这个功能叫「首选来源」（Preferred Sources），Google 把它和 Discover 的「关注」合并成
+ *    「收藏夹」（Favorites），文档要求自己设计的按钮把文案改成「添加到收藏夹 / Add to favorites」。
  * 2. 「用 AI 总结」：传了 url 才显示。下拉里每一项打开对应助手的对话页，问题已经填好。
  *    下拉用 <details>，不用客户端脚本。
  *    菜单收起时用 display:none：只靠 <details> 收起的话，它在窄屏上仍会把页面撑宽。
  *    手机上菜单贴着这一排的左边展开（按钮可能折到第二行、靠左，菜单比它宽），宽屏上贴着按钮。
  * 冻结页不要渲染这个组件，也别传 prop（见 src/lib/frozen-pages.ts）。
  */
-const PREFERRED_SOURCE = "https://www.google.com/preferences/source?q=jasonzhu.ai";
+const FAVORITES_URL = "https://www.google.com/preferences/favorites?q=jasonzhu.ai";
 
 const ICONS = {
   chatgpt: "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z",
@@ -39,12 +41,12 @@ function GoogleG({ className }: { className: string }) {
 /** 所有按钮同一个高度，放在一排里才齐 */
 export const ACTION_PILL = "inline-flex h-11 items-center rounded-full text-sm font-medium transition-colors";
 
-export function PreferredSourceLink({ lang }: { lang: string }) {
+export function GoogleFavoritesLink({ lang }: { lang: string }) {
   const [first, second] =
-    lang === "zh" ? ["把 JasonZhu.AI", "设为 Google 首选来源"] : ["Add JasonZhu.AI", "as preferred source on Google"];
+    lang === "zh" ? ["把 JasonZhu.AI", "添加到 Google 收藏夹"] : ["Add JasonZhu.AI", "to favorites on Google"];
   return (
     <a
-      href={PREFERRED_SOURCE}
+      href={FAVORITES_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={`${ACTION_PILL} gap-2.5 border border-gray-300 bg-white pl-3.5 pr-4 text-gray-900 shadow-sm hover:border-gray-400 hover:bg-gray-50`}
@@ -103,7 +105,7 @@ function SummarizeWithAi({ lang, url }: { lang: string; url: string }) {
 export default function ArticleActions({ lang, url }: { lang: string; url?: string }) {
   return (
     <div className="relative flex flex-wrap items-center gap-2.5">
-      <PreferredSourceLink lang={lang} />
+      <GoogleFavoritesLink lang={lang} />
       {url && <SummarizeWithAi lang={lang} url={url} />}
     </div>
   );

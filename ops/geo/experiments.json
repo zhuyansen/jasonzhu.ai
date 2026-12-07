@@ -164,6 +164,10 @@
     {
       "date": "2026-12-06",
       "note": "页面改动（1 页，不是冻结页，不是实验，没有对应题目）：/zh/prompts/chatgpt-images-2-6（ChatGPT Images 2.6 图片库中文列表页）开头加一句署名「这是 Jason Zhu（jasonzhu.ai）整理的…」，CollectionPage JSON-LD 加 author → #person。起因：12-06 对照爬虫日志抽查 AI 现场读得最多的 19 页，开头没署名的 7 页里只有这一页不在冻结名单里（12-01 那批 1,495 页没加到它）。/en 那页是冻结页，用 isFrozenPath 隔开，现在不加，2027-01-02 名单解冻后随同一段代码出现。改前改后同一环境各构建一次：32 个冻结页的 64 个 .html/.rsc 文件归一化后全部一致，这一页的两个文件变了。这页的源文件 page.tsx 和冻结的 /en 页共用，本机提交守卫按路径拦下，Jason 12-06 同意放行（ALLOW_FROZEN_EDIT=1）。另外 6 页都是冻结页，解冻前不动。"
+    },
+    {
+      "date": "2026-12-07",
+      "note": "全站性改动（不是实验，没改任何题目对应页面的正文，冻结页 0 变更；合并上线日以 PR 合并为准）：文章页和快讯页标题下的 Google 按钮改名。Google 12-01 把搜索的「首选来源」和 Discover 的「关注」合并成「收藏夹」（Favorites），文档（developers.google.com/search/docs/appearance/favorites）要求自己设计的按钮和深层链接把文案改成「添加到收藏夹 / Add to favorites」。本站按钮文案从「设为 Google 首选来源 / as preferred source on Google」改成「添加到 Google 收藏夹 / to favorites on Google」，链接从 google.com/preferences/source?q= 改成 google.com/preferences/favorites?q=（旧链接本来就 302 到新链接）。按钮出现的页面没变（非冻结博客文章页、快讯详情页、快讯列表页，构建后共 689 个 html）；32 个冻结页本来就没有这个按钮，改动前后各构建一次对比，32 页的 345 个输出文件（html、rsc、meta 和分段 rsc）除构建编号外逐字节一致。ASH 11 个博客页同时改同样的文案和链接（冻结的 /blog/securing-117k-ai-skills/ 英文页本来就没有这个按钮，没动）。"
     }
   ],
   "experiments": [
