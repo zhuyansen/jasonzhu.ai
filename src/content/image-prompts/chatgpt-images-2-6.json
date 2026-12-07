@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-04T01:28:17.691Z",
- "statsCheckedAt": "2026-12-04T01:28:17.691Z",
+ "updatedAt": "2026-12-07T01:26:37.525Z",
+ "statsCheckedAt": "2026-12-07T01:26:37.525Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -943,6 +943,57 @@
    }
   },
   {
+   "id": "2128425217190150557",
+   "url": "https://x.com/MissDelulu9/status/2128425217190150557",
+   "author": {
+    "handle": "MissDelulu9",
+    "name": "Eesha"
+   },
+   "postedAt": "2026-12-03T09:44:50.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "千禧复古风闪光灯三格人像拼贴",
+    "en": "Three-panel Y2K flash portrait collage"
+   },
+   "summary": {
+    "zh": "作者使用 ChatGPT 中的 GPT Image 2.6 搭配详细提示词生成的三格 Y2K 风格女性竖版拼贴照片。",
+    "en": "A three-panel Y2K-inspired vertical photo collage of a woman created using GPT Image 2.6 on ChatGPT with a detailed text prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/MissDelulu9/status/2128425217190150557",
+    "text": "Create an ultra-realistic, high-definition vertical 9:16 Y2K-inspired photo collage featuring the same beautiful adult woman consistently in all three panels. Cute, glamorous Japanese beauty with long, voluminous silky dark hair, natural glowing skin, soft fox-eye makeup, long lashes, glossy pink lips, and delicate feminine features.\n\nTOP PANEL- extreme close-up selfie, looking directly into the camera with one eye open and the other eye playfully winking, soft strands of hair framing her face.\n\nMIDDLE PANEL- glamorous over-the-shoulder pose, body turned away while she looks back at the camera, long voluminous hair flowing naturally and softly crossing part of her face.\n\nBOTTOM PANEL- intimate close-up very near the lens, long hair naturally covering one eye, subtle cute pout, dreamy confident expression.\n\nPale neutral background, authentic early-2000s Y2K digital camera aesthetic, iPhone direct flash photography, bright flash highlights, slight natural overexposure, soft shadows, vintage digital grain, subtle motion softness, candid imperfect framing.\n\nNo text, no watermark, no distortion, no warped face, no asymmetrical eyes, no duplicate features, no face variation, no blurry facial details."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 51240,
+    "likes": 448,
+    "replies": 59,
+    "reposts": 36,
+    "bookmarks": 346,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmvcsAbgAAPBfC.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118360718554894395",
    "url": "https://x.com/gbroai/status/2118360718554894395",
    "author": {
@@ -1129,6 +1180,70 @@
    }
   },
   {
+   "id": "2128426708592443680",
+   "url": "https://x.com/VaneAILab/status/2128426708592443680",
+   "author": {
+    "handle": "VaneAILab",
+    "name": "不叫韦恩"
+   },
+   "postedAt": "2026-12-03T09:50:46.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "zh",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "36 款杂志风排版封面设计合集",
+    "en": "36 editorial magazine cover designs"
+   },
+   "summary": {
+    "zh": "作者开源的 GPT Image 2.6 百变封面 Skill，内置 99 种封面风格，可通过编号将照片生成对应风格封面。",
+    "en": "An open-source GPT Image 2.6 Skill offering 99 cover styles that turns user photos into styled covers by selecting a style number."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 44278,
+    "likes": 645,
+    "replies": 22,
+    "reposts": 78,
+    "bookmarks": 839,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzDcb0AAKRYA.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzPMboAE5Mx_.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzDebYAAoS8S.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzDyacAA_cpP.jpg",
+     "width": 900,
+     "height": 1200
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124563674811474170",
    "url": "https://x.com/AmControo/status/2124563674811474170",
    "author": {
@@ -1174,6 +1289,57 @@
      "url": "https://pbs.twimg.com/media/HXv3ZLyWgAATAXA.jpg",
      "width": 838,
      "height": 556
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128495530393149689",
+   "url": "https://x.com/SFYakuzaWars/status/2128495530393149689",
+   "author": {
+    "handle": "SFYakuzaWars",
+    "name": "Street Fighter: Yakuza Wars"
+   },
+   "postedAt": "2026-12-03T14:24:14.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "樱与卡琳极道风结局动画",
+    "en": "Sakura vs. Karin yakuza anime ending animation"
+   },
+   "summary": {
+    "zh": "《樱花大战花凛》第三部结局片段，作者结合参考图、GPT Image 2.6 与 Dreamina 平台上的 Seedance 2.0 制作。",
+    "en": "An ending scene video for 'Sakura Vs Karin - Part 3 (Yakuza Wars)' made using GPT Image 2.6, reference images, and Seedance 2.0 on Dreamina."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance",
+    "Dreamina"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 44203,
+    "likes": 1763,
+    "replies": 3,
+    "reposts": 100,
+    "bookmarks": 820,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128493126696239104/vid/avc1/1280x720/lt6qAN4YLNKXUo-c.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128493126696239104/img/R83NzqJbe1bWJXq4.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 26
     }
    ],
    "evidence": {
@@ -4923,6 +5089,56 @@
    }
   },
   {
+   "id": "2128968839131959413",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2128968839131959413",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-12-04T21:45:00.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "ja",
+   "kind": "work",
+   "category": "gif",
+   "title": {
+    "zh": "阳光卧室里女仆喊人起床动画",
+    "en": "Anime maid waking someone up on a sunlit bed, animation"
+   },
+   "summary": {
+    "zh": "创作者使用 ChatGPT Images 2.6 与 Seedance 2.5 制作的角色唤醒场景动画，并在回复中表示曾指示画面生成热气。",
+    "en": "An animation depicting a character waking someone up, created with ChatGPT Images 2.6 and Seedance 2.5, with the creator noting they instructed it to show steam."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14727,
+    "likes": 613,
+    "replies": 11,
+    "reposts": 40,
+    "bookmarks": 162,
+    "checkedAt": "2026-12-07T01:26:37.525Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128851260136984576/vid/avc1/720x966/iG0LiGm-SIHscr3-.mp4",
+     "poster": "https://pbs.twimg.com/media/HYszSbmaYAEKmlE.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118271313764925886",
    "url": "https://x.com/CuiMao/status/2118271313764925886",
    "author": {
@@ -5919,6 +6135,75 @@
    }
   },
   {
+   "id": "2128883527047688598",
+   "url": "https://x.com/DeepBlueX0/status/2128883527047688598",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-04T16:06:00.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "zh",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "茶室改良短旗袍极简排版随拍四张",
+    "en": "Four teahouse portraits in short qipaos with magazine text"
+   },
+   "summary": {
+    "zh": "一组使用 GPT Image 2.6 根据完整提示词生成的六张 9:16 竖屏人像图，呈现身穿改良短旗袍的东亚女性在生活中的手机抓拍瞬间，并搭配极简杂志风双语排版。",
+    "en": "Six 9:16 candid iPhone-style portraits of East Asian women wearing modernized short qipaos with minimalist magazine typography, generated using the creator's full prompt in GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2128883527047688598",
+    "text": "改良短旗袍 × iPhone 隨手抓拍 × 極簡雜誌排版。\n\n二十多歲成年東亞女性，白皙、高挑修長、纖腰豐胸翹臀。隨機款式短旗袍，自然貼身，真實布料張力、垂墜與動態褶皺。\n\n依服飾氣質自由搭配髮型、配飾、場景及生活情節，捕捉人物未察覺鏡頭的自然瞬間。手機直出、真實膚質、輕微噪點、環境光。\n\n自由排版兩組文字：旗袍款式中英雙語名稱、一句符合實際服裝設計的身形修飾或穿搭賣點。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。\n\n9:16，獨立單圖，n=6"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11061,
+    "likes": 227,
+    "replies": 4,
+    "reposts": 19,
+    "bookmarks": 143,
+    "checkedAt": "2026-12-07T01:26:37.525Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBfbcAA7EVp.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBiaIAAwWBV.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBaa4AAn62u.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBobUAA3TCG.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125113263327158332",
    "url": "https://x.com/MonetizationDon/status/2125113263327158332",
    "author": {
@@ -6334,6 +6619,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128504450230927645",
+   "url": "https://x.com/gamemangaanime/status/2128504450230927645",
+   "author": {
+    "handle": "gamemangaanime",
+    "name": "ち～ぽん✨🤔"
+   },
+   "postedAt": "2026-12-03T14:59:41.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "2D 像素风奇幻 RPG 战斗动画",
+    "en": "Animated 2D pixel-art RPG battle sequence"
+   },
+   "summary": {
+    "zh": "由 Claude Code（Sonnet 5.5/5.6）自主调用 gpt-image-2.6 API 生成动画并负责剧本与作曲的 2D 像素风游戏演示。",
+    "en": "A 2D pixel art game demo built by Claude Code (Sonnet 5.5/5.6) using the gpt-image-2.6 API for animations, with Claude also writing the script and music."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Sonnet 5.5",
+    "Claude Sonnet 5.6",
+    "Claude Code"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9514,
+    "likes": 180,
+    "replies": 4,
+    "reposts": 11,
+    "bookmarks": 147,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128502811109605376/vid/avc1/1028x720/eMMMMafhihhBkNrB.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128502811109605376/img/N3L4LNALKMBwZL2z.jpg",
+     "width": 1280,
+     "height": 896,
+     "durationSec": 101
     }
    ],
    "evidence": {
@@ -7961,6 +8298,57 @@
      "url": "https://pbs.twimg.com/media/HWlFvsFaIAEF68R.jpg",
      "width": 896,
      "height": 1152
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128496854652654044",
+   "url": "https://x.com/mehvishs25/status/2128496854652654044",
+   "author": {
+    "handle": "mehvishs25",
+    "name": "Meem"
+   },
+   "postedAt": "2026-12-03T14:29:30.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "千禧风白衬衫女性三格棚拍人像拼贴",
+    "en": "Three-panel Y2K studio portrait collage of a woman"
+   },
+   "summary": {
+    "zh": "作者向 ChatGPT 中的 GPT Image 2.6 提供参考图与详细提示词生成的三格 Y2K 风格女性竖版拼贴照片。",
+    "en": "A three-panel Y2K-inspired vertical photo collage generated with GPT Image 2.6 on ChatGPT using a provided reference image and detailed prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/mehvishs25/status/2128496854652654044",
+    "text": "Create an ultra-realistic, high-definition vertical 9:16 Y2K-inspired photo collage featuring the exact same woman from the provided reference image, maintaining her original facial identity, facial structure, eyes, nose, lips, skin tone, and natural proportions perfectly across all three panels. Do not change, beautify, or reinterpret her face.\n\nTOP PANEL: Extreme close-up selfie, looking directly into the camera with one eye open and the other playfully winking. A few soft strands of her natural hair fall across her forehead and frame her face. Glossy lips and a subtle playful expression.\n\nMIDDLE PANEL: Glamorous over-the-shoulder portrait, body turned slightly away while looking back directly at the camera. Her long, voluminous hair falls naturally over her shoulders and softly frames part of her face. Effortless, feminine pose.\n\nBOTTOM PANEL: Intimate close-up taken very near the camera lens. Her hair naturally covers part of one eye, with a subtle cute pout and a dreamy, confident expression. Maintain her exact facial features and identity.\n\nAESTHETIC & PHOTOGRAPHY: Pale neutral background, authentic early-2000s Y2K digital camera aesthetic, direct iPhone flash photography, bright flash highlights, slightly overexposed skin highlights, soft shadows, subtle vintage digital grain, natural skin pores and texture, realistic hair strands, candid framing, and an effortlessly glamorous early-2000s photo-dump feeling.\n\nAll three panels must feature the exact same woman with consistent facial identity, hairstyle, and appearance. Each panel should feel like a different spontaneous photograph from the same photoshoot.\n\nNo text, no watermark, no face swapping, no facial alterations, no artificial skin smoothing, no warped features, no asymmetrical eyes, no duplicate facial features, no inconsistent identity, and no excessive blur."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6407,
+    "likes": 133,
+    "replies": 13,
+    "reposts": 14,
+    "bookmarks": 96,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYnwmT-bwAAM8Ig.jpg",
+     "width": 900,
+     "height": 1600
     }
    ],
    "evidence": {

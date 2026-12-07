@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-06T01:17:15.897Z",
- "statsCheckedAt": "2026-12-06T01:17:15.897Z",
+ "updatedAt": "2026-12-07T01:17:19.872Z",
+ "statsCheckedAt": "2026-12-07T01:17:19.872Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -27876,6 +27876,59 @@
    }
   },
   {
+   "id": "2129317488941048166",
+   "url": "https://x.com/xikhar/status/2129317488941048166",
+   "author": {
+    "handle": "xikhar",
+    "name": "Shikhar"
+   },
+   "postedAt": "2026-12-05T20:50:24.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Paper Odyssey 3D纸艺场景",
+    "en": "Paper Odyssey 3D papercraft scene"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5、Three.js、fal 及作者的 papercraft 技能制作的 3D 纸艺场景，制作时先生成概念参考图供编程模型参照。",
+    "en": "A 3D papercraft scene made with Opus 5.5, Three.js, fal, and the creator's papercraft skill, using concept images generated as visual references."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "fal"
+   ],
+   "resources": [
+    "https://github.com/xikhar/papercraft"
+   ],
+   "stats": {
+    "views": 112390,
+    "likes": 2556,
+    "replies": 91,
+    "reposts": 192,
+    "bookmarks": 2543,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129313580361437184/img/dvoKOqrkQM0hbVlr.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129313580361437184/vid/avc1/1280x720/sCo4fR-we8eInYZ1.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2127071009669005783",
    "url": "https://x.com/AI_Screening/status/2127071009669005783",
    "author": {
@@ -55664,6 +55717,57 @@
    }
   },
   {
+   "id": "2129244443576553762",
+   "url": "https://x.com/L_ARCH_01/status/2129244443576553762",
+   "author": {
+    "handle": "L_ARCH_01",
+    "name": "えうれか先生/Eureka_Sakinama"
+   },
+   "postedAt": "2026-12-05T16:00:09.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "虚幻引擎软体物理形变优化",
+    "en": "Unreal Engine soft-body optimization"
+   },
+   "summary": {
+    "zh": "在虚幻引擎中制作的实时软体手部揉捏模拟，结合 Opus 5.5 开发与 Neon 优化，采用混合 MLP 与接触求解器实现 60 FPS 运行。",
+    "en": "A real-time soft-body hand-and-flesh simulation in Unreal Engine built with Opus 5.5 and optimized by Neon using a hybrid MLP and contact solver to run at 60 FPS."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Unreal Engine",
+    "Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 52004,
+    "likes": 646,
+    "replies": 12,
+    "reposts": 64,
+    "bookmarks": 538,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129244392347365376/img/VIBVfVpdRMLR_5YZ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129244392347365376/vid/avc1/1280x720/gV2wHsJrr9znqduy.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116189885723734309",
    "url": "https://x.com/EnvolDev/status/2116189885723734309",
    "author": {
@@ -72974,6 +73078,62 @@
    }
   },
   {
+   "id": "2129110673883902311",
+   "url": "https://x.com/whizz_xD/status/2129110673883902311",
+   "author": {
+    "handle": "whizz_xD",
+    "name": "whizz"
+   },
+   "postedAt": "2026-12-05T07:08:36.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "程序化生成三维雪景角色动画",
+    "en": "Programmatic 3D winter character animation"
+   },
+   "summary": {
+    "zh": "一部 20 秒的 3D 动画短片，由 Claude Code（Opus 5.5）完全通过 Python 脚本生成模型、动画与音效，并调用 Blender Cycles 渲染，未使用外部素材。",
+    "en": "A 20-second 3D animated short about a badger stationmaster, written entirely in Python by Claude Code (Opus 5.5) and rendered with Blender Cycles without external assets."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Code",
+    "Python",
+    "Blender",
+    "OpenCV",
+    "NumPy",
+    "Numba",
+    "SciPy"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 35481,
+    "likes": 689,
+    "replies": 122,
+    "reposts": 39,
+    "bookmarks": 607,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129110629306736640/img/Xcxds1AeuDCWUdSR.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129110629306736640/vid/avc1/1280x720/BY4bgLWcBBx9yrjZ.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2117605750474428446",
    "url": "https://x.com/Kubai087/status/2117605750474428446",
    "author": {
@@ -76194,6 +76354,54 @@
    }
   },
   {
+   "id": "2129303871105208514",
+   "url": "https://x.com/Solvaix/status/2129303871105208514",
+   "author": {
+    "handle": "Solvaix",
+    "name": "Solvaix"
+   },
+   "postedAt": "2026-12-05T19:56:18.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "八层办公楼机电系统三维可视化",
+    "en": "3D eight-story office MEP visualization"
+   },
+   "summary": {
+    "zh": "一座带中庭的 8 层办公楼综合机电管线（MEP）3D 可视化方案，由 6 个 Claude Opus 5.5 智能体经过 6 轮设计与交叉检查完成。",
+    "en": "A 3D visualization of a composite MEP plan for an 8-story atrium office building, designed and checked over six rounds by six Claude Opus 5.5 agents."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 32729,
+    "likes": 437,
+    "replies": 24,
+    "reposts": 60,
+    "bookmarks": 442,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129303774699061248/img/fx_7B4yT4QFZqE_k.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129303774699061248/vid/avc1/1280x720/QRuou04czDHBDqzF.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112964568616169890",
    "url": "https://x.com/Tanjim38/status/2112964568616169890",
    "author": {
@@ -78170,6 +78378,58 @@
    }
   },
   {
+   "id": "2129263241323008025",
+   "url": "https://x.com/PlayAstrocade/status/2129263241323008025",
+   "author": {
+    "handle": "PlayAstrocade",
+    "name": "Astrocade"
+   },
+   "postedAt": "2026-12-05T17:14:51.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5",
+    "sonnet-5.5",
+    "haiku-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "不同模型生成游戏效果对比",
+    "en": "Game generation model tier comparison"
+   },
+   "summary": {
+    "zh": "对比 Haiku 5.5、Sonnet 5.5、Opus 5.5 与 Fable 5.2 制作游戏的效果，测试成本更高的模型是否能做出更好的游戏。",
+    "en": "A game-creation comparison testing Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2 to see whether a higher-cost model produces a better game."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 31460,
+    "likes": 312,
+    "replies": 16,
+    "reposts": 7,
+    "bookmarks": 182,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129263000632856576/img/-zbgC8JcpPP6IHhO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129263000632856576/vid/avc1/1078x602/1Zs5ne_uAze33DOb.mp4",
+    "width": 1078,
+    "height": 602,
+    "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110689292737749146",
    "url": "https://x.com/aicreataro/status/2110689292737749146",
    "author": {
@@ -78364,6 +78624,63 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129227914772185431",
+   "url": "https://x.com/maxt3chno/status/2129227914772185431",
+   "author": {
+    "handle": "maxt3chno",
+    "name": "Max"
+   },
+   "postedAt": "2026-12-05T14:54:28.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "三维嬉皮士面包车工作流对比",
+    "en": "3D hippie van MCP vs CLI comparison"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 根据参考图在 Blender 中制作的废弃嬉皮士面包车 3D 场景，对比了 Blender MCP 与直接通过命令行运行 Python 脚本两种方式。",
+    "en": "A 3D abandoned hippie van scene in Blender made with Opus 5.5 from a reference image, comparing Blender MCP against direct Blender CLI Python scripting."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/maxt3chno/status/2129228446995828746",
+    "text": "Build the abandoned hippie-van scene from the attached reference image in Blender. Match the image's shapes, colours and mood. Where the image shows nothing (far side, rear, roof), continue the same design.\n\nHOW TO WORK\n- There is no MCP connection. Drive Blender directly: find the locally installed Blender executable, check its version and Python API, then write Python (bpy) scripts and run them with it from the command line.\n- Keep everything in one .blend file in the working folder. Each stage is its own script that opens the file, does its work and saves. Keep the scripts next to the file so a stage can be rerun.\n- Set the render engine to Eevee in the very first script and judge everything in Eevee. Cycles is allowed only for one-time bakes (curvature/AO masks and the final texture maps), never for rendering.\n- No external assets: no downloaded textures, HDRIs, models or asset libraries. Everything is modelled, procedural or baked inside Blender, including the sky. Pack the baked images into the .blend.\n- No brand names, badges or logos anywhere.\n- It must run smoothly in the Eevee Rendered viewport on a mid-range GPU: no volumetrics, ray tracing and screen-space reflections off, one shadow-casting sun, about 400k triangles in total, and baked image textures in the final materials.\n- The finished file has no camera and untouched render settings. I will open it and record the viewport myself.\n\nVAN: FORM\nA classic 1960s split-windshield microbus at real scale: about 4.3 m long, 1.75 m wide, 1.95 m high, with a 2.4 m wheelbase.\n- Forward-control box with soft, generous corner radii. The nose is nearly vertical and gently bulged, with no hood. The front axle sits under the cab, and the front overhang is short.\n- The roof is rounded with a rain gutter all round and a small brow overhanging the windshield.\n- The windshield is two flat panes with a centre post, meeting in a shallow V, each with its own wiper.\n- A pressed V-shaped crease runs from the windshield corners down to a point just above the bumper. A beltline crease continues along the sides under the windows.\n- Two round headlights in chrome bezels sit low on the nose, with small round indicators above them.\n- A raised metal peace-sign emblem, about 0.45 m across, sits centred in the V where a badge would be. It is real geometry, not a decal.\n- The chrome bumper is a blade with two upright overriders and a tubular upper rail.\n- Each side has a cab door with a vent window and three side windows behind it. Add a round mirror on a stalk, door handles, air-intake louvres at the upper rear corner, round wheel arches, and steel wheels with sagging, half-flat tyres sunk slightly into the mud.\n- The far side has double cargo doors. The rear has an engine lid, a window and small oval tail lights.\n- A simple dark interior (seat backs, steering wheel, dashboard) sits behind very dirty glass.\n- A tubular roof rack painted yellow and now rusted covers the rear two-thirds of the roof. It carries a weathered wooden crate at the front and a rolled olive canvas tarp behind it. Dry vines with small leaves tangle over the rear of the rack and hang down the side and back.\n- Model clean, bevelled panel edges, door gaps and seams. They drive the wear masks and catch the light in close-ups.\n\nVAN: PAINT AND DECALS\n- Base paint is two-tone. Cream covers the roof, the window band and the inside of the nose V. Red-orange covers everything below the beltline and outside the V.\n- Hippie art sits on top, hand-painted and slightly imperfect:\n- a rainbow swoosh (red, orange, yellow, green) that rises from behind the front wheel arch and widens toward the rear;\n- a large white peace sign, about 1 m across, on the rear side panel;\n- five-petal flowers in orange, yellow, pink and pale blue, from 0.15 to 0.4 m, on the doors, side panels and nose, including an orange one on the cream beside the nose emblem.\n- The far side gets its own variation of the same art, not a mirror copy. The rear gets a few flowers.\n- Every motif is a real decal. Each has its own local projection (its own Empty or its own UV map) and is sized and placed to sit completely on its panel. Clamp each one to its projector bounds so it never tiles, stretches or bleeds through to the other side. The swoosh follows its own guide along the body.\n- Composite all decals into the paint colour layer first, then apply wear to paint and decals together. Chips, rust and dirt cross the motifs naturally, but each one stays whole and readable, with at least 70% of its area intact. Never break a motif up with a noise threshold.\n\nVAN: WEAR (the top priority)\nDense, layered and physically motivated, never one flat noise. Layers from the bottom up:\n1. Bare steel.\n2. Rust with dark, orange and pale variation, and pitting in the normal map.\n3. Primer.\n4. Faded, sun-bleached paint and decals, with a visible paint-thickness edge where it has chipped and peeled.\n5. Rust streaks running down from the gutters, seams, handles and rack feet.\n6. Dust settled on upward-facing surfaces.\n7. Grime in the crevices.\n8. Mud thrown up along the sills, wheel arches, bumper and lower nose, thick and rough at the bottom and spattered higher up.\n\n- Drive the chips and rust with baked curvature and AO plus multi-scale noise. Concentrate them on edges, seams, lower panels and the roof.\n- Roughness and normal must vary with every layer.\n- Chrome is pitted, dull and rust-spotted.\n- Glass is nearly opaque with dirt and clearer in the wiper arcs. Use Blended mode, not Dithered.\n- Tyres are cracked and caked with mud. The crate has wood grain and grey weathering. The tarp has canvas weave and folds.\n- Bake the result to image maps (base colour, roughness, metallic, normal): two 4K sets for the body and 2K for everything else. Add a small tiling detail layer (fine rust grain and micro-chips) so extreme close-ups stay crisp. The final Eevee materials use only these maps.\n\nSCENE\n- Ground: a muddy plane about 40 m in radius with gentle displacement, tyre ruts and mud pushed up around the wheels. Add a few shallow puddles, all at one water level: dark, mirror-smooth, with soft wet edges. Scatter sparse dry grass tufts and a few dead twiggy shrubs with geometry nodes, denser near the van and thinning out.\n- Reflections: one Plane light probe at puddle level for the puddles, and one Sphere probe at the van for glass and chrome.\n- Light: a low, warm sun behind and to the side of the van as a soft backlight, as in the image, plus a warm grey ambient fill from the world. The procedural sky is a hazy gradient with a warm glow around the sun direction and no visible sun disc.\n- Fog, faked without volumes: one shared node group in every material fades the surface to the fog colour by camera distance, starting near 5 m and almost complete by 20 m, slightly denser near the ground. The fog colour equals the sky's horizon colour, so the ground dissolves with no visible edge. Add a few large, soft, Blended noise cards for drifting wisps. They cast no shadows.\n- Background: a low-poly ruined multi-storey concrete frame on one side and a water tower on lattice legs on the other, 25 to 35 m away, visible only as faint flat silhouettes in the fog.\n- The van must hold up from every angle and at close range. Leave no unfinished far side, underside edge or roof.\n\nLOOP\n- A seamless 240-frame loop at 24 fps, where frame 241 would equal frame 1. Use only periodic motion: whole numbers of sine cycles, or noise sampled along a closed circle in 4D.\n- The fog wisps drift slowly. The vines and grass sway slightly, with roots and attachment points pinned, the amplitude growing toward the tips, and phase offsets per strand. Do this in geometry nodes.\n- The Rendered viewport must stay stable during playback, because it cannot accumulate samples while things move. Use no jittered or soft-sampled shadows and no Dithered transparency on anything large. Set shadow resolution high enough that the vine shadows don't crawl. Reflections come from probes only.\n\nWORKFLOW\n- Work in stages: van model, UVs and mask bake, paint with decals and wear, final bake, scene, loop.\n- After each stage, make one small Eevee preview image (about 960x540) from a three-quarter front view like the reference, look at it, compare it with the reference and fix what is off. Use a temporary camera for these previews and delete it before the end. Do no other testing or reporting.\n- At the end, save the file so it opens with the 3D viewport in Rendered shading, looking at the van from a three-quarter front view. Then launch Blender with its interface, wait for the viewport to finish loading, and save one screenshot of that Rendered viewport next to the .blend file.\n- Tell me the path to the .blend file and the screenshot."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Blender MCP",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 31319,
+    "likes": 291,
+    "replies": 18,
+    "reposts": 14,
+    "bookmarks": 300,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129227536949268480/img/FICHb7ljYmQj3oje.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129227536949268480/vid/avc1/1042x720/OLjIYF04RpnI_K58.mp4",
+    "width": 1042,
+    "height": 720,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -84914,6 +85231,57 @@
     "width": 720,
     "height": 952,
     "durationSec": 13
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129190775632392574",
+   "url": "https://x.com/rewind02/status/2129190775632392574",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-05T12:26:54.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "三维游戏级画面场景",
+    "en": "3D game graphics scene"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 结合 Blender 和 Unreal Engine 制作的游戏画面演示。",
+    "en": "Game graphics created using Opus 5.5 alongside Blender and Unreal Engine."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Unreal Engine"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 27692,
+    "likes": 486,
+    "replies": 15,
+    "reposts": 30,
+    "bookmarks": 465,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129190726923595776/img/7wgOiOwLmox_DxiA.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129190726923595776/vid/avc1/1280x720/shxSGRYR9vDjBXjt.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 9
    },
    "evidence": {
     "via": "daily",
@@ -133777,6 +134145,54 @@
    }
   },
   {
+   "id": "2129024596087046527",
+   "url": "https://x.com/OmedVibeCodes/status/2129024596087046527",
+   "author": {
+    "handle": "OmedVibeCodes",
+    "name": "OmedTheVibeCoder"
+   },
+   "postedAt": "2026-12-05T01:26:33.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "新增职业的游戏战斗演示",
+    "en": "Game combat gameplay with new class"
+   },
+   "summary": {
+    "zh": "展示由 Sonnet 5.5 Next 开发的游戏中新增职业的实机玩法演示。",
+    "en": "Gameplay footage showing a new character class added to a game built with Sonnet 5.5 Next."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11824,
+    "likes": 167,
+    "replies": 18,
+    "reposts": 7,
+    "bookmarks": 104,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129023944615211008/img/Zv3fRqlfkB2lkPAO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129023944615211008/vid/avc1/1280x720/0V8tx--kpVMC_1QM.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 73
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2109598040889942476",
    "url": "https://x.com/aicreataro/status/2109598040889942476",
    "author": {
@@ -136142,6 +136558,57 @@
     "width": 1280,
     "height": 720,
     "durationSec": 46
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129229883679150299",
+   "url": "https://x.com/rewind02/status/2129229883679150299",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-05T15:02:18.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "Unity 外星生存第一人称射击游戏",
+    "en": "Alien planet survival FPS in Unity"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5、Gemini 4 Neon 及 Unity CLI 驱动编辑器，按天分步提示构建的 Unity 外星生存 FPS 游戏。",
+    "en": "An alien-planet survival FPS built in Unity using Claude Opus 5.5, Gemini 4 Neon, and Unity CLI across daily incremental steps."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Unity",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11336,
+    "likes": 179,
+    "replies": 20,
+    "reposts": 12,
+    "bookmarks": 187,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129229674152652801/img/b87OSsgBjvqmVnKa.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129229674152652801/vid/avc1/1280x720/sFTSBEZVcjDHLAN1.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 121
    },
    "evidence": {
     "via": "daily",
@@ -141681,6 +142148,56 @@
     "width": 640,
     "height": 360,
     "durationSec": 79
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129203251400909104",
+   "url": "https://x.com/Bhavani_00007/status/2129203251400909104",
+   "author": {
+    "handle": "Bhavani_00007",
+    "name": "Bhavy☄️"
+   },
+   "postedAt": "2026-12-05T13:16:28.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "飞机降落动画模型对比",
+    "en": "Airplane landing model comparison"
+   },
+   "summary": {
+    "zh": "对比 MiniMax M4 与 Opus 5.5 在同一飞机降落提示词测试中的耗时与成本表现。",
+    "en": "A cost and runtime comparison between MiniMax M4 and Opus 5.5 tested on the same airplane landing prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10173,
+    "likes": 122,
+    "replies": 17,
+    "reposts": 4,
+    "bookmarks": 16,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129203202075885568/img/nIdTYKR_-zifCXmf.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129203202075885568/vid/avc1/720x960/VKzubhAh-gZARqL9.mp4",
+    "width": 720,
+    "height": 960,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -153729,6 +154246,54 @@
    }
   },
   {
+   "id": "2129366438200651814",
+   "url": "https://x.com/arm1st1ce/status/2129366438200651814",
+   "author": {
+    "handle": "arm1st1ce",
+    "name": "armistice"
+   },
+   "postedAt": "2026-12-06T00:04:55.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "东方风格音乐创作",
+    "en": "Touhou-style music composition"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 创作的东方风格音乐作品，作者表示需要大量引导和反复迭代。",
+    "en": "A Touhou-style music track composed with Opus 5.5, which the creator notes required heavy steering and iteration."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7572,
+    "likes": 201,
+    "replies": 20,
+    "reposts": 16,
+    "bookmarks": 99,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129366375328059393/img/61pX5aUKkjSJEr9A.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129366375328059393/vid/avc1/1280x720/Q9ifkijLloXop-ea.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 99
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103450061275586618",
    "url": "https://x.com/balaena01/status/2103450061275586618",
    "author": {
@@ -157805,6 +158370,54 @@
    }
   },
   {
+   "id": "2129280216379916702",
+   "url": "https://x.com/Aygramm_/status/2129280216379916702",
+   "author": {
+    "handle": "Aygramm_",
+    "name": "Ayomide Adeji"
+   },
+   "postedAt": "2026-12-05T18:22:18.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "短视频风格动画短片",
+    "en": "YouTube-style animated short"
+   },
+   "summary": {
+    "zh": "创作者完全使用 Claude Opus 5.5 制作的动画短片，并计划之后将其做成 Claude Skill。",
+    "en": "An animated short made entirely with Claude Opus 5.5, which the creator plans to turn into a Claude skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6541,
+    "likes": 128,
+    "replies": 29,
+    "reposts": 18,
+    "bookmarks": 119,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/media/HYy4xqRWQAA6w-e.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129279887173095424/vid/avc1/720x1280/9GKWhVFFRauxK6g1.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 101
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120755778810269834",
    "url": "https://x.com/diegoarias941/status/2120755778810269834",
    "author": {
@@ -161325,6 +161938,61 @@
     "width": 1280,
     "height": 720,
     "durationSec": 28
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129266053179957563",
+   "url": "https://x.com/shmopixbzn/status/2129266053179957563",
+   "author": {
+    "handle": "shmopixbzn",
+    "name": "shmopix"
+   },
+   "postedAt": "2026-12-05T17:26:01.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "单文件 HTML 3D 霜冻集市效果对比",
+    "en": "3D frost fair in one HTML file comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词在单个 HTML 文件中编写的 14 秒 3D 霜冻集市场景，对比了 Claude Opus 5.5 High（14.54 美元，1 小时 15 分）与 MiniMax M4（1.23 美元，1 小时 07 分）的表现。",
+    "en": "A 14-second 3D frost fair coded in one HTML file, comparing Claude Opus 5.5 High ($14.54, 1h 15m) and MiniMax M4 ($1.23, 1h 07m) using the same prompt."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/shmopixbzn/status/2129266053179957563",
+    "text": "a 14-second 3D frost fair, fully coded in one HTML file"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5327,
+    "likes": 100,
+    "replies": 14,
+    "reposts": 11,
+    "bookmarks": 28,
+    "checkedAt": "2026-12-07T01:17:19.872Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129264839474208768/img/pxJpYmC4ineJZ5EK.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129264839474208768/vid/avc1/720x810/5dS1KEdqp0wjrIQa.mp4",
+    "width": 720,
+    "height": 810,
+    "durationSec": 14
    },
    "evidence": {
     "via": "daily",
