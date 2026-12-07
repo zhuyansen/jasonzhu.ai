@@ -1,0 +1,731 @@
+{
+ "date": "2026-12-07",
+ "window_utc": [
+  "2026-11-30T16:00:00+00:00",
+  "2026-12-07T16:00:00+00:00"
+ ],
+ "days": 7,
+ "read_min": 2,
+ "panel_runs_skipped": 3,
+ "skip_note": "去掉了面板自己运行的 3 个时段",
+ "totals": {
+  "chatgpt": 922,
+  "chatgpt_other": 70,
+  "claude": 616
+ },
+ "classes": {
+  "读了不引": 7,
+  "没读也没引": 21,
+  "读了也被引": 4,
+  "引了但没现场读": 3
+ },
+ "pages": [
+  {
+   "page": "/blog/nvidia-dli-free-courses",
+   "questions": [
+    "gsc-best-nvidia-dli-beginners",
+    "gsc-deep-learning-institute",
+    "gsc-deep-learning-nvidia-course",
+    "gsc-nvidia-dli-free-courses",
+    "real-learn-nvidia-dli"
+   ],
+   "chatgpt_reads": 7,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 14,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 15,
+   "all_cited": 14,
+   "impressions": 5540,
+   "class": "读了不引",
+   "hold": "实验 bluf-real-2026-11-25 在跑，先不动"
+  },
+  {
+   "page": "/blog/video-to-live-photo",
+   "questions": [
+    "gsc-video-to-live-photo-zh"
+   ],
+   "chatgpt_reads": 2,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 1,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 1,
+   "all_cited": 0,
+   "impressions": 1692,
+   "class": "读了不引",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/backlink-spam-list",
+   "questions": [
+    "data-backlink-spam-list"
+   ],
+   "chatgpt_reads": 4,
+   "chatgpt_reads_unverified": 1,
+   "claude_reads": 1,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 5,
+   "impressions": 101,
+   "class": "读了不引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/us-llc-developer-accounts",
+   "questions": [
+    "global-us-llc-dev-accounts",
+    "real-co-ein-no-ssn"
+   ],
+   "chatgpt_reads": 23,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 6,
+   "all_cited": 3,
+   "impressions": 97,
+   "class": "读了不引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/us-llc-mercury-stripe-168-usd",
+   "questions": [
+    "global-us-llc-mercury-stripe",
+    "real-co-mercury-docs",
+    "real-co-us-llc-nonresident"
+   ],
+   "chatgpt_reads": 2,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 9,
+   "all_cited": 0,
+   "impressions": 65,
+   "class": "读了不引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/indie-payments-report-2026",
+   "questions": [
+    "data-indie-payments-200k"
+   ],
+   "chatgpt_reads": 6,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 7,
+   "impressions": 63,
+   "class": "读了不引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/dodo-payments-waffo-ai-saas-fee-comparison",
+   "questions": [
+    "data-dodo-waffo-20usd-fee"
+   ],
+   "chatgpt_reads": 5,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 11,
+   "impressions": 7,
+   "class": "读了不引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/openai-startup-credits-application-guide",
+   "questions": [
+    "gsc-openai-startup-credits",
+    "learn-openai-startup-credits"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 1,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 6,
+   "all_cited": 6,
+   "impressions": 4191,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/openai-academy-vs-anthropic-learning-paths",
+   "questions": [
+    "gsc-ai-certifications-big-three",
+    "gsc-anthropic-alternatives-platforms",
+    "gsc-anthropic-course-alternatives",
+    "gsc-openai-academy-alternatives",
+    "gsc-openai-vs-anthropic-academy",
+    "real-learn-anthropic-free"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 18,
+   "all_cited": 20,
+   "impressions": 4074,
+   "class": "没读也没引",
+   "hold": "实验 bluf-real-2026-11-25 在跑，先不动"
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2102470200415166699",
+   "questions": [
+    "gsc-minecraft-opus-55"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 1395,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/blog/ai-proxy-services-recommendation",
+   "questions": [
+    "gsc-yunwu-api"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 1,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 1170,
+   "class": "没读也没引",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2102487879809126834",
+   "questions": [
+    "gsc-roblox-opus-55"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 2,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 1091,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/fable-5-5",
+   "questions": [
+    "gsc-fable-55",
+    "gsc-fable-55-release-date"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 5,
+   "all_cited": 0,
+   "impressions": 791,
+   "class": "没读也没引",
+   "hold": "实验 bluf-real-2026-11-25 在跑，先不动"
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2106363469519872338",
+   "questions": [
+    "gsc-dragon-ball-fighterz-port"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 559,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2104644598626934858",
+   "questions": [
+    "gsc-fallout-new-york-browser"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 1,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 535,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2102948414824812739",
+   "questions": [
+    "gsc-opus-55-pcb-design"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 438,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2112220170727080328",
+   "questions": [
+    "gsc-colorfigures-github"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 353,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/blog/ai-agent-complete-picture",
+   "questions": [
+    "gsc-agent-three-pillars"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 7,
+   "impressions": 293,
+   "class": "没读也没引",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/blog/uk-company-wise-business-account",
+   "questions": [
+    "global-uk-wise-business",
+    "real-co-wise-director-abroad"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 6,
+   "all_cited": 0,
+   "impressions": 165,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/go-global/weekly",
+   "questions": [
+    "data-indie-seller-weekly",
+    "real-weekly-ideas",
+    "real-weekly-new-paid",
+    "real-weekly-roundup",
+    "real-weekly-solo-paid"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 15,
+   "all_cited": 9,
+   "impressions": 150,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/prompts",
+   "questions": [
+    "real-prompts-gallery",
+    "real-prompts-three-models"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 18,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 6,
+   "all_cited": 5,
+   "impressions": 114,
+   "class": "没读也没引",
+   "hold": "实验 bluf-real-2026-11-25 在跑，先不动"
+  },
+  {
+   "page": "/blog/uk-company-registration-2hours",
+   "questions": [
+    "global-uk-company-2h",
+    "real-co-uk-from-overseas"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 6,
+   "all_cited": 0,
+   "impressions": 71,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/indie-hacker-us-company-complete-guide",
+   "questions": [
+    "grid-pay-ai-us-review"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 66,
+   "class": "没读也没引",
+   "hold": null
+  },
+  {
+   "page": "/blog/uk-company-annual-review-diy-guide",
+   "questions": [
+    "global-uk-annual-review"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 0,
+   "impressions": 62,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/go-global/payment-risk",
+   "questions": [
+    "grid-pay-ai-cn-frozen",
+    "grid-pay-ai-hk-frozen",
+    "grid-pay-ai-us-frozen",
+    "grid-pay-course-cn-frozen",
+    "grid-pay-course-hk-frozen",
+    "grid-pay-course-us-frozen",
+    "grid-pay-goods-cn-frozen",
+    "grid-pay-goods-hk-frozen",
+    "grid-pay-goods-us-frozen"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 27,
+   "all_cited": 0,
+   "impressions": 44,
+   "class": "没读也没引",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/blog/chuhai-weekly-06",
+   "questions": [
+    "data-lemon-squeezy-shutdown"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 3,
+   "impressions": 40,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/ai-free-learning-hub",
+   "questions": [
+    "learn-free-ai-map",
+    "real-learn-certifications",
+    "real-learn-manager",
+    "real-learn-roadmap"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 12,
+   "all_cited": 3,
+   "impressions": 10,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/ai-money-map-2026",
+   "questions": [
+    "data-ai-money-map"
+   ],
+   "chatgpt_reads": 0,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 0,
+   "chatgpt_cited": 0,
+   "chatgpt_answers": 3,
+   "all_cited": 3,
+   "impressions": 9,
+   "class": "没读也没引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/prompts/claude-opus-5-5",
+   "questions": [
+    "gsc-opus-55-pixel-art",
+    "prompts-claude-opus-55",
+    "real-prompts-opus-examples"
+   ],
+   "chatgpt_reads": 42,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 69,
+   "chatgpt_cited": 3,
+   "chatgpt_answers": 6,
+   "all_cited": 8,
+   "impressions": 23184,
+   "class": "读了也被引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/go-global/open-account",
+   "questions": [
+    "grid-pay-ai-cn-open",
+    "grid-pay-ai-hk-open",
+    "grid-pay-ai-hk-review",
+    "grid-pay-ai-us-open",
+    "grid-pay-course-cn-open",
+    "grid-pay-course-cn-review",
+    "grid-pay-course-hk-open",
+    "grid-pay-course-hk-review",
+    "grid-pay-course-us-open",
+    "grid-pay-course-us-review",
+    "grid-pay-goods-cn-review",
+    "grid-pay-goods-hk-review",
+    "grid-pay-goods-us-review",
+    "real-pay-china-founder",
+    "real-pay-creem-vs-dodo",
+    "real-pay-fastest-approval"
+   ],
+   "chatgpt_reads": 2,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 1,
+   "chatgpt_cited": 2,
+   "chatgpt_answers": 48,
+   "all_cited": 40,
+   "impressions": 781,
+   "class": "读了也被引",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/go-global",
+   "questions": [
+    "real-co-us-or-uk-remote"
+   ],
+   "chatgpt_reads": 5,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 1,
+   "chatgpt_cited": 1,
+   "chatgpt_answers": 3,
+   "all_cited": 11,
+   "impressions": 115,
+   "class": "读了也被引",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/prompts/chatgpt-images-2-6",
+   "questions": [
+    "prompts-chatgpt-images-26",
+    "real-prompts-images-mockups"
+   ],
+   "chatgpt_reads": 10,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 1,
+   "chatgpt_cited": 3,
+   "chatgpt_answers": 6,
+   "all_cited": 6,
+   "impressions": 40,
+   "class": "读了也被引",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/blog/choose-payment-platform-2026",
+   "questions": [
+    "data-choose-payment-platform",
+    "real-pay-compare-six",
+    "real-pay-mor-tax"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 10,
+   "chatgpt_cited": 2,
+   "chatgpt_answers": 9,
+   "all_cited": 13,
+   "impressions": 453,
+   "class": "引了但没现场读",
+   "hold": "冻结到 2027-01-01"
+  },
+  {
+   "page": "/go-global/payments",
+   "questions": [
+    "grid-pay-ai-cn-net",
+    "grid-pay-ai-cn-review",
+    "grid-pay-ai-hk-net",
+    "grid-pay-ai-us-net",
+    "grid-pay-course-cn-net",
+    "grid-pay-course-hk-net",
+    "grid-pay-course-us-net",
+    "grid-pay-goods-cn-net",
+    "grid-pay-goods-cn-open",
+    "grid-pay-goods-hk-net",
+    "grid-pay-goods-hk-open",
+    "grid-pay-goods-us-net",
+    "grid-pay-goods-us-open",
+    "real-pay-tax-headaches"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 13,
+   "chatgpt_cited": 5,
+   "chatgpt_answers": 42,
+   "all_cited": 53,
+   "impressions": 221,
+   "class": "引了但没现场读",
+   "hold": "实验 cegad-critic-2026-11-27 在跑，先不动"
+  },
+  {
+   "page": "/prompts/gemini-4",
+   "questions": [
+    "prompts-gemini-4"
+   ],
+   "chatgpt_reads": 1,
+   "chatgpt_reads_unverified": 0,
+   "claude_reads": 2,
+   "chatgpt_cited": 1,
+   "chatgpt_answers": 3,
+   "all_cited": 1,
+   "impressions": 6,
+   "class": "引了但没现场读",
+   "hold": "冻结到 2027-01-01"
+  }
+ ],
+ "unasked": [
+  {
+   "page": "/",
+   "chatgpt_reads": 231,
+   "claude_reads": 29,
+   "chatgpt_cited": 8
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2126041304421323256",
+   "chatgpt_reads": 21,
+   "claude_reads": 19,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/chatgpt-images-2-6/2120189335194706023",
+   "chatgpt_reads": 16,
+   "claude_reads": 1,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/chatgpt-images-2-6/2127505872947400930",
+   "chatgpt_reads": 15,
+   "claude_reads": 0,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/research/ai-crawlers",
+   "chatgpt_reads": 14,
+   "claude_reads": 8,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/chatgpt-images-2-6/2127394792141476137",
+   "chatgpt_reads": 13,
+   "claude_reads": 0,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/skills/seo-content-factory-audit",
+   "chatgpt_reads": 13,
+   "claude_reads": 4,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/skills",
+   "chatgpt_reads": 12,
+   "claude_reads": 3,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/chatgpt-images-2-6/2120470049672826952",
+   "chatgpt_reads": 11,
+   "claude_reads": 1,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2103273003555402193",
+   "chatgpt_reads": 8,
+   "claude_reads": 13,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2103315922098470926",
+   "chatgpt_reads": 7,
+   "claude_reads": 8,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/blog/ai-certifications-comparison-2026",
+   "chatgpt_reads": 6,
+   "claude_reads": 4,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/blog/anthropic-claude-certified-architect-roadmap",
+   "chatgpt_reads": 6,
+   "claude_reads": 1,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2117169796290916732",
+   "chatgpt_reads": 6,
+   "claude_reads": 2,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/about",
+   "chatgpt_reads": 5,
+   "claude_reads": 3,
+   "chatgpt_cited": 4
+  },
+  {
+   "page": "/go-global/ai-readiness",
+   "chatgpt_reads": 5,
+   "claude_reads": 3,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2103835273813496100",
+   "chatgpt_reads": 5,
+   "claude_reads": 4,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/prompts/claude-opus-5-5/2126739835012735006",
+   "chatgpt_reads": 5,
+   "claude_reads": 7,
+   "chatgpt_cited": 0
+  },
+  {
+   "page": "/skills/seo-content-factory-audit/skill.md",
+   "chatgpt_reads": 5,
+   "claude_reads": 3,
+   "chatgpt_cited": 0
+  }
+ ],
+ "script": "3fcf5de08e11"
+}
