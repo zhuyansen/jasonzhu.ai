@@ -1,5 +1,74 @@
 [
   {
+    "slug": "chuhai-weekly-09",
+    "title": "出海选品周报 · 第 9 期：AI agent 成了新客户，有人开始按次收费",
+    "date": "2026-12-07",
+    "category": "出海",
+    "tags": [
+      "出海",
+      "出海选品周报",
+      "独立开发",
+      "选品",
+      "海外收款"
+    ],
+    "excerpt": "11 月 30 日至 12 月 6 日：本周数据只到一批，新收录 232 个卖家，230 个来自 11 月 30 日；11 月整月 18,840 个，Polar 第一次整月超过 Lemon Squeezy；5 个值得看的新产品；AI agent 开始当客户，收费按次算；Lemon Squeezy 迁移工具 12 月 2 日上线。",
+    "coverImage": "/blog/chuhai-weekly-09/cover.png",
+    "series": "chuhai-weekly",
+    "issue": 9,
+    "hasEnglish": true,
+    "titleEn": "Indie Seller Weekly #9: AI Agents Are Becoming Customers, and Some Sellers Bill Them per Call",
+    "excerptEn": "November 30 to December 6: only one batch of data arrived this week, with 232 new sellers, 230 of them from November 30; November closed at 18,840 new sellers, and Polar passed Lemon Squeezy for a full month for the first time; 5 new products worth a look; AI agents are becoming customers, billed per call; Lemon Squeezy's migration tool went live on December 2.",
+    "headings": [
+      "本周数字",
+      "本周值得看的 5 个新产品",
+      "本周一个打法：AI agent 开始当客户，收费按次算",
+      "收款平台动态"
+    ],
+    "keywords": [
+      "lemon",
+      "squeezy",
+      "agent",
+      "stripe",
+      "polar",
+      "paddle",
+      "sidetap",
+      "gumroad",
+      "creem",
+      "dodo",
+      "claude",
+      "synairo",
+      "mcp",
+      "managed",
+      "payments",
+      "pintail",
+      "mac",
+      "code",
+      "add",
+      "pro",
+      "x402",
+      "usdc",
+      "api",
+      "jason",
+      "zhu",
+      "jasonzhu.ai",
+      "waffo",
+      "appshots.co",
+      "www.zt-iko.com",
+      "getpintail.com",
+      "macos",
+      "sidetap.io",
+      "llm",
+      "windows",
+      "iphone",
+      "usb",
+      "appium",
+      "apple",
+      "webdriveragent",
+      "mit"
+    ],
+    "filename": "chuhai-weekly-09.md"
+  },
+  {
     "slug": "chuhai-weekly-08",
     "title": "出海选品周报 · 第 8 期：Lemon Squeezy 要关了，卖软件的在往 Polar 走",
     "date": "2026-11-30",
@@ -83,6 +152,7 @@
     ],
     "updated": "2026-11-30",
     "excerpt": "啃完 Eli Schwartz《Product-Led SEO》划下 1,058 条笔记后的 2026 Agent 时代重构：拆出 5 条已失效的 2021 旧假设、5 条在 AI 搜索与 Agent 时代威力翻倍的 Product-Led GEO 实战原则，以及 jasonzhu.ai 与 Agent Skills Hub 双站的落地对照表。",
+    "coverImage": "/blog/product-led-seo-to-product-led-geo-2026/cover.png",
     "hasEnglish": true,
     "titleEn": "Re-reading Product-Led SEO in the 2026 Agent Era: From Product-Led SEO to Product-Led GEO",
     "excerptEn": "After 1,058 highlights across Eli Schwartz's Product-Led SEO, here is what breaks in the 2026 AI agent era (5 outdated 2021 assumptions) and what compounds harder than ever (5 Product-Led GEO principles live across jasonzhu.ai and agentskillshub.top).",
@@ -153,6 +223,7 @@
       "转行"
     ],
     "excerpt": "2026 年 OpenAI、Anthropic、微软、NVIDIA 和 IBM 到底谁提供面向公众的官方 AI 认证？一文拆解免费徽章与付费考证费用、公网报考门槛和不同岗位选型路线。",
+    "coverImage": "/blog/ai-certifications-comparison-2026/cover.png",
     "hasEnglish": true,
     "titleEn": "AI Certifications 2026: OpenAI, Anthropic & Microsoft Guide",
     "excerptEn": "Do OpenAI, Anthropic, Microsoft, NVIDIA, or IBM offer free AI certifications in 2026? Compare public access, exam fees, Credly badges, and role-based picks.",
@@ -229,9 +300,11 @@
       "工具推荐"
     ],
     "excerpt": "2026 年云雾 AI（yunwu.ai）API 中转站实测解析：覆盖多模型聚合优势、官转与逆向稳定性取舍，对比 OpenRouter、硅基流动、oFox AI、APIMart、AiGoCode、PipeLLM 与 LiteLLM，并附 5 分钟 OpenAI SDK 迁移清单。",
+    "coverImage": "/blog/yunwu-api-review-and-alternatives-2026/cover.png",
     "hasEnglish": true,
-    "titleEn": "Yunwu API Review & 7 Alternatives (2026): Pricing & Safety",
-    "excerptEn": "Honest 2026 review of Yunwu AI (yunwu.ai) API relay: strengths, stability risks, and 7 alternatives including OpenRouter, oFox AI, SiliconFlow, and LiteLLM.",
+    "titleEn": "Yunwu API Review (2026): Channel Pricing Risks & 7 Alternatives",
+    "excerptEn": "2026 developer review of Yunwu AI (yunwu.ai): official vs. mixed-channel billing risks, Claude Code & streaming tests, 7 working alternatives (OpenRouter, APIMart, oFox AI, SiliconFlow, LiteLLM), and a 5-min failover checklist.",
+    "updatedEn": "2026-12-03",
     "headings": [
       "云雾 AI（yunwu.ai）到底擅长什么？",
       "注册、计费与状态核查（不编造倍率与 SLA）",
@@ -1169,7 +1242,7 @@
     "hasEnglish": true,
     "titleEn": "How to Turn a Video Into a Live Photo on iPhone (2026)",
     "excerptEn": "iPhone Photos can't turn a video into a Live Photo. Compare 4 working ways—TikTok, apps, online converters, and Samsung Motion Photos—plus wallpaper fixes.",
-    "updatedEn": "2026-11-26",
+    "updatedEn": "2026-12-03",
     "headings": [
       "5 种常见路线快速对比",
       "实况照片到底是什么（为什么普通视频不行）",
@@ -2723,6 +2796,7 @@
     ],
     "updated": "2026-11-28",
     "excerpt": "OpenAI 给 Agents SDK 做了一次大升级，核心是把 harness 和 sandbox 做进了 SDK。Anthropic Claude Agent SDK 走的路线刚好是对立的方向——一个「帮你搭好」，一个「给你工具箱」。",
+    "coverImage": "/blog/openai-agents-sdk-evolution/cover.png",
     "hasEnglish": true,
     "titleEn": "OpenAI Agents SDK Major Upgrade: Harness and Sandbox Now Built Into the SDK — The Opposite Approach from Anthropic",
     "excerptEn": "OpenAI has shipped a major upgrade to its Agents SDK, with the headline changes being harness and sandbox support built directly into the SDK. Anthropic's Claude Agent SDK takes exactly the opposite approach — one gives you everything pre-assembled, the other hands you a toolbox.",
@@ -2868,6 +2942,7 @@
     ],
     "updated": "2026-11-28",
     "excerpt": "Claude Code Skills生态越来越丰富，连skill都开始重名了。本文对比两个同名seo-audit skill，并补充2026年11月16项植错测试站实测边界。",
+    "coverImage": "/blog/two-seo-audit-skills-comparison/cover.png",
     "hasEnglish": true,
     "titleEn": "Same Name, Different Game: Comparing Two SEO Audit Skills and Which to Use",
     "excerptEn": "The Claude Code Skills ecosystem is growing fast — fast enough that naming collisions are starting to happen. Two skills both called seo-audit exist, and they take completely different approaches. Here's a side-by-side breakdown and recommendation.",
@@ -2935,6 +3010,7 @@
       "Supabase"
     ],
     "excerpt": "完整记录 JasonZhu.AI 个人品牌网站的搭建过程，从技术选型到上线运营，包含技术栈、实现框架、开发工具和费用统计。一个AI博主用AI工具建站的全过程。",
+    "coverImage": "/blog/jasonzhu-ai-site-building-journey/cover.png",
     "hasEnglish": true,
     "titleEn": "How I Built JasonZhu.AI: Tech Stack, Architecture, and Full Cost Breakdown",
     "excerptEn": "A complete record of building the JasonZhu.AI personal brand website — from choosing the tech stack to going live, including the full stack, implementation details, development tools, and cost breakdown. How an AI blogger built a website using AI tools.",
@@ -3089,6 +3165,7 @@
     ],
     "updated": "2026-11-29",
     "excerpt": "Jason Zhu（jasonzhu.ai）105 页《AIP 出海自媒体实战手册》核心框架：基于 68.7% 训练营完课实操与 GoSail Lab 15+ 期商单经验，14 天跑通 X 平台 0→100 种子粉与 500 粉起接商单闭环。",
+    "coverImage": "/blog/x-growth-handbook/cover.png",
     "hasEnglish": true,
     "titleEn": "AIP Overseas Self-Media Playbook: 14 Days to Build X Platform Writing Skills and Monetization Loop",
     "excerptEn": "A complete X/Twitter overseas growth playbook. From cold start to monetization, covering positioning, content operations, follower growth paths, and full monetization workflow. Subscribe to get the complete playbook.",
@@ -3267,6 +3344,7 @@
       "waitlist"
     ],
     "excerpt": "AI产品营销最轻量的方式：Localhost就演示看市场反馈，填waitlist。",
+    "coverImage": "/blog/ai-product-marketing-localhost-demo/cover.png",
     "hasEnglish": true,
     "titleEn": "AI Product Marketing Blueprint: Using Localhost Demos to Gauge Market Reaction",
     "excerptEn": "The lightest-weight approach to AI product marketing: run a localhost demo, gauge market reaction, collect waitlist signups.",
@@ -3329,6 +3407,7 @@
       "创业"
     ],
     "excerpt": "精选10个YouTube产品干货视频，帮你系统化掌握产品、增长和PMF。",
+    "coverImage": "/blog/youtube-product-growth-pmf-videos/cover.png",
     "author": {
       "name": "Niko",
       "url": "https://x.com/guishou_56"
@@ -3383,6 +3462,7 @@
       "流量"
     ],
     "excerpt": "独立开发者droidHZ在网站达到阶段性目标后，深度思考如何进一步放大流量价值和拓展新增长渠道，分享SaaS增长的实战策略。",
+    "coverImage": "/blog/droidhz-saas-growth-strategies/cover.png",
     "hasEnglish": true,
     "titleEn": "droidHZ's 10-Month Retrospective: Amplifying SaaS Traffic and Growth Strategy",
     "excerptEn": "After hitting a milestone for his website, indie developer droidHZ reflects deeply on how to further amplify traffic value and expand new growth channels, sharing battle-tested SaaS growth strategies.",
@@ -3458,6 +3538,7 @@
     ],
     "updated": "2026-11-27",
     "excerpt": "基于企业AI内训实录，系统拆解AI网站开发6大模块：4种0-1建站路径、1-100迭代Skills、seo-audit诊断、Prompt与AEO、CLAUDE.md代码红线及Codex双模型审查。",
+    "coverImage": "/blog/ai-website-development-training/cover.png",
     "hasEnglish": true,
     "titleEn": "AI Website Dev Training: 6-Module 0-to-100 Playbook (2026)",
     "excerptEn": "Ship production sites with Claude Code & Cursor, not throwaway demos: 6-module training covering 4 build paths, SEO/AEO audits, CLAUDE.md rules & Codex review.",
@@ -3568,7 +3649,7 @@
   },
   {
     "slug": "electronic-signature-platform-comparison",
-    "title": "2026 电子签名平台横评：腾讯电子签 vs e签宝 vs DocuSign 费率与选型",
+    "title": "2026 电子签名平台对比：实测 7 家费用、合规红线与选型表",
     "date": "2026-03-31",
     "category": "出海",
     "tags": [
@@ -3581,8 +3662,9 @@
       "DocuSign",
       "OPC"
     ],
-    "updated": "2026-11-26",
-    "excerpt": "2026 实测对比国内外 7 大电子签名平台（腾讯电子签、e签宝、法大大、契约锁、SignNow、DocuSign、Dropbox Sign）：拆解免费额度、法律效力与个人/出海企业最省钱组合。",
+    "updated": "2026-12-03",
+    "excerpt": "2026 实测 7 家电子签名平台费用与合规对比表（腾讯电子签/e签宝/法大大/契约锁 + SignNow/Dropbox Sign/DocuSign）：一表看清计费模式、CA 司法合规红线与 OPC/出海最省钱组合。",
+    "coverImage": "/blog/electronic-signature-platform-comparison/cover.png",
     "hasEnglish": true,
     "titleEn": "How to Choose an E-Signature Platform? Comparing Six Major Options — We Ended Up With Tencent E-Sign and SignNow",
     "excerptEn": "Used Manus AI to run a full comparative study of e-signature platforms — four domestic options plus overseas alternatives — and ultimately landed on Tencent E-Sign and SignNow.",
@@ -3653,6 +3735,7 @@
       "增长"
     ],
     "excerpt": "独立开发者Niko出海一年完整复盘，从105天首单到稳定盈利。拆解需求选品、SEO优化、外链建设、Stripe支付、转化率提升和Reddit增长策略。",
+    "coverImage": "/blog/niko-saas-one-year-review/cover.png",
     "hasEnglish": true,
     "titleEn": "Niko's One-Year SaaS Journey: The Complete Path from Zero to Profitability",
     "excerptEn": "Indie developer Niko's full one-year retrospective on building a global SaaS product — from landing his first sale on day 105 to achieving steady profitability. Covers product validation, SEO, link building, Stripe payments, conversion rate optimization, and Reddit growth strategies.",
@@ -3704,6 +3787,7 @@
     ],
     "updated": "2026-11-26",
     "excerpt": "2026 年如何高效完成培训课程与教学视频制作？用 Claude Code 串联 4 个开源 Agent Skills（PaddleOCR 解析、Excalidraw 图解、Remotion 编程视频、知识库建站），一套 SOP 跑通从 PDF/PPT 课件到练习题、思维导图、视频与在线课程站的完整流水线。",
+    "coverImage": "/blog/training-video-production-workflow/cover.png",
     "hasEnglish": true,
     "titleEn": "The Complete Workflow for Creating Educational Training Videos: Four Skills to Take You from Slides to Video",
     "excerptEn": "Use four Skills to build a complete pipeline from course PDF to content extraction, quiz generation, mind maps, and video.",
@@ -3909,6 +3993,7 @@
       "Zara Zhang"
     ],
     "excerpt": "用Zara Zhang的html来制作演讲稿的skills，已部署到manus，网页可访问学习。",
+    "coverImage": "/blog/manus-html-presentation-skills/cover.png",
     "hasEnglish": true,
     "titleEn": "Creating Presentation Skills Slides with Manus and Zara Zhang's HTML",
     "excerptEn": "A walkthrough of using Zara Zhang's HTML technique to build presentation slides, deployed on Manus and accessible as a live webpage.",
@@ -3933,6 +4018,7 @@
       "SEO"
     ],
     "excerpt": "出海业务主要分为SaaS出海和跨境电商，了解各自的成本结构和盈利途径。",
+    "coverImage": "/blog/going-global-business-types/cover.png",
     "hasEnglish": true,
     "titleEn": "Overseas Business Models: SaaS vs. Cross-Border E-Commerce",
     "excerptEn": "The two main overseas business models are SaaS and cross-border e-commerce — each with its own cost structure and path to profitability.",
@@ -3960,6 +4046,7 @@
       "教程"
     ],
     "excerpt": "用Bitget Wallet半价订阅Claude的实操教程，IP、地址、卡三件事对齐即可。",
+    "coverImage": "/blog/bitget-wallet-subscribe-claude/cover.png",
     "hasEnglish": true,
     "titleEn": "How to Subscribe to Claude at Half Price with Bitget Wallet",
     "excerptEn": "A step-by-step guide to subscribing to Claude at half price using Bitget Wallet — just align three things: IP, address, and card.",
@@ -4020,6 +4107,7 @@
       "Google Ads"
     ],
     "excerpt": "小耳朵sir出海Web产品月入4万美元的完整复盘，从需求挖掘到流量增长，从SEO到付费投流，拆解一个全球化SaaS自动赚钱机器的打造过程。",
+    "coverImage": "/blog/xiaoerduo-web-saas-40k-journey/cover.png",
     "hasEnglish": true,
     "titleEn": "Xiaoerduo Sir's Global Web Journey: From Zero to a $40K/Month Worldwide Vending Machine",
     "excerptEn": "A complete retrospective on how Xiaoerduo Sir built a global web product earning $40,000/month — covering demand discovery, traffic growth, SEO, and paid ads to dissect the making of a globally automated SaaS money machine.",
@@ -4071,6 +4159,7 @@
       "基础设施"
     ],
     "excerpt": "做出海产品，邮件是基础设施。平台自带SMTP送达率差，推荐使用Resend提升邮件送达率。",
+    "coverImage": "/blog/going-global-email-sending-with-resend/cover.png",
     "author": {
       "name": "sitin",
       "url": "https://x.com/sitinme"
@@ -4108,6 +4197,7 @@
       "团队"
     ],
     "excerpt": "今天最震惊的是知道Anthropic增长营销只有1个人在负责。",
+    "coverImage": "/blog/anthropic-growth-marketing-one-person/cover.png",
     "hasEnglish": true,
     "titleEn": "Anthropic's Entire Growth Marketing Team Is Just One Person",
     "excerptEn": "The most surprising thing I learned today is that Anthropic's growth marketing is run by a single person.",
@@ -4249,6 +4339,7 @@
       "套利"
     ],
     "excerpt": "发现不错的出金中转方LemFi，首笔汇款手续费免，更能拿10%返现激励，净赚约400+人民币。",
+    "coverImage": "/blog/lemfi-withdrawal-transit/cover.png",
     "hasEnglish": true,
     "titleEn": "LemFi as a Withdrawal Intermediary: Zero Fees on Your First Transfer Plus 10% Cashback",
     "excerptEn": "A great find for routing withdrawals through LemFi — your first remittance is fee-free, and you can earn a 10% cashback reward, netting around 400+ RMB.",
@@ -4366,6 +4457,7 @@
       "社群运营"
     ],
     "excerpt": "腾讯元宝的营销方式令人反感，群发式推广只会招来拉黑。",
+    "coverImage": "/blog/tencent-yuanbao-marketing-spam/cover.png",
     "hasEnglish": true,
     "titleEn": "Tencent Yuanbao's Marketing Tactics Are Infuriating",
     "excerptEn": "Tencent Yuanbao's marketing approach is downright off-putting — mass spamming people is a surefire way to get blocked.",
@@ -4552,6 +4644,7 @@
       "出金"
     ],
     "excerpt": "Bitget U卡支付宝无损支付，每月400U免费额度零费率，远程工作者的好选择。",
+    "coverImage": "/blog/bitget-u-card-review/cover.png",
     "hasEnglish": true,
     "titleEn": "Bitget U-Card Review: Zero-Fee Alipay Payments — A Great Pick for Remote Workers",
     "excerptEn": "The Bitget U-Card supports zero-fee Alipay payments with a free monthly quota of 400U, making it an excellent choice for remote workers.",
@@ -4607,6 +4700,7 @@
       "推广营销"
     ],
     "excerpt": "独立开发出海工具合集，覆盖需求挖掘、产品开发、推广营销三大阶段。",
+    "coverImage": "/blog/indie-dev-going-global-tool-collection/cover.png",
     "hasEnglish": true,
     "titleEn": "Essential Tools for Indie Developers Going Global",
     "excerptEn": "A curated toolkit for indie developers expanding internationally, covering three key phases: market research, product development, and growth marketing.",
@@ -4756,6 +4850,7 @@
     ],
     "updated": "2026-11-27",
     "excerpt": "2026年在中国大陆如何购买并激活Giffgaff英国电话卡（实体SIM与eSIM）？拆解£10激活充值、免费收短信、30p发短信保号规则，以及英国公司、Wise与Stripe实测用途。",
+    "coverImage": "/blog/giffgaff-uk-phone-card/cover.png",
     "author": {
       "name": "饼干哥哥AGI",
       "url": "https://x.com/bggg_ai"
@@ -5075,6 +5170,7 @@
     ],
     "updated": "2026-11-26",
     "excerpt": "英国公司 Wise 企业账户触发地址验证（KYC）怎么办？本文拆解 Wise 注册地址与实际经营地址的区别、官方接受与常被拒的对账单清单、国内董事无英国本地账单的解法及被拒后 5 步排查流程。",
+    "coverImage": "/blog/uk-company-wise-address-verification/cover.png",
     "hasEnglish": true,
     "titleEn": "Wise Account Address Verification for UK Companies: Your Proof of Address Must Include the Company Name",
     "excerptEn": "When your Wise account triggers an address verification, the supporting document must include your UK company name. A CMB (China Merchants Bank) credit card statement may be worth trying.",
@@ -5381,6 +5477,7 @@
       "Indie Hacker"
     ],
     "excerpt": "总结出海前辈们的不同打法路径，帮你找到最适合自己的出海方式。",
+    "coverImage": "/blog/going-global-veteran-paths/cover.png",
     "hasEnglish": true,
     "titleEn": "Paths Taken by Those Who've Gone Global — Which One Is Right for You?",
     "excerptEn": "A breakdown of the different strategies used by veterans of the global expansion game, to help you find the approach that fits you best.",
@@ -5437,6 +5534,7 @@
       "出海"
     ],
     "excerpt": "从注册Wyoming州公司到EIN申请、水星银行开户、Stripe激活、Wise账户，独立开发者出海全流程实操指南。",
+    "coverImage": "/blog/indie-hacker-us-company-complete-guide/cover.png",
     "author": {
       "name": "秋风_irwin",
       "url": "https://x.com/qiufenghyf"
@@ -5588,6 +5686,7 @@
     ],
     "updated": "2026-11-26",
     "excerpt": "没营业执照也能给网站接微信/支付宝收款：结合两年 Zpay 副业实测，一表对比 Zpay、虎皮椒、个体户官方直连（0.6%费率）与海外 MoR 跨境方案的准入门槛、结算与合规避坑。",
+    "coverImage": "/blog/china-individual-payment-zpay/cover.png",
     "author": {
       "name": "Yihui",
       "url": "https://x.com/yihui_indie"
@@ -5660,6 +5759,7 @@
     ],
     "updated": "2026-10-20",
     "excerpt": "如果你的海外公司注册在英国且做SaaS业务，数据保护费是合规必缴项，不按时缴纳会面临4000英镑罚款。",
+    "coverImage": "/blog/uk-company-data-protection-fee/cover.png",
     "author": {
       "name": "Yihui",
       "url": "https://x.com/yihui_indie"
