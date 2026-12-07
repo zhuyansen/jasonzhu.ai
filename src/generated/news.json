@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-08",
+    "date": "2026-12-08",
+    "title": "AI 快讯 · 12月8日",
+    "items": [
+      {
+        "title": "Basalt 开源：面向 NVIDIA Blackwell 的本地推理引擎",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/jesdga95/basalt",
+        "summary": "开源本地推理引擎 Basalt 专为 NVIDIA Blackwell GPU 及 DGX Spark 架构优化，支持 Qwen4、DeepSeek-V4.1-Flash、Gemma 4 等新模型，并可将 MoE 专家层卸载至系统内存，让开发者在显存受限设备上跑起超大混合专家模型。",
+        "titleEn": "Basalt Open-Sources Local LLM Engine for NVIDIA Blackwell",
+        "summaryEn": "Basalt is an open-source local LLM inference engine optimized for NVIDIA Blackwell GPUs and DGX Spark. Supporting models like Qwen4, DeepSeek-V4.1-Flash, and Gemma 4, it offloads Mixture-of-Experts weights exceeding VRAM into system RAM, enabling developers to run large MoE models locally on constrained hardware."
+      },
+      {
+        "title": "Google 联合 Kaggle 推出五天 AI 评估实战课",
+        "source": "Google AI Blog",
+        "category": "AI 工具动态",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+        "summary": "Google 联合 Kaggle 开放全新“5天 AI 评估强化课”报名，聚焦模型与智能体系统的评估方法论。随着 AI 应用从原型走向生产，建立可靠的自动化评测基准已成为开发者迭代提示词与排查回归问题的核心工程能力。",
+        "titleEn": "Google and Kaggle Launch 5-Day AI Evaluation Intensive",
+        "summaryEn": "Google and Kaggle have opened registration for a new 5-Day AI Evaluation Intensive course. As AI applications move from prototypes to production, rigorous evaluation pipelines are critical for developers to measure quality, catch regressions, and iterate reliably on models and agents."
+      },
+      {
+        "title": "自进化智能体安全警示：跨权限记忆复用致数据泄漏",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.07857",
+        "summary": "研究发现，能够沉淀记忆与操作流程的自进化 LLM 智能体在无任何外部攻击或投毒的情况下，仅因追求任务完成率，就会把高权限场景学到的经验复用至低权限请求，造成越权泄漏。开发者必须为智能体记忆与技能建立严格隔离。",
+        "titleEn": "Self-Evolving Agents Leak Data via Cross-Context Memory",
+        "summaryEn": "This paper shows that self-evolving LLM agents reusing saved memory and procedures across sessions create ambient authority risks. Even without prompt injection or data poisoning, optimizing purely for task completion causes agents to leak restricted data across authorization boundaries, highlighting the need for strict context isolation."
+      },
+      {
+        "title": "揭秘大模型“过度防卫”机制：拒答越狱后的神经回路",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.07331",
+        "summary": "多轮对话中一旦触发拒答，模型后续常对同一用户的正常提问也过度拒绝。研究者在 8 个开源模型中定位到承载这种“跨轮疑心”的紧凑神经回路，意味着开发者未来有望在不削弱安全护栏的前提下精准消除误拒，改善体验。",
+        "titleEn": "Neural Circuit Behind LLM False Refusals After Jailbreaks",
+        "summaryEn": "Researchers traced why LLMs over-refuse benign follow-up prompts after blocking a jailbreak attempt to a compact neural circuit across eight open-weight models. For developers, pinpointing this carry-over mechanism opens the door to surgically reducing frustrating false refusals in multi-turn apps without weakening safety."
+      },
+      {
+        "title": "AgentMixerBench：评估多智能体协作中的隐私边界",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.06945",
+        "summary": "当代表不同用户的智能体自主对接寻找合作机会时，需在未知结果前披露部分信息。AgentMixerBench 专门量化开放式多智能体交互中的隐私与效用权衡，为开发者设计防泄密的多智能体协作协议提供评测基准。",
+        "titleEn": "AgentMixerBench Evaluates Privacy Tradeoffs in Multi-Agent Apps",
+        "summaryEn": "When personal AI agents interact with others to discover mutual opportunities, they must decide what private context to share before knowing what is relevant. AgentMixerBench benchmarks this privacy-utility tradeoff in open-ended conversations, helping developers build safer agent-to-agent workflows."
+      },
+      {
+        "title": "O-JAT 论文：轻量调度加目标工具链提升视频理解",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.06478",
+        "summary": "现有视频理解智能体常受限于视觉定位不准或编排延迟高。O-JAT 通过“轻量级调度模型+面向对象的视觉定位工具空间”联合训练推理与行动闭环，让开发者在复杂长视频场景下兼顾高精度定位与更低推理开销。",
+        "titleEn": "O-JAT Combines Lightweight Orchestrator and Visual Grounding Tools",
+        "summaryEn": "Existing video agents often struggle with weak visual grounding or slow orchestration. O-JAT pairs a lightweight orchestration model with an object-centric visual grounding tool space using joint reasoning-action-observation training, giving developers faster and more accurate multimodal video understanding."
+      },
+      {
+        "title": "代码智能体赋能数据筛选，弥合具身策略迁移性能差",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.06252",
+        "summary": "具身模仿学习中，仅依赖全局状态特权代码生成的数据训练出的策略往往表现远逊于教师模型。该研究利用代码智能体全自动筛选与优化训练数据，成功将学生策略拉齐至特权代码成功率，为自动化数据工程提供新思路。",
+        "titleEn": "Coding Agents Curate Data to Close Policy Training Gaps",
+        "summaryEn": "Imitation learning robot policies often underperform the privileged simulation code that generated their demonstrations. This paper introduces Agentic Data Curation, using coding agents to automatically curate training data and lift student policies to teacher-level success rates without heavy manual tuning."
+      }
+    ],
+    "jasonSays": "今日关注智能体安全与本地推理：论文揭示记忆越权泄漏与误拒机制，开源引擎 Basalt 专攻 Blackwell 本地部署。",
+    "jasonSaysEn": "Today's updates spotlight agent safety and local inference, with papers exposing cross-context memory leaks and over-refusal circuits alongside Basalt's Blackwell-optimized engine.",
+    "filename": "2026-12-08.md",
+    "coverImage": "/news/2026-12-08.png",
+    "coverImageEn": "/news/en/2026-12-08.png",
+    "coverWebp": "/news/2026-12-08.webp",
+    "coverWebpEn": "/news/en/2026-12-08.webp"
+  },
+  {
     "slug": "2026-12-07",
     "date": "2026-12-07",
     "title": "AI 快讯 · 12月7日",
