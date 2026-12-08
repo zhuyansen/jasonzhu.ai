@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-08",
+ "cost_usd": 1.9677,
+ "left_out": 0,
+ "errors": 0,
+ "by_engine": {
+  "chatgpt": {
+   "answers": 90,
+   "with_searches": 84,
+   "searches": 223,
+   "en_search_pct": 99.1,
+   "answers_any_en_pct": 100.0,
+   "cited_pages": 855,
+   "chinese_page_pct": 2.1,
+   "answers_citing_us": 2,
+   "our_zh_pages": 1,
+   "our_en_pages": 1,
+   "chinese_searches": 2
+  },
+  "claude": {
+   "answers": 30,
+   "with_searches": 30,
+   "searches": 79,
+   "en_search_pct": 69.6,
+   "answers_any_en_pct": 96.7,
+   "cited_pages": 175,
+   "chinese_page_pct": 36.0,
+   "answers_citing_us": 2,
+   "our_zh_pages": 0,
+   "our_en_pages": 2,
+   "chinese_searches": 5
+  }
+ }
+}

@@ -1,0 +1,2255 @@
+{
+ "date": "2026-12-08",
+ "site": "jasonzhu.ai",
+ "sets": [
+  "frozen",
+  "real",
+  "gsc",
+  "grid"
+ ],
+ "questions": 104,
+ "cost_usd": 3.2,
+ "lineage": {
+  "backlink_guard": "0.12.2",
+  "gemini_model": "gemini-3.8-flash",
+  "gemini_samples": 0,
+  "depth": 20,
+  "engines": [
+   "google"
+  ],
+  "google_sites_from": "breadcrumb",
+  "panel_answers": 1185,
+  "fanout_script": "ad27367446fb"
+ },
+ "google_check": {
+  "ok": true,
+  "position": 1,
+  "why": ""
+ },
+ "unreadable_google": 0,
+ "brand_serp": [
+  {
+   "term": "jasonzhu.ai",
+   "positions": [
+    null,
+    2,
+    4
+   ],
+   "read": 3,
+   "samples": 3,
+   "top3": 1,
+   "top20": 2
+  },
+  {
+   "term": "jasonzhu ai",
+   "positions": [
+    null,
+    null,
+    null
+   ],
+   "read": 3,
+   "samples": 3,
+   "top3": 0,
+   "top20": 0
+  },
+  {
+   "term": "jason zhu gosail",
+   "positions": [],
+   "read": 0,
+   "samples": 3,
+   "top3": 0,
+   "top20": 0
+  },
+  {
+   "term": "gosail club",
+   "positions": [
+    null,
+    null,
+    null
+   ],
+   "read": 3,
+   "samples": 3,
+   "top3": 0,
+   "top20": 0
+  }
+ ],
+ "totals": {
+  "searches": 690,
+  "read": 564,
+  "google": 15,
+  "bing": 0,
+  "google_top10": 11,
+  "bing_top10": 0,
+  "either": 15,
+  "shared": 0,
+  "by_engine": {
+   "chatgpt": 690
+  }
+ },
+ "totals_unbranded": {
+  "searches": 676,
+  "read": 554,
+  "google": 12,
+  "bing": 0,
+  "google_top10": 8,
+  "bing_top10": 0,
+  "either": 12,
+  "shared": 0,
+  "by_engine": {
+   "chatgpt": 676
+  }
+ },
+ "totals_brand": {
+  "searches": 14,
+  "read": 10,
+  "google": 3,
+  "bing": 0,
+  "google_top10": 3,
+  "bing_top10": 0,
+  "either": 3,
+  "shared": 0,
+  "by_engine": {
+   "chatgpt": 14
+  }
+ },
+ "paired_unbranded": {
+  "both": 26,
+  "now_top20": 1,
+  "prev_top20": 1,
+  "gained": 1,
+  "lost": 1,
+  "prev_date": "2026-12-07"
+ },
+ "query_keys": {
+  "54337185e6bce3cd": 2,
+  "19626152b7afa8cd": 1,
+  "2e89f12ff7b87172": null,
+  "aad50ed95ddd6c82": null,
+  "16e29130080bc55b": null,
+  "b2e87c78b9705db0": null,
+  "957f120f45e09f40": null,
+  "7ebfa529b39756b2": null,
+  "a0a2107a539cc93b": null,
+  "7ec16e316ac95747": null,
+  "1214ce17ddb1369c": null,
+  "a926548de5c247a3": null,
+  "fe92ab8b6513acd2": null,
+  "a8e20970368c5f47": null,
+  "523e3f0e9fea9e19": null,
+  "ba1da3f83b18f096": null,
+  "0b6e065223b9feea": null,
+  "6bde948482bc7d60": null,
+  "cea959d760f41187": null,
+  "c35ab8e776d73a99": null,
+  "5bfe6510aa83bd46": null,
+  "fe62be8d1b3d00b8": null,
+  "629c7fd145b3783f": null,
+  "e1edf2cb5359eedc": null,
+  "e9e0ae8dfe14e9d9": null,
+  "dd412e9ec2f63f5d": null,
+  "e5ef656bb8aa4d95": null,
+  "f40cab4fe492fea4": null,
+  "f7b3eae9c0014b6a": null,
+  "04cb183e8679c213": null,
+  "a38366771b787849": null,
+  "7307fa1d4eff0ddf": null,
+  "3fb86376bdc929d8": null,
+  "f24f5e205640e857": null,
+  "200c0f5d7a04326f": null,
+  "33b094bea8c59e8a": null,
+  "d6812fd5ef6eb15f": null,
+  "a031436dd0c8c935": null,
+  "1a05a8a482991f52": null,
+  "824c0569de7935f9": null,
+  "70162b839f46322c": null,
+  "baadc1a40d7f5cb2": null,
+  "af34521eb3b985ca": null,
+  "f0ea7debe72e6004": null,
+  "261a0265f550efd7": null,
+  "db751b97fe54ba6d": null,
+  "043308a2b898804b": null,
+  "5d571997cd2b1076": null,
+  "53d3eee8a235bb3a": null,
+  "5187a02218c01d3f": null,
+  "79a1052f5635809d": null,
+  "079bd247113d2f43": null,
+  "ad981bd89a507a5d": null,
+  "5000b21873313f91": null,
+  "1fdde9b1bc2e3e3c": null,
+  "1778232e39e639ec": null,
+  "adcf2c9c00ad5104": null,
+  "ff5bfdcaecca3634": null,
+  "2aaa5248d2c741bf": null,
+  "537ec9efe0044328": null,
+  "df19b47480435fb0": null,
+  "be8830cf36595452": null,
+  "e033e1753830b998": null,
+  "797ba57ae9670352": null,
+  "8691256497a9c614": null,
+  "dc37d20759067949": null,
+  "fbeece5eed656d55": null,
+  "b9c538fd80ef26ab": null,
+  "dd0c7dc9de49d199": null,
+  "7e6acda027f1edcb": null,
+  "77fff9ba16355abe": null,
+  "27294bd580ad5832": null,
+  "bf1918fe49b0689a": null,
+  "56350d8adad460ba": null,
+  "b27518870a3b1310": null,
+  "2861736b30b11134": null,
+  "ef4ae2162ddf0d18": 4,
+  "3795080c2030648f": null,
+  "0df961f433696454": null,
+  "cf7d1217412217dc": null,
+  "e9705da1b5c5ab9b": 14,
+  "b9e460500ef4431f": null,
+  "4fdb665594d9e280": null,
+  "7bfb70596d6b3163": null,
+  "207a83e777ea2f82": null,
+  "63ba68cd60609faf": null,
+  "d1469825c302f839": null,
+  "24508ca48cc08ba2": null,
+  "c7b3b70db36abc0c": null,
+  "2455435937618d09": null,
+  "126fa67e6cba137e": null,
+  "2f370b42a3ac2311": null,
+  "0eb2cd05574335ef": null,
+  "9a3047cd0b799293": null,
+  "ac6840078c346a85": null,
+  "9df11dde5f6f5725": null,
+  "7f36beb93ea3fecc": null,
+  "6fc41d4de5b9d0cb": null,
+  "1af840c354572fcc": null,
+  "1600e1fc10b821d8": null,
+  "b0beac68bed0b6e6": 3,
+  "6b9235bfdb82501f": 8,
+  "483d0b85f8093e7d": null,
+  "11eaa33d4e7c488f": null,
+  "01a32698709f0434": null,
+  "c85ef487fe749ea0": null,
+  "41a0dd289a706098": null,
+  "66ad516083a57da6": null,
+  "e6f6ca1abe0ed0e1": null,
+  "79e5313adbc13f71": null,
+  "08f74a9e4f2ce43d": null,
+  "2e368c876a7c6620": null,
+  "19f1dc9465326185": null,
+  "67cb4a3ca54f5bb9": null,
+  "8267178feeb3be9b": null,
+  "ced56bff9dedc1f8": null,
+  "94e9c22387864f8b": null,
+  "22d80cdb992e5eb7": null,
+  "32bf02c3458a1932": null,
+  "bb933ded7a546dbc": null,
+  "ec821bb703928cf3": null,
+  "968d5e480199b66a": null,
+  "e49d252bf25b3a90": null,
+  "83116908dc2298d8": null,
+  "ab861b53aef70e4f": null,
+  "2779e1be5af7d3ae": null,
+  "b1ccbb4030ccb2b1": null,
+  "27794958514cbc21": null,
+  "53673732cc1875ec": null,
+  "5117de5d7d0acfb1": null,
+  "f6468290a9afa768": null,
+  "f9c4acac0ecc471a": null,
+  "6be23c5ed49be0d1": null,
+  "5b38d15e392927d9": null,
+  "8162b9d0aede06dd": null,
+  "9d5b98257557656b": null,
+  "243b5792973dab63": null,
+  "6878065938f6752b": null,
+  "4b6fc5d4d1658725": null,
+  "98bffef6d241a15d": null,
+  "c115ee5a76ad61ab": null,
+  "4dde72e2b3b99c3d": null,
+  "3badfe8376a45183": null,
+  "3fc23f2e06ddf1bf": null,
+  "9412b9b2cb9e0d9c": null,
+  "03e49387565a6d78": null,
+  "e5ba2d48ad0e3ce1": null,
+  "0a32027c79055a48": null,
+  "c90bbb868367071e": null,
+  "6af7a3eb33ce79e9": null,
+  "2868183adb7f10ca": null,
+  "61c00161f848170b": null,
+  "f6188b9b7f42a366": null,
+  "f8af4c243af12254": null,
+  "e78e686440e78bf7": null,
+  "8c487a99787e7887": null,
+  "b84281c14b4da183": null,
+  "380431921d4dc288": null,
+  "9d8610a371d01157": null,
+  "76e81c564922f67e": null,
+  "260adee33c6a6641": null,
+  "f57cee0cb32a250d": null,
+  "b23f8687ac123b3e": null,
+  "6a7a5f8022b96623": null,
+  "239dae88a2b4ebbc": null,
+  "ba7dcf83c15c2d18": null,
+  "812feea369de0c3e": null,
+  "718195fd81c8c147": null,
+  "21bb3e86f21abb01": null,
+  "3c81c7d4ded9c72b": null,
+  "9f2e2dad0592ac50": null,
+  "0712d6e925d6427c": null,
+  "0fb8070011fed73c": null,
+  "b56c19091537c610": null,
+  "a129354d18a35b95": null,
+  "1e719fdfd3355fa2": null,
+  "b5c900c62b5e7528": null,
+  "9dfadd297f133b47": null,
+  "e2ceaa8c2e04ecfb": null,
+  "fe1674b437644634": null,
+  "f26ea4016c0a8abe": null,
+  "0437e7d0fe3322ba": null,
+  "db801459fb86c69f": null,
+  "317beba5488e1b11": null,
+  "93008391c9445fd7": null,
+  "0c92379181f40816": null,
+  "0e425bf362ea0198": null,
+  "0e6ffe2645c09d61": null,
+  "76857186121c9254": null,
+  "0b0de4509ad9d54b": null,
+  "f12b3cbb5a5e6bed": null,
+  "648f6035f25b7f6d": null,
+  "e164a982d46956ae": null,
+  "f73aad9ad0a7f8de": null,
+  "ab1b145f0f932cfb": null,
+  "1dfa34ebed078adf": null,
+  "4218f3b967920b04": null,
+  "f7393bce2daee537": null,
+  "2c4b28c9c4e18276": null,
+  "f312bb51b6d6d912": null,
+  "353541c17ad3d56f": null,
+  "792cb512b99c1b81": null,
+  "dd9c30eb873693df": null,
+  "c6497ba4ede2dbfa": null,
+  "b4298dbaa4f3fd73": null,
+  "0509401f21d9907e": 13,
+  "077855fe74f7095c": null,
+  "f4481ad7b1a1646a": null,
+  "31b899393bb05905": null,
+  "cbae526a80ae5d56": null,
+  "372e4b94cdd74c43": null,
+  "61838b3e24c20ac1": null,
+  "a3c4b5c2e294e412": null,
+  "516a0b1ec47a9560": null,
+  "1d8c74c558401c8c": null,
+  "ada3be13263d19b4": null,
+  "ecbb154d606aad74": null,
+  "54ece224f59e073d": null,
+  "8ced2b3ab90b22d5": null,
+  "f36defa8a1f94299": null,
+  "86aba4fa1751bb90": null,
+  "4cb5cb4adfe6bdde": null,
+  "848fe6738acafec0": null,
+  "ed981141b6c93d67": null,
+  "6b9e60f1c1b78ced": null,
+  "7f81cfbdcf56f458": null,
+  "d6741dc14d37105e": null,
+  "f0dfb55196177ca8": null,
+  "910b9f60041dd09e": null,
+  "1238d014d327e53d": null,
+  "61b1430b31141b8f": null,
+  "6e45698f3356a842": null,
+  "21e0b8d8fdd95e0b": null,
+  "4c2b8f539ee2746a": null,
+  "3326763f908ed54c": null,
+  "cee5e5da4d74e5b3": null,
+  "1b407fd44480ebb9": null,
+  "047b94a8c62cdc27": null,
+  "388b1c92c108f193": null,
+  "1e4684d7c313159b": null,
+  "b6a9a305a44fe234": null,
+  "64a0512b118ab530": null,
+  "9f9d4c945ab0bfc8": null,
+  "bbb39d0527b6995b": null,
+  "ec2e9ff37fc5d031": null,
+  "f88fba5a453089c5": null,
+  "612eeecaf53b2faf": null,
+  "979eaa7ccd0a3dd4": null,
+  "9fb7c8dbac22f12c": null,
+  "d9dbf897397dc1b6": null,
+  "66fd74b74dd876fc": null,
+  "19143fd7e179311d": null,
+  "fd57b9267bc52fab": null,
+  "d168db670f78043a": null,
+  "a00a843e137ac5c2": null,
+  "0356b61c6276bff6": null,
+  "d2b35f13771c04eb": null,
+  "285418693cf3dafe": null,
+  "6a4965c8aee1fe00": null,
+  "c372e0b6daa6ddef": null,
+  "722aa2b981b26f42": null,
+  "1ec800484e423b1b": null,
+  "2195c82255afc154": null,
+  "9e72001c23727adf": null,
+  "b5c23ed465553c37": null,
+  "a09eb54a4dd0e94b": null,
+  "8f7043f1917d4571": null,
+  "df8b1f6365cc9a86": null,
+  "8daeca2b605bbe97": null,
+  "2dc15cb43e5aaf4d": null,
+  "a644e1b0ae68f884": null,
+  "9888b93b155f440d": null,
+  "27feb56c74124bad": null,
+  "2ea43b914a5ec31e": null,
+  "77c0c3fe256bfa94": null,
+  "f64c4942ef72a3c6": null,
+  "24f8796478cc957e": null,
+  "5093925f63ff1457": null,
+  "696be09a428eb214": null,
+  "2def2a06a24dfc53": null,
+  "87424cc631b1ed41": null,
+  "1129406f6c523700": null,
+  "5c70bf0b524d4908": null,
+  "41df883fd26c410b": null,
+  "dbf3bea8dd9dc37e": null,
+  "b7ad76a9fb604e20": null,
+  "fd470b25acd3c1a2": null,
+  "baf3048a94794845": null,
+  "52895eafaa5c7a96": null,
+  "ac0493c9ca07104b": null,
+  "ce03c5d146c2bd0e": null,
+  "103c1037cebb8ee8": null,
+  "1b2d21a0df461339": 14,
+  "33543ddb44360ca6": null,
+  "8c21b21a085dde99": null,
+  "90971157323fa38e": null,
+  "9ef2e0b7b387d292": null,
+  "dc3cecc6a1c1709b": null,
+  "f83c9e918be3f031": null,
+  "404350d984a49326": null,
+  "608df13eeeaac579": null,
+  "61ef9069262d1def": null,
+  "bbb59b98a15fd5f5": null,
+  "8ea1937198c6c7a5": null,
+  "a8ffb724ac86b83e": null,
+  "094691c513f543fc": null,
+  "ba77a031e4c515e4": null,
+  "302ff8bb25758eb3": null,
+  "12a56da4c24d745b": null,
+  "b999c87a0ef8a64f": null,
+  "fca937bd9ba39e6c": 10,
+  "4c3ba2da615d9c05": null,
+  "71a23c2dba4cb464": null,
+  "dba403f16ba9bd5c": null,
+  "6863d1d072cd7ac1": null,
+  "bdc5522418326a2c": null,
+  "d60885b3b3b94181": null,
+  "10806a2358286824": null,
+  "e6f561cac6950a09": null,
+  "26181c335ee023b4": null,
+  "d87fe35955d8adf4": null,
+  "e6234953c38b6d11": null,
+  "a3c4e9860b01d267": null,
+  "67b37fed74271bd9": null,
+  "c9384e9b51b0e0ed": null,
+  "c9e742d191483ab5": null,
+  "3d73404c8871509e": null,
+  "6179e6281fe3e554": null,
+  "c94b3508ed8e49d2": null,
+  "241bc70ceb69684e": null,
+  "c01e70a91a86ef00": null,
+  "8f140f45618ad22a": null,
+  "c65935f4b6be0ca1": null,
+  "6316074946cf5c17": null,
+  "d9e96d781595ffe1": null,
+  "20595406458c1372": null,
+  "b018463b742189d2": null,
+  "15abc056516cfe4e": null,
+  "049e5a75f5a7406c": null,
+  "a9e41ef7e720bdcf": 9,
+  "b2c1ba0fe9563e9b": null,
+  "72e910d20c96d2ad": null,
+  "d1d962b72aa1eaab": null,
+  "7e8558197ae02577": null,
+  "e97b4bbf8f5ba0e3": null,
+  "ddfab2e0f3123f46": null,
+  "08e4dc555b1c5ef2": null,
+  "9754577647c5123f": null,
+  "e7cb9364278564fd": null,
+  "a57214e5fc39ff4a": null,
+  "44b8417bb630eaaf": null,
+  "8a79d294e556a597": null,
+  "b524ffa10c831417": null,
+  "2ef3620ab02ed670": null,
+  "472c5ce6a5070cbd": null,
+  "d0ded701188703c3": null,
+  "01d5fda497975d1b": null,
+  "eae88c407ae65e1e": null,
+  "9541d1288041821c": null,
+  "3b8c55f5e2f3430a": null,
+  "5316ece8938cf83c": null,
+  "2ff83cbc6dfe715b": null,
+  "8c1681280825c973": null,
+  "3b68e5608f69a110": null,
+  "966af8c78701d19e": null,
+  "cfcbce9817b5cd99": null,
+  "bdc7a0bb9ae731bd": null,
+  "564acebf45c77899": null,
+  "efb367efe6682a6e": null,
+  "ad4964628adad1a9": null,
+  "e15902fd741b924e": null,
+  "6e4cef3cd74461a3": null,
+  "a73e9579478511d1": null,
+  "d0da31914267c0b9": null,
+  "e4f0e5ab4e2ed35a": null,
+  "0bcf6cb381305e33": null,
+  "90726e4be573517d": null,
+  "b08ead35442a0fcb": null,
+  "05a0e406e5c7b59d": null,
+  "f15432f89f964f32": null,
+  "5c27c90a68932a4c": null,
+  "1e40201395cd1b79": null,
+  "14d88987aa52ed98": null,
+  "56bac4e2af2622eb": null,
+  "96a28d882b0aecfe": null,
+  "26e03c654a1ee45c": null,
+  "f59a1ade2882ed3f": null,
+  "43ecac7152f52aaa": null,
+  "3d2f7cd3a6e469aa": null,
+  "3e26da0cee921a84": null,
+  "017bddf84fbd7a90": null,
+  "46ea7c23f9f47071": null,
+  "db09d7dd6b2ef8f9": null,
+  "8e8d120cbf360a5d": null,
+  "f93c831e33431f4c": null,
+  "bbb53fd1aeec7296": null,
+  "df7ee880b5349901": null,
+  "57a76fda9200000b": null,
+  "72a19e41b7585b9e": null,
+  "c2f6c737fd17a294": null,
+  "47085b0d55689d56": null,
+  "662dcc0e959e9ec4": null,
+  "c8da735874f405be": null,
+  "f121408ed1362c96": null,
+  "ab6d6ca7d23667e3": null,
+  "030760eac599ea50": null,
+  "1b0521cbcf46262a": null,
+  "821e9e1908120b97": null,
+  "6af6c44e71c239a1": null,
+  "ab9774614857831f": null,
+  "0395196c6e571ffb": null,
+  "2f219c5b296ed189": null,
+  "847451307a788c6f": null,
+  "5e880a0cafaf4cb2": null,
+  "71dbf4e8020695c5": null,
+  "e4416604e661ba0f": null,
+  "22289eba08df36b5": null,
+  "f5a51a906d33b9c7": null,
+  "eb7a4fec2252f4e9": null,
+  "714672c0074fbb28": null,
+  "5f1ba43e37ab64e5": null,
+  "921e3cde33f730ae": null,
+  "a7ee0721d12be66f": null,
+  "2bd50b10403003db": null,
+  "b32a5f6e24fa42ec": null,
+  "69b367612a4e760e": null,
+  "2e6151959ac0a338": null,
+  "fad49162ae49c6c1": null,
+  "63a17a8b4d2dbf6b": null,
+  "b45e77d4757b4248": null,
+  "bf4c0dcb9087f8aa": null,
+  "2dd73e0863afb240": null,
+  "b04b57ff366206dd": null,
+  "3cacc19069048c29": null,
+  "612f27c34dba904a": null,
+  "06bb0ff75712c536": null,
+  "16823af0f8f00cc7": null,
+  "f61e8165b3f960ec": null,
+  "8879a1d573ec4e46": null,
+  "ce04bdfedfc134b6": null,
+  "0345bb35ec7d3266": null,
+  "7ad30f06ca356e1c": null,
+  "6862cce3186ac800": null,
+  "5e851c255607a5b7": null,
+  "97acc7e34bd7e641": null,
+  "8357c9b35af5d2f2": null,
+  "9fe85e9347b935af": null,
+  "57722f687939d5c1": null,
+  "2614a0769484f601": null,
+  "f7cbd8ed02144d43": null,
+  "62a7d28b8b52d79a": null,
+  "626439bc1b3ba5aa": null,
+  "edc643530cd85ea0": null,
+  "d334fdda3be19d14": null,
+  "7262fdcba0cf2f51": null,
+  "1cf7a05ede975801": null,
+  "3956782534497821": null,
+  "8f0254f79d143dbc": null,
+  "54bb0e01ba0578e7": null,
+  "7efddcf0c9193599": null,
+  "83cdb40b312487dd": null,
+  "238716c451d157f9": null,
+  "b16afdb3752eaa1c": null,
+  "44655eb703d05b0d": null,
+  "9a75f5ad0635a4d9": null,
+  "78dfb320b848a786": null,
+  "d3b7919865086610": null,
+  "375bbb92ad144feb": null,
+  "8dff670403d3229e": null,
+  "00e0eadbe96dfa98": 15,
+  "52022a6d73783b17": null,
+  "ff61cf445099b744": null,
+  "eba91fe877c41829": null,
+  "7564c9108a7605d6": null,
+  "1e16eba1ef4e34b1": null,
+  "b70a72827418611f": null,
+  "8f0ac7b3ad391379": null,
+  "9d5679d4fd9c538f": null,
+  "8459cbc0d87104cd": null,
+  "0547c45e4f10530f": null,
+  "3d41c440cf9dcca9": null,
+  "56202ffcde5f1f1a": null,
+  "ceb9d11d98aa7c7f": null,
+  "f4402a4c3bfbc2a0": null,
+  "ddfd5749a5b3446b": null,
+  "147fc488c22b280c": null,
+  "c1d63261cc2f0443": null,
+  "42f0c6bc78f9441d": null,
+  "3f6fef575b9dbb31": null,
+  "24a7d52bb27cb019": null,
+  "64f20ec1765493ce": null,
+  "94a1b511d07d1206": null,
+  "0e4e2239aea35d61": null,
+  "cd9e0bc50cf97c53": null,
+  "2d32370e31d2a1f5": null,
+  "ac6d84465c4476c1": null,
+  "15b24a9f5285f8f1": null,
+  "3443899d5074e4d3": null,
+  "83688d721a78ca91": null,
+  "e3fbf012d4d86053": null,
+  "514e481f446ab311": null,
+  "bea8bd25f297a942": null,
+  "9bf1173cb1245a59": null,
+  "a072753a54a03e6d": null,
+  "20d2316232c0f1d2": null,
+  "436456cc0388c791": null,
+  "52ef50315a269fcb": null,
+  "78068e156ccb3459": 4,
+  "b9b5e2c1eca80951": null,
+  "9aee9d067904c919": null,
+  "fc96b1a89cf7bbe8": null,
+  "9090f8767e0f820c": null,
+  "e4a9687318234bb0": null,
+  "fa9bae95f0802596": null,
+  "1d8a90a7b5d3ac00": null,
+  "3c83b1adef44b919": null,
+  "0fe945d20587ea7c": null,
+  "40002d3fe5206bed": null,
+  "43308d1a9f9b44aa": null,
+  "36e5adc0142d1e29": null,
+  "3dea3a4873525627": null,
+  "f38d2024f5f5430c": null,
+  "be7bfeed1ac90a11": null,
+  "7ac62102f4361b8c": null,
+  "8f6b5b32d6bc4947": null,
+  "39d6fba17bc158d6": null,
+  "cd8abc15b20ee365": null,
+  "abf0dd95c34ae871": null,
+  "07275ee92b2d4e0e": null,
+  "c16a803734e150b6": null,
+  "faeeddf11776e113": null,
+  "1c838a37290a570b": null,
+  "823b5b1a9cb775ae": null,
+  "f68ae7904889d133": null,
+  "01887f7df41c54f8": null,
+  "3e0226cfd194534f": null,
+  "31a8655c5f7e09dd": null,
+  "dccd7a027c466602": null,
+  "fd289a3bbaecabfe": null,
+  "7bbbbed2bd67251e": null,
+  "ebc4031cc3c4eb3f": null,
+  "c8859d484ec69ccb": null,
+  "2accb74799a6b18d": null,
+  "d7eeea77bbab5de1": null,
+  "81bf2b1b4cc0feb6": null,
+  "d5b05bac870e6797": null,
+  "39ea40c2626d15a1": null,
+  "726f22e1274340ca": null,
+  "3d2c96b9c457cbed": null,
+  "9aa8ddcef4cb147d": null,
+  "caf59e7de0c2c1de": null,
+  "a0849140c71256c1": null,
+  "e7cbc39397cfc14e": null,
+  "41771ac46cd76fd6": null
+ },
+ "questions_rows": [
+  {
+   "question_id": "brand-who-is-jasonzhu",
+   "set": "frozen",
+   "brand": true,
+   "target_url": "https://jasonzhu.ai/en/about",
+   "searches": 7,
+   "read": 5,
+   "ranked": 1,
+   "top10": 1,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  },
+  {
+   "question_id": "brand-site-overview",
+   "set": "frozen",
+   "brand": true,
+   "target_url": "https://jasonzhu.ai/en",
+   "searches": 1,
+   "read": 1,
+   "ranked": 1,
+   "top10": 1,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "brand-ai-consulting",
+   "set": "frozen",
+   "brand": true,
+   "target_url": "https://jasonzhu.ai/en/services",
+   "searches": 1,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "brand-x-handbook",
+   "set": "frozen",
+   "brand": true,
+   "target_url": "https://jasonzhu.ai/en/handbook",
+   "searches": 5,
+   "read": 4,
+   "ranked": 1,
+   "top10": 1,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "data-indie-payments-200k",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/indie-payments-report-2026",
+   "searches": 4,
+   "read": 2,
+   "ranked": 2,
+   "top10": 2,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 4
+   }
+  },
+  {
+   "question_id": "data-choose-payment-platform",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/choose-payment-platform-2026",
+   "searches": 10,
+   "read": 9,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 9,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "data-dodo-waffo-20usd-fee",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/dodo-payments-waffo-ai-saas-fee-comparison",
+   "searches": 12,
+   "read": 9,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 9,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 12
+   }
+  },
+  {
+   "question_id": "data-lemon-squeezy-shutdown",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/chuhai-weekly-06",
+   "searches": 5,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "data-backlink-spam-list",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/backlink-spam-list",
+   "searches": 5,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "data-indie-seller-weekly",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/weekly",
+   "searches": 6,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "data-ai-money-map",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-money-map-2026",
+   "searches": 6,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "global-us-llc-dev-accounts",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/us-llc-developer-accounts",
+   "searches": 16,
+   "read": 13,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 13,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 16
+   }
+  },
+  {
+   "question_id": "global-us-llc-mercury-stripe",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/us-llc-mercury-stripe-168-usd",
+   "searches": 14,
+   "read": 10,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 10,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 14
+   }
+  },
+  {
+   "question_id": "global-uk-company-2h",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/uk-company-registration-2hours",
+   "searches": 5,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "global-uk-wise-business",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/uk-company-wise-business-account",
+   "searches": 5,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "global-uk-annual-review",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/uk-company-annual-review-diy-guide",
+   "searches": 7,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  },
+  {
+   "question_id": "prompts-claude-opus-55",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5",
+   "searches": 6,
+   "read": 5,
+   "ranked": 2,
+   "top10": 1,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "prompts-chatgpt-images-26",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/chatgpt-images-2-6",
+   "searches": 6,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "prompts-gemini-4",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/gemini-4",
+   "searches": 5,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "learn-free-ai-map",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-free-learning-hub",
+   "searches": 14,
+   "read": 9,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 9,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 14
+   }
+  },
+  {
+   "question_id": "learn-openai-startup-credits",
+   "set": "frozen",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-startup-credits-application-guide",
+   "searches": 5,
+   "read": 5,
+   "ranked": 2,
+   "top10": 2,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "real-pay-china-founder",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 12,
+   "read": 11,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 11,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 12
+   }
+  },
+  {
+   "question_id": "real-pay-mor-tax",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/choose-payment-platform-2026",
+   "searches": 5,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "real-pay-compare-six",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/choose-payment-platform-2026",
+   "searches": 13,
+   "read": 10,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 10,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 13
+   }
+  },
+  {
+   "question_id": "real-pay-tax-headaches",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 6,
+   "read": 2,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 2,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "real-pay-creem-vs-dodo",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 7,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  },
+  {
+   "question_id": "real-pay-fastest-approval",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 10,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "real-co-us-llc-nonresident",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/us-llc-mercury-stripe-168-usd",
+   "searches": 9,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "real-co-mercury-docs",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/us-llc-mercury-stripe-168-usd",
+   "searches": 6,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "real-co-ein-no-ssn",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/us-llc-developer-accounts",
+   "searches": 6,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "real-co-wise-director-abroad",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/uk-company-wise-business-account",
+   "searches": 6,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "real-co-uk-from-overseas",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/uk-company-registration-2hours",
+   "searches": 8,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "real-co-us-or-uk-remote",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global",
+   "searches": 10,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "real-prompts-opus-examples",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5",
+   "searches": 1,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "real-prompts-gallery",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts",
+   "searches": 3,
+   "read": 3,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "real-prompts-images-mockups",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/chatgpt-images-2-6",
+   "searches": 6,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "real-prompts-three-models",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts",
+   "searches": 9,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "real-learn-anthropic-free",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-academy-vs-anthropic-learning-paths",
+   "searches": 5,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 5
+   }
+  },
+  {
+   "question_id": "real-learn-nvidia-dli",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/nvidia-dli-free-courses",
+   "searches": 4,
+   "read": 4,
+   "ranked": 1,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 4
+   }
+  },
+  {
+   "question_id": "real-learn-roadmap",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-free-learning-hub",
+   "searches": 12,
+   "read": 11,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 11,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 12
+   }
+  },
+  {
+   "question_id": "real-learn-manager",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-free-learning-hub",
+   "searches": 13,
+   "read": 12,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 12,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 13
+   }
+  },
+  {
+   "question_id": "real-learn-certifications",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-free-learning-hub",
+   "searches": 24,
+   "read": 22,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 22,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 24
+   }
+  },
+  {
+   "question_id": "real-weekly-new-paid",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/weekly",
+   "searches": 9,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "real-weekly-ideas",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/weekly",
+   "searches": 10,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "real-weekly-roundup",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/weekly",
+   "searches": 9,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "real-weekly-solo-paid",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/weekly",
+   "searches": 10,
+   "read": 10,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 10,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "gsc-fable-55-release-date",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/fable-5-5",
+   "searches": 1,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-anthropic-course-alternatives",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-academy-vs-anthropic-learning-paths",
+   "searches": 1,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-nvidia-dli-free-courses",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/nvidia-dli-free-courses",
+   "searches": 1,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-openai-academy-alternatives",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-academy-vs-anthropic-learning-paths",
+   "searches": 1,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-opus-55-pixel-art",
+   "set": "real",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5",
+   "searches": 0,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {}
+  },
+  {
+   "question_id": "gsc-fable-55",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/fable-5-5",
+   "searches": 0,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {}
+  },
+  {
+   "question_id": "gsc-openai-startup-credits",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-startup-credits-application-guide",
+   "searches": 4,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 4
+   }
+  },
+  {
+   "question_id": "gsc-deep-learning-nvidia-course",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/nvidia-dli-free-courses",
+   "searches": 1,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-deep-learning-institute",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/nvidia-dli-free-courses",
+   "searches": 3,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "gsc-best-nvidia-dli-beginners",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/nvidia-dli-free-courses",
+   "searches": 1,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-ai-certifications-big-three",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-academy-vs-anthropic-learning-paths",
+   "searches": 9,
+   "read": 8,
+   "ranked": 1,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "gsc-openai-vs-anthropic-academy",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-academy-vs-anthropic-learning-paths",
+   "searches": 2,
+   "read": 2,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 2,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 2
+   }
+  },
+  {
+   "question_id": "gsc-anthropic-alternatives-platforms",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/openai-academy-vs-anthropic-learning-paths",
+   "searches": 3,
+   "read": 3,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "gsc-yunwu-api",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-proxy-services-recommendation",
+   "searches": 1,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-agent-three-pillars",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/ai-agent-complete-picture",
+   "searches": 0,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {}
+  },
+  {
+   "question_id": "gsc-dragon-ball-fighterz-port",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2106363469519872338",
+   "searches": 3,
+   "read": 3,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "gsc-colorfigures-github",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2112220170727080328",
+   "searches": 1,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-opus-55-pcb-design",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2102948414824812739",
+   "searches": 1,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-minecraft-opus-55",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2102470200415166699",
+   "searches": 1,
+   "read": 1,
+   "ranked": 1,
+   "top10": 1,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-roblox-opus-55",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2102487879809126834",
+   "searches": 1,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 1
+   }
+  },
+  {
+   "question_id": "gsc-fallout-new-york-browser",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2104644598626934858",
+   "searches": 2,
+   "read": 2,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 2,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 2
+   }
+  },
+  {
+   "question_id": "gsc-video-to-live-photo-zh",
+   "set": "gsc",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/zh/blog/video-to-live-photo",
+   "searches": 0,
+   "read": 0,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 0,
+   "shared_gaps": 0,
+   "by_engine": {}
+  },
+  {
+   "question_id": "grid-pay-ai-cn-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 12,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 12
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-cn-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 11,
+   "read": 10,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 10,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 11
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-cn-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 11,
+   "read": 9,
+   "ranked": 1,
+   "top10": 1,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 11
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-cn-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 10,
+   "read": 9,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 9,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-hk-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 9,
+   "read": 9,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 9,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-hk-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 3,
+   "read": 3,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-hk-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 7,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-hk-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 8,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-us-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 16,
+   "read": 15,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 15,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 16
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-us-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 3,
+   "read": 2,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 2,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-us-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/blog/indie-hacker-us-company-complete-guide",
+   "searches": 8,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-ai-us-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 8,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-course-cn-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 13,
+   "read": 11,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 11,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 13
+   }
+  },
+  {
+   "question_id": "grid-pay-course-cn-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 14,
+   "read": 13,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 13,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 14
+   }
+  },
+  {
+   "question_id": "grid-pay-course-cn-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 9,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "grid-pay-course-cn-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 8,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-course-hk-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 8,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-course-hk-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 6,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "grid-pay-course-hk-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 7,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  },
+  {
+   "question_id": "grid-pay-course-hk-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 9,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "grid-pay-course-us-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 10,
+   "read": 9,
+   "ranked": 1,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 10
+   }
+  },
+  {
+   "question_id": "grid-pay-course-us-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 6,
+   "read": 3,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "grid-pay-course-us-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 7,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  },
+  {
+   "question_id": "grid-pay-course-us-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 8,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-cn-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 9,
+   "read": 8,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 8,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-cn-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 8,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-cn-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 9,
+   "read": 8,
+   "ranked": 1,
+   "top10": 1,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-cn-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 9,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 9
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-hk-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 6,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-hk-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 3,
+   "read": 1,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 1,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-hk-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 6,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 6
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-hk-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 8,
+   "read": 5,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 5,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 8
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-us-open",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 13,
+   "read": 7,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 7,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 13
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-us-net",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payments",
+   "searches": 3,
+   "read": 3,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 3,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 3
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-us-review",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/open-account",
+   "searches": 4,
+   "read": 4,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 4,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 4
+   }
+  },
+  {
+   "question_id": "grid-pay-goods-us-frozen",
+   "set": "grid",
+   "brand": false,
+   "target_url": "https://jasonzhu.ai/en/go-global/payment-risk",
+   "searches": 7,
+   "read": 6,
+   "ranked": 0,
+   "top10": 0,
+   "gaps": 6,
+   "shared_gaps": 0,
+   "by_engine": {
+    "chatgpt": 7
+   }
+  }
+ ],
+ "recall": {
+  "questions": 91,
+  "mean_recall": 0.0387,
+  "mean_recall_ci": [
+   0.0107,
+   0.0743
+  ],
+  "covered": 9,
+  "coverage": 0.0989,
+  "coverage_ci": [
+   0.044,
+   0.1648
+  ],
+  "engine": "chatgpt",
+  "cited_covered": 0.2222,
+  "n_covered": 9,
+  "cited_uncovered": 0.0407,
+  "n_uncovered": 82,
+  "p": 0.0362
+ },
+ "errors": 0,
+ "left_out": 0
+}
