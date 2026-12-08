@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-07T12:48:01.531Z",
- "statsCheckedAt": "2026-12-07T12:48:01.531Z",
+ "updatedAt": "2026-12-08T01:17:15.261Z",
+ "statsCheckedAt": "2026-12-08T01:17:15.261Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -14687,6 +14687,56 @@
    }
   },
   {
+   "id": "2129582921811918914",
+   "url": "https://x.com/RezAIT00/status/2129582921811918914",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-06T14:25:08.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "单次提示生成的复杂3D世界演示",
+    "en": "One-shot interactive 3D world demo"
+   },
+   "summary": {
+    "zh": "作者先用 Opus 花一两个小时打磨提示词，再交由路由版 Sonnet 5.5 一次性生成的 3D 场景演示作品。",
+    "en": "A 3D scene demo generated in one shot by routed Sonnet 5.5 using a prompt refined over 1–2 hours with Opus."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 207078,
+    "likes": 3300,
+    "replies": 145,
+    "reposts": 195,
+    "bookmarks": 1463,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129582819940655104/img/zKkzjQ7GFVJkUDLU.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129582819940655104/vid/avc1/1280x720/nlfOFhSyX1W_sBmk.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 100
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102681647720395115",
    "url": "https://x.com/vvarrdi/status/2102681647720395115",
    "author": {
@@ -21840,6 +21890,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 883
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129648692613234759",
+   "url": "https://x.com/RezAIT00/status/2129648692613234759",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-06T18:46:29.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "八音盒滚筒上的奏乐城市",
+    "en": "Music box cylinder city playing waltz"
+   },
+   "summary": {
+    "zh": "围绕八音盒滚筒构建的动态城市作品，每座塔拨动钢齿演奏纯代码合成的华尔兹；由作者用 Opus 打磨提示词后，交由路由版 Sonnet 5.5 一次性生成。",
+    "en": "A living city on a music box cylinder where towers pluck teeth to play a synthesized waltz in pure code, generated in one shot by routed Sonnet 5.5 from a prompt crafted with Opus."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus"
+   ],
+   "resources": [
+    "https://github.com/RezAIT00/agent-demos/tree/main/prompts/music-box-city"
+   ],
+   "stats": {
+    "views": 143708,
+    "likes": 1908,
+    "replies": 105,
+    "reposts": 118,
+    "bookmarks": 849,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129648531698749440/img/GGzcsHnnfC5H7VzZ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129648531698749440/vid/avc1/1280x720/fp_ldx7fQpoiNj3o.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 45
    },
    "evidence": {
     "via": "daily",
@@ -30144,6 +30246,63 @@
    }
   },
   {
+   "id": "2129417870765629444",
+   "url": "https://x.com/kokushing/status/2129417870765629444",
+   "author": {
+    "handle": "kokushing",
+    "name": "黒神(kokushin)"
+   },
+   "postedAt": "2026-12-06T03:29:17.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "手游风格角色选择界面与HUD",
+    "en": "Game-style character select HUD"
+   },
+   "summary": {
+    "zh": "在作者此前使用 Tripo、Charakuru、Blender 与 Claude Code 制作的 3D 角色模型基础上，用 Claude Opus 5.5 实现 HUD 打造的手游风角色选择界面。",
+    "en": "A mobile-game-style character selection screen built by adding a HUD with Claude Opus 5.5 onto a 3D character model previously made with Tripo, Charakuru, Blender, and Claude Code."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Tripo",
+    "Charakuru",
+    "Claude Code",
+    "Codex CLI",
+    "GPT-Images 2.5",
+    "Blender",
+    "Three.js",
+    "three-vrm"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 104636,
+    "likes": 2376,
+    "replies": 22,
+    "reposts": 201,
+    "bookmarks": 1668,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129417545648361472/img/cXqKq0tGjLD-CLIL.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129417545648361472/vid/avc1/1280x720/PaSkFlYqG_nXl_qE.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 26
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103489466841362886",
    "url": "https://x.com/HindolSengupta/status/2103489466841362886",
    "author": {
@@ -30229,6 +30388,57 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129550074829001054",
+   "url": "https://x.com/rewind02/status/2129550074829001054",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-06T12:14:37.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Blender与Unity协作生成的3D场景",
+    "en": "3D scene built with Blender and Unity"
+   },
+   "summary": {
+    "zh": "作者展示的使用 Claude Opus 5.5 搭配 Blender 与 Unity 制作的作品，帖中未提供更多流程细节或提示词。",
+    "en": "A project created using Claude Opus 5.5 alongside Blender and Unity, with no further workflow details or prompt provided."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Unity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 104203,
+    "likes": 1258,
+    "replies": 32,
+    "reposts": 66,
+    "bookmarks": 1260,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129550041756971008/img/dP4p-qxHCcrNyuXn.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129550041756971008/vid/avc1/1280x720/RHRoALhowN4DdGlR.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 9
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -31448,6 +31658,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129510962940072293",
+   "url": "https://x.com/treyscalez/status/2129510962940072293",
+   "author": {
+    "handle": "treyscalez",
+    "name": "trey"
+   },
+   "postedAt": "2026-12-06T09:39:12.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "Vox风格动效动画",
+    "en": "Vox-style motion graphics animation"
+   },
+   "summary": {
+    "zh": "作者仅使用 Claude Opus 5.5 搭配自定义 Skill 制作的 Vox 风格动态图形与配音视频。",
+    "en": "A Vox-style motion graphics animation with voice-over made using Claude Opus 5.5 and a custom skill."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 100951,
+    "likes": 1251,
+    "replies": 19,
+    "reposts": 75,
+    "bookmarks": 2004,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129510742386782210/img/snASHqzKgzzYCmKR.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129510742386782210/vid/avc1/1280x720/umYFaj5X73yvwXGc.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -50161,6 +50419,61 @@
    }
   },
   {
+   "id": "2129670109677437295",
+   "url": "https://x.com/AIMevzulari/status/2129670109677437295",
+   "author": {
+    "handle": "AIMevzulari",
+    "name": "Eray’la Yapay Zeka"
+   },
+   "postedAt": "2026-12-06T20:11:36.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "tr",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "代码重制的电视剧经典场景",
+    "en": "Code-recreated TV drama scene"
+   },
+   "summary": {
+    "zh": "作者用一句简短指令让 Claude Opus 5.5 检索《狼之谷》Cerrahpaşa 片段并下载音频，借助 Canvas 2D Skill 从零通过代码重制的场景动画。",
+    "en": "A code-based recreation of the Cerrahpaşa scene from Kurtlar Vadisi made with Claude Opus 5.5 using a Canvas 2D skill after the model researched the scene and downloaded its audio."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/AIMevzulari/status/2129670109677437295",
+    "text": "Git, Kurtlar Vadisi'ndeki Cerrahpaşa sahnesini araştır, bul ve Kodla yeniden çek."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Canvas 2D"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 59508,
+    "likes": 223,
+    "replies": 12,
+    "reposts": 10,
+    "bookmarks": 199,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129669170732118016/img/xMPKOuwL06POSlIn.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129669170732118016/vid/avc1/960x704/WqscA5eJYlXbzv3M.mp4",
+    "width": 960,
+    "height": 704,
+    "durationSec": 94
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125548561890771349",
    "url": "https://x.com/noclipepe/status/2125548561890771349",
    "author": {
@@ -57937,6 +58250,63 @@
    }
   },
   {
+   "id": "2129606578433409247",
+   "url": "https://x.com/TsenJonathan/status/2129606578433409247",
+   "author": {
+    "handle": "TsenJonathan",
+    "name": "Jonathan Tsen"
+   },
+   "postedAt": "2026-12-06T15:59:09.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "pt",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "模型绘制行走马匹效果对比",
+    "en": "Walking horse drawing comparison"
+   },
+   "summary": {
+    "zh": "使用本地部署的 Qwen 4、Qwen 3.6 模型与 Claude Opus 5.5 对比生成三个纯代码绘制的 HTML 动画（行走的马、骑车鹈鹕和游泳水豚）。",
+    "en": "Three HTML code-drawn animations (a walking horse, a cycling pelican, and a swimming capybara) comparing local Qwen models against Claude Opus 5.5."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/TsenJonathan/status/2129606584930082902",
+    "text": "um cavalo andando, um pelicano de bicicleta e uma capivara nadando com uma laranja na cabeça"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Qwen 4",
+    "Qwen 4 Uncensored",
+    "Qwen 3.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 49875,
+    "likes": 171,
+    "replies": 16,
+    "reposts": 4,
+    "bookmarks": 59,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129605343390912512/img/_7FVqpXeG6eCGjkO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129605343390912512/vid/avc1/1128x720/lscUVGJy8wVAbOUV.mp4?tag=14",
+    "width": 1128,
+    "height": 720,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103545533474206118",
    "url": "https://x.com/Thom_Wolf/status/2103545533474206118",
    "author": {
@@ -58138,6 +58508,56 @@
     "width": 720,
     "height": 720,
     "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129520646510248044",
+   "url": "https://x.com/yugiriworks/status/2129520646510248044",
+   "author": {
+    "handle": "yugiriworks",
+    "name": "UKIUKI｜個人ゲーム開発"
+   },
+   "postedAt": "2026-12-06T10:17:41.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "日本街景3D资产生成",
+    "en": "Japanese townscape 3D assets"
+   },
+   "summary": {
+    "zh": "创作者使用 Astra 6.2 与 Claude Opus 5.5 组合生成的日本街景 3D 资产并进行了场景摆放。",
+    "en": "Japanese streetscape 3D assets generated using a combination of Astra 6.2 and Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 49711,
+    "likes": 667,
+    "replies": 15,
+    "reposts": 53,
+    "bookmarks": 396,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129519875496525825/img/92ls1U49LA8OVUzx.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129519875496525825/vid/avc1/1200x720/SZgUQMFcB1Ru6j2f.mp4?tag=14",
+    "width": 1200,
+    "height": 720,
+    "durationSec": 191
    },
    "evidence": {
     "via": "daily",
@@ -67634,6 +68054,64 @@
     "width": 720,
     "height": 770,
     "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129585502839812117",
+   "url": "https://x.com/0xKense1/status/2129585502839812117",
+   "author": {
+    "handle": "0xKense1",
+    "name": "Kensei"
+   },
+   "postedAt": "2026-12-06T14:35:24.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "骨骼绑定三维罗马军团战士",
+    "en": "Rigged 3D legionary warrior model"
+   },
+   "summary": {
+    "zh": "作者将 Tripo H3.5 模型、概念图和 Mixamo 动作导入 Blender，通过 Claude Code 让 Claude Opus 5.5 编写 Python 脚本完成角色拆分、绑骨、持矛及装配视频制作。",
+    "en": "A rigged 3D Roman legionary with a spear and an assembly video, built by feeding Tripo H3.5 meshes and a Mixamo idle into Claude Opus 5.5 via Claude Code and Blender Python scripts."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/0xKense1/status/2129585647304200256",
+    "text": "You (Claude Opus 5.5) finish a raw Tripo character in Blender with Python code you write yourself, then build a short assembly video of it. Keep it quick and light.\n\nInput: the Tripo .glb of the character (mine: multiview from the front, side and back of my sheet), the Tripo spearhead and butt .glb, the concept sheets, a Mixamo standing idle .fbx.\n\n1. Model: align it (-Y forward, feet at z=0, 1.80 m tall), weld, light cleanup, decimate for the rig. Fix the hands only if fingers are fused or broken in the idle or the grip. No full retopo, no under-layers, unless a step below fails without them.\n2. Rig: Unreal Manny bone names + fingers, auto weights + a quick fix where the armour tears. No corrective shapes, no muscle helpers.\n3. Idle: a calm standing idle (the Mixamo idle + a light weight shift), seamless loop. Springs on the crest plume and the front/back leather strips if cheap, else skip.\n4. Spear, 2.10 m: scale the Tripo head and butt uniformly to fit a straight, round 2.8 cm shaft (one cylinder, 2 cm into each socket). Delete loose inner shells in the head, close open edges. If the butt spike came out flat, rebuild it by code (4-facet pyramid, small flared base). By code: wood grain, dark leather wraps with 2 red X cords each, a red leather strap in an overlapping spiral, thin red cord rings at the wrap ends. Real geometry, then bake colour / normal / ORM for the shaft. Spear origin = grip point, 47.5% from the butt.\n5. Grip: a socket on the RIGHT hand bone. The shaft goes through the closed fist, fingers wrapped round it, thumb over the index finger. Orient the spear by rotating it in the socket, never by twisting the wrist. Spear upright, butt on the ground near the right foot; tip it forward up to 8 deg if the plume or shoulder touches. Left hand relaxed.\n6. Video: cut a video-only copy of him into ~20 parts (armour plates, tunic, limbs, hands, head, helmet, crest) by material, height and side; the rig stays untouched. Assemble him from an empty scene, stage by stage: TRIPO H3.5, PARTS, ARMOUR, TEXTURE, RIG, WEIGHTS, SPEAR, GRIP. Square 2160x2160: left half = code panel with real lines from your scripts and counters with real numbers from your files, right half = the 3D view. Dark studio grid set, figure bright. 1080 preview first.\n\nChecks (by numbers, not by eye):\n- no finger bent backwards, no finger inside another, no finger inside the shaft\n- grip centre within 1 cm of the palm centre, 0 shaft vertices inside the hand, no gap over 2 mm between fingers and shaft\n- wrist inside normal limits, feet do not slide, butt slides <= 1 mm over the loop\n- nothing pokes through the face or helmet; the spear never goes through the body, the plume or the leather strips\n- write every number and the model id into STAGES.md"
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Blender",
+    "Tripo H3.5",
+    "Mixamo"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 40396,
+    "likes": 588,
+    "replies": 16,
+    "reposts": 54,
+    "bookmarks": 1041,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129585194302660608/img/4eZlee70KD64JDh-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129585194302660608/vid/avc1/720x720/yDKg9bFMRjDAC3Nr.mp4",
+    "width": 720,
+    "height": 720,
+    "durationSec": 22
    },
    "evidence": {
     "via": "daily",
@@ -79694,6 +80172,63 @@
     "width": 1450,
     "height": 720,
     "durationSec": 163
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129510365717565648",
+   "url": "https://x.com/Stefan_3D_AI/status/2129510365717565648",
+   "author": {
+    "handle": "Stefan_3D_AI",
+    "name": "Stefan 3D AI"
+   },
+   "postedAt": "2026-12-06T09:36:50.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "可驾驶浴缸越野车游戏原型",
+    "en": "Drivable bathtub buggy game prototype"
+   },
+   "summary": {
+    "zh": "在 Unity 6 URP 中制作的可驾驶浴缸越野车，通过 Hermes Agent 调用 Fable 5.2 和 Opus 5.5 以纯文本提示词完成大部分开发，并结合 GPT Image 2.5、Meshy T3 与 Blender 5.2 生成及调整资产。",
+    "en": "A drivable low-poly bathtub buggy in Unity 6 URP built with text prompts via Hermes Agent on Fable 5.2 and Opus 5.5, using GPT Image 2.5, Meshy T3, and Blender 5.2."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Hermes Agent",
+    "Claude Fable 5.2",
+    "Meshy T3",
+    "GPT Image 2.5",
+    "Blender",
+    "Unity 6",
+    "Nano Banana Pro",
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 30965,
+    "likes": 750,
+    "replies": 47,
+    "reposts": 40,
+    "bookmarks": 451,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129509662349479936/img/3hPMFAjLaAXP8V7U.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129509662349479936/vid/avc1/1280x720/XW_ar4sQcTwGnLZF.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 84
    },
    "evidence": {
     "via": "daily",
@@ -101984,6 +102519,61 @@
    }
   },
   {
+   "id": "2129601515723665806",
+   "url": "https://x.com/rewind02/status/2129601515723665806",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-06T15:39:02.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "虚幻引擎暗黑奇幻动作RPG游戏",
+    "en": "Dark fantasy action RPG in Unreal Engine"
+   },
+   "summary": {
+    "zh": "在虚幻引擎 5.8 中制作的暗黑奇幻动作 RPG，由 Opus 5.5 统筹并编写代码、GPT-6.2 Astra 互相审查，结合 Tripo、Blender、Unreal MCP 与真人动捕完成资产与系统开发。",
+    "en": "A dark fantasy action RPG vertical slice in Unreal Engine 5.8 built using Opus 5.5 as orchestrator and code writer with GPT-6.2 Astra reviewing, alongside Tripo, Blender, Unreal MCP, and mocap."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Unreal Engine 5.8",
+    "GPT-6.2 Astra",
+    "Astra Image Gen",
+    "Tripo",
+    "Blender",
+    "MetaHuman"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20764,
+    "likes": 265,
+    "replies": 31,
+    "reposts": 18,
+    "bookmarks": 301,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129601380230787072/img/irRxVyAgVnxYu5xc.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129601380230787072/vid/avc1/1280x720/A7S02WmeH5VSMotA.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 140
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112542223862780143",
    "url": "https://x.com/higgsfield_ai/status/2112542223862780143",
    "author": {
@@ -102539,6 +103129,61 @@
     "width": 1280,
     "height": 720,
     "durationSec": 53
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129623487350521893",
+   "url": "https://x.com/canghe/status/2129623487350521893",
+   "author": {
+    "handle": "canghe",
+    "name": "苍何"
+   },
+   "postedAt": "2026-12-06T17:06:20.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "zh",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "多智能体协作视频制作",
+    "en": "Multi-agent video production workflow"
+   },
+   "summary": {
+    "zh": "使用 Orca 多机器人团队协作制作的视频，由 Claude Opus 5.5 担任总指挥，统筹 Codex、Antigravity、GPT-6.2 Astra、Gemini 4 Neno 和 DeepSeek 完成全流程。",
+    "en": "A short video produced by an Orca multi-bot team orchestrated by Claude Opus 5.5, assigning topic research, scripting, cover art, video generation, and publishing to separate models."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Orca",
+    "Codex",
+    "Antigravity",
+    "Gemini 4 Neno",
+    "GPT-6.2 Astra",
+    "DeepSeek"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20541,
+    "likes": 167,
+    "replies": 25,
+    "reposts": 16,
+    "bookmarks": 186,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129622391672410112/img/WG9n7rliKO4Mwt0R.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129622391672410112/vid/avc1/720x1280/uaBn-xJzc90Re0dc.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 191
    },
    "evidence": {
     "via": "daily",
@@ -113024,6 +113669,54 @@
    }
   },
   {
+   "id": "2129410043653296611",
+   "url": "https://x.com/kagakusuru_sora/status/2129410043653296611",
+   "author": {
+    "handle": "kagakusuru_sora",
+    "name": "小林 悠介｜科学する空・NEXUS物理"
+   },
+   "postedAt": "2026-12-06T02:58:11.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "挡风玻璃雨滴运动分析",
+    "en": "Windshield raindrop motion analysis"
+   },
+   "summary": {
+    "zh": "创作者用手机拍摄了一分钟挡风玻璃上雨滴运动的视频，并将其提供给 Claude Opus 5.5，制作出雨滴运动与稳态分布的相关作品。",
+    "en": "A study of raindrop motion on a windshield, created on a smartphone by feeding a one-minute video of raindrops into Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 17239,
+    "likes": 239,
+    "replies": 1,
+    "reposts": 33,
+    "bookmarks": 73,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129409998665166848/img/KbKP1u0jHu3j_Hgu.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129409998665166848/vid/avc1/1280x720/Z8K0TGZAwz03drGf.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 61
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103767411870535868",
    "url": "https://x.com/noclipepe/status/2103767411870535868",
    "author": {
@@ -123362,6 +124055,63 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129454770297688133",
+   "url": "https://x.com/teddyaisi/status/2129454770297688133",
+   "author": {
+    "handle": "teddyaisi",
+    "name": "Teddy"
+   },
+   "postedAt": "2026-12-06T05:55:55.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "雨夜拉面巷3D高斯泼溅对比",
+    "en": "Rainy ramen alley 3D splatting comparison"
+   },
+   "summary": {
+    "zh": "创作者用四个 AI 模型对比生成雨夜拉面巷立体微缩场景，全程不使用三维网格、扫描文件或贴图，仅靠程序化 3D 高斯泼溅与抖动像素画实现。",
+    "en": "A four-model comparison creating a rainy ramen alley diorama from scratch using procedural 3D Gaussian Splatting and 400x400 Bayer-dithered pixel art without meshes or textures."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/teddyaisi/status/2129454770297688133",
+    "text": "Build a rainy ramen alley diorama using real-time 3D Gaussian Splatting from scratch + 400x400 Bayer-dithered pixel art.\n\nNo 3D meshes, no .ply scans, no textures."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Neon",
+    "Gemini 4 Carbon",
+    "GPT-6.2-Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14158,
+    "likes": 327,
+    "replies": 24,
+    "reposts": 24,
+    "bookmarks": 268,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129454542320521216/img/PLFfunVdRleOoNJn.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129454542320521216/vid/avc1/720x720/aoKlxcIi05QFO8s9.mp4",
+    "width": 720,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -139359,6 +140109,63 @@
    }
   },
   {
+   "id": "2129576048408903885",
+   "url": "https://x.com/plusxbt/status/2129576048408903885",
+   "author": {
+    "handle": "plusxbt",
+    "name": "plus"
+   },
+   "postedAt": "2026-12-06T13:57:50.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "程序化3D球雨动态制作流程",
+    "en": "Procedural 3D ball rain motion workflow"
+   },
+   "summary": {
+    "zh": "基于 Claude Opus 5.5 与 Remotion、Three.js、Ammo.js、SuperCollider、FFmpeg 等 18 个开源工具搭建的动态影像制作管线，实现了物理落球效果与合成音效。",
+    "en": "A motion video pipeline with physics-based falling balls and synthesized audio, built using Claude Opus 5.5 alongside 18 open-source libraries such as Three.js, Remotion, Ammo.js, and FFmpeg."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Remotion",
+    "Anime.js",
+    "Tween.js",
+    "maath",
+    "SVGO",
+    "Three.js",
+    "WebGLStudio",
+    "Assimp"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10817,
+    "likes": 177,
+    "replies": 16,
+    "reposts": 15,
+    "bookmarks": 222,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129575778153095168/img/Hlw2suPSu4pkIWCh.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129575778153095168/vid/avc1/720x900/hAastQzB2Xw9w5tR.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112519702987854162",
    "url": "https://x.com/onofumi_AI/status/2112519702987854162",
    "author": {
@@ -145946,6 +146753,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 21
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129594049451508207",
+   "url": "https://x.com/QORPOworld/status/2129594049451508207",
+   "author": {
+    "handle": "QORPOworld",
+    "name": "QORPO WORLD"
+   },
+   "postedAt": "2026-12-06T15:09:21.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "游戏角色三维动画与移动机制",
+    "en": "3D game creature animations and movement mechanics"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 与 Fable 为游戏《AneeMate》制作的角色 Beevy，涵盖 3D 模型、动画、程序化系统、贴花以及行走、跳跃和游泳等移动机制。",
+    "en": "A character named Beevy built for the AneeMate game using Opus 5.5 and Fable, covering its 3D model, animations, procedural systems, decals, and walking, jumping, and swimming mechanics."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9311,
+    "likes": 176,
+    "replies": 3,
+    "reposts": 17,
+    "bookmarks": 122,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129593988994785280/img/rjUOXWqRsSg3vuGF.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129593988994785280/vid/avc1/1280x720/VsoUscI4iqRIhOC6.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 41
    },
    "evidence": {
     "via": "daily",
@@ -156546,6 +157401,56 @@
    }
   },
   {
+   "id": "2129526974443843638",
+   "url": "https://x.com/dmitri_builds/status/2129526974443843638",
+   "author": {
+    "handle": "dmitri_builds",
+    "name": "Dmitri"
+   },
+   "postedAt": "2026-12-06T10:42:50.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "像素风三维魔法书动画与编辑器",
+    "en": "Interactive 3D pixel art magic tome"
+   },
+   "summary": {
+    "zh": "基于他人像素魔法书实验，使用 Opus 5.5 Medium 与 Blender 制作的扩展版本动画，修复了封面弯折与翻页内容消失问题，并新增施法效果、音效及内容与配色编辑器。",
+    "en": "An expanded pixel-art magic tome animation made with Opus 5.5 Medium and Blender, building on another creator's work by fixing cover bending and page turns and adding spells, sound, and an editor."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7170,
+    "likes": 181,
+    "replies": 2,
+    "reposts": 14,
+    "bookmarks": 129,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129526925508984833/img/B-IZEoKn_A0WdShm.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129526925508984833/vid/avc1/768x528/7AUOKpIJgAI0yePE.mp4",
+    "width": 768,
+    "height": 528,
+    "durationSec": 13
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112220170727080328",
    "url": "https://x.com/numaausaumon/status/2112220170727080328",
    "author": {
@@ -157824,6 +158729,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129516699527340273",
+   "url": "https://x.com/alexroyhe/status/2129516699527340273",
+   "author": {
+    "handle": "alexroyhe",
+    "name": "Alex roy"
+   },
+   "postedAt": "2026-12-06T10:02:00.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "单提示词视觉效果展示",
+    "en": "Single-prompt visual demo"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 仅凭一条提示词生成的场景作品，创作者在回复中贴出了 sceneai.art 链接以指向提示词。",
+    "en": "A scene generated from a single prompt with Claude Opus 5.5, with the creator linking to sceneai.art in the reply for the prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6855,
+    "likes": 102,
+    "replies": 2,
+    "reposts": 3,
+    "bookmarks": 100,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129439964110954496/img/CtYEJo4GYoMjo6Ws.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129439964110954496/vid/avc1/964x720/7aEqEkSwdllrBraB.mp4",
+    "width": 964,
+    "height": 720,
+    "durationSec": 6
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -160653,6 +161606,58 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129646180049338529",
+   "url": "https://x.com/BaronPotato/status/2129646180049338529",
+   "author": {
+    "handle": "BaronPotato",
+    "name": "イモ男爵"
+   },
+   "postedAt": "2026-12-06T18:36:30.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "物理建模传统和乐器演奏",
+    "en": "Physics-modeled traditional Japanese instruments"
+   },
+   "summary": {
+    "zh": "一款基于物理引擎、通过 MIDI 精细控制的日本传统乐器合成器。作者表示该作品由 Claude Opus 5.5 配合 Astra、Neon 及本地运行的 Qwen4 共同完成。",
+    "en": "A physics-modeling traditional Japanese instrument synthesizer controlled via MIDI. The creator says it was developed using Claude Opus 5.5 along with Astra, Neon, and local Qwen4."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra",
+    "Neon",
+    "Qwen4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5922,
+    "likes": 157,
+    "replies": 4,
+    "reposts": 16,
+    "bookmarks": 79,
+    "checkedAt": "2026-12-08T01:17:15.261Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129643575352975360/img/5whhgn_yppvmTWRF.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129643575352975360/vid/avc1/1280x720/RzpCjOnYUj0MGWLC.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 95
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
