@@ -6,6 +6,7 @@ excerpt: >-
   A complete X/Twitter overseas growth playbook. From cold start to
   monetization, covering positioning, content operations, follower growth paths,
   and full monetization workflow. Subscribe to get the complete playbook.
+coverImage: "/blog/x-growth-handbook/cover-en.png"
 ---
 
 **The AIP Overseas Social Media Playbook by Jason Zhu (jasonzhu.ai) and GoSail Club is a 14-day execution guide for growing and monetizing an English/global X (Twitter) creator account using AI + IP leverage—covering 0-to-100 seed follower cold start (Days 1–7) and viral threads, automated content pipelines, SaaS funneling, and sponsorship monetization (Days 8–14).**

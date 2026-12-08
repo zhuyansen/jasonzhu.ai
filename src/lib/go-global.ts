@@ -1128,6 +1128,54 @@ export const LEARN_SEO = {
         },
       },
     ] as { title: { zh: string; en: string }; url: string; updated: string; why: { zh: string; en: string } }[],
+    // 2026-11-30 增补（与 X @GoSailGlobal 实测科普系列同步；冻结期间仅在非冻结的 /zh/go-global 渲染，2027-01-02 解冻后并入全语言）
+    reads2026: [
+      {
+        title: { zh: "Google 对第三方 SEO 工具与建议的官方指南", en: "Google Search's Guidance on Third-Party SEO Tools & Advice" },
+        url: "https://developers.google.com/search/docs/fundamentals/third-party-seo?hl=zh-cn",
+        updated: "2026-06-05",
+        why: {
+          zh: "官方原话：没有任何第三方 SEO / GEO 工具能拿到 Google 内部排名数据，也不存在 Google 认证的工具；看自己网站表现唯一可信源是 Search Console（下次有人卖「独家 AI 排名数据」直接甩这页）",
+          en: "Google states explicitly that no third-party SEO/GEO tool accesses internal ranking data and no tool is Google-certified; Search Console is the only authoritative source",
+        },
+      },
+      {
+        title: { zh: "大型网站抓取预算管理指南", en: "Crawl Budget Management for Large Sites" },
+        url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget?hl=zh-cn",
+        updated: "2026-07-22",
+        why: {
+          zh: "页面过万、高频更新，或 Search Console 里一堆「已发现，尚未编入索引」就要管抓取预算：提速且不报 5xx/429，清掉参数页和薄页，且 JS 渲染要排队、多数 AI 爬虫根本不跑 JS",
+          en: "Essential once a site exceeds 10k+ URLs or hits 'Discovered - currently not indexed': keep responses fast with no 5xx/429, prune parameterized/thin URLs, and avoid JS-only rendering",
+        },
+      },
+      {
+        title: { zh: "搜索生成式 AI 功能中的归因与事实性", en: "Attribution and Factuality in Search Generative AI Features" },
+        url: "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality?hl=zh-cn",
+        updated: "2026-11-24",
+        why: {
+          zh: "Google 官方拆解 AI Overviews / AI Mode 挑引用来源的机制：先看搜索排名、再做 Query Fan-Out 捞页面，最后给每句回答寻找能「佐证」事实的链接",
+          en: "Google's official breakdown of how AI Overviews and AI Mode select links: ranking baseline, query fan-out retrieval, and post-generation corroboration links",
+        },
+      },
+      {
+        title: { zh: "控制内容在 Google 生成式 AI 中的使用方式（三开关指南）", en: "Control How Your Content Is Used for Generative AI at Google" },
+        url: "https://developers.google.com/search/docs/fundamentals/gen-ai-controls?hl=zh-cn",
+        updated: "2026-11-24",
+        why: {
+          zh: "把容易误伤流量的三个开关拆清：Search Console AI 控制管 AIO/AI Mode 展示与链接；robots.txt 的 Google-Extended 管 Gemini 训练；GoogleOther 管非搜索抓取，互不绑架",
+          en: "Separates the three controls clearly: Search Console AI control (AIO/AI Mode links), robots.txt Google-Extended (Gemini training), and GoogleOther (non-search fetches)",
+        },
+      },
+      {
+        title: { zh: "web.dev：构建对 AI Agent 友好的网站（无障碍树 + WebMCP）", en: "web.dev: Build Agent-Friendly Websites (Accessibility Tree & WebMCP)" },
+        url: "https://web.dev/articles/ai-agent-site-ux?hl=zh-cn",
+        updated: "2026-04-01",
+        why: {
+          zh: "浏览器里的 AI Agent 靠截图、DOM 和无障碍树读网页（无障碍树最可靠）：按钮用 <button>、输入框配 label、可点元素加 cursor: pointer、别盖透明遮罩，并配合 WebMCP 暴露结构化工具",
+          en: "Google's web.dev guidance for browser agents: semantic <button> and <label>, visible pointer cues, no ghost overlays, accessibility tree clarity, and WebMCP tools",
+        },
+      },
+    ] as { title: { zh: string; en: string }; url: string; updated: string; why: { zh: string; en: string } }[],
   },
   gefei: {
     steps: [
@@ -1326,7 +1374,7 @@ export const SEO_SCHOOLS_MAP: {
       layer: { zh: "第 1 层：建什么页面（红海 vs 蓝海 SEO × 4–7 类一手资产）", en: "Layer 1: What to build (Red vs Blue Ocean SEO & 4–7 asset types)" },
       name: { zh: "产品驱动、新词工具交互与一手资产派（Product-Led & Proprietary Assets）", en: "Product-Led, Interactive Tools & Proprietary Assets" },
       people: [
-        { name: "Eli Schwartz", url: "https://www.productledseo.com/t/playbooks", role: { zh: "《Product-Led SEO》作者、前 SurveyMonkey SEO 负责人（红海 SEO vs 蓝海 SEO）", en: "Author of Product-Led SEO, former SurveyMonkey SEO lead (Red Ocean vs Blue Ocean SEO)" } },
+        { name: "Eli Schwartz", url: "https://www.productledseo.com/t/playbooks", role: { zh: "《Product-Led SEO》作者、前 SurveyMonkey SEO 负责人（红海 vs 蓝海 SEO、用独家数据集替代按字写稿；2026 Agent 时代升级为 Product-Led GEO）", en: "Author of Product-Led SEO, former SurveyMonkey SEO lead (Red vs Blue Ocean SEO, proprietary datasets over per-word content; evolves into Product-Led GEO in 2026)" } },
         { name: "Tim Soulo", handle: "@timsoulo", url: "https://ahrefs.com/discoverable", role: { zh: "Ahrefs CMO、《DISCOVERABLE》作者（Get Found / Get Noticed / Get Talked About）", en: "CMO at Ahrefs, author of DISCOVERABLE (Get Found / Get Noticed / Get Talked About)" } },
         { name: "Cyrus Shepard", handle: "@CyrusShepard", url: "https://zyppy.com/", role: { zh: "Zyppy 创始人（92.9% 赢家独有资产研究 & 28 天 AI Search 断流实验）", en: "Founder of Zyppy (92.9% proprietary asset study & 28-day AI Search opt-out test)" } },
         { name: "Georg Richard Aare", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y", role: { zh: "RankUp 创始人（称统计了 410,572 条 Claim：首段写一手经验进 Top-3 的概率高 5.5 倍，未核实）", en: "Founder of RankUp (says a 410,572-claim study found first-hand experience in the intro gives a 5.5x Top-3 lift; unverified)" } },
@@ -1396,9 +1444,9 @@ export const SEO_SCHOOLS_MAP: {
       layer: { zh: "第 3 层：单页怎么被 AI 抽中（H2 检索候选 × 前 10% 切片 × 多模态路由）", en: "Layer 3: How pages win RAG selection (H2 retrieval candidates, Top-10% chunk & modality routing)" },
       name: { zh: "相关性工程、RAG 切片选择率与时效衰减派（Relevance Engineering & SRO）", en: "Relevance Engineering, RAG Chunking & Selection Rate Optimization (SRO)" },
       people: [
-        { name: "Mike King", handle: "@iPullRank", url: "https://ipullrank.com/ai-search-manual", role: { zh: "iPullRank 创始人，《The AI Search Manual》24 章作者（Query Fan-out 与多模态路由）", en: "Founder of iPullRank, author of 24-chapter The AI Search Manual (Query Fan-out & modality routing)" } },
+        { name: "Mike King", handle: "@iPullRank", url: "https://ipullrank.com/ai-search-manual", role: { zh: "iPullRank 创始人、Relevance Engineering（r19g）与开源 Qforia 作者（AI Mode 拆 8–12 个 70–80 词子查询、Raffle Ticket 检索模型、反驳机械硬切块与 ChatGPT 爬虫 499 超时实测）", en: "Founder of iPullRank, creator of Relevance Engineering (r19g) & open-source Qforia (AI Mode 8–12 expanded sub-queries, Raffle Ticket model, chunking-myth refutation & ChatGPT HTTP 499 crawl drops)" } },
         { name: "Marie Haynes", handle: "@marie_haynes", url: "https://www.mariehaynes.com/gemini-era-seo/", role: { zh: "《SEO in the Gemini Era》作者，Google Gemini 扇出检索与信息增益研究者", en: "Author of SEO in the Gemini Era, Gemini query fan-out & Information Gain researcher" } },
-        { name: "Dan Petrovic", handle: "@dejanseo", url: "https://dejan.ai/", role: { zh: "DEJAN AI 创始人，SRO（Selection Rate Optimization 选择率优化）与 500 词 grounding 预算", en: "Founder of DEJAN AI, Selection Rate Optimization (SRO) & grounding budget" } },
+        { name: "Dan Petrovic", handle: "@dejanseo", url: "https://dejan.ai/", role: { zh: "DEJAN AI 创始人，SRO（选择率优化）、36.6 万条真实 Fan-Out 分析、2,000 词中位 Grounding 预算分配（#1 占 28% / 平均 15.5 词片段）、CHISEL Shapley 消融（首行 1.4–3.8×）与 Gemini 4 10,701 对记忆 vs 连网实测（45% 推荐品牌来自实时搜索）", en: "Founder of DEJAN AI: Selection Rate Optimization (SRO), 365.9K fan-out study, 2,000-word grounding budget (#1 gets 28%, 15.5-word avg chunk), CHISEL Shapley ablation (opening lines 1.4–3.8x), and 10,701 Gemini 4 memory-vs-grounded pairs (45% brands via live search)" } },
         { name: "Tomek Rudzki", handle: "@TomekRudzki", url: "https://www.peec.ai/", role: { zh: "Peec AI 研发负责人，300 组 ChatGPT score_debug_table 实验（称 92% 的引用来自前 10% 切片，没找到一手出处）", en: "Head of R&D at Peec AI, 300 ChatGPT score_debug_table tests (says 92% of citations come from the first 10% chunk; no primary source found)" } },
         { name: "Kevin Indig", handle: "@Kevin_Indig", url: "https://www.growth-memo.com/", role: { zh: "Growth Memo 作者，120 万 AI 回答实证（44.2% 引用前 30% + 90 天时效衰减）", en: "Author of Growth Memo, 1.2M AI answers study (44.2% top-30% rule & 90-day recency decay)" } },
         { name: "Kyle Roof", handle: "@kylebot1997", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y&t=2423s", role: { zh: "PageOptimizer Pro 联创，400+ 控制变量实验与 10,937 页 AEO 研究", en: "PageOptimizer Pro co-founder, 400+ controlled tests & 10,937-page study" } },
@@ -1406,8 +1454,8 @@ export const SEO_SCHOOLS_MAP: {
         { name: "Jabez Reuben", handle: "@jabezreuben", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y&t=1124s", role: { zh: "LLM Mastery 大会创办人，硬核统计数字（Concrete Stats）跨越排名实证", en: "Founder of LLM Mastery, concrete statistics outranking fluff at #1" } },
       ],
       core: {
-        zh: "用信息检索（IR）工程和大样本实验拆解「单页数学位置」与「大模型 RAG 切片抽样规律」。Joker 一语道破其精髓：**内容战略在往上放大（到 Entity），内容执行在往下缩小（到 Passage / Section / Chunk）——机器最终消费的不是整页，而是页面里的一个每个 `## H2` 独立构成的检索候选（Retrieval Candidate）**。Mike King 在 24 章《The AI Search Manual》与 Marie Haynes 在《SEO in the Gemini Era》中进一步指出：Query Fan-out 会拆出 10~20 个带模态偏好的子查询（结构化表格、对比矩阵和带时间戳的视频字幕优先于普通长文；King 手册转引 BrightEdge 2025-09 的数据：YouTube 被引次数是其他视频平台的 200 倍，29.5% 的 AI 概览引用了 YouTube）；Tomek Rudzki 称 300 组实验里 92% 的引用来自页面前 10%（首段前 50~100 词；我们没找到一手出处，未核实）；Kevin Indig 120 万条 AI 回答证实 44.2% 引用出自前 30% 且超 90 天不更新引用率跌 3 倍；Dan Petrovic 则提出适配 Gemini 单页约 500 词 grounding 预算的 `SRO（选择率优化）`。",
-        en: "Decodes on-page math and RAG chunk selection. As Joker summarizes: **content strategy scales up to the Entity, while content execution shrinks down to the Section/Passage — every `## H2` section must stand alone as an independent Retrieval Candidate**. Mike King (The AI Search Manual, 24 chapters) and Marie Haynes (SEO in the Gemini Era) show that Query Fan-out generates 10–20 subqueries with modality-aware routing (tables and timestamped video transcripts beat prose; King's manual cites BrightEdge data from September 2025: YouTube gets 200 times the citations of other video platforms, and 29.5% of AI Overviews cite YouTube); Tomek Rudzki reports that 92% of citations in 300 tests came from the first 10% of a page (we could not find a primary source; unverified); Kevin Indig proved 44.2% come from the top 30% with a 90-day recency cliff; Dan Petrovic formalized Selection Rate Optimization (SRO) for Gemini's ~500-word grounding budget.",
+        zh: "用信息检索（IR）工程和大样本实验拆解「单页数学位置」与「大模型 RAG 切片抽样规律」。Joker 一语道破其精髓：**内容战略在往上放大（到 Entity），内容执行在往下缩小（到 Passage / Section / Chunk）——机器最终消费的不是整页，而是页面里的一个每个 `## H2` 独立构成的检索候选（Retrieval Candidate）**。Mike King 在 24 章《The AI Search Manual》与 Marie Haynes 在《SEO in the Gemini Era》中进一步指出：Query Fan-out 会拆出 10~20 个带模态偏好的子查询（结构化表格、对比矩阵和带时间戳的视频字幕优先于普通长文；King 手册转引 BrightEdge 2025-09 的数据：YouTube 被引次数是其他视频平台的 200 倍，29.5% 的 AI 概览引用了 YouTube）；Tomek Rudzki 称 300 组实验里 92% 的引用来自页面前 10%（首段前 50~100 词；我们没找到一手出处，未核实）；Kevin Indig 120 万条 AI 回答证实 44.2% 引用出自前 30% 且超 90 天不更新引用率跌 3 倍；Dan Petrovic 2026 年进一步实证：单次查询中位 grounding 预算约 2,000 词（#1 占 28% ≈ 531 词，平均片段仅 15.5 词），CHISEL 博弈论消融证实首行权重高出 1.4–3.8×、点出问题主题的行高出 1.7–2.5×，且 Gemini 4 实测中 45% 的推荐品牌来自实时搜索而非参数记忆；Mike King 则在 2026 年反驳了「机械硬切块」误区，并指出 ChatGPT 实时爬虫会因页面响应慢产生大量 HTTP 499 放弃抓取。",
+        en: "Decodes on-page math and RAG chunk selection. As Joker summarizes: **content strategy scales up to the Entity, while content execution shrinks down to the Section/Passage — every `## H2` section must stand alone as an independent Retrieval Candidate**. Mike King (The AI Search Manual, 24 chapters) and Marie Haynes (SEO in the Gemini Era) show that Query Fan-out generates 10–20 subqueries with modality-aware routing (tables and timestamped video transcripts beat prose; King's manual cites BrightEdge data from September 2025: YouTube gets 200 times the citations of other video platforms, and 29.5% of AI Overviews cite YouTube); Tomek Rudzki reports that 92% of citations in 300 tests came from the first 10% of a page (we could not find a primary source; unverified); Kevin Indig proved 44.2% come from the top 30% with a 90-day recency cliff; Dan Petrovic's 2026 studies further proved a ~2,000-word median grounding budget per query (#1 gets 28% ≈ 531 words; 15.5-word average chunk), CHISEL Shapley ablation showing 1.4–3.8x weight on opening lines and 1.7–2.5x on topic-naming lines, and 45% of recommended brands coming from live search in 10,701 Gemini 4 pairs; Mike King refuted mechanical chunk-chopping myths in 2026 and flagged ChatGPT live crawler HTTP 499 timeouts on slow pages.",
       },
       borrow: {
         zh: "待验证的做法（依据是相关性研究，本站还没测过）：1. 首段前 50 词先给结论（BLUF），写出品牌名、核心结论和几个具体数字；2. 用 `geo_engine.py section-candidates`（本站内部脚本）粗查每篇文章：每个 H2 是清楚的提问或主题，H2 后第一段约 35~95 词、不靠上文的代词也能读懂，最好有表格或列表支撑；3. 核心赚钱页定期刷新（比如每 90 天看一次），配一条前 30 秒先给结论、带时间戳章节的 YouTube 实测视频。",
@@ -1429,7 +1477,7 @@ export const SEO_SCHOOLS_MAP: {
       name: { zh: "一手信源 E-E-A-T、营收导向 PR 与漏斗转化派（Original Source & BoFu Revenue）", en: "Original Source E-E-A-T, Revenue-First PR & Bottom-of-Funnel Conversion" },
       people: [
         { name: "Lily Ray", handle: "@lilyraynyc", url: "https://www.amsive.com/insights/seo/", role: { zh: "Amsive SEO 副总裁，2,076 域名 E-E-A-T 赢家研究；自荐榜单研究（AI 概览引用的 323 篇自荐榜单里，69% 的情况品牌本身没被推荐）", en: "VP of SEO Strategy at Amsive, 2,076-domain E-E-A-T study; self-ranking listicle study (in 323 self-promotional lists cited by AI Overviews, the brand itself was not recommended 69% of the time)" } },
-        { name: "John \"JP\" Zhang（张江鹏）", nameEn: "John \"JP\" Zhang", handle: "@jiangpengzhang", url: "https://www.youtube.com/@seoactionblog", role: { zh: "「英文SEO实战派」主理人、深圳 SEO 大会发起人（以 Info 养 Commercial）", en: "Host of 'English SEO Action' & founder of Shenzhen SEO Conference ('Info feeds Commercial')" } },
+        { name: "John \"JP\" Zhang（张江鹏）", nameEn: "John \"JP\" Zhang", handle: "@jiangpengzhang", url: "https://www.youtube.com/@seoactionblog", role: { zh: "「英文SEO实战派」主理人、深圳 SEO 大会发起人（以 Info 养 Commercial；点破 GEO 商业本质即「被发现 + 被信任」）", en: "Host of 'English SEO Action' & founder of Shenzhen SEO Conference ('Info feeds Commercial'; GEO boils down to being discovered & trusted)" } },
         { name: "Alex Galinos", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y", role: { zh: "Elife Group 顾问（前 Hoppa CMO），营收倒推 Digital PR 与「3 道门内链导权」", en: "Advisor at Elife Group (ex-Hoppa CMO), Revenue-First Digital PR & 3-gate internal link routing" } },
         { name: "Edward Sturm", handle: "@edwardeachday", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y", role: { zh: "The Edward Show 日更播客主理人、Compact Keywords 高意图短页作者", en: "Host of The Edward Show (1,230+ episodes) & Compact Keywords" } },
         { name: "Davie Fogarty", handle: "@DavieFogarty", url: "https://www.youtube.com/@DavieFogarty", role: { zh: "The Oodie 创始人（5 亿澳元 DTC 品牌），品牌搜索心智与单页 CRO", en: "Founder of The Oodie ($500M+ DTC), branded search demand & CRO" } },
@@ -1470,6 +1518,7 @@ export const SEO_SCHOOLS_MAP: {
         { name: "Kasra Dash", handle: "@Kasra_Dash", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y&t=4113s", role: { zh: "The Masterminders 创始人，单一细分属性绑定与 AI 评标核验", en: "Founder of The Masterminders, niche attribute binding & AI tender verification" } },
         { name: "Dennis Yu", url: "https://www.youtube.com/watch?v=n35P_Mjsk3Y&t=960s", role: { zh: "BlitzMetrics 创始人，6 大权威节点实体分子与 MCP 无 UI 软件观", en: "Founder of BlitzMetrics, 6-node Entity Molecule & MCP 'SaaS without UI'" } },
         { name: "Hank Chang", role: { zh: "台湾最準行銷合伙人 / MTSK，Search Everywhere 多平台信任闭环", en: "Partner at Smart Answer Taiwan, Search Everywhere multi-channel trust loop" } },
+        { name: "Span", url: "https://www.youtube.com/watch?v=9quQ979AEVA", role: { zh: "7 年 SaaS SEO/GEO 顾问与出海工具创业者，梳理 GEO 四层执行框架（品牌官方事实知识库、行业实体词密度与引用源溯源纠偏法）", en: "7-year SaaS SEO/GEO consultant & indie founder; 4-layer GEO framework (brand fact base, entity density & citation-source remediation)" } },
       ],
       core: {
         zh: "回答「大模型早就知道你存在，凭什么采信并推荐你」的问题。Duane Forrester 将 AI 检索拆成参数化记忆与实时 Web RAG 两层；David Quaid 与 Joker 点破：官网上写的话只是「自我声明（Self Claim）」，跨类型平台的提及与外链才是「外部证据（External Evidence）」，且外链的核心表达已从早期 Exact Match 锚文本升级为 `Brand + Context + Relationship（品牌+上下文+关系）`。Michal Rochwerger 实证传统 DR 与大模型引用率相关性仅 `-0.05`，提出 `Publisher-First` 选站法；Walker Sands 推出 `AI Domain Impact Index（0-100 分）` 进一步解释了为什么高 DR 大媒体（如 Forbes 55 分，因 robots.txt 屏蔽了 AI 爬虫）在 AI 搜索里反而不如允许 AI 抓取且结构清晰的垂直媒体（如 TechTarget 82 分）；Joker 还指出品牌共识的关键是「实体一致性 ≠ 文案复制粘贴」，只要全网不同平台对你的描述落在同一个语义簇（Semantic Cluster）内，机器就会形成高确定性共识。",

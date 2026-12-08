@@ -444,6 +444,8 @@ def build_citations(crawl: dict | None) -> dict:
         d = json.loads(f.read_text(encoding="utf-8"))
         rows = pr.load_rows(f)
         if not rows:
+            if d.get("incomplete"):
+                continue  # 跳过 0 回答的失败运行（与 panel_run.previous 口径一致）
             raise Abort(f"{f.name} 里没有回答行")
         run_sets = [s for s in ("frozen", "real", "gsc", "grid") if any(r.get("set") == s for r in rows)]
         ids = {s: {r["question_id"] for r in rows if r.get("set") == s} for s in run_sets}
@@ -492,6 +494,8 @@ def build_citations(crawl: dict | None) -> dict:
         runs.append({"date": d["date"], "baseline": "baseline" in f.name,
                      "questions": {s: len(ids[s]) for s in run_sets}, "brand_questions": len(brand),
                      "unbranded_questions": len(unbranded), "engines": engines, "ai_referrals": referrals})
+    if not runs:
+        raise Abort("ops/geo/panel/ 下没有包含回答行的 results-*.json")
     runs.sort(key=lambda r: r["date"])
     return {"runs": runs, "engines": [ENGINE_LABEL[e] for e in ENGINE_ORDER],
             "set_labels": SET_LABEL, "method": "panel_run.py cluster_ci (question-level bootstrap, 2,000 resamples, fixed seed)",

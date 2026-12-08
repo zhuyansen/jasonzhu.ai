@@ -95,6 +95,7 @@ jobs:
       - name: 数据：新卖家 → 首页 → Jev 分类 → 本周汇总
         if: steps.day.outputs.skip != 'true' && inputs.skip_data != '1'
         env:
+          GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
           TYPESAFE_API_KEY: ${{ secrets.JEV_API_KEY }}
           SELLER_DB: ${{ env.STATE }}/sellers_history.db
@@ -107,7 +108,7 @@ jobs:
           mask() { sed -E 's/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/<host>/g'; }
           step() { echo "== $1"; shift; "$@" >> "$LOG" 2>&1 || { echo "::error::$1 失败"; tail -25 "$LOG" | mask; exit 1; }; }
           cd "$RADAR_SRC"
-          step "新卖家（AIsa / DataForSEO）" python3 -m radar history update --config config.example.json --state "$STATE" --max-usd 3
+          step "新卖家（Glasser / DataForSEO）" python3 -m radar history update --config config.example.json --state "$STATE" --max-usd 3
           step "读首页" python3 -m radar history read --config config.example.json --state "$STATE" --workers 32
           cd "$GITHUB_WORKSPACE"
           step "Jev 分类" python3 ops/seller-weekly/jev_kinds.py run
@@ -188,7 +189,7 @@ jobs:
                   "public/blog/chuhai-weekly-$N/cover.png" "public/blog/chuhai-weekly-$N/cover-en.png" \
                   src/generated/posts.json ops/seller-weekly/newsletter/
           git commit -q -m "出海选品周报第 $((10#$N)) 期"
-          git pull -q --rebase origin main
+          git pull -q --rebase --autostash origin main
           git push -q origin HEAD:main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

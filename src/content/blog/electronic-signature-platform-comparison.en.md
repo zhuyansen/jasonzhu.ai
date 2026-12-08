@@ -1,6 +1,7 @@
 ---
 title: How to Choose an E-Signature Platform? Comparing Six Major Options — We Ended Up With Tencent E-Sign and SignNow
 excerpt: Used Manus AI to run a full comparative study of e-signature platforms — four domestic options plus overseas alternatives — and ultimately landed on Tencent E-Sign and SignNow.
+coverImage: "/blog/electronic-signature-platform-comparison/cover-en.png"
 ---
 
 ## Background

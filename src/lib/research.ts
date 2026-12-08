@@ -106,7 +106,7 @@ export const WORKING_PAPERS: WorkingPaper[] = [
         url: "https://doi.org/10.5281/zenodo.24387073",
       },
       {
-        label: "AI Agent Skills Security Grades, 130K, July 2026 (Zenodo / Wikidata Q141735092)",
+        label: "AI Agent Skills Security Grades, 130K, July 2026 (Zenodo)",
         doi: "10.5281/zenodo.21292798",
         url: "https://doi.org/10.5281/zenodo.21292798",
       },
@@ -137,7 +137,7 @@ export const WORKING_PAPERS: WorkingPaper[] = [
   type        = {Working Paper},
   doi         = {10.5281/zenodo.24420919},
   url         = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7737258},
-  note        = {ORCID: 0009-0000-2894-6285; SSRN Abstract ID: 7737258; Wikidata: Q141735092}
+  note        = {ORCID: 0009-0000-2894-6285; SSRN Abstract ID: 7737258}
 }`,
   },
 ];
@@ -181,8 +181,6 @@ export const RESEARCH_IDENTIFIERS = [
   { label: "ORCID", id: ORCID_ID, url: ORCID_URL },
   { label: "Google Scholar", id: "AlP5JacAAAAJ", url: "https://scholar.google.com/citations?user=AlP5JacAAAAJ" },
   { label: "SSRN (Elsevier)", id: "14044888", url: "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=14044888" },
-  { label: "Wikidata (AgentSkillsHub)", id: "Q141986406", url: "https://www.wikidata.org/wiki/Q141986406" },
-  { label: "Wikidata (130K Dataset)", id: "Q141735092", url: "https://www.wikidata.org/wiki/Q141735092" },
   { label: "Hugging Face", id: "jasonzhuyansen", url: "https://huggingface.co/jasonzhuyansen" },
   { label: "Kaggle", id: "yansenzhu", url: "https://www.kaggle.com/yansenzhu" },
   { label: "GitHub", id: "zhuyansen", url: "https://github.com/zhuyansen" },

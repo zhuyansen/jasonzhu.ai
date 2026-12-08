@@ -7,6 +7,7 @@ import { withSocialCards } from "@/lib/social";
 import PromptsSubscribe from "../claude-opus-5-5/PromptsSubscribe";
 import { heardFromProps } from "@/lib/frozen-pages";
 import AnimationLibraryClient from "./AnimationLibraryClient";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 /**
  * Claude 动画提示词库（2026-11-21 建）：作品全部从 Claude 5.5 库挑出来（scripts/animation-prompts/assemble.mjs），
@@ -187,6 +188,7 @@ export default async function ClaudeAnimationPage({ params }: { params: Promise<
           <PromptsSubscribe lang={lang} where="bottom" library="claude" {...heardFromProps(`/${lang}/prompts/claude-animation`)} />
         )}
       </section>
+      <GeoCoreLinksCard lang={lang} compact />
     </div>
   );
 }

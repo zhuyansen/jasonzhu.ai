@@ -6,6 +6,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { Dictionary, Locale } from "@/lib/dictionaries";
 import AccountMenu from "@/components/AccountMenu";
+import { isFrozenPath } from "@/lib/frozen-pages";
 
 interface HeaderProps {
   lang: Locale;
@@ -15,18 +16,42 @@ interface HeaderProps {
 export default function Header({ lang, dict }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  // 中间件把 / rewrite 到 /en、把没有语言前缀的旧链接 rewrite 到 /zh/…：服务端渲染时 pathname 是 rewrite 之后的路径，
+  // 浏览器里 usePathname() 拿到的却是地址栏上的原路径。冻结判断按 rewrite 之后的路径算，两边才一致；
+  // 以前 / 在服务端按冻结页出旧导航、到浏览器又换成新导航，React 报 #418，导航闪一下。
+  const servedPath =
+    pathname === `/${lang}` || pathname.startsWith(`/${lang}/`)
+      ? pathname
+      : `/${lang}${pathname === "/" ? "" : pathname}`;
+  const frozen = isFrozenPath(servedPath);
 
-  const navItems: { href: string; label: string; match?: string }[] = [
-    { href: `/${lang}/blog`, label: dict.nav.blog },
-    { href: `/${lang}/news`, label: dict.nav.news },
-    { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
-    { href: `/${lang}/research`, label: dict.nav.research },
-    { href: `/${lang}/tools`, label: dict.nav.tools },
-    { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
-    { href: `/${lang}/services`, label: dict.nav.services },
-    { href: `/${lang}/club`, label: "GoSail Club" },
-    { href: `/${lang}/about`, label: dict.nav.about },
-  ];
+  const navItems: { href: string; label: string; match?: string; matchAlso?: string[] }[] = frozen
+    ? [
+        { href: `/${lang}/blog`, label: dict.nav.blog },
+        { href: `/${lang}/news`, label: dict.nav.news },
+        { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
+        { href: `/${lang}/research`, label: dict.nav.research },
+        { href: `/${lang}/tools`, label: dict.nav.tools },
+        { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
+        { href: `/${lang}/services`, label: dict.nav.services },
+        { href: `/${lang}/club`, label: "GoSail Club" },
+        { href: `/${lang}/about`, label: dict.nav.about },
+      ]
+    : [
+        { href: `/${lang}/blog`, label: dict.nav.blog },
+        { href: `/${lang}/news`, label: dict.nav.news },
+        { href: `/${lang}/go-global`, label: dict.nav.goGlobal },
+        { href: `/${lang}/research`, label: lang === "zh" ? "GEO研究" : "GEO Research" },
+        { href: `/${lang}/skills`, label: "GEO Skills" },
+        { href: `/${lang}/tools`, label: dict.nav.tools },
+        { href: `/${lang}/prompts`, match: `/${lang}/prompts`, label: dict.nav.prompts },
+        { href: `/${lang}/club`, label: "GoSail Club" },
+        { href: `/${lang}/about`, label: dict.nav.about, matchAlso: [`/${lang}/services`] },
+      ];
+
+  const isNavActive = (item: { href: string; match?: string; matchAlso?: string[] }) =>
+    pathname.startsWith(item.match ?? item.href) ||
+    Boolean(item.matchAlso?.some((p) => pathname.startsWith(p)));
 
   // Build the alternate language URL
   const otherLang = lang === "zh" ? "en" : "zh";
@@ -61,7 +86,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={`px-2.5 xl:px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors relative ${
-                  pathname.startsWith(item.match ?? item.href)
+                  isNavActive(item)
                     ? "text-[var(--primary)] bg-blue-50"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                 }`}
@@ -116,7 +141,7 @@ export default function Header({ lang, dict }: HeaderProps) {
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className={`block px-3 py-2 rounded-lg text-sm font-medium ${
-                  pathname.startsWith(item.match ?? item.href)
+                  isNavActive(item)
                     ? "text-[var(--primary)] bg-blue-50"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                 }`}

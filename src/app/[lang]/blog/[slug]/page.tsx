@@ -10,6 +10,9 @@ import SubscribeForm from "@/components/SubscribeForm";
 import TrackedLink from "@/components/TrackedLink";
 import PromptsSubscribe from "@/app/[lang]/prompts/claude-opus-5-5/PromptsSubscribe";
 import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
+import { personBio } from "@/lib/bio";
+import ArticleActions from "@/components/ArticleActions";
+import ArticleImage from "@/components/ArticleImage";
 import ViewCounter from "@/components/ViewCounter";
 import LikeButton from "@/components/LikeButton";
 import GiscusComments from "@/components/GiscusComments";
@@ -18,6 +21,7 @@ import { extractFaq, faqJsonLd } from "@/lib/faq";
 import { tagLabel } from "@/lib/tag-labels";
 import { AUTHOR_NAME, PERSON_ID, workNode, workRef, worksCitedIn } from "@/lib/profiles";
 import { fitTitle, fitDescription } from "@/lib/social";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 import type { Metadata } from "next";
 
 interface Props {
@@ -246,7 +250,13 @@ export default async function BlogPostPage({ params }: Props) {
         href: post.author.url,
         cta: lang === "zh" ? "作者主页" : "Author's profile",
       }
-    : { name: AUTHOR_NAME, title: dict.blog.authorTitle, href: "https://x.com/GoSailGlobal", cta: dict.blog.followOnX };
+    : {
+        name: AUTHOR_NAME,
+        // 非冻结页用本人标准简介（ops/geo/entity-bios.json，2026-12-01）；冻结页保持原来的头衔，解冻后自动换
+        title: frozen ? dict.blog.authorTitle : personBio(lang),
+        href: "https://x.com/GoSailGlobal",
+        cta: dict.blog.followOnX,
+      };
 
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
@@ -357,6 +367,13 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         )}
 
+        {/* 设为 Google 首选来源、用 AI 总结：冻结页不显示 */}
+        {!frozen && (
+          <div className="mt-5">
+            <ArticleActions lang={lang} url={`${SITE_URL}/${lang}/blog/${slug}`} />
+          </div>
+        )}
+
         {/* Tweet link */}
         {post.tweetUrl && (
           <div className="mt-5">
@@ -425,17 +442,16 @@ export default async function BlogPostPage({ params }: Props) {
               ) : (
                 <a title={title} {...props} />
               ),
-            img: (props) => (
-              // 正文图原图直出（不走 next/image），懒加载：滚到附近才下载，长文不再一打开就下全部图片
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                {...props}
-                alt={props.alt || ""}
-                src={props.src?.replace(/^public\//, "/") || ""}
-                loading="lazy"
-                decoding="async"
-              />
-            ),
+            img: (props) => {
+              const src = props.src?.replace(/^public\//, "/") || "";
+              const alt = props.alt || "";
+              if (frozen) {
+                // 正文图原图直出（不走 next/image），懒加载：滚到附近才下载，长文不再一打开就下全部图片
+                // eslint-disable-next-line @next/next/no-img-element
+                return <img {...props} alt={alt} src={src} loading="lazy" decoding="async" />;
+              }
+              return <ArticleImage {...props} alt={alt} src={src} lang={lang} />;
+            },
           }}
         />
       </div>
@@ -454,7 +470,9 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Subscribe CTA：未冻结英文博客改用英文 Top 50 提示词订阅框（替代中文手册），冻结页保持原组件不变 */}
       <div className="mt-12">
         {lang === "en" && !frozen ? (
-          <PromptsSubscribe lang="en" where={`blog-${slug}`} {...heardFromProps(`/${lang}/blog/${slug}`)} />
+          <div id="subscribe-cta" className="scroll-mt-24">
+            <PromptsSubscribe lang="en" where={`blog-${slug}`} {...heardFromProps(`/${lang}/blog/${slug}`)} />
+          </div>
         ) : (
           <SubscribeForm source={`blog-${slug}`} lang={lang} dict={dict} {...heardFromProps(`/${lang}/blog/${slug}`)} />
         )}
@@ -485,6 +503,9 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
       )}
+
+      {/* 核心 GEO 月榜、开源研究与服务/工具直达（仅非冻结页显示，严守 GEO 实验冻结边界） */}
+      {!frozen && <GeoCoreLinksCard lang={lang} compact />}
 
       {/* Comments */}
       <div className="mt-12">

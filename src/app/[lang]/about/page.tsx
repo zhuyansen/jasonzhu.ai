@@ -1,6 +1,9 @@
+import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
+import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
+import { ORCID_ID, ORCID_URL, PERSON_ID, SITE_URL } from "@/lib/profiles";
 
 export async function generateMetadata({
   params,
@@ -57,7 +60,56 @@ export default async function AboutPage({
     },
   ];
 
+  const aboutFrozen = isFrozenPath(`/${lang}/about`);
+  const projectList = (
+    <div className="space-y-3">
+      {projects.map((project) => (
+      <a
+        key={project.name}
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
+      >
+        <span className="text-2xl">{project.emoji}</span>
+        <div>
+          <p className="text-sm font-medium text-gray-900">
+            {project.name}
+          </p>
+          <p className="text-xs text-gray-400">
+            {project.desc}
+          </p>
+        </div>
+      </a>
+    ))}
+  </div>
+  );
+
   const socials = [
+    ...(!isFrozenPath(`/${lang}/about`)
+      ? [
+          {
+            name: "CV (Yansen Zhu)",
+            handle: "yansenzhu.cv · Former Search & Recommendation Engineer",
+            url: "https://yansenzhu.cv" as string | null,
+            icon: (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            ),
+          },
+          {
+            name: "Google Search Profile",
+            handle: "@gosailglobal · profile.google.com/@gosailglobal",
+            url: "https://profile.google.com/@gosailglobal" as string | null,
+            icon: (
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8c2.16 0 4.08.86 5.5 2.25l-2.25 2.16C14.35 7.56 13.25 7.1 12 7.1c-2.71 0-4.9 2.2-4.9 4.9s2.19 4.9 4.9 4.9c2.42 0 4.02-1.38 4.46-3.32H12v-2.73h7.36c.08.43.14.88.14 1.4 0 4.35-2.92 7.75-7.5 7.75z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
     {
       name: "X / Twitter",
       handle: "@GoSailGlobal",
@@ -103,73 +155,191 @@ export default async function AboutPage({
         </p>
       </div>
 
-      {/* What I Do */}
-      <section className="mb-12">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.whatIDo}</h2>
-        <div className="space-y-4">
-          <div className="flex gap-3">
-            <span className="text-xl">✍️</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.contentCreation}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.contentCreationDesc}
-              </p>
+      {/* What I Do (+ Services & Collaboration on non-frozen About pages) */}
+      {aboutFrozen ? (
+        <section className="mb-12">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.whatIDo}</h2>
+          <div className="space-y-4">
+            <div className="flex gap-3">
+              <span className="text-xl">✍️</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.contentCreation}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.contentCreationDesc}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-xl">🎓</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.training}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.trainingDesc}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-xl">📡</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.mcn}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.mcnDesc}
+                </p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="text-xl">🛠️</span>
+              <div>
+                <h3 className="font-semibold text-gray-900">{dict.about.dev}</h3>
+                <p className="text-sm text-gray-500">
+                  {dict.about.devDesc}
+                </p>
+              </div>
             </div>
           </div>
-          <div className="flex gap-3">
-            <span className="text-xl">🎓</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.training}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.trainingDesc}
-              </p>
+        </section>
+      ) : (
+        <>
+          <section className="mb-12">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.whatIDo}</h2>
+            <div className="space-y-4">
+              <div className="flex gap-3">
+                <span className="text-xl">✍️</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.contentCreation}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.contentCreationDesc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-xl">🎓</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.training}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.trainingDesc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-xl">📡</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.mcn}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.mcnDesc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <span className="text-xl">🛠️</span>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{dict.about.dev}</h3>
+                  <p className="text-sm text-gray-500">
+                    {dict.about.devDesc}
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-xl">📡</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.mcn}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.mcnDesc}
-              </p>
+          </section>
+
+          {/* Services — moved from top nav into About */}
+          <section id="services" className="mb-12">
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <h2 className="text-xl font-bold text-gray-900">{dict.services.title}</h2>
+              <Link
+                href={`/${lang}/services`}
+                className="text-sm font-medium text-[var(--primary)] hover:underline shrink-0"
+              >
+                {lang === "zh" ? "查看完整服务详情 →" : "Full services page →"}
+              </Link>
             </div>
-          </div>
-          <div className="flex gap-3">
-            <span className="text-xl">🛠️</span>
-            <div>
-              <h3 className="font-semibold text-gray-900">{dict.about.dev}</h3>
-              <p className="text-sm text-gray-500">
-                {dict.about.devDesc}
-              </p>
+            <p className="text-sm text-gray-500 mb-5">{dict.services.desc}</p>
+            <div className="space-y-3">
+              {dict.services.items.map((service) => (
+                <Link
+                  key={service.title}
+                  href={`/${lang}/services`}
+                  className="group block p-5 rounded-xl border border-gray-100 bg-white hover:border-gray-200 hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl shrink-0">{service.icon}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-base font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors">
+                          {service.title}
+                        </h3>
+                        <span className="text-xs text-gray-400 group-hover:text-[var(--primary)] shrink-0">→</span>
+                      </div>
+                      <p className="text-sm text-gray-500 mt-1 leading-relaxed">
+                        {service.description}
+                      </p>
+                      <p className="text-xs font-medium text-[var(--primary)] mt-2">
+                        {service.highlight}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
             </div>
-          </div>
-        </div>
-      </section>
+            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-gray-600">
+              <span>
+                {lang === "zh"
+                  ? "企业培训 / GEO 咨询 / KOL 合作，工作日通常当天回复："
+                  : "Training, GEO consulting, or partnerships:"}
+              </span>
+              <Link
+                href={`/${lang}/services`}
+                className="font-semibold text-[var(--primary)] hover:underline"
+              >
+                {lang === "zh" ? "服务详情与联系方式 →" : "Services & Contact →"}
+              </Link>
+              <Link
+                href={`/${lang}/contact`}
+                className="font-semibold text-gray-700 hover:text-gray-900 hover:underline"
+              >
+                {lang === "zh" ? "直接联系" : "Contact"}
+              </Link>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Projects */}
       <section className="mb-12">
         <h2 className="text-xl font-bold text-gray-900 mb-4">{dict.about.myProjects}</h2>
-        <div className="space-y-3">
-          {projects.map((project) => (
-            <a
-              key={project.name}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
-            >
-              <span className="text-2xl">{project.emoji}</span>
-              <div>
-                <p className="text-sm font-medium text-gray-900">
-                  {project.name}
-                </p>
-                <p className="text-xs text-gray-400">
-                  {project.desc}
-                </p>
-              </div>
-            </a>
-          ))}
-        </div>
+        {/* 分工（2026-12-01，附录 D 第 18 条）：只写可见文字，不加 JSON-LD 节点（个人站不写公司节点，11-22 定）。
+            /en/about 是冻结页：这一格只放原来的项目列表（写成 {!frozen && …} 会在 RSC 里多一个 false），解冻后自动出现 */}
+        {aboutFrozen ? projectList : (
+          <>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "ProfilePage",
+                  "@id": `${SITE_URL}/${lang}/about#profilepage`,
+                  url: `${SITE_URL}/${lang}/about`,
+                  name: lang === "zh" ? "关于 Jason Zhu（祝彦森 / Yansen Zhu）" : "About Jason Zhu (Yansen Zhu)",
+                  mainEntity: { "@id": PERSON_ID },
+                }),
+              }}
+            />
+            {projectList}
+            <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+              {lang === "zh" ? (
+                <>
+                  分工：Agent Skills Hub 由 GoSailGlobal LLC 运营；GoSail Lab 是 Jason 的 MCN 服务。Jason 的 ORCID：
+                  <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">{ORCID_ID}</a>。
+                </>
+              ) : (
+                <>
+                  Who runs what: Agent Skills Hub is operated by GoSailGlobal LLC; GoSail Lab is Jason&apos;s MCN service. Jason&apos;s ORCID iD:{" "}
+                  <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">{ORCID_ID}</a>.
+                </>
+              )}
+            </p>
+          </>
+        )}
       </section>
 
       {/* Timeline */}
@@ -233,7 +403,7 @@ export default async function AboutPage({
                   key={social.name}
                   href={social.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={aboutFrozen ? "noopener noreferrer" : "me noopener noreferrer"}
                   className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
                 >
                   {content}

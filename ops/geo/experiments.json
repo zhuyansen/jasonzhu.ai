@@ -96,6 +96,82 @@
     {
       "date": "2026-11-27",
       "note": "不是实验，只改周报的算法（不改题、不改页面）：几个实验同时跑时防止互相串。(1) 每个对照实验加一张只算「引用对应页面」的表：题目自己的目标页被引用才算，目标页冻结，别的实验改别的页影响不到它；基线没有「中英文版都算」那一列时两期都用 page_cited（GIGALinks 的 11-17 基线就是这样）。(2) 加一行「跟别的实验串没串」：这个实验的题，回答引用了别的实验处理组目标页的次数；11-23 回放 GIGALinks 处理组 0/119、对照组 0/71。(3) 估计波动（MDE 里的 v）时把所有实验的处理组都排除，以前只排除本实验的。起因：周报只看「引用本站」，CE-GAD 11-27 改的 /go-global、/go-global/payments 和 GIGALinks 处理组的收款、注册公司题同话题，bluf 改的学习、提示词页和 GIGALinks 对照组同话题。"
+    },
+    {
+      "date": "2026-11-29",
+      "note": "实体图谱 v2.6 补（本站页面 0 变更，冻结页 0 变更）：11-29 OpenSEO 实体检查报出三处，Jason 同意改。ASH 两处上线（ASH f1f9734、3468e96，部署运行 46276155226）：/ai-info/ 的 Agent Skills Hub 机构 sameAs 补成首页那 9 个，/about/ 也写上这 9 个；两篇博客中英 4 页补 BlogPosting，作者引用本站 #person。本站这处没上线：全站 JSON-LD 里的 ASH 节点只写引用（@id、name、url、founder），它在 [lang] layout 里，会动到 src/lib/frozen-pages.ts 的 32 个冻结页，所以放在分支 entity/gigalinks-frozen-fixes（5bf76ed），合并那天另记一条。"
+    },
+    {
+      "date": "2026-11-30",
+      "note": "全站性改动（当天漏记，12-01 补）：文章页标题下加一排按钮「设为 Google 首选来源」和「用 AI 总结」。本站 211 个非冻结博客文章页、460 个快讯详情页都有，快讯列表页只有首选来源按钮；32 个冻结页没有，逐页核对过（aeb49685、0328d3f4）。ASH 11 个博客页加了同样一排，冻结的 /blog/securing-117k-ai-skills/ 英文页没动（ASH 01c50f60、544005db）。同一天站外：ASH 的 MCP 仓库加 gemini-extension.json，提交 Gemini CLI 扩展目录（agentskillshub-mcp c161b3a）；OpenSEO 站外核对查出 4 处，ASH 7 个博客页当天修好上线（ASH af8b2bd6），碰冻结页的放在分支（1c46810f）。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "站外动作和测量基础设施，本站页面 0 变更，冻结页 0 变更。今天是 GIGALinks 12-01 复测日，下面几件发生在同一天，读 12-01、12-15 时算作变量。(1) Google 文档发布一页事实页（Jason Zhu、Agent Skills Hub、GoSailGlobal LLC 是谁、互相什么关系、ORCID、7 个 DOI、3 个开源工具），用「发布到网络」，不登录可读：https://docs.google.com/document/d/e/2PACX-1vSs7aCqFWgI1UjpDe_269wZ5cbfs309lFWd0PZXhbwdtL55m0Su9xY7yHxousZZ1_cuXzjrNStC527V/pub 。(2) Gemini Notebook（原 NotebookLM）建公开笔记本《Blue Book of Agent Skills 2026（Skill 蓝皮书 2026）》，18 个来源：ASH /book/ 目录页、16 个章节和附录页，加上面那页事实页；访问权限设成「公开」，但不登录 Google 账号打不开，爬虫读不到：https://notebook.google.com/notebook/89674e23-7a73-4347-ac84-3e29c4cf715e 。(3) 蓝皮书提交到 Google Play 图书和 Google Books（GGKEY:DED1C8DEUGW，免费，全球），状态是等 Google 审核新账号，还没公开上架。(4) Kaggle 个人页显示名从 yansen zhu 改成 Jason Zhu，头像换成和 YouTube 同一张，补一句话简介和网站、GitHub、X、LinkedIn 链接。(5) ASH 的 Cloudflare Worker 开始把爬虫请求转发到本机 GEOInflow 的日志中转（ASH ddb64151；本仓库 vercel-drain 函数多认一个签名密钥，a137e803），只覆盖 Worker 路由上的路径，不改页面。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（1 页，不是冻结页）：/zh/about 开头一句改成「Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人」，这句也是该页的 meta description。起因：Google 对「Yansen Zhu」的 AI 概览把 yansenzhu.cv（本人旧简历站）、Companies House 记录、Agensi 创作者页和一位不相关的同名领英混在一起，且完全没提 jasonzhu.ai；Yansen Zhu 原来只出现在结构化数据的别名里，正文看不到。/en/about 是冻结页，没动。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "站外改动，本站页面 0 变更，冻结页 0 变更：本人旧简历站 yansenzhu.cv（hello.cv 托管）改版并重新发布。显示名和站点标题改成「Yansen Zhu (Jason Zhu)」，头衔改成 Agent Skills Hub 创始人、前搜索推荐工程师；首屏主按钮「Current homepage: jasonzhu.ai」链到 jasonzhu.ai；About 第一句写「also known as Jason Zhu (祝彦森)」，并附 jasonzhu.ai 和 ORCID；加 X、GitHub、LinkedIn 三个链接，页面 JSON-LD 的 sameAs 从空变成这 3 个。起因和上一条相同：Google 对「Yansen Zhu」的 AI 概览把简历站当成孤岛。本站档案指向简历站的那条在冻结修复分支，2027-01-02 上线。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（非冻结页，冻结页 0 变更，提交 91ef9b18）：AI 回答时现抓最多的内容页加署名。依据：Supabase ai_crawler_all 最近 30 天（11-01～12-01）*-User 爬虫、状态 200–399，Claude 5.5 提示词库详情页合计 2,953 次（英文 2,761、中文 192），前 10 个非冻结内容页里 7 个是这个模板。改动：Claude 5.5 提示词库详情页 1,382 页、ChatGPT Images 2.6 详情页 110 页、动效分类页 2 页、/zh/prompts/claude-opus-5-5 1 页，h1 下加署名和出处句，JSON-LD 加页面级 author 指向 #person；非冻结博客页 201 页的文末作者卡换成 12-01 定的本人标准简介（ops/geo/entity-bios.json）；/zh/about 加分工和 ORCID（只写文字）。/zh/blog/us-llc-developer-accounts 开头 11-19 起已有署名、Article 已有 author，没动。冻结的 /en/prompts/claude-opus-5-5、/en/about 用 isFrozenPath 条件渲染挡住；base 与改动后各构建一次，32 个冻结页 64 个 .html/.rsc 文件归一化后完全一致。页尾和 /en/about 的简介改在分支 entity/gigalinks-frozen-fixes（79964497），2027-01-02 上线。"
+    },
+    {
+      "date": "2026-11-28",
+      "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：51263db（北京时间 11-28 22:28）给每个页面的 <head> 加了 WebMCP Origin Trial 的 meta（<meta http-equiv=\"origin-trial\">，src/app/[lang]/layout.tsx），同时在 next.config.ts 加了同一个令牌的 Origin-Trial 响应头。32 个冻结页渲染出来的 HTML 都多了这一行，页面正文没变。"
+    },
+    {
+      "date": "2026-11-29",
+      "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：cb29d35（北京时间 11-29 12:41）。(1) 中文 layout 文案：站点 JSON-LD 的中文描述、GoSail Club 服务节点的中文名和描述、中文版 title、description、keywords、OG/Twitter 卡片，zh.json 首页标题和简介，冻结的 /zh/blog/video-to-live-photo 上看得到。(2) 页头导航（Header.tsx）去掉了「Beta」「New」小标和 GoSail Club 前的 ⛵，32 个冻结页的页头都变了。(3) 首页（page.tsx）重做 Hero，并拿掉了「/en 冻结、只显示 11-26 之前文章」的判断，冻结的 /en 首页样子和文章卡片都变了。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（1 页，不是冻结页）：/zh/about 补 ProfilePage JSON-LD（mainEntity 指向 #person）、rel=me 验证链接，并在社交档案区双向回链 yansenzhu.cv（全由 aboutFrozen 护栏保护，/en/about 与全部 32 个冻结页 0 变更）。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "全站性改动，碰到冻结页（12-01 补记，Jason 定留着，读数时算作变量）：fa6a89f0（/zh/about 开头写全名「Jason Zhu（祝彦森，Yansen Zhu）…」）。改的是 src/dictionaries/zh.json 的 about.intro；zh 字典整份传给客户端的 Header，写进每个中文页的 RSC 数据，所以冻结页 /zh/blog/video-to-live-photo 的 RSC（以及 HTML 里内联的 RSC 数据）也带上了这句，页面上看得到的文字没变。12-01 抓线上核对：该页 RSC 里 about.intro 已是新句，HTML 里这句出现 1 次（在内联数据里）。当天那条事件写的「1 页，不是冻结页」漏了这一点，以本条为准。"
+    },
+    {
+      "date": "2026-12-01",
+      "note": "页面改动（非冻结页，冻结页 0 变更，提交 374d0ab8）：本人英文标准简介去掉中文名（英文页不出现中文），ops/geo/entity-bios.json 的 person.en 改成「Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.」，中文那句和 JSON-LD 的 alternateName 不动。页面上变的是英文博客文章页文末作者卡（87 页，非冻结、作者是本人的英文文章）。改前改后同一环境各构建一次：33,149 个 .html/.rsc 里 348 个变，全在 /en/blog/ 下；32 个冻结页 64 个文件归一化后全部一致。页尾和 /en/about 的同一句在分支 entity/gigalinks-frozen-fixes 上同步改，2027-01-02 合并。"
+    },
+    {
+      "date": "2026-12-05",
+      "note": "给机器读的入口和一页非冻结页，不是实验，没改任何题目对应的页面，冻结页 0 变更：/.well-known/mcp/server-card.json 改由 /api/mcp 同一份工具定义（src/lib/mcp-tools.ts）生成，去掉只在浏览器里运行的 classify_geo_keyword，工具说明、annotations、capabilities 和线上 tools/list 一致；/.well-known/agent-card.json 的 skills 补成 4 个、和 MCP 工具一一对应；六层协议栈指南（/zh、/en/go-global/agent-protocol-stack，非冻结页、没有对应题目）更新 A2A Agent Card 一段（dateModified 2026-12-05）；仓库加 MIT LICENSE（只管代码）和 CONTENT-LICENSE.md（内容保留所有权利）。改前改后同一环境各构建一次：32 个冻结页的 345 个文件（.html/.rsc/.meta/.segments）去掉 BUILD_ID 后全部一致，全站预渲染文件里只有两版指南页变了（指南新加的嵌套列表只用已有的 Tailwind 类，全站 CSS 文件名不变）。"
+    },
+    {
+      "date": "2026-12-04",
+      "note": "冻结页改动（12-05 补记）：91ee32b1（PR #10，12-04 04:42 UTC 合并上线）在 /en/services 顶部加了 GeoSprintOffer（免费体检 → 深度诊断 PDF → $3,500–$6,000 30 天冲刺三档），英文 title、description 改成「B2B AEO & GEO Audit Sprint ($3,500 Fixed)」，没有按冻结页隔离，/en/services 渲染出来的内容变了（12-05 抓线上核对过）。对应冻结组 brand-ai-consulting 一道（品牌题，不在 gigalinks-jasonzhu、bluf、cegad 任何一组的处理组或对照组里），12-15、01-01 两次读数这道题算作变量。新加的链接只有 /go-global/ai-readiness（不是任何题目的目标页）和 mailto，没有新增指向实验页面的链接。11-29 的 7f478796 只改了中文那句，/en/services 当时没变。"
+    },
+    {
+      "date": "2026-12-05",
+      "note": "事故（不是实验，没改任何页面，冻结页 0 变更）：12-05 约 15:12–20:02 UTC，浏览器端的 PostHog 事件全部没收到，这 4 小时 50 分的访问、漏斗和 AI 引荐数据是空的，不是没人来。原因在 agentskillshub.top 那边：agent-skills-hub 的 088cf6ad（#118，12-04）把它的边缘 Worker 路由改成通配 agentskillshub.top/*，Cloudflare Workers 免费版的额度（账号级，10 万次/天）在 15:12 UTC 用完；本站的 jasonzhu-posthog-proxy 在同一个 Cloudflare 账号下，共用这份额度，之后对所有请求返回 Error 1027。Cloudflare 的调用统计：这个代理 15:00–15:15 那一刻钟成功 309 次，此后到 20:00 之前是 0，20:00–20:15 恢复；代理前四天每天 2.5–2.7 万次请求。本站页面由 Vercel 直出（域名不在那个 Cloudflare 账号里，DNS 在 Spaceship），不经过任何 Worker，页面本身没受影响。处理（Jason 当晚定）：20:02 UTC 账号升级 Workers Paid（$5/月，每月含 1000 万次，没有每日上限）；agentskillshub 那条路由另外改成超限放行。读数时：12-05 的 PostHog 数字不能和别的日子直接比，周报里这天按缺 5 小时算；GEO 面板采的是引擎回答，不受影响。agentskillshub 那边的记录在它的 ops/geo/experiments.json 和 ops/edge-proxy/README.md。"
+    },
+    {
+      "date": "2026-12-06",
+      "note": "全站浏览器端改动 + 两页非冻结页（不是实验，没改任何题目对应页面的正文，冻结页服务端 HTML 0 变更；合并上线日以 PR 合并为准）：UI/UX 巡检 PR。(1) Google One Tap 在手机、平板上不再自动弹（底部弹层盖住首屏约 22%，也是全站手机端 CLS 0.063 的唯一来源；电脑照旧）——会影响手机端的登录数和停留类指标，读 GA4/PostHog 时算作变量；(2) 页头冻结判断按中间件 rewrite 之后的路径算：/ 在浏览器里不再从冻结版导航换成新导航（修 React #418），服务端渲染不变；(3) /go-global/ai-readiness（中英）手机上月榜入口挪到体检工具下面、出结果后自动滚到报告、输入框换成规整域名；(4) Claude 库详情页数据标签 gray-400 → gray-500（白底 2.60:1 → 4.84:1）。"
+    },
+    {
+      "date": "2026-12-05",
+      "note": "全站性改动，碰到冻结页（12-06 补记，读数时算作变量）：758ca502（PR #13，12-05 03:16 UTC 合并上线）。Wikidata 的两个条目 Q141986406（Agent Skills Hub）和 Q141735092（130K 数据集）12-05 00:32 UTC 被 Wikidata 管理员删除（理由：不符合收录标准），这个提交把指向它们的链接从 src/lib/profiles.ts 拿掉。碰到冻结页的只有一处：全站 JSON-LD 里 Agent Skills Hub 节点的 sameAs 从 2 条变成 1 条（只剩 Crunchbase），这个节点在 [lang] layout 里，32 个冻结页都带。拿掉的是一条已经打不开的链接，页面上看得见的文字没变。12-06 逐页抓线上核对：32 个冻结页都有这个节点，没有一页还带 wikidata.org，也没有一页输出 130K 数据集节点（数据集节点少的那条 sameAs 只影响 /research 和引用它的非冻结文章页）。同一提交里非冻结的改动：/research 的外部标识列表和引用格式、llms.txt、联系页、六层协议栈指南里提到这两个条目的文字，以及第二篇论文的数量口径（130K → 105K+）。"
+    },
+    {
+      "date": "2026-12-06",
+      "note": "页面改动（1 页，不是冻结页，不是实验，没有对应题目）：/zh/prompts/chatgpt-images-2-6（ChatGPT Images 2.6 图片库中文列表页）开头加一句署名「这是 Jason Zhu（jasonzhu.ai）整理的…」，CollectionPage JSON-LD 加 author → #person。起因：12-06 对照爬虫日志抽查 AI 现场读得最多的 19 页，开头没署名的 7 页里只有这一页不在冻结名单里（12-01 那批 1,495 页没加到它）。/en 那页是冻结页，用 isFrozenPath 隔开，现在不加，2027-01-02 名单解冻后随同一段代码出现。改前改后同一环境各构建一次：32 个冻结页的 64 个 .html/.rsc 文件归一化后全部一致，这一页的两个文件变了。这页的源文件 page.tsx 和冻结的 /en 页共用，本机提交守卫按路径拦下，Jason 12-06 同意放行（ALLOW_FROZEN_EDIT=1）。另外 6 页都是冻结页，解冻前不动。"
+    },
+    {
+      "date": "2026-12-07",
+      "note": "全站性改动（不是实验，没改任何题目对应页面的正文，冻结页 0 变更；合并上线日以 PR 合并为准）：文章页和快讯页标题下的 Google 按钮改名。Google 12-01 把搜索的「首选来源」和 Discover 的「关注」合并成「收藏夹」（Favorites），文档（developers.google.com/search/docs/appearance/favorites）要求自己设计的按钮和深层链接把文案改成「添加到收藏夹 / Add to favorites」。本站按钮文案从「设为 Google 首选来源 / as preferred source on Google」改成「添加到 Google 收藏夹 / to favorites on Google」，链接从 google.com/preferences/source?q= 改成 google.com/preferences/favorites?q=（旧链接本来就 302 到新链接）。按钮出现的页面没变（非冻结博客文章页、快讯详情页、快讯列表页，构建后共 689 个 html）；32 个冻结页本来就没有这个按钮，改动前后各构建一次对比，32 页的 345 个输出文件（html、rsc、meta 和分段 rsc）除构建编号外逐字节一致。ASH 11 个博客页同时改同样的文案和链接（冻结的 /blog/securing-117k-ai-skills/ 英文页本来就没有这个按钮，没动）。"
+    },
+    {
+      "date": "2026-12-08",
+      "note": "不是实验，只更新了数据页（冻结页 0 变更）：按每月惯例重跑 ops/geo/crawler_stats.py --until 2026-12-01，更新 /research/ai-crawlers（中英）及 /data/ai-crawlers/ 下载文件（ai-crawlers-2026-11.csv 补全 11 月整月、ai-crawlers-latest.json）。爬虫日志截至 2026-11-30（UTC，共 36 天，总请求 301,737、AI 爬虫 78,627、IP 段核验通过 31.8%），引用面板截至 2026-12-07。同时修正 crawler_stats.py 在遇到 0 回答的 incomplete 失败面板文件（如 results-2026-11-30.json）时跳过而非中止，与 panel_run.previous 口径一致。"
     }
   ],
   "experiments": [

@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-11-29T01:27:35.414Z",
- "statsCheckedAt": "2026-11-29T01:27:35.414Z",
+ "updatedAt": "2026-12-08T01:27:43.688Z",
+ "statsCheckedAt": "2026-12-08T01:27:43.688Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -48,6 +48,66 @@
      "url": "https://pbs.twimg.com/media/HWVnpwHbcAA9WMO.jpg",
      "width": 1218,
      "height": 340
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127505872947400930",
+   "url": "https://x.com/Angaisb_/status/2127505872947400930",
+   "author": {
+    "handle": "Angaisb_",
+    "name": "Angel 🎄"
+   },
+   "postedAt": "2026-11-30T20:51:41.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "对半切开汉堡特写：GPT Image 2 与 2.6 对比",
+    "en": "Halved cheeseburger close-up: GPT Image 2 vs 2.6"
+   },
+   "summary": {
+    "zh": "作者用简短提示词对比了 GPT Image 2 与 GPT Image 2.6 生成的对半切开汉堡特写图，并在回复中展示了与 Nano Banana 模型的噪点对比。",
+    "en": "Comparison of a close-up hamburger image generated with GPT Image 2 and GPT Image 2.6 using a short prompt, with Nano Banana comparisons in replies."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/Angaisb_/status/2127505872947400930",
+    "text": "Hamburger cut in half, black background, close up"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 2",
+    "Nano Banana Pro"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 175865,
+    "likes": 404,
+    "replies": 86,
+    "reposts": 11,
+    "bookmarks": 65,
+    "checkedAt": "2026-12-02T01:18:38.343Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYZqkz-XAAACN9V.jpg",
+     "width": 1024,
+     "height": 1024
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYZqlGZWQAAKAaO.jpg",
+     "width": 1024,
+     "height": 1024
     }
    ],
    "evidence": {
@@ -270,6 +330,69 @@
      "width": 1440,
      "height": 810,
      "durationSec": 7
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127394792141476137",
+   "url": "https://x.com/Maercihh/status/2127394792141476137",
+   "author": {
+    "handle": "Maercihh",
+    "name": "Maercih"
+   },
+   "postedAt": "2026-11-30T13:30:18.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "三张摄影与极简插画拼接海报",
+    "en": "Split-layout photo and minimalist print poster trio"
+   },
+   "summary": {
+    "zh": "使用 GPT-Image-2.6 基于上传照片生成的极简建筑海报，上方保留胶片感实景摄影，下方搭配水彩微缩建筑插画。",
+    "en": "A two-part minimalist architectural poster generated with GPT-Image-2.6 from an uploaded photograph, pairing a top film-style photo with a small watercolor miniature below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Maercihh/status/2127394792141476137",
+    "text": "{\n\"aspect_ratio\": \"3:4\",\n\"style\": \"minimalist architectural editorial poster, cinematic photography paired with fine-art print design\",\n\"reference_instructions\": {\n\"use_uploaded_image\": true,\n\"preserve_subject\": true,\n\"preserve_architecture\": true,\n\"preserve_recognizable_landmarks\": true,\n\"preserve_original_composition\": false,\n\"instruction\": \"Use the uploaded photograph as the primary reference. Accurately preserve the recognizable buildings, architecture, skyline, structures, and distinctive visual identity of the location while transforming it into a sophisticated minimalist poster composition.\"\n},\n\"composition\": {\n\"layout\": \"vertical editorial poster\",\n\"structure\": \"two-part visual composition\",\n\"top_section\": {\n\"size\": \"approximately 60 percent of the canvas\",\n\"content\": \"a realistic photographic view of the uploaded location\",\n\"treatment\": \"warm late-afternoon sunlight, subtle film grain, natural atmospheric perspective, muted cinematic colors\",\n\"framing\": \"wide architectural composition with the main landmark clearly visible\",\n\"photographic_style\": \"35mm film photography, realistic textures, natural imperfections, soft sunlight and gentle shadows\"\n},\n\"middle_section\": {\n\"transition\": \"large uninterrupted area of warm ivory textured paper\",\n\"spacing\": \"generous negative space\",\n\"divider\": \"no visible hard border, clean separation between photograph and artwork\"\n},\n\"bottom_section\": {\n\"size\": \"approximately 35 percent of the canvas\",\n\"content\": \"a miniature artistic reconstruction of the same cityscape or architecture\",\n\"placement\": \"small, centered horizontally and positioned within the lower half\",\n\"scale\": \"tiny architectural diorama-like composition surrounded by expansive empty space\",\n\"style\": \"soft watercolor, gouache, muted architectural illustration, slightly faded vintage print\",\n\"details\": \"retain the recognizable silhouettes and relative positions of the important structures while simplifying minor details\"\n}\n},\n\"background\": {\n\"color\": \"warm cream, ivory, pale beige\",\n\"texture\": \"subtle fine-grain handmade paper texture, delicate fibers, vintage print imperfections\",\n\"appearance\": \"matte, elegant, tactile, minimal\"\n},\n\"color_palette\": {\n\"primary\": [\n\"warm ivory\",\n\"sand beige\",\n\"muted terracotta\",\n\"dusty blue\",\n\"soft gray\",\n\"faded olive\"\n],\n\"saturation\": \"low to moderate\",\n\"grading\": \"warm nostalgic film color grading\"\n},\n\"typography\": {\n\"text\": \"CITY IN SOFT LIGHT.\",\n\"placement\": \"centered beneath the miniature illustration\",\n\"font_style\": \"elegant serif typography\",\n\"letter_spacing\": \"wide tracking\",\n\"font_size\": \"small and understated\",\n\"color\": \"muted dark brown\",\n\"alignment\": \"center\",\n\"additional_text\": \"none\"\n},\n\"visual_mood\": [\n\"quiet\",\n\"nostalgic\",\n\"minimalist\",\n\"architectural\",\n\"poetic\",\n\"editorial\",\n\"museum-quality\"\n],\n\"lighting\": {\n\"photographic_section\": \"soft golden-hour sunlight\",\n\"illustration_section\": \"diffused warm light\",\n\"shadows\": \"gentle and natural\"\n},\n\"rendering\": {\n\"photorealism\": \"high in the upper photograph\",\n\"illustration\": \"painterly and subtly imperfect in the lower miniature\",\n\"texture\": \"visible paper grain throughout\",\n\"quality\": \"premium art print, refined visual storytelling, sophisticated design magazine aesthetic\"\n},\n\"constraints\": [\n\"Do not invent or replace the main architecture\",\n\"Do not distort recognizable buildings\",\n\"Keep the upper photograph realistic\",\n\"The lower illustration must depict the same location as the photograph\",\n\"The lower illustration should be significantly smaller than the upper photograph\",\n\"Maintain large amounts of negative space\",\n\"Avoid clutter\",\n\"Avoid excessive decorative elements\",\n\"Avoid modern graphic design clutter\",\n\"No borders\",\n\"No watermark\",\n\"No extra text\",\n\"No logos\"\n]\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 100605,
+    "likes": 1306,
+    "replies": 50,
+    "reposts": 85,
+    "bookmarks": 1332,
+    "checkedAt": "2026-12-01T17:28:02.713Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYYGNGNbQAADM0y.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYYGNGDaoAA21wc.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYYGNGObgAAwh6r.jpg",
+     "width": 1086,
+     "height": 1448
     }
    ],
    "evidence": {
@@ -820,6 +943,122 @@
    }
   },
   {
+   "id": "2128425217190150557",
+   "url": "https://x.com/MissDelulu9/status/2128425217190150557",
+   "author": {
+    "handle": "MissDelulu9",
+    "name": "Eesha"
+   },
+   "postedAt": "2026-12-03T09:44:50.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "千禧复古风闪光灯三格人像拼贴",
+    "en": "Three-panel Y2K flash portrait collage"
+   },
+   "summary": {
+    "zh": "作者使用 ChatGPT 中的 GPT Image 2.6 搭配详细提示词生成的三格 Y2K 风格女性竖版拼贴照片。",
+    "en": "A three-panel Y2K-inspired vertical photo collage of a woman created using GPT Image 2.6 on ChatGPT with a detailed text prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/MissDelulu9/status/2128425217190150557",
+    "text": "Create an ultra-realistic, high-definition vertical 9:16 Y2K-inspired photo collage featuring the same beautiful adult woman consistently in all three panels. Cute, glamorous Japanese beauty with long, voluminous silky dark hair, natural glowing skin, soft fox-eye makeup, long lashes, glossy pink lips, and delicate feminine features.\n\nTOP PANEL- extreme close-up selfie, looking directly into the camera with one eye open and the other eye playfully winking, soft strands of hair framing her face.\n\nMIDDLE PANEL- glamorous over-the-shoulder pose, body turned away while she looks back at the camera, long voluminous hair flowing naturally and softly crossing part of her face.\n\nBOTTOM PANEL- intimate close-up very near the lens, long hair naturally covering one eye, subtle cute pout, dreamy confident expression.\n\nPale neutral background, authentic early-2000s Y2K digital camera aesthetic, iPhone direct flash photography, bright flash highlights, slight natural overexposure, soft shadows, vintage digital grain, subtle motion softness, candid imperfect framing.\n\nNo text, no watermark, no distortion, no warped face, no asymmetrical eyes, no duplicate features, no face variation, no blurry facial details."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 51240,
+    "likes": 448,
+    "replies": 59,
+    "reposts": 36,
+    "bookmarks": 346,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmvcsAbgAAPBfC.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129176345209123215",
+   "url": "https://x.com/Just_sharon7/status/2129176345209123215",
+   "author": {
+    "handle": "Just_sharon7",
+    "name": "Sharon Riley"
+   },
+   "postedAt": "2026-12-05T11:29:33.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "带原图对照的复古衬线大字海报系列",
+    "en": "Vintage print posters with serif titles and photo insets"
+   },
+   "summary": {
+    "zh": "创作者使用详细提示词，通过 TapNow 上的 GPT Image 2.6 将上传照片转换为复古半调印刷风格海报。",
+    "en": "A vintage halftone editorial poster created from an uploaded photo using a detailed prompt with GPT Image 2.6 on TapNow."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Just_sharon7/status/2129176345209123215",
+    "text": "Using the uploaded photo, create a poetic, vintage print-style poster in a vertical 3:4 aspect ratio.\n\nFirst, study the photo carefully and choose the subject that is most distinctive and lends itself naturally to extending upward. Preserve the key scene, viewpoint, pose, and relationships between subjects in the original photo, and do not add unnecessary objects.\n\nMake the top third of the image a clean area of negative space in a warm off-white paper color. Place a short English poem in two lines that echoes the mood of the photo, using a small, understated typewriter font.\n\nIn the center of the image, choose one short English word that fits the photo’s theme and set it in large uppercase serif letters with strong thick-and-thin contrast, large enough to span the image.\n\nHave the realistic photographic subject extend naturally upward from the original scene at the bottom, crossing the large letters and partially obscuring some of their strokes, then clearly extend beyond the tops of the letters into the off-white negative space.\n\nThe subject must remain connected to the original scene and retain natural proportions. Prioritize adjusting the letter placement and framing. Do not unnaturally stretch the head or neck, distort the body, or create floating objects. Keep the letters only partially obscured so the word remains legible.\n\nFinish the entire poster as one continuous visual. Use the subject’s outlines, lighting, background colors, and halftone dot density to create a natural transition between the photo and the negative space between the letters and around the subject. Avoid compositing that looks like a rectangle split into upper and lower sections, straight boundaries, white edges from cutouts, and unnatural gradients.\n\nChoose the color of the large letters from colors present in the original photo, such as flower petals, fruit, branches and leaves, walls, feathers, or water. Harmonize it with the dominant colors across the image while ensuring sufficient legibility and contrast. It does not have to be blue. Use a darker shade of the same color family for the short poem and labels for details.\n\nWhile emphasizing the mood created by the lighting and colors in keeping with the original photo, preserve its distinctive characteristics and recognizability.\n\nAdd fine, densely packed, clearly visible circular color printing halftone dots within the large letters and the stylized photo. You may introduce slight misregistration in the cyan, magenta, yellow, and other ink dots. Make the dots dense in dark areas and sparse in light areas.\n\nFinish the whole image to resemble vintage magazine color halftone printing, rather than merely looking like noise or scratches. Preserve the realistic photographic texture of the subject, and keep the off-white negative space at the top relatively clean.\n\nIn the upper right, place a thumbnail of the original photo measuring approximately 15–18% of the image width. Display the entire original photo without cropping or color correction, maintaining its aspect ratio. Add a thin border and an accurate “ORIGINAL” label, positioning it so it does not overlap the poem or subject.\n\nFinish the overall design as understated, refined, and poetic. Ensure the English text is accurate, and do not add unnecessary titles, new watermarks, or unrelated decorations.\n\nOutput only one finished poster. Do not present it as a collage or mockup."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 50644,
+    "likes": 340,
+    "replies": 63,
+    "reposts": 28,
+    "bookmarks": 163,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYxPWlrWYAA9vR-.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYxPWllXUAADv4d.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYxPWlqXMAAwTKk.jpg",
+     "width": 880,
+     "height": 1168
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118360718554894395",
    "url": "https://x.com/gbroai/status/2118360718554894395",
    "author": {
@@ -1006,6 +1245,70 @@
    }
   },
   {
+   "id": "2128426708592443680",
+   "url": "https://x.com/VaneAILab/status/2128426708592443680",
+   "author": {
+    "handle": "VaneAILab",
+    "name": "不叫韦恩"
+   },
+   "postedAt": "2026-12-03T09:50:46.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "zh",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "36 款杂志风排版封面设计合集",
+    "en": "36 editorial magazine cover designs"
+   },
+   "summary": {
+    "zh": "作者开源的 GPT Image 2.6 百变封面 Skill，内置 99 种封面风格，可通过编号将照片生成对应风格封面。",
+    "en": "An open-source GPT Image 2.6 Skill offering 99 cover styles that turns user photos into styled covers by selecting a style number."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 44278,
+    "likes": 645,
+    "replies": 22,
+    "reposts": 78,
+    "bookmarks": 839,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzDcb0AAKRYA.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzPMboAE5Mx_.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzDebYAAoS8S.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYmwzDyacAA_cpP.jpg",
+     "width": 900,
+     "height": 1200
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124563674811474170",
    "url": "https://x.com/AmControo/status/2124563674811474170",
    "author": {
@@ -1051,6 +1354,57 @@
      "url": "https://pbs.twimg.com/media/HXv3ZLyWgAATAXA.jpg",
      "width": 838,
      "height": 556
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128495530393149689",
+   "url": "https://x.com/SFYakuzaWars/status/2128495530393149689",
+   "author": {
+    "handle": "SFYakuzaWars",
+    "name": "Street Fighter: Yakuza Wars"
+   },
+   "postedAt": "2026-12-03T14:24:14.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "樱与卡琳极道风结局动画",
+    "en": "Sakura vs. Karin yakuza anime ending animation"
+   },
+   "summary": {
+    "zh": "《樱花大战花凛》第三部结局片段，作者结合参考图、GPT Image 2.6 与 Dreamina 平台上的 Seedance 2.0 制作。",
+    "en": "An ending scene video for 'Sakura Vs Karin - Part 3 (Yakuza Wars)' made using GPT Image 2.6, reference images, and Seedance 2.0 on Dreamina."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance",
+    "Dreamina"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 44203,
+    "likes": 1763,
+    "replies": 3,
+    "reposts": 100,
+    "bookmarks": 820,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128493126696239104/vid/avc1/1280x720/lt6qAN4YLNKXUo-c.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128493126696239104/img/R83NzqJbe1bWJXq4.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 26
     }
    ],
    "evidence": {
@@ -1833,6 +2187,77 @@
      "url": "https://pbs.twimg.com/media/HXtoyNFawAADtBM.jpg",
      "width": 1086,
      "height": 1448
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129245249939611938",
+   "url": "https://x.com/sipteaandcoffee/status/2129245249939611938",
+   "author": {
+    "handle": "sipteaandcoffee",
+    "name": "kold Coffee"
+   },
+   "postedAt": "2026-12-05T16:03:21.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "复古博物风镂空大字拼贴海报系列",
+    "en": "Vintage collage posters with photo-filled giant typography"
+   },
+   "summary": {
+    "zh": "创作者使用 Higgsfield 上的 GPT Image 2.6，根据上传照片和长篇提示词生成融合摄影、大号衬线字体与版画插画的复古海报。",
+    "en": "A conceptual vintage editorial poster combining an uploaded photo, oversized serif typography, and engraved-style illustrations, generated with GPT Image 2.6 on Higgsfield."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sipteaandcoffee/status/2129245249939611938",
+    "text": "Using the uploaded photograph, create an exceptionally artistic, conceptual vintage editorial poster in a vertical 3:4 aspect ratio. Combine realistic photography, oversized typography, delicate botanical-style illustrations, and sophisticated vintage color printing into one seamless visual composition.\n01 — Conceptual Interpretation\nCarefully analyze the uploaded photograph and identify its most distinctive subject, emotional atmosphere, visual symbolism, and environmental details.\nChoose one meaningful English word containing approximately 3–7 letters that captures the deeper essence of the photograph, rather than simply describing its subject.\nFor example: BLOOM, STILL, ESCAPE, WONDER, ROOTS, DRIFT, or ECHO.\n02 — Typography as a Photographic Portal\nPlace the selected word across the central area of the poster using enormous uppercase high-contrast Didone serif typography, occupying approximately 85–90% of the canvas width.\nInstead of filling the letters with solid colors, transform their interiors into photographic windows revealing the original environment.\nThe photograph must remain spatially continuous across the letters, as though the typography is a series of openings into another world.\nUse the negative spaces between the letters to create an elegant contrast against the warm ivory paper background.\n03 — Breaking the Boundaries\nAllow the photograph’s most recognizable subject to emerge naturally from inside the typography and extend beyond the letter boundaries into the surrounding negative space.\nCreate a gradual visual transformation across three artistic states:\nInside the letters: authentic, realistic photography with rich environmental details.\nCrossing the letter boundaries: realistic photographic textures combined with fine vintage halftone printing.\nBeyond the typography: delicate hand-drawn engraved illustrations, intricate ink contours, and subtle stippling.\nThe transformation must follow the subject’s natural anatomy, contours, structure, and direction. Never stretch, distort, duplicate, or unnaturally reposition the subject.\nFor example, a real flower may gradually transform into an antique botanical engraving, a bird’s feathers may become delicate ink illustrations, or an architectural structure may dissolve into precise architectural line drawings.\n04 — The Invisible World\nIntroduce subtle illustrated details inspired exclusively by the original photograph, revealing its hidden visual language.\nThese may include delicate botanical structures, feather patterns, water ripples, architectural contours, organic growth lines, or environmental textures.\nArrange these illustrations asymmetrically around the typography, allowing some details to disappear naturally into the surrounding paper.\nDo not introduce unrelated objects or decorative elements.\n05 — Poetic Micro-Typography\nIn the upper-left corner, place a short, original two-line English poem inspired by the emotional atmosphere of the photograph.\nUse a small vintage typewriter font with generous line spacing.\nExample:\nSome worlds are never seen,\nuntil we look beyond the surface.\nNear the bottom, add a discreet editorial annotation consisting of three meaningful words separated by small dots, reflecting the photograph’s conceptual qualities.\nExample: MEMORY · NATURE · TIME\nKeep all text minimal, accurate, and visually subordinate to the main composition.\n06 — Original Photograph Archive\nPlace a small thumbnail of the complete original photograph in the lower-right corner, approximately 14–16% of the canvas width.\nPreserve its original aspect ratio, colors, and composition without cropping.\nSurround it with a thin archival border and add a small monospaced label:\n“FIG. 01 — ORIGINAL”\nMake it resemble a carefully catalogued reference from an antique artist’s visual journal.\n07 — Intelligent Color Palette\nExtract three or four dominant colors directly from the original photograph.\nUse these colors for the photographic interiors, engraved illustrations, halftone dots, and editorial typography.\nMaintain a warm ivory paper background, approximately #F5EFE3.\nAvoid arbitrary colors, oversaturation, artificial neon effects, and modern digital gradients.\n08 — Authentic Vintage Printing\nReproduce the tactile appearance of a beautifully preserved vintage art publication.\nIncorporate:\nFine circular CMYK halftone dots.\nDelicate copperplate-style engravings.\nIntricate cross-hatching and stippling.\nSubtle ink misregistration.\nNatural ink absorption into uncoated paper.\nDense printing dots in shadows and sparse dots in highlights.\nPreserve the realistic photographic quality of the original subject while making the illustrated transformation visually convincing.\n09 — Overall Art Direction\nCombine the aesthetics of Swiss editorial design, antique scientific journals, vintage botanical publications, surrealist photographic typography, and contemporary museum exhibition posters.\nThe composition should feel intellectual, poetic, mysterious, minimal, and collectible.\nMaintain approximately 35–40% clean negative space. Establish a strong visual hierarchy and a seamless relationship between photography, typography, and illustration.\nNo rectangular collage boundaries, artificial cutout edges, unnecessary decorations, excessive text, watermarks, mockups, or multiple poster variations.\nOutput only one exceptionally refined, high-resolution finished poster in a vertical 3:4 aspect ratio."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32784,
+    "likes": 268,
+    "replies": 39,
+    "reposts": 19,
+    "bookmarks": 195,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYyZBl1WMAAz4e2.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYyZBliWoAA6uyV.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYyZBm0W4AA8lYL.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYyZBlpXUAABU6w.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -2976,6 +3401,75 @@
    }
   },
   {
+   "id": "2127585252004806717",
+   "url": "https://x.com/DeepBlueX0/status/2127585252004806717",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-01T02:07:07.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "古镇中的魏晋风露肩汉服旅拍人像",
+    "en": "Candid Wei-Jin hanfu portraits in an ancient water town"
+   },
+   "summary": {
+    "zh": "使用 GPT Image 2.6 生成的一组 6 张 9:16 竖版人像，展示身着改良魏晋风服饰的女性在旅行途中的抓拍瞬间，并附带了完整提示词。",
+    "en": "A series of six 9:16 vertical portraits generated with GPT Image 2.6 depicting a woman in modern Wei-Jin style garments captured as candid iPhone travel snapshots."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2127585252004806717",
+    "text": "魏晉風交領衫裙 × 新中式剪裁 × iPhone 隨手抓拍 × Oriental Editorial × Poetic Fragility。\n\n整組保持同一位二十多歲成年東亞女性，小巧精緻的五官，白皙粉嫩的肌膚，深色長髮，身材高挑修長，突出上圍曲線，腰身纖細。\n\n身穿輕盈雅致的魏晉風交領衫裙，融合新中式非對稱剪裁，單側露肩，低位交領自然交疊，領口舒展，展現鎖骨與上胸的柔美曲線，自然收腰，含蓄而富有鬆弛感。\n\n配色、材質、衣袖、紋樣、髮型與配飾獨立抽取，同組服飾造型各異。\n\n每張從零構思一件旅行途中正在發生的小事，捕捉人物尚未整理好自己的一瞬間。讓破碎感源於偶然性、細微失序、不完美的細節與未完成的動作，呈現自然的情緒張力與故事餘韻。\n\n人物的表情、情緒、視線、頭部朝向與肢體動作隨事件自然變化，同組各異。\n\n根據事件自由決定場景、天氣、光線、景別、機位與構圖。iPhone 原相機成像，自然曝光、真實色彩與細膩肌膚質感，具有私人旅行相冊的抓拍感。\n\n9:16 原生直式，每張分別生成獨立單圖。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 22652,
+    "likes": 451,
+    "replies": 10,
+    "reposts": 23,
+    "bookmarks": 277,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfJabQAAXjq0.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfJSbUAABKt3.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfKSacAAvDgN.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYazfJOb0AAhGBr.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123822959085412744",
    "url": "https://x.com/Just_sharon7/status/2123822959085412744",
    "author": {
@@ -3726,6 +4220,77 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 52
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127748910110404659",
+   "url": "https://x.com/sipteaandcoffee/status/2127748910110404659",
+   "author": {
+    "handle": "sipteaandcoffee",
+    "name": "kold Coffee"
+   },
+   "postedAt": "2026-12-01T12:57:26.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "实景摄影与 3D 积木微缩对照海报",
+    "en": "Split-screen posters pairing photos with 3D block dioramas"
+   },
+   "summary": {
+    "zh": "通过 TapNow 调用 GPT Image 2.6 制作的 3:4 上下分栏海报，上方保留上传的原图，下方将其重构为同色系等轴测积木雕塑与排版文字。",
+    "en": "Split 3:4 design posters generated with GPT Image 2.6 on TapNow, pairing an uploaded photograph on top with a matching isometric modular block sculpture and typography below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sipteaandcoffee/status/2127748910110404659",
+    "text": "Transform each uploaded photograph into an independent, premium design poster. Do not combine multiple images into a collage; each photograph must be processed and exported separately. Use a 3:4 vertical composition, divided horizontally into two strictly equal sections, each occupying exactly 50% of the canvas.\n\nUpper Half — Refined Original Photography\n\nPreserve the original photograph, maintaining the subject’s structure, spatial relationships, authentic materials, natural lighting, shadows, and original color atmosphere. Apply only subtle, sophisticated photographic color grading to achieve the aesthetic quality of an art magazine, independent publication, or fine-art photography exhibition.\n\nThe surrounding environment may be naturally extended to accommodate the aspect ratio, but the main subject must never be stretched, distorted, or altered.\n\nLower Half — Healing-Inspired 3D Isometric Block Sculpture\n\nExtract the photograph’s most recognizable subjects, silhouettes, poses, and narrative relationships. Following the creative process of deconstruction → selection → refinement → reconstruction, transform them into a soothing modular block sculpture with a three-dimensional, isometric spatial aesthetic.\n\nPrioritize the subject’s most distinctive volumetric proportions, structural axes, curves, intersections, layering, occlusion, and negative space. Reorganize these elements using rounded, simplified, tactile modular forms.\n\nAvoid reproducing every original detail, but ensure that the sculpture remains immediately recognizable and visually connected to the photograph above.\n\nAdapt the composition to the subject’s visual center of gravity, directional movement, posture, and spatial relationships. Establish visual rhythm through:\n\nContrasting large and small modular forms.\nStaggered heights and layered arrangements.\nIntersecting foreground and background elements.\nSelectively floating components.\nVariations in visual density.\nGenerous negative space.\n\nThe blocks may connect, stack, nest, intersect, pass through one another, or shift naturally out of alignment. The reconstructed subject should retain its original identity while expressing the sculptural sophistication and playful imagination of contemporary designer art toys.\n\nAvoid mechanical disassembly and simplistic pixelated interpretations.\n\nColor Palette — Derived Exclusively from the Original Photograph\n\nThe color palette must be developed directly from the photograph in the upper half.\n\nFirst, identify the photograph’s most vibrant and recognizable dominant color relationships, overall color temperature, brightness hierarchy, warm and cool interactions, and essential accent colors.\n\nThen reinterpret these colors into a softer, clearer, brighter, and more airy, soothing color system.\n\nPreserve the original photograph’s chromatic identity and emotional memory while moderately increasing brightness, reducing harsh contrasts, and eliminating muddy or visually distracting tones. The resulting palette should feel gentle, playful, lightweight, refined, and sophisticated.\n\nEach photograph must naturally generate its own unique color palette. Do not use a predetermined color scheme or introduce colors absent from the original photograph simply to achieve a soothing aesthetic.\n\nCreate visual rhythm through dominant color areas, secondary color layers, tonal variations within the same color families, and minimal vibrant accents.\n\nThe sculpture should appear visually rich without becoming cluttered, charming without being overly sweet, and soft without losing vitality.\n\nMaterial and Texture\n\nUse delicate matte materials with soft, diffuse light reflection and subtle tactile qualities inspired by paper pulp, natural wood, powdery wax, or soft-touch materials.\n\nAll modular forms should feature smoothly rounded edges, refined surface textures, and gentle, natural shadows.\n\nAvoid glossy plastic highlights, metallic finishes, heavy CGI rendering, and inexpensive toy-like textures.\n\nTypography — Premium Editorial Micro-Typography\n\nDevelop a lightweight, sophisticated editorial typography system.\n\nExtract a meaningful 2–5-word title inspired by the photograph’s lighting, movement, spatial composition, emotional atmosphere, or symbolic meaning.\n\nComplement the title with a limited selection of descriptive words, location names, identification numbers, directional labels, or miniature annotations. Do not include years.\n\nTypography may follow the edges of the blocks, modular gaps, visual axes, or negative spaces. Text may also intersect with, partially overlap, sit behind, or align with sculptural forms, allowing typography to become an organic part of the overall composition rather than a separate decorative element.\n\nOverall Visual Direction\n\nAuthentic Photography × Soothing Modular Block Sculpture × Isometric Space × Original Color Reinterpretation × Premium Editorial Design\n\nThe final poster should feel gentle, airy, playful, peaceful, refined, imaginative, and sophisticated without appearing childish.\n\nWhether the original subject is a person, animal, plant, architectural structure, everyday object, food, vehicle, or natural landscape, develop a unique modular sculpture and color palette based entirely on the photograph’s inherent structure, visual characteristics, and color relationships.\n\nAvoid fixed color palettes, LEGO-style replication, children's cartoon aesthetics, commercial toy product displays, generic compositions, and repetitive template-based designs.\n\nEvery poster should feel like a thoughtfully curated, collectible piece of contemporary visual art."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17588,
+    "likes": 174,
+    "replies": 35,
+    "reposts": 12,
+    "bookmarks": 54,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9UW4AAJP4l.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9UXYAAMHax.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9TXoAAaY6A.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYdIS9WWcAAuqGj.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -4660,6 +5225,56 @@
    }
   },
   {
+   "id": "2128968839131959413",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2128968839131959413",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-12-04T21:45:00.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "ja",
+   "kind": "work",
+   "category": "gif",
+   "title": {
+    "zh": "阳光卧室里女仆喊人起床动画",
+    "en": "Anime maid waking someone up on a sunlit bed, animation"
+   },
+   "summary": {
+    "zh": "创作者使用 ChatGPT Images 2.6 与 Seedance 2.5 制作的角色唤醒场景动画，并在回复中表示曾指示画面生成热气。",
+    "en": "An animation depicting a character waking someone up, created with ChatGPT Images 2.6 and Seedance 2.5, with the creator noting they instructed it to show steam."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14727,
+    "likes": 613,
+    "replies": 11,
+    "reposts": 40,
+    "bookmarks": 162,
+    "checkedAt": "2026-12-07T01:26:37.525Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128851260136984576/vid/avc1/720x966/iG0LiGm-SIHscr3-.mp4",
+     "poster": "https://pbs.twimg.com/media/HYszSbmaYAEKmlE.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118271313764925886",
    "url": "https://x.com/CuiMao/status/2118271313764925886",
    "author": {
@@ -4699,6 +5314,121 @@
      "width": 308,
      "height": 302,
      "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129331226846621908",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2129331226846621908",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-12-05T21:45:00.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "海滩上坏笑的双马尾二次元少女动画",
+    "en": "Mischievous twin-tailed anime girl on beach, animation"
+   },
+   "summary": {
+    "zh": "创作者使用 ChatGPT Images 2.6 与 Seedance 2.5 制作的《いたずらっ子》作品，未公开提示词。",
+    "en": "A character work titled \"いたずらっ子\" created using ChatGPT Images 2.6 and Seedance 2.5; no prompt was published."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14669,
+    "likes": 680,
+    "replies": 11,
+    "reposts": 44,
+    "bookmarks": 167,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2129228208063332352/vid/avc1/720x966/WyRbKa_oFQXA1zXE.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/media/HYyLGZ1aEAAhbls.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127108231008850187",
+   "url": "https://x.com/sipteaandcoffee/status/2127108231008850187",
+   "author": {
+    "handle": "sipteaandcoffee",
+    "name": "kold Coffee"
+   },
+   "postedAt": "2026-11-29T18:31:36.000Z",
+   "addedAt": "2026-12-01",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "摄影与蓝色图解对照的编辑风双联海报三张",
+    "en": "Three editorial diptych posters pairing photos and diagrams"
+   },
+   "summary": {
+    "zh": "一组概念双联海报作品，创作者在 TapNow AI 上使用 GPT Image 2.6，将上传的照片转化为上方写实画面与下方钴蓝色半色调科普图解的结构。",
+    "en": "A conceptual diptych poster transforming an uploaded photograph into an upper reality section and a lower cobalt-blue halftone educational section, made with GPT Image 2.6 on TapNow AI."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sipteaandcoffee/status/2127108231008850187",
+    "text": "CONCEPTUAL DIPTYCH\n\nTransform the uploaded photograph into a 3:4 vertical, intellectually driven, minimalist editorial diptych poster that explores the relationship between visual reality, symbolic interpretation, and human knowledge. Divide the composition horizontally into two precisely equal sections (50% each), without borders, shadows, or dividing lines.\n\nThe poster should communicate a meaningful educational concept rather than simply presenting a decorative transformation of the photograph.\n\nUpper Half — Reality & Observation\n\nPreserve the original photographic subject, composition, colors, lighting, textures, and emotional atmosphere.\nAllow only minimal cropping to accommodate the layout.\nPresent the photograph as visual evidence of reality, representing what the human eye observes.\nDo not include typography, illustrations, or graphic overlays.\n\nLower Half — Knowledge & Conceptual Interpretation\n\nAnalyze the photograph to identify its underlying scientific, psychological, philosophical, cultural, or environmental significance.\nExtract the primary subject and remove its original background.\nReconstruct the subject using cobalt blue (#1756A9) circular halftone dots, symbolizing the transformation of visual information into structured knowledge.\nPlace the subject against a warm cream-white (#F8F2E7) paper background.\nScale the subject to occupy approximately 35–45% of the section's width and 30–40% of its height.\nIntroduce 4–7 bright yellow (#FFD21F) geometric squares representing meaningful concepts such as perception, memory, evolution, time, energy, human behavior, or interconnected systems.\nArrange these squares through intentional displacement, transparency, and overlapping print effects.\nIncorporate subtle scientific diagrams, microscopic patterns, measurement lines, directional arrows, abstract data points, or anatomical structures only when conceptually relevant.\nUse delicate annotations to explain the relationship between the subject and its deeper meaning.\nEvery graphic element must serve an intellectual purpose rather than merely functioning as decoration.\n\nTypography & Educational Message\n\nGenerate an original, thought-provoking 2–4-word uppercase English title based on the photograph's deeper meaning.\n\nUse an elegant cobalt-blue Didone serif typeface, accompanied by a short educational statement that reveals an interesting fact, philosophical insight, or scientific principle associated with the subject.\n\nPossible conceptual directions:\n\nTHE ARCHITECTURE OF LIFE — Biological structures and the intelligence of nature.\nTHE SCIENCE OF SEEING — How perception transforms light into meaning.\nANATOMY OF MEMORY — How experiences shape human identity.\nTHE GEOMETRY OF NATURE — Mathematical patterns hidden within organic forms.\nBEYOND THE VISIBLE — The invisible systems shaping our observable world.\nTHE LANGUAGE OF SILENCE — Nonverbal communication and emotional perception.\nORDER WITHIN CHAOS — The emergence of structure from complexity.\n\nVisual Direction\n\nSwiss editorial design meets Japanese minimalism, vintage scientific textbooks, Bauhaus visual philosophy, contemporary museum exhibition graphics, and conceptual information design. Use refined typography, restrained colors, subtle risograph printing textures, mathematical precision, and generous negative space.\n\nFinal Creative Principle\n\nThe upper half shows what we see.\n\nThe lower half explains what it means.\n\nThe entire poster should feel like a page from an avant-garde educational journal or a contemporary science and philosophy exhibition—visually sophisticated, intellectually stimulating, symbolically rich, and capable of teaching the viewer something unexpected through a single composition.\n\nAvoid generic motivational quotes, meaningless geometric decoration, fabricated scientific facts, excessive text, gradients, 3D effects, and repetitive templates. Automatically adapt the educational concept, symbolism, typography, and graphic language to each uploaded photograph."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow AI"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14147,
+    "likes": 259,
+    "replies": 35,
+    "reposts": 12,
+    "bookmarks": 75,
+    "checkedAt": "2026-12-01T01:26:30.016Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYT-Jvha8AAx6gS.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYT-JvvbYAAkEmZ.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYT-JvgbsAAFXih.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -4818,6 +5548,75 @@
      "url": "https://pbs.twimg.com/media/HXQZRnaa4AAzHMC.jpg",
      "width": 941,
      "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129059175481372718",
+   "url": "https://x.com/DeepBlueX0/status/2129059175481372718",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-05T03:43:58.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "zh",
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "四款动漫游戏女角色主题掐丝珐琅珠宝",
+    "en": "Cloisonné jewelry inspired by anime and game heroines"
+   },
+   "summary": {
+    "zh": "创作者使用 GPT Image 2.6 和详细提示词，将随机动漫游戏女性角色转化为掐丝珐琅、透空珐琅与宝石镶嵌风格的高级珠宝设计。",
+    "en": "Macro-style jewelry designs inspired by random anime and game female characters, rendered with cloisonne enamel, plique-a-jour, bezel-set gems, and granulation using GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2129059175481372718",
+    "text": "動漫遊戲女角色 × 高級珠寶藝術 × 掐絲琺瑯 × 透空琺瑯 × 寶石包鑲 × 金珠細工。\n\n每張隨機抽取一位不同的熱門成年動漫遊戲女角色，保留其最具辨識度的外貌、造型與專屬意象。\n\n將角色轉化為一件可佩戴的高級珠寶，以胸針為優先，也可依角色特徵與創意延伸為項鍊、戒指、耳飾、手鐲或髮飾。\n\n自由組合珠寶工藝、材料與寶石，善用掐絲琺瑯的色彩分區、透空琺瑯的通光效果、寶石包鑲的立體焦點及金珠細工的精細裝飾，也可探索其他適合的珠寶製作技法。\n\n從角色的性格、能力、故事與代表性意象出發，讓工藝與造型形成獨特的視覺創意。每件作品具有完整的設計概念，避免重複造型與裝飾堆疊。\n\n真實金屬結構、玻璃釉面、寶石折射與精細工藝，高級珠寶微距攝影。背景、光線、拍攝角度與構圖依作品自由變化。\n\n直式 2:3，逐張生成獨立單圖。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13601,
+    "likes": 128,
+    "replies": 7,
+    "reposts": 10,
+    "bookmarks": 69,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYvwB7wagAACQp4.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYvwB7sbUAEA2Yh.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYvwB71bcAEYW6a.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYvwB7rbYAAoUFK.jpg",
+     "width": 1024,
+     "height": 1536
     }
    ],
    "evidence": {
@@ -5001,6 +5800,72 @@
      "poster": "https://pbs.twimg.com/tweet_video_thumb/HWZ8wYabEAAIaZ3.jpg",
      "width": 1024,
      "height": 1024,
+     "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129338863542063156",
+   "url": "https://x.com/gamemangaanime/status/2129338863542063156",
+   "author": {
+    "handle": "gamemangaanime",
+    "name": "ち～ぽん✨🤔"
+   },
+   "postedAt": "2026-12-05T22:15:20.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "ja",
+   "kind": "work",
+   "category": "gif",
+   "title": {
+    "zh": "三组像素风角色动作序列 GIF",
+    "en": "Animated pixel-art sprite sheets for three characters"
+   },
+   "summary": {
+    "zh": "创作者使用 Sonnet 5.5（Sonnet Next 路由）配合 GPT Image 2.6 制作的像素画作品，并提及输出质量不稳定，未公开提示词。",
+    "en": "Pixel art images made with Sonnet 5.5 (Sonnet Next routing) and GPT Image 2.6; the creator remarks on inconsistent quality and did not share a prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sonnet 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13166,
+    "likes": 287,
+    "replies": 7,
+    "reposts": 23,
+    "bookmarks": 212,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "gif",
+     "url": "https://video.twimg.com/tweet_video/HYztyVkaYAEToIA.mp4",
+     "poster": "https://pbs.twimg.com/tweet_video_thumb/HYztyVkaYAEToIA.jpg",
+     "width": 1356,
+     "height": 1320,
+     "durationSec": 0
+    },
+    {
+     "type": "gif",
+     "url": "https://video.twimg.com/tweet_video/HYzuDrIboAAHYVh.mp4",
+     "poster": "https://pbs.twimg.com/tweet_video_thumb/HYzuDrIboAAHYVh.jpg",
+     "width": 744,
+     "height": 1176,
+     "durationSec": 0
+    },
+    {
+     "type": "gif",
+     "url": "https://video.twimg.com/tweet_video/HYzuESpakAEWGif.mp4",
+     "poster": "https://pbs.twimg.com/tweet_video_thumb/HYzuESpakAEWGif.jpg",
+     "width": 1010,
+     "height": 1330,
      "durationSec": 0
     }
    ],
@@ -5591,6 +6456,75 @@
    }
   },
   {
+   "id": "2128883527047688598",
+   "url": "https://x.com/DeepBlueX0/status/2128883527047688598",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-04T16:06:00.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "zh",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "茶室改良短旗袍极简排版随拍四张",
+    "en": "Four teahouse portraits in short qipaos with magazine text"
+   },
+   "summary": {
+    "zh": "一组使用 GPT Image 2.6 根据完整提示词生成的六张 9:16 竖屏人像图，呈现身穿改良短旗袍的东亚女性在生活中的手机抓拍瞬间，并搭配极简杂志风双语排版。",
+    "en": "Six 9:16 candid iPhone-style portraits of East Asian women wearing modernized short qipaos with minimalist magazine typography, generated using the creator's full prompt in GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2128883527047688598",
+    "text": "改良短旗袍 × iPhone 隨手抓拍 × 極簡雜誌排版。\n\n二十多歲成年東亞女性，白皙、高挑修長、纖腰豐胸翹臀。隨機款式短旗袍，自然貼身，真實布料張力、垂墜與動態褶皺。\n\n依服飾氣質自由搭配髮型、配飾、場景及生活情節，捕捉人物未察覺鏡頭的自然瞬間。手機直出、真實膚質、輕微噪點、環境光。\n\n自由排版兩組文字：旗袍款式中英雙語名稱、一句符合實際服裝設計的身形修飾或穿搭賣點。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。\n\n9:16，獨立單圖，n=6"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 11061,
+    "likes": 227,
+    "replies": 4,
+    "reposts": 19,
+    "bookmarks": 143,
+    "checkedAt": "2026-12-07T01:26:37.525Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBfbcAA7EVp.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBiaIAAwWBV.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBaa4AAn62u.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYtQRBobUAA3TCG.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125113263327158332",
    "url": "https://x.com/MonetizationDon/status/2125113263327158332",
    "author": {
@@ -5735,6 +6669,57 @@
      "width": 810,
      "height": 1080,
      "durationSec": 6
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127534406256746786",
+   "url": "https://x.com/SFYakuzaWars/status/2127534406256746786",
+   "author": {
+    "handle": "SFYakuzaWars",
+    "name": "Street Fighter: Yakuza Wars"
+   },
+   "postedAt": "2026-11-30T22:45:04.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "酒吧里制伏男子的动画风女摔角手短片",
+    "en": "Anime wrestler confronting man in bar, animation"
+   },
+   "summary": {
+    "zh": "作者在 Dreamina 上使用 GPT Image 2.6 与 Seedance 2.0，结合角色设定图和物品参考图制作了 Rainbow Mika In Den 第 3 部分视频片段。",
+    "en": "Video clips for Rainbow Mika In Den - Part 3 made with GPT Image 2.6 and Seedance 2.0 on Dreamina using character sheets and an item reference image."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance 2.0",
+    "Dreamina"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10706,
+    "likes": 109,
+    "replies": 5,
+    "reposts": 8,
+    "bookmarks": 60,
+    "checkedAt": "2026-12-02T01:18:38.343Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127533319998844929/vid/avc1/1280x720/L5fr3GZnhOd5Sx3H.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127533319998844929/img/7VlyXBbj_nl1NqaX.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -5964,6 +6949,58 @@
    }
   },
   {
+   "id": "2128504450230927645",
+   "url": "https://x.com/gamemangaanime/status/2128504450230927645",
+   "author": {
+    "handle": "gamemangaanime",
+    "name": "ち～ぽん✨🤔"
+   },
+   "postedAt": "2026-12-03T14:59:41.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "2D 像素风奇幻 RPG 战斗动画",
+    "en": "Animated 2D pixel-art RPG battle sequence"
+   },
+   "summary": {
+    "zh": "由 Claude Code（Sonnet 5.5/5.6）自主调用 gpt-image-2.6 API 生成动画并负责剧本与作曲的 2D 像素风游戏演示。",
+    "en": "A 2D pixel art game demo built by Claude Code (Sonnet 5.5/5.6) using the gpt-image-2.6 API for animations, with Claude also writing the script and music."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Sonnet 5.5",
+    "Claude Sonnet 5.6",
+    "Claude Code"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9514,
+    "likes": 180,
+    "replies": 4,
+    "reposts": 11,
+    "bookmarks": 147,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2128502811109605376/vid/avc1/1028x720/eMMMMafhihhBkNrB.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2128502811109605376/img/N3L4LNALKMBwZL2z.jpg",
+     "width": 1280,
+     "height": 896,
+     "durationSec": 101
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118138826212385225",
    "url": "https://x.com/testingcatalog/status/2118138826212385225",
    "author": {
@@ -6101,6 +7138,129 @@
      "width": 1600,
      "height": 900,
      "durationSec": 7
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126555220906062282",
+   "url": "https://x.com/kingofdairyque/status/2126555220906062282",
+   "author": {
+    "handle": "kingofdairyque",
+    "name": "Simply Ray"
+   },
+   "postedAt": "2026-11-28T05:54:08.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "亚洲四城三色丝网印刷秋日旅行海报",
+    "en": "Three-ink silkscreen autumn posters of four Asian cities"
+   },
+   "summary": {
+    "zh": "使用 GPT Image 2.6 生成三色丝网印刷风格秋季旅行海报的提示词模板。",
+    "en": "A prompt template for creating three-ink silkscreen autumn travel posters of a destination using GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/kingofdairyque/status/2126555220906062282",
+    "text": "Create an airy three-ink silkscreen autumn travel poster of [Place] in [City]. Vertical 4:5 on pure-white paper.\n\nAutomatically choose an authentic scene that best expresses the destination’s autumn character: a tree-lined avenue, garden path, riverside promenade, temple approach or quiet neighborhood corner. Preserve distinctive local vegetation, architecture and spatial relationships. Avoid a generic autumn landscape.\n\nChoose an elevated oblique viewpoint suited to the setting. Let a path, water edge or paving pattern guide the eye diagonally through the composition. Keep the horizon and sky minimal.\n\nMake one locally distinctive feature the focal point. Include a few small contemporary people enjoying the season in natural poses. Crop a nearby autumn branch across one corner, balancing bold foliage with generous breathing room.\n\nChoose three destination-inspired opaque inks with strong tonal separation, adapting autumn colors to the local planting. Use crisp stencil masses, selective overprints, subtle screen-mesh grain and sparse rhythmic leaf marks. Reserve unprinted white for luminous highlights and open space.\n\nPlace “[City]” in small uppercase SUIT-style sans-serif at the upper left, Regular or Medium, with restrained tracking and clear space.\n\nNo other lettering, logos, borders, signatures or watermarks. No models or dioramas."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9214,
+    "likes": 271,
+    "replies": 31,
+    "reposts": 27,
+    "bookmarks": 192,
+    "checkedAt": "2026-11-30T01:30:31.278Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYMKq2dacAAUJNJ.jpg",
+     "width": 720,
+     "height": 900
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYMKrZnasAAP8ZR.jpg",
+     "width": 720,
+     "height": 900
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYMKr85aQAALbLe.jpg",
+     "width": 720,
+     "height": 900
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYMKskAa8AACvRL.jpg",
+     "width": 720,
+     "height": 900
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127594548557959534",
+   "url": "https://x.com/flowersslop/status/2127594548557959534",
+   "author": {
+    "handle": "flowersslop",
+    "name": "Flowers ☾"
+   },
+   "postedAt": "2026-12-01T02:44:03.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "冷萃咖啡馆微缩模型：DALL-E 3 与 ChatGPT Images 2.6 对比",
+    "en": "Cold-brew cafe diorama: DALL-E 3 vs ChatGPT Images 2.6"
+   },
+   "summary": {
+    "zh": "使用同一提示词对比 DALL-E 3 与 ChatGPT Images 2.6 生成微缩模型场景的效果对比帖，作者未公开具体提示词。",
+    "en": "A comparison between DALL-E 3 and ChatGPT Images 2.6 using the same prompt to depict a miniature diorama, though the prompt text is not shared."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DALL-E 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9050,
+    "likes": 116,
+    "replies": 12,
+    "reposts": 2,
+    "bookmarks": 18,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYa6lyMXoAAiMwJ.jpg",
+     "width": 1792,
+     "height": 1024
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYa6y1IWsAA4B5x.jpg",
+     "width": 1536,
+     "height": 1024
     }
    ],
    "evidence": {
@@ -6269,6 +7429,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 23
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2127519287619260828",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2127519287619260828",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-11-30T21:45:00.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "学园祭上比心唱歌的二次元女仆动画",
+    "en": "Anime maid singing at school festival, animation"
+   },
+   "summary": {
+    "zh": "作者使用 ChatGPT Images 2.6 与 Seedance 2.5 制作了学园祭女仆咖啡厅主题作品（编号 354）。",
+    "en": "Work depicting a school cultural festival maid cafe made with ChatGPT Images 2.6 and Seedance 2.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8263,
+    "likes": 255,
+    "replies": 10,
+    "reposts": 33,
+    "bookmarks": 55,
+    "checkedAt": "2026-12-02T01:18:38.343Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127426009397923840/vid/avc1/720x966/9eaKtHV-gcEKnTSY.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/media/HYYjPSLb0AAe78q.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
     }
    ],
    "evidence": {
@@ -6748,6 +7958,75 @@
    }
   },
   {
+   "id": "2129373255353901487",
+   "url": "https://x.com/DeepBlueX0/status/2129373255353901487",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-06T00:32:00.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "zh",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "双语排版短款针织穿搭时尚抓拍组图",
+    "en": "Cropped knitwear fashion lookbook with editorial text"
+   },
+   "summary": {
+    "zh": "创作者使用 GPT Image 2.6 和详细提示词生成多种短款针织穿搭的日常抓拍人像并附双语排版，用于对比对话模式与工作模式的生成效果。",
+    "en": "Casual smartphone-style fashion portraits of East Asian women in varied cropped knitwear with bilingual typography, comparing chat mode and work mode outputs in GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2129373255353901487",
+    "text": "成年東亞女性 × 多樣化短款針織穿搭 × Experimental Knitwear × Variable Knit Density × iPhone 抓拍 × Minimalist Editorial Typography。\n\n每張獨立隨機設計不同款式的短款針織服裝，利用紗線粗細、編織密度、針法、彈性與立體編織結構塑造服裝廓形，完整包覆胸部，自然展現腰腹線條。領型、袖型、衣長、鬆緊程度、編織結構、材質、配色及上下裝搭配自由變化，保留真實紗線紋理、編織細節、自然垂墜與動態形變。同組服裝結構各異。\n\n二十多歲成年東亞女性，白皙膚色，身材高挑修長，胸臀曲線明顯，誇張身材，腰身纖細。人物特徵、服裝、配色、髮型、場景與機位自由抽卡。\n\n根據服裝材質與氣質隨機構思日常生活情境，朋友或伴侶視角，iPhone 自然抓拍，隨性動作與構圖，真實肌膚、生活細節、普通光線、手機直出質感。\n\nMinimalist Editorial Typography，中英雙語針織服裝款式名稱，一句中文編織工藝或設計賣點文案，字體、字級、配色、位置自由排版。\n\n9:16，逐張生成獨立單圖。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7341,
+    "likes": 137,
+    "replies": 4,
+    "reposts": 10,
+    "bookmarks": 95,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYzJadmbEAAMPnF.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYzJadhaMAEdQZp.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYzJadla4AAgn_3.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYzJadfa8AAS89A.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122504273963761736",
    "url": "https://x.com/kentdhani/status/2122504273963761736",
    "author": {
@@ -7052,6 +8331,54 @@
    }
   },
   {
+   "id": "2127761128508039677",
+   "url": "https://x.com/XeroMETAL/status/2127761128508039677",
+   "author": {
+    "handle": "XeroMETAL",
+    "name": "ぽんこつん＠レッチリになりたいマン"
+   },
+   "postedAt": "2026-12-01T13:45:59.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "ja",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "泳池边穿碎花比基尼微笑的短发女生视频",
+    "en": "Smiling woman in floral bikini by a pool, video"
+   },
+   "summary": {
+    "zh": "创作者使用 ChatGPT Images 2.6 制作的 AI 写真风格图像，用于宣传其电子写真集新作，未提供提示词。",
+    "en": "An AI gravure-style image created with ChatGPT Images 2.6 to promote a digital photo book release, without an accompanying prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6769,
+    "likes": 212,
+    "replies": 3,
+    "reposts": 7,
+    "bookmarks": 62,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2127761107209355264/vid/avc1/448x672/5h5ro06JvCfo2oMP.mp4?tag=25",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2127761107209355264/img/Du3IH6kC6o2n2_EH.jpg",
+     "width": 448,
+     "height": 672,
+     "durationSec": 6
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120147921069019473",
    "url": "https://x.com/Mayz1169/status/2120147921069019473",
    "author": {
@@ -7169,6 +8496,144 @@
    }
   },
   {
+   "id": "2127654112305218038",
+   "url": "https://x.com/Ziha_ai/status/2127654112305218038",
+   "author": {
+    "handle": "Ziha_ai",
+    "name": "Ziha"
+   },
+   "postedAt": "2026-12-01T06:40:44.000Z",
+   "addedAt": "2026-12-02",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "四组照片人物抠图搭配手绘涂鸦卡片前后对比",
+    "en": "Four before-and-after photo cutouts on doodle cards"
+   },
+   "summary": {
+    "zh": "使用 GPT Image 2.6 将用户照片制作成 3:4 上下对比图：上方保留原片，下方抠出真实人物置于米白纸面，周围搭配简笔画涂鸦与手写短句。",
+    "en": "A 3:4 before-and-after image made with GPT Image 2.6 placing an original photo on top and cutting out its subject onto cream paper with black-pen doodles and a caption below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Ziha_ai/status/2127654112305218038",
+    "text": "Create a vertical 3:4 before-and-after image split into two stacked panels of equal height.\nTOP PANEL (before): the original photograph exactly as provided, completely unedited -\nsame subject, pose, background, colors and lighting, Full bleed to the panel edges.\nBOTTOM PANEL (after): the same person or people, still fully photographic and realistic, cut\nout from the original photo and placed centered on a warm cream off-white paper\nbackground. Keep their face, identity, expression, pose, clothing and proportions exactly as in the photo — never illustrate, stylize, smooth or redraw the subject. Clean cutout edges including hair. Replace the entire background with charming hand-drawn doodles in thin\nblack pen line art - monoline, no fill, light and loose like a sketchbook, with a little\ncharacter and personality in the linework, Use about eight doodle elements, balanced across the panel. Draw one or two simplified landmarks or buildings from the original background, one on each side of the subject at small scale. Add two or three small cartoon figures doing light actions that suit the scene – riding a bicycle, walking a dog, taking a photo, waving from a shop, holding a balloon. Add three or four small accents scattered in the open areas:a cloud, a sparkle or two, a paper plane with a dotted trail, a musical note, a few flowers or\nsmall plants near the ground. Compose it with breathing room. Keep every doodle at\nroughly a third of the subject's height or less, and rest the buildings and figures along a\nshared ground line so the panel has a clear horizon. Let the accents float higher in the\nempty upper corners to fill the space lightly. Leave a clear margin of untouched cream\naround the subject on all sides – doodles never overlap or touch them – and keep visible\ncream gaps between neighbouring elements so nothing clusters.\nGround the subject with a thin sketchy horizontal line under the feet with a few short hatch\nmarks and a soft natural shadow. Keep it light, not a dense scribble. Place a short\nhandwritten caption in the open upper-left area: three lines, three to five words each, casual lowercase handwriting in thin black ink, warm and reflective in tone. Add one small red hand-drawn heart just below it with space around it. Everything in the lower panel is back line on cream, except three or four tiny color accents – a red heart, pink flowers, a\nyellow sparkle. The subject alone stays in full photographic color. Avoid: a cluttered or busy background, doodles filing every corner, doodles overlapping or touching the subject, large doodles rivaling the subject's size, three or more buildings, dense scribbled shadows, heavy thick linework, shading or crosshatching, long caption text, more than three lines of text, an illustrated or cartoon subject, changed face or identity, beautified skin, altered clothing or\npose, colored or filled doodles, 3D rendering, side-by-side panels."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6509,
+    "likes": 166,
+    "replies": 27,
+    "reposts": 8,
+    "bookmarks": 116,
+    "checkedAt": "2026-12-02T22:52:27.754Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJxboAE7Km2.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJ8aYAAsxry.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJsbEAAWkD6.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYbyHJ-bwAA-6Qd.jpg",
+     "width": 1086,
+     "height": 1448
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126508537883037710",
+   "url": "https://x.com/DeepBlueX0/status/2126508537883037710",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-11-28T02:48:38.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "zh",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "华夏历代女性传统内衣国风人像海报",
+    "en": "Historical Chinese women's innerwear portrait posters"
+   },
+   "summary": {
+    "zh": "用 GPT Image 2.6 生成的七张竖版海报，展现中国七个朝代女性的传统内衣与下装形制。",
+    "en": "Seven vertical portrait posters comparing women's undergarments across seven Chinese dynasties, generated with GPT Image 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2126508537883037710",
+    "text": "《華夏七朝・貼身衣裳》× 歷史服飾圖鑑 × Editorial 人像 × 東方書法海報設計。\n\n本組共生成7張，從以下七種歷史女性內衣及對應下裝中不放回隨機抽取，七種各出現一次，每張只呈現一個朝代。\n\n漢代・抱腹：平面絲帛衣片圍裹腹部，以上下繫帶固定，自然形成布料褶皺。搭配漢代多片拼接的繫腰長裙，裙身自然垂墜。\n\n魏晉・兩當：前後兩片相對平直的衣身，肩部連接，兩側分片繫合。搭配魏晉多幅拼接長裙，裙身舒展，腰間繫束。\n\n唐代・訶子（推測復原）：略具挺度的絲織物圍裹胸部，形成無肩帶胸衣。搭配唐代高腰多幅長裙，裙腰提高至胸下或胸部。\n\n宋代・抹胸：柔軟絲羅胸腹衣片，頸後與腰後分別繫合，衣身向下包覆腹部。搭配宋代兩片式旋裙或細褶長裙，腰間繫帶，裙身修長輕盈。\n\n元代・合歡襟：無肩帶圍裹式衣身，前中襟縱向排列花扣，背部兩條緞帶斜向交叉固定。搭配元代繫腰長裙，採用符合時代特徵的織錦與紋樣。\n\n明代・主腰：有肩背心式衣身，前片完整，背部開合，肩部、腋下及腰部設置多組繫帶。搭配明代馬面裙，前後裙門平整，兩側褶襇清晰，腰部繫束。\n\n清代・肚兜：菱形或近菱形單片衣身，掛頸及腰後繫帶，覆蓋胸腹，傳統絲綢與吉祥刺繡。搭配清代漢族女性寬鬆繫腰長褲或清式裙裝。\n\n二十多歲的成年東亞女性，五官自然且具有個人特色，身形高挑纖長，胸部自然飽滿，腰腹平坦，細腰圓臀，肌膚白皙帶淡粉感。\n\n以相應朝代的出土服飾、歷史繪畫及服飾研究為造型依據，保留傳統平面裁剪、衣片結構、繫合方式及自然布料形態。內衣、下裝、腰線、髮式、妝容、配飾與外搭均符合對應朝代的穿著邏輯。\n\n自由探索符合時代特徵的面料、傳統色彩與織繡紋樣。每張獨立構思人物容貌、神態、姿態、場景、光影、拍攝角度及構圖，清晰展現內衣與下裝的完整制式。\n\n將對應朝代及內衣名稱設計為藝術標題。漢代參考漢隸，魏晉參考魏碑與行楷，唐代參考唐楷，宋代參考宋人書法，元代參考趙孟頫書風，明代參考明代版刻字體，清代參考清代館閣體。\n\n自由設計文字大小、疏密、排列方向、色彩與位置，使書法字形、服飾美學與攝影構圖自然融合，形成具有時代辨識度的藝術海報。\n\n真實肌膚紋理，細膩絲織物質感，人物與環境光影自然協調，兼具歷史文化氣息、女性美學與高級雜誌藝術指導質感。\n\n嚴格9:16直式獨立單圖，每張分別生成，不拼圖、不分屏、不自動裁切。\n\n左下深藍色實心圓點，後接極細字體「DeepBlue」。\n\nn=7"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6505,
+    "likes": 116,
+    "replies": 3,
+    "reposts": 17,
+    "bookmarks": 88,
+    "checkedAt": "2026-11-30T01:30:31.278Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYLgPOWbsAAmUcT.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYLgPOZaQAAA7qm.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYLgPOcbwAAHrRl.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYLgPOZaQAEjuVK.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119302158936146170",
    "url": "https://x.com/Diplomeme/status/2119302158936146170",
    "author": {
@@ -7232,6 +8697,57 @@
    }
   },
   {
+   "id": "2128496854652654044",
+   "url": "https://x.com/mehvishs25/status/2128496854652654044",
+   "author": {
+    "handle": "mehvishs25",
+    "name": "Meem"
+   },
+   "postedAt": "2026-12-03T14:29:30.000Z",
+   "addedAt": "2026-12-07",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "千禧风白衬衫女性三格棚拍人像拼贴",
+    "en": "Three-panel Y2K studio portrait collage of a woman"
+   },
+   "summary": {
+    "zh": "作者向 ChatGPT 中的 GPT Image 2.6 提供参考图与详细提示词生成的三格 Y2K 风格女性竖版拼贴照片。",
+    "en": "A three-panel Y2K-inspired vertical photo collage generated with GPT Image 2.6 on ChatGPT using a provided reference image and detailed prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/mehvishs25/status/2128496854652654044",
+    "text": "Create an ultra-realistic, high-definition vertical 9:16 Y2K-inspired photo collage featuring the exact same woman from the provided reference image, maintaining her original facial identity, facial structure, eyes, nose, lips, skin tone, and natural proportions perfectly across all three panels. Do not change, beautify, or reinterpret her face.\n\nTOP PANEL: Extreme close-up selfie, looking directly into the camera with one eye open and the other playfully winking. A few soft strands of her natural hair fall across her forehead and frame her face. Glossy lips and a subtle playful expression.\n\nMIDDLE PANEL: Glamorous over-the-shoulder portrait, body turned slightly away while looking back directly at the camera. Her long, voluminous hair falls naturally over her shoulders and softly frames part of her face. Effortless, feminine pose.\n\nBOTTOM PANEL: Intimate close-up taken very near the camera lens. Her hair naturally covers part of one eye, with a subtle cute pout and a dreamy, confident expression. Maintain her exact facial features and identity.\n\nAESTHETIC & PHOTOGRAPHY: Pale neutral background, authentic early-2000s Y2K digital camera aesthetic, direct iPhone flash photography, bright flash highlights, slightly overexposed skin highlights, soft shadows, subtle vintage digital grain, natural skin pores and texture, realistic hair strands, candid framing, and an effortlessly glamorous early-2000s photo-dump feeling.\n\nAll three panels must feature the exact same woman with consistent facial identity, hairstyle, and appearance. Each panel should feel like a different spontaneous photograph from the same photoshoot.\n\nNo text, no watermark, no face swapping, no facial alterations, no artificial skin smoothing, no warped features, no asymmetrical eyes, no duplicate facial features, no inconsistent identity, and no excessive blur."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6407,
+    "likes": 133,
+    "replies": 13,
+    "reposts": 14,
+    "bookmarks": 96,
+    "checkedAt": "2026-12-07T01:24:36.037Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYnwmT-bwAAM8Ig.jpg",
+     "width": 900,
+     "height": 1600
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125194893853122823",
    "url": "https://x.com/MonetizationDon/status/2125194893853122823",
    "author": {
@@ -7274,6 +8790,75 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 50
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2126705700353331674",
+   "url": "https://x.com/sereinworld/status/2126705700353331674",
+   "author": {
+    "handle": "sereinworld",
+    "name": "serein"
+   },
+   "postedAt": "2026-11-28T15:52:05.000Z",
+   "addedAt": "2026-11-30",
+   "lang": "zh",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "阳光穿透蕾丝头纱的新娘特写人像",
+    "en": "Sunlit close-up portraits of a bride under a lace veil"
+   },
+   "summary": {
+    "zh": "基于一张新娘参考照片，使用 ChatGPT-image2.6 生成的十张复古胶片风特写新娘写真。",
+    "en": "A series of ten retro film-style close-up bridal portraits generated with ChatGPT Image 2.6 using an uploaded bride photo as reference."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/sereinworld/status/2126705706099425616",
+    "text": "由上传的新娘照片为唯一人物参考，生成同一位成年女性的 10 张独立写真，统一 2:3 竖幅，每张单独输出。保留参考人物的脸型、眉眼比例、鼻梁、唇形和笑起来时嘴角的弧度。十张统一造型：浅金色中分长发，鬓边垂落细碎发丝，珍珠发饰、垂坠珍珠耳环、象牙白头纱与露肩蕾丝婚纱。\n\n视觉风格：日系复古彩色胶片，窗边自然光，安静、亲近，有抓拍感。阳光从侧上方穿过悬在脸旁的镂空花卉蕾丝。靠近镜头的一角白纱虚化成奶油色前景，落在皮肤上的花瓣、叶脉和细网眼则清晰可辨。花影经过鼻梁时收窄，沿颧骨弧面展开，到下颌逐渐变软。给近侧眼睛留一道透光的空隙，让灰蓝色虹膜里映出一点窗光。暖象牙白高光、蜜桃色肤色、略偏青蓝的暗部，细密胶片颗粒，亮部轻微晕光。保留睫毛根部、皮肤纹理和自然唇纹。\n\n十张构图与神态依次为：\n\n隔纱直视。正面大特写，面孔占满画幅。她透过花边的空隙看向镜头，嘴角轻轻扬起，一小片花影贴着眼下。\n单眼微距。画面只取一只眼睛、眉骨、鼻梁边缘和上颧骨。她抬眼望向窗光，焦点落在虹膜与下睫毛，网眼投影落在脸颊。\n仰脸望光。略低机位，四分之三侧脸，下巴轻抬，双唇微启。近侧眼睛、鼻尖和唇峰沿对角线排列。\n指尖拨纱。拇指与食指在太阳穴旁轻轻挑起一角花边，她从露出的窄隙里瞥向镜头。指尖略虚，眼睛清晰。\n垂眼浅笑。略俯拍，她侧过脸垂下眼睑，像刚听见一句悄悄话，笑意只到嘴角。阳光落在睫毛尖和一侧珍珠耳坠上。\n鼻唇微距。从鼻梁中段裁到下巴，放松的双唇之间留一条细缝。焦点落在唇峰与下唇中央的一线高光，一枚花瓣的影子擦过唇角。\n肩上回眸。从肩后近距离拍摄，她刚转过脸，目光恰好碰到镜头。肩线虚在画面下缘，近侧眼睛与贴在颊边的一缕金发清晰。\n抬手看花影。她把手掌抬向窗光，视线跟着落在指尖的花影，嘴唇轻轻抿起。手掌在画面边缘自然虚化，露出完整眼神。\n闭眼侧颜。纯侧面极近特写，她迎着光闭上眼，神情舒展。深青蓝背景衬出鼻尖和嘴唇的轮廓，细纱的影子掠过眼皮。\n低头抬眸。高机位紧裁，她略低下巴，隔着两侧虚化的头纱抬眼看镜头，一边嘴角先笑起来，一缕碎发垂在眉梢。\n\n整组以面部大特写和局部微距为主，眼神、头部角度、手势和景别逐张变化。蕾丝花影随面部曲线与光线方向自然变化。避免过度磨皮、五官漂移和手指变形。无文字、无水印、无 Logo、无拼图。"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6242,
+    "likes": 664,
+    "replies": 10,
+    "reposts": 51,
+    "bookmarks": 159,
+    "checkedAt": "2026-11-30T01:30:31.278Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYOTjLDbgAAn82E.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYOTjLAb0AA2L2g.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYOTjK8asAElwIP.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYOTjK4bMAAUnsd.jpg",
+     "width": 1024,
+     "height": 1536
     }
    ],
    "evidence": {
@@ -7464,6 +9049,171 @@
      "width": 1080,
      "height": 1214,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129223165868167490",
+   "url": "https://x.com/john_my07/status/2129223165868167490",
+   "author": {
+    "handle": "john_my07",
+    "name": "Johnn"
+   },
+   "postedAt": "2026-12-05T14:35:36.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "暗调卧室 Y2K 闪光灯三连拍人像拼贴",
+    "en": "Three-panel Y2K flash portrait collage in dim bedroom"
+   },
+   "summary": {
+    "zh": "作者使用详细文本提示词生成了一组三格 Y2K 风格女性写真拼图。",
+    "en": "A three-panel Y2K-inspired editorial photo collage of a woman created using a detailed text prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/john_my07/status/2129223165868167490",
+    "text": "Create an ultra-realistic, high-definition vertical 9:16 three-panel Y2K-inspired editorial photo collage featuring an original, stunning adult woman with naturally beautiful facial features, expressive eyes, softly defined lips, and long, voluminous, glossy hair. Give her a distinctive, consistent appearance across all three photographs.\n\nTOP PANEL — THE CONFIDENT CLOSE-UP:\nAn intense close-up portrait with her face slightly tilted, chin raised, and eyes looking directly into the lens. One hand rests casually against her cheek while her fingers playfully touch her hair. Slightly parted glossy lips, confident gaze, and a subtle mischievous smile. Loose strands of hair fall naturally across her forehead.\n\nMIDDLE PANEL — THE BOLD GLAMOUR SHOT:\nA striking waist-up photograph. She stands with one shoulder closer to the camera, one hand resting on her waist and the other lifting her hair behind her head. Her body is angled confidently while she looks over her shoulder with a captivating expression. Long hair cascades down her back. A stylish, fitted black off-shoulder top with elegant low-rise denim creates an authentic early-2000s fashion aesthetic.\n\nBOTTOM PANEL — THE PLAYFUL EDITORIAL:\nA spontaneous close-up captured from a slightly low camera angle. She leans toward the lens with her head tilted, gently biting her lower lip, one hand running through her hair. Her eyes have a relaxed, dreamy yet confident expression. A few strands partially cover her face, creating an effortlessly candid composition.\n\nAESTHETIC & PHOTOGRAPHY:\nAuthentic early-2000s Y2K digital-camera photography, direct harsh camera flash, luminous skin highlights, subtle overexposure, natural shadows, realistic skin pores, delicate imperfections, detailed individual hair strands, glossy lips, soft neutral bedroom backdrop, vintage digital grain, spontaneous framing, and nostalgic early-2000s celebrity photo-dump energy.\n\nIMPORTANT CONSISTENCY:\nAll three panels must feature the exact same original woman, with identical facial structure, eye shape, nose, lips, skin tone, hairstyle, and natural body proportions. Each photograph should have a distinctly different pose, camera angle, and expression while feeling like part of one glamorous photoshoot.\n\nNo text, no borders between panels, no watermark, no artificial beauty filters, no plastic skin, no facial distortions, no duplicate features, no inconsistent appearance, and no excessive blur."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5581,
+    "likes": 108,
+    "replies": 26,
+    "reposts": 6,
+    "bookmarks": 107,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYyFLZvbgAARaET.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2128117483643252890",
+   "url": "https://x.com/Maercihh/status/2128117483643252890",
+   "author": {
+    "handle": "Maercihh",
+    "name": "Maercih"
+   },
+   "postedAt": "2026-12-02T13:22:01.000Z",
+   "addedAt": "2026-12-04",
+   "lang": "en",
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "水果冰茶系列生活方式商业广告海报",
+    "en": "Three fruit iced tea ad posters with lifestyle model"
+   },
+   "summary": {
+    "zh": "使用 ChatGPT 上的 GPT Image 2.6，通过结构化 JSON 提示词生成的商业饮品广告海报模板。",
+    "en": "A commercial beverage advertising poster template generated with GPT Image 2.6 on ChatGPT using a structured JSON prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Maercihh/status/2128117483643252890",
+    "text": "{\n\"task\": \"Create a premium, photorealistic commercial beverage advertising poster using the user's custom inputs.\",\n\n\"format\": {\n\"aspect_ratio\": \"3:4\",\n\"orientation\": \"Vertical\",\n\"quality\": \"Ultra high resolution\",\n\"visual_style\": \"Luxury beverage campaign, cinematic lifestyle photography, premium editorial art direction\"\n},\n\n\"user_defined_inputs\": {\n\"brand_name\": \"[ENTER BRAND NAME]\",\n\"brand_tagline\": \"[ENTER BRAND TAGLINE OR GENERATE ONE]\",\n\"main_subject\": \"[UPLOAD IMAGE OR DESCRIBE SUBJECT]\",\n\"subject_gender\": \"[USER DEFINED]\",\n\"subject_outfit\": \"[USER DEFINED OR AI GENERATED]\",\n\"subject_pose\": \"[DESCRIBE EXACT POSE OR GENERATE A CREATIVE NEW POSE]\",\n\"product_name\": \"[ENTER BEVERAGE NAME]\",\n\"product_flavor\": \"[ENTER FLAVOR]\",\n\"fruits_or_ingredients\": \"[ENTER FRUITS OR INGREDIENTS]\",\n\"environment\": \"[ENTER SETTING OR LET AI CHOOSE]\",\n\"headline\": \"[ENTER HEADLINE OR GENERATE ONE]\",\n\"color_palette\": \"[OPTIONAL COLOR PREFERENCE]\"\n},\n\n\"creative_direction\": {\n\"concept\": \"Create an eye-catching premium beverage campaign with a distinctive lifestyle photography aesthetic.\",\n\"composition\": \"Build a sophisticated advertising layout combining a prominent human subject, hero beverage product, oversized typography, and carefully arranged ingredient elements.\",\n\"brand_identity\": \"Create a distinctive visual identity around the user-provided brand name. Design a minimal botanical or custom brand logo and use it consistently on the poster and beverage packaging.\",\n\"art_direction\": \"Professional international beverage advertising campaign with sophisticated typography, realistic product styling, premium photography, and carefully balanced graphic elements.\"\n},\n\n\"subject_direction\": {\n\"identity\": \"Use the uploaded reference image when provided. Preserve recognizable facial characteristics and natural appearance.\",\n\"pose\": \"Follow the user-defined pose precisely. If no pose is specified, invent a completely different, natural, editorial pose.\",\n\"pose_variations\": [\n\"Standing confidently while holding the drink\",\n\"Walking naturally through an outdoor location\",\n\"Sitting casually on a modern café chair\",\n\"Leaning against a balcony or architectural structure\",\n\"Taking a sip while looking away from camera\",\n\"Holding the beverage towards the camera\",\n\"Relaxed over-the-shoulder pose\",\n\"Seated on outdoor steps with the product\",\n\"Dynamic mid-stride lifestyle pose\",\n\"Looking directly into the camera with the drink at waist level\"\n],\n\"expression\": \"Natural, confident, relaxed, editorial expression.\",\n\"styling\": \"Contemporary premium fashion styling appropriate to the environment and beverage campaign.\"\n},\n\n\"product_presentation\": {\n\"hero_product\": \"A beautifully designed transparent cup or glass filled with the specified beverage.\",\n\"packaging\": \"Print the exact user-defined brand name clearly on the cup.\",\n\"details\": [\n\"Realistic condensation droplets\",\n\"Visible ice cubes\",\n\"Natural beverage color\",\n\"Fresh ingredient garnish\",\n\"Realistic liquid transparency\",\n\"Premium commercial product photography\",\n\"Accurate hand and cup proportions\"\n],\n\"placement\": \"Make the beverage a prominent visual focal point without obscuring the subject.\"\n},\n\n\"ingredients_and_environment\": {\n\"ingredients\": \"Use only the user-specified fruits, herbs, or ingredients. Arrange them naturally around the beverage.\",\n\"environment\": \"Build a visually rich setting based on the user-defined location.\",\n\"details\": \"Add realistic environmental elements, natural foliage, atmospheric depth, subtle reflections, and complementary decorative elements.\",\n\"creativity\": \"Avoid repeating the same fruit arrangement, background, or decorative composition across generations.\"\n},\n\n\"poster_layout\": {\n\"top_section\": \"Custom brand logo and brand tagline.\",\n\"headline_section\": \"Large, expressive headline with sophisticated typography.\",\n\"product_section\": \"New product badge, product name, flavor description, and ingredient information.\",\n\"benefit_section\": \"Four or five compact benefit cards with elegant minimal icons.\",\n\"hero_section\": \"Large lifestyle photograph featuring the subject and beverage.\",\n\"background_typography\": \"Oversized brand lettering integrated subtly into the background.\",\n\"footer\": \"Minimal branding and supporting product information.\",\n\"qr_code\": \"Do not include QR codes, barcodes, or fake scannable graphics.\"\n},\n\n\"typography\": {\n\"headline\": \"Bold editorial serif or expressive handwritten typography.\",\n\"product_name\": \"Strong uppercase modern sans-serif.\",\n\"brand_name\": \"Distinctive premium logo typography.\",\n\"supporting_text\": \"Clean, readable, professionally aligned typography.\",\n\"accuracy\": \"Preserve exact user-provided brand and product names. Avoid random characters and unnecessary text.\"\n},\n\n\"photography\": {\n\"style\": \"Photorealistic luxury commercial photography.\",\n\"lens\": \"35mm or 50mm editorial photography look.\",\n\"lighting\": \"Natural sunlight, soft cinematic highlights, realistic shadows.\",\n\"skin\": \"Natural skin texture, realistic complexion, no plastic skin or excessive retouching.\",\n\"depth\": \"Beautifully controlled depth of field with realistic background separation.\",\n\"color_grading\": \"Premium natural color grading with balanced highlights and shadows.\"\n},\n\n\"negative_prompt\": [\n\"Repeated pose from previous generations\",\n\"Generic stock photography\",\n\"Plastic-looking skin\",\n\"Overprocessed faces\",\n\"Distorted hands\",\n\"Extra fingers\",\n\"Incorrect brand spelling\",\n\"Random typography\",\n\"Fake QR codes\",\n\"Unrequested fruits or ingredients\",\n\"Floating objects without realistic interaction\",\n\"Poor product proportions\",\n\"Flat lighting\",\n\"Cluttered composition\",\n\"Watermarks\",\n\"Unnecessary decorative graphics\",\n\"Low resolution\"\n],\n\n\"final_instruction\": \"Generate a complete, professionally art-directed beverage advertising poster. Treat every user-defined field as an important creative constraint. Invent complementary design details intelligently. Prioritize a genuinely different pose, subject placement, camera angle, environment, and composition whenever a new variation is requested. Do not simply recolor or rearrange an existing poster. Maintain premium commercial realism, sophisticated branding, and excellent visual hierarchy.\"\n}"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5545,
+    "likes": 135,
+    "replies": 22,
+    "reposts": 4,
+    "bookmarks": 37,
+    "checkedAt": "2026-12-04T01:28:17.691Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYiXca9bgAAYENn.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYiXca_aYAAONm_.jpg",
+     "width": 736,
+     "height": 1104
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYiXca8agAAGJiR.jpg",
+     "width": 1024,
+     "height": 1536
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129234535674191932",
+   "url": "https://x.com/mehvishs25/status/2129234535674191932",
+   "author": {
+    "handle": "mehvishs25",
+    "name": "Meem"
+   },
+   "postedAt": "2026-12-05T15:20:47.000Z",
+   "addedAt": "2026-12-08",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "白衬衫女子与淡雅花卉水彩人像插画",
+    "en": "Watercolor portrait of woman in white shirt with florals"
+   },
+   "summary": {
+    "zh": "作者结合参考图与详细提示词，生成了日式极简水彩风格插画。",
+    "en": "A Japanese-inspired minimalist watercolor illustration generated from a reference image using a detailed prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/mehvishs25/status/2129234535674191932",
+    "text": "Create a delicate, elegant, hand-painted watercolor illustration inspired by the provided reference image.\n\nUse the reference image as the primary visual guide for the subject's appearance, facial features, hairstyle, clothing, accessories, colors, and overall aesthetic. Recreate the subject naturally in a beautiful new watercolor artwork rather than simply applying a watercolor filter to the original photograph. Preserve the recognizable identity and defining characteristics of the subject while interpreting the scene through an artistic illustration style.\n\nUse a minimalist Japanese-inspired editorial watercolor aesthetic, combining translucent watercolor washes, delicate hand-drawn ink outlines, subtle pencil details, soft pigment bleeding, natural color variations, layered brushwork, and authentic watercolor granulation.\n\nUse a muted pastel palette with warm ivory, dusty pink, soft lavender, sage green, powder blue, warm beige, earthy brown, and soft charcoal. Retain the reference image's overall color harmony while giving the artwork a gentle, naturally faded watercolor appearance.\n\nPlace the subject against a warm off-white handmade watercolor paper background with visible cotton paper fibers, subtle natural grain, and generous clean negative space. Add a few understated watercolor splashes, tiny pigment marks, delicate leaves, petals, or abstract decorative details where appropriate.\n\nRender skin with natural warm watercolor tones and subtle blush. Illustrate clothing with soft brushwork, delicate folds, and fabric textures. Give the entire composition an authentic handmade appearance with fine, slightly imperfect ink outlines and organic watercolor edges.\n\nUse soft natural lighting, subtle translucent shadows, and gentle tonal transitions. Keep the overall artwork airy, sophisticated, understated, and timeless.\n\nThe final result should resemble a professionally hand-painted illustration from a refined Japanese art and lifestyle magazine, with beautiful watercolor textures, elegant pastel colors, delicate details, and a clean artistic presentation.\n\nHigh-resolution artwork, portrait 3:4 aspect ratio. No text, captions, logos, signatures, watermarks, borders, or frames.\n\nAvoid photorealism, 3D rendering, anime styling, cartoonish proportions, thick comic outlines, vector graphics, digital airbrushing, glossy surfaces, excessive saturation, and artificial-looking textures."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5267,
+    "likes": 121,
+    "replies": 20,
+    "reposts": 8,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-08T01:27:43.688Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HYyPhJKbcAA9zY5.jpg",
+     "width": 1086,
+     "height": 1448
     }
    ],
    "evidence": {

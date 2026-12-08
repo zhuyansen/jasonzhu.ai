@@ -20,6 +20,11 @@
 #         计数提交到 ops/geo/panel/actions-<日期>.json。失败不挡后面。
 #   中文检查 ops/geo/zh_check.py：每月第一个周一，真实问法组的中文版问 ChatGPT 3 次、Claude 1 次，看 AI 用什么语言搜、
 #         引不引中文页（约 $1.8，zh_usd 封顶）。env 里 ZH_MONTHLY 是 "1" 才跑，11-24 起打开（改成 "0" 就停）；「第一个周一」按北京时间 7 号以内算，第一次是 12-07；计数提交到 ops/geo/panel/zh-<日期>.json。
+#   消歧题 panel_run.py disambig（2026-12-01 起，附录 D 第 11 条）：3 道题（谁创办、谁运营 Agent Skills Hub；GoSail Lab、GoSailGlobal LLC、
+#         jasonzhu.ai 的关系；jasonzhu.ai 的 Jason Zhu 和同名的人怎么区分），四家各 3 次，分角色对、角色混了、证据不足，接口失败单独记。
+#         单独一套，不进面板口径。一次约 $0.17（DISAMBIG_USD 封顶，改成 "0" 就停）。计数进 ops/geo/panel/disambig-<日期>.json。
+#   诊断  不花钱、失败不挡后面：品牌词产品组、公司组的 Search Console 读数（brand_split.py groups → brand-groups-<日期>.json）；
+#         AI 回答时现抓本站的次数（crawler_diag.py → crawler-diag-<日期>.json）。都接在当天摘要后面，不算效果。
 #   通知  摘要发到 ALERT_EMAIL。失败、或有的 AI 有效回答不到一半（结果不完整），也发邮件。
 #   手动  Actions → Run workflow。试跑填 limit=3、publish=0：只问前 3 题，不提交、不存档、不发邮件。
 #   改动  改页面前先在 ops/geo/experiments.json 记一笔（改了哪些题的页面、哪些故意不改），周报会按处理组和对照组分开算。
@@ -67,11 +72,13 @@ env:
   DEFAULT_SETS: frozen,real,gsc,grid # gsc = Search Console 真题组，2026-11-24 Jason 确认加入（每周约多 $1.4）；grid = 收款格子组，2026-11-25 Jason 确认加入（每周约多 $2）
   ZH_MONTHLY: "1"                    # 每月第一个周一的中文检查，2026-11-24 Jason 确认打开（每月约 $1.8）；改成 "0" 就停
   DEFAULT_ENGINES: chatgpt:3,gemini_app:3,ai_mode:3,perplexity:3
+  DISAMBIG_ENGINES: perplexity:3,chatgpt:3,ai_mode:3,gemini_app:3   # 消歧题，2026-12-01 Jason 批准
+  DISAMBIG_USD: "0.5"                # 消歧题封顶，一次约 $0.17；改成 "0" 就停
 
 jobs:
   panel:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -96,6 +103,7 @@ jobs:
         id: run
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           IN_SETS: ${{ inputs.sets }}
           IN_ENGINES: ${{ inputs.engines }}
           IN_MAX_USD: ${{ inputs.max_usd }}
@@ -129,11 +137,13 @@ jobs:
         continue-on-error: true
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           DAY: ${{ steps.run.outputs.day }}
           IN_SETS: ${{ inputs.sets }}
           IN_LIMIT: ${{ inputs.limit }}
           IN_PUBLISH: ${{ inputs.publish }}
           IN_FANOUT_USD: ${{ inputs.fanout_usd }}
+          SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}   # 配对口径：搜索词的带密钥哈希（2026-12-01 起）
         run: |
           USD="${IN_FANOUT_USD:-8}"
           if [ "$USD" = "0" ]; then echo "fanout_usd=0，不跑"; exit 0; fi
@@ -172,6 +182,7 @@ jobs:
         continue-on-error: true
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
           DAY: ${{ steps.run.outputs.day }}
           IN_LIMIT: ${{ inputs.limit }}
           IN_PUBLISH: ${{ inputs.publish }}
@@ -202,6 +213,56 @@ jobs:
           python ops/geo/brand_split.py run "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -f "$RUNNER_TEMP/brand.md" ] && { echo; cat "$RUNNER_TEMP/brand.md"; } >> "$RUNNER_TEMP/appendix.md" || true
 
+      - name: 消歧题（3 题，单独一套，失败不挡后面）
+        id: disambig
+        continue-on-error: true
+        env:
+          AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
+          DAY: ${{ steps.run.outputs.day }}
+          IN_LIMIT: ${{ inputs.limit }}
+          IN_PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$DISAMBIG_USD" = "0" ] || [ -n "$IN_LIMIT" ]; then echo "消歧题这次不问（DISAMBIG_USD=$DISAMBIG_USD，limit=$IN_LIMIT）"; exit 0; fi
+          ARGS=(--engines "$DISAMBIG_ENGINES" --max-usd "$DISAMBIG_USD" --date "$DAY" --section "$RUNNER_TEMP/disambig.md"
+                --appendix "$RUNNER_TEMP/disambig-mail.md" --full "$RUNNER_TEMP/disambig-full.json")
+          if [ "$IN_PUBLISH" = "0" ]; then ARGS+=(--dry); else ARGS+=(--public "ops/geo/panel/disambig-$DAY.json"); fi
+          python ops/geo/panel_run.py disambig "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          S="ops/geo/panel/summary-$DAY.md"
+          [ -f "$RUNNER_TEMP/disambig.md" ] && [ -f "$S" ] && { echo; cat "$RUNNER_TEMP/disambig.md"; } >> "$S"
+          [ -f "$RUNNER_TEMP/disambig-mail.md" ] && cat "$RUNNER_TEMP/disambig-mail.md" >> "$RUNNER_TEMP/appendix.md" || true
+
+      - name: 品牌词诊断：产品词、公司词的 Search Console 读数（每周，不花钱，失败不挡后面）
+        continue-on-error: true
+        env:
+          GSC_TOKEN_JSON: ${{ secrets.GSC_TOKEN_JSON }}
+          DAY: ${{ steps.run.outputs.day }}
+          IN_PUBLISH: ${{ inputs.publish }}
+        run: |
+          python ops/geo/brand_split.py --selftest
+          ARGS=(--date "$DAY" --section "$RUNNER_TEMP/brand-groups.md" --appendix "$RUNNER_TEMP/brand-groups-mail.md")
+          [ "$IN_PUBLISH" != "0" ] && ARGS+=(--public auto)
+          python ops/geo/brand_split.py groups "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          S="ops/geo/panel/summary-$DAY.md"
+          [ "$IN_PUBLISH" != "0" ] && [ -f "$RUNNER_TEMP/brand-groups.md" ] && [ -f "$S" ] && { echo; cat "$RUNNER_TEMP/brand-groups.md"; } >> "$S"
+          [ -f "$RUNNER_TEMP/brand-groups-mail.md" ] && cat "$RUNNER_TEMP/brand-groups-mail.md" >> "$RUNNER_TEMP/appendix.md" || true
+
+      - name: 爬虫诊断：AI 回答时现抓本站（每周，不花钱，失败不挡后面）
+        continue-on-error: true
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.run.outputs.day }}
+          IN_PUBLISH: ${{ inputs.publish }}
+        run: |
+          python ops/geo/crawler_diag.py --selftest
+          ARGS=(--until "$DAY" --date "$DAY" --section "$RUNNER_TEMP/crawler-diag.md")
+          [ "$IN_PUBLISH" != "0" ] && ARGS+=(--public auto)
+          python ops/geo/crawler_diag.py run "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          S="ops/geo/panel/summary-$DAY.md"
+          [ "$IN_PUBLISH" != "0" ] && [ -f "$RUNNER_TEMP/crawler-diag.md" ] && [ -f "$S" ] && { echo; cat "$RUNNER_TEMP/crawler-diag.md"; } >> "$S" || true
+
       - name: 提交分数
         if: (inputs.publish || '1') != '0'
         env:
@@ -214,6 +275,7 @@ jobs:
           [ -f "ops/geo/panel/actions-$DAY.json" ] && git add "ops/geo/panel/actions-$DAY.json"
           [ -f "ops/geo/panel/zh-$DAY.json" ] && git add "ops/geo/panel/zh-$DAY.json"
           ls ops/geo/panel/brand-split-*.json >/dev/null 2>&1 && git add ops/geo/panel/brand-split-*.json
+          for f in disambig brand-groups crawler-diag; do [ -f "ops/geo/panel/$f-$DAY.json" ] && git add "ops/geo/panel/$f-$DAY.json"; done
           if git diff --cached --quiet; then echo "没有新结果可提交"; exit 0; fi
           git commit -q -m "GEO 引用面板 $DAY"
           git pull -q --rebase origin main
@@ -243,6 +305,10 @@ jobs:
           if [ -f "$RUNNER_TEMP/fanout-full.json" ]; then
             gzip -c "$RUNNER_TEMP/fanout-full.json" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SELLER_STATE_KEY -out "$RUNNER_TEMP/fanout-$DAY.json.gz.enc"
             gh release upload geo-panel-state "$RUNNER_TEMP/fanout-$DAY.json.gz.enc" --clobber -R "$GITHUB_REPOSITORY"
+          fi
+          if [ -f "$RUNNER_TEMP/disambig-full.json" ]; then
+            gzip -c "$RUNNER_TEMP/disambig-full.json" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SELLER_STATE_KEY -out "$RUNNER_TEMP/disambig-$DAY.json.gz.enc"
+            gh release upload geo-panel-state "$RUNNER_TEMP/disambig-$DAY.json.gz.enc" --clobber -R "$GITHUB_REPOSITORY"
           fi
           if [ -f "$RUNNER_TEMP/zh-full.json" ]; then
             gzip -c "$RUNNER_TEMP/zh-full.json" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SELLER_STATE_KEY -out "$RUNNER_TEMP/zh-$DAY.json.gz.enc"

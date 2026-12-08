@@ -166,7 +166,6 @@ export const WORKS: Work[] = [
     description: "Rule-based security grades for about 130,000 open-source AI agent skills and MCP servers indexed by Agent Skills Hub.",
     url: "https://zenodo.org/records/21292798",
     sameAs: [
-      "https://www.wikidata.org/wiki/Q141735092",
       "https://huggingface.co/datasets/jasonzhuyansen/agent-skills-security-grades",
       "https://www.kaggle.com/datasets/yansenzhu/agent-skills-security-grades",
     ],
@@ -234,7 +233,6 @@ export const RELATED_SITES = [
     name: "Agent Skills Hub",
     url: "https://agentskillshub.top/",
     sameAs: [
-      "https://www.wikidata.org/wiki/Q141986406",
       "https://www.crunchbase.com/organization/agent-skills-hub",
     ],
   },

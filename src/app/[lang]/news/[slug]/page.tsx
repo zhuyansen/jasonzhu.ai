@@ -7,6 +7,7 @@ import { findCrossLinks } from "@/lib/cross-links";
 import { AUTHOR_NAME } from "@/lib/profiles";
 import { fitDescription, fitTitle } from "@/lib/social";
 import ShareButtons from "@/components/ShareButtons";
+import ArticleActions from "@/components/ArticleActions";
 
 const SITE_URL = "https://jasonzhu.ai";
 const SITE_NAME = "JasonZhu.AI";
@@ -192,6 +193,10 @@ export default async function NewsDetailPage({
             summary={dJasonSays}
             lang={lang}
           />
+        </div>
+        {/* 单独一行：和分享按钮挤在同一行的话，窄屏上会把页面撑宽 */}
+        <div className="mt-3">
+          <ArticleActions lang={lang} url={`${SITE_URL}/${lang}/news/${slug}`} />
         </div>
       </div>
 

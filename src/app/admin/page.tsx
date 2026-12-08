@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import NewsCommentsTab from "./NewsCommentsTab";
+import EntityAuditsTab from "./EntityAuditsTab";
 
 type Post = {
   slug: string;
@@ -44,7 +45,7 @@ export default function AdminPage() {
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<
-    "articles" | "images" | "subscribers" | "news"
+    "articles" | "images" | "subscribers" | "news" | "entity-audits"
   >("articles");
 
   // Articles state
@@ -390,6 +391,7 @@ export default function AdminPage() {
     { key: "images" as const, label: "Images" },
     { key: "subscribers" as const, label: "Subscribers" },
     { key: "news" as const, label: "快讯点评" },
+    { key: "entity-audits" as const, label: "实体体检数据" },
   ];
 
   return (
@@ -815,6 +817,7 @@ export default function AdminPage() {
 
         {/* ── Subscribers Tab ── */}
         {activeTab === "news" && <NewsCommentsTab />}
+        {activeTab === "entity-audits" && <EntityAuditsTab />}
 
         {activeTab === "subscribers" && (
           <div>

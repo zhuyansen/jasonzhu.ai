@@ -1,6 +1,7 @@
 ---
 title: "AI Product Marketing Blueprint: Using Localhost Demos to Gauge Market Reaction"
 excerpt: "The lightest-weight approach to AI product marketing: run a localhost demo, gauge market reaction, collect waitlist signups."
+coverImage: "/blog/ai-product-marketing-localhost-demo/cover-en.png"
 ---
 
 AI Product Marketing Blueprint

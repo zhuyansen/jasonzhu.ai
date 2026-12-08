@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-07",
+ "end": "2026-12-04",
+ "search_type": "web",
+ "groups": {
+  "product": "(?i)agent\\s*-?\\s*skills?\\s*-?\\s*hub|agentskillshub",
+  "company": "(?i)gosail\\s*-?\\s*global|brickai|\\bbrick ai\\b"
+ },
+ "sites": {
+  "sc-domain:jasonzhu.ai": {
+   "product": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   },
+   "company": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   }
+  },
+  "sc-domain:agentskillshub.top": {
+   "product": {
+    "7": {
+     "impressions": 108,
+     "clicks": 30,
+     "queries": 8,
+     "position": 3.8,
+     "us_impressions": 36,
+     "us_position": 3.6,
+     "pages": [
+      {
+       "path": "/",
+       "impressions": 92,
+       "clicks": 30
+      },
+      {
+       "path": "/about/",
+       "impressions": 20,
+       "clicks": 0
+      },
+      {
+       "path": "/stats/",
+       "impressions": 14,
+       "clicks": 0
+      },
+      {
+       "path": "/skill/NousResearch/hermes-agent/",
+       "impressions": 12,
+       "clicks": 0
+      },
+      {
+       "path": "/best/",
+       "impressions": 11,
+       "clicks": 0
+      }
+     ]
+    },
+    "28": {
+     "impressions": 493,
+     "clicks": 93,
+     "queries": 12,
+     "position": 3.4,
+     "us_impressions": 103,
+     "us_position": 4.3,
+     "pages": [
+      {
+       "path": "/",
+       "impressions": 444,
+       "clicks": 93
+      },
+      {
+       "path": "/stats/",
+       "impressions": 51,
+       "clicks": 0
+      },
+      {
+       "path": "/best/",
+       "impressions": 39,
+       "clicks": 0
+      },
+      {
+       "path": "/about/",
+       "impressions": 34,
+       "clicks": 0
+      },
+      {
+       "path": "/daily/",
+       "impressions": 31,
+       "clicks": 0
+      }
+     ]
+    }
+   },
+   "company": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   }
+  }
+ }
+}

@@ -4,6 +4,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { findWork, PERSON_REF, workNode } from "@/lib/profiles";
 import { withSocialCards } from "@/lib/social";
 import ToolsClient from "./ToolsClient";
+import CopyCommandButton from "./CopyCommandButton";
 
 const SITE_URL = "https://jasonzhu.ai";
 
@@ -46,42 +47,90 @@ interface SelfBuiltTool {
   pypiUrl?: string;
 }
 
-const SELF_BUILT_TOOLS: SelfBuiltTool[] = [
+interface LiveWebTool {
+  id: string;
+  href: string;
+  badge: { zh: string; en: string };
+  name: { zh: string; en: string };
+  summary: { zh: string; en: string };
+  cta: { zh: string; en: string };
+}
+
+const LIVE_WEB_TOOLS: LiveWebTool[] = [
   {
-    id: "new-term-radar",
-    workId: "https://github.com/zhuyansen/new-term-radar",
-    name: { zh: "new-term-radar", en: "new-term-radar" },
-    badge: { zh: "选品找新词 · CLI / Skill / MCP", en: "New-Term Radar · CLI / Skill / MCP" },
-    tagline: {
-      zh: "每天扫描 10 路早筛信号（X 实验室、HF、GitHub 爆发仓、90 天内起量新域名、GSC 3d vs 60d 新词、TrustMRR 收入榜、Reddit 求工具帖、8 家收款新卖家等），并用 14 天后 Google Trends 自动复盘命中率。",
-      en: "Scans 10 daily early-signal channels (X labs, Hugging Face, GitHub breakouts, <90d rising domains, GSC 3d vs 60d queries, TrustMRR revenue leaders, Reddit tool requests, and 8-gateway new sellers) with 14-day Google Trends hit-rate verification.",
+    id: "ai-readiness",
+    href: "/go-global/ai-readiness",
+    badge: { zh: "免费在线体检", en: "Free Live Scan" },
+    name: { zh: "AI 网站急诊室", en: "AI Website Clinic" },
+    summary: {
+      zh: "输入网址跑 28 项真实 HTTP 探测，查清 Google / ChatGPT / Perplexity 抓取与引用瓶颈。",
+      en: "Paste any URL for 28 live HTTP probes covering crawlability, SSR, schema & AI bot traps.",
     },
-    useCase: {
-      zh: "适合：独立站找低竞争爆发新词，在 Ahrefs / Semrush 还没录词前抢先上页。",
-      en: "Best for: Spotting breakout AI keywords before Ahrefs/Semrush index them.",
-    },
-    installCmd: "pip install new-term-radar",
-    githubUrl: "https://github.com/zhuyansen/new-term-radar",
-    pypiUrl: "https://pypi.org/project/new-term-radar/",
+    cta: { zh: "立即查站 →", en: "Scan a URL →" },
   },
   {
-    id: "backlink-guard",
-    workId: "https://github.com/zhuyansen/backlink-guard",
-    name: { zh: "backlink-guard", en: "backlink-guard" },
-    badge: { zh: "外链风控 & AI 引用 · CLI / MCP", en: "Backlink & GEO Audit · CLI / MCP" },
+    id: "geo-entity-checker",
+    href: "/geo/top50-ai-ceos",
+    badge: { zh: "免费 + $1 深度版", en: "Free + $1 Pro" },
+    name: { zh: "CEO 与品牌 GEO 实体体检 + Top 50 榜", en: "GEO Entity Checker + Top 50 AI CEOs" },
+    summary: {
+      zh: "游客 1 次 / 登录 3 次免费 DeepSeek 实体体检，$1 解锁实时 Google SERP 与 ChatGPT 联网对照，附 a16z Top 50 AI CEO 实体得分榜。",
+      en: "Free DeepSeek entity audit (1x guest / 3x signed-in) + $1 Pro live Google SERP & ChatGPT Web vs Parametric delta, plus the a16z Top 50 AI CEOs Index.",
+    },
+    cta: { zh: "测实体 / 看榜单 →", en: "Audit Entity →" },
+  },
+  {
+    id: "payment-picker",
+    href: "/go-global/payments",
+    badge: { zh: "交互选择器", en: "Interactive Picker" },
+    name: { zh: "海外收款平台选择器", en: "Payment Platform Picker" },
+    summary: {
+      zh: "按大陆/香港/美国/英国主体秒配 Stripe、Paddle、Creem、Dodo 与 Waffo 费率及审核清单。",
+      en: "Match Stripe, Paddle, Creem, Dodo & Waffo by entity type with live fee & compliance checks.",
+    },
+    cta: { zh: "匹配收款方案 →", en: "Pick a Gateway →" },
+  },
+  {
+    id: "backlink-spam",
+    href: "/backlink-spam-list",
+    badge: { zh: "580+ 黑名单", en: "580+ Domains" },
+    name: { zh: "垃圾外链站群速查", en: "Backlink Spam Lookup" },
+    summary: {
+      zh: "提交导航站或买外链前先查一眼，避开已证实的站群、卖链与降权域名。",
+      en: "Check directory and guest-post domains against 580+ verified doorway and link-seller sites.",
+    },
+    cta: { zh: "查外链黑名单 →", en: "Check Domains →" },
+  },
+  {
+    id: "geo-skills",
+    href: "/skills",
+    badge: { zh: "11 套 MIT 开源", en: "11 MIT Skills" },
+    name: { zh: "开源 GEO / SEO Skills", en: "Open-Source GEO / SEO Skills" },
+    summary: {
+      zh: "适配 Claude Code / Cursor / Codex，一行命令装齐实体审计、AI 爬虫与归因工作流。",
+      en: "Install 11 production SKILL.md playbooks into Claude Code, Cursor & Codex with one command.",
+    },
+    cta: { zh: "浏览技能库 →", en: "Browse Skills →" },
+  },
+];
+
+const SELF_BUILT_TOOLS: SelfBuiltTool[] = [
+  {
+    id: "ai-readiness",
+    workId: "https://github.com/zhuyansen/ai-visibility-checker",
+    name: { zh: "AI 网站急诊室（ai-visibility-checker）", en: "AI Website Clinic (ai-visibility-checker)" },
+    badge: { zh: "GEO 28 项实时体检 · 在线免费", en: "28-Check GEO Clinic · Free Web App" },
     tagline: {
-      zh: "12 个命令打通外链与引用闭环：提交前查站群/卖链/降权（vet）、查 AI 爬虫可读性（ai-access）、扒竞品上线前 90 天首发目录（competitors --early）、挽回带外链 404（lost）及 5 引擎 AI 引用探测（cited / asked --rank）。",
-      en: "12 CLI/MCP commands: vet PBNs and link sellers before submitting (vet), check AI crawler readability (ai-access), uncover competitors' first-90-day launch directories (competitors --early), recover backlinked 404s (lost), and probe 5-engine AI citations.",
+      zh: "服务端实时并发探测 28 项真实 HTTP 指标（含 Cloudflare AI 拦截陷阱），拆出核心抓取/SSR/Schema 基础分与实验标准，并生成一键贴进 Cursor / Claude Code 的修复处方。",
+      en: "Runs 28 live server-side HTTP probes (including Cloudflare AI bot traps) separating core crawl/SSR/sitemap/schema signals from optional agent standards, with one-click Cursor / Claude Code fix prompts.",
     },
     useCase: {
-      zh: "适合：新站冷启动做高质量目录外链，避开 580+ 垃圾站群与假外链坑。",
-      en: "Best for: Building clean launch backlinks while avoiding 580+ doorway/link-seller domains.",
+      zh: "适合：排查新站为什么不被 Google / ChatGPT / Perplexity 抓取或引用。",
+      en: "Best for: Diagnosing why Google, ChatGPT, or Perplexity can't crawl or cite your site.",
     },
-    installCmd: "pip install backlink-guard",
-    livePath: "/backlink-spam-list",
-    liveLabel: { zh: "垃圾外链证据库 →", en: "Backlink Spam List →" },
-    githubUrl: "https://github.com/zhuyansen/backlink-guard",
-    pypiUrl: "https://pypi.org/project/backlink-guard/",
+    livePath: "/go-global/ai-readiness",
+    liveLabel: { zh: "打开 AI 网站急诊室 →", en: "Open AI Website Clinic →" },
+    githubUrl: "https://github.com/zhuyansen/ai-visibility-checker",
   },
   {
     id: "payment-guard",
@@ -98,26 +147,45 @@ const SELF_BUILT_TOOLS: SelfBuiltTool[] = [
     },
     installCmd: "pip install payment-guard",
     livePath: "/go-global/payments",
-    liveLabel: { zh: "在线收款平台选择器 →", en: "Live Payment Picker →" },
+    liveLabel: { zh: "打开收款平台选择器 →", en: "Open Payment Picker →" },
     githubUrl: "https://github.com/zhuyansen/payment-guard",
     pypiUrl: "https://pypi.org/project/payment-guard/",
   },
   {
-    id: "ai-readiness",
-    workId: "https://github.com/zhuyansen/ai-visibility-checker",
-    name: { zh: "AI 网站急诊室（ai-visibility-checker）", en: "AI Website Clinic (ai-visibility-checker)" },
-    badge: { zh: "GEO 26 项实时体检 · 在线免费", en: "26-Check GEO Clinic · Free Web App" },
+    id: "backlink-guard",
+    workId: "https://github.com/zhuyansen/backlink-guard",
+    name: { zh: "backlink-guard", en: "backlink-guard" },
+    badge: { zh: "外链风控 & AI 引用 · CLI / MCP", en: "Backlink & GEO Audit · CLI / MCP" },
     tagline: {
-      zh: "服务端实时并发探测 26 项真实 HTTP 指标，拆出「22 项核心基础分（83 分）」与「4 项实验标准（llms.txt / WebMCP / MCP Server Card，17 分）」，并自动生成一键贴进 Cursor / Claude Code 的修复处方。",
-      en: "Runs 26 live server-side HTTP probes separating 22 core crawl/SSR/sitemap/schema signals (83 pts) from 4 optional experimental agent standards (17 pts: llms.txt, WebMCP, MCP Server Card), with one-click Cursor / Claude Code fix prompts.",
+      zh: "12 个命令打通外链与引用闭环：提交前查站群/卖链/降权（vet）、查 AI 爬虫可读性（ai-access）、扒竞品上线前 90 天首发目录（competitors --early）、挽回带外链 404（lost）及 5 引擎 AI 引用探测（cited / asked --rank）。",
+      en: "12 CLI/MCP commands: vet PBNs and link sellers before submitting (vet), check AI crawler readability (ai-access), uncover competitors' first-90-day launch directories (competitors --early), recover backlinked 404s (lost), and probe 5-engine AI citations.",
     },
     useCase: {
-      zh: "适合：排查新站为什么不被 Google / ChatGPT / Perplexity 抓取或引用。",
-      en: "Best for: Diagnosing why Google, ChatGPT, or Perplexity can't crawl or cite your site.",
+      zh: "适合：新站冷启动做高质量目录外链，避开 580+ 垃圾站群与假外链坑。",
+      en: "Best for: Building clean launch backlinks while avoiding 580+ doorway/link-seller domains.",
     },
-    livePath: "/go-global/ai-readiness",
-    liveLabel: { zh: "打开 AI 网站急诊室 →", en: "Open AI Website Clinic →" },
-    githubUrl: "https://github.com/zhuyansen/ai-visibility-checker",
+    installCmd: "pip install backlink-guard",
+    livePath: "/backlink-spam-list",
+    liveLabel: { zh: "打开垃圾外链证据库 →", en: "Open Backlink Spam List →" },
+    githubUrl: "https://github.com/zhuyansen/backlink-guard",
+    pypiUrl: "https://pypi.org/project/backlink-guard/",
+  },
+  {
+    id: "new-term-radar",
+    workId: "https://github.com/zhuyansen/new-term-radar",
+    name: { zh: "new-term-radar", en: "new-term-radar" },
+    badge: { zh: "选品找新词 · CLI / Skill / MCP", en: "New-Term Radar · CLI / Skill / MCP" },
+    tagline: {
+      zh: "每天扫描 10 路早筛信号（X 实验室、HF、GitHub 爆发仓、90 天内起量新域名、GSC 3d vs 60d 新词、TrustMRR 收入榜、Reddit 求工具帖、8 家收款新卖家等），并用 14 天后 Google Trends 自动复盘命中率。",
+      en: "Scans 10 daily early-signal channels (X labs, Hugging Face, GitHub breakouts, <90d rising domains, GSC 3d vs 60d queries, TrustMRR revenue leaders, Reddit tool requests, and 8-gateway new sellers) with 14-day Google Trends hit-rate verification.",
+    },
+    useCase: {
+      zh: "适合：独立站找低竞争爆发新词，在 Ahrefs / Semrush 还没录词前抢先上页。",
+      en: "Best for: Spotting breakout AI keywords before Ahrefs/Semrush index them.",
+    },
+    installCmd: "pip install new-term-radar",
+    githubUrl: "https://github.com/zhuyansen/new-term-radar",
+    pypiUrl: "https://pypi.org/project/new-term-radar/",
   },
 ];
 
@@ -148,8 +216,8 @@ const TOOLS_FAQ = [
       en: "In what order should a first-time indie founder use these 4 self-built tools?",
     },
     a: {
-      zh: "推荐闭环顺序：① 先用 new-term-radar 找低竞争新词验证选题；② 网站上线当天用 AI 网站急诊室跑一遍 22 项核心抓取/SSR/Schema 体检；③ 接海外收款前用 payment-guard 选平台并预检网站合规项；④ 冷启动做目录与外链时用 backlink-guard 过滤垃圾站并追踪 AI 引用。",
-      en: "Recommended sequence: (1) Find low-competition breakout keywords with new-term-radar; (2) Run AI Website Clinic on launch day to clear all 22 core crawl/SSR/schema checks; (3) Use payment-guard before applying for Stripe/Paddle/Creem/Dodo; (4) Use backlink-guard to vet directories and track AI citations.",
+      zh: "推荐闭环顺序：① 先用 new-term-radar 找低竞争新词验证选题；② 网站上线当天用 AI 网站急诊室跑一遍 28 项真实 HTTP/SSR/Schema 体检；③ 接海外收款前用 payment-guard 选平台并预检网站合规项；④ 冷启动做目录与外链时用 backlink-guard 过滤垃圾站并追踪 AI 引用。",
+      en: "Recommended sequence: (1) Find low-competition breakout keywords with new-term-radar; (2) Run AI Website Clinic on launch day to clear all 28 live HTTP/crawl/SSR/schema checks; (3) Use payment-guard before applying for Stripe/Paddle/Creem/Dodo; (4) Use backlink-guard to vet directories and track AI citations.",
     },
   },
   {
@@ -209,19 +277,69 @@ export default async function ToolsPage({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="mb-10">
+      <header className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">{dict.tools.title}</h1>
         <p className="text-gray-500 max-w-3xl leading-relaxed">{dict.tools.desc}</p>
+        <nav aria-label={isZh ? "页面快速跳转" : "Jump to section"} className="flex flex-wrap gap-2 mt-4 text-xs font-medium">
+          <a href="#live-tools" className="px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
+            {isZh ? "站内即用工具 (4)" : "Live Web Tools (4)"}
+          </a>
+          <a href="#open-source-tools" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+            {isZh ? "开源 CLI / MCP (4)" : "Open-Source CLI / MCP (4)"}
+          </a>
+          <a href="#curated-tools" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+            {isZh ? `第三方精选目录 (${dict.tools.items.length})` : `Curated Directory (${dict.tools.items.length})`}
+          </a>
+          <a href="#faq" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+            FAQ
+          </a>
+        </nav>
       </header>
 
+      {/* 首屏置顶：浏览器打开即用的 4 个站内交互工具 */}
+      <section id="live-tools" className="mb-12 scroll-mt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <h2 className="text-xl font-bold text-gray-900">
+            {isZh ? "浏览器直接用 · 站内免费交互工具" : "Try Live in Your Browser · Free On-Site Tools"}
+          </h2>
+          <span className="text-xs text-gray-400">
+            {isZh ? "无需安装，点开即用" : "No signup or CLI install required"}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {LIVE_WEB_TOOLS.map((item) => (
+            <Link
+              key={item.id}
+              href={`/${lang}${item.href}`}
+              className="group rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-50/40 p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition-all"
+            >
+              <div>
+                <span className="inline-block rounded-full bg-blue-100/80 text-blue-800 px-2.5 py-0.5 text-[11px] font-semibold mb-2.5">
+                  {item.badge[lang]}
+                </span>
+                <h3 className="text-base font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-1.5">
+                  {item.name[lang]}
+                </h3>
+                <p className="text-xs text-gray-600 leading-relaxed mb-4">
+                  {item.summary[lang]}
+                </p>
+              </div>
+              <span className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white group-hover:bg-blue-700 transition-colors w-fit">
+                {item.cta[lang]}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* 自研开源出海工具矩阵（4 个核心开源 / 在线工具） */}
-      <section className="mb-14">
+      <section id="open-source-tools" className="mb-14 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
           <div>
             <span className="inline-block rounded-full bg-blue-100 text-blue-800 px-3 py-0.5 text-xs font-bold mb-2">
@@ -234,8 +352,8 @@ export default async function ToolsPage({
             </h2>
             <p className="text-sm text-gray-500 mt-1">
               {isZh
-                ? "覆盖「找新词 → 网站 GEO 体检 → 海外收款预检 → 外链风控与引用监控」完整闭环，全部免费开源，支持 CLI / Agent Skill / MCP。"
-                : "Covering the full indie go-global loop: new-term discovery, live GEO site diagnostics, payment onboarding pre-checks, and backlink/citation auditing."}
+                ? "覆盖「网站 GEO 体检 → 海外收款预检 → 外链风控与引用监控 → 选品找新词」完整闭环，全部免费开源，支持 CLI / Agent Skill / MCP。"
+                : "Covering the full indie go-global loop: live GEO site diagnostics, payment onboarding pre-checks, backlink/citation auditing, and new-term discovery."}
             </p>
           </div>
           <a
@@ -256,7 +374,25 @@ export default async function ToolsPage({
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <h3 className="text-lg font-bold text-gray-900">{tool.name[lang]}</h3>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {tool.livePath ? (
+                      <Link
+                        href={`/${lang}${tool.livePath}`}
+                        className="hover:text-blue-600 transition-colors"
+                      >
+                        {tool.name[lang]}
+                      </Link>
+                    ) : (
+                      <a
+                        href={tool.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-blue-600 transition-colors"
+                      >
+                        {tool.name[lang]}
+                      </a>
+                    )}
+                  </h3>
                   <span className="rounded-full bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
                     {tool.badge[lang]}
                   </span>
@@ -267,18 +403,14 @@ export default async function ToolsPage({
                 <p className="text-xs font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/70 rounded-lg px-3 py-2 mb-3">
                   {tool.useCase[lang]}
                 </p>
-                {tool.installCmd && (
-                  <pre className="rounded-lg bg-slate-900 text-slate-100 text-xs font-mono px-3 py-2 mb-4 overflow-x-auto">
-                    <code>{tool.installCmd}</code>
-                  </pre>
-                )}
+                {tool.installCmd && <CopyCommandButton command={tool.installCmd} lang={lang} />}
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-gray-100 text-sm font-medium">
                 {tool.livePath && tool.liveLabel && (
                   <Link
                     href={`/${lang}${tool.livePath}`}
-                    className="text-blue-600 hover:underline font-semibold"
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
                   >
                     {tool.liveLabel[lang]}
                   </Link>
@@ -308,7 +440,7 @@ export default async function ToolsPage({
       </section>
 
       {/* 精选第三方出海与 AI 工具库 */}
-      <section className="mb-14">
+      <section id="curated-tools" className="mb-14 scroll-mt-20">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
           {isZh ? "实战精选第三方 AI 与出海效率工具" : "Curated Third-Party AI & Indie Hacker Tools"}
         </h2>

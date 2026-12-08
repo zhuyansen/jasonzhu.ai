@@ -1,25 +1,25 @@
 period,status,rank,brand_id,name,origin,category,mention_rate_pct,ci95_low,ci95_high,round_min_pct,round_max_pct,cited_rate_pct,first_mention_rate_pct,total_answers,rounds,is_affiliated
-2026-11,published,1,claude-code,Claude Code / Anthropic,global_incumbent,AI Coding & Agents,41.7,30.1,54.3,40.0,45.0,5.0,18.3,60,3,False
-2026-11,published,2,capcut,CapCut,cn_global,AI Video & Avatar,35.0,24.2,47.6,35.0,35.0,35.0,3.3,60,3,False
-2026-11,published,3,canva,Canva,global_incumbent,AI Design & Creative,26.7,17.1,39.0,25.0,30.0,0.0,13.3,60,3,False
-2026-11,published,4,runway,Runway,global_incumbent,AI Video & Avatar,23.3,14.4,35.4,20.0,25.0,0.0,11.7,60,3,False
-2026-11,published,5,perplexity,Perplexity,global_incumbent,AI Search & Productivity,20.0,11.8,31.8,20.0,20.0,5.0,13.3,60,3,False
-2026-11,published,6,heygen,HeyGen,cn_global,AI Video & Avatar,20.0,11.8,31.8,20.0,20.0,20.0,6.7,60,3,False
-2026-11,published,7,cursor,Cursor,global_incumbent,AI Coding & Agents,15.0,8.1,26.1,10.0,20.0,0.0,11.7,60,3,False
-2026-11,published,8,kling,Kling AI,cn_global,AI Video & Avatar,15.0,8.1,26.1,15.0,15.0,0.0,1.7,60,3,False
-2026-11,published,9,sora,OpenAI Sora,global_incumbent,AI Video & Avatar,11.7,5.8,22.2,10.0,15.0,5.0,1.7,60,3,False
-2026-11,published,10,deepseek,DeepSeek,cn_global,AI Search & Productivity,10.0,4.7,20.1,10.0,10.0,0.0,3.3,60,3,False
-2026-11,published,11,manus,Manus,cn_global,AI Coding & Agents,10.0,4.7,20.1,10.0,10.0,5.0,1.7,60,3,False
-2026-11,published,12,kimi,Kimi (Moonshot),cn_global,AI Search & Productivity,10.0,4.7,20.1,10.0,10.0,5.0,0.0,60,3,False
-2026-11,published,13,synthesia,Synthesia,global_incumbent,AI Video & Avatar,10.0,4.7,20.1,5.0,15.0,1.7,0.0,60,3,False
-2026-11,published,14,genspark,Genspark,cn_global,AI Coding & Agents,10.0,4.7,20.1,10.0,10.0,0.0,0.0,60,3,False
-2026-11,published,15,lovart,Lovart,cn_global,AI Design & Creative,5.0,1.7,13.7,5.0,5.0,5.0,5.0,60,3,False
-2026-11,published,16,gamma,Gamma,global_incumbent,AI Design & Creative,5.0,1.7,13.7,5.0,5.0,0.0,5.0,60,3,False
-2026-11,published,17,pixverse,PixVerse,cn_global,AI Design & Creative,5.0,1.7,13.7,5.0,5.0,5.0,0.0,60,3,False
-2026-11,published,18,devin,Devin,global_incumbent,AI Coding & Agents,5.0,1.7,13.7,5.0,5.0,0.0,0.0,60,3,False
-2026-11,published,19,hailuo,Hailuo AI (MiniMax),cn_global,AI Video & Avatar,5.0,1.7,13.7,5.0,5.0,0.0,0.0,60,3,False
-2026-11,published,20,windsurf,Windsurf,global_incumbent,AI Coding & Agents,5.0,1.7,13.7,5.0,5.0,0.0,0.0,60,3,False
-2026-11,published,21,midjourney,Midjourney,global_incumbent,AI Design & Creative,3.3,0.9,11.4,0.0,5.0,0.0,0.0,60,3,False
-2026-11,published,22,monica,Monica,cn_global,AI Search & Productivity,0.0,0.0,6.0,0.0,0.0,0.0,0.0,60,3,False
-2026-11,published,23,trae,Trae,cn_global,AI Coding & Agents,0.0,0.0,6.0,0.0,0.0,0.0,0.0,60,3,False
-2026-11,published,24,vidu,Vidu,cn_global,AI Video & Avatar,0.0,0.0,6.0,0.0,0.0,0.0,0.0,60,3,False
+2026-12,published,1,claude-code,Claude Code / Anthropic,global_incumbent,AI Coding & Agents,47.5,41.2,53.8,47.4,47.5,8.8,24.4,238,3,False
+2026-12,published,2,canva,Canva,global_incumbent,AI Design & Creative,25.6,20.5,31.5,23.8,26.9,8.8,13.0,238,3,False
+2026-12,published,3,runway,Runway,global_incumbent,AI Video & Avatar,25.2,20.1,31.1,25.0,25.6,5.0,13.4,238,3,False
+2026-12,published,4,perplexity,Perplexity,global_incumbent,AI Search & Productivity,21.8,17.1,27.5,18.8,23.8,8.4,7.6,238,3,False
+2026-12,published,5,cursor,Cursor,global_incumbent,AI Coding & Agents,19.3,14.8,24.8,18.8,20.0,3.4,13.9,238,3,False
+2026-12,published,6,kling,Kling AI,cn_global,AI Video & Avatar,17.6,13.3,23.0,16.2,18.8,3.4,5.0,238,3,False
+2026-12,published,7,heygen,HeyGen,cn_global,AI Video & Avatar,16.8,12.6,22.1,15.0,20.5,11.8,9.7,238,3,False
+2026-12,published,8,sora,OpenAI Sora,global_incumbent,AI Video & Avatar,14.7,10.8,19.8,12.5,16.2,7.1,1.3,238,3,False
+2026-12,published,9,capcut,CapCut,cn_global,AI Video & Avatar,12.2,8.6,17.0,10.0,16.7,5.5,0.0,238,3,False
+2026-12,published,10,windsurf,Windsurf,global_incumbent,AI Coding & Agents,10.9,7.6,15.5,10.0,11.5,0.0,0.0,238,3,False
+2026-12,published,11,deepseek,DeepSeek,cn_global,AI Search & Productivity,9.2,6.2,13.6,7.5,10.3,0.0,0.8,238,3,False
+2026-12,published,12,hailuo,Hailuo AI (MiniMax),cn_global,AI Video & Avatar,8.4,5.5,12.6,7.5,9.0,1.3,0.0,238,3,False
+2026-12,published,13,gamma,Gamma,global_incumbent,AI Design & Creative,7.6,4.8,11.6,6.4,8.8,2.1,5.0,238,3,False
+2026-12,published,14,kimi,Kimi (Moonshot),cn_global,AI Search & Productivity,7.1,4.5,11.1,6.2,7.7,1.3,0.0,238,3,False
+2026-12,published,15,manus,Manus,cn_global,AI Coding & Agents,6.7,4.2,10.6,5.1,8.8,2.9,1.3,238,3,False
+2026-12,published,16,synthesia,Synthesia,global_incumbent,AI Video & Avatar,6.3,3.9,10.1,6.2,6.4,3.4,0.4,238,3,False
+2026-12,published,17,devin,Devin,global_incumbent,AI Coding & Agents,5.9,3.5,9.6,5.0,6.4,1.7,0.0,238,3,False
+2026-12,published,18,midjourney,Midjourney,global_incumbent,AI Design & Creative,5.0,2.9,8.6,2.5,7.5,0.4,0.0,238,3,False
+2026-12,published,19,genspark,Genspark,cn_global,AI Coding & Agents,3.8,2.0,7.0,2.5,6.2,1.3,0.0,238,3,False
+2026-12,published,20,monica,Monica,cn_global,AI Search & Productivity,3.4,1.7,6.5,2.5,3.8,1.7,1.7,238,3,False
+2026-12,published,21,lovart,Lovart,cn_global,AI Design & Creative,2.1,0.9,4.8,1.2,3.8,0.0,1.7,238,3,False
+2026-12,published,22,pixverse,PixVerse,cn_global,AI Design & Creative,2.1,0.9,4.8,1.2,2.6,0.0,0.0,238,3,False
+2026-12,published,23,vidu,Vidu,cn_global,AI Video & Avatar,1.3,0.4,3.6,1.2,1.3,0.8,0.0,238,3,False
+2026-12,published,24,trae,Trae,cn_global,AI Coding & Agents,0.4,0.1,2.3,0.0,1.3,0.0,0.0,238,3,False

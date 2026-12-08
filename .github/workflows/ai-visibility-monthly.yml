@@ -1,29 +1,53 @@
-# 每月自动跑两张独立英文 AI 推荐月榜：
-#   1. 出海收款 / MoR 平台（/geo/payments-mor）：10 题 × 4 引擎 × 3 轮 = 120 条回答（约 $0.55）
-#   2. 中国出海 AI 工具（/geo/china-ai-global）：20 题 × 4 引擎 × 3 轮 = 240 条回答（约 $1.10）
+# GEO 月榜，每月最后一天（北京时间）自动跑，2027-01 起（2026-12-05 Jason 定：固定时间，不再每期换时间）。
+#   cron 写不出「最后一天」，所以 28–31 号每天叫醒两次（09:17 第一档、14:17 补跑档），先由 ops/geo/monthly_plan.py 判断：
+#   今天（北京时间）不是月底、或期数早于 2027-01 → 不跑；是月底 → 只跑这个月还没发布的榜（第一档都发了，补跑档就什么都不做）。
+#   GitHub 定时常晚 3–7 小时、偶尔整次丢掉：补跑档兜第一档；两档都没跑起来，日报月初 3 天会告警（ops/analytics/digest.py）。
+#   手动 Run workflow 不看日期，period / boards 照填的跑。
 #
-# 四引擎覆盖（对齐 daydream 4–5 引擎标准 + Marc Moeller Google AI Mode 离线向量 vs Perplexity 实时检索差异）：
-#   chatgpt（网页界面）、gemini_app（Gemini App）、ai_mode（Google AI Mode）、perplexity（Perplexity 实时检索）
+# 三张榜：
+#   - 中国出海 AI 工具（/geo/china-ai-global）：20 题 × 4 引擎 × 3 轮 = 240 条回答（约 $1.10）。
+#   - 出海收款 / MoR（/geo/payments-mor）：20 题 × 16 家 × 4 引擎 × 2 轮 = 160 条回答，和 11 月发布的那一期同一套题
+#     （2026-12-05 Jason 定的；题和品牌别名在 ops/geo/indexes/payments-mor/questions.json，配置的 rounds 是 2）。
+#     采样通过后，再用 11 月那套打分代码 ops/geo/indexes/run_answer_index.py --rescore-from 给同一批回答重新打分，
+#     出收款榜页面的数据（src/data/indexes/payments-mor-<期>.json 和 -latest.json）和公开 CSV（列和 11 月一样），不再调接口。
+#     总榜 JSON（/geo 总览、MCP 接口）里这张榜的官网被引用率，按回答里的引用链接真正统计（11 月那期这一列是空的）。
+#
+#   - Top 100 AI 可读性（/geo/ai-readiness-100）：ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs 直接用急诊室的体检程序
+#     扫 100 个站（0 LLM 成本，约 1 分钟），写这一期的 JSON / CSV、latest、往期文件和公开 CSV。测到的站不到九成就以 2 退出、不发布。
+#     11、12 月两期是在 Jason 的 Mac 上跑的，2027-01 起在 GitHub 的机器上跑（2026-12-05 试跑对比过，见 PR 说明）。
+#
+# 四引擎：chatgpt（网页界面）、gemini_app（Gemini App）、ai_mode（Google AI Mode）、perplexity（Perplexity 实时检索）。
+# 采样直连 DataForSEO（DATAFORSEO_B64，2026-12-05 起，ops/geo/dfs_direct.py）：backlink-guard 问的本来就是 DataForSEO 的接口，
+# AIsa 只是转发，直连拿到的是同一份回答。AIsa 余额 11-30 前后见底，12-03 那次 360 次请求、12-05 补跑 160 次请求全是 402。
+#
+# 采样不够就不发布（2026-12-05 起）：有效回答为 0、少于预期一半、任何一个引擎少于它那份的一半、或者一个品牌都没提到，
+# 脚本以 2 退出、不写文件，线上保留上一期；这一步记进 refused，发告警邮件、这次运行标红。其他非 0 退出（脚本出错、
+# 25 分钟超时 = 124）记进 crashed，同一封邮件里分开写。起因：12-03 那次 360 次请求全报错，照样提交了全 0 的空榜。
 #
 # 隐私与安全：
-#   - 只有聚合百分比、Wilson 95% CI、跨轮区间与 CSV 提交进公开仓库；
+#   - 只有聚合百分比、Wilson 95% CI、跨轮区间与 CSV 提交进公开仓库；日志里报错只打计数，不打上游原文；
 #   - 原始 AI 回答文本经过 AES-256-CBC（SELLER_STATE_KEY）加密后上传至草稿 release `geo-panel-state`，绝不进公开库与日志。
-name: AI 推荐月榜（每月自动跑两张榜）
+#     只存档这次成功发布的榜：没发布的榜不覆盖之前那份存档。
+name: GEO 月榜（每月最后一天自动跑）
 
 on:
   schedule:
-    # 每月 2 号 北京时间 12:17（UTC 04:17），避开 1 号月结与周一 GEO 面板高峰
-    - cron: "17 4 2 * *"
+    # 28–31 号北京时间 09:17、14:17（UTC 01:17、06:17）。是不是月底、跑哪几张，第一个 job（plan）判断
+    - cron: "17 1 28-31 * *"
+    - cron: "17 6 28-31 * *"
   workflow_dispatch:
     inputs:
       period:
         description: "期数 YYYY-MM（留空 = 当前北京时间年月）"
         default: ""
+      boards:
+        description: "跑哪几张榜，逗号分隔（默认三张都跑）"
+        default: "china-ai-global,payments-mor,ai-readiness-100"
       rounds:
-        description: "每题每引擎采样轮次（默认 3）"
-        default: "3"
+        description: "每题每引擎采样轮次（留空 = 用各榜配置：china-ai-global 3 轮、payments-mor 2 轮）"
+        default: ""
       engines:
-        description: "引擎列表，逗号分隔（默认 chatgpt,gemini_app,ai_mode,perplexity）"
+        description: "引擎列表，逗号分隔（默认 chatgpt,gemini_app,ai_mode,perplexity；某个引擎挂了想先发，就在这里去掉它）"
         default: "chatgpt,gemini_app,ai_mode,perplexity"
       payments_max_usd:
         description: "出海收款榜预算上限（美元，默认 1.20）"
@@ -39,138 +63,33 @@ permissions:
   contents: write
 
 concurrency:
-  group: ai-visibility-monthly
+  # 会提交的运行一个一个来；试跑（publish=0）不提交，各跑各的，不用排在别的运行后面
+  group: ai-visibility-monthly-${{ inputs.publish == '0' && github.run_id || 'publish' }}
   cancel-in-progress: false
 
 jobs:
-  monthly-index:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
+    outputs:
+      period: ${{ steps.plan.outputs.period }}
+      boards: ${{ steps.plan.outputs.boards }}
     steps:
+      # 定时触发读 main 现在的样子：补跑档排在第一档后面时，触发那一刻的提交里还没有第一档发布的数据
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
 
-      - name: 安装依赖
-        run: pip install -q "backlink-guard>=0.12,<0.13" requests
-
-      - name: 自测
-        run: python ops/geo/leaderboard_build.py --selftest
-
-      - name: 4 引擎多轮采样两张月榜（出海收款 + 中国出海 AI 工具）
-        id: run
+      - name: 这次跑哪几张榜
+        id: plan
         env:
-          AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          EVENT: ${{ github.event_name }}
           IN_PERIOD: ${{ inputs.period }}
-          IN_ROUNDS: ${{ inputs.rounds }}
-          IN_ENGINES: ${{ inputs.engines }}
-          IN_PAY_USD: ${{ inputs.payments_max_usd }}
-          IN_AI_USD: ${{ inputs.china_ai_max_usd }}
-        run: |
-          PERIOD="${IN_PERIOD:-$(TZ=Asia/Shanghai date +%Y-%m)}"
-          ROUNDS="${IN_ROUNDS:-3}"
-          ENGINES="${IN_ENGINES:-chatgpt,gemini_app,ai_mode,perplexity}"
-          echo "period=$PERIOD" >> "$GITHUB_OUTPUT"
-
-          python -u ops/geo/leaderboard_build.py run-aisa \
-            --board payments-mor \
-            --period "$PERIOD" \
-            --rounds "$ROUNDS" \
-            --engines "$ENGINES" \
-            --max-usd "${IN_PAY_USD:-1.20}" \
-            --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-payments-mor.json"
-
-          python -u ops/geo/leaderboard_build.py run-aisa \
-            --board china-ai-global \
-            --period "$PERIOD" \
-            --rounds "$ROUNDS" \
-            --engines "$ENGINES" \
-            --max-usd "${IN_AI_USD:-2.00}" \
-            --raw-out "$RUNNER_TEMP/ai-visibility-$PERIOD-china-ai-global.json"
-
-      - name: 加密存档原始回答（不进公开仓库）
-        if: (inputs.publish || '1') != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}
-          PERIOD: ${{ steps.run.outputs.period }}
-        run: |
-          gh release view geo-panel-state -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create geo-panel-state --draft --title "GEO 面板完整结果（加密）" \
-              --notes "加密原始采样存档，用 SELLER_STATE_KEY 解密。" \
-              -R "$GITHUB_REPOSITORY"
-          for b in payments-mor china-ai-global; do
-            f="$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json"
-            if [ -f "$f" ]; then
-              gzip -c "$f" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SELLER_STATE_KEY \
-                -out "$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json.gz.enc"
-              gh release upload geo-panel-state "$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json.gz.enc" --clobber -R "$GITHUB_REPOSITORY"
-            fi
-          done
-
-      - name: 提交并推送最新月榜数据（触发 Vercel 自动重建）
-        if: (inputs.publish || '1') != '0'
-        env:
-          PERIOD: ${{ steps.run.outputs.period }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/generated/ai-visibility-leaderboard.json public/data/ai-visibility/
-          if git diff --cached --quiet; then
-            echo "榜单无变化，跳过提交"
-            exit 0
-          fi
-          git commit -m "data(geo): monthly 4-engine AI Visibility Index ($PERIOD)"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep 5
-          done
-          exit 1
-
-      - name: 邮件通知月榜已更新
-        if: success() && (inputs.publish || '1') != '0'
-        continue-on-error: true
-        env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
-          PERIOD: ${{ steps.run.outputs.period }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          from pathlib import Path
-          data = json.loads(Path("src/generated/ai-visibility-leaderboard.json").read_text(encoding="utf-8"))
-          lines = [f"<h2>AI 推荐月榜已自动更新（{os.environ['PERIOD']}）</h2>"]
-          for b in data.get("boards") or []:
-              m = b["methodology"]
-              top3 = ", ".join(f"#{r['rank']} {r['name']} ({r['mention_rate_pct']}%)" for r in (b["rankings"] or [])[:3])
-              lines.append(
-                  f"<p><b>{b['title_zh']}</b><br/>"
-                  f"样本：{m['total_answers']} 条 / {m['rounds']} 轮 / 引擎：{', '.join(m['engines'])}<br/>"
-                  f"Top 3：{top3}<br/>"
-                  f"<a href='https://jasonzhu.ai/zh/geo/{b['id']}'>查看中文页</a> · "
-                  f"<a href='https://jasonzhu.ai/en/geo/{b['id']}'>View EN</a></p>"
-              )
-          req = urllib.request.Request(
-              "https://api.resend.com/emails",
-              method="POST",
-              data=json.dumps({
-                  "from": "GEO 月度榜单 <news@jasonzhu.ai>",
-                  "to": [os.environ["ALERT_EMAIL"]],
-                  "subject": f"AI 推荐月榜已自动更新（{os.environ['PERIOD']}）",
-                  "html": "\n".join(lines),
-              }).encode("utf-8"),
-              headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Content-Type": "application/json", "User-Agent": "jasonzhu-ai-visibility"},
-          )
-          print(urllib.request.urlopen(req, timeout=30).read().decode())
-          PY
+          IN_BOARDS: ${{ inputs.boards }}
+        run: python3 ops/geo/monthly_plan.py --event "$EVENT" --period "$IN_PERIOD" --boards "$IN_BOARDS"
 
       - name: 失败告警
-        if: failure() && (inputs.publish || '1') != '0'
+        if: failure() || cancelled()
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
@@ -184,10 +103,305 @@ jobs:
               data=json.dumps({
                   "from": "GEO 月度榜单 <news@jasonzhu.ai>",
                   "to": [os.environ["ALERT_EMAIL"]],
-                  "subject": "AI 推荐月榜自动运行失败",
-                  "html": f"<p>本月 AI 推荐月榜工作流失败，请查看日志：</p><p><a href='{os.environ['RUN_URL']}'>{os.environ['RUN_URL']}</a></p>",
+                  "subject": "GEO 月榜没能判断这次跑哪几张",
+                  "html": f"<p>月榜工作流第一步（ops/geo/monthly_plan.py）出错，这次一张榜都没跑。看日志：</p><p><a href='{os.environ['RUN_URL']}'>{os.environ['RUN_URL']}</a></p>",
               }).encode("utf-8"),
               headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Content-Type": "application/json", "User-Agent": "jasonzhu-ai-visibility"},
           )
           print(urllib.request.urlopen(req, timeout=30).read().decode())
           PY
+
+  monthly-index:
+    needs: plan
+    if: needs.plan.outputs.boards != ''
+    runs-on: ubuntu-latest
+    # 两张 AI 榜每张最多 25 分钟、可读性榜最多 10 分钟（下面的 timeout），加安装、提交留足余量
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 可读性榜直接 import src/lib/ai-readiness-scanner.ts，靠 Node 自带的类型擦除（22.18 / 23.6 起默认打开）
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: 安装依赖
+        run: pip install -q "backlink-guard>=0.12,<0.13" requests
+
+      - name: 自测
+        run: |
+          python ops/geo/monthly_plan.py --selftest
+          python ops/geo/leaderboard_build.py --selftest
+          python ops/geo/indexes/run_answer_index.py --selftest
+
+      - name: 跑月榜（两张 AI 推荐榜 4 引擎多轮采样 + 可读性榜扫 100 站）
+        id: run
+        env:
+          AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
+          PLAN_PERIOD: ${{ needs.plan.outputs.period }}
+          PLAN_BOARDS: ${{ needs.plan.outputs.boards }}
+          IN_ROUNDS: ${{ inputs.rounds }}
+          IN_ENGINES: ${{ inputs.engines }}
+          IN_PAY_USD: ${{ inputs.payments_max_usd }}
+          IN_AI_USD: ${{ inputs.china_ai_max_usd }}
+        run: |
+          PERIOD="$PLAN_PERIOD"
+          BOARDS="$PLAN_BOARDS"
+          ENGINES="${IN_ENGINES:-chatgpt,gemini_app,ai_mode,perplexity}"
+          # 轮次留空 = 用各榜配置里的 rounds
+          ROUNDS_ARG=()
+          if [ -n "$IN_ROUNDS" ]; then ROUNDS_ARG=(--rounds "$IN_ROUNDS"); fi
+          echo "period=$PERIOD" >> "$GITHUB_OUTPUT"
+
+          # 每张榜各跑各的，一张没采到不耽误另一张提交。
+          # ok = 发布了；refused = 采样不够、脚本以 2 退出（没写任何文件）；crashed = 其他非 0 退出（124 是 25 分钟超时）
+          OK=""; REFUSED=""; CRASHED=""
+          for b in $(echo "$BOARDS" | tr ',' ' '); do
+            # 可读性榜：不调付费接口，扫 100 个站；写这一期的 JSON / CSV、latest、往期文件、公开 CSV
+            if [ "$b" = "ai-readiness-100" ]; then
+              set +e
+              timeout 10m node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs \
+                --issue "$PERIOD" \
+                --latest-json src/data/indexes/ai-readiness-100-latest.json \
+                --history-json src/data/indexes/ai-readiness-100-history.json \
+                --public-csv public/data/ai-visibility/ai-readiness-100.csv
+              RC=$?
+              set -e
+              if [ "$RC" -eq 0 ]; then OK="$OK $b"
+              elif [ "$RC" -eq 2 ]; then REFUSED="$REFUSED $b"
+              else CRASHED="$CRASHED $b(退出码 $RC)"
+              fi
+              continue
+            fi
+            case "$b" in
+              payments-mor) USD="${IN_PAY_USD:-1.20}" ;;
+              china-ai-global) USD="${IN_AI_USD:-2.00}" ;;
+              *) echo "::error::不认识的榜单：$b"; CRASHED="$CRASHED $b(不认识的榜单)"; continue ;;
+            esac
+            RAW="$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json"
+            set +e
+            timeout 25m python -u ops/geo/leaderboard_build.py run-aisa \
+              --board "$b" \
+              --period "$PERIOD" \
+              "${ROUNDS_ARG[@]}" \
+              --engines "$ENGINES" \
+              --max-usd "$USD" \
+              --raw-out "$RAW"
+            RC=$?
+            set -e
+            if [ "$RC" -eq 0 ]; then OK="$OK $b"
+            elif [ "$RC" -eq 2 ]; then REFUSED="$REFUSED $b"
+            else CRASHED="$CRASHED $b(退出码 $RC)"
+            fi
+
+            # 收款榜：同一批回答用 11 月那套打分代码再打一遍，出页面数据和公开 CSV（不再调接口）。
+            # 这一步失败时总榜 JSON 已经更新了，页面和 CSV 还是上一期：记进 crashed，告警邮件里会写
+            if [ "$RC" -eq 0 ] && [ "$b" = "payments-mor" ]; then
+              set +e
+              timeout 5m python -u ops/geo/indexes/run_answer_index.py \
+                --config ops/geo/indexes/payments-mor/questions.json \
+                --rescore-from "$RAW" \
+                --issue "$PERIOD" \
+                --out-json "src/data/indexes/payments-mor-$PERIOD.json" \
+                --latest-json src/data/indexes/payments-mor-latest.json \
+                --history-json src/data/indexes/payments-mor-history.json \
+                --out-csv public/data/ai-visibility/payments-mor.csv
+              RC2=$?
+              set -e
+              if [ "$RC2" -eq 0 ]; then
+                cp public/data/ai-visibility/payments-mor.csv "ops/geo/indexes/payments-mor/payments-mor-answer-index-$PERIOD.csv"
+              else
+                CRASHED="$CRASHED payments-mor-页面数据(退出码 $RC2)"
+              fi
+            fi
+          done
+
+          echo "ok=${OK# }" >> "$GITHUB_OUTPUT"
+          echo "refused=${REFUSED# }" >> "$GITHUB_OUTPUT"
+          echo "crashed=${CRASHED# }" >> "$GITHUB_OUTPUT"
+
+      # 试跑（publish=0）不提交，可读性榜的结果存成附件，和上一期对比用（数据本来就公开发布，3 天后自动删）
+      - name: 试跑时保存可读性榜结果
+        if: (inputs.publish || '1') == '0' && contains(steps.run.outputs.ok, 'ai-readiness-100')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-readiness-100-dryrun-${{ steps.run.outputs.period }}
+          path: |
+            src/data/indexes/ai-readiness-100-${{ steps.run.outputs.period }}.json
+            ops/geo/indexes/ai-readiness-100/ai-readiness-100-${{ steps.run.outputs.period }}.csv
+          retention-days: 3
+
+      - name: 加密存档原始回答（不进公开仓库）
+        if: (inputs.publish || '1') != '0' && steps.run.outputs.ok != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}
+          PERIOD: ${{ steps.run.outputs.period }}
+          OK: ${{ steps.run.outputs.ok }}
+        run: |
+          gh release view geo-panel-state -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create geo-panel-state --draft --title "GEO 面板完整结果（加密）" \
+              --notes "加密原始采样存档，用 SELLER_STATE_KEY 解密。" \
+              -R "$GITHUB_REPOSITORY"
+          # 只存这次发布了的榜。没发布的榜不上传，免得一次失败的重跑把上次成功那份存档顶掉（同名 --clobber）
+          for b in $OK; do
+            f="$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json"
+            if [ -f "$f" ]; then
+              gzip -c "$f" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SELLER_STATE_KEY \
+                -out "$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json.gz.enc"
+              gh release upload geo-panel-state "$RUNNER_TEMP/ai-visibility-$PERIOD-$b.json.gz.enc" --clobber -R "$GITHUB_REPOSITORY"
+            fi
+          done
+
+      - name: 提交并推送最新月榜数据（触发 Vercel 自动重建）
+        if: (inputs.publish || '1') != '0' && steps.run.outputs.ok != ''
+        env:
+          PERIOD: ${{ steps.run.outputs.period }}
+          OK: ${{ steps.run.outputs.ok }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/generated/ai-visibility-leaderboard.json public/data/ai-visibility/ src/data/indexes/ ops/geo/indexes/payments-mor/ ops/geo/indexes/ai-readiness-100/
+          if git diff --cached --quiet; then
+            echo "榜单无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "data(geo): monthly GEO indices ($PERIOD: $OK)"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+      - name: 邮件通知月榜已更新
+        if: success() && (inputs.publish || '1') != '0' && steps.run.outputs.ok != ''
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          PERIOD: ${{ steps.run.outputs.period }}
+          OK: ${{ steps.run.outputs.ok }}
+          REFUSED: ${{ steps.run.outputs.refused }}
+          CRASHED: ${{ steps.run.outputs.crashed }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          data = json.loads(Path("src/generated/ai-visibility-leaderboard.json").read_text(encoding="utf-8"))
+          ok = set(os.environ["OK"].split())
+          # 只报这次真的发布了的榜；没发布的线上还是上一期，由「采样失败告警」那一步单独发
+          updated = [b for b in data.get("boards") or [] if b.get("id") in ok and b.get("period") == os.environ["PERIOD"]]
+          lines = [f"<h2>GEO 月榜已自动更新（{os.environ['PERIOD']}）</h2>"]
+          not_updated = " ".join(x for x in (os.environ.get("REFUSED", ""), os.environ.get("CRASHED", "")) if x)
+          if not_updated:
+              lines.append(f"<p>⚠️ 这次没更新的榜：{not_updated}（线上保留上一期，详见另一封告警）</p>")
+          for b in updated:
+              m = b["methodology"]
+              top3 = ", ".join(f"#{r['rank']} {r['name']} ({r['mention_rate_pct']}%)" for r in (b["rankings"] or [])[:3])
+              lines.append(
+                  f"<p><b>{b['title_zh']}</b><br/>"
+                  f"样本：{m['total_answers']} 条 / {m['rounds']} 轮 / 引擎：{', '.join(m['engines'])}<br/>"
+                  f"Top 3：{top3}<br/>"
+                  f"<a href='https://jasonzhu.ai/zh/geo/{b['id']}'>查看中文页</a> · "
+                  f"<a href='https://jasonzhu.ai/en/geo/{b['id']}'>View EN</a></p>"
+              )
+          if "ai-readiness-100" in ok:
+              r = json.loads(Path("src/data/indexes/ai-readiness-100-latest.json").read_text(encoding="utf-8"))
+              if r.get("issue") == os.environ["PERIOD"]:
+                  m, s = r["methodology"], r["summary"]
+                  lines.append(
+                      f"<p><b>{r['title']['zh']}</b><br/>"
+                      f"测到 {m['total_sites_ok']}/{m['total_sites_attempted']} 站 · {m['checks_total']} 项检查<br/>"
+                      f"均分 {s['avg_score']} · A 级 {s['grade_a_count']} 站 · 有 llms.txt {s['llms_txt_passed_pct']}% · 封 AI 爬虫 {s['ai_crawlers_blocked_pct']}%<br/>"
+                      f"<a href='https://jasonzhu.ai/zh/geo/ai-readiness-100'>查看中文页</a> · "
+                      f"<a href='https://jasonzhu.ai/en/geo/ai-readiness-100'>View EN</a></p>"
+                  )
+          req = urllib.request.Request(
+              "https://api.resend.com/emails",
+              method="POST",
+              data=json.dumps({
+                  "from": "GEO 月度榜单 <news@jasonzhu.ai>",
+                  "to": [os.environ["ALERT_EMAIL"]],
+                  "subject": f"GEO 月榜已自动更新（{os.environ['PERIOD']}）",
+                  "html": "\n".join(lines),
+              }).encode("utf-8"),
+              headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Content-Type": "application/json", "User-Agent": "jasonzhu-ai-visibility"},
+          )
+          print(urllib.request.urlopen(req, timeout=30).read().decode())
+          PY
+
+      # 放在「采样失败告警」前面：那一步会以 1 退出，放在它后面这里就会把它也当成失败、重复发一封
+      - name: 失败告警
+        if: (failure() || cancelled()) && (inputs.publish || '1') != '0'
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          req = urllib.request.Request(
+              "https://api.resend.com/emails",
+              method="POST",
+              data=json.dumps({
+                  "from": "GEO 月度榜单 <news@jasonzhu.ai>",
+                  "to": [os.environ["ALERT_EMAIL"]],
+                  "subject": "GEO 月榜自动运行失败",
+                  "html": f"<p>本月 GEO 月榜工作流失败或被取消（安装、自测、存档或提交这几步出了问题），请查看日志：</p><p><a href='{os.environ['RUN_URL']}'>{os.environ['RUN_URL']}</a></p>",
+              }).encode("utf-8"),
+              headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Content-Type": "application/json", "User-Agent": "jasonzhu-ai-visibility"},
+          )
+          print(urllib.request.urlopen(req, timeout=30).read().decode())
+          PY
+
+      - name: 采样失败告警
+        if: always() && (steps.run.outputs.refused != '' || steps.run.outputs.crashed != '')
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          PERIOD: ${{ steps.run.outputs.period }}
+          REFUSED: ${{ steps.run.outputs.refused }}
+          CRASHED: ${{ steps.run.outputs.crashed }}
+          PUBLISH: ${{ inputs.publish || '1' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$REFUSED" ] && echo "::error::这些榜采样不够，没有发布：${REFUSED}（线上保留上一期）"
+          [ -n "$CRASHED" ] && echo "::error::这些榜的脚本出错或超时：${CRASHED}"
+          if [ "$PUBLISH" != "0" ] && [ -n "$RESEND_API_KEY" ] && [ -n "$ALERT_EMAIL" ]; then
+            python3 - <<'PY' || echo "告警邮件没发出去"
+          import json, os, urllib.request
+          refused, crashed = os.environ.get("REFUSED", ""), os.environ.get("CRASHED", "")
+          parts = [f"<p>{os.environ['PERIOD']} 这一期有榜没有更新，线上保留上一期的数据。</p>"]
+          if refused:
+              parts.append(f"<p><b>采样不够、没有发布：</b>{refused}<br/>"
+                           "AI 推荐榜：可能是 DataForSEO 余额不足、key 失效、某个引擎的抓取挂了，日志里有按引擎和状态码的报错计数。"
+                           "可读性榜：测到的站不到九成（跑的机器网络出问题，或被大面积拦）。"
+                           "修好后在 Actions 里手动 Run workflow，boards 只填没发布的那张，period 填这一期。</p>")
+          if crashed:
+              parts.append(f"<p><b>脚本出错或超时：</b>{crashed}<br/>退出码 124 是 25 分钟超时，其他是脚本本身报错，看日志。</p>")
+          parts.append(f"<p><a href='{os.environ['RUN_URL']}'>{os.environ['RUN_URL']}</a></p>")
+          req = urllib.request.Request(
+              "https://api.resend.com/emails",
+              method="POST",
+              data=json.dumps({
+                  "from": "GEO 月度榜单 <news@jasonzhu.ai>",
+                  "to": [os.environ["ALERT_EMAIL"]],
+                  "subject": f"GEO 月榜 {os.environ['PERIOD']} 有榜没更新：{' '.join(x for x in (refused, crashed) if x)}",
+                  "html": "".join(parts),
+              }).encode("utf-8"),
+              headers={"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Content-Type": "application/json", "User-Agent": "jasonzhu-ai-visibility"},
+          )
+          print(urllib.request.urlopen(req, timeout=30).read().decode())
+          PY
+          fi
+          exit 1

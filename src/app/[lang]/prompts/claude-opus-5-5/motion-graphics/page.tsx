@@ -7,8 +7,11 @@ import { computeInsights } from "@/lib/opus-insights";
 import PromptLibraryClient from "../PromptLibraryClient";
 import InsightsSection from "../InsightsSection";
 import PromptsSubscribe from "../PromptsSubscribe";
+import PostCopySubscribeToast from "../PostCopySubscribeToast";
 import SubscribeForm from "@/components/SubscribeForm";
 import { heardFromProps } from "@/lib/frozen-pages";
+import { libraryByline } from "@/lib/bio";
+import { PERSON_ID } from "@/lib/profiles";
 import { withSocialCards } from "@/lib/social";
 
 /**
@@ -104,6 +107,7 @@ export default async function MotionGraphicsPage({ params }: { params: Promise<{
       url: `${SITE_URL}/${lang}/${PATH}`,
       inLanguage: isZh ? "zh-CN" : "en",
       dateModified: lib.updatedAt,
+      author: { "@id": PERSON_ID },
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: cases.length,
@@ -144,6 +148,7 @@ export default async function MotionGraphicsPage({ params }: { params: Promise<{
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 text-balance">
           {isZh ? "Claude 动效提示词" : "Claude motion graphics prompts"}
         </h1>
+        <p className="text-sm text-gray-500 max-w-3xl leading-relaxed mb-3">{libraryByline("claude", "part", lang)}</p>
         <p className="text-gray-600 max-w-3xl leading-relaxed">
           {isZh
             ? `${cases.length} 个用 Claude 做的动效设计作品，按原帖播放量排序，点封面去 X 看原视频。其中 ${withPrompt} 个附作者公开的原文提示词。Claude 不直接生成视频，这些都是它写代码渲染出来的。`
@@ -209,6 +214,7 @@ export default async function MotionGraphicsPage({ params }: { params: Promise<{
           {isZh ? `← 看全部 ${lib.cases.length.toLocaleString("en-US")} 个作品（游戏、3D、讲解、产品广告…）` : `← All ${lib.cases.length.toLocaleString("en-US")} works (games, 3D, explainers, ads…)`}
         </Link>
       </p>
+      <PostCopySubscribeToast lang={lang} library="claude" where="motion-graphics" />
     </div>
   );
 }

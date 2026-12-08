@@ -16,12 +16,12 @@ const AISA_URL = `${(process.env.AISA_ROUTER_BASE_URL || "https://tools.aisa.one
 // twitterapi.io 的接口路径 → AIsa 上对应的工具
 const AISA_TOOLS = { "/twitter/tweet/advanced_search": "get_twitter_tweet_advanced_search" };
 
-/** 用量，两个通道分开记。aisaDown：这次运行里 AIsa 为什么没用上（没配 key，或者出错后改走直连） */
-export const cost = { aisa: { tweets: 0, usd: 0 }, direct: { tweets: 0 }, aisaDown: "" };
-/** 运行摘要里的两行用量（两个库共用） */
+/** 用量，两个通道分开记。directDown / aisaDown 记录主通道未能命中的原因 */
+export const cost = { aisa: { tweets: 0, usd: 0 }, direct: { tweets: 0 }, directDown: "", aisaDown: "" };
+/** 运行摘要里的两行用量（三个提示词库共用） */
 export const costRows = () => [
-  `| X 数据：AIsa（主） | ${cost.aisa.tweets} 条 · $${cost.aisa.usd.toFixed(4)} |`,
-  `| X 数据：twitterapi.io 直连（备） | ${cost.direct.tweets} 条 ≈ ${(cost.direct.tweets * 15).toLocaleString("en-US")} credits${cost.aisaDown ? `（AIsa 没用上：${cost.aisaDown.slice(0, 100)}）` : ""} |`,
+  `| X 数据：twitterapi.io 直连（主） | ${cost.direct.tweets} 条 ≈ ${(cost.direct.tweets * 15).toLocaleString("en-US")} credits${cost.directDown ? `（直连异常：${cost.directDown.slice(0, 100)}）` : ""} |`,
+  `| X 数据：AIsa（备） | ${cost.aisa.tweets} 条 · $${cost.aisa.usd.toFixed(4)} |`,
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -95,18 +95,18 @@ async function viaDirect(pathname, params) {
 
 async function api(pathname, params) {
   const tool = AISA_TOOLS[pathname];
-  if (!AISA_KEY) cost.aisaDown ||= "没配 AISA_API_KEY";
-  else if (tool && !cost.aisaDown) {
-    try { return await viaAisa(tool, params); }
+  // 2026-12-02 起优先走 twitterapi.io 直连（余额充足），出错再退回 AIsa 备用通道
+  if (!KEY) cost.directDown ||= "没配 TWITTERAPI_IO_KEY";
+  else if (!cost.directDown) {
+    try { return await viaDirect(pathname, params); }
     catch (e) {
-      // 一次出错就整次运行改走直连：两边同价，不必每页都先撞一次 AIsa；下次运行再先试 AIsa
-      cost.aisaDown = String(e.message).slice(0, 200);
-      if (!KEY) throw new Error(`AIsa 出错，也没配 TWITTERAPI_IO_KEY：${cost.aisaDown}`);
-      console.log(`::warning::X 数据：AIsa 出错（${cost.aisaDown.slice(0, 120)}），这次运行改走 twitterapi.io 直连`);
+      cost.directDown = String(e.message).slice(0, 200);
+      if (!AISA_KEY || !tool) throw new Error(`twitterapi.io 出错，且无法回退 AIsa：${cost.directDown}`);
+      console.log(`::warning::X 数据：twitterapi.io 直连出错（${cost.directDown.slice(0, 120)}），改走 AIsa 备用通道`);
     }
   }
-  if (!KEY) throw new Error("AISA_API_KEY 和 TWITTERAPI_IO_KEY 都没配，取不了 X 数据");
-  return viaDirect(pathname, params);
+  if (!AISA_KEY || !tool) throw new Error("TWITTERAPI_IO_KEY 和 AISA_API_KEY 均不可用，取不了 X 数据");
+  return viaAisa(tool, params);
 }
 
 export async function paged(query, maxTweets, maxPages = 25) {

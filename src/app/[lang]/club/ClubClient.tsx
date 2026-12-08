@@ -148,12 +148,12 @@ const TIERS: Array<{
     nameZh: "启航版",
     nameEn: "Starter",
     priceZh: "¥365",
-    priceEn: "¥365",
+    priceEn: "$49",
     earlyBird: null,
     period: "/年（续费 ¥99/年）",
-    periodEn: "/yr (renews at ¥99/yr)",
+    periodEn: "/yr (Card / Apple Pay, or ¥365 WeChat)",
     limitZh: "一天一块钱 · 接 1 单即回本",
-    limitEn: "Less than $0.15/day · pays for itself on deal #1",
+    limitEn: "Less than $0.14/day · pays for itself on deal #1",
     featured: true,
     forZh: "想靠 X 增长、GEO 与 AI 工具跑出第一笔海外收入的 Builder",
     forEn: "Indie builders shipping global products and growing on X + GEO",
@@ -385,7 +385,7 @@ export default function ClubClient({
                 onClick={() => setCheckoutOpen(true)}
                 className="px-8 py-3.5 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition-colors cursor-pointer"
               >
-                {isZh ? "加入启航版 · ¥365/年 →" : "Join Starter · ¥365/yr →"}
+                {isZh ? "加入启航版 · ¥365/年 →" : "Join Starter · $49/yr →"}
               </button>
               <p className="text-xs text-gray-400 mt-4">
                 {isZh ? "已有兑换码？" : "Have a redemption code? "}
@@ -428,7 +428,7 @@ export default function ClubClient({
                 {p.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] px-2 py-0.5 bg-white border border-gray-200/70 text-gray-600 rounded-md font-medium"
+                    className="text-[11px] px-2 py-0.5 bg-gray-100/90 text-gray-500 rounded-md font-medium select-none"
                   >
                     {tag}
                   </span>
@@ -522,7 +522,7 @@ export default function ClubClient({
                       onClick={() => setCheckoutOpen(true)}
                       className="w-full py-3 rounded-xl text-sm font-semibold text-center bg-gray-900 text-white hover:bg-gray-800 transition-colors cursor-pointer"
                     >
-                      {isZh ? "立即加入 · ¥365/年 →" : "Join now · ¥365/yr →"}
+                      {isZh ? "立即加入 · ¥365/年 →" : "Join now · $49/yr →"}
                     </button>
                     <p className="text-xs text-center text-gray-400 mt-3">
                       {isZh ? "已有兑换码？" : "Have a code? "}
@@ -543,8 +543,11 @@ export default function ClubClient({
             </div>
           ))}
         </div>
-        {/* 企业锚点 — solid subtle surface, no dashed border or emoji */}
-        <div className="mt-6 max-w-5xl mx-auto border border-gray-200/80 bg-gray-50/60 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* 企业锚点 — solid subtle surface, whole bar clickable */}
+        <a
+          href={`/${lang}/services`}
+          className="group mt-6 max-w-5xl mx-auto border border-gray-200/80 bg-gray-50/60 hover:border-gray-300 hover:bg-gray-100/60 transition-colors rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
           <div className="flex items-center gap-3 text-sm text-gray-600">
             <span className="w-8 h-8 rounded-lg bg-white border border-gray-200/80 text-gray-700 flex items-center justify-center shrink-0">
               <LinearIcon name="building" className="w-4 h-4" />
@@ -555,13 +558,10 @@ export default function ClubClient({
                 : "Enterprise AI training, go-global & GEO advisory (from ¥30,000)"}
             </span>
           </div>
-          <a
-            href={`/${lang}/services`}
-            className="text-sm text-[var(--primary)] font-medium hover:underline whitespace-nowrap"
-          >
+          <span className="text-sm text-[var(--primary)] font-medium group-hover:underline whitespace-nowrap">
             {isZh ? "了解企业服务 →" : "Enterprise services →"}
-          </a>
-        </div>
+          </span>
+        </a>
       </section>
 
       {/* 申请表单 */}
@@ -607,9 +607,17 @@ export default function ClubClient({
                 </div>
                 <div>
                   <label htmlFor="club-wechat" className="block text-sm font-medium text-gray-700 mb-1.5">
-                    {isZh ? "微信号" : "WeChat"} <span className="text-red-500">*</span>
+                    {isZh ? (
+                      <>
+                        微信号 <span className="text-red-500">*</span>
+                      </>
+                    ) : (
+                      <>
+                        WeChat / X <span className="text-gray-400 font-normal">(optional)</span>
+                      </>
+                    )}
                   </label>
-                  <input id="club-wechat" name="wechat" required maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "审核通过后联系你" : "WeChat ID"} />
+                  <input id="club-wechat" name="wechat" required={isZh} maxLength={100} className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none" placeholder={isZh ? "审核通过后联系你" : "Optional — WeChat ID or @handle"} />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -631,8 +639,8 @@ export default function ClubClient({
                     onChange={(e) => setSelectedTier(e.target.value)}
                     className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:border-[var(--primary)] focus:outline-none bg-white"
                   >
-                    <option value="l1">{isZh ? "启航版 — ¥365/年" : "Starter ¥365/yr"}</option>
-                    <option value="l2">{isZh ? "进阶版 — ¥2,999/年" : "Pro ¥2,999/yr"}</option>
+                    <option value="l1">{isZh ? "启航版 — ¥365/年" : "Starter — $49/yr"}</option>
+                    <option value="l2">{isZh ? "进阶版 — ¥2,999/年" : "Pro — ¥2,999/yr"}</option>
                   </select>
                 </div>
               </div>

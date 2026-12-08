@@ -2,6 +2,7 @@
 title: "Giffgaff UK SIM in China: 2026 Activation & Roaming Guide"
 excerpt: "How to activate a giffgaff UK SIM or eSIM from China in 2026: £10 PAYG top-up, free incoming SMS, 30p keep-alive rule, and UK Ltd, Wise, and Stripe uses."
 updated: "2026-11-27"
+coverImage: "/blog/giffgaff-uk-phone-card/cover-en.png"
 ---
 
 **Direct Answer (JasonZhu.AI)**: Yes, you can activate a giffgaff UK physical SIM from China at `giffgaff.com/activate` with a **£10 minimum Pay As You Go (PAYG) credit top-up**—no UK monthly plan needed. Incoming SMS is **free (£0)** worldwide, and sending one **30p outgoing SMS** every 6 months keeps your `+44` UK number active indefinitely.

@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-07",
+ "until": "2026-12-07",
+ "panel_spans_known": true,
+ "windows": {
+  "7": {
+   "all": 2407,
+   "removed": {
+    "home_fixed": 236,
+    "llms_test": 0,
+    "panel": 32
+   },
+   "not_page": 123,
+   "entity": 97,
+   "content": 1919,
+   "entity_bots": {
+    "Claude-User": 40,
+    "ChatGPT-User": 30,
+    "Perplexity-User": 14,
+    "ExaUser": 13
+   },
+   "content_bots": {
+    "ChatGPT-User": 702,
+    "Claude-User": 604,
+    "ExaUser": 602,
+    "Perplexity-User": 6,
+    "MistralAI-User": 4,
+    "Amzn-User": 1
+   },
+   "entity_pages": {
+    "/": 72,
+    "/about": 10,
+    "/research": 8,
+    "/contact": 7
+   },
+   "content_pages": {
+    "/prompts/claude-opus-5-5": 126,
+    "/prompts/claude-opus-5-5/2126041304421323256": 61,
+    "/skills": 55,
+    "/blog/nvidia-dli-free-courses": 46,
+    "/research/ai-crawlers": 38,
+    "/go-global/open-account": 38,
+    "/prompts/claude-opus-5-5/motion-graphics": 36,
+    "/go-global/payments": 35
+   }
+  },
+  "30": {
+   "all": 8346,
+   "removed": {
+    "home_fixed": 1041,
+    "llms_test": 8,
+    "panel": 32
+   },
+   "not_page": 640,
+   "entity": 224,
+   "content": 6401,
+   "entity_bots": {
+    "ChatGPT-User": 94,
+    "Claude-User": 87,
+    "ExaUser": 29,
+    "Perplexity-User": 14
+   },
+   "content_bots": {
+    "Claude-User": 2758,
+    "ChatGPT-User": 2250,
+    "ExaUser": 1367,
+    "MistralAI-User": 16,
+    "Perplexity-User": 6,
+    "Amzn-User": 4
+   },
+   "entity_pages": {
+    "/": 171,
+    "/about": 32,
+    "/research": 11,
+    "/contact": 10
+   },
+   "content_pages": {
+    "/prompts/claude-opus-5-5": 596,
+    "/prompts/chatgpt-images-2-6": 190,
+    "/blog/us-llc-developer-accounts": 172,
+    "/prompts/claude-opus-5-5/motion-graphics": 144,
+    "/prompts/claude-opus-5-5/2110036224320884998": 109,
+    "/blog/nvidia-dli-free-courses": 107,
+    "/prompts/claude-opus-5-5/2103273003555402193": 104,
+    "/go-global/open-account": 102
+   }
+  }
+ }
+}

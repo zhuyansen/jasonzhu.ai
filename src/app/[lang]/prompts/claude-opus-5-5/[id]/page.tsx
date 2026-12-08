@@ -7,11 +7,15 @@ import { relatedEnglishArticles } from "@/lib/related-articles";
 import { fitTitle } from "@/lib/social";
 import fullData from "@/generated/opus-prompts-full.json";
 import CaseVideo from "../CaseVideo";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
 import PromptsSubscribe from "../PromptsSubscribe";
+import PostCopySubscribeToast from "../PostCopySubscribeToast";
 import SubscribeForm from "@/components/SubscribeForm";
 import { heardFromProps } from "@/lib/frozen-pages";
-import CopyPrompt, { TryInClaude } from "../CopyPrompt";
+import { libraryByline } from "@/lib/bio";
+import { PERSON_ID } from "@/lib/profiles";
+import CopyPrompt, { PromptTextBox, TryInClaude } from "../CopyPrompt";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = "prompts/claude-opus-5-5";
@@ -51,13 +55,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const modelName = (c.models || ["opus-5.5"]).map((m) => MODEL_LABEL[m]).join(" / ");
   const title = `${isZh ? c.title.zh : c.title.en}${isZh ? `｜${modelName} 提示词` : ` | ${modelName} Prompt`}`;
   const description = describe(isZh, isZh ? c.title.zh : c.title.en, c.author.handle, c.stats.views, c.prompt.kind, modelName);
-  // 同款提示词分组的非主案例（50 页）将 canonical 指向该组最高播放主案例 group.key，避免多页抢同一条提示词查询（2026-11-26）
-  const canonicalId = c.group && c.group.key !== id && getOpusCase(c.group.key)?.prompt ? c.group.key : id;
+  const noindexed = isPromptNoindexed("claude-opus-5-5", id);
+  // 同款提示词分组的非主案例将 canonical 指向该组最高播放主案例 group.key；
+  // 若本页已 noindex 或主案例本身在 noindex 名单里，则保持自指向，避免 canonical 指向 noindex 页的冲突信号。
+  const canonicalId =
+    !noindexed &&
+    c.group &&
+    c.group.key !== id &&
+    getOpusCase(c.group.key)?.prompt &&
+    !isPromptNoindexed("claude-opus-5-5", c.group.key)
+      ? c.group.key
+      : id;
   return {
     title: fitTitle(title),
     description,
-    // 短提示词、3 个月零点击的页面不收录（名单和规则见 src/content/opus-prompts/noindex.json）
-    ...(isPromptNoindexed("claude-opus-5-5", id) ? { robots: NOINDEX_ROBOTS } : {}),
+    // 28 天零点击的推文级详情页标记 noindex, follow（名单和规则见 src/content/opus-prompts/noindex.json）
+    ...(noindexed ? { robots: NOINDEX_ROBOTS } : {}),
     alternates: {
       canonical: `${SITE_URL}/${lang}/${PATH}/${canonicalId}`,
       languages: {
@@ -113,12 +126,20 @@ export default async function OpusCasePage({ params }: Props) {
         { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: c.stats.likes },
       ],
     },
+    // 页面本身是 Jason Zhu 整理的（作品的 creator 是 X 上的作者，所以作者写在网页节点上，不写在作品节点上）
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      url: `${SITE_URL}/${lang}/${PATH}/${id}`,
+      name: title,
+      author: { "@id": PERSON_ID },
+    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "JasonZhu.AI", item: `${SITE_URL}/${lang}` },
-        { "@type": "ListItem", position: 2, name: isZh ? "Claude 5.5 提示词库" : "Claude 5.5 Prompt Library", item: `${SITE_URL}/${lang}/${PATH}` },
+        { "@type": "ListItem", position: 2, name: isZh ? "Claude 5.5 提示词库" : "Claude Opus 5.5 Prompts Library", item: `${SITE_URL}/${lang}/${PATH}` },
         { "@type": "ListItem", position: 3, name: title, item: `${SITE_URL}/${lang}/${PATH}/${id}` },
       ],
     },
@@ -137,7 +158,7 @@ export default async function OpusCasePage({ params }: Props) {
 
       <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400 mb-5">
         <Link href={`/${lang}/${PATH}`} className="hover:text-[var(--primary)]">
-          ← {isZh ? "Claude 5.5 提示词库" : "Claude 5.5 Prompt Library"}
+          ← {isZh ? "Claude 5.5 提示词库" : "Claude Opus 5.5 Prompts Library"}
         </Link>
         {isFable && (
           <Link href={`/${lang}/${PATH}/fable-5-5`} className="text-[var(--primary)] hover:underline">
@@ -160,6 +181,7 @@ export default async function OpusCasePage({ params }: Props) {
         <span className="tabular-nums">{formatDuration(c.video.durationSec)}</span>
       </div>
       <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">{title}</h1>
+      <p className="text-sm text-gray-500 leading-relaxed mb-4">{libraryByline("claude", "part", lang)}</p>
 
       {prompt && c.prompt && (
         <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -190,7 +212,7 @@ export default async function OpusCasePage({ params }: Props) {
       <dl className="grid grid-cols-4 mt-4 text-center border border-gray-100 rounded-xl py-3">
         {stats.map(([k, v]) => (
           <div key={k} className="border-l first:border-l-0 border-gray-100">
-            <dt className="text-xs text-gray-400">{k}</dt>
+            <dt className="text-xs text-gray-500">{k}</dt>
             <dd className="text-base font-semibold text-gray-800 tabular-nums">{formatCount(v, lang)}</dd>
           </div>
         ))}
@@ -206,19 +228,19 @@ export default async function OpusCasePage({ params }: Props) {
 
       {prompt && c.prompt && (
         <section id="full-prompt" className="mt-8 scroll-mt-20">
-          <div className="flex items-center justify-between gap-3 mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 className="text-lg font-bold text-gray-900">
               {c.prompt.kind === "full" ? (isZh ? "完整提示词" : "Full prompt") : isZh ? "作者公开的指令" : "Creator's brief"}
               <span className="ml-2 text-xs font-normal text-gray-400 tabular-nums">
                 {prompt.length.toLocaleString("en-US")} {isZh ? "字符" : "chars"}
               </span>
             </h2>
-            <CopyPrompt text={prompt} isZh={isZh} />
-            <TryInClaude text={prompt} isZh={isZh} />
+            <div className="flex flex-wrap items-center gap-2">
+              <CopyPrompt text={prompt} id={id} isZh={isZh} />
+              <TryInClaude text={prompt} id={id} isZh={isZh} />
+            </div>
           </div>
-          <pre className="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap break-words font-sans bg-gray-50 border border-gray-100 rounded-xl p-5 max-h-[70vh] overflow-y-auto">
-            {prompt}
-          </pre>
+          <PromptTextBox prompt={prompt} id={id} isZh={isZh} />
           <p className="mt-2 text-xs text-gray-400">
             {isZh ? "出处：" : "Source: "}
             <a href={c.prompt.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gray-600">
@@ -321,6 +343,8 @@ export default async function OpusCasePage({ params }: Props) {
           </ul>
         </section>
       )}
+      <GeoCoreLinksCard lang={lang} compact />
+      <PostCopySubscribeToast lang={lang} library="claude" where="opus-detail" />
     </div>
   );
 }

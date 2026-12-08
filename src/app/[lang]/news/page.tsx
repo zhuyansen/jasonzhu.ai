@@ -4,6 +4,7 @@ import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { getDigestsForList } from "@/lib/news";
 import NewsListClient from "@/components/NewsListClient";
 import { withSocialCards } from "@/lib/social";
+import { ACTION_PILL, GoogleFavoritesLink } from "@/components/ArticleActions";
 
 const SITE_URL = "https://jasonzhu.ai";
 
@@ -44,24 +45,27 @@ export default async function NewsPage({
         <h1 className="text-3xl font-bold text-gray-900 mb-2">
           {isZh ? "AI 快讯" : "AI News"}
         </h1>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-gray-500">
             {isZh
               ? "每日精选 AI 行业动态：Skills 生态、出海实战、工具更新"
               : "Daily curated AI updates: Skills ecosystem, going global, tool releases"}
           </p>
+          <div className="flex items-center gap-2.5 shrink-0">
+          <GoogleFavoritesLink lang={lang} />
           <a
             href="/feed/news.xml"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-orange-600 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors shrink-0"
+            className={`${ACTION_PILL} gap-1.5 bg-orange-50 px-4 text-orange-600 hover:bg-orange-100`}
             title="RSS Feed"
           >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.742-7.115-15.793-15.839-15.82zm0-8.18v4.819c12.951.115 23.408 10.676 23.408 23.752h4.592c0-15.69-12.691-28.49-28-28.571z" />
             </svg>
             RSS
           </a>
+          </div>
         </div>
       </div>
 

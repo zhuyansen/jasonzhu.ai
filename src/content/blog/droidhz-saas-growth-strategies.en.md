@@ -1,6 +1,7 @@
 ---
 title: "droidHZ's 10-Month Retrospective: Amplifying SaaS Traffic and Growth Strategy"
 excerpt: "After hitting a milestone for his website, indie developer droidHZ reflects deeply on how to further amplify traffic value and expand new growth channels, sharing battle-tested SaaS growth strategies."
+coverImage: "/blog/droidhz-saas-growth-strategies/cover-en.png"
 ---
 
 # droidHZ's 10-Month Retrospective: Amplifying SaaS Traffic and Growth Strategy

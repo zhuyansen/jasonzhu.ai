@@ -1,0 +1,3590 @@
+{
+  "id": "top50-ai-ceos-entity",
+  "issue": "2026-12",
+  "date": "2026-12-04",
+  "source_list": "a16z Top 50 Gen AI Web Products (7th Edition, Similarweb August 2026)",
+  "title": {
+    "zh": "a16z Top 50 Gen AI 产品 CEO 实体健康度榜（2026-12）",
+    "en": "a16z Top 50 Gen AI Products: CEO Entity Health Index (2026-12)"
+  },
+  "subtitle": {
+    "zh": "基于开源 geo-entity-gap-audit & robots-ai-crawler-audit 技能，对 a16z 第 7 期全球前 50 生成式 AI 产品的 44 位独立 CEO 逐一跑完 Google KG、Wikidata、Wikipedia、零 JS HTML/JSON-LD、AI 爬虫实测与 LLM 盲测召回。",
+    "en": "Evidence-backed GEO Entity Health Audit of all 50 a16z Top 50 Gen AI Web Products (44 unique late-2026 CEOs) across Google Knowledge Graph, Wikidata, Wikipedia, zero-JS JSON-LD, live AI crawler probes, and blind LLM recall."
+  },
+  "summary": {
+    "total_products": 50,
+    "unique_ceos": 44,
+    "avg_score_50_products": 54.2,
+    "avg_score_44_ceos": 51.8,
+    "kg_mid_ceos": 27,
+    "kg_mid_pct": 61.4,
+    "wikidata_ceos": 27,
+    "enwiki_ceos": 19,
+    "person_schema_products": 4,
+    "person_schema_pct": 8.0,
+    "ceo_in_ssr_products": 8,
+    "llms_txt_products": 18,
+    "llms_txt_pct": 36.0,
+    "ai_bots_blocked_products": 22,
+    "ai_bots_blocked_pct": 44.0,
+    "high_collision_ceos": 16,
+    "llm_missed_ceo_products": 22,
+    "cn_origin_avg": 40.0,
+    "us_origin_avg": 58.7,
+    "eu_other_avg": 56.3,
+    "grade_counts_50": {
+      "A": 8,
+      "B": 10,
+      "C": 12,
+      "D": 8,
+      "F": 12
+    }
+  },
+  "rankings": [
+    {
+      "a16z_rank": 1,
+      "product": "ChatGPT",
+      "product_domain": "chatgpt.com",
+      "company": "OpenAI",
+      "company_domain": "openai.com",
+      "ceo": "Sam Altman",
+      "ceo_zh": "萨姆·奥尔特曼",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 76,
+      "grade": "B",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/02kx06l",
+        "description": "CEO of OpenAI",
+        "result_score": 18729.5,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q7407093",
+        "sitelinks": 76,
+        "enwiki": "https://en.wikipedia.org/wiki/Sam_Altman",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E5%A7%86%C2%B7%E5%A5%A5%E5%B0%94%E7%89%B9%E6%9B%BC",
+        "authority_ids": [
+          "X/Twitter",
+          "Official Website",
+          "Instagram",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "openai.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Sam Altman is an entrepreneur and investor best known as the CEO of OpenAI, the AI company behind ChatGPT.",
+        "product_snippet": "The CEO of OpenAI is Sam Altman. (Note: ChatGPT is a product made by OpenAI, not a company with its own CEO.)"
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 2,
+      "product": "Gemini",
+      "product_domain": "gemini.google.com",
+      "company": "Google",
+      "company_domain": "about.google",
+      "ceo": "Sundar Pichai",
+      "ceo_zh": "桑达尔·皮查伊",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "Google DeepMind CEO is Demis Hassabis; Alphabet/Google CEO is Sundar Pichai",
+      "total_score": 80,
+      "grade": "A",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/09gds74",
+        "description": "CEO of Google",
+        "result_score": 391.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q3503829",
+        "sitelinks": 72,
+        "enwiki": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%AD%99%E8%BE%BE%E5%B0%94%C2%B7%E7%9A%AE%E6%9F%B4",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Instagram",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "about.google",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Sundar Pichai is the CEO of Google and its parent company Alphabet. He is best known for leading Google's AI efforts, including the Gemini AI product line.",
+        "product_snippet": "Gemini is Google's AI model, not a company with its own CEO; it is led within Google under Sundar Pichai (Google/Alphabet CEO) and Demis Hassabis (Google DeepMind CEO)."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 3,
+      "product": "Claude",
+      "product_domain": "claude.ai",
+      "company": "Anthropic",
+      "company_domain": "anthropic.com",
+      "ceo": "Dario Amodei",
+      "ceo_zh": "达里奥·阿莫代伊",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 88,
+      "grade": "A",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 20,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11f0yqlbqb",
+        "description": "CEO of Anthropic",
+        "result_score": 12498.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q103335665",
+        "sitelinks": 34,
+        "enwiki": "https://en.wikipedia.org/wiki/Dario_Amodei",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E8%BE%BE%E9%87%8C%E5%A5%A5%C2%B7%E9%98%BF%E8%8E%AB%E4%BB%A3%E4%BC%8A",
+        "authority_ids": [
+          "LinkedIn",
+          "Official Website",
+          "Google Scholar",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "anthropic.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 5,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Dario Amodei is a co-founder and CEO of Anthropic, the AI safety company best known for developing the Claude family of AI models.",
+        "product_snippet": "The CEO of Anthropic is Dario Amodei, who co-founded the company and serves as its Chief Executive Officer. (Claude is Anthropic's AI assistant, not a separate company.)"
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 4,
+      "product": "Canva",
+      "product_domain": "canva.com",
+      "company": "Canva",
+      "company_domain": "canva.com",
+      "ceo": "Melanie Perkins",
+      "ceo_zh": "梅拉妮·珀金斯",
+      "origin": "AU",
+      "category": "Design & Visual",
+      "note": "",
+      "total_score": 71,
+      "grade": "B",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 16,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11h4nhm176",
+        "description": "CEO of Canva",
+        "result_score": 153.2,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q65584849",
+        "sitelinks": 18,
+        "enwiki": "https://en.wikipedia.org/wiki/Melanie_Perkins",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E6%A2%85%E8%98%AD%E5%A6%AE%C2%B7%E6%9F%8F%E9%87%91%E6%96%AF",
+        "authority_ids": [
+          "X/Twitter",
+          "Instagram",
+          "Google KG ID"
+        ],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "canva.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 4,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Melanie Perkins is the co-founder and CEO of Canva, the online graphic design platform—not an AI company, though Canva has added AI features.",
+        "product_snippet": "The CEO and co-founder of Canva is Melanie Perkins."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 5,
+      "product": "DeepSeek",
+      "product_domain": "deepseek.com",
+      "company": "DeepSeek",
+      "company_domain": "deepseek.com",
+      "ceo": "Liang Wenfeng",
+      "ceo_zh": "梁文锋",
+      "origin": "CN",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 62,
+      "grade": "C",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 0,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11x1qmqrqr",
+        "description": "CEO of DeepSeek",
+        "result_score": 3251.3,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q131847088",
+        "sitelinks": 22,
+        "enwiki": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E6%A2%81%E6%96%87%E9%94%8B",
+        "authority_ids": [
+          "VIAF",
+          "GND",
+          "ORCID",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "deepseek.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Liang Wenfeng is a Chinese entrepreneur best known as the founder and CEO of DeepSeek, the AI company behind the DeepSeek series of large language models.",
+        "product_snippet": "The CEO of DeepSeek is Liang Wenfeng (梁文锋), who also founded the company."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 6,
+      "product": "Grok",
+      "product_domain": "grok.com",
+      "company": "xAI",
+      "company_domain": "x.ai",
+      "ceo": "Elon Musk",
+      "ceo_zh": "埃隆·马斯克",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 61,
+      "grade": "C",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 6,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/03nzf1",
+        "description": "Industrialist and former Senior Advisor to the President of the United States",
+        "result_score": 2296.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q317521",
+        "sitelinks": 204,
+        "enwiki": "https://en.wikipedia.org/wiki/Elon_Musk",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%9F%83%E9%9A%86%C2%B7%E9%A9%AC%E6%96%AF%E5%85%8B",
+        "authority_ids": [
+          "VIAF",
+          "GND",
+          "LCAuth",
+          "ISNI",
+          "ORCID",
+          "Freebase",
+          "X/Twitter"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "x.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 4,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Elon Musk is a billionaire entrepreneur and CEO of Tesla and SpaceX. He is best known in AI for co-founding xAI (maker of the Grok chatbot) and previously co-founding OpenAI.",
+        "product_snippet": "Grok is a chatbot developed by xAI, and xAI's CEO is Elon Musk. (I'm not aware of Grok having a separate CEO of its own.)"
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 7,
+      "product": "Notion",
+      "product_domain": "notion.com",
+      "company": "Notion",
+      "company_domain": "notion.com",
+      "ceo": "Ivan Zhao",
+      "ceo_zh": "赵伊凡",
+      "origin": "US",
+      "category": "Productivity",
+      "note": "",
+      "total_score": 61,
+      "grade": "C",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 12,
+        "knowledge_graph": 4,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Ivan Zhao"
+      },
+      "wikidata": {
+        "qid": "Q122903588",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "LinkedIn"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "notion.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 5,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Ivan Zhao is the co-founder and CEO of Notion, the workspace and productivity software company—not an AI company, though Notion has added AI features.",
+        "product_snippet": "The CEO and co-founder of Notion is Ivan Zhao."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "High Name Collision"
+      ]
+    },
+    {
+      "a16z_rank": 8,
+      "product": "Character.AI",
+      "product_domain": "character.ai",
+      "company": "Character.AI",
+      "company_domain": "character.ai",
+      "ceo": "Colin Adams",
+      "ceo_zh": "科林·亚当斯",
+      "origin": "US",
+      "category": "Companionship",
+      "note": "Appointed CEO in Oct 2026 restructuring after Karandeep Anand departed to Disney",
+      "total_score": 10,
+      "grade": "F",
+      "scores": {
+        "entity_home": 4,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Colin Adams (American mathematician"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "character.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "I'm not certain which Colin Adams you mean—there are several people with that name. If you mean the Colin Adams associated with AI, I don't have reliable information identifying him as a leader of a specific AI company o",
+        "product_snippet": "As of my knowledge cutoff, Character.AI was led by co-founder Noam Shazeer as CEO; however, I'm unsure of the current CEO given subsequent leadership changes, so I'd recommend verifying with a current source."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 9,
+      "product": "Gemini Notebook",
+      "product_domain": "notebooklm.google.com",
+      "company": "Google",
+      "company_domain": "about.google",
+      "ceo": "Sundar Pichai",
+      "ceo_zh": "桑达尔·皮查伊",
+      "origin": "US",
+      "category": "Research & Study",
+      "note": "Formerly NotebookLM; Google parent CEO Sundar Pichai",
+      "total_score": 80,
+      "grade": "A",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/09gds74",
+        "description": "CEO of Google",
+        "result_score": 391.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q3503829",
+        "sitelinks": 72,
+        "enwiki": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%AD%99%E8%BE%BE%E5%B0%94%C2%B7%E7%9A%AE%E6%9F%B4",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Instagram",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "about.google",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Sundar Pichai is the CEO of Google and its parent company Alphabet. He is best known for leading Google's development of AI products like Gemini and its core search and advertising businesses.",
+        "product_snippet": "I'm not aware of any product called \"Gemini Notebook\" from Google, and I'm unsure what you're referring to—Google's Gemini is an AI model/assistant, not a company with a CEO. Google's CEO is Sundar Pichai."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 10,
+      "product": "Doubao",
+      "product_domain": "doubao.com",
+      "company": "ByteDance",
+      "company_domain": "bytedance.com",
+      "ceo": "Liang Rubo",
+      "ceo_zh": "梁汝波",
+      "origin": "CN",
+      "category": "General Assistant",
+      "note": "ByteDance flagship AI assistant",
+      "total_score": 55,
+      "grade": "C",
+      "scores": {
+        "entity_home": 4,
+        "same_as_graph": 6,
+        "knowledge_graph": 12,
+        "ai_crawler_access": 13,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11nwb1zjj_",
+        "description": "Executive",
+        "result_score": 650.1,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q131436511",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "bytedance.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 0,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Liang Rubo is the CEO of ByteDance, the parent company of TikTok; he is best known for leading ByteDance and its AI initiatives, including the Doubao AI chatbot.",
+        "product_snippet": "Doubao is ByteDance's AI chatbot product, and ByteDance's CEO is Liang Rubo; Doubao itself doesn't have a separate publicly named CEO. I'm not aware of a distinct CEO specifically for Doubao."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 11,
+      "product": "Google AI Studio",
+      "product_domain": "aistudio.google.com",
+      "company": "Google",
+      "company_domain": "about.google",
+      "ceo": "Sundar Pichai",
+      "ceo_zh": "桑达尔·皮查伊",
+      "origin": "US",
+      "category": "Developer Platform",
+      "note": "Google developer platform",
+      "total_score": 79,
+      "grade": "B",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 16,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/09gds74",
+        "description": "CEO of Google",
+        "result_score": 391.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q3503829",
+        "sitelinks": 72,
+        "enwiki": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%AD%99%E8%BE%BE%E5%B0%94%C2%B7%E7%9A%AE%E6%9F%B4",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Instagram",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "about.google",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 0,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Sundar Pichai is the CEO of Google and its parent company Alphabet. He is best known for leading Google's development of AI products like Gemini and its core services.",
+        "product_snippet": "Google AI Studio is a product, not a company with its own CEO; it sits under Google’s AI efforts led by Google DeepMind CEO Demis Hassabis (with Sundar Pichai as Google/Alphabet CEO)."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked"
+      ]
+    },
+    {
+      "a16z_rank": 12,
+      "product": "Perplexity",
+      "product_domain": "perplexity.ai",
+      "company": "Perplexity AI",
+      "company_domain": "perplexity.ai",
+      "ceo": "Aravind Srinivas",
+      "ceo_zh": "阿拉文德·斯里尼瓦斯",
+      "origin": "US",
+      "category": "AI Search",
+      "note": "",
+      "total_score": 60,
+      "grade": "C",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 0,
+        "knowledge_graph": 18,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11gbsr_wnm",
+        "description": "CEO of Perplexity AI",
+        "result_score": 3570.7,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q120492201",
+        "sitelinks": 9,
+        "enwiki": "https://en.wikipedia.org/wiki/Aravind_Srinivas",
+        "zhwiki": "",
+        "authority_ids": [
+          "Google KG ID",
+          "X/Twitter",
+          "LinkedIn"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "perplexity.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Aravind Srinivas is the co-founder and CEO of Perplexity AI, an AI-powered answer engine and search company.",
+        "product_snippet": "The CEO of Perplexity AI is Aravind Srinivas, who co-founded the company and has served as its CEO since 2022."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 13,
+      "product": "Magnific",
+      "product_domain": "magnific.ai",
+      "company": "Magnific (ex-Freepik)",
+      "company_domain": "magnific.ai",
+      "ceo": "Joaquín Cuenca Abela",
+      "ceo_zh": "华金·昆卡",
+      "origin": "EU",
+      "category": "Image & Video",
+      "note": "Freepik acquired Magnific.ai in 2024 and rebranded parent company to Magnific in Apr 2026",
+      "total_score": 32,
+      "grade": "F",
+      "scores": {
+        "entity_home": 0,
+        "same_as_graph": 0,
+        "knowledge_graph": 12,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11qnfk5_dj",
+        "description": "Co-Founder of Magnific",
+        "result_score": 278.9,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q141899185",
+        "sitelinks": 1,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "magnific.ai",
+        "home_status": 403,
+        "home_readable": false,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 0,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Joaquín Cuenca Abela is a Spanish software engineer and entrepreneur best known as co-founder and CEO of **Freepik**, the stock image and design resource platform (which has expanded into AI-powered design tools).",
+        "product_snippet": "I'm not certain who the current CEO of Magnific is. Magnific was acquired by Freepik in 2024, and its founder is Javi Lopez, but I can't confirm the exact current CEO title/role with confidence."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 14,
+      "product": "Lovable",
+      "product_domain": "lovable.dev",
+      "company": "Lovable",
+      "company_domain": "lovable.dev",
+      "ceo": "Anton Osika",
+      "ceo_zh": "安东·奥西卡",
+      "origin": "EU",
+      "category": "Vibe Coding",
+      "note": "",
+      "total_score": 73,
+      "grade": "B",
+      "scores": {
+        "entity_home": 20,
+        "same_as_graph": 8,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 9,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11f0zcctfw",
+        "description": "Swedish entrepreneur",
+        "result_score": 1713.1,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q134516712",
+        "sitelinks": 2,
+        "enwiki": "https://en.wikipedia.org/wiki/Anton_Osika",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "lovable.dev",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": true,
+        "has_person_ceo_schema": true,
+        "same_as_count": 6,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Anton Osika is a Swedish entrepreneur best known as co-founder and CEO of Lovable, an AI-powered app and software generation platform (formerly known as GPT Engineer).",
+        "product_snippet": "I'm not certain who the current CEO of Lovable is. Lovable is a Swedish AI app-building startup, and as of my knowledge its CEO has been Anton Osika, but I'd recommend verifying this against a current source since leader"
+      },
+      "gaps": [
+        "AI Bots WAF/HTTP Blocked"
+      ]
+    },
+    {
+      "a16z_rank": 15,
+      "product": "Figma",
+      "product_domain": "figma.com",
+      "company": "Figma",
+      "company_domain": "figma.com",
+      "ceo": "Dylan Field",
+      "ceo_zh": "迪伦·菲尔德",
+      "origin": "US",
+      "category": "Design & Visual",
+      "note": "NYSE: FIG",
+      "total_score": 82,
+      "grade": "A",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 20,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11fy2frsn4",
+        "description": "CEO of Figma, Inc.",
+        "result_score": 1564.9,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q108871755",
+        "sitelinks": 3,
+        "enwiki": "https://en.wikipedia.org/wiki/Dylan_Field",
+        "zhwiki": "",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Instagram",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "figma.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 6,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Dylan Field is the co-founder and CEO of Figma, the collaborative design platform—not an AI company, though Figma has added AI features.",
+        "product_snippet": "The CEO of Figma is Dylan Field, who co-founded the company in 2012 and has served as its CEO since then."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 16,
+      "product": "Copilot",
+      "product_domain": "copilot.microsoft.com",
+      "company": "Microsoft",
+      "company_domain": "microsoft.com",
+      "ceo": "Satya Nadella",
+      "ceo_zh": "萨提亚·纳德拉",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "Microsoft AI CEO Mustafa Suleyman reports to Satya Nadella",
+      "total_score": 81,
+      "grade": "A",
+      "scores": {
+        "entity_home": 8,
+        "same_as_graph": 16,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/0q40xjj",
+        "description": "CEO of Microsoft",
+        "result_score": 421.6,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q7426870",
+        "sitelinks": 63,
+        "enwiki": "https://en.wikipedia.org/wiki/Satya_Nadella",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E8%96%A9%E8%92%82%E4%BA%9E%C2%B7%E7%B4%8D%E5%BE%B7%E6%8B%89",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Official Website",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "microsoft.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 3,
+        "same_as_self_domain_count": 1,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Satya Nadella is the CEO of Microsoft, and he is best known for leading Microsoft's AI efforts, including its partnership with OpenAI and products like Microsoft Copilot.",
+        "product_snippet": "Microsoft Copilot doesn't have its own separate CEO; it's a product led within Microsoft under CEO Satya Nadella, with Mustafa Suleyman overseeing Microsoft AI (which includes Copilot)."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 17,
+      "product": "Quark",
+      "product_domain": "quark.cn",
+      "company": "Quark (Alibaba)",
+      "company_domain": "quark.cn",
+      "ceo": "Wu Jia",
+      "ceo_zh": "吴嘉",
+      "origin": "CN",
+      "category": "AI Search",
+      "note": "CEO of Quark & Head of Alibaba Qwen C-end Group",
+      "total_score": 13,
+      "grade": "F",
+      "scores": {
+        "entity_home": 4,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 9,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Infernal Affairs (2002 film"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "quark.cn",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": false,
+        "oai_status": 0,
+        "perplexity_status": 0,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Wu Jia (Jia Wu) is a Chinese AI entrepreneur best known as the founder and CEO of **MiniMax**, the company behind the MiniMax large models and products such as Hailuo AI.",
+        "product_snippet": "I’m not sure which entity you mean by “Quark (Alibaba),” and I don’t have a reliable current CEO name for it. Quark is an Alibaba-related browser/search product, but I can’t confirm a specific CEO from the information I "
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 18,
+      "product": "Google Labs",
+      "product_domain": "labs.google",
+      "company": "Google",
+      "company_domain": "about.google",
+      "ceo": "Sundar Pichai",
+      "ceo_zh": "桑达尔·皮查伊",
+      "origin": "US",
+      "category": "Experimental AI",
+      "note": "Google Labs AI experiments",
+      "total_score": 77,
+      "grade": "B",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/09gds74",
+        "description": "CEO of Google",
+        "result_score": 391.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q3503829",
+        "sitelinks": 72,
+        "enwiki": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%AD%99%E8%BE%BE%E5%B0%94%C2%B7%E7%9A%AE%E6%9F%B4",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Instagram",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "about.google",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Sundar Pichai is the CEO of Google and its parent company Alphabet; he is best known for leading Google's development of AI products like Gemini and its core search/advertising businesses.",
+        "product_snippet": "As of my knowledge, Google Labs doesn't have a publicly designated CEO; it's a division within Google, and its leadership has included figures like Clay Bavor (who led it when it relaunched in 2021). I'm not certain who "
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 19,
+      "product": "Suno",
+      "product_domain": "suno.com",
+      "company": "Suno",
+      "company_domain": "suno.com",
+      "ceo": "Mikey Shulman",
+      "ceo_zh": "米奇·舒尔曼",
+      "origin": "US",
+      "category": "Audio & Music",
+      "note": "",
+      "total_score": 49,
+      "grade": "D",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 6,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Mikey Shulman"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "suno.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 5,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Mikey Shulman is the CEO and co-founder of Suno, an AI music generation company best known for its text-to-song generator.",
+        "product_snippet": "The CEO and co-founder of Suno is Mikey Shulman."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "High Name Collision"
+      ]
+    },
+    {
+      "a16z_rank": 20,
+      "product": "remove.bg",
+      "product_domain": "remove.bg",
+      "company": "Canva (Kaleido AI)",
+      "company_domain": "canva.com",
+      "ceo": "Melanie Perkins",
+      "ceo_zh": "梅拉妮·珀金斯",
+      "origin": "EU",
+      "category": "Image & Video",
+      "note": "Acquired by Canva in 2021; standalone remove.bg retired Dec 1, 2026",
+      "total_score": 65,
+      "grade": "B",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 16,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11h4nhm176",
+        "description": "CEO of Canva",
+        "result_score": 153.2,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q65584849",
+        "sitelinks": 18,
+        "enwiki": "https://en.wikipedia.org/wiki/Melanie_Perkins",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E6%A2%85%E8%98%AD%E5%A6%AE%C2%B7%E6%9F%8F%E9%87%91%E6%96%AF",
+        "authority_ids": [
+          "X/Twitter",
+          "Instagram",
+          "Google KG ID"
+        ],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "canva.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 4,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Melanie Perkins is the co-founder and CEO of Canva, the online graphic design platform—not an AI company, though Canva has incorporated AI features.",
+        "product_snippet": "I'm not certain who the current CEO of remove.bg (Kaleido AI, acquired by Canva) is. remove.bg was founded by Benjamin Groessing and Bernhard Nimmervoll, but I don't have reliable information on its current CEO."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 21,
+      "product": "Kimi",
+      "product_domain": "kimi.com",
+      "company": "Moonshot AI",
+      "company_domain": "moonshot.cn",
+      "ceo": "Yang Zhilin",
+      "ceo_zh": "杨植麟",
+      "origin": "CN",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 59,
+      "grade": "C",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 0,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 10,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11j1xlf56j",
+        "description": "Chinese entrepreneur and businessman",
+        "result_score": 1962.6,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q130865273",
+        "sitelinks": 5,
+        "enwiki": "https://en.wikipedia.org/wiki/Yang_Zhilin",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E6%A5%8A%E6%A4%8D%E9%BA%9F",
+        "authority_ids": [
+          "ORCID",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "moonshot.cn",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": true,
+        "oai_status": 0,
+        "perplexity_status": 200,
+        "claude_status": 0
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Yang Zhilin is a Chinese AI entrepreneur best known as the founder and CEO of Moonshot AI, the company behind the Kimi chatbot.",
+        "product_snippet": "The CEO of Moonshot AI (Kimi) is Yang Zhilin (杨植麟)."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 22,
+      "product": "CapCut",
+      "product_domain": "capcut.com",
+      "company": "ByteDance",
+      "company_domain": "bytedance.com",
+      "ceo": "Liang Rubo",
+      "ceo_zh": "梁汝波",
+      "origin": "CN",
+      "category": "Image & Video",
+      "note": "ByteDance video editor",
+      "total_score": 45,
+      "grade": "D",
+      "scores": {
+        "entity_home": 0,
+        "same_as_graph": 6,
+        "knowledge_graph": 12,
+        "ai_crawler_access": 13,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11nwb1zjj_",
+        "description": "Executive",
+        "result_score": 650.1,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q131436511",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "bytedance.com",
+        "home_status": 0,
+        "home_readable": false,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 200,
+        "perplexity_status": 0,
+        "claude_status": 0
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Liang Rubo is the CEO of ByteDance, the parent company of TikTok; he is best known for leading ByteDance and its AI initiatives, including the Doubao AI assistant.",
+        "product_snippet": "I’m not sure who the CEO of CapCut is; CapCut is a ByteDance product, and I don’t have a reliable, current source identifying a separate CapCut CEO."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 23,
+      "product": "Superhuman",
+      "product_domain": "superhuman.com",
+      "company": "Superhuman (ex-Grammarly)",
+      "company_domain": "superhuman.com",
+      "ceo": "Shishir Mehrotra",
+      "ceo_zh": "希希尔·梅罗特拉",
+      "origin": "US",
+      "category": "Productivity",
+      "note": "Grammarly acquired Superhuman Mail (Jul 2025) and rebranded parent to Superhuman (Oct 2025)",
+      "total_score": 44,
+      "grade": "D",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 0,
+        "knowledge_graph": 8,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/02wkbqj",
+        "description": "CEO of Grammarly, Inc.",
+        "result_score": 440.6,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "superhuman.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Shishir Mehrotra is the co-founder and CEO of Coda, a collaborative document platform. He is best known for leading Coda, not an AI company; he previously worked at YouTube and Microsoft.",
+        "product_snippet": "I'm not certain which company you mean — \"Superhuman\" (the email client) and Grammarly are separate companies, and I'm not aware of a \"Superhuman (ex-Grammarly)\" entity. As of my knowledge, Superhuman's CEO is Rahul Vohr"
+      },
+      "gaps": [
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 24,
+      "product": "Qwen",
+      "product_domain": "qwen.ai",
+      "company": "Alibaba Group",
+      "company_domain": "alibabagroup.com",
+      "ceo": "Eddie Wu",
+      "ceo_zh": "吴泳铭",
+      "origin": "CN",
+      "category": "General Assistant",
+      "note": "Alibaba Group CEO & Head of Alibaba Token Hub",
+      "total_score": 63,
+      "grade": "C",
+      "scores": {
+        "entity_home": 8,
+        "same_as_graph": 2,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11b6nzdx4k",
+        "description": "CEO of Alibaba Group",
+        "result_score": 2506.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q125372971",
+        "sitelinks": 2,
+        "enwiki": "https://en.wikipedia.org/wiki/Eddie_Wu",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "alibabagroup.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Eddie Wu (Wu Yongming) is the CEO of Alibaba Group and previously led its AI efforts, including serving as CEO of Alibaba's AI and cloud units and overseeing the Qwen (Tongyi Qianwen) large language model.",
+        "product_snippet": "I’m not sure who the CEO of Qwen is, as Qwen is a model family/team under Alibaba rather than a separately incorporated company with its own CEO. Alibaba Group’s CEO is Eddie Wu."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 25,
+      "product": "ElevenLabs",
+      "product_domain": "elevenlabs.io",
+      "company": "ElevenLabs",
+      "company_domain": "elevenlabs.io",
+      "ceo": "Mati Staniszewski",
+      "ceo_zh": "马蒂·斯塔尼舍夫斯基",
+      "origin": "EU",
+      "category": "Audio & Music",
+      "note": "",
+      "total_score": 84,
+      "grade": "A",
+      "scores": {
+        "entity_home": 20,
+        "same_as_graph": 8,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11kjg15qwp",
+        "description": "Polish entrepreneur",
+        "result_score": 1211.3,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q137183852",
+        "sitelinks": 4,
+        "enwiki": "https://en.wikipedia.org/wiki/Mati_Staniszewski",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "elevenlabs.io",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": true,
+        "has_person_ceo_schema": true,
+        "same_as_count": 12,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Mati Staniszewski is a co-founder and CEO of ElevenLabs, an AI voice-generation company known for its text-to-speech and voice-cloning products.",
+        "product_snippet": "As of my knowledge cutoff, Mati Staniszewski is the CEO and co-founder of ElevenLabs. I'm not certain whether this has changed since then."
+      },
+      "gaps": []
+    },
+    {
+      "a16z_rank": 26,
+      "product": "Arena",
+      "product_domain": "arena.ai",
+      "company": "Arena Intelligence (LMArena)",
+      "company_domain": "arena.ai",
+      "ceo": "Anastasios Angelopoulos",
+      "ceo_zh": "阿纳斯塔西奥斯·安杰洛普洛斯",
+      "origin": "US",
+      "category": "AI Benchmarks",
+      "note": "Rebranded from LMArena in 2026",
+      "total_score": 10,
+      "grade": "F",
+      "scores": {
+        "entity_home": 4,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Anastasios Angelopoulos"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "arena.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Anastasios Angelopoulos is a researcher known for his work on conformal prediction and uncertainty quantification in machine learning. I'm not aware of him leading an AI company or product, so I'm unsure about that part ",
+        "product_snippet": "I’m not certain who the current CEO of Arena Intelligence (LMArena) is; the company’s public leadership information is not clear enough for me to state it reliably."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 27,
+      "product": "QuillBot",
+      "product_domain": "quillbot.com",
+      "company": "Learneo / QuillBot",
+      "company_domain": "quillbot.com",
+      "ceo": "Andrew Grauer",
+      "ceo_zh": "安德鲁·格劳尔",
+      "origin": "US",
+      "category": "Writing & Editing",
+      "note": "CEO of QuillBot & parent Learneo, Inc.",
+      "total_score": 54,
+      "grade": "C",
+      "scores": {
+        "entity_home": 13,
+        "same_as_graph": 9,
+        "knowledge_graph": 12,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11fy2bb8yt",
+        "description": "Former CEO of the Course Hero",
+        "result_score": 203.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q55155958",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "X/Twitter",
+          "Google KG ID"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "quillbot.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Andrew Grauer is the co-founder and CEO of Course Hero, an online learning platform and study resource company (not primarily an AI company, though it has incorporated AI features).",
+        "product_snippet": "I'm not certain who the current CEO of QuillBot/Learneo is—leadership may have changed, and I don't want to give you outdated information. I'd recommend checking QuillBot's or Learneo's official website or recent press r"
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 28,
+      "product": "Higgsfield",
+      "product_domain": "higgsfield.ai",
+      "company": "Higgsfield AI",
+      "company_domain": "higgsfield.ai",
+      "ceo": "Alex Mashrabov",
+      "ceo_zh": "亚历克斯·马什拉博夫",
+      "origin": "US",
+      "category": "Image & Video",
+      "note": "",
+      "total_score": 60,
+      "grade": "C",
+      "scores": {
+        "entity_home": 20,
+        "same_as_graph": 6,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Alex Mashrabov"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "higgsfield.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": true,
+        "has_person_ceo_schema": true,
+        "same_as_count": 6,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Alex Mashrabov is an AI entrepreneur best known for leading **Higgsfield AI**, a generative AI video company he co-founded and serves as CEO. He previously led Snap's generative AI efforts and founded AI Factory (acquire",
+        "product_snippet": "As of my knowledge, Alex Mashrabov is the CEO and co-founder of Higgsfield AI. I'm not certain whether this is still current, so I'd recommend verifying with a recent source."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "High Name Collision"
+      ]
+    },
+    {
+      "a16z_rank": 29,
+      "product": "Hugging Face",
+      "product_domain": "huggingface.co",
+      "company": "Hugging Face",
+      "company_domain": "huggingface.co",
+      "ceo": "Clément Delangue",
+      "ceo_zh": "克莱芒·德朗格",
+      "origin": "US",
+      "category": "Developer Platform",
+      "note": "Nvidia acquisition announced Sep 2026 (pending close); Delangue remains CEO",
+      "total_score": 44,
+      "grade": "D",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 0,
+        "knowledge_graph": 8,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q140527842",
+        "sitelinks": 4,
+        "enwiki": "https://en.wikipedia.org/wiki/Cl%C3%A9ment_Delangue",
+        "zhwiki": "",
+        "authority_ids": [
+          "LinkedIn"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "huggingface.co",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Clément Delangue is a French entrepreneur who is the co-founder and CEO of Hugging Face, the AI company known for its open-source model hub and platform.",
+        "product_snippet": "The CEO of Hugging Face is Clem Delangue."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 30,
+      "product": "TurboScribe",
+      "product_domain": "turboscribe.ai",
+      "company": "TurboScribe",
+      "company_domain": "turboscribe.ai",
+      "ceo": "Leif Foged",
+      "ceo_zh": "莱夫·福格德",
+      "origin": "US",
+      "category": "Audio & Music",
+      "note": "Bootstrapped by Leif Erikson Ventures",
+      "total_score": 23,
+      "grade": "F",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 8
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Leif Foged"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "turboscribe.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Leif Foged is the founder and CEO of TurboScribe, an AI-powered transcription service. He is best known for leading TurboScribe.",
+        "product_snippet": "I’m not sure who the CEO of TurboScribe is; I don’t have reliable information identifying its CEO."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 31,
+      "product": "Meta AI",
+      "product_domain": "meta.ai",
+      "company": "Meta",
+      "company_domain": "meta.com",
+      "ceo": "Mark Zuckerberg",
+      "ceo_zh": "马克·扎克伯格",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 61,
+      "grade": "C",
+      "scores": {
+        "entity_home": 0,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 10,
+        "ai_recall_disambig": 17
+      },
+      "collision_risk": "medium",
+      "kg": {
+        "found": true,
+        "bare_rank": 2,
+        "mid": "/m/086dny",
+        "description": "CEO of Meta",
+        "result_score": 1154.8,
+        "top1_bare_collision": "Pavel Durov (Entrepreneur"
+      },
+      "wikidata": {
+        "qid": "Q36215",
+        "sitelinks": 170,
+        "enwiki": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E5%85%8B%C2%B7%E6%89%8E%E5%85%8B%E4%BC%AF%E6%A0%BC",
+        "authority_ids": [
+          "X/Twitter",
+          "Instagram",
+          "YouTube",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "meta.com",
+        "home_status": 400,
+        "home_readable": false,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 200,
+        "perplexity_status": 0,
+        "claude_status": 0
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Mark Zuckerberg is the co-founder and CEO of Meta (formerly Facebook). He is not known for leading an AI company or product; Meta does develop AI, but his primary association is with Facebook/Meta.",
+        "product_snippet": "Meta’s CEO is Mark Zuckerberg; Meta AI is not a separate company with its own CEO, though its AI work is led within Meta’s executive structure."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 32,
+      "product": "Emochi",
+      "product_domain": "emochi.com",
+      "company": "FlowGPT / Kaon AI",
+      "company_domain": "emochi.com",
+      "ceo": "Jay Dang",
+      "ceo_zh": "党杰",
+      "origin": "US",
+      "category": "Companionship",
+      "note": "Built by FlowGPT / Kaon AI",
+      "total_score": 28,
+      "grade": "F",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Jay Dang"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "emochi.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "I'm not certain who Jay Dang is; I don't have reliable information identifying them as a leader of a specific AI company or product.",
+        "product_snippet": "I’m not certain. Emochi has been associated with FlowGPT/Kaon AI, but I don’t have reliable enough information to confirm who its current CEO is."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 33,
+      "product": "Z.ai",
+      "product_domain": "z.ai",
+      "company": "Zhipu AI (智谱)",
+      "company_domain": "z.ai",
+      "ceo": "Zhang Peng",
+      "ceo_zh": "张鹏",
+      "origin": "CN",
+      "category": "General Assistant",
+      "note": "Zhipu AI global brand (HKEX IPO Jan 2026)",
+      "total_score": 35,
+      "grade": "D",
+      "scores": {
+        "entity_home": 8,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 13,
+        "ai_recall_disambig": 14
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Zhang Peng"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "z.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 0,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "I'm not certain which Zhang Peng you mean, as it's a common name. If you mean the Zhang Peng who leads Zhipu AI (Zhipu/Z.ai), he is a co-founder and CEO of that Chinese AI company, best known for its ChatGLM and GLM mode",
+        "product_snippet": "The CEO of Zhipu AI (Z.ai) is Zhang Peng (张鹏)."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision"
+      ]
+    },
+    {
+      "a16z_rank": 34,
+      "product": "Gamma",
+      "product_domain": "gamma.app",
+      "company": "Gamma",
+      "company_domain": "gamma.app",
+      "ceo": "Grant Lee",
+      "ceo_zh": "格兰特·李",
+      "origin": "US",
+      "category": "Productivity",
+      "note": "",
+      "total_score": 31,
+      "grade": "F",
+      "scores": {
+        "entity_home": 13,
+        "same_as_graph": 6,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 6
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Grant-Lee Phillips (American singer-songwriter and multi-instrumentalist"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "gamma.app",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 5,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "I'm not certain which Grant Lee you mean—there are several people with that name. If you mean the Grant Lee associated with AI, I don't have reliable information identifying him or an AI company/product he led, so I can'",
+        "product_snippet": "I’m unsure which “Gamma” you mean, as several companies use that name. If you mean Gamma (the AI presentation platform), its CEO is Grant Lee."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision"
+      ]
+    },
+    {
+      "a16z_rank": 35,
+      "product": "Cursor",
+      "product_domain": "cursor.com",
+      "company": "Anysphere (Cursor)",
+      "company_domain": "cursor.com",
+      "ceo": "Michael Truell",
+      "ceo_zh": "迈克尔·特鲁尔",
+      "origin": "US",
+      "category": "Vibe Coding",
+      "note": "Acquired by SpaceX Aug 2026; rebranded to Grok Build Nov 30, 2026",
+      "total_score": 84,
+      "grade": "A",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 20,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11fyxp55mr",
+        "description": "Entrepreneur",
+        "result_score": 1641.6,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q136774101",
+        "sitelinks": 2,
+        "enwiki": "https://en.wikipedia.org/wiki/Michael_Truell",
+        "zhwiki": "",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Official Website",
+          "GitHub"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "cursor.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 7,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Michael Truell is a co-founder and CEO of Anysphere, the company behind the AI-powered code editor Cursor.",
+        "product_snippet": "The CEO of Cursor (Anysphere) is Michael Truell, one of its co-founders."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 36,
+      "product": "Photoroom",
+      "product_domain": "photoroom.com",
+      "company": "Photoroom",
+      "company_domain": "photoroom.com",
+      "ceo": "Matthieu Rouif",
+      "ceo_zh": "马修·鲁伊夫",
+      "origin": "EU",
+      "category": "Image & Video",
+      "note": "",
+      "total_score": 64,
+      "grade": "C",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 9,
+        "knowledge_graph": 10,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11f019zsws",
+        "description": "Entrepreneur",
+        "result_score": 65.1,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q140068558",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "photoroom.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Matthieu Rouif is a French entrepreneur best known as co-founder and CEO of Photoroom, an AI-powered photo editing app.",
+        "product_snippet": "The CEO and co-founder of Photoroom is Matthieu Rouif."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML"
+      ]
+    },
+    {
+      "a16z_rank": 37,
+      "product": "Duck.ai",
+      "product_domain": "duck.ai",
+      "company": "DuckDuckGo",
+      "company_domain": "duckduckgo.com",
+      "ceo": "Gabriel Weinberg",
+      "ceo_zh": "加布里埃尔·温伯格",
+      "origin": "US",
+      "category": "AI Search",
+      "note": "",
+      "total_score": 66,
+      "grade": "B",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 14,
+        "knowledge_graph": 10,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/0bmkkpv",
+        "description": "CEO of DuckDuckGo, Inc.",
+        "result_score": 47.7,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q64153792",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Official Website",
+          "GitHub",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "duckduckgo.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Gabriel Weinberg is the founder and CEO of DuckDuckGo, the privacy-focused search engine and internet privacy company.",
+        "product_snippet": "DuckDuckGo (including Duck.ai) is led by founder and CEO Gabriel Weinberg."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt"
+      ]
+    },
+    {
+      "a16z_rank": 38,
+      "product": "Manus",
+      "product_domain": "manus.im",
+      "company": "Manus (Butterfly Effect)",
+      "company_domain": "manus.im",
+      "ceo": "Red Xiao",
+      "ceo_zh": "肖弘",
+      "origin": "CN",
+      "category": "AI Agent",
+      "note": "Resumed independent ops Sep 2026 after Meta deal unwound",
+      "total_score": 28,
+      "grade": "F",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 6
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Red Xiao"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "manus.im",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "I'm not certain who \"Red Xiao\" refers to—I don't have reliable information on a person by that name. If you mean a specific figure in the AI industry, could you clarify the spelling or context?",
+        "product_snippet": "The CEO of Manus (Butterfly Effect) is **Xiao Hong** (also known as **Red Xiao**)."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt",
+        "High Name Collision"
+      ]
+    },
+    {
+      "a16z_rank": 39,
+      "product": "ZeroGPT",
+      "product_domain": "zerogpt.com",
+      "company": "ZeroGPT",
+      "company_domain": "zerogpt.com",
+      "ceo": "Rawad Baroud",
+      "ceo_zh": "拉瓦德·巴鲁德",
+      "origin": "Other",
+      "category": "Writing & Editing",
+      "note": "Distinct from GPTZero (Edward Tian)",
+      "total_score": 30,
+      "grade": "F",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 2,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 17,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Rawad Baroud"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "zerogpt.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 1,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "I’m not certain who Rawad Baroud is; I don’t have reliable information identifying them as a leader of a specific AI company or product.",
+        "product_snippet": "I’m not sure who the CEO of ZeroGPT is; the service does not appear to publicly disclose a named CEO in reliable sources."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 40,
+      "product": "OpenRouter",
+      "product_domain": "openrouter.ai",
+      "company": "OpenRouter",
+      "company_domain": "openrouter.ai",
+      "ceo": "Alex Atallah",
+      "ceo_zh": "亚历克斯·阿塔拉",
+      "origin": "US",
+      "category": "Developer Platform",
+      "note": "Stripe acquisition announced Aug 2026; brand intact",
+      "total_score": 41,
+      "grade": "D",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 4,
+        "knowledge_graph": 8,
+        "ai_crawler_access": 12,
+        "ai_recall_disambig": 6
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11pv27s2hq",
+        "description": "Co-Founder of OpenSea",
+        "result_score": 1020.3,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "openrouter.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 3,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": false,
+        "oai_status": 0,
+        "perplexity_status": 0,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Alex Atallah is a co-founder of OpenSea, the NFT marketplace, where he served as co-founder and CTO. He is not known for leading an AI company or product.",
+        "product_snippet": "I'm not certain who the current CEO of OpenRouter is. OpenRouter is an AI model routing/aggregation platform, and I don't have reliable information about its current CEO."
+      },
+      "gaps": [
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 41,
+      "product": "Picsart",
+      "product_domain": "picsart.com",
+      "company": "Picsart",
+      "company_domain": "picsart.com",
+      "ceo": "Hovhannes Avoyan",
+      "ceo_zh": "霍夫汉内斯·阿沃扬",
+      "origin": "US",
+      "category": "Design & Visual",
+      "note": "",
+      "total_score": 77,
+      "grade": "B",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 10,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11g88dwc_l",
+        "description": "Armenian entrepreneur and investor",
+        "result_score": 222.8,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q30069841",
+        "sitelinks": 4,
+        "enwiki": "https://en.wikipedia.org/wiki/Hovhannes_Avoyan",
+        "zhwiki": "",
+        "authority_ids": [
+          "Google KG ID"
+        ],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "picsart.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 6,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Hovhannes Avoyan is an Armenian entrepreneur best known as the founder and CEO of Picsart, the AI-powered photo and video editing platform.",
+        "product_snippet": "As of my knowledge, Hovhannes Avoyan is the CEO and founder of Picsart. I’m not certain whether there has been a recent leadership change."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML"
+      ]
+    },
+    {
+      "a16z_rank": 42,
+      "product": "SeaArt.AI",
+      "product_domain": "seaart.ai",
+      "company": "Star Cluster (SeaArt)",
+      "company_domain": "seaart.ai",
+      "ceo": "Fei Ma",
+      "ceo_zh": "马飞",
+      "origin": "CN",
+      "category": "Image & Video",
+      "note": "Singapore-headquartered Star Cluster Pte. Ltd.",
+      "total_score": 37,
+      "grade": "D",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 6,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Iron Monkey (1993 film"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "seaart.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 7,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Fei Ma is a Chinese AI researcher and entrepreneur best known for leading **MiniMax**, an AI company developing large language models and consumer AI products.",
+        "product_snippet": "I’m not certain who the current CEO of SeaArt.AI (Star Cluster) is; public, verifiable information on its CEO is limited, so I’d recommend checking the company’s official site or recent filings/news for confirmation."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 43,
+      "product": "Venice",
+      "product_domain": "venice.ai",
+      "company": "Venice AI",
+      "company_domain": "venice.ai",
+      "ceo": "Erik Voorhees",
+      "ceo_zh": "埃里克·沃希斯",
+      "origin": "US",
+      "category": "General Assistant",
+      "note": "",
+      "total_score": 59,
+      "grade": "C",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 6,
+        "knowledge_graph": 10,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 12
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11fl10vv0m",
+        "description": "American entrepreneur",
+        "result_score": 44.0,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q16886381",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "venice.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 6,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Erik Voorhees is a cryptocurrency entrepreneur and early Bitcoin advocate, best known for founding the crypto exchange ShapeShift. He is not known for leading an AI company or product.",
+        "product_snippet": "The CEO of Venice AI is Erik Voorhees, the cryptocurrency entrepreneur who founded ShapeShift."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML"
+      ]
+    },
+    {
+      "a16z_rank": 44,
+      "product": "Google Antigravity",
+      "product_domain": "antigravity.google",
+      "company": "Google",
+      "company_domain": "about.google",
+      "ceo": "Sundar Pichai",
+      "ceo_zh": "桑达尔·皮查伊",
+      "origin": "US",
+      "category": "Vibe Coding",
+      "note": "Google agentic IDE",
+      "total_score": 83,
+      "grade": "A",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 14,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/09gds74",
+        "description": "CEO of Google",
+        "result_score": 391.4,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q3503829",
+        "sitelinks": 72,
+        "enwiki": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E5%AD%99%E8%BE%BE%E5%B0%94%C2%B7%E7%9A%AE%E6%9F%B4",
+        "authority_ids": [
+          "X/Twitter",
+          "LinkedIn",
+          "Instagram",
+          "Quora"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "about.google",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Sundar Pichai is the CEO of Google and its parent company Alphabet. He is best known for leading Google's development of AI products like Gemini and its core search and cloud businesses.",
+        "product_snippet": "I'm not aware of any entity called \"Google Antigravity\" — Google's parent company is Alphabet, and its CEO is Sundar Pichai. If you mean a specific product or team by that name, I'm unsure and don't have reliable informa"
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML"
+      ]
+    },
+    {
+      "a16z_rank": 45,
+      "product": "Adot",
+      "product_domain": "a.sktelecom.com",
+      "company": "SK Telecom",
+      "company_domain": "sktelecom.com",
+      "ceo": "Jung Jai-hun",
+      "ceo_zh": "郑在勋",
+      "origin": "KR",
+      "category": "General Assistant",
+      "note": "SK Telecom A. (Adot) AI assistant; CEO since Oct 2025",
+      "total_score": 17,
+      "grade": "F",
+      "scores": {
+        "entity_home": 4,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 13,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Lee Hun-jai (Former Acting Prime Minister of South Korea"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "sktelecom.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 0,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "I'm not certain who Jung Jai-hun is; I don't have reliable information identifying this person or an AI company/product they lead. It's possible the name is transliterated differently (e.g., Jung Jae-hoon), so I'd recomm",
+        "product_snippet": "I’m not sure — I don’t have reliable information identifying a CEO of “Adot” under SK Telecom. SK Telecom has an AI affiliate/service called “A.” (A-Dot), but I can’t confirm its CEO from the information I have."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 46,
+      "product": "Base44",
+      "product_domain": "base44.com",
+      "company": "Base44 (Wix)",
+      "company_domain": "base44.com",
+      "ceo": "Maor Shlomo",
+      "ceo_zh": "马奥尔·什洛莫",
+      "origin": "IL",
+      "category": "Vibe Coding",
+      "note": "Acquired by Wix in Jun 2025; Maor Shlomo remained CEO",
+      "total_score": 71,
+      "grade": "B",
+      "scores": {
+        "entity_home": 20,
+        "same_as_graph": 10,
+        "knowledge_graph": 10,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 11
+      },
+      "collision_risk": "medium",
+      "kg": {
+        "found": true,
+        "bare_rank": 2,
+        "mid": "/g/11xml_tszs",
+        "description": "Entrepreneur",
+        "result_score": 24.0,
+        "top1_bare_collision": "Maor Shlomo"
+      },
+      "wikidata": {
+        "qid": "Q134987202",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [
+          "LinkedIn"
+        ],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "base44.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": true,
+        "has_org_schema": true,
+        "has_person_ceo_schema": true,
+        "same_as_count": 9,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Maor Shlomo is an Israeli entrepreneur best known as the co-founder and CEO of Base44, an AI-powered app-building platform (acquired by Wix in 2025).",
+        "product_snippet": "I’m not certain who the current CEO of Base44 is; Base44 was acquired by Wix, and I don’t have reliable enough information to name its CEO without risking an error."
+      },
+      "gaps": [
+        "No EN Wikipedia",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 47,
+      "product": "OpenEvidence",
+      "product_domain": "openevidence.com",
+      "company": "OpenEvidence",
+      "company_domain": "openevidence.com",
+      "ceo": "Daniel Nadler",
+      "ceo_zh": "丹尼尔·纳德勒",
+      "origin": "US",
+      "category": "Vertical AI",
+      "note": "Medical AI search for clinicians",
+      "total_score": 35,
+      "grade": "D",
+      "scores": {
+        "entity_home": 4,
+        "same_as_graph": 0,
+        "knowledge_graph": 16,
+        "ai_crawler_access": 9,
+        "ai_recall_disambig": 6
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/m/0l8nbxx",
+        "description": "Canadian entrepreneur and poet",
+        "result_score": 164.8,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q5218235",
+        "sitelinks": 1,
+        "enwiki": "https://en.wikipedia.org/wiki/Daniel_Nadler",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "openevidence.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": false,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": false,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "Daniel Nadler is the founder and former CEO of Kensho, an AI/financial-data analytics company acquired by S&P Global in 2018.",
+        "product_snippet": "I’m not certain who the current CEO of OpenEvidence is; I don’t have reliable enough information to name them confidently."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "No /llms.txt",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 48,
+      "product": "Replit",
+      "product_domain": "replit.com",
+      "company": "Replit",
+      "company_domain": "replit.com",
+      "ceo": "Amjad Masad",
+      "ceo_zh": "阿姆贾德·马萨德",
+      "origin": "US",
+      "category": "Vibe Coding",
+      "note": "",
+      "total_score": 78,
+      "grade": "B",
+      "scores": {
+        "entity_home": 9,
+        "same_as_graph": 9,
+        "knowledge_graph": 20,
+        "ai_crawler_access": 20,
+        "ai_recall_disambig": 20
+      },
+      "collision_risk": "low",
+      "kg": {
+        "found": true,
+        "bare_rank": 1,
+        "mid": "/g/11f0zbwm7f",
+        "description": "CEO of Replit",
+        "result_score": 12026.9,
+        "top1_bare_collision": ""
+      },
+      "wikidata": {
+        "qid": "Q113856785",
+        "sitelinks": 6,
+        "enwiki": "https://en.wikipedia.org/wiki/Amjad_Masad",
+        "zhwiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%A7%86%E8%B3%88%E5%BE%B7%C2%B7%E9%A6%AC%E8%96%A9%E5%BE%B7",
+        "authority_ids": [
+          "LinkedIn",
+          "Official Website"
+        ],
+        "linked_to_org": true
+      },
+      "site": {
+        "audited_domain": "replit.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200
+      },
+      "llm": {
+        "ceo_to_company_ok": true,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Amjad Masad is the co-founder and CEO of Replit, an AI-powered cloud coding platform and IDE.",
+        "product_snippet": "The CEO of Replit is Amjad Masad, who co-founded the company and has served as its CEO since its founding in 2016."
+      },
+      "gaps": [
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML"
+      ]
+    },
+    {
+      "a16z_rank": 49,
+      "product": "KlingAI",
+      "product_domain": "klingai.com",
+      "company": "Kling AI (Kuaishou)",
+      "company_domain": "klingai.com",
+      "ceo": "Gai Kun",
+      "ceo_zh": "盖坤",
+      "origin": "CN",
+      "category": "Image & Video",
+      "note": "Appointed dedicated CEO of Kling AI on Sep 30, 2026",
+      "total_score": 23,
+      "grade": "F",
+      "scores": {
+        "entity_home": 11,
+        "same_as_graph": 6,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 6,
+        "ai_recall_disambig": 0
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Ku-ring-gai Chase National Park (National park in Australia"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "klingai.com",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": true,
+        "has_person_ceo_schema": false,
+        "same_as_count": 4,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 3,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 446,
+        "perplexity_status": 446,
+        "claude_status": 446
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": false,
+        "ceo_snippet": "I'm not sure who \"Gai Kun\" refers to—I don't have reliable information on a person by that name or an AI company/product they lead. It may be a misspelling or a name I'm unfamiliar with.",
+        "product_snippet": "Kling AI is developed by Kuaishou Technology; I'm not aware of a publicly named CEO specifically for Kling AI as a separate entity. Kuaishou's CEO is Cheng Yixiao."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "High Name Collision",
+        "LLM Missed Current CEO"
+      ]
+    },
+    {
+      "a16z_rank": 50,
+      "product": "Genspark",
+      "product_domain": "genspark.ai",
+      "company": "MainFunc (Genspark)",
+      "company_domain": "genspark.ai",
+      "ceo": "Eric Jing",
+      "ceo_zh": "景鲲",
+      "origin": "CN",
+      "category": "AI Agent",
+      "note": "",
+      "total_score": 20,
+      "grade": "F",
+      "scores": {
+        "entity_home": 5,
+        "same_as_graph": 0,
+        "knowledge_graph": 0,
+        "ai_crawler_access": 9,
+        "ai_recall_disambig": 6
+      },
+      "collision_risk": "high",
+      "kg": {
+        "found": false,
+        "bare_rank": null,
+        "mid": "",
+        "description": "",
+        "result_score": 0,
+        "top1_bare_collision": "Eric Jing (CEO of Ant Financial Services Group"
+      },
+      "wikidata": {
+        "qid": "",
+        "sitelinks": 0,
+        "enwiki": "",
+        "zhwiki": "",
+        "authority_ids": [],
+        "linked_to_org": false
+      },
+      "site": {
+        "audited_domain": "genspark.ai",
+        "home_status": 200,
+        "home_readable": true,
+        "ceo_in_ssr_html": false,
+        "has_org_schema": false,
+        "has_person_ceo_schema": false,
+        "same_as_count": 0,
+        "same_as_self_domain_count": 0,
+        "llms_txt": true,
+        "robots_search_bots_allowed": 4,
+        "oai_bot_blocked": true,
+        "perplexity_bot_blocked": true,
+        "claude_bot_blocked": true,
+        "oai_status": 403,
+        "perplexity_status": 403,
+        "claude_status": 403
+      },
+      "llm": {
+        "ceo_to_company_ok": false,
+        "product_to_ceo_ok": true,
+        "ceo_snippet": "Eric Jing (Jing Xiandong) is the Chairman and CEO of Ant Group, the fintech affiliate of Alibaba best known for the Alipay payment platform and the AI-driven consumer credit product Huabei.",
+        "product_snippet": "The CEO of Genspark (MainFunc) is Jingkun Li (also known as Eric Jing). I'm fairly confident, but I'd recommend verifying against the company's official site."
+      },
+      "gaps": [
+        "No Google KG MID",
+        "No Wikidata Q-ID",
+        "No EN Wikipedia",
+        "No CEO Person JSON-LD",
+        "CEO absent in SSR HTML",
+        "AI Bots WAF/HTTP Blocked",
+        "High Name Collision"
+      ]
+    }
+  ]
+}

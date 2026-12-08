@@ -1,6 +1,7 @@
 ---
 title: Anthropic's Entire Growth Marketing Team Is Just One Person
 excerpt: The most surprising thing I learned today is that Anthropic's growth marketing is run by a single person.
+coverImage: "/blog/anthropic-growth-marketing-one-person/cover-en.png"
 ---
 
 The most surprising thing I learned today: Anthropic's entire growth marketing function is handled by just one person — @helloitsaustin

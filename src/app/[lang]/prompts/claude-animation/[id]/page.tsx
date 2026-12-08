@@ -9,9 +9,11 @@ import fullData from "@/generated/animation-prompts-full.json";
 import { withSocialCards, fitDescription } from "@/lib/social";
 import CopyPrompt from "../../claude-opus-5-5/CopyPrompt";
 import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
+import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "../../noindex";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 // 结构同 Gemini 4 库的详情页；作品同时也在 Claude 5.5 库里（同一个 id），页面链回那边的条目
 
@@ -195,6 +197,9 @@ export default async function AnimationCasePage({ params }: { params: Promise<{ 
       <p className="mt-10 text-sm">
         <Link href={`/${lang}/${PATH}`} className="text-[var(--primary)] hover:underline">← {isZh ? "回到 Claude 动画提示词库" : "Back to Claude Animation Prompts"}</Link>
       </p>
+
+      <GeoCoreLinksCard lang={lang} compact />
+      <PostCopySubscribeToast lang={lang} library="claude" where="animation-detail" />
     </div>
   );
 }

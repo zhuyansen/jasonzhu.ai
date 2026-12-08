@@ -10,6 +10,14 @@
  *     --concurrency 8 \
  *     --out-json src/data/indexes/ai-readiness-100-2026-11.json \
  *     --out-csv ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-11.csv
+ *
+ * 不给 --issue 就用当前北京时间的年月，--out-json / --out-csv 不给就按期数命名；--latest-json 再写一份给页面 import
+ * （/geo 和 /geo/ai-readiness-100 读 src/data/indexes/ai-readiness-100-latest.json）。--history-json 往往期文件里加一期，
+ * --public-csv 再写一份页面上「下载 CSV」那个文件。测到的站不到九成（--min-ok 可改）就以 2 退出、不写文件。
+ * 2027-01 起由 .github/workflows/ai-visibility-monthly.yml 每月最后一天自动跑；手动跑一期的完整命令：
+ *   node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs --latest-json src/data/indexes/ai-readiness-100-latest.json \
+ *     --history-json src/data/indexes/ai-readiness-100-history.json --public-csv public/data/ai-visibility/ai-readiness-100.csv
+ * 检查项数从体检程序的 CHECK_CATALOG 里数（2026-12 起 28 项 = 24 核心 + 4 实验；11 月那期是 26 = 22 + 4，分数不能直接比）。
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,16 +25,33 @@ import { fileURLToPath } from "node:url";
 import { runAiReadinessScan, CHECK_CATALOG } from "../../../../src/lib/ai-readiness-scanner.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// 检查项数以体检程序为准（以前写死 26 / 22 / 4，体检加到 28 项后就对不上了）
+const CHECK_TOTAL = Object.keys(CHECK_CATALOG).length;
+const CHECK_EXPERIMENTAL = Object.values(CHECK_CATALOG).filter((c) => c.experimental).length;
+
+/** { en, zh } 文案里的 {checks} {core} {experimental} 换成这一期的检查项数 */
+export function fillCounts(text, total = CHECK_TOTAL, experimental = CHECK_EXPERIMENTAL) {
+  const fill = (s) =>
+    String(s ?? "")
+      .replaceAll("{checks}", String(total))
+      .replaceAll("{core}", String(total - experimental))
+      .replaceAll("{experimental}", String(experimental));
+  return Object.fromEntries(Object.entries(text ?? {}).map(([k, v]) => [k, fill(v)]));
+}
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
 
 function parseArgs(argv) {
   const args = {
     config: "ops/geo/indexes/ai-readiness-100/sites.json",
-    issue: "2026-11",
+    issue: new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 7),
     concurrency: 8,
     limit: 0,
-    outJson: "src/data/indexes/ai-readiness-100-2026-11.json",
-    outCsv: "ops/geo/indexes/ai-readiness-100/ai-readiness-100-2026-11.csv",
+    outJson: "",
+    outCsv: "",
+    latestJson: "",
+    historyJson: "",
+    publicCsv: "",
+    minOk: 0,
   };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
@@ -37,7 +62,13 @@ function parseArgs(argv) {
     else if (k === "--limit" && v) { args.limit = Math.max(0, Number(v) || 0); i++; }
     else if (k === "--out-json" && v) { args.outJson = v; i++; }
     else if (k === "--out-csv" && v) { args.outCsv = v; i++; }
+    else if (k === "--latest-json" && v) { args.latestJson = v; i++; }
+    else if (k === "--history-json" && v) { args.historyJson = v; i++; }
+    else if (k === "--public-csv" && v) { args.publicCsv = v; i++; }
+    else if (k === "--min-ok" && v) { args.minOk = Math.max(0, Number(v) || 0); i++; }
   }
+  args.outJson ||= `src/data/indexes/ai-readiness-100-${args.issue}.json`;
+  args.outCsv ||= `ops/geo/indexes/ai-readiness-100/ai-readiness-100-${args.issue}.csv`;
   return args;
 }
 
@@ -187,6 +218,58 @@ function csvEscape(val) {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+/** 往期文件里的一期：页面「往期」表要用的汇总数和这期 CSV 的存档地址 */
+/**
+ * 跑榜的机器整站读不到的站：防火墙拦截 + 不带 JS 读不到正文 + 标题和 meta 都读不到（拿到的是验证页或 403），
+ * 分数只反映「被拦」。在本地电脑上跑的 11、12 月是同样 9 个站；在 GitHub 的云服务器上跑多出 futurepedia.io、mcp.so
+ * （它们只拦云服务器 IP，2026-12-05 试跑对比）。页面把这些站列出来、表格里标「读不到页面」。
+ */
+export function unreadableDomains(rows) {
+  return rows
+    .filter(
+      (r) =>
+        r.status === "ok" &&
+        r.signals?.bot_detection === "failed" &&
+        r.signals?.no_js === "failed" &&
+        ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k))
+    )
+    .map((r) => r.domain)
+    .sort();
+}
+
+/** 在哪跑的：GitHub Actions 上是 github（云服务器 IP），否则 local（2026-11、12 两期是 Jason 的电脑，住宅网络） */
+export const VANTAGE = process.env.GITHUB_ACTIONS === "true" ? "github" : "local";
+
+export function historyEntry(report) {
+  const m = report.methodology;
+  const s = report.summary;
+  return {
+    issue: report.issue,
+    date: report.date,
+    checks_total: m.checks_total,
+    core_checks: m.core_checks,
+    experimental_checks: m.experimental_checks,
+    sites_ok: m.total_sites_ok,
+    avg_score: s.avg_score,
+    avg_core_score: s.avg_core_score,
+    grade_a_count: s.grade_a_count,
+    llms_txt_passed_pct: s.llms_txt_passed_pct,
+    ai_crawlers_blocked_pct: s.ai_crawlers_blocked_pct,
+    vantage: m.vantage ?? "local",
+    unreadable_domains: s.unreadable_domains ?? [],
+    csv: `https://github.com/zhuyansen/jasonzhu.ai/blob/main/ops/geo/indexes/ai-readiness-100/ai-readiness-100-${report.issue}.csv`,
+  };
+}
+
+/** 把这一期写进往期文件：同一期重跑就替换，按期数排序 */
+export function upsertHistory(file, report) {
+  const data = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { slug: report.slug, issues: [] };
+  const issues = (data.issues || []).filter((i) => i.issue !== report.issue).concat(historyEntry(report));
+  data.issues = issues.sort((a, b) => a.issue.localeCompare(b.issue));
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const cfgPath = path.resolve(REPO_ROOT, args.config);
@@ -198,6 +281,13 @@ async function main() {
   const rows = await runPool(sites, args.concurrency, scanOneWithRetry);
 
   const okRows = rows.filter((r) => r.status === "ok");
+  // 测到的站不到九成（跑的机器网络出问题、被大面积拦）就不发布：以 2 退出、一个文件都不写，线上保留上一期。
+  // 和 AI 推荐月榜（leaderboard_build.py）同一个约定，月榜工作流按退出码 2 记成「没发布」并发告警
+  const minOk = args.minOk || Math.ceil(sites.length * 0.9);
+  if (okRows.length < minOk) {
+    console.error(`只测到 ${okRows.length}/${sites.length} 个站，至少要 ${minOk} 个才发布；这一期不写文件`);
+    process.exit(2);
+  }
   // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
   rows.sort((a, b) => {
     if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
@@ -278,16 +368,18 @@ async function main() {
     issue: args.issue,
     date: cstDate,
     title: cfg.title,
-    subtitle: cfg.subtitle,
+    // sites.json 里的 {checks} {core} {experimental} 按这一期实际跑的检查项数填（急诊室加了检查项，副标题跟着变）
+    subtitle: fillCounts(cfg.subtitle),
     methodology: {
       total_sites_attempted: sites.length,
       total_sites_ok: okRows.length,
       errors: rows.length - okRows.length,
-      checks_total: 26,
-      core_checks: 22,
-      experimental_checks: 4,
+      checks_total: CHECK_TOTAL,
+      core_checks: CHECK_TOTAL - CHECK_EXPERIMENTAL,
+      experimental_checks: CHECK_EXPERIMENTAL,
       elapsed_sec: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
       llm_cost_usd: 0,
+      vantage: VANTAGE,
     },
     summary: {
       avg_score: avgTotal,
@@ -303,6 +395,7 @@ async function main() {
       markdown_neg_passed_pct: pct(signalStats.markdown_neg_passed_count),
       webmcp_passed_pct: pct(signalStats.webmcp_passed_count),
       mcp_card_passed_pct: pct(signalStats.mcp_card_passed_count),
+      unreadable_domains: unreadableDomains(okRows),
       counts: signalStats,
     },
     categories: categorySummary,
@@ -313,6 +406,12 @@ async function main() {
   const outJsonPath = path.resolve(REPO_ROOT, args.outJson);
   fs.mkdirSync(path.dirname(outJsonPath), { recursive: true });
   fs.writeFileSync(outJsonPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+  if (args.latestJson) {
+    const latestPath = path.resolve(REPO_ROOT, args.latestJson);
+    fs.mkdirSync(path.dirname(latestPath), { recursive: true });
+    fs.writeFileSync(latestPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+  }
+  if (args.historyJson) upsertHistory(path.resolve(REPO_ROOT, args.historyJson), report);
 
   const outCsvPath = path.resolve(REPO_ROOT, args.outCsv);
   fs.mkdirSync(path.dirname(outCsvPath), { recursive: true });
@@ -338,6 +437,11 @@ async function main() {
     ].map(csvEscape).join(","));
   }
   fs.writeFileSync(outCsvPath, csvLines.join("\n") + "\n", "utf8");
+  if (args.publicCsv) {
+    const publicPath = path.resolve(REPO_ROOT, args.publicCsv);
+    fs.mkdirSync(path.dirname(publicPath), { recursive: true });
+    fs.writeFileSync(publicPath, csvLines.join("\n") + "\n", "utf8");
+  }
 
   console.log(`\n=== ${cfg.slug} (${args.issue}) ===`);
   console.log(`Scanned: ${okRows.length}/${sites.length} OK in ${report.methodology.elapsed_sec}s (LLM cost: $0.00)`);
@@ -355,7 +459,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// 直接运行才开跑；被别的脚本 import（比如只用 upsertHistory 补往期文件）时不扫描
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

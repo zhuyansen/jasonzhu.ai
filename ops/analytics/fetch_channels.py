@@ -16,8 +16,13 @@ APIMART = "https://api.apimart.ai"
 FLATROUTER = (os.environ.get("FLATROUTER_BASE_URL") or "https://api.apimart.ai/v1").removesuffix("/v1").rstrip("/")
 IMAGE_MODEL = os.environ.get("APIMART_IMAGE_MODEL") or "gpt-image-2.5-flare"   # 和封面脚本用同一个模型
 AISA_BALANCE = "https://api.aisa.one/v1/credits/balance"
+GLASSER_BALANCE = "https://api.glasser.ai/v1/balance"
 TWITTERAPI_INFO = "https://api.twitterapi.io/oapi/my/info"
 MIN_USD = 1.0   # 主通道一天约 0.1 美元，低于 1 美元时还够用一周多，留出充值的时间
+# DataForSEO 另算：GEO 周面板（含 12-15、01-01 的 GIGALinks 实验复测）和 AI 推荐月榜都直连它，
+# 周面板一次约 $5.5（12-01 那次 657 个回答 $5.47），不到 $1 才报就晚了。低于这个数还够跑大约两次周面板
+DATAFORSEO_MIN_USD = 12.0
+DATAFORSEO_BALANCE = "https://api.dataforseo.com/v3/appendix/user_data"
 
 
 def anthropic_ping(base, key, model):
@@ -37,6 +42,38 @@ def aisa_balance(key):
     r = requests.get(AISA_BALANCE, timeout=30, headers={"Authorization": f"Bearer {key}"})
     micros = r.json().get("available_balance_micros_usd") if r.status_code == 200 else None
     return r.status_code, (micros / 1e6 if isinstance(micros, (int, float)) else None), r.text[:160]
+
+
+def dataforseo_balance(b64):
+    r = requests.get(DATAFORSEO_BALANCE, timeout=30, headers={"Authorization": f"Basic {b64}"})
+    if r.status_code != 200:
+        return r.status_code, None, r.text[:160]
+    try:
+        usd = float(((r.json().get("tasks") or [{}])[0].get("result") or [{}])[0]["money"]["balance"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        usd = None
+    return r.status_code, usd, r.text[:160]
+
+
+def glasser_balance(key):
+    r = requests.get(
+        GLASSER_BALANCE,
+        timeout=30,
+        headers={
+            "Authorization": f"Bearer {key}",
+            "User-Agent": "JasonZhu-HealthWatch/1.0",
+            "Accept": "application/json",
+        },
+    )
+    if r.status_code != 200:
+        return r.status_code, None, r.text[:160]
+    d = r.json()
+    raw = d.get("available_usd") if d.get("available_usd") is not None else d.get("balance_usd")
+    try:
+        usd = float(raw) if raw is not None else None
+    except (TypeError, ValueError):
+        usd = None
+    return r.status_code, usd, r.text[:160]
 
 
 def twitterapi_balance(key):
@@ -67,8 +104,8 @@ def main():
         checks.append({"channel": channel, "used_by": used_by, "model": model, "ok": code in ok_codes, "status": code,
                        "detail": "" if code in ok_codes else body})
 
-    def add_balance(channel, used_by, env, fetch):
-        """查余额：key 没配、请求失败、余额不到 MIN_USD 都算异常"""
+    def add_balance(channel, used_by, env, fetch, min_usd=MIN_USD):
+        """查余额：key 没配、请求失败、余额不到 min_usd 都算异常（min_usd=0 = 只列余额、不因为低告警）"""
         key = secret(env)
         if not key:
             checks.append({"channel": channel, "used_by": used_by, "model": "余额", "ok": False, "status": 0, "detail": f"{env} 没配或为空"})
@@ -77,8 +114,8 @@ def main():
             code, usd, body = fetch(key)
         except Exception as e:  # noqa: BLE001
             code, usd, body = 0, None, f"{type(e).__name__}: {e}"[:160]
-        ok = code == 200 and usd is not None and usd >= MIN_USD
-        detail = "" if ok else (f"余额只剩 ${usd:.2f}，不到 ${MIN_USD:.0f}，该充值了" if code == 200 and usd is not None else body)
+        ok = code == 200 and usd is not None and usd >= min_usd
+        detail = "" if ok else (f"余额只剩 ${usd:.2f}，不到 ${min_usd:.0f}，该充值了" if code == 200 and usd is not None else body)
         checks.append({"channel": channel, "used_by": used_by, "model": f"余额 ${usd:,.2f}" if usd is not None else "余额",
                        "ok": ok, "status": code, "detail": detail})
 
@@ -124,9 +161,18 @@ def main():
             f"余额 ${rem:,.2f}（已用 ${used or 0:,.2f}）" if (code == 200 and rem is not None) else "额度")
         detail = "" if ok else (f"余额只剩 ${rem:.2f}，不到 ${MIN_USD:.0f}，该充值了" if code == 200 and rem is not None else body)
         checks.append({"channel": label, "used_by": used_by, "model": model_txt, "ok": ok, "status": code, "detail": detail})
-    # X 数据两条通道（提示词库收录用）只查余额
-    add_balance("AIsa · X 数据（主）", "提示词库收录", "AISA_API_KEY", aisa_balance)
-    add_balance("twitterapi.io · X 数据（备）", "提示词库收录（AIsa 出错时）", "TWITTERAPI_IO_KEY", twitterapi_balance)
+    # DataForSEO 直连：GEO 周面板（12-01 起）和 AI 推荐月榜（12-05 起）都花它的钱，实体检查器 $1 高级版、OpenSEO 也用它。
+    # 以前这里不查它：AIsa 11-30 前后见底时，周面板改了直连，月榜没改，12-03 月榜 360 次请求全 402，日报一句没报（12-05 修）
+    add_balance("DataForSEO 直连", "GEO 周面板、AI 推荐月榜、实体检查器高级版", "DATAFORSEO_B64", dataforseo_balance, DATAFORSEO_MIN_USD)
+    # 数据网关与 X 数据通道查余额：配了 GLASSER_API_KEY 后以 Glasser（DataForSEO / 选品周报）+ twitterapi.io（X 数据主通道）为准
+    if secret("GLASSER_API_KEY"):
+        add_balance("Glasser · DataForSEO 网关", "出海选品周报（seller-weekly）", "GLASSER_API_KEY", glasser_balance)
+        add_balance("twitterapi.io · X 数据（主）", "提示词库收录", "TWITTERAPI_IO_KEY", twitterapi_balance)
+        # AIsa 只剩 X 数据的备用（twitterapi.io 出错时），只列余额、不告警：余额是 0 时日报不用天天报一条用不上的通道
+        add_balance("AIsa · X 数据（备）", "提示词库收录（twitterapi.io 出错时）", "AISA_API_KEY", aisa_balance, 0)
+    else:
+        add_balance("AIsa · X 数据（主）", "提示词库收录", "AISA_API_KEY", aisa_balance)
+        add_balance("twitterapi.io · X 数据（备）", "提示词库收录（AIsa 出错时）", "TWITTERAPI_IO_KEY", twitterapi_balance)
     if not checks:
         return save("channels", {"ok": False, "skipped": True, "reason": "没配任何模型通道的 key"})
     save("channels", {"ok": True, "checks": checks})

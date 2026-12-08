@@ -5,6 +5,7 @@ updated: "2026-11-26"
 category: "出海"
 tags: ["Wise", "Wise地址证明", "英国公司", "英国账单地址", "地址验证", "KYC"]
 excerpt: "英国公司 Wise 企业账户触发地址验证（KYC）怎么办？本文拆解 Wise 注册地址与实际经营地址的区别、官方接受与常被拒的对账单清单、国内董事无英国本地账单的解法及被拒后 5 步排查流程。"
+coverImage: "/blog/uk-company-wise-address-verification/cover.png"
 ---
 
 **先给结论**：英国公司 Wise Business 触发地址验证时，**Wise 核验的是你的实际经营地址（Trading Address），不是英国代理提供的注册地址（Registered Address）**，且**严禁使用虚拟办公室或邮件转寄地址**。最稳妥的证明是 **3 个月内的银行/信用卡对账单、水电宽带账单或双签租房合同**；若董事在家办公、没有公司名下账单，Wise 官方允许提交**董事本人名下且地址完全一致的对账单或账单**。

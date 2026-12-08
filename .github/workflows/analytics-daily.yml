@@ -68,7 +68,10 @@ jobs:
       APIMART_API_KEY: ${{ secrets.APIMART_API_KEY }}
       APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
       JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
-      # X 数据两条通道只查余额（提示词库收录：AIsa 为主，twitterapi.io 直连备用）
+      # 数据网关与 X 数据通道查余额（选品周报的 DataForSEO 走 Glasser；提示词库 X 数据直连 twitterapi.io）
+      GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}
+      # GEO 周面板和 AI 推荐月榜直连 DataForSEO，查它的余额（低于 $12 告警）
+      DATAFORSEO_B64: ${{ secrets.DATAFORSEO_B64 }}
       AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
       TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
     steps:

@@ -92,10 +92,19 @@ export async function GET(request: Request) {
   const lines = [
     "# JasonZhu.AI",
     "",
-    "> 前搜广推与知识图谱算法工程师 Jason Zhu（祝彦森）的 AI 出海实战站。",
-    "> 专注独立开发者出海（跨境收款/MoR 实测、英美公司注册）、X 平台增长变现与 AI 时代 GEO 优化。",
-    "> 所有数据与教程基于第一手实操，附核实日期、实测成本与开源数据集。",
-    "> Note: This file is a curated high-signal index with direct `.md` links for AI agents. For the complete archive of all posts, see `/llms-full.txt`.",
+    "> Engineering-first GEO, cross-border payments/MoR & global indie SaaS benchmarks by Jason Zhu (祝彦森). Full archive: `/llms-full.txt`.",
+    "",
+    "## Core Services, GEO Indices, Open Research & Free Tools",
+    "",
+    `- [GEO Consulting, AI Search Audits & Enterprise AI Training](${SITE_URL}/en/services): Hands-on GEO/AI visibility audits, cross-border payments architecture & Claude Code / Cursor team workshops (中文版 ${SITE_URL}/zh/services)`,
+    `- [Jason Zhu GEO Hub — Monthly 4-Engine AI Answer Indices](${SITE_URL}/en/geo): Monthly ChatGPT, Gemini, Google AI Mode & Perplexity visibility rankings + open CSVs (中文版 ${SITE_URL}/zh/geo)`,
+    `- [AI SaaS Payments & MoR Answer Index](${SITE_URL}/en/geo/payments-mor): 151 live 4-engine AI answers across 20 founder prompts overlaid with 200k checkout links & $20 fee data (CSV: ${SITE_URL}/data/ai-visibility/payments-mor.csv; 中文版 ${SITE_URL}/zh/geo/payments-mor)`,
+    `- [China Global AI Tools Visibility Index](${SITE_URL}/en/geo/china-ai-global): 20 frozen English buyer prompts tracking 24 Chinese & Western AI products (CSV: ${SITE_URL}/data/ai-visibility/china-ai-global.csv; 中文版 ${SITE_URL}/zh/geo/china-ai-global)`,
+    `- [Top 100 AI SaaS & Dev Tools AI Readiness Index](${SITE_URL}/en/geo/ai-readiness-100): Live 26-check HTTP audit of 100 AI apps, payment platforms, dev infra & GEO tools (CSV: ${SITE_URL}/data/ai-visibility/ai-readiness-100.csv; 中文版 ${SITE_URL}/zh/geo/ai-readiness-100)`,
+    `- [a16z Top 50 Gen AI CEOs Entity Health Index](${SITE_URL}/en/geo/top50-ai-ceos): Evidence-backed GEO Entity Health Audit of all 50 a16z Top 50 Gen AI Web Products (44 unique 2026 CEOs) across Google KG, Wikidata, zero-JS Schema, AI crawlers & DeepSeek recall (CSV: ${SITE_URL}/data/ai-visibility/top50-ai-ceos-entity.csv; 中文版 ${SITE_URL}/zh/geo/top50-ai-ceos)`,
+    `- [Free Founder & Brand GEO Entity Checker](${SITE_URL}/en/geo/entity-checker): 1 free guest run / 3 free signed-in runs (DeepSeek + live Wikidata, JSON-LD & AI bot probes) + $1 Pro live Google SERP & ChatGPT Web vs Parametric Memory audit (中文版 ${SITE_URL}/zh/geo/entity-checker)`,
+    `- [Working Papers & Open Datasets (SSRN + Zenodo)](${SITE_URL}/en/research): Empirical PDFs — [200k Indie SaaS Payments & MoR Shift](${SITE_URL}/en/research/indie-saas-payments-mor-shift-2026) (SSRN #7737182 / Zenodo 10.5281/zenodo.24420870), [105K+ Agent Skills & MCP Security Audit](${SITE_URL}/en/research/ai-agent-skills-mcp-supply-chain-security-2026) (SSRN #7737258 / Zenodo 10.5281/zenodo.24420919), and [Live AI Crawler & Citation Telemetry](${SITE_URL}/en/research/ai-crawlers) (${crawlerStats.coverage.first_day} to ${crawlerStats.coverage.last_day}, JSON: ${SITE_URL}/data/ai-crawlers/ai-crawlers-latest.json; 中文版 ${SITE_URL}/zh/research)`,
+    `- [Free Indie SaaS & GEO Tools Directory](${SITE_URL}/en/tools): Interactive [AI Readiness 28-Check Audit](${SITE_URL}/en/go-global/ai-readiness), [Payments / MoR Fee Picker](${SITE_URL}/en/go-global/payments), and [GEO Decision Kit](${SITE_URL}/en/go-global/geo-decision-kit) (中文版 ${SITE_URL}/zh/tools)`,
     "",
     "## For AI Agents & MCP Clients",
     "",
@@ -104,22 +113,18 @@ export async function GET(request: Request) {
     `- [Agent Instructions](${SITE_URL}/agents.md): allowed read-only actions vs human-required actions`,
     `- [Full Site Markdown Archive](${SITE_URL}/llms-full.txt): complete index of all ${allPosts.length} Chinese & English articles (.md)`,
     `- [Payment Guard JSON Dataset](${SITE_URL}/data/payment-guard.json): ${Object.keys(guard.platforms).length} cross-border payment/MoR platforms, fee rates, entity eligibility, verified ${guard.checked}`,
-    `- [AI Crawler & Citation Telemetry](${SITE_URL}/en/research/ai-crawlers): live AI bot crawl logs (${crawlerStats.coverage.first_day} to ${crawlerStats.coverage.last_day}, UTC) + monthly AI citation panels (JSON: ${SITE_URL}/data/ai-crawlers/ai-crawlers-latest.json)`,
     "",
-    "## 核心工具与研究入口",
+    "## 出海专题、协议栈与中文核心入口",
     "",
     `- [出海收款 / MoR 平台选择器](${SITE_URL}/zh/go-global/payments): 按个人/公司身份和产品类型算清真实净到手与开户路径`,
-    `- [AI 就绪度 & GEO 26 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 26 项 GEO/Agent 协议指标（拆出 22 项核心基础分 vs 4 项实验标准）`,
-    `- [Jason Zhu GEO 总览与月度榜单矩阵](${SITE_URL}/zh/geo): 统一收录 3 张实证月榜（英文版 ${SITE_URL}/en/geo）`,
-    `- [AI SaaS Payments & MoR Answer Index (2026-11)](${SITE_URL}/en/geo/payments-mor): 151 live 4-engine AI answers across 20 real founder prompts overlaid with 200k checkout links & $20 fee data (CSV: ${SITE_URL}/data/ai-visibility/payments-mor.csv); 中文版 ${SITE_URL}/zh/geo/payments-mor`,
-    `- [China-Originated Global AI Tools Visibility Index (2026-11)](${SITE_URL}/en/geo/china-ai-global): 20 frozen English buyer prompts tracking 24 Chinese & Western AI products (CSV: ${SITE_URL}/data/ai-visibility/china-ai-global.csv); 中文版 ${SITE_URL}/zh/geo/china-ai-global`,
-    `- [Top 100 AI SaaS & Dev Tools AI Readiness Index (2026-11)](${SITE_URL}/en/geo/ai-readiness-100): Live 26-check HTTP audit of 100 third-party AI apps, payment platforms, dev infra, MCP directories, and GEO tools (CSV: ${SITE_URL}/data/ai-visibility/ai-readiness-100.csv); 中文版 ${SITE_URL}/zh/geo/ai-readiness-100`,
-    `- [Working Papers & Open Datasets (English)](${SITE_URL}/en/research): Empirical PDF working papers (SSRN #7737182 & #7737258; Zenodo DOIs 10.5281/zenodo.24420870 & 10.5281/zenodo.24420919) & CC-BY-4.0 datasets`,
-    `- [Working Paper 1 — 200k Indie SaaS Payments & $20 MoR Audit](${SITE_URL}/en/research/indie-saas-payments-mor-shift-2026)`,
-    `- [Working Paper 2 — 105K+ AI Agent Skills & MCP Security Audit](${SITE_URL}/en/research/ai-agent-skills-mcp-supply-chain-security-2026)`,
+    `- [AI 就绪度 & GEO 28 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 28 项 GEO/Agent 协议指标（拆出 24 项核心基础分 vs 4 项实验标准，含 AI Assistants 实测抓取与 Cloudflare Managed robots.txt 注入检测）`,
     `- [SEO 水系模型](${SITE_URL}/zh/go-global/seo-water-model): 14 个技术 SEO/GEO 构件按水流顺序拆解`,
     `- [全球 SEO / GEO 六大流派地图](${SITE_URL}/zh/go-global/seo-geo-schools): 海内外实战派按站内站外与长短期拆解`,
     `- [六层 Agent 友好协议栈（L1–L6）](${SITE_URL}/zh/go-global/agent-protocol-stack): 从 L0 IndexNow 到 L5 远程 MCP 与 L6 前沿生态观察位（A2A / x402 / Web Bot Auth）的工程哲学与双站实测`,
+    `- [GEO 选词与品牌证据决策器（免费交互工具 + WebMCP）](${SITE_URL}/zh/go-global/geo-decision-kit): 5 信号 Product vs Brand 词分类器 + 品牌外部证据加权分（提及数×独立性×时效）+ AI-Proof 50 分护城河速检`,
+    `- [Agent 站内语义搜索端点（/.well-known/search）](${SITE_URL}/.well-known/search?q=GEO): $0 自托管无握手 HTTP 检索引擎，支持 GET/POST 返回按 H2 语义切分的带出处 Markdown 段落`,
+    `- [SEO / GEO 官方一手文档总库（26 篇核验）](${SITE_URL}/zh/go-global/official-docs): 汇总 Google Search Central（基础/2026 生成式 AI/防骗/技术排雷）、web.dev、Bing、OpenAI、Anthropic 与 Perplexity 官方文档`,
+    `- [从 Product-Led SEO 到 Product-Led GEO（2026 读书复盘 .md）](${SITE_URL}/zh/blog/product-led-seo-to-product-led-geo-2026.md): 精读 Eli Schwartz 原书 1,058 条划线后的 Agent 时代重构（5 条过时假设 vs 5 条升级原则 + 双站落地对照）`,
     `- [GoSail Club 启航会](${SITE_URL}/zh/club): 出海、X 增长与 GEO 实战社群`,
     ...GUIDES.slice(0, 6).map((g) => `- [${g.short}](${SITE_URL}/zh/go-global/${g.slug}): ${g.description}`),
     "",
@@ -148,18 +153,33 @@ export async function GET(request: Request) {
     "",
     `- ${AUTHOR_NAME}（${AUTHOR_ALT_NAME}）：前搜广推与知识图谱算法工程师，现全职 AI 出海与 GEO 研究者`,
     ...PERSON_PROFILES.map((p) => `- ${p.label}: ${p.url}`),
+    "- Google Search Profile: https://profile.google.com/@gosailglobal",
     ...WORKS.map(workLine),
     ...RELATED_SITES.map((s) => `- ${s.label}: ${s.url}（${s.sameAs.join("；")}）`),
     "",
   ];
 
-  const body = lines.join("\n");
+  const frontmatter = wantsMarkdown
+    ? [
+        "---",
+        "agent:",
+        '  instructions: "Use this search API to find relevant content across jasonzhu.ai with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."',
+        '  endpoint: "https://jasonzhu.ai/.well-known/search?q={query}"',
+        '  method: "GET"',
+        '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+        "---",
+        "",
+      ].join("\n")
+    : "";
+
+  const body = frontmatter + lines.join("\n");
   const headers: Record<string, string> = {
     "Content-Type": wantsMarkdown
       ? "text/markdown; charset=utf-8"
       : "text/plain; charset=utf-8",
     "Cache-Control": "public, max-age=3600, s-maxage=3600",
     "Vary": "Accept",
+    "X-Robots-Tag": "noindex",
   };
   if (wantsMarkdown) {
     headers["X-Markdown-Tokens"] = String(Math.max(1, Math.ceil(body.length / 4)));

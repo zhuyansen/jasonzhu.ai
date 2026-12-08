@@ -1,6 +1,7 @@
 ---
 title: "Indie Developer's Guide to Going Global: US Company + EIN + Stripe + Bank for $193"
 excerpt: A complete hands-on guide for indie developers going global — from registering a Wyoming LLC to applying for an EIN, opening a Mercury bank account, activating Stripe, and setting up Wise.
+coverImage: "/blog/indie-hacker-us-company-complete-guide/cover-en.png"
 ---
 
 ## Project Overview

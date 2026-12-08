@@ -62,8 +62,9 @@ async function loadPaymentGuardData(signal?: AbortSignal): Promise<GuardData> {
   return data;
 }
 
-// 浏览器端 WebMCP 工具（遵循 Chrome 149+ document.modelContext 规范，无远程 MCP 服务端）。
-// 改名字或功能时同步更新 public/.well-known/mcp/server-card.json。
+// 浏览器端 WebMCP 工具（遵循 Chrome 149+ document.modelContext 规范，只在页面里运行）。
+// 这些不是远程 MCP 服务（/api/mcp）的工具，不要写进 /.well-known/mcp/server-card.json：卡片由 src/lib/mcp-tools.ts 生成，
+// 只列 tools/list 真正返回的工具（2026-12-05 起；以前把 classify_geo_keyword 写进卡片，和服务端对不上）。
 const BASE_TOOLS: ModelContextTool[] = [
   {
     name: "search_jasonzhu_articles",
@@ -231,6 +232,48 @@ const BASE_TOOLS: ModelContextTool[] = [
 ];
 
 // 命令式 AI 就绪度体检工具：仅在非 /go-global/ai-readiness 路由注册，避免与急诊室页内声明式 <form toolname="scan_ai_readiness"> 同名冲突。
+const GEO_CLASSIFIER_TOOL: ModelContextTool = {
+  name: "classify_geo_keyword",
+  title: "Classify GEO Keyword (Product vs Brand Query)",
+  description:
+    "Score a search query across Eli Schwartz's 5 signals (0-5) to decide whether Product/SEO pages can win directly (0-1), Mixed (2-3), or off-site Brand/PR proof is required (4-5).",
+  inputSchema: {
+    type: "object",
+    properties: {
+      query: { type: "string", description: "Target search query or AI prompt." },
+      hasCompetitorName: { type: "boolean", description: "Contains a specific competitor brand name." },
+      hasEvalModifier: { type: "boolean", description: "Contains best/top/alternative/vs/review." },
+      serpThirdPartyDominated: { type: "boolean", description: "SERP or AI citations dominated by 3rd-party sites." },
+      isCategoryLevel: { type: "boolean", description: "Category-level query with no brand implied." },
+      needsHonestTradeoffs: { type: "boolean", description: "Ideal ranking page must admit competitor strengths/tradeoffs." },
+    },
+    required: ["query"],
+  },
+  annotations: { readOnlyHint: true, consequentialHint: false },
+  execute: (input) => {
+    const q = String(input.query ?? "").trim();
+    const score = [
+      Boolean(input.hasCompetitorName),
+      Boolean(input.hasEvalModifier),
+      Boolean(input.serpThirdPartyDominated),
+      Boolean(input.isCategoryLevel),
+      Boolean(input.needsHonestTradeoffs),
+    ].filter(Boolean).length;
+    const classification =
+      score <= 1 ? "Product Query" : score <= 3 ? "Mixed Query" : "Brand / Reputation Query";
+    const owner =
+      score <= 1 ? "SEO / Product Tool Page" : score <= 3 ? "SEO + Brand/PR Joint" : "Brand / PR / Off-Site Proof";
+    return {
+      query: q,
+      score,
+      maxScore: 5,
+      classification,
+      owner,
+      toolUrl: "https://jasonzhu.ai/en/go-global/geo-decision-kit",
+    };
+  },
+};
+
 const IMPERATIVE_SCAN_TOOL: ModelContextTool = {
   name: "scan_ai_readiness",
   title: "Run 26-Check AI Readiness & GEO Audit",
@@ -316,7 +359,7 @@ export default function WebMcpRegister() {
     if (!ctx) return;
 
     const controller = new AbortController();
-    const toolsToRegister = isClinicPage ? BASE_TOOLS : [...BASE_TOOLS, IMPERATIVE_SCAN_TOOL];
+    const toolsToRegister = isClinicPage ? [...BASE_TOOLS, GEO_CLASSIFIER_TOOL] : [...BASE_TOOLS, GEO_CLASSIFIER_TOOL, IMPERATIVE_SCAN_TOOL];
 
     for (const tool of toolsToRegister) {
       try {

@@ -1,15 +1,12 @@
 """out/*.json → Markdown 日报（stdout）。第一屏回答：昨天怎么样、哪里坏了、该做什么。"""
 from datetime import datetime, timedelta
 
-from common import CST, load, today_cst
-
-AI_REFERRERS = ("chatgpt.com", "chat.openai.com", "perplexity.ai", "gemini.google.com", "claude.ai", "doubao.com", "kimi.com",
-                "kimi.moonshot.cn", "deepseek.com", "chat.deepseek.com", "copilot.microsoft.com", "yuanbao.tencent.com",
-                "metaso.cn", "grok.com", "you.com", "phind.com", "poe.com")
+from common import AI_REFERRERS, CST, is_ai_referrer, load, today_cst
 CONVERSIONS = {"newsletter_subscribe": "邮件订阅", "club_apply_submit": "GoSail Club 申请", "checkout_order_created": "创建支付订单",
                "prompt_copy": "复制提示词", "prompt_try_claude": "在 Claude 里试试",
                "github_click": "去 GitHub", "referral_click": "点推荐或合作链接", "payment_picker_result": "收款选择器出结果",
-               "ai_readiness_scan": "AI 网站急诊室查站", "wechat_copy": "复制微信号", "contact_click": "点邮箱或 X 私信"}  # 和 src/lib/track.ts 的 TrackEvent 对应
+               "ai_readiness_scan": "AI 网站急诊室查站", "ai_readiness_unlock": "急诊室留邮箱解锁完整报告", "entity_email_unlock": "实体检查器留邮箱",
+               "wechat_copy": "复制微信号", "contact_click": "点邮箱或 X 私信"}  # 和 src/lib/track.ts 的 TrackEvent 对应
 # 「从哪知道这里」的值 → 日报里的叫法，和 src/lib/heard-from.ts 的 HEARD_FROM_OPTIONS 对应；"" 是没填
 HEARD_FROM_LABELS = {"chatgpt": "ChatGPT", "perplexity": "Perplexity", "gemini": "Gemini/AI 模式", "claude": "Claude",
                      "doubao": "豆包", "kimi": "Kimi", "deepseek": "DeepSeek", "other_ai": "其他 AI",
@@ -144,6 +141,15 @@ if site.get("ok"):
         elif wf.get("conclusion") == "success":
             at = datetime.fromisoformat(wf["at"].replace("Z", "+00:00")).astimezone(CST).strftime("%m-%d %H:%M")
             health.append(f"✅ {wf['label']}（{at}）")
+    # GEO 月榜：月底那两次定时被 GitHub 整次丢掉时没有运行记录，上面那条查不出来；月初 3 天看上个月那期发了没有
+    mi = site.get("monthly_indices") or {}
+    if mi.get("published"):
+        now = datetime.now(CST)
+        last_month = (now.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+        missing = [b for b, p in mi["published"].items() if (p or "") < last_month]
+        if now.day <= 3 and last_month >= mi.get("start", "9999") and missing:
+            alerts.append(f"上个月（{last_month}）的 GEO 月榜没发布：{', '.join(missing)}。月底那两次定时可能被 GitHub 丢了，"
+                          f"手动补跑：gh workflow run ai-visibility-monthly.yml -f period={last_month} -f boards={','.join(missing)}")
     # 定时触发：Vercel Cron 按点触发三个任务（2026-11-09 起）；没按点就是落回了 GitHub 自己晚几小时的定时
     ct = site.get("cron_triggers")
     if ct:
@@ -254,17 +260,34 @@ elif not usage.get("skipped"):
 
 # AI 引荐以 GA4 为准：ChatGPT 打开外链不带 Referer，Vercel 收不到；GA4 靠链接里的 utm_source=chatgpt.com 认得出来
 def is_ai(src):
-    return any(src.endswith(a) or src.endswith(a.split(".")[0]) for a in AI_REFERRERS)
+    return is_ai_referrer(src)
 
 
 ai_ga = None
-if ga.get("ok") and ga.get("srcLanding7"):
+if ga.get("ok"):
     by_src, by_page = {}, {}
-    for r in ga["srcLanding7"]["rows"]:
-        if is_ai(r["sessionSource"]):
-            by_src[r["sessionSource"]] = by_src.get(r["sessionSource"], 0) + r["sessions"]
-            by_page[r["landingPage"]] = by_page.get(r["landingPage"], 0) + r["sessions"]
-    ai_ga = {"total": sum(by_src.values()), "src": sorted(by_src.items(), key=lambda x: -x[1]), "pages": sorted(by_page.items(), key=lambda x: -x[1])}
+    if ga.get("aiSources7"):
+        for r in ga["aiSources7"]["rows"]:
+            if is_ai(r["sessionSource"]):
+                by_src[r["sessionSource"]] = by_src.get(r["sessionSource"], 0) + r["sessions"]
+        for r in (ga.get("aiLanding7") or ga.get("srcLanding7") or {}).get("rows", []):
+            if is_ai(r["sessionSource"]):
+                by_page[r["landingPage"]] = by_page.get(r["landingPage"], 0) + r["sessions"]
+        ai_ga = {"total": sum(by_src.values()), "src": sorted(by_src.items(), key=lambda x: -x[1]), "pages": sorted(by_page.items(), key=lambda x: -x[1])}
+    elif ga.get("srcLanding7"):
+        for r in ga["srcLanding7"]["rows"]:
+            if is_ai(r["sessionSource"]):
+                by_src[r["sessionSource"]] = by_src.get(r["sessionSource"], 0) + r["sessions"]
+                by_page[r["landingPage"]] = by_page.get(r["landingPage"], 0) + r["sessions"]
+        # 兜底：旧版 ga.json 的 srcLanding7 按全站前 250 截断时，按 sources7 还原各 AI 来源真实总量
+        src_totals = {}
+        for r in (ga.get("sources7") or {}).get("rows", []):
+            if is_ai(r["sessionSource"]):
+                src_totals[r["sessionSource"]] = src_totals.get(r["sessionSource"], 0) + r["sessions"]
+        for s, cnt in src_totals.items():
+            if cnt > by_src.get(s, 0):
+                by_src[s] = cnt
+        ai_ga = {"total": sum(by_src.values()), "src": sorted(by_src.items(), key=lambda x: -x[1]), "pages": sorted(by_page.items(), key=lambda x: -x[1])}
 
 # ───────────── 头部 KPI ─────────────
 kpi = []
@@ -328,6 +351,44 @@ if sub:
         w("> 用的是 anon key 读的（本地调试）；CI 用 service key。")
 else:
     w("> ⚠️ 没取到订阅数据")
+w()
+
+# ───────────── 急诊室线索 ─────────────
+# 2026-12-05 起急诊室有邮箱门禁。这一节进公开仓库的 Actions 摘要，所以只写数量和本来就公开的域名，不写邮箱
+CLINIC_TIER = {"hot": "热", "warm": "温", "cool": "凉", "unknown": "未分级"}
+CLINIC_LOW_SCORE = 75      # 低于这个分数的站值得主动联系
+
+
+def clinic_leads_part(d):
+    if not d["total"]:
+        return "0"
+    if not d["tiers"]:
+        return f"{d['total']}（没分级：先跑 supabase/add-clinic-lead-columns.sql）"
+    return f"{d['total']}（" + " · ".join(f"{CLINIC_TIER.get(k, k)} {v}" for k, v in d["tiers"]) + "）"
+
+
+cl = site.get("clinic") if site.get("ok") else None
+w("## 🩺 急诊室线索")
+if not site.get("ok"):
+    w("> ⚠️ 没取到站内数据（fetch_site 整体失败，见上面的报错），这一节空着")
+elif cl:
+    leads = cl["leads_7d"]
+    rate = f"，留邮箱率 {leads['scanned_domains'] / cl['domains_7d'] * 100:.0f}%（{leads['scanned_domains']}/{cl['domains_7d']} 个访客扫过的站）" if cl["domains_7d"] else ""
+    w(f"昨天（{cl['date'][5:]}）：体检 {cl['scans_y']} 次 / {len(cl['domains_y'])} 个域名")
+    w(f"近 7 天：体检 {cl['scans_7d']} 次 / {cl['domains_7d']} 个域名 · 留邮箱 {clinic_leads_part(leads)}{rate}")
+    w("留邮箱的人是谁，看当时收到的「🩺 急诊室线索」邮件或 Supabase `ai_readiness_monitors`。这封日报的内容是公开的：不写邮箱，留邮箱也只给 7 天合计，不按天拆。")
+    low = [x for x in cl["domains_y"] if x["score"] < CLINIC_LOW_SCORE]
+    if low:
+        w()
+        w(f"昨天体检、低于 {CLINIC_LOW_SCORE} 分的站（站内公开目录里本来就有；💰 = 页面上读得到价格，多半在卖东西）：")
+        for x in low[:15]:
+            w(f"- {'💰 ' if x['priced'] else ''}`{x['domain']}` {x['score']} 分 {x['grade']} 级 · 待修 {x['failed']} 项" + (f" · 扫了 {x['scans']} 次" if x["scans"] > 1 else ""))
+        if len(low) > 15:
+            w(f"- …还有 {len(low) - 15} 个")
+elif (site.get("errors") or {}).get("clinic"):
+    w(f"> ⚠️ 没取到急诊室数据：{site['errors']['clinic']}")
+else:
+    w("> ⏸ 未接入（没配 Supabase）")
 w()
 
 # ───────────── 文章阅读（站内计数器） ─────────────
@@ -443,6 +504,30 @@ if section_status("clarity", clarity, "Clarity "):
         if name in ("Traffic", "DeadClickCount", "RageClickCount", "QuickbackClick", "ScriptErrorCount", "ExcessiveScroll"):
             vals = {k: v for k, v in info.items() if k in ("totalSessionCount", "sessionsCount", "sessionsWithMetricPercentage", "subTotal", "distinctUserCount")}
             w(f"- {name}: " + " · ".join(f"{k}={v}" for k, v in vals.items()))
+    # 按页面拆出摩擦 Top 5（fetch_clarity.py 已拉 by_url，之前没展现在日报里）
+    by_url = {m.get("metricName"): (m.get("information") or []) for m in clarity.get("by_url", [])}
+    for metric, label in (
+        ("DeadClickCount", "DeadClick 高发页"),
+        ("QuickbackClick", "Quickback 高发页"),
+        ("RageClickCount", "RageClick 高发页"),
+        ("ScriptErrorCount", "ScriptError 页面"),
+    ):
+        rows = []
+        for row in by_url.get(metric, []):
+            raw_url = row.get("Url") or row.get("URL") or row.get("url") or ""
+            sub = int(float(row.get("subTotal") or 0))
+            if not raw_url or sub <= 0:
+                continue
+            path = raw_url.replace("https://jasonzhu.ai", "").replace("http://jasonzhu.ai", "") or "/"
+            pct = row.get("sessionsWithMetricPercentage")
+            rows.append((sub, path, pct))
+        rows.sort(key=lambda x: -x[0])
+        if rows:
+            top = " · ".join(
+                f"`{p[:60]}` {sub}次" + (f"({pct}%)" if pct not in (None, "") else "")
+                for sub, p, pct in rows[:5]
+            )
+            w(f"- **{label}**：{top}")
     w()
 
 w("---")

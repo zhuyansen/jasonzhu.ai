@@ -242,6 +242,24 @@ export default async function LangLayout({ children, params }: Props) {
           title="LLMs.txt"
           href="/llms.txt"
         />
+        <link
+          rel="api-catalog"
+          type="application/linkset+json"
+          href="/.well-known/api-catalog"
+        />
+        <meta
+          name="agent:instructions"
+          content="Use this search API to find relevant content across jasonzhu.ai with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+        />
+        <meta
+          name="agent:endpoint"
+          content="https://jasonzhu.ai/.well-known/search?q={query}"
+        />
+        <meta name="agent:method" content="GET" />
+        <meta
+          name="agent:documentation"
+          content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

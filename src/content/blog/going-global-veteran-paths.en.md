@@ -1,6 +1,7 @@
 ---
 title: Paths Taken by Those Who've Gone Global — Which One Is Right for You?
 excerpt: A breakdown of the different strategies used by veterans of the global expansion game, to help you find the approach that fits you best.
+coverImage: "/blog/going-global-veteran-paths/cover-en.png"
 ---
 
 Paths Taken by Those Who've Gone Global — Which One Is Right for You?

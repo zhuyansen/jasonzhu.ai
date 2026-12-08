@@ -70,22 +70,28 @@ export default function AccountMenu({ lang, compact = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const supabase = createClient();
-    const applySession = (session: { user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> } } | null) => {
-      setLoggedIn(Boolean(session));
-      if (session) {
-        identifyUser(session.user.id);
-        const meta = session.user.user_metadata || {};
-        setIdentity({
-          avatarUrl: (meta.avatar_url as string) || (meta.picture as string) || null,
-          name: (meta.full_name as string) || (meta.name as string) || (meta.user_name as string) || "",
-          email: session.user.email || "",
-        });
-      }
-    };
-    supabase.auth.getSession().then(({ data: { session } }) => applySession(session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => applySession(session));
-    return () => sub.subscription.unsubscribe();
+    let unsubscribe: (() => void) | undefined;
+    try {
+      const supabase = createClient();
+      const applySession = (session: { user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> } } | null) => {
+        setLoggedIn(Boolean(session));
+        if (session) {
+          identifyUser(session.user.id);
+          const meta = session.user.user_metadata || {};
+          setIdentity({
+            avatarUrl: (meta.avatar_url as string) || (meta.picture as string) || null,
+            name: (meta.full_name as string) || (meta.name as string) || (meta.user_name as string) || "",
+            email: session.user.email || "",
+          });
+        }
+      };
+      supabase.auth.getSession().then(({ data: { session } }) => applySession(session)).catch(() => {});
+      const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => applySession(session));
+      unsubscribe = () => sub.subscription.unsubscribe();
+    } catch {
+      // 受限 webview 禁用 cookie/storage 时不阻断页面渲染
+    }
+    return () => unsubscribe?.();
   }, []);
 
   useEffect(() => {

@@ -4,6 +4,7 @@ date: "2026-04-08"
 category: "营销增长"
 tags: ["AI产品", "营销", "MVP", "waitlist"]
 excerpt: "AI产品营销最轻量的方式：Localhost就演示看市场反馈，填waitlist。"
+coverImage: "/blog/ai-product-marketing-localhost-demo/cover.png"
 ---
 
 AI产品营销范本

@@ -18,7 +18,8 @@
     "core_checks": 22,
     "experimental_checks": 4,
     "elapsed_sec": 49.5,
-    "llm_cost_usd": 0
+    "llm_cost_usd": 0,
+    "vantage": "local"
   },
   "summary": {
     "avg_score": 68.5,
@@ -34,6 +35,17 @@
     "markdown_neg_passed_pct": 34,
     "webmcp_passed_pct": 4,
     "mcp_card_passed_pct": 19,
+    "unreadable_domains": [
+      "alternativeto.net",
+      "g2.com",
+      "gamma.app",
+      "lovable.dev",
+      "mcpservers.org",
+      "midjourney.com",
+      "producthunt.com",
+      "screamingfrog.co.uk",
+      "theresanaiforthat.com"
+    ],
     "counts": {
       "ai_crawlers_blocked_count": 12,
       "ai_crawlers_partial_count": 0,

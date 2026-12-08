@@ -20,7 +20,7 @@ export const kvEnabled = () => Boolean(KV_URL && KV_TOKEN);
 export async function backupLead(
   email: string,
   source: string,
-  heard?: { heardFrom: string | null; heardFromNote: string | null }
+  heard?: { heardFrom: string | null; heardFromNote: string | null; aiPrompt?: string | null }
 ): Promise<boolean> {
   if (!KV_URL || !KV_TOKEN) return false;
   try {
@@ -30,6 +30,7 @@ export async function backupLead(
       ts: new Date().toISOString(),
       ...(heard?.heardFrom ? { heard_from: heard.heardFrom } : {}),
       ...(heard?.heardFromNote ? { heard_from_note: heard.heardFromNote } : {}),
+      ...(heard?.aiPrompt ? { ai_prompt: heard.aiPrompt } : {}),
     });
     // Upstash REST：/rpush/<key>/<value>
     const res = await fetch(
@@ -51,6 +52,29 @@ export async function backupLead(
 // Supabase 写不进去时（比如 6 月那次超额被锁成只读），退订先记在 KV hash `pending_unsubscribes`（订阅者 id → 退订时间），
 // 页面照常显示「已退订」；Supabase 恢复后跑 scripts/reconcile-leads.mjs 写回主表，日报里有积压告警。
 const PENDING_UNSUBSCRIBES = "pending_unsubscribes";
+
+/**
+ * 计一次数（窗口从第一次计数算起），返回窗口内的累计次数；没配 KV、出错、3 秒超时返回 null。
+ * 和 lead-magnet-email.ts 的 overLimit 是同一种计数，区别是 KV 不通时告诉调用方「不知道」，
+ * 给外人发信这类事就可以选择「数不了就不发」（overLimit 数不了时放行）。
+ */
+export async function kvHit(key: string, windowSec: number): Promise<number | null> {
+  if (!KV_URL || !KV_TOKEN) return null;
+  try {
+    const res = await fetch(`${KV_URL}/pipeline`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${KV_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify([["SET", key, "0", "EX", String(windowSec), "NX"], ["INCR", key]]),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) return null;
+    const out = (await res.json()) as { result?: unknown; error?: string }[];
+    const n = Number(out?.[1]?.result);
+    return out?.[1]?.error || !Number.isFinite(n) ? null : n;
+  } catch {
+    return null;
+  }
+}
 
 /** 执行一条 Upstash Redis 命令（如 ["SET", key, value]）。成功返回 true；没配 KV、出错、5 秒超时返回 false，不抛错。 */
 export async function kvCommand(command: string[]): Promise<boolean> {

@@ -66,7 +66,7 @@ excerpt: "2026 年 2 月 1 日起英国 Companies House 官网注册费由 £50 
 独立开发者从注册到年审的完整实操路径，每篇都是第一手记录：
 
 - [注册 Wise 企业银行账户：无月费、多币种收款](/zh/blog/uk-company-wise-business-account)
-- [Wise 地址验证：证明文件要含公司名](/zh/blog/uk-company-wise-address-verification)
+- [英国公司 Wise 地址证明：居家办公账单清单与被拒排查](/zh/blog/uk-company-wise-address-verification)
 - [数据保护费：SaaS 出海合规必缴 £52/年](/zh/blog/uk-company-data-protection-fee)
 - [£148 搞定年审：DIY vs 淘宝同口径对比](/zh/blog/uk-company-annual-review-diy-guide)
 - [年审 + 零申报：自己办省一半费用](/zh/blog/uk-company-annual-review-tax-filing)

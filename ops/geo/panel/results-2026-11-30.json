@@ -1,0 +1,101 @@
+{
+ "date": "2026-11-30",
+ "site": "jasonzhu.ai",
+ "sets": [
+  "frozen",
+  "real",
+  "gsc",
+  "grid"
+ ],
+ "engines": {
+  "chatgpt": 3,
+  "gemini_app": 3,
+  "ai_mode": 3,
+  "perplexity": 3
+ },
+ "questions": 104,
+ "cost_usd": 0.0,
+ "errors": 1248,
+ "left_out": 0,
+ "rows": [],
+ "lineage": {
+  "questions": {
+   "frozen": "5b75318ccd0b",
+   "real": "77a69c499c19",
+   "gsc": "37f292294a45",
+   "grid": "78ecfe9ddf2d"
+  },
+  "signature_facts": "64ea335518ba",
+  "runner": "397f3a7a11c7",
+  "backlink_guard": "0.12.2",
+  "engines": {
+   "chatgpt": {
+    "samples": 3,
+    "model": "ai_optimization/chat_gpt/llm_scraper/live/advanced",
+    "kind": "scraper"
+   },
+   "gemini_app": {
+    "samples": 3,
+    "model": "ai_optimization/gemini/llm_scraper/live/advanced",
+    "kind": "scraper"
+   },
+   "ai_mode": {
+    "samples": 3,
+    "model": "serp/google/ai_mode/live/advanced",
+    "kind": "serp"
+   },
+   "perplexity": {
+    "samples": 3,
+    "model": "sonar",
+    "kind": "llm"
+   }
+  },
+  "max_usd": 11.5,
+  "limit": 0,
+  "stale_facts": "9044470d370f"
+ },
+ "incomplete": true,
+ "ai_referrals": {
+  "total": 39,
+  "sources": [
+   [
+    "chatgpt.com",
+    39
+   ]
+  ],
+  "pages": [
+   [
+    "/zh/prompts/gemini-4",
+    9
+   ],
+   [
+    "(not set)",
+    6
+   ],
+   [
+    "/en/prompts/claude-opus-5-5",
+    5
+   ],
+   [
+    "/en/prompts/claude-opus-5-5/2102760783344189761",
+    5
+   ],
+   [
+    "/en/prompts/claude-opus-5-5/2126041304421323256",
+    5
+   ],
+   [
+    "/",
+    3
+   ],
+   [
+    "/en/blog/video-to-live-photo",
+    3
+   ],
+   [
+    "/en/prompts/claude-opus-5-5/motion-graphics",
+    3
+   ]
+  ]
+ }
+}

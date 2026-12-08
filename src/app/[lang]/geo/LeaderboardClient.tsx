@@ -19,7 +19,8 @@ export interface BrandRow {
   ci95_high: number;
   round_min_pct: number;
   round_max_pct: number;
-  cited_rate_pct: number;
+  /** 官网被引用率。null = 那一期没有统计（payments-mor 2026-11） */
+  cited_rate_pct: number | null;
   first_mention_rate_pct: number;
   by_engine: Record<string, number>;
 }
@@ -45,6 +46,8 @@ export interface LeaderboardData {
   questions_preview: Array<{ id: string; category: string; question: string }>;
   rankings: BrandRow[];
   csv_path: string;
+  /** 这张榜自己最后一次发布的日期（2026-12 起由 leaderboard_build.py 写）；老数据没有，用文件顶上的 generated_at */
+  updated_at?: string | null;
 }
 
 const ORIGIN_META: Record<string, { zh: string; en: string; cls: string }> = {
@@ -68,9 +71,12 @@ const ORIGIN_META: Record<string, { zh: string; en: string; cls: string }> = {
 export default function LeaderboardClient({
   board,
   lang,
+  clinicChecks,
 }: {
   board: LeaderboardData;
   lang: Lang;
+  /** 急诊室现在跑几项检查（页面从 @/lib/check-counts 传进来；这里是客户端组件，不能直接引扫描器） */
+  clinicChecks: number;
 }) {
   const isEn = lang === "en";
   const [activeCategory, setActiveCategory] = useState<string>("__all__");
@@ -323,7 +329,7 @@ export default function LeaderboardClient({
                       {isPublished ? `${row.first_mention_rate_pct.toFixed(1)}%` : "—"}
                     </td>
                     <td className="py-3 px-4 text-right font-mono text-gray-700">
-                      {isPublished ? `${row.cited_rate_pct.toFixed(1)}%` : "—"}
+                      {isPublished && row.cited_rate_pct != null ? `${row.cited_rate_pct.toFixed(1)}%` : "—"}
                     </td>
                   </tr>
                 );
@@ -390,10 +396,10 @@ export default function LeaderboardClient({
           {board.id === "payments-mor"
             ? isEn
               ? "AI mention share only tells you who gets talked about. Use our interactive fee calculator and 200k-checkout Zenodo benchmark to check exact net payouts and non-US founder approval rules—or audit your own product's AI readiness."
-              : "AI 推荐率只反映谁被谈论得多；具体到真金白银的费率与主体门槛，可直接用交互式收款选型器核对 $20 订阅净到手，或用 26 项体检工具自测自己产品站的 AI 可见度。"
+              : `AI 推荐率只反映谁被谈论得多；具体到真金白银的费率与主体门槛，可直接用交互式收款选型器核对 $20 订阅净到手，或用 ${clinicChecks} 项体检工具自测自己产品站的 AI 可见度。`
             : isEn
-              ? "First run a deterministic 26-point technical audit on your site, or email your domain to request a 20-prompt AI Visibility Gap Diagnostic showing which third-party lists and on-page facts ChatGPT and Perplexity use to pick competitors over you."
-              : "先用免费的 26 项 AI 就绪度体检工具排查站点抓取与结构硬伤；如果你希望针对自己所在赛道跑一套「20 题多引擎 AI 推荐差距诊断」（拆解 AI 为什么优先推竞品、缺在站内事实还是站外清单），可以直接发域名预约沟通。"}
+              ? `First run a deterministic ${clinicChecks}-point technical audit on your site, or email your domain to request a 20-prompt AI Visibility Gap Diagnostic showing which third-party lists and on-page facts ChatGPT and Perplexity use to pick competitors over you.`
+              : `先用免费的 ${clinicChecks} 项 AI 就绪度体检工具排查站点抓取与结构硬伤；如果你希望针对自己所在赛道跑一套「20 题多引擎 AI 推荐差距诊断」（拆解 AI 为什么优先推竞品、缺在站内事实还是站外清单），可以直接发域名预约沟通。`}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           {board.id === "payments-mor" ? (
@@ -408,7 +414,7 @@ export default function LeaderboardClient({
               href={`/${lang}/go-global/ai-readiness`}
               className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
             >
-              {isEn ? "Run Free 26-Check AI Readiness Audit →" : "免费跑 26 项 AI 就绪度体检 →"}
+              {isEn ? `Run Free ${clinicChecks}-Check AI Readiness Audit →` : `免费跑 ${clinicChecks} 项 AI 就绪度体检 →`}
             </Link>
           )}
           <Link

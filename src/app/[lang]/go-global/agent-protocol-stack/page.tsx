@@ -10,6 +10,8 @@ import { BOX, OUT, PANEL } from "../ui";
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = "/agent-protocol-stack";
 const PUBLISHED = "2026-11-29";
+// 2026-12-05 更新 A2A Agent Card 一段（两站都已发布 /.well-known/agent-card.json）
+const UPDATED = "2026-12-05";
 
 export async function generateMetadata({
   params,
@@ -84,7 +86,7 @@ const LAYER_MATRIX: LayerRow[] = [
     question: { zh: "模型凭什么认得出你是谁，并在生成答案后把链接挂给你？", en: "Why will models identify your brand and attach your link to claims?" },
     specs: { zh: "JSON-LD sameAs + ORCID / Zenodo DOI / Wikidata + 允许摘要（无 nosnippet）+ 首段前 50 词 BLUF + 站外多源共现", en: "JSON-LD sameAs + ORCID / Zenodo DOI / Wikidata + snippet eligibility + lead-50-word BLUF + off-site co-citation" },
     jza: { zh: "站内实体与 Top 5 核心长文首段打磨完毕；站外推进 GitHub / Dev.to / IndieHackers / X 共现", en: "Entities, SSRN/Zenodo DOIs & Top-5 leads polished; expanding off-site co-citation" },
-    ash: { zh: "/ai-info/ 权威事实页 + Wikidata Q141986406 + 130K 公开数据集 + 4 个 Awesome PR", en: "/ai-info/ + Wikidata Q141986406 + 130K CC-BY-4.0 dataset + 4 Awesome PRs" },
+    ash: { zh: "/ai-info/ 权威事实页 + 130K 公开数据集 + 4 个 Awesome PR", en: "/ai-info/ + 130K CC-BY-4.0 dataset + 4 Awesome PRs" },
     priority: { zh: "P0 · 最高 ROI", en: "P0 · Highest ROI" },
   },
   {
@@ -109,10 +111,10 @@ const LAYER_MATRIX: LayerRow[] = [
     layer: "L6",
     name: { zh: "前沿生态观察层", en: "Frontier Watchlist" },
     question: { zh: "未来多 Agent 异步协作、按次微支付与加密爬虫身份怎么提前占位？", en: "How to track multi-agent tasks, micropayments, and signed bots without overbuilding?" },
-    specs: { zh: "A2A Agent Card（/.well-known/agent-card.json）· x402 微支付（HTTP 402）· Web Bot Auth（RFC 9421）", en: "A2A Agent Card · x402 Micropayments (HTTP 402) · Web Bot Auth (RFC 9421)" },
-    jza: { zh: "已接入 AI 就绪度急诊室 0 分实时探针观察位，不发假卡片", en: "Probed live at 0 pts in AI Readiness Clinic watchlist; no fake manifests" },
-    ash: { zh: "暂留观察位；未来深度审计 API 出现真实付费 Agent 需求时优先接 x402", en: "Watchlist only; x402 earmarked for future paid deep-audit agent APIs" },
-    priority: { zh: "P2 · 观察占位", en: "P2 · Watchlist Only" },
+    specs: { zh: "A2A Agent Card（/.well-known/agent-card.json）· x402 微支付（HTTP 402）· Web Bot Auth（RFC 9421）· /.well-known/search（HTTP GET / RFC 10008 QUERY，2026-11 新兴约定）", en: "A2A Agent Card · x402 Micropayments (HTTP 402) · Web Bot Auth (RFC 9421) · /.well-known/search (GET / RFC 10008 QUERY, Nov 2026 convention)" },
+    jza: { zh: "已上线 $0 自托管 /.well-known/search 语义检索端点与 A2A Agent Card（4 个 skills 对应 /api/mcp 的 4 个 MCP 工具）；x402 / Web Bot Auth 只放探针，急诊室内置全部 4 项 L6 0 分实时探针（2026-12-05 核实）", en: "Live $0 self-hosted /.well-known/search endpoint + A2A Agent Card (4 skills = the 4 MCP tools at /api/mcp); x402 & Web Bot Auth probe-only; all 4 L6 probes at 0 pts in AI Readiness Clinic (verified 2026-12-05)" },
+    ash: { zh: "A2A Agent Card 已上线（3 个 skills 对应 /mcp 的 3 个 MCP 工具）；x402 暂留观察位，未来深度审计 API 出现真实付费 Agent 需求时优先接（2026-12-05 核实）", en: "A2A Agent Card live (3 skills = the 3 MCP tools at /mcp); x402 earmarked for future paid deep-audit agent APIs (verified 2026-12-05)" },
+    priority: { zh: "P2 · 可选 / 观察", en: "P2 · Optional / Watchlist" },
   },
 ];
 
@@ -137,7 +139,7 @@ export default async function AgentProtocolStackPage({
       : "Empirical engineering guide to the 6-layer agent-friendly protocol stack tested on jasonzhu.ai and agentskillshub.top.",
     url: canonicalUrl,
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: UPDATED,
     inLanguage: isZh ? "zh-CN" : "en-US",
     author: PERSON_REF,
     publisher: {
@@ -162,7 +164,9 @@ export default async function AgentProtocolStackPage({
 
       <header className="mb-8 space-y-4">
         <p className="text-sm font-medium text-blue-600">
-          {isZh ? "出海专题 · GEO 与 Agent 工程哲学（2026-11-29 核实）" : "Going Global · GEO & Agent Engineering Philosophy (Verified 2026-11-29)"}
+          {isZh
+            ? `出海专题 · GEO 与 Agent 工程哲学（${PUBLISHED} 核实 · ${UPDATED} 更新 A2A 部分）`
+            : `Going Global · GEO & Agent Engineering Philosophy (Verified ${PUBLISHED} · A2A section updated ${UPDATED})`}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
           {isZh
@@ -236,8 +240,8 @@ export default async function AgentProtocolStackPage({
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed">
               {isZh
-                ? "A2A 多 Agent 协作、x402（HTTP 402）按次微支付、Web Bot Auth（RFC 9421 签名）代表 2027+ 的 Agent 协作与商业结算层。正确的做法是在检测工具里放进「0 分实时探针观察位」持续追踪，绝不发连不上的空卡片，等真实付费 Agent 需求成熟时第一时间接入。"
-                : "A2A, x402 micropayments, and RFC 9421 Web Bot Auth represent the 2027+ collaboration and settlement layer. Track them via 0-point live probes in your audit tool, never publish dead manifests, and ship real endpoints only when genuine agent demand arrives."}
+                ? "A2A 多 Agent 协作、x402（HTTP 402）按次微支付、Web Bot Auth（RFC 9421 签名）代表 2027+ 的 Agent 协作与商业结算层。正确的做法是在检测工具里放进「0 分实时探针观察位」持续追踪，绝不发连不上的空卡片，等真实付费 Agent 需求成熟时第一时间接入。（例外：已有真实 MCP / API 端点的站，A2A Agent Card 只是一份静态 JSON，现在就可以发，见下文 L6。）"
+                : "A2A, x402 micropayments, and RFC 9421 Web Bot Auth represent the 2027+ collaboration and settlement layer. Track them via 0-point live probes in your audit tool, never publish dead manifests, and ship real endpoints only when genuine agent demand arrives. (Exception: if you already run real MCP/API endpoints, an A2A Agent Card is a static JSON file you can publish now — see L6 below.)"}
             </p>
           </div>
         </div>
@@ -250,8 +254,8 @@ export default async function AgentProtocolStackPage({
         </h2>
         <p className="text-sm text-gray-600 mb-4">
           {isZh
-            ? "下表记录 JasonZhu.AI（内容研究 + 工具站）与 Agent Skills Hub（28.8 万+ 开源 Skill/MCP 安全目录站）在每一层的真实生产部署状态（核实于 2026-11-29）："
-            : "Live production status across JasonZhu.AI (research & tools) and Agent Skills Hub (288K+ security-graded skills & MCP directory), verified 2026-11-29:"}
+            ? "下表记录 JasonZhu.AI（内容研究 + 工具站）与 Agent Skills Hub（28.8 万+ 开源 Skill/MCP 安全目录站）在每一层的真实生产部署状态（核实于 2026-11-29；L6 一行 2026-12-05 复核）："
+            : "Live production status across JasonZhu.AI (research & tools) and Agent Skills Hub (288K+ security-graded skills & MCP directory), verified 2026-11-29 (L6 row re-checked 2026-12-05):"}
         </p>
 
         <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
@@ -360,7 +364,10 @@ export default async function AgentProtocolStackPage({
                   ，AI 概览与 AI Mode 按四步选来源：① 核心搜索排名 → ② Query Fan-Out 并发拆分子查询 → ③ 答案生成后找能「佐证每条论断」的页面挂链 → ④ 平衡相关性、质量与来源多样性。并且明确强调：<strong>页面必须允许展示摘要（不能误加 <code>nosnippet</code>）</strong>，且<strong>内容没有实质变化时不要假装改日期</strong>。
                 </li>
                 <li><strong>首段前 50 词 BLUF + 自带品牌主语</strong>：约 1/3 的 AI 引用落在页面前 50 词。每篇核心长文首段直接给「实测口径 + 硬数字 + 核实日期」，并在每个 H2 结论句里显式写出品牌/站点名（防「语料被抽走却没点你名字」），同时补全适用边界与拒审条件来接住 Query Fan-Out 子查询。</li>
-                <li><strong>站外多源共现决定最终推荐率</strong>：行业大样本统计显示域名权重（DR/AS）与 AI 引用几乎零相关，大模型真正看重的是<strong>跨源交叉印证</strong>——把一手开放数据集（Zenodo DOI / SSRN）、开源工具（GitHub Awesome 列表）、技术解读（Dev.to / Hashnode 设好规范来源避免原文归属错位）和社区实证（IndieHackers / X）打通，让全网都在同一语境下指向你的实体。</li>
+                <li><strong>双轨检索 + 跨源交叉验证</strong>：AI 回答并不是只抓 Google 前十，还会直接 <code>site:</code> 行业头部权威官网，并并发读取上百个页面做交叉核验。所以除了传统排名，你必须通过一手数据集（Zenodo DOI / SSRN）、开源目录（GitHub Awesome）、技术解读（Dev.to / Hashnode 设好 <code>canonical_url</code>）与社区实证（YouTube / Reddit / IndieHackers / X）形成多源一致印证。</li>
+                <li><strong>实体专有词密度（Entity Density）</strong>：写给 AI 和人看的好内容遵循「<strong>通俗句式 + 专业实体词</strong>」——句子不要拗口，但名词必须精确到行业专有实体（例如写清 <code>Merchant of Record</code>、<code>RFC 9421</code>、<code>Stripe Radar</code> 而非笼统大白话），显著拉高向量检索相关度。</li>
+                <li><strong>品牌官方事实母本（Single Source of Truth）保证叙事一致</strong>：为每个产品维护一份固定口径的事实知识库（如 <code>/ai-info/</code>），确保官网、文档、GitHub README、红人 Brief、广告落地页的定位与核心数据口径完全一致，避免 AI 交叉验证时发现定位打架而降权。</li>
+                <li><strong>引用源溯源纠偏两步法（Citation-Source Remediation）</strong>：AI 提到你却把定位说偏、甚至说坏话，比不出现更糟。用固定商业问题集定期自检，一旦发现描述失真，先点开 AI 引用的具体来源：① <strong>能直接改的源头</strong>（自家旧文、GitHub、目录页、Dev.to）直接改源头；② <strong>改不了的第三方源头</strong>（过时测评或论坛旧帖），用更高密度、口径一致的新内外实证去覆盖纠偏。</li>
               </>
             ) : (
               <>
@@ -371,7 +378,10 @@ export default async function AgentProtocolStackPage({
                   confirms four steps (core ranking → query fan-out → post-generation claim corroboration → relevance/quality/diversity balance), requires snippet eligibility (no <code>nosnippet</code>), and explicitly warns against faking page dates without substantive edits.
                 </li>
                 <li><strong>Lead-50-word BLUF with brand self-attribution</strong>: Put verifiable scope, numbers, verification date, and your brand name in the opening 50 words so passage extraction never strips attribution; include explicit eligibility boundaries to win fan-out sub-queries.</li>
-                <li><strong>Off-site multi-source co-citation drives recommendations</strong>: Anchor your entity across Zenodo/SSRN DOIs, Wikidata, GitHub Awesome lists, Dev.to/Hashnode (with proper canonicalization so syndication never steals attribution), IndieHackers, and X.</li>
+                <li><strong>Dual-track retrieval &amp; cross-source verification</strong>: Models do not only read Google&apos;s top 10 — they directly query known vertical authorities and cross-check dozens of pages. Anchor your entity across Zenodo/SSRN DOIs, Wikidata, GitHub Awesome lists, Dev.to/Hashnode (with canonical tags), YouTube, Reddit, IndieHackers, and X.</li>
+                <li><strong>High entity density in plain prose</strong>: Keep sentences clear and readable while using precise domain-specific entity nouns (e.g., <code>Merchant of Record</code>, <code>RFC 9421</code>, exact product SKUs) rather than vague adjectives to maximize vector relevance.</li>
+                <li><strong>Brand fact sheet (Single Source of Truth)</strong>: Maintain one canonical positioning &amp; stats sheet (such as <code>/ai-info/</code>) so your website, README, ads, and creator briefs never contradict each other during LLM cross-verification.</li>
+                <li><strong>Two-step citation-source remediation</strong>: Being misdescribed in AI answers is worse than being omitted. Track fixed buyer prompts, inspect the exact cited URLs when answers drift, edit sources you control directly, and outweigh outdated third-party pages with consistent new evidence.</li>
               </>
             )}
           </ul>
@@ -400,12 +410,28 @@ export default async function AgentProtocolStackPage({
 
         <article className={BOX}>
           <h3 className="text-base font-bold text-gray-900 mb-2">
-            {isZh ? "L6 · 前沿生态观察位（A2A / x402 / Web Bot Auth）—— 为什么现在只放探针不抢跑？" : "L6 · Frontier Watchlist (A2A / x402 / Web Bot Auth) — Why Probe Now, Build Later?"}
+            {isZh ? "L6 · 前沿生态观察位（A2A / x402 / Web Bot Auth）—— A2A 名片已发，x402 与 Web Bot Auth 仍只放探针" : "L6 · Frontier Watchlist (A2A / x402 / Web Bot Auth) — Agent Card Shipped; x402 & Web Bot Auth Still Probe-Only"}
           </h3>
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-700 leading-relaxed">
             {isZh ? (
               <>
-                <li><strong>A2A Agent Card（<code>/.well-known/agent-card.json</code>）</strong>：面向企业级多 Agent 异步任务编排；对只读内容站和目录站来说，今天 L5 远程 MCP 已经完全覆盖，发一张空 A2A 卡片只会让 Agent 空跑。</li>
+                <li>
+                  <strong>A2A Agent Card（<code>/.well-known/agent-card.json</code>）· {UPDATED} 更新：两站都已发布</strong>
+                  <ul className="list-disc pl-5 mt-1.5 space-y-1">
+                    <li><strong>是什么</strong>：
+                      <a href="https://a2a-protocol.org/latest/specification/" {...OUT} className="text-blue-600 hover:underline">A2A（Agent2Agent）</a>
+                      是 Google 发起、现由 Linux 基金会托管的开放协议。Agent Card 是放在固定地址的一份 JSON「名片」：写明 Agent 叫什么、由谁提供、能做哪些事（skills）、去哪个地址用什么协议调用、要不要鉴权。别的 Agent 读它，决定要不要把任务交给你、怎么交。
+                    </li>
+                    <li><strong>什么时候值得发</strong>：你已经有 Agent 能真正调用的端点（A2A 服务端，或者像我们这样的远程 MCP / HTTP API），并且卡片上的每个 skill 都对应端点真实提供的能力。只有文章、没有可调用端点的站可以不发；卡片指向 404 或不存在的工具，就是第四节避坑第 2 条。</li>
+                    <li><strong>评分里可选，但不是零影响</strong>：在我们自己的 AI 网站急诊室里，它是 0 分的 L6 探针。Cloudflare 的{" "}
+                      <a href="https://isitagentready.com/llms-full.txt" {...OUT} className="text-blue-600 hover:underline">isitagentready.com</a>{" "}
+                      把它标为可选（opt-in），不发也能到 4 级：4 级只要 MCP Server Card、A2A Agent Card、Agent Skills、API Catalog 四选一。5 级「Agent-Native」则把「四项都有」列为条件之一。2026-12-05 实测：除了没有 Agent Card、计入等级的其余检查和我们结果相同的 developers.cloudflare.com 与 isitagentready.com 是 4/5，jasonzhu.ai 与 agentskillshub.top 是 5/5。
+                    </li>
+                    <li><strong>它本身不提升 AI 搜索排名</strong>：Google AI 概览 / AI Mode、ChatGPT Search、Perplexity 都没有说过用 Agent Card 挑选或排序引用来源，被引用的仍是已收录的网页（第一段 L0–L3 的事）。Agent Card 只帮「正在找工具来调用」的 Agent 找到你。</li>
+                    <li><strong>我们两站怎么用</strong>：jasonzhu.ai 的卡片列 4 个 skills，正好是 <code>POST /api/mcp</code> 的 4 个 MCP 工具；agentskillshub.top 列 3 个，对应 <code>POST /mcp</code> 的 3 个工具。两张卡片的 <code>url</code> 都指向自己的 MCP 端点，另列 <code>/.well-known/search</code> 作为第二个接口，免鉴权，不开流式。两站都没有 A2A 任务端点：对这两个地址发 A2A 的 <code>message/send</code>，返回的是「Method not found」。所以这张名片是路标：告诉认 A2A 的 Agent 我们能做什么、去哪里用 MCP 调用。</li>
+                    <li><strong>卡片要和端点对得上</strong>：skills 以 <code>tools/list</code> 的实际返回为准。2026-12-05 我们发现 jasonzhu.ai 的 MCP Server Card 多列了一个只在浏览器里运行的 WebMCP 工具，现在卡片和 <code>tools/list</code> 由同一份代码生成。</li>
+                  </ul>
+                </li>
                 <li><strong>x402 微支付协议（<code>HTTP 402 Payment Required</code>）</strong>：最值得押注的 Agent 商业结算协议。当高价值能力（例如深度供应链安全审计、实时全库检索）出现真实付费 Agent 调用需求时，按次 USDC/稳定币微支付无需订阅开户摩擦即可变现。</li>
                 <li><strong>Web Bot Auth（<code>RFC 9421</code> 加密签名）</strong>：用 HTTP 报文签名彻底替代易伪造的 <code>User-Agent</code>。在主流大模型厂商全面切签名之前，边缘侧的官方 IP CIDR 核验已经足够精准。</li>
                 <li><strong>我们的做法</strong>：已在{" "}
@@ -417,7 +443,23 @@ export default async function AgentProtocolStackPage({
               </>
             ) : (
               <>
-                <li><strong>A2A Agent Card (<code>/.well-known/agent-card.json</code>)</strong>: Built for async multi-agent enterprise workflows; read-only sites are better served by L5 Remote MCP today rather than shipping empty A2A manifests.</li>
+                <li>
+                  <strong>A2A Agent Card (<code>/.well-known/agent-card.json</code>) · updated {UPDATED}: both our sites now publish one</strong>
+                  <ul className="list-disc pl-5 mt-1.5 space-y-1">
+                    <li><strong>What it is</strong>:{" "}
+                      <a href="https://a2a-protocol.org/latest/specification/" {...OUT} className="text-blue-600 hover:underline">A2A (Agent2Agent)</a>{" "}
+                      is an open protocol started by Google and now hosted by the Linux Foundation. The Agent Card is a JSON &quot;business card&quot; at a fixed URL: the agent&apos;s name, who runs it, what it can do (skills), where and over which protocol to call it, and whether it needs auth. Other agents read it to decide whether and how to hand you a task.
+                    </li>
+                    <li><strong>When it&apos;s worth publishing</strong>: when you already run endpoints that agents can actually call (an A2A server, or a remote MCP / HTTP API like ours) and every skill on the card maps to something those endpoints really do. A content-only site with nothing to call can skip it; a card that points at a 404 or at tools that don&apos;t exist is anti-pattern #2 in section 4.</li>
+                    <li><strong>Optional for scoring, but not zero-impact</strong>: In our own AI Readiness Clinic it is a 0-point L6 probe. Cloudflare&apos;s{" "}
+                      <a href="https://isitagentready.com/llms-full.txt" {...OUT} className="text-blue-600 hover:underline">isitagentready.com</a>{" "}
+                      marks it opt-in, and you can reach Level 4 without it: Level 4 needs any one of MCP Server Card, A2A Agent Card, Agent Skills and API Catalog. Level 5 &quot;Agent-Native&quot;, however, lists &quot;all four&quot; as one of its conditions. In our 2026-12-05 scans, developers.cloudflare.com and isitagentready.com, which match our results on every level check except the missing agent card, scored 4/5; jasonzhu.ai and agentskillshub.top scored 5/5.
+                    </li>
+                    <li><strong>It does not improve AI search ranking by itself</strong>: Google AI Overviews / AI Mode, ChatGPT Search and Perplexity don&apos;t say they use agent cards to pick or rank sources; what they cite is still indexed web pages (Tier 1, L0–L3). An agent card only helps agents that are looking for something to call.</li>
+                    <li><strong>How our two sites use it</strong>: jasonzhu.ai&apos;s card lists 4 skills, one per MCP tool at <code>POST /api/mcp</code>; agentskillshub.top&apos;s lists 3, one per tool at <code>POST /mcp</code>. Both cards point their <code>url</code> at that MCP endpoint, list <code>/.well-known/search</code> as a second interface, and need no auth (streaming off). Neither site runs an A2A task endpoint: an A2A <code>message/send</code> to either address returns &quot;Method not found&quot;. So the card is a signpost: it tells A2A-aware agents what we do and where to call it over MCP.</li>
+                    <li><strong>Keep the card in sync with the endpoint</strong>: skills should match what <code>tools/list</code> actually returns. On 2026-12-05 we found jasonzhu.ai&apos;s MCP Server Card listing a browser-only WebMCP tool; the card is now generated from the same code as <code>tools/list</code>.</li>
+                  </ul>
+                </li>
                 <li><strong>x402 Micropayments (<code>HTTP 402</code>)</strong>: The highest-upside monetization protocol for agent-native APIs (e.g., pay-per-call deep security audits) once real paid-agent demand arrives.</li>
                 <li><strong>Web Bot Auth (<code>RFC 9421</code>)</strong>: Replaces spoofable User-Agent strings with cryptographic message signatures; official IP CIDR checks remain sufficient until major crawlers finish rollout.</li>
                 <li><strong>Our stance</strong>: All three are probed live at <strong>0 points</strong> inside our{" "}
@@ -458,6 +500,106 @@ export default async function AgentProtocolStackPage({
         </ol>
       </section>
 
+      {/* 五、面向老板与企业团队的 GEO 商业翻译与跨部门协同 */}
+      <section className="mb-10">
+        <div className={BOX}>
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-600 mb-1">
+            {isZh ? "组织与商业交付层 · 给老板和团队的翻译" : "Organizational & Commercial Delivery"}
+          </p>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            {isZh ? "五、给企业和决策者讲清 GEO：只解决「被发现」与「被信任」两件事" : "5. The Executive Translation: Only Two Business Outcomes Matter"}
+          </h2>
+          <p className="text-sm text-gray-700 leading-relaxed mb-3">
+            {isZh
+              ? "把整套六层协议栈讲给老板、CMO 或业务负责人时，不需要堆砌 MCP、Query Fan-Out 或 JSON-LD 术语。正如「英文SEO实战派」John JP 与 SaaS GEO 顾问 Span 所总结的，GEO 在商业层面归根结底只服务两个目标："
+              : "When aligning founders, CMOs, or cross-functional teams, skip protocol jargon. Every layer of the stack exists to serve just two commercial outcomes:"}
+          </p>
+          <div className="grid gap-3 md:grid-cols-2 mb-3">
+            <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-4">
+              <p className="text-sm font-bold text-gray-900 mb-1">
+                {isZh ? "① 被目标客户发现（进 Shortlist）" : "1. Get Discovered (Enter the Shortlist)"}
+              </p>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {isZh
+                  ? "买家在 ChatGPT、Perplexity、Claude 或 Google AI Mode 里问选型问题时，你的产品能进入候选名单（L0–L2 打通抓取，L3 接住 Fan-Out 子查询，L4–L5 承接 Agent 直接调用）。"
+                  : "When buyers ask ChatGPT, Perplexity, Claude, or Google AI Mode for vendor shortlists, your product shows up consistently."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-4">
+              <p className="text-sm font-bold text-gray-900 mb-1">
+                {isZh ? "② 被客户信任（说得对、站在你这边）" : "2. Earn Trust (Described Accurately)"}
+              </p>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {isZh
+                  ? "客户下单前去问 AI「这家靠不靠谱、适合谁」时，AI 给出的事实准确、站内外叙事一致、有第三方独立证据佐证——绝不因为过时旧帖或部门口径打架而掉单。"
+                  : "When prospects vet your brand before buying, AI answers match your positioning and cite verifiable third-party proof."}
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-gray-500 leading-relaxed">
+            {isZh
+              ? "落地纪律：GEO 不是 SEO 部门闭门造车的孤岛，必须让产品、技术、内容、红人、广告和 PR 共用同一份品牌事实母本，并用「固定问题集 + 14 天复测 + 单变量 A/B 实验」向团队证明真实增量。"
+              : "Operating cadence: align product, engineering, content, creator partnerships, ads, and PR around one brand fact sheet, and prove impact via fixed prompt baselines, 14-day re-checks, and single-variable A/B tests."}
+          </p>
+        </div>
+      </section>
+
+      {/* 闭环三角：技术可访问性 × 站外权威证据 × 90 秒着陆承接 */}
+      <section className="mb-10">
+        <h2 className="text-xl font-bold text-gray-900 mb-3">
+          {isZh
+            ? "闭合 GEO 三角：协议栈（Accessibility）× 站外证据（Authority）× 90 秒着陆承接"
+            : "Closing the GEO Triangle: Accessibility × Off-Site Authority × 90-Second Continuity"}
+        </h2>
+        <div className="rounded-2xl border border-gray-200 bg-white p-6 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <p className="font-bold text-gray-900 mb-1.5">
+                {isZh ? "① 技术可访问性（L0–L6 协议栈）" : "1. Accessibility (L0–L6 Stack)"}
+              </p>
+              <p className="text-gray-600">
+                {isZh
+                  ? "确保爬虫、RAG 和 Agent 零阻力读懂并调用你的产品（SSR、Schema、.md 孪生、WebMCP、Remote MCP）。没有这一层，你在大模型眼里不存在。"
+                  : "Ensure crawlers, RAG pipelines, and agents read and invoke your product cleanly (SSR, Schema, .md twins, WebMCP, Remote MCP)."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <p className="font-bold text-gray-900 mb-1.5">
+                {isZh ? "② 站外权威与选词（5 信号 + 证据分）" : "2. Off-Site Authority (5 Signals & Evidence)"}
+              </p>
+              <p className="text-gray-600">
+                {isZh
+                  ? "用 5 信号词分类器把词劈成 Product 词（0–1 分，工具页直接打）与 Brand 词（4–5 分，靠第三方共现打）；用「提及数 × 独立性(1–5) × 时效权重」量化品牌外部证据，且 Reddit 发帖严守 ≤30 分反垃圾红线。"
+                  : "Split queries via the 5-signal classifier (0–1 Product vs 4–5 Brand), quantify off-site proof via Mentions × Independence × Recency, and keep Reddit community risk ≤30."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+              <p className="font-bold text-gray-900 mb-1.5">
+                {isZh ? "③ 90 秒着陆承接 & 追问流（Conversion）" : "3. 90-Second Continuity & Follow-Up"}
+              </p>
+              <p className="text-gray-600">
+                {isZh
+                  ? "用户从 AI 引用点进站时已带着上下文：首屏直接接住他的第二问（Follow-up）并给可交互计算器/对比表，避免 90 秒内被泛首页或强制登录墙劝退。"
+                  : "Meet AI-referred visitors with an instant post-citation bridge—interactive calculator, comparison table, and follow-up answers within 90 seconds."}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p className="text-xs text-gray-500">
+              {isZh
+                ? "已把 5 信号词分类器、品牌证据加权算分与 AI-Proof 50 分速检做成 1 分钟免费交互工具。"
+                : "Run the 5-signal classifier, Brand Evidence Score, and AI-Proof moat audit in 60 seconds."}
+            </p>
+            <Link
+              href={`/${l}${GO_GLOBAL}/geo-decision-kit`}
+              className="inline-flex items-center rounded-xl border border-gray-900 px-4 py-2 text-xs font-semibold text-gray-900 hover:bg-gray-900 hover:text-white transition-colors"
+            >
+              {isZh ? "打开 GEO 选词与品牌证据决策器 →" : "Open GEO Decision Kit →"}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 行动入口：立刻测一遍自己的站 */}
       <div className="rounded-2xl border border-gray-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
@@ -466,8 +608,8 @@ export default async function AgentProtocolStackPage({
           </p>
           <p className="text-sm text-gray-600 mt-1">
             {isZh
-              ? "AI 网站急诊室已内置 22 项核心基础分 + 4 项实验标准 + L6（A2A / x402 / Web Bot Auth）0 分实时探针，免费免登录。"
-              : "Our AI Readiness Clinic probes 22 Core checks + 4 Experimental standards + L6 Watchlist (A2A / x402 / Web Bot Auth) live, free with no signup."}
+              ? "AI 网站急诊室已内置 24 项核心基础分 + 4 项实验标准 + L6（A2A / x402 / Web Bot Auth）0 分实时探针，免费免登录。"
+              : "Our AI Readiness Clinic probes 24 Core checks + 4 Experimental standards + L6 Watchlist (A2A / x402 / Web Bot Auth) live, free with no signup."}
           </p>
         </div>
         <Link
@@ -480,7 +622,16 @@ export default async function AgentProtocolStackPage({
 
       <Community lang={l} />
 
-      <p className="mt-8 text-sm">
+      <p className="mt-6 text-sm text-gray-600">
+        {isZh ? "延伸阅读：" : "Further reading: "}
+        <Link href={`/${l}/blog/product-led-seo-to-product-led-geo-2026`} className="text-blue-600 hover:underline">
+          {isZh
+            ? "用 2026 Agent 视角重读《Product-Led SEO》：从 Product-Led SEO 到 Product-Led GEO →"
+            : "Re-reading Product-Led SEO in the 2026 Agent Era: From Product-Led SEO to Product-Led GEO →"}
+        </Link>
+      </p>
+
+      <p className="mt-4 text-sm">
         <Link href={`/${l}${GO_GLOBAL}`} className="text-blue-600 hover:underline">
           {isZh ? "← 回到出海路线图" : "← Back to the going-global roadmap"}
         </Link>

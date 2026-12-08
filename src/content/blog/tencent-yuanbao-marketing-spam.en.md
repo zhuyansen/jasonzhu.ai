@@ -1,6 +1,7 @@
 ---
 title: Tencent Yuanbao's Marketing Tactics Are Infuriating
 excerpt: Tencent Yuanbao's marketing approach is downright off-putting — mass spamming people is a surefire way to get blocked.
+coverImage: "/blog/tencent-yuanbao-marketing-spam/cover-en.png"
 ---
 
 Tencent Yuanbao's marketing is disgusting.

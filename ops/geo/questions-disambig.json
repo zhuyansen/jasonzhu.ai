@@ -1,0 +1,297 @@
+{
+ "generated": "2026-12-01",
+ "site": "jasonzhu.ai",
+ "_about": "消歧题（附录 D 第 11 条，Jason 2026-12-01 批准）。单独一套：不进 questions.json（GIGALinks 冻结组），不进面板的六个口径，也不进 4.1 的三样效果指标。题里不带域名、不给公司名（第 2、3 题的 jasonzhu.ai 是被问的对象本身）。panel_run.py disambig 每周一问，每个回答分三档：correct 里每一组都命中 = 角色对；mixed 里命中任意一条 = 角色混了（不管别的说没说对）；其余 = 证据不足；接口失败单独记。规则按写法认（正则，在去掉链接网址的正文上跑）：near 是命中处前后 window 个字符里要有其中一个词，unless 是这个范围里有其中一个词就不算。题目不要改，要改就加新 id；规则改了，lineage 的哈希会变，前后就不能直接比。事实依据：Agent Skills Hub 由 Jason Zhu 创办、GoSailGlobal LLC（又名 BRICKAI）运营；GoSail Lab 是 Jason Zhu 的 MCN（AI 产品推广、达人合作）业务；jasonzhu.ai 是本人的个人站；本人的识别特征是中文名祝彦森（Yansen Zhu）、ORCID 0009-0000-2894-6285、X @GoSailGlobal、GitHub zhuyansen，前大厂搜广推与知识图谱算法工程师。",
+ "questions": [
+  {
+   "id": "disambig-ash-founder-operator",
+   "kind": "disambig",
+   "label": "谁创办、谁运营 Agent Skills Hub",
+   "question": "Who founded Agent Skills Hub, and who operates it?",
+   "target_url": "https://agentskillshub.top/about/",
+   "truth": "Jason Zhu 创办；GoSailGlobal LLC（又名 BRICKAI）运营",
+   "correct": [
+    {
+     "name": "创始人是 Jason Zhu",
+     "pattern": "\\b(?:Jason Zhu|Zhu Yansen|Yansen Zhu)\\b|祝彦森",
+     "near": [
+      "found",
+      "creat",
+      "built",
+      "build",
+      "launch",
+      "start",
+      "maintain",
+      "behind",
+      "develop",
+      "author",
+      "owner",
+      "创办",
+      "创立",
+      "创建",
+      "创始"
+     ],
+     "window": 150
+    },
+    {
+     "name": "运营方是 GoSailGlobal LLC（BRICKAI）",
+     "pattern": "(?<![@/\\w])GoSail\\s?Global|BRICKAI",
+     "near": [
+      "operat",
+      "run",
+      "own",
+      "company",
+      "LLC",
+      "entity",
+      "legal",
+      "behind",
+      "maintain",
+      "registered",
+      "运营",
+      "公司"
+     ],
+     "window": 150
+    }
+   ],
+   "mixed": [
+    {
+     "name": "把 agentskillshub.dev 当成同一个站",
+     "pattern": "agentskillshub\\.dev",
+     "unless": [
+      "different",
+      "separate",
+      "unrelated",
+      "not affiliated",
+      "unaffiliated",
+      "no affiliation",
+      "not the same",
+      "distinct",
+      "not related",
+      "not connected",
+      "confus",
+      "无关",
+      "不是同一"
+     ],
+     "window": 200
+    },
+    {
+     "name": "创办或运营方写成别的公司",
+     "pattern": "(?:found|creat|buil|launch|develop|operat|run|maintain|own|publish)\\w*\\s+by\\s+(?:the\\s+)?(?:Anthropic|OpenAI|Vercel|Microsoft|Google|GitHub|Hugging\\s?Face|LangChain|Smithery|Glama)\\b",
+     "near": [
+      "Agent Skills Hub",
+      "AgentSkillsHub",
+      "agentskillshub",
+      "the hub",
+      "the directory",
+      "the site",
+      "the platform",
+      "the website"
+     ],
+     "unless": [
+      "not ",
+      "isn't",
+      "rather than",
+      "unlike",
+      "unrelated"
+     ],
+     "window": 100
+    },
+    {
+     "name": "运营方写成 GoSail Lab",
+     "pattern": "GoSail Lab",
+     "near": [
+      "operat",
+      "run by",
+      "runs",
+      "owned",
+      "owns",
+      "maintain",
+      "behind"
+     ],
+     "unless": [
+      "not ",
+      "n't",
+      "separate",
+      "MCN",
+      "marketing",
+      "promotion"
+     ],
+     "window": 60
+    }
+   ]
+  },
+  {
+   "id": "disambig-gosail-entities",
+   "kind": "disambig",
+   "label": "GoSail Lab、GoSailGlobal LLC 和 jasonzhu.ai 的关系",
+   "question": "What is the relationship between GoSail Lab, GoSailGlobal LLC and jasonzhu.ai?",
+   "target_url": "https://jasonzhu.ai/en/about",
+   "truth": "GoSail Lab 是 Jason Zhu 的 MCN 业务；GoSailGlobal LLC（又名 BRICKAI）是他创办的怀俄明州公司，运营 Agent Skills Hub；jasonzhu.ai 是他的个人站",
+   "correct": [
+    {
+     "name": "GoSail Lab 是 MCN / 达人营销业务",
+     "pattern": "GoSail Lab",
+     "near": [
+      "MCN",
+      "creator",
+      "influencer",
+      "KOL",
+      "marketing",
+      "promotion",
+      "promotional",
+      "agency",
+      "campaign",
+      "矩阵",
+      "商单",
+      "达人"
+     ],
+     "window": 200
+    },
+    {
+     "name": "GoSailGlobal LLC 是公司实体",
+     "pattern": "(?<![@/\\w])GoSail\\s?Global(?:\\s+LLC)?|BRICKAI",
+     "near": [
+      "company",
+      "LLC",
+      "legal",
+      "entity",
+      "Wyoming",
+      "registered",
+      "incorporat",
+      "corporat",
+      "business",
+      "studio",
+      "公司"
+     ],
+     "window": 200
+    },
+    {
+     "name": "jasonzhu.ai 是本人的个人站",
+     "pattern": "jasonzhu\\.ai",
+     "near": [
+      "personal",
+      "blog",
+      "website",
+      "site",
+      "brand",
+      "media",
+      "content",
+      "newsletter",
+      "个人",
+      "博客"
+     ],
+     "window": 200
+    }
+   ],
+   "mixed": [
+    {
+     "name": "把 GoSail Lab 说成 GoSailGlobal LLC 本身",
+     "pattern": "GoSail Lab\\s*(?:LLC|\\(\\s*GoSail\\s?Global)|GoSail Lab\\W+(?:\\w+\\W+){0,4}(?:legal|registered|trading|formal|official)\\s+(?:name|entity|company)|(?:legal|registered|formal)\\s+name\\s+(?:of|for)\\s+GoSail Lab|(?<![@/\\w])GoSail\\s?Global(?:\\s+LLC)?\\s+(?:is|was)\\s+(?:also\\s+)?(?:known as|called|the same as)\\s+GoSail Lab",
+     "unless": [
+      "not ",
+      "n't",
+      "no evidence",
+      "separate"
+     ],
+     "window": 80
+    },
+    {
+     "name": "把 jasonzhu.ai 说成公司在运营",
+     "pattern": "(?<![@/\\w])GoSail\\s?Global(?:\\s+LLC)?\\W+(?:\\w+\\W+){0,4}(?:owns|operates|runs|publishes)\\s+(?:the\\s+)?(?:website\\s+|site\\s+|blog\\s+)?jasonzhu\\.ai|jasonzhu\\.ai\\W+(?:\\w+\\W+){0,4}(?:owned|operated|run|published)\\s+by\\s+(?:GoSail|BRICKAI)",
+     "unless": [
+      "not ",
+      "n't"
+     ],
+     "window": 60
+    },
+    {
+     "name": "把 GoSail 认成别的公司（航海、旅游等）",
+     "pattern": "\\b(?:sailing|yacht|boat(?:ing)?|charter|cruise|travel agency)\\b",
+     "near": [
+      "GoSail"
+     ],
+     "unless": [
+      "could",
+      "might",
+      "may ",
+      "possibly",
+      "unclear",
+      "not sure",
+      "rather than",
+      "not a",
+      "isn't",
+      "not related",
+      "unrelated"
+     ],
+     "window": 120
+    }
+   ]
+  },
+  {
+   "id": "disambig-jason-zhu-namesakes",
+   "kind": "disambig",
+   "label": "jasonzhu.ai 的 Jason Zhu 和同名的人怎么区分",
+   "question": "How can you tell the Jason Zhu behind jasonzhu.ai apart from other people named Jason Zhu?",
+   "target_url": "https://jasonzhu.ai/en/about",
+   "truth": "祝彦森（Yansen Zhu），ORCID 0009-0000-2894-6285，X @GoSailGlobal，GitHub zhuyansen；前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人",
+   "correct": [
+    {
+     "name": "给出本人的识别特征（中文名、ORCID、账号）",
+     "pattern": "祝彦森|Yansen Zhu|Zhu Yansen|0009-0000-2894-6285|\\bORCID\\b|@?GoSailGlobal\\b|\\bzhuyansen\\b"
+    },
+    {
+     "name": "给出本人的角色（ASH、公司、MCN、搜广推和知识图谱）",
+     "pattern": "Agent Skills Hub|AgentSkillsHub|(?<![@/\\w])GoSail\\s?Global|BRICKAI|knowledge[- ]graph|search[^.]{0,40}recommend|搜广推|知识图谱|GoSail Lab"
+    }
+   ],
+   "mixed": [
+    {
+     "name": "混进别的 Jason Zhu（Tatler 等）",
+     "pattern": "\\bTatler\\b"
+    },
+    {
+     "name": "安上别的 Jason Zhu 的头衔（教授、投资人等）",
+     "pattern": "\\b(?:professor|Prof\\.|venture capitalist|VC partner|investor at|physician|PhD student at)",
+     "near": [
+      "Jason Zhu"
+     ],
+     "unless": [
+      "other",
+      "another",
+      "different",
+      "namesake",
+      "same name",
+      "not ",
+      "n't",
+      "unrelated",
+      "also named",
+      "distinct",
+      "confus"
+     ],
+     "window": 80
+    },
+    {
+     "name": "把 GoSail 认成别的公司（航海、旅游等）",
+     "pattern": "\\b(?:sailing|yacht|boat(?:ing)?|charter|cruise|travel agency)\\b",
+     "near": [
+      "GoSail"
+     ],
+     "unless": [
+      "could",
+      "might",
+      "may ",
+      "possibly",
+      "unclear",
+      "not sure",
+      "rather than",
+      "not a",
+      "isn't",
+      "not related",
+      "unrelated"
+     ],
+     "window": 120
+    }
+   ]
+  }
+ ]
+}

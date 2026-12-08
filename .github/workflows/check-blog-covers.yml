@@ -1,0 +1,50 @@
+name: Discover 博客高清封面门禁
+
+# Google Discover 大图高 CTR 硬条件：新发博客必须有 coverImage 且宽度 >= 1200px（推荐 1536x1024）。
+# PR / push 时对新增博客强制卡点（缺失或 <1200px 直接失败），对存量修改博客校验已声明的 coverImage 路径与尺寸。
+on:
+  pull_request:
+    paths:
+      - "src/content/blog/**"
+      - "public/blog/**"
+      - "scripts/check-blog-covers.mjs"
+      - ".github/workflows/check-blog-covers.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/content/blog/**"
+      - "public/blog/**"
+      - "scripts/check-blog-covers.mjs"
+      - ".github/workflows/check-blog-covers.yml"
+  workflow_dispatch:
+
+jobs:
+  discover-cover-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 校验新增/变更博客封面 (>=1200px)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=0 || true
+          node scripts/check-blog-covers.mjs --ci-diff "origin/${{ github.base_ref }}...HEAD"
+
+      - name: 校验主分支推送博客封面 (>=1200px)
+        if: github.event_name == 'push'
+        run: node scripts/check-blog-covers.mjs --ci-diff "HEAD~1...HEAD"
+
+      - name: 输出全站 Discover 封面覆盖率
+        if: always()
+        run: |
+          SUMMARY="$(node scripts/check-blog-covers.mjs --report)"
+          echo "$SUMMARY"
+          echo "### Google Discover Blog Cover Gate" >> "$GITHUB_STEP_SUMMARY"
+          echo "- $SUMMARY" >> "$GITHUB_STEP_SUMMARY"

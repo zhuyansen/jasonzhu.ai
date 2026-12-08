@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import CopyWechatButton from "@/components/CopyWechatButton";
+import GeoSprintOffer from "@/components/GeoSprintOffer";
 import TrackedLink from "@/components/TrackedLink";
 import { withSocialCards } from "@/lib/social";
 
@@ -12,10 +13,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang: rawLang } = await params;
   const lang = (rawLang === "en" ? "en" : "zh") as Locale;
-  const dict = await getDictionary(lang);
+  const isZh = lang === "zh";
   return withSocialCards({
-    title: dict.services.title,
-    description: dict.services.desc,
+    title: isZh
+      ? "B2B GEO 与 AI 搜索诊断冲刺（30天固定交付）"
+      : "B2B AEO & GEO Audit Sprint ($3,500 Fixed)",
+    description: isZh
+      ? "先用免费 28 项 AI 网站体检自查，按需升级一次性深度 GEO 诊断 PDF 报告 + 14 天整改清单，或预约 $3,500–$6,000 30 天固定交付 B2B AEO/GEO 冲刺。"
+      : "Start with a free 28-check AI website scan, book a one-time Deep GEO Diagnostic PDF + 14-day action checklist, or ship a fixed $3,500–$6,000 30-day B2B AEO & GEO Sprint.",
     alternates: {
       canonical: `https://jasonzhu.ai/${lang}/services`,
       languages: { zh: "https://jasonzhu.ai/zh/services", en: "https://jasonzhu.ai/en/services", "x-default": "https://jasonzhu.ai/zh/services" },
@@ -40,9 +45,12 @@ export default async function ServicesPage({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <h1 className="text-3xl font-bold text-gray-900 mb-2">{dict.services.title}</h1>
-      <p className="text-gray-500 mb-6">
+      <p className="text-gray-500 mb-8">
         {dict.services.desc}
       </p>
+
+      {/* Flagship B2B AEO / GEO Entry Ladder + Done-For-You 30-Day Sprint */}
+      <GeoSprintOffer lang={lang} />
 
       {/* Top contact bar — 显眼联系入口 */}
       <div className="mb-12 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-5 sm:p-6">
@@ -56,7 +64,7 @@ export default async function ServicesPage({
             </div>
             <p className="text-xs text-gray-500">
               {isZh
-                ? "企业培训 / KOL 合作 / 技术咨询，工作日通常当天回复"
+                ? "企业培训 / GEO 咨询（解决「被目标客户发现」与「被客户信任」两件事）/ KOL 合作，工作日通常当天回复"
                 : "Training, partnerships, consulting — usually respond within 1 business day"}
             </p>
           </div>

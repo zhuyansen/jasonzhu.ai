@@ -2,10 +2,9 @@ import type { MetadataRoute } from "next";
 import { getAllPosts, getWeeklyIssues } from "@/lib/mdx";
 import { getAllDigests, isDigestIndexable } from "@/lib/news";
 import { getOpusLibrary } from "@/lib/opus-prompts";
-import { getImageLibrary } from "@/lib/image-prompts";
-import { getGeminiLibrary } from "@/lib/gemini-prompts";
+import { isPromptIndexAllowlisted } from "@/lib/promptIndexAllowlist";
 import { GUIDES } from "@/lib/go-global-guides";
-import { isPromptNoindexed } from "./[lang]/prompts/noindex";
+import { GEO_SKILLS } from "@/lib/geo-skills";
 
 const SITE_URL = "https://jasonzhu.ai";
 const LANGS = ["zh", "en"] as const;
@@ -29,6 +28,8 @@ const STATIC_PATHS = [
   "/go-global/seo-geo-schools", // SEO / GEO 六大流派地图（同上）
   "/go-global/growth-stack", // 出海全栈工具清单 + 11 份数据（同上）
   "/go-global/agent-protocol-stack", // 六层 Agent 友好协议栈（L1–L6）工程哲学（2026-11-29）
+  "/go-global/geo-decision-kit", // GEO 选词与品牌证据决策器（5 信号词分类 + 品牌证据加权 + AI-Proof 自测）
+  "/go-global/official-docs", // SEO / GEO 官方一手文档总库（26 篇核验：Google + web.dev + Bing + OpenAI + Anthropic + Perplexity）
   "/services",
   "/about",
   "/handbook",
@@ -51,6 +52,9 @@ const STATIC_PATHS = [
   "/geo/payments-mor", // AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（20题×4引擎 + 20万真实收款链接）
   "/geo/china-ai-global", // 中国出海 AI 工具英文 AI 搜索推荐月榜
   "/geo/ai-readiness-100", // Top 100 AI SaaS & 开发工具 AI 可读性月榜（26项实测）
+  "/geo/top50-ai-ceos", // a16z Top 50 Gen AI 产品 CEO 实体健康度月榜 + 免费实体体检
+  "/geo/entity-checker", // 免费创始人与品牌 GEO 实体健康度体检工具（DeepSeek 免费版 + $1 实时 SERP/ChatGPT 高级版）
+  "/skills", // 开源 GEO / SEO Agent Skills 落地页索引（il.ly/skills/<slug> 模式）
   "/contact",
   "/sitemap-html",
   "/privacy",
@@ -62,11 +66,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 静态页
   for (const p of STATIC_PATHS) {
+    const isTopMoney =
+      p === "/geo" ||
+      p.startsWith("/geo/") ||
+      p === "/research" ||
+      p.startsWith("/research/") ||
+      p === "/services" ||
+      p === "/tools";
+    const isCoreHub =
+      p === "/blog" ||
+      p === "/go-global" ||
+      p === "/go-global/payments" ||
+      p === "/go-global/open-account" ||
+      p === "/go-global/ai-readiness";
     for (const lang of LANGS) {
       entries.push({
         url: `${SITE_URL}/${lang}${p}`,
-        changeFrequency: p === "" || p === "/blog" || p === "/news" ? "daily" : "weekly",
-        priority: p === "" ? 1.0 : p === "/blog" || p === "/news" ? 0.9 : 0.7,
+        changeFrequency: p === "" || p === "/blog" || p === "/geo" ? "daily" : "weekly",
+        priority: p === "" ? 1.0 : isTopMoney ? 0.95 : isCoreHub ? 0.9 : 0.7,
       });
     }
   }
@@ -126,23 +143,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // 提示词库详情页：只有带提示词的作品有详情页。提示词不到 100 字符、3 个月零点击的那批 noindex，不进 sitemap
-  // （名单和规则见 src/content/opus-prompts/noindex.json，2026-11-21）
-
-  // Opus 5.5 提示词库详情页：标题/简介中英都是人工写的，zh/en 都收；
-  // 同款提示词分组里的非主案例已 canonical 到 group.key，不重复进 sitemap 以免内耗（2026-11-26）
+  // 2026-12-03（主题权威收拢 + 精选 allowlist）：
+  // 除 STATIC_PATHS 里的 8 组聚合 Hub 页（中英共 16 条）外，仅将 src/lib/promptIndexAllowlist.ts 中
+  // 表现最好的 20 个高点击/AI 引用详情页纳入 sitemap.xml（中英共 40 条）；
+  // 其余数百个推文级瘦页统一移出 sitemap.xml 并标记 robots `noindex, follow`，把抓取预算集中回核心 B2B/GEO/研究页。
   const opus = getOpusLibrary();
-  const opusWithPromptIds = new Set(opus.cases.filter((x) => x.prompt).map((x) => x.id));
   for (const c of opus.cases.filter(
-    (x) =>
-      x.prompt &&
-      !isPromptNoindexed("claude-opus-5-5", x.id) &&
-      !(x.group && x.group.key !== x.id && opusWithPromptIds.has(x.group.key))
+    (x) => x.prompt && isPromptIndexAllowlisted("claude-opus-5-5", x.id)
   )) {
     for (const lang of LANGS) {
       entries.push({
         url: `${SITE_URL}/${lang}/prompts/claude-opus-5-5/${c.id}`,
-        // 用单条作品真实收录/发布时间，不跟整库 opus.updatedAt 每天全量刷新（遵循 Google 反伪造日期原则）
         lastModified: new Date(c.addedAt || c.postedAt || opus.updatedAt),
         changeFrequency: "monthly",
         priority: 0.6,
@@ -150,36 +161,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // ChatGPT Images 2.6 合集详情页：只有带提示词的作品有详情页，zh/en 都收
-  const images = getImageLibrary();
-  for (const c of images.cases.filter((x) => x.prompt && !isPromptNoindexed("chatgpt-images-2-6", x.id))) {
-    const imgDate = c.addedAt || c.postedAt || images.updatedAt;
+  // 开源 GEO / SEO SKILL.md 落地页（双语 + Raw /skill.md 由页内直链发现）
+  for (const skill of GEO_SKILLS) {
+    const modDate = new Date(skill.updated + "T08:00:00+08:00");
     for (const lang of LANGS) {
       entries.push({
-        url: `${SITE_URL}/${lang}/prompts/chatgpt-images-2-6/${c.id}`,
-        ...(imgDate ? { lastModified: new Date(imgDate) } : {}),
+        url: `${SITE_URL}/${lang}/skills/${skill.slug}`,
+        lastModified: modDate,
         changeFrequency: "monthly",
-        priority: 0.6,
+        priority: lang === "en" ? 0.8 : 0.7,
       });
     }
   }
-
-  // Gemini 4 合集详情页：同图片库，只有带提示词的作品有详情页
-  const gemini = getGeminiLibrary();
-  for (const c of gemini.cases.filter((x) => x.prompt && !isPromptNoindexed("gemini-4", x.id))) {
-    const gemDate = c.addedAt || c.postedAt || gemini.updatedAt;
-    for (const lang of LANGS) {
-      entries.push({
-        url: `${SITE_URL}/${lang}/prompts/gemini-4/${c.id}`,
-        ...(gemDate ? { lastModified: new Date(gemDate) } : {}),
-        changeFrequency: "monthly",
-        priority: 0.6,
-      });
-    }
-  }
-
-  // Claude 动画提示词库的详情页不进 sitemap：canonical 指向 Claude 5.5 库的同一作品页（2026-11-21），
-  // 只有列表页（上面 STATIC_PATHS 里的 /prompts/claude-animation）参与收录。
 
   return entries;
 }

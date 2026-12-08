@@ -4,6 +4,7 @@ date: "2025-12-01"
 category: "出海"
 tags: ["出海工具", "独立开发", "需求挖掘", "SEO", "推广营销"]
 excerpt: "独立开发出海工具合集，覆盖需求挖掘、产品开发、推广营销三大阶段。"
+coverImage: "/blog/indie-dev-going-global-tool-collection/cover.png"
 ---
 
 独立开发出海工具合集

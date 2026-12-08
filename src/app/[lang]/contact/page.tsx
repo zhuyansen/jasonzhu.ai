@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import TrackedLink from "@/components/TrackedLink";
+import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 import { type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
 
@@ -14,10 +15,12 @@ export async function generateMetadata({
   const isZh = lang === "zh";
   return withSocialCards(
     {
-      title: isZh ? "联系 Jason Zhu" : "Contact Jason Zhu", // 站名由 layout 的标题模板加，这里再写一遍会重复
+      title: isZh
+        ? "联系 Jason Zhu：企业 AI 培训、GEO 咨询与出海顾问"
+        : "Contact Jason Zhu: AI Training, GEO & Indie SaaS Advisory", // 站名由 layout/fitTitle 自动处理
       description: isZh
-        ? "联系 Jason Zhu（祝彦森）：企业 AI 实战培训、出海技术咨询、GoSail Club 社群合作及媒体约稿。"
-        : "Contact Jason Zhu for enterprise AI training, going-global technical consulting, GoSail Club partnerships, and media inquiries.",
+        ? "直邮 jason@jasonzhu.ai 或微信 GoSail_AI：企业 Claude Code 实战内训、出海收款/MoR 与 GEO 可见度诊断、开源数据媒体引用，工作日 24 小时内回复。"
+        : "Email jason@jasonzhu.ai or DM @GoSailGlobal for enterprise AI workshops, GEO audits, MoR payment advisory, and Zenodo dataset press quotes (24h reply).",
       alternates: {
         canonical: `https://jasonzhu.ai/${lang}/contact`,
         languages: {
@@ -166,7 +169,7 @@ export default async function ContactPage({
             className="p-3.5 rounded-lg bg-white border border-blue-100 hover:border-blue-300 transition-colors"
           >
             <p className="font-semibold text-gray-900">
-              {isZh ? "开源 AI Agent Skills 供应链安全论文（130K 快照）" : "AI Agent Skills & MCP Supply-Chain Security (130K)"}
+              {isZh ? "开源 AI Agent Skills 供应链安全论文（105K 快照）" : "AI Agent Skills & MCP Supply-Chain Security (105K)"}
             </p>
             <p className="font-mono text-blue-700 mt-1">DOI: 10.5281/zenodo.24420919</p>
             <p className="text-gray-500 mt-0.5">
@@ -383,6 +386,7 @@ export default async function ContactPage({
           </Link>
         </div>
       </div>
+      <GeoCoreLinksCard lang={lang} compact />
     </div>
   );
 }

@@ -4,7 +4,7 @@
 
 **怎么查现状：**
 - 事实和学术索引：agent-skills-hub 仓库的 `python3 ops/geo/entity_audit.py --mode molecule --no-save`，一共 8 项。第 7 项（各处事实是否一致）每天跑，第 8 项（学术索引）每周一跑，结果进 ASH 的「数据四件套日报」邮件，有问题时邮件标题会提示。
-- 关系边：ASH 的 `python3 ops/geo/entity_edges.py --json`（12 条，读 sitemap 每种模板，约 200 页；GIGALinks 冻结页上的发现单列到 2027-01-01），每天跑，结果在日报「🔗 实体关系」；本站的 `node scripts/check-entities.mjs`，每天跑。
+- 关系边：ASH 的 `python3 ops/geo/entity_edges.py --json`（14 条，读 sitemap 每种模板，约 210 页；GIGALinks 冻结页上的发现单列到 2027-01-01），每天跑，结果在日报「🔗 实体关系」；本站的 `node scripts/check-entities.mjs`，每天跑。
 - 效果：GEO 面板（[`PANEL.md`](PANEL.md)），每周一自动跑。实体图谱看三样：不带品牌名的题有没有引用本站；AI 搜的不带品牌名的词，我们在 Google 前 20 有几条；品牌词（`brand_serp`）本站排第几。
 
 **每一轮记四样：** 证据（怎么查到的，能复现）→ 改了什么（提交号）→ 怎么验证 → 效果看哪一项、哪天看。改动同时在 [`experiments.json`](experiments.json) 记一条，面板周报才对得上。
@@ -15,22 +15,201 @@
 
 | 事项 | 谁 | 什么时候 | 状态 |
 |---|---|---|---|
-| ASH 每日任务第一次带 12 条关系规则和冻结单列：Entity relations 那步成功；日报「🔗 实体关系」写明按模板的覆盖（约 200 页）、0 个问题、🧊 冻结约 199 条 | Claude | 11-27 20:20 UTC 那次跑完后 | ⏳ |
+| 12-06 两处修复上线后的线上核对：本站 /zh/prompts/chatgpt-images-2-6 有署名和 `author`、/en 那页（冻结）没变；ASH /about/、/ai-info/ 没有 wikidata.org 链接，关系检查线上 0 个问题、🧊 约 255 条（其中第 14 条 48 条） | Claude | 12-06 部署完成后 | ⏳ ASH 部署运行 `47624620230`；核对结果记在下一轮 |
+| ASH 首页壳上的两条 Wikidata 死链（首页是冻结页，/zh/、/submit/、/book/ 等照它的壳生成，共 24 页 48 处）：改动放在 ASH 分支 `entity/gigalinks-frozen-fixes` | Claude | 2027-01-02 | ⏳ 到那天之前关系检查把它们记为 🧊 冻结 |
+| 每周知识图谱检查补两项：Google 趋势里名字后面写的是职业还是「Topic」；带编号（kgmid）搜的结果每次抽 3 次。脚本在本机，不在仓库 | 你定方案，Claude 改 | 等你定 | ⬜ |
+| 「他是谁」那一行缺第三方登记：现成能用的是英国公司登记和 ORCID 加 Zenodo 上的 7 个作品；「前大厂算法工程师」没有登记可查。标准简介要不要改成创始人打头 | 你定 | 等你定 | ⬜ |
+| 「JasonZhu.AI」一名三用：本人的别名、网站名、AI 快讯的作者机构用的是同一个名字；快讯页另有一个没带 `@id` 的 Person（约 460 页） | 你定，Claude 改 | 等你定 | ⬜ 两个方案：从本人别名里拿掉，或者给快讯的作者机构改名 |
+| 本站全站 JSON-LD 里的 ASH 节点只写引用（`@id`、name、url，加 founder → #person）：分支 `entity/gigalinks-frozen-fixes`（`5bf76ed`）。这个节点在 `[lang]` layout 里，合并后 `src/lib/frozen-pages.ts` 的 32 个冻结页（含 /en、/en/about）都会变，所以没上 main。要你定：现在合（冻结页跟着变，在 experiments.json 记 events，读数时扣掉），还是 2027-01-02 和 ASH 的冻结分支一起合 | 你定，Claude 合 | 你说现在，或 2027-01-02 | ⏳ 分支本地构建过：21 页 `check-entities.mjs` 通过，各页的 ASH 节点只剩 6 个键（含 `@context`）；合并后对线上再跑一次 |
+| ASH 关系检查补两条：同一个 `@id` 各页 sameAs 要一致（第 13 条）；第 11 条按 `public/blog` 加博客 sitemap 查，整页没有 JSON-LD 也报（两个博客目录页不算） | Claude | 12-01 | ✅ ASH `42f24e8c`，线上 200 页 0 个问题、🧊 199，新规则没报出新问题；在线上 HTML 上还原 11-29 两种情况，两条都报出 |
+| ASH 每日任务第一次带 12 条关系规则和冻结单列：Entity relations 那步成功；日报「🔗 实体关系」写明按模板的覆盖（约 200 页）、0 个问题、🧊 冻结约 199 条 | Claude | 11-27 20:20 UTC 那次跑完后 | ✅ 2026-11-29 已核对（run `46099785525` 11-28 与 `46211053675` 11-29 连续两次全绿：12 条规则、200 页 / 480 段 JSON-LD / 12 档案、0 抓取失败、0 个问题、🧊 冻结 199 条［第2条24/第8条56/第12条119］，邮件均已发出） |
 | 第一次带新检查的定时运行：「分数进了仓库」那步通过、子查询自检通过、邮件里有品牌词名次 | Claude | 2026-11-30（周一）跑完后 | ⏳ |
-| Search Console 看 4 个品牌词（jasonzhu.ai、jasonzhu ai、jason zhu gosail、gosail club）的展示、平均名次和落地页：只作诊断，品牌词达标仍按每周 3 次抽样算；产品词、公司词另列一组（v2.6） | Claude | 和 11-30 的读数一起 | ⏳ |
-| v2.6 第二批，衡量口径：full 模式的 Layer B、C 退役；每周加 3 道消歧题（先拿存下的回答回放打分，额度等你定）；「数据被用却没署名」逐条核出处，加一列新口径；「不带品牌名的词进 Google 前 20」加一列只比两期都查到的同一个词的口径 | Claude | 11-30 读数前后 | ⬜ |
-| ASH 冻结页的同类修复：分支 `entity/gigalinks-frozen-fixes`（`08fa81f8`）合并上线。改的是首页 `index.html`（所有 SPA 页都继承它的 `twitter:site` 和首页那份 Person）、场景页和日报的模板、/blog/securing-117k-ai-skills/ | Claude | 2027-01-02（GIGALinks 01-01 读完以后） | ⏳ 01-02 起检查不再把这些算冻结，合不合并都会报 |
-| ASH 的 MCP server card（`/.well-known/mcp/server-card.json`）手写着 267,000+，线上实际是 287,000+；在事实检查 20% 的容差内，所以没报。改成构建时和 llms.txt 一起填 | Claude | 第二批一起 | ⬜ |
-| 你本人的 3 件：X @GoSailGlobal 简介第一行改成 jasonzhu.ai，gosaillab.com 挪到后面并写明是 MCN 服务，location 不放品牌名；GitHub 简介的 DOI 换成总 DOI 24386242，去掉「105k」，不写会变的数字；ORCID 上 5 个旧版本作品换成最新版本（要登录） | 你 | 有空时，一共约 20 分钟 | ⬜ |
-| 要你定的 3 件：关于页正文写不写分工（ASH 由 GoSailGlobal LLC 运营、GoSail Lab 是你的 MCN 服务、ORCID 写进正文；只写文字，不加节点）；Wikidata 产品条目 Q141986406 的 P2037 = zhuyansen（建议只监测，要动只删不增，由你提交）；每周 3 道消歧题要花的 Perplexity 额度 | 你 | 不急 | ⬜ |
-| OpenAlex：130K 数据集（W7167922915）仍在 A5009989201「竹彦 森」名下。《Backlink Spam List》（W7237096646，重复记录 W7237007813）11-26 已挪回 A5163069727，这个作者页的 9 个作品都是你的，但没挂 ORCID；按 ORCID 查不到作者（11-27 查） | OpenAlex 客服 | 等回复；回复发到你 OpenAlex 账号的邮箱 | 🟡 11-24 Claude 在你的 Chrome 里用你的 OpenAlex 账号提了两张工单：请求 28329（130K）、28427（Backlink Spam List）。28427 对应的作品已挪回，工单是否结案没核实；认领、合并作者页不做 |
+| Search Console 看 4 个品牌词（jasonzhu.ai、jasonzhu ai、jason zhu gosail、gosail club）的展示、平均名次和落地页：只作诊断，品牌词达标仍按每周 3 次抽样算；产品词、公司词另列一组（v2.6） | Claude | 和 11-30 的读数一起 | ✅ 2026-11-30 已读：10-30 到 11-27 平均名次 jasonzhu.ai 1.3（美国 4.0，只有 6 次展示）、jasonzhu 2.4（美国 5.3）、jasonzhu ai 3.8（美国 7.5），gosail 相关的词没有展示。和起点持平，没达到「美国连着两周进前 3」。OpenSEO 排名追踪（美国，11-29、11-30 两次一致）：jasonzhu.ai、jasonzhu ai、jason zhu gosail 第 1，jasonzhu 桌面第 11、手机第 13→15，gosail club 前 20 没有本站。产品词、公司词那组还没列 |
+| v2.6 第二批，衡量口径（12-01 你同意消歧题的额度） | Claude | 12-01 | ✅ Layer B、C 退役（ASH `42f24e8c`）；每周 3 道消歧题、「没署名（逐条核对）」新列、配对口径、品牌词产品组和公司组、爬虫诊断行（本站 `8d38ed93`）。周一 12-07 第一次带上；配对口径 12-14 才有第一次读数 |
+| ASH 冻结页的同类修复：分支 `entity/gigalinks-frozen-fixes`（`08fa81f8`；11-30 加 `1c46810f`：去掉 404 的 Smithery 链接、3 处机构节点加 `@id`，先合了一次 main）合并上线。改的是首页 `index.html`（所有 SPA 页都继承它的 `twitter:site` 和首页那份 Person）、场景页和日报的模板、/blog/securing-117k-ai-skills/ | Claude | 2027-01-02（GIGALinks 01-01 读完以后） | ⏳ 01-02 起检查不再把这些算冻结，合不合并都会报 |
+| ASH 的 MCP server card 数字改成构建时填 | Claude | 12-01 | ✅ ASH `42f24e8c`，由 `generate-llms-txt.mjs` 照首页填，线上 291,000+ 和首页一致 |
+| 你本人的 3 件：X 简介、GitHub 简介、ORCID 旧版本作品 | 你 / Claude | 12-01 | ✅ GitHub 简介换成总 DOI 24386242；X 简介第一行 jasonzhu.ai、MCN 写明、location 清空；ORCID 5 个旧版本作品换成最新版（24435484、24432849、24432852、24432855、24432843），公开接口核对 7 个作品都挂最新版 |
+| 要你定的 3 件（12-01 都定了） | 你 | 12-01 | ✅ 关于页写分工：/zh/about 已上（本站 `91ef9b18`），/en/about 是冻结页，01-02 随名单解冻出现；Wikidata P2037 只监测不动；消歧题额度同意（四家各 3 次，每周约 $0.17） |
+| OpenAlex：130K 数据集（W7167922915）仍在 A5009989201「竹彦 森」名下（11-30 查；这个作者页另一个作品是 1986 年的日文核聚变论文，不是你）。《Backlink Spam List》那张工单 11-29 客服回信结案，两条记录都在 A5163069727，11-30 用接口核对属实；这个作者页没挂 ORCID | OpenAlex 客服 | 12-05 | ✅ 2026-12-05 客服回信，28329 处理完。接口核对：W7167922915（总 DOI 21292798，和版本 DOI 21292799 是同一个作品）作者「Zhu, Jason」挂在 A5163069727，这个作者页带 ORCID 0009-0000-2894-6285，共 10 个作品；A5009989201 只剩 1986 年那篇 W586408757。以后再挂错按 help.openalex.org/how-to/fixing-authors 自己改 |
 | B 站改名、写简介（现在是「香菇的猪」、简介空），改好后告诉 Claude 加回 sameAs | 你 | 不急 | ⬜ 11-24 已从 sameAs 拿掉 |
 | 学术外联 | 你 | 等回复 | 🟡 两封邮件（SkillProbe 一作、NVIDIA 一作）和更正信都已发，LinkedIn 邀请已发；不再追加。回复记在 `~/出海/specs/2026-11-22-academic-outreach.md` 末尾 |
 | SSRN 两篇换成 1.1 版 | SSRN 客服 | 等邮件 | ⏳ 不再跟进；审核通过后看一眼是不是 1.1 版（`papers/SSRN-revision-notes-2026-11-21.md`） |
 
 **不做了（2026-11-24 定）：** Wikidata 人物条目和 6 个作品条目（有 2–3 家独立媒体报道后再议，条件见 SOP Phase 3）；OpenAlex 认领、合并作者页、补 DOI；为进学术索引去找 Semantic Scholar 收录、arXiv 背书；Hugging Face、Kaggle 补回链；Zenodo 单位写法统一；追安全论文 1.0 版 DOI `24420920` 的登记（已被 1.1 版取代，站上用总 DOI `24420919`；11-24 查总 DOI 和 1.1 版 `24432858` 都能解析）。
 
-**最近办完：** v2.6 第一批，补检查、修错（11-27，见下）：ASH 非冻结页修好（`e200ca6e`），关系检查扩到每种页面模板、12 条规则、冻结页单列（`63cef48a`），11-27 06:31 UTC 上线后线上 200 页 0 个问题；事实检查 18 个来源 0 处冲突；公司官网改成 44 条规则、加别名 BRICKAI（Cloudflare `49ac6ae7`）；本站 `check-entities.mjs` 改成和 PERSON_PROFILES 逐条比、读不到 Person 就失败，SOP 2A、2B、2D 写明不做；冻结页的修复在 ASH 分支上，2027-01-02 合并。ASH 审计第 8 项认不出「混了别人作品的作者页」也一起修了（`63cef48a`）。ASH 每日任务第一次带「实体关系」检查，9 条都过（11-26，定时运行 `45745517933`，提交 `996dcf4`）：Entity relations 那步成功；线上 12 个页面（8 篇博客）、25 段 JSON-LD、12 个本人档案，0 处问题，没有页面抓取失败；日报里有「🔗 实体关系」一节，写的是「✅ 9 条都过」；13 个离线测试也通过，修复前混在一起的图照样报出 1–8 条。11-27 更正：这次「都过」只覆盖这 12 页，全站另有 36 页违反第 8 条，产品的 founder 断了也报不出来，见 v2.6。130K 数据集两个站的 `@id` 对上（11-25，ASH `4e90ec7`，09:11 UTC 上线）：首页和 /ai-info/ 的数据集 sameAs 里有总 DOI，identifier 仍是版本 DOI，所有 JSON-LD 都能解析，线上 9 条关系规则 VERIFIED；ASH 每天查人和公司分开（11-25，ASH `a57a0f5`）：9 条规则写成 `ops/geo/entity_edges.py`，并进审计第 1 项，每日 analytics 任务跑，日报加「实体关系」一节；改之前的文件查出 18 处，现在线上 0 处。公司官网看得见的 X 改标成创始人的（11-25，Cloudflare 版本 `786a9182`）；ASH 站人和公司拆开上线（11-25，`77e2eb2`）：线上 12 个页面的 JSON-LD 按 9 条查 0 个问题，上线前同一脚本查出 25 个；ASH 审计第 1–7 项 VERIFIED；jasonzhu.ai 实体检查通过；公司官网 gosailglobal.com 改好（11-25，Cloudflare 版本 `06c7b1de`）：Organization 补 `@id`、founder → #person、subOrganization → ASH，sameAs 只留公司 LinkedIn，9 处 X 链接去掉 rel="me"；线上 7 个页面和改后的文件逐字节一致；本人的别名去掉公司名 GoSailGlobal，实体检查加第 5 条（11-24，`9b68f62`，线上 21 页通过）；SOP 文档更正（11-24，`81d2e18`）：文首状态改成维护规则，Wikidata 个人条目写「不做」，个人档案 13 个改 12 个，第 5 节清单和外联文案里的 DOI 换成总 DOI；X 的 website 从 gosaillab.com 改成 jasonzhu.ai（11-24，你本人改的；`api.fxtwitter.com` 和 twitterapi.io 都读到）；npm 两个旧 token（`agentskillshub-4`、`agentskillshub -3`）删了，jasonzhu0526 账号下只剩 3 个早已过期的；2027-01 起跳过 2FA 的 token 不能直接发布，下次发版要换方式（11-24）；Google Scholar 个人页设成公开，不登录能打开了（11-24）；YouTube 频道加了 jasonzhu.ai 链接（11-24）；ORCID 加任职（11-22）；npm 两个包发布 cli 0.5.1、mcp 0.3.1（11-22）；Zenodo 纠错新版本 24432849、24432852、24432855、24432843、24432858、24435484，重复记录 24435488/89/90 指向正版，GitHub、HF、Kaggle 镜像和 dev.to 文章同步改正，给 Polar 的更正信已发（11-22）；每日实体检查 `check-entities.yml` 上线（11-22）。
+**最近办完：** 按外部质疑复核（12-06，见下）：收回「2 天上知识图谱」的说法，两个站拿掉被删的 Wikidata 链接，ASH 关系检查加第 14 条，中文图片库列表页补署名。v2.6 第二批（12-01，见下）：衡量口径、提示词库 1,495 页署名、三句标准简介、ASH 两条新检查。OpenSEO 实体检查报的三处（11-29，见下）：ASH /ai-info/、/about/ 的机构 sameAs 和首页一样是 9 个（`f1f9734`），两篇博客中英 4 页补 BlogPosting（`3468e96`），部署运行 `46276155226` 上线后，关系检查线上 200 页 0 个问题，博客 12 篇都有作者边；事实检查 18 个来源 0 处冲突；本站那份 ASH 节点在分支上，等你定。v2.6 第一批，补检查、修错（11-27，见下）：ASH 非冻结页修好（`e200ca6e`），关系检查扩到每种页面模板、12 条规则、冻结页单列（`63cef48a`），11-27 06:31 UTC 上线后线上 200 页 0 个问题；事实检查 18 个来源 0 处冲突；公司官网改成 44 条规则、加别名 BRICKAI（Cloudflare `49ac6ae7`）；本站 `check-entities.mjs` 改成和 PERSON_PROFILES 逐条比、读不到 Person 就失败，SOP 2A、2B、2D 写明不做；冻结页的修复在 ASH 分支上，2027-01-02 合并。ASH 审计第 8 项认不出「混了别人作品的作者页」也一起修了（`63cef48a`）。ASH 每日任务第一次带「实体关系」检查，9 条都过（11-26，定时运行 `45745517933`，提交 `996dcf4`）：Entity relations 那步成功；线上 12 个页面（8 篇博客）、25 段 JSON-LD、12 个本人档案，0 处问题，没有页面抓取失败；日报里有「🔗 实体关系」一节，写的是「✅ 9 条都过」；13 个离线测试也通过，修复前混在一起的图照样报出 1–8 条。11-27 更正：这次「都过」只覆盖这 12 页，全站另有 36 页违反第 8 条，产品的 founder 断了也报不出来，见 v2.6。130K 数据集两个站的 `@id` 对上（11-25，ASH `4e90ec7`，09:11 UTC 上线）：首页和 /ai-info/ 的数据集 sameAs 里有总 DOI，identifier 仍是版本 DOI，所有 JSON-LD 都能解析，线上 9 条关系规则 VERIFIED；ASH 每天查人和公司分开（11-25，ASH `a57a0f5`）：9 条规则写成 `ops/geo/entity_edges.py`，并进审计第 1 项，每日 analytics 任务跑，日报加「实体关系」一节；改之前的文件查出 18 处，现在线上 0 处。公司官网看得见的 X 改标成创始人的（11-25，Cloudflare 版本 `786a9182`）；ASH 站人和公司拆开上线（11-25，`77e2eb2`）：线上 12 个页面的 JSON-LD 按 9 条查 0 个问题，上线前同一脚本查出 25 个；ASH 审计第 1–7 项 VERIFIED；jasonzhu.ai 实体检查通过；公司官网 gosailglobal.com 改好（11-25，Cloudflare 版本 `06c7b1de`）：Organization 补 `@id`、founder → #person、subOrganization → ASH，sameAs 只留公司 LinkedIn，9 处 X 链接去掉 rel="me"；线上 7 个页面和改后的文件逐字节一致；本人的别名去掉公司名 GoSailGlobal，实体检查加第 5 条（11-24，`9b68f62`，线上 21 页通过）；SOP 文档更正（11-24，`81d2e18`）：文首状态改成维护规则，Wikidata 个人条目写「不做」，个人档案 13 个改 12 个，第 5 节清单和外联文案里的 DOI 换成总 DOI；X 的 website 从 gosaillab.com 改成 jasonzhu.ai（11-24，你本人改的；`api.fxtwitter.com` 和 twitterapi.io 都读到）；npm 两个旧 token（`agentskillshub-4`、`agentskillshub -3`）删了，jasonzhu0526 账号下只剩 3 个早已过期的；2027-01 起跳过 2FA 的 token 不能直接发布，下次发版要换方式（11-24）；Google Scholar 个人页设成公开，不登录能打开了（11-24）；YouTube 频道加了 jasonzhu.ai 链接（11-24）；ORCID 加任职（11-22）；npm 两个包发布 cli 0.5.1、mcp 0.3.1（11-22）；Zenodo 纠错新版本 24432849、24432852、24432855、24432843、24432858、24435484，重复记录 24435488/89/90 指向正版，GitHub、HF、Kaggle 镜像和 dev.to 文章同步改正，给 Polar 的更正信已发（11-22）；每日实体检查 `check-entities.yml` 上线（11-22）。
+
+---
+
+## 2026-12-06 · 按外部质疑复核：知识图谱、失效链接、署名
+
+### 证据
+
+- **「2 天上知识图谱」说错了。** 12-05 有外部质疑，照对方的查法重查（Google 知识图谱公开接口按名字和编号查，Google 趋势搜索框，带不带编号各搜一次）：
+  - 公开接口里「Jason Zhu」有 18 个只有名字的同名节点，「Yansen Zhu」1 个；中文名、网站、产品、公司都查不到。12-02 只看了前几条，记成 3 个。
+  - 右边的知识面板是自己建的搜索资料页（Search Profile）带出来的。Google 发布资料页时的原话是，建资料页 "can trigger or enhance a Knowledge Panel"。它很薄：名字下面没有「他是谁」，背后的编号在公开接口里查不到，在 Google 趋势里只写「Topic」。
+  - 所以面板靠的是 X 上的关注数，不是这两周的实体工作，也不是第三方的认可。
+- **接口里的分数不是权威度。** Google 文档对 resultScore 的定义是 "An indicator of how well the entity matched the request constraints"。只有名字的节点，不管是谁名下的，搜全名都是 24 分；我们的节点全是 24。有「他是谁」那一行的节点，背后有第三方登记（专利、学术、百科）。
+- **「带编号搜」这个查法不稳。** 同样的参数（美国、英文、不登录），带「Yansen Zhu」那个编号搜：12-05 一次，前 9 条里 6 条是本人的页面；12-06 三次，都是 0 条，面板在左在右也在变。直接搜「Jason Zhu」：12-02、12-03 是 3 次出 1 次面板，12-06 是 3 次 0 次。
+- **Wikidata 删了两个条目。** 产品条目 Q141986406 和 130K 数据集条目 Q141735092 在 12-05 00:32 UTC 被删，理由是不符合收录标准（"Does not meet the notability policy"）。ASH 的 /about/、/ai-info/ 和首页壳还链着它们，每日关系检查 13 条规则没有一条报。本站 12-05 已拿掉（`758ca502`），当时没记进 `experiments.json`。
+- **读得最多的页里还有没署名的。** 爬虫日志里 AI 回答时现读最多的 19 页，开头没署名的有 7 页：6 页是冻结页，1 页是没冻结的 /zh/prompts/chatgpt-images-2-6。
+- **12-19 分享稿做了一遍全稿事实核对**（41 页，改了 26 页）。几处和本文有关：「AI 现场读了本站 6,582 次」是全部请求，读页面是约 5,800 次；「没署名 9 → 2」是 12-01 同一期的两个口径；快讯页约 460 页的发布者没带 `@id`，12-01 的抽样审计没抽到。
+
+### 改了什么
+
+- **本站（`758ca502`，12-05）：** 两条 Wikidata 链接从 `src/lib/profiles.ts` 拿掉，全站 JSON-LD 里 Agent Skills Hub 节点的 sameAs 只剩 Crunchbase；/research、llms.txt 同步。这个节点 32 个冻结页都带，这次补记进 `experiments.json`。
+- **本站（本次）：** /zh/prompts/chatgpt-images-2-6 开头加署名，CollectionPage 加 `author` → `#person`。/en 那页是冻结页，不动，名单解冻后随同一段代码出现。
+- **ASH（`23bed325`）：** /about/、/ai-info/ 拿掉两条死链。关系检查加第 14 条：sameAs 里不能有已经失效的链接（名单 `RETIRED_SAME_AS`），冻结页和壳页上的记为冻结；第 13 条比较各页 sameAs 时不算已失效的链接。实体审计第 2 项改成「已下线」，条目又能查到时才提示复核。
+- **SOP：** Wikidata 相关的 11 处改成现状；维护规则加第 7 条（sameAs 里每条链接都要打得开，失效的记进名单）。
+- **对外说法：** 统一成「有知识面板，是自己建的搜索资料页带出来的，很薄」，不再说「2 天上知识图谱」。带编号查出来的结果不当证据用，这类读数至少抽 3 次。
+- **Google Scholar 个人页**的机构栏改成和标准简介一致（Founder, Agent Skills Hub and GoSailGlobal LLC）。
+
+### 怎么验证的
+
+- 本站这次：改前改后同一环境各构建一次，32 个冻结页 64 个 .html/.rsc 归一化后 0 处差异，只有目标页的两个文件变了；`tsc`、`eslint` 通过。上线后的线上核对在当前待办。
+- 本站 12-05 那次：12-06 逐页抓 32 个冻结页，都带 Agent Skills Hub 节点，没有一页还有 wikidata.org。
+- ASH：ops/geo 测试 99 条全过（新加 11 条；把新逻辑逐处改坏，每次都有测试报错）；前端脚本测试 435 条全过；冻结守卫无违规；生成器改前改后各跑一次，36 个文件里只有 /about/、/ai-info/ 不同，差的就是这 3 行。上线前用新规则查线上 210 页：报出 3 处（正是这次改的），冻结页和壳页上 48 处记为冻结。上线后的线上核对在当前待办。
+
+### 效果看哪一项、哪天看
+
+- 每天：ASH 日报「🔗 实体关系」应为 0 个问题；冻结条数约 255 条，其中第 14 条 48 条是新规则查出的旧问题。
+- 12-07 周一：每周知识图谱检查（光搜名字 3 次出几次面板、编号有没有长出描述）。
+- 2027-01-02：两个站的冻结修复分支合并，ASH 首页壳的两条死链拿掉，冻结页补署名。
+- 这一轮没有新的面板读数：改的是说法、死链和一页署名，不是能在周报里测出来的改动。
+
+---
+
+## 2026-12-01 · v2.6 第二批：衡量口径、署名、标准简介
+
+### 证据
+
+- 12-01 GIGALinks 第一次读数（ASH 40 题面板）：四家都测不出效果，Perplexity 方向偏正（处理组比对照组多涨 19 个百分点，要差约 40–50 个才算测出）。冻结守卫查出 3 个改了冻结页源文件的人工提交，补记进 ASH `experiments.json`。
+- 本站冻结页 11-28、11-29 被改过两次没记 events（`51263db`、`cb29d35`），补记（`d1935563`）。`cb29d35` 的范围比原来说的大：还去掉了页头的小标，改了冻结的 /en 首页。
+- 爬虫日志：最近 30 天 AI 回答时现抓的内容页里，前 10 个有 7 个是 Claude 5.5 提示词库的详情页，正文开头都没写是谁做的。
+
+### 改了什么
+
+- **本站面板**（`8d38ed93`）：每周 3 道消歧题（单独一套，三档打分）；「没署名（逐条核对）」新列，旧列保留；「不带品牌名的词进前 20」加配对口径；品牌词另列产品组、公司组（Search Console，本站和 ASH 两个属性）；爬虫诊断行（去掉首页固定抓取和我们自己的测试，实体主页、内容页分开）。
+- **本站页面**（`91ef9b18`，上线 `02849b15`）：提示词库详情页和中文列表页共 1,495 页开头加署名，页面 JSON-LD 加 WebPage `author` → `#person`；/zh/about 写分工和 ORCID；201 个非冻结博客的作者卡换成本人标准简介。冻结页按名单条件渲染保持原样。三句标准简介在 `ops/geo/entity-bios.json`。页尾和 /en/about 的改动在分支 `entity/gigalinks-frozen-fixes`（`79964497`）。
+- **ASH**（`42f24e8c`、`72a2e789`）：full 模式 Layer B、C 退役；MCP card 构建时填数；关系检查加第 13 条、第 11 条扩到全部博客页；`brand-facts.json` 加 `standard_descriptions`，/about/、/ai-info/、llms.txt 开头用标准简介；首页那份在分支 `210f43a7`。
+- **公司站**：meta、og 和 Organization `description` 换成公司标准简介（Cloudflare 版本 `83f57976`）。
+- **GitHub 简介**换成本人标准说法和总 DOI。
+- **ASH GIGALinks 读数工具**改成直连 DataForSEO（12-01 你定，不再走 AIsa），回放 11-17 存档 130/130 一致。
+
+### 怎么验证的
+
+- 本站：base 和改动后各构建一次，32 个冻结页 64 个 .html/.rsc 归一化后 0 处差异；上线后抽 3 个冻结页一致；实体检查 21 页加改动页通过。
+- ASH：ops/geo 测试 88 条全过；部署运行 `46679676222` 后线上关系检查 200 页 0 个问题、🧊 199；事实检查 18 个来源 0 冲突；冻结守卫 0 违规。
+- 面板：消歧题回放 59 个回答，打分和人工判断一致；11-23 回放旧列 8 个回答、9 次命中、4 个只命中 Waffo，和附录 D 对上；604 个回答的旧字段 0 处不同。
+
+### 12-01 晚上补的
+
+- 本人英文标准简介去掉中文名（「Jason Zhu (Yansen Zhu) is …」）：本站 `374d0ab8`、ASH `a506fd14`，两个冻结修复分支 `3f61a04d`、`b509559f`。
+- 补记 events：本站 `fa6a89f0`（`bb057316`）、ASH `b238fcd8`（`23b2c221`）；ASH 冻结守卫名单加 `HomepageSponsorRails.tsx` 等 43 个只在首页用的文件（`c901d54f`）。回放又查出 ASH 11-28 的 `745a9d61`、`d11f1cc7`、`e8bba7e1` 改了首页组件没记，等你定。
+- ASH 加 130K 数据集的复现 notebook（`529c4460`，带 Open in Colab 链接）；插件 Reply Filter for X 的 README 和官网加商店链接、作者和 SoftwareApplication JSON-LD（插件仓库 `7c5081d`）。
+- ORCID 5 个旧版本作品换成最新版。
+
+### 效果看哪一项、哪天看
+
+- 12-07 周一面板：消歧题第一次读数、爬虫诊断行、品牌词产品组和公司组。
+- 12-14：配对口径第一次读数。
+- 12-15、2027-01-01：GIGALinks 第二、三次读数。
+
+---
+
+## 2026-11-30 · v2.6 补二：站外查询查出的四处
+
+### 证据
+
+11-30 OpenSEO 二开加了「站外查询」：审计后把站上 JSON-LD 里的实体逐个拿到站外核对（sameAs 的链接打不打得开；Wikidata、Wikipedia、DBpedia、OpenAlex 里有没有）。在 ASH 的完整审计（2,000 页，200 个实体，查前 25 个）上查出四处，我们自己的 12 条规则一处都没报。本站的完整审计（2,700 页）同样查了一遍，没有打不开的链接。
+
+- **ASH 机构 sameAs 里的 Smithery 链接是 404：** `smithery.ai/server/m17551076169/agentskillshub`。Smithery 把地址改成了 `/servers/`，新地址下也没有这个条目；它 10 月底并入 Arcade 后目录只剩两百来个。12 条规则不查 sameAs 链接打不打得开。
+- **两个「Agent Skills Hub」机构：** 一个带 `@id`（11 页），一个不带（4 页）。不带的是博客 Article 的 publisher、/stats/ 的 creator、/how-we-grade/ 和 /agent-skills-directories/ 的 author，共 10 处。
+- **两个「Jason Zhu」：** 带 `@id` 的（10 页）和不带的（28 页）。不带的在 /best/ 冻结页上，就是 v2.6 已经放在冻结分支里的那处（`08fa81f8`），不是新问题。
+- **本人节点按 GitHub 账号对上了产品的 Wikidata 条目：** Q141986406 的 P2037 = zhuyansen，就是当前待办里「要你定」的那条。不是站上的错。
+- 另外，130K 数据集在 OpenAlex 有记录（W7167922915），站上没链过去。按维护规则「学术图谱只修错，不扩张」，而且这条记录现在还挂在别人名下，不加。
+
+### 决定
+
+Jason 11-30：「修复」。能在不冻结的页面上改的当天改；碰冻结页的放进冻结分支，2027-01-02 一起合并。Smithery 链接首页（冻结）和 /about/、/ai-info/ 共用一份清单，只改一边会让同一个 `@id` 的 sameAs 两处不一致，所以整条放进冻结分支，线上这条 404 还会留到 01-02。
+
+### 改了什么
+
+谁改的：Claude。
+
+| 提交 | 改动 |
+|---|---|
+| ASH `af8b2bd6`（main，已上线） | 7 个博客页 Article 的 publisher 加上 `@id` https://agentskillshub.top/#organization，url 统一带斜杠：check-claude-skill-safety、securing-43k-ai-tools、securing-117k-ai-skills 的 zh/、make-powerpoint-with-claude 和 make-claude-animations-that-dont-look-alike 的中英两版。`check_frozen` 对这次改动没有命中。experiments.json 记了 events |
+| ASH 分支 `entity/gigalinks-frozen-fixes`（`1c46810f`，没合并） | 机构 sameAs 去掉 Smithery，首页 `index.html` 和 `ash-org-ld.mjs` 一起改，都是 8 个；/stats/ 的 creator、`prose-page-html.mjs` 的 author、/blog/securing-117k-ai-skills/ 英文版的 publisher 加 `@id`。先把 main 合进了分支（`ee7b4647`），才改得到 11-29 才有的 `ash-org-ld.mjs`。ash-org-ld、directories-content、founder-ld 三组测试 20 条通过 |
+| OpenSEO 二开（本机，未提交） | 站外查询两处修正：按账号对上、但一边是人一边不是人的 Wikidata 条目只算「待确认」；先查站点自己的实体（带 `@id` 或主页在本站），目录里顺带列出的作者排后面 |
+
+### 怎么验证的
+
+- 7 个博客页上线后（部署运行 `46365786497`）逐页读线上 HTML，publisher 都带 `@id`；冻结的 /blog/securing-117k-ai-skills/ 英文版没变。
+- 上线后在本机对线上跑 `entity_edges.py`：12 条规则、200 页、0 个问题、🧊 199 条、0 个抓取失败、博客 12 篇。
+- 冻结分支没上线，只跑了测试；01-02 合并当天要再看一遍线上，并确认每日关系检查仍是 0 个问题。
+- 站外查询在 ASH 和本站的完整审计上各重跑一遍：本人节点对产品条目那条已显示为「待确认」。
+
+### 没做的
+
+- Wikidata 条目 Q141986406 的 P2037：仍等你定，要动由你提交。
+- 12 条规则里加一条「sameAs 链接要打得开」：没加，站外查询已经能查，要不要并进每日任务等你定。
+
+---
+
+## 2026-11-29 · v2.6 补：OpenSEO 实体检查查出的三处
+
+### 证据
+
+11-29 给 OpenSEO 二开 A（站点审计里加实体检查）做冒烟时，它在线上报出三处。我们自己的检查一处都没报。
+
+- **ASH /ai-info/ 的机构 sameAs 不全：** Agent Skills Hub 机构节点（`@id` https://agentskillshub.top/#organization）列了 6 个 sameAs，首页列了 9 个，少 Glama、Smithery、AlternativeTo。GitHub 仓库网址的大小写也和首页不一样（ZhuYansen / zhuyansen）。/about/ 的同一个节点没写 sameAs。ASH 关系检查的 12 条里，没有一条比较各页 sameAs 是否一致。
+- **ASH 两篇博客没有 JSON-LD：** /blog/pivot-to-trust-layer/、/blog/skill-stack-solo-saas-2026/ 和它们的 zh/ 共 4 页，一段 JSON-LD 都没有，所以也没有作者边。
+  - `entity_edges.py` 第 11 条只查 `blog_pages()` 列出的博客，而这个函数只收仓库里已经带 JSON-LD 的博客。没有 JSON-LD 的博客不在名单里，「博客页没有 JSON-LD」这一种情况永远报不出来。
+  - sitemap 里 blog 模板的 14 页都抓了，但这 4 页没被当成博客。
+- **本站抄了一份 ASH 节点：** jasonzhu.ai 每一页都输出 ASH 节点，带 alternateName 和 2 个 sameAs（Wikidata、Crunchbase），ASH 首页是 9 个。
+
+### 决定
+
+- Jason 11-29 同意三处都改。
+- 改的时候发现，本站那份 ASH 节点写在 `[lang]` layout 里，每一页都有，包括 `src/lib/frozen-pages.ts` 的 32 个冻结页（含 /en、/en/about）。那份名单写明冻结期内「全站共用的组件改了样子也算」，GIGALinks 12-01 就要读数。
+- 所以第三处做好后放在分支上，没有上 main，等你定（见当前待办）。
+
+### 改了什么
+
+谁改的：Claude。
+
+| 提交 | 改动 |
+|---|---|
+| ASH `f1f9734` | 新文件 `frontend/scripts/ash-org-ld.mjs`：ASH 机构的 sameAs 名单，和首页那 9 个一样，顺序也一样。/about/、/ai-info/ 都从它生成。`ash-org-ld.test.mjs`（`npm run test:org-ld`）拿它和首页 `index.html` 逐条比；首页冻结，没改。experiments.json 记了 events |
+| ASH `3468e96` | 4 页各补一段 BlogPosting，值都取自页面本身：headline 是 h1，description 是 meta description，datePublished 是 article:published_time（05-17、05-04），还有 inLanguage，mainEntityOfPage 是 canonical；author 引用 #person，publisher 引用 ASH 机构的 `@id`。pivot 两页有自己的 og:image，才写 image，另外 8 篇也是这样。页面没写更新日期，所以不写 dateModified。experiments.json 记了 events |
+| jasonzhu.ai 分支 `entity/gigalinks-frozen-fixes`（`5bf76ed`，没合并） | 全站的 ASH 节点只留 `@type`、`@id`、name、url 和 founder（指向 #person）。`RELATED_SITES` 去掉 alternateName；sameAs 只给 llms.txt「作者与关联站点」那一行用，llms.txt 的输出不变 |
+| jasonzhu.ai（和这条记录同一个提交） | experiments.json 记了 events：本站页面 0 变更 |
+
+### 怎么验证的
+
+- **改前，线上：**
+  - ASH 关系检查：200 页，0 个问题，VERIFIED。🧊 冻结 199 条，落在 119 页上：第 2 条 24、第 8 条 56、第 12 条 119。三处都没报出来。
+  - 事实检查：18 个来源，0 处冲突。
+  - 本站 `check-entities.mjs`：21 页通过。
+- **金丝雀：** 仓库改好、还没部署时，对线上跑一次关系检查。第 11 条正好报出这 4 页「博客页没有 JSON-LD」（ISSUES_FOUND，4 个问题）。这说明 4 页已经进了博客名单，检查也抓得到。
+- **生成器：** 同一份 dist，改前改后各跑一次 `generate-static-pages.mjs`。只有 /about/、/ai-info/ 两页变了；其余 11 个 SPA 外壳（含冻结的 /analyzer/）和 5 个跳转页逐字节一致。
+- **构建和测试：**
+  - `build:check`（tsc 加 vite）通过，eslint 0 个问题。
+  - `test:org-ld` 2 个通过；从名单里删掉一个网址，测试就失败。
+  - 冻结页守卫：本地查提交范围，没有改冻结页的源文件；推送后守卫运行 `46276155323` 通过。
+- **部署后（运行 `46276155226`）：** 15:31:58 UTC 完成，build、deploy、notify-search-engines 三个 job 都是 success。
+  - 直接抓线上：/ai-info/、/about/ 的机构 sameAs 都是 9 个，和首页逐条一致，顺序也一样。4 个博客网址各有 1 段 BlogPosting，author 的 `@id` 是 #person，publisher 的 `@id` 是 ASH 机构，日期、语言都对，pivot 两页带 image。不带缓存参数去抓，拿到的也已经是新版。
+  - 关系检查（15:32 UTC）：200 页，0 个问题，VERIFIED，没有抓取失败。博客 12 篇（以前 8 篇），JSON-LD 484 段（以前 480 段），节点 2,564 个（以前 2,552 个）。🧊 冻结 199 条，落在 119 页上，第 2 条 24、第 8 条 56、第 12 条 119，和改前一样。
+  - 事实检查：18 个来源，0 处冲突，VERIFIED。
+  - 本站 `check-entities.mjs` 对线上 21 页通过。线上还是 main，ASH 节点还带着 alternateName 和 2 个 sameAs。
+- **本站分支：** tsc、eslint、`check-entities.mjs --static` 都通过。分支本地构建（`next build` 加 `next start`，Supabase 填的是假地址），`check-entities.mjs` 对本地 21 页通过；/en、/en/about、/zh、/zh/about、/en/research、/zh/blog/video-to-live-photo 上的 ASH 节点都只剩 `@context`、`@type`、`@id`、name、url、founder。其他节点的 sameAs 从 14 个网址变成 12 个，少的就是 ASH 那 2 个。删掉 founder 的样例会报「founder 没有指向 #person」，所以精简后这条边照样有人看着。Vercel 的分支预览开着登录保护，没用它验。
+
+### 效果看哪、哪天看
+
+- **ASH 每日任务（从 11-29 20:20 UTC 那次起）：** 日报「🔗 实体关系」应写出博客 12 篇（以前 8 篇），0 个问题。
+- **本站分支合并以后：** 对线上跑一次 `check-entities.mjs`，各页的 ASH 节点只剩 6 个键（含 `@context`）。
+- **2027-01-02：** 两个仓库的 `entity/gigalinks-frozen-fixes` 一起合并，除非你决定提前合并本站这一条。
 
 ---
 

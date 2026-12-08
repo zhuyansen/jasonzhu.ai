@@ -252,8 +252,16 @@ const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI *
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 let D, sel = null, solo = -1, metric = 'b', flight = null, grow = null, morph = null;
 
-try { D = await (await fetch('/data/opus-prompts/universe.json')).json(); D.forEach(c => { if (c.c < 0) c.c = 7; }); }
-catch (e) { document.body.insertAdjacentHTML('beforeend', `<div class="err">${S.err}</div>`); throw e; }
+async function boot() {
+try {
+  const res = await fetch('/data/opus-prompts/universe.json');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  D = await res.json();
+  D.forEach(c => { if (c.c < 0) c.c = 7; });
+} catch {
+  document.body.insertAdjacentHTML('beforeend', `<div class="err">${S.err}</div>`);
+  return;
+}
 
 // —— 星表：发布日、星表编号（按发布先后）、拜耳名（每个星座按收藏前 24 名用希腊字母，α 是收藏最多的那条）——
 const T0 = Date.parse('2026-09-22'), day = s => Math.max(0, (Date.parse(s) - T0) / 864e5 || 0);
@@ -268,7 +276,14 @@ $('sub').textContent = `${S.stars(D.length)} · ${S.consts(CATS.length)}`;
 $('nPrompt').textContent = D.filter(c => c.k > 0).length;
 
 // —— 场景 ——
-const canvas = $('sky'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+const canvas = $('sky');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch {
+  document.body.insertAdjacentHTML('beforeend', `<div class="err">${EN ? '3D view requires WebGL support in your browser.' : '当前浏览器未开启 WebGL，无法显示 3D 星空。'}</div>`);
+  return;
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2400);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.07;
@@ -500,6 +515,8 @@ function frame(now) {
 }
 frame(performance.now());   // 先同步画一帧：页面在后台打开时，没有动画帧也能看到星空
 fromHash();
+}
+void boot();
 </script>
 </body>
 </html>

@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-01",
+ "end": "2026-11-28",
+ "search_type": "web",
+ "groups": {
+  "product": "(?i)agent\\s*-?\\s*skills?\\s*-?\\s*hub|agentskillshub",
+  "company": "(?i)gosail\\s*-?\\s*global|brickai|\\bbrick ai\\b"
+ },
+ "sites": {
+  "sc-domain:jasonzhu.ai": {
+   "product": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   },
+   "company": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   }
+  },
+  "sc-domain:agentskillshub.top": {
+   "product": {
+    "7": {
+     "impressions": 143,
+     "clicks": 46,
+     "queries": 8,
+     "position": 3.2,
+     "us_impressions": 51,
+     "us_position": 3.5,
+     "pages": [
+      {
+       "path": "/",
+       "impressions": 119,
+       "clicks": 46
+      },
+      {
+       "path": "/about/",
+       "impressions": 19,
+       "clicks": 0
+      },
+      {
+       "path": "/stats/",
+       "impressions": 15,
+       "clicks": 0
+      },
+      {
+       "path": "/daily/",
+       "impressions": 14,
+       "clicks": 0
+      },
+      {
+       "path": "/daily/2026-11-03/",
+       "impressions": 14,
+       "clicks": 0
+      }
+     ]
+    },
+    "28": {
+     "impressions": 566,
+     "clicks": 103,
+     "queries": 12,
+     "position": 3.2,
+     "us_impressions": 102,
+     "us_position": 4.1,
+     "pages": [
+      {
+       "path": "/",
+       "impressions": 527,
+       "clicks": 103
+      },
+      {
+       "path": "/stats/",
+       "impressions": 44,
+       "clicks": 0
+      },
+      {
+       "path": "/best/",
+       "impressions": 34,
+       "clicks": 0
+      },
+      {
+       "path": "/daily/",
+       "impressions": 27,
+       "clicks": 0
+      },
+      {
+       "path": "/organization/VoltAgent/",
+       "impressions": 22,
+       "clicks": 0
+      }
+     ]
+    }
+   },
+   "company": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   }
+  }
+ }
+}

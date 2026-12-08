@@ -9,6 +9,7 @@ import {
 } from "@/lib/research";
 import { findWorkByDoi, PERSON_ID, workNode, type Work } from "@/lib/profiles";
 import { fmt, fmtDay, stats as crawlerStats } from "@/lib/ai-crawler-stats";
+import { READINESS_LATEST } from "@/lib/check-counts";
 
 const SITE_URL = "https://jasonzhu.ai";
 
@@ -193,7 +194,7 @@ export default async function ResearchPage({
             className="block p-6 rounded-xl border border-gray-200 bg-white shadow-sm hover:border-blue-300 transition-colors"
           >
             <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
-              <span>{isEn ? "2026-11 · 100 third-party domains · 26 live HTTP checks" : "2026-11 · 100 个第三方域名 · 26 项真实 HTTP 探测"}</span>
+              <span>{isEn ? `${READINESS_LATEST.issue} · 100 third-party domains · ${READINESS_LATEST.checks} live HTTP checks` : `${READINESS_LATEST.issue} · 100 个第三方域名 · ${READINESS_LATEST.checks} 项真实 HTTP 探测`}</span>
               <span>·</span>
               <span>CSV</span>
               <span>·</span>
