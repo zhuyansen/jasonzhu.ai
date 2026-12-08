@@ -18,7 +18,9 @@ export const AUTHOR_NAME = "Jason Zhu";
 export const AUTHOR_ALT_NAME = "祝彦森";
 // 2026-11-24 拿掉「GoSailGlobal」：它是公司名（GoSailGlobal LLC，agentskillshub.top 上的运营公司节点），
 // 放在人的别名里，人和公司就能靠这个名字被并成一个实体。X 账号 @GoSailGlobal 仍在 PERSON_PROFILES 里。
-export const AUTHOR_ALT_NAMES = ["祝彦森", "Yansen Zhu", "zhuyansen", "JasonZhu.AI"];
+// 2026-12-08 拿掉「JasonZhu.AI」（Jason 定）：它是网站名，也是 AI 快讯的作者机构名。放在人的别名里，
+// 故意不署本人名的 AI 快讯会经别名挂回本人。别名每页都输出（冻结页也有），所以和冻结修复一起在 2027-01-02 上线。
+export const AUTHOR_ALT_NAMES = ["祝彦森", "Yansen Zhu", "zhuyansen"];
 
 export const ORCID_ID = "0009-0000-2894-6285";
 export const ORCID_URL = `https://orcid.org/${ORCID_ID}`;
@@ -36,10 +38,17 @@ export const PERSON_PROFILES: { label: string; url: string }[] = [
   { label: "Kaggle", url: "https://www.kaggle.com/yansenzhu" },
   // 2026-12-01 加：本人的旧简历站。Google 对「Yansen Zhu」的 AI 概览把它当成另一个人，和本站对不上。
   { label: "个人简历", url: "https://yansenzhu.cv/" },
+  // 2026-12-08 加（Jason 定）：英国公司登记（Companies House）上本人的任职记录，BRICKAI LIMITED 的董事
+  // （公司编号 16423601，2025-05-01 起）。现成的第三方登记，给「创始人」这个身份撑腰；本人简介同一天改成创始人打头。
+  // 网址写成字面量：scripts/check-entities.mjs 按字面量读这份名单。
+  { label: "Companies House", url: "https://find-and-update.company-information.service.gov.uk/officers/s7YBHm6WTDiJsxEtqvgOZvZRpSM/appointments" },
   { label: "YouTube", url: "https://www.youtube.com/@JasonZhuGoSail" },
   { label: "抖音", url: "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E" },
   { label: "小红书", url: "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90" },
 ];
+
+/** 英国公司登记上本人的任职记录（/about 的分工段也链它） */
+export const COMPANIES_HOUSE_URL = PERSON_PROFILES.find((p) => p.label === "Companies House")!.url;
 
 export type WorkType = "ScholarlyArticle" | "Dataset" | "SoftwareSourceCode";
 

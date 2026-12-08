@@ -1,9 +1,10 @@
 /**
- * 实体关系边检查（2026-11-21 起）。抓页面里的 JSON-LD，查四条：
+ * 实体关系边检查（2026-11-21 起）。抓页面里的 JSON-LD，查下面几条：
  *  1. Person（@id https://jasonzhu.ai/#person）的 sameAs 和 src/lib/profiles.ts 的 PERSON_PROFILES 一模一样：多一个、少一个
  *     都不行（2026-11-27 起；之前按网址格式放行，产品的 x.com/agentskillshub 写进 Person 也能过）。PERSON_PROFILES 自己的
  *     每一条还要像个人档案（下面的 PROFILE_PATTERNS）：ORCID、Google Scholar、SSRN 作者页、LinkedIn 个人页、Product Hunt、
- *     X、GitHub 用户页、Hugging Face 用户页、Kaggle 用户页、YouTube、抖音、小红书。DOI、Zenodo、pypi.org、SSRN 论文页
+ *     X、GitHub 用户页、Hugging Face 用户页、Kaggle 用户页、旧简历站 yansenzhu.cv、英国公司登记的任职页（12-08 加）、
+ *     YouTube、抖音、小红书。DOI、Zenodo、pypi.org、SSRN 论文页
  *     （abstract_id）、agentskillshub、GitHub 仓库页都不行；B 站 11-24 拿掉了，改名后要加回来，先把规则加回 PROFILE_PATTERNS。
  *     以后有了 Wikidata 个人条目，也先加进 PROFILE_PATTERNS。
  *  2. 同一个网址不能既在 Person 的 sameAs 里，又在别的节点的 sameAs 里（所有被查的页面合起来算）。
@@ -15,6 +16,8 @@
  *     人和公司就会被并成一个实体（2026-11-24）。
  *  6. 关于页（/en/about、/zh/about）是本人的定义页，必须读到 Person 和它的 sameAs；查全站时至少读到一处。读不到算
  *     「测不出来」，退出码 1：之前一个 Person 都没读到也打印「通过」（2026-11-27）。别的页面只引用 @id 就行。
+ *  7. Person 的 alternateName 不能和同一页上任何机构（Organization）或网站（WebSite）的名字一样（2026-12-08）：
+ *     「JasonZhu.AI」原来既是本人别名，又是网站名和 AI 快讯的作者机构名，故意不署本人名的快讯会经别名挂回本人。
  * 联网之前先查一遍源文件：博客 frontmatter 的 doi、src/lib/research.ts 里的 DOI 都要在 src/lib/profiles.ts 的 WORKS 里
  * （Zenodo 发新版本换 DOI 时三处一起换），PERSON_PROFILES 每条都符合第 1 条。
  *
@@ -44,6 +47,8 @@ const PROFILE_PATTERNS = [
   /^https:\/\/github\.com\/[\w-]+$/, // 用户页；仓库页有两段路径，过不了
   /^https:\/\/huggingface\.co\/[\w-]+$/, // 用户页；/datasets/... 过不了
   /^https:\/\/(www\.)?kaggle\.com\/[\w-]+$/,
+  /^https:\/\/yansenzhu\.cv\/?$/, // 本人的旧简历站（12-01 加进 PERSON_PROFILES，当时漏了这条规则）
+  /^https:\/\/find-and-update\.company-information\.service\.gov\.uk\/officers\/[\w-]+\/appointments$/, // 英国公司登记的任职页
   /^https:\/\/(www\.)?youtube\.com\/@[\w.-]+$/,
   /^https:\/\/(www\.)?douyin\.com\/user\/[\w-]+$/,
   /^https:\/\/(www\.)?xiaohongshu\.com\/user\/profile\/\w+$/,
@@ -167,10 +172,23 @@ function checkPage(where, html) {
     }
   }
 
+  // 第 7 条：这一页上机构、网站用到的名字（含别名），本人的 alternateName 不能撞上
+  const orgNames = new Set();
+  for (const n of nodes) {
+    if (types(n).some((x) => x.endsWith("Organization") || x === "WebSite")) {
+      for (const nm of [n.name, ...asList(n.alternateName)]) if (nm) orgNames.add(String(nm).trim().toLowerCase());
+    }
+  }
+
   const workAuthored = new Map(); // 作品 @id -> 这一页上有没有一处写了作者 / creator 指向 #person
   for (const n of nodes) {
     const id = n["@id"];
     const t = types(n);
+    if (id === PERSON_ID) {
+      for (const a of asList(n.alternateName).map(String)) {
+        if (orgNames.has(a.trim().toLowerCase())) fail(where, `Person 的 alternateName「${a}」和这一页上的机构或网站同名`);
+      }
+    }
     if (t.some((x) => x.endsWith("Organization")) && typeof id === "string" && id.startsWith("https://jasonzhu.ai")) {
       fail(where, `还有 jasonzhu.ai 上的 Organization 节点 ${id}`);
     }

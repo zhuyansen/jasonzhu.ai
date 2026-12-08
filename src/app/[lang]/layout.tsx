@@ -49,12 +49,11 @@ function buildSiteJsonLd(lang: Locale) {
     email: "mailto:jason@jasonzhu.ai",
     // 只放代表本人的档案；论文、数据集、软件包、AgentSkillsHub 都是别的实体
     sameAs: PERSON_PROFILES.map((p) => p.url),
-    jobTitle: isZh
-      ? "前搜广推与知识图谱算法工程师、AI 应用与出海独立开发研究者"
-      : "AI Engineer & Go-Global Indie SaaS Researcher",
+    // 2026-12-08 Jason 定：创始人打头（有外部登记可查的身份），工程师经历放后面，和 ops/geo/entity-bios.json 一致
+    jobTitle: isZh ? "Agent Skills Hub 和 GoSailGlobal LLC 创始人" : "Founder of Agent Skills Hub and GoSailGlobal LLC",
     description: isZh
-      ? "前搜广推与知识图谱算法工程师，现 AI 应用与出海独立开发研究者（jasonzhu.ai / GitHub: zhuyansen），创办了 Agent Skills Hub。工作论文和数据集见 jasonzhu.ai/zh/research。"
-      : "Former search, recommendation, and knowledge-graph algorithm engineer, now an AI applications and go-global indie SaaS researcher (jasonzhu.ai / GitHub: zhuyansen). Founder of Agent Skills Hub. Working papers and datasets: jasonzhu.ai/en/research.",
+      ? "Agent Skills Hub 和 GoSailGlobal LLC 的创始人，前大厂搜广推与知识图谱算法工程师（jasonzhu.ai / GitHub: zhuyansen）。工作论文和数据集见 jasonzhu.ai/zh/research。"
+      : "Founder of Agent Skills Hub and GoSailGlobal LLC and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs (jasonzhu.ai / GitHub: zhuyansen). Working papers and datasets: jasonzhu.ai/en/research.",
     knowsAbout: [
       "Generative Engine Optimization (GEO)",
       "Cross-Border Indie SaaS Payment Gateways (Stripe, Dodo Payments, Waffo, Polar, Creem)",
