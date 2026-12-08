@@ -3,12 +3,13 @@
   "decided": "2026-12-01",
   "person": {
     "id": "https://jasonzhu.ai/#person",
-    "zh": "Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人。",
-    "en": "Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.",
+    "reordered": "2026-12-08 Jason 定：创始人打头，工程师挪到后半句（总文档 5.2 第 12 条）。只有「创始人」这个身份有外部登记可查：英国公司登记上有他的任职，GoSailGlobal LLC 在怀俄明州注册。",
+    "zh": "Jason Zhu（祝彦森，Yansen Zhu），Agent Skills Hub 和 GoSailGlobal LLC 的创始人，前大厂搜广推与知识图谱算法工程师。",
+    "en": "Jason Zhu (Yansen Zhu) is the founder of Agent Skills Hub and GoSailGlobal LLC and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs.",
     "used_on": [
       "jasonzhu.ai 非冻结博客文章页的文末作者卡（src/app/[lang]/blog/[slug]/page.tsx）",
-      "/zh/about 开头（src/dictionaries/zh.json 的 about.intro，12-01 起）",
-      "页尾、/en/about 的开头和 meta description：动到冻结页，在分支 entity/gigalinks-frozen-fixes，2027-01-02 上线"
+      "/zh/about 开头（src/dictionaries/zh.json 的 about.intro，12-01 起）。12-08 换顺序时没改：改字典会改到冻结页的 RSC 数据，01-02 随分支 entity/gigalinks-frozen-fixes 一起改",
+      "页尾、/en/about 的开头和 meta description：动到冻结页，在分支 entity/gigalinks-frozen-fixes，2027-01-02 上线（分支上的文字 12-08 也换成创始人打头）"
     ]
   },
   "agent_skills_hub": {
@@ -19,7 +20,8 @@
   "company": {
     "id": null,
     "note": "本站不写公司节点（2026-11-22 定），所以没有 @id；公司的 @id 在 agentskillshub.top 上。",
-    "zh": "GoSailGlobal LLC（又名 BRICKAI）是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。",
-    "en": "GoSailGlobal LLC (also known as BRICKAI) is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub."
+    "reordered": "2026-12-08 Jason 定：去掉「又名 BRICKAI」。BRICKAI 是英国的 BRICKAI LIMITED（他是董事），和美国的 GoSailGlobal LLC 是两家公司，同一个名字挂在两家上，搜索引擎可能把它们并成一家。",
+    "zh": "GoSailGlobal LLC 是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。",
+    "en": "GoSailGlobal LLC is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub."
   }
 }

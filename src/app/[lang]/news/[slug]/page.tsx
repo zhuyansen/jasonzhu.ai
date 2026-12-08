@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Locale } from "@/lib/dictionaries";
 import { getAllDigests, getDigestBySlug, digestTitle, digestJasonSays, digestHumanComment, isDigestIndexable } from "@/lib/news";
 import { findCrossLinks } from "@/lib/cross-links";
-import { AUTHOR_NAME } from "@/lib/profiles";
+import { AUTHOR_NAME, PERSON_ID } from "@/lib/profiles";
 import { fitDescription, fitTitle } from "@/lib/social";
 import ShareButtons from "@/components/ShareButtons";
 import ArticleActions from "@/components/ArticleActions";
@@ -13,12 +13,18 @@ const SITE_URL = "https://jasonzhu.ai";
 const SITE_NAME = "JasonZhu.AI";
 
 /**
+ * 快讯里的 Jason 本人：带上全站同一个 @id（#person），不然是一个只有名字的孤立 Person，
+ * 机器分不清和别的「Jason Zhu」是不是同一个人（2026-12-08，Jason 定，总文档 5.2 第 9 条）。
+ */
+const JASON = { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME, url: SITE_URL };
+
+/**
  * 快讯的作者：AI 整理的部分署站点（Organization），Jason 点评过的那期再加上他本人（Person）。
  * JSON-LD、<meta name="author">、article:author 都按这个输出，日期后的署名行和它对应；publisher 始终是 Jason
  */
 function digestAuthors(hasComment: boolean) {
   const site = { "@type": "Organization", name: SITE_NAME, url: SITE_URL };
-  return hasComment ? [site, { "@type": "Person", name: AUTHOR_NAME, url: SITE_URL }] : [site];
+  return hasComment ? [site, JASON] : [site];
 }
 
 const categoryConfig: Record<string, { color: string; icon: string; en: string }> = {
@@ -137,7 +143,7 @@ export default async function NewsDetailPage({
     dateModified: modified,
     // 点评期两位作者各占一项（Google 要求多作者分开写）
     author: authors.length > 1 ? authors : authors[0],
-    publisher: { "@type": "Person", name: "Jason Zhu", url: SITE_URL },
+    publisher: JASON,
     mainEntityOfPage: `${SITE_URL}/${lang}/news/${slug}`,
     // 和页面上的封面一致；没封面的期用同目录 opengraph-image 生成的图
     image: cover ? `${SITE_URL}${cover}` : `${SITE_URL}/${lang}/news/${slug}/opengraph-image`,

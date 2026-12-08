@@ -17,9 +17,10 @@
 |---|---|---|---|
 | 12-06 两处修复上线后的线上核对：本站 /zh/prompts/chatgpt-images-2-6 有署名和 `author`、/en 那页（冻结）没变；ASH /about/、/ai-info/ 没有 wikidata.org 链接，关系检查线上 0 个问题、🧊 约 255 条（其中第 14 条 48 条） | Claude | 12-06 部署完成后 | ⏳ ASH 部署运行 `47624620230`；核对结果记在下一轮 |
 | ASH 首页壳上的两条 Wikidata 死链（首页是冻结页，/zh/、/submit/、/book/ 等照它的壳生成，共 24 页 48 处）：改动放在 ASH 分支 `entity/gigalinks-frozen-fixes` | Claude | 2027-01-02 | ⏳ 到那天之前关系检查把它们记为 🧊 冻结 |
-| 每周知识图谱检查补两项：Google 趋势里名字后面写的是职业还是「Topic」；带编号（kgmid）搜的结果每次抽 3 次。脚本在本机，不在仓库 | 你定方案，Claude 改 | 等你定 | ⬜ |
-| 「他是谁」那一行缺第三方登记：现成能用的是英国公司登记和 ORCID 加 Zenodo 上的 7 个作品；「前大厂算法工程师」没有登记可查。标准简介要不要改成创始人打头 | 你定 | 等你定 | ⬜ |
-| 「JasonZhu.AI」一名三用：本人的别名、网站名、AI 快讯的作者机构用的是同一个名字；快讯页另有一个没带 `@id` 的 Person（约 460 页） | 你定，Claude 改 | 等你定 | ⬜ 两个方案：从本人别名里拿掉，或者给快讯的作者机构改名 |
+| 每周知识图谱检查补两项：Google 趋势里名字后面写的是职业还是「Topic」；带编号（kgmid）搜的结果每次抽 3 次。脚本在本机，不在仓库 | Claude | 12-08 | ✅ 12-08 你选了方案 B，已改：接口 20 条、中英日；加 Google 趋势；带编号各搜 3 次；顺手记 AI 概览怎么介绍本人。定时任务改到北京 18:30，周一没跑成周二、三补 |
+| 「他是谁」那一行缺第三方登记：标准简介改成创始人打头；英国公司登记接进图谱 | Claude | 12-08 上一半，2027-01-02 上另一半 | 🟡 12-08 你定了（见下）。非冻结页已改（作者卡、ASH /about/）；本人节点的职位、sameAs、/zh/about 和首页在两个站的冻结修复分支，01-02 同一天合并 |
+| 「JasonZhu.AI」一名三用：本人的别名、网站名、AI 快讯的作者机构用的是同一个名字；快讯页另有一个没带 `@id` 的 Person（476 页） | Claude | 12-08 上一半，2027-01-02 上另一半 | 🟡 12-08 你定了：从本人别名里拿掉。快讯页的 Person 已补 `@id`；别名每页都有，01-02 随分支一次改齐，`check-entities.mjs` 第 7 条同时上 |
+| 各平台显示名统一成「Jason Zhu (Yansen Zhu)」（半角括号） | 你 / Claude | 12-08 | ✅ Hugging Face、Agensi 12-08 改好（公开页核对过）；ORCID 本来就对（11-21 起名 Yansen、姓 Zhu）；GitHub 简介改成创始人打头；X 你改好了（接口读到半角括号） |
 | 本站全站 JSON-LD 里的 ASH 节点只写引用（`@id`、name、url，加 founder → #person）：分支 `entity/gigalinks-frozen-fixes`（`5bf76ed`）。这个节点在 `[lang]` layout 里，合并后 `src/lib/frozen-pages.ts` 的 32 个冻结页（含 /en、/en/about）都会变，所以没上 main。要你定：现在合（冻结页跟着变，在 experiments.json 记 events，读数时扣掉），还是 2027-01-02 和 ASH 的冻结分支一起合 | 你定，Claude 合 | 你说现在，或 2027-01-02 | ⏳ 分支本地构建过：21 页 `check-entities.mjs` 通过，各页的 ASH 节点只剩 6 个键（含 `@context`）；合并后对线上再跑一次 |
 | ASH 关系检查补两条：同一个 `@id` 各页 sameAs 要一致（第 13 条）；第 11 条按 `public/blog` 加博客 sitemap 查，整页没有 JSON-LD 也报（两个博客目录页不算） | Claude | 12-01 | ✅ ASH `42f24e8c`，线上 200 页 0 个问题、🧊 199，新规则没报出新问题；在线上 HTML 上还原 11-29 两种情况，两条都报出 |
 | ASH 每日任务第一次带 12 条关系规则和冻结单列：Entity relations 那步成功；日报「🔗 实体关系」写明按模板的覆盖（约 200 页）、0 个问题、🧊 冻结约 199 条 | Claude | 11-27 20:20 UTC 那次跑完后 | ✅ 2026-11-29 已核对（run `46099785525` 11-28 与 `46211053675` 11-29 连续两次全绿：12 条规则、200 页 / 480 段 JSON-LD / 12 档案、0 抓取失败、0 个问题、🧊 冻结 199 条［第2条24/第8条56/第12条119］，邮件均已发出） |
@@ -38,6 +39,64 @@
 **不做了（2026-11-24 定）：** Wikidata 人物条目和 6 个作品条目（有 2–3 家独立媒体报道后再议，条件见 SOP Phase 3）；OpenAlex 认领、合并作者页、补 DOI；为进学术索引去找 Semantic Scholar 收录、arXiv 背书；Hugging Face、Kaggle 补回链；Zenodo 单位写法统一；追安全论文 1.0 版 DOI `24420920` 的登记（已被 1.1 版取代，站上用总 DOI `24420919`；11-24 查总 DOI 和 1.1 版 `24432858` 都能解析）。
 
 **最近办完：** 按外部质疑复核（12-06，见下）：收回「2 天上知识图谱」的说法，两个站拿掉被删的 Wikidata 链接，ASH 关系检查加第 14 条，中文图片库列表页补署名。v2.6 第二批（12-01，见下）：衡量口径、提示词库 1,495 页署名、三句标准简介、ASH 两条新检查。OpenSEO 实体检查报的三处（11-29，见下）：ASH /ai-info/、/about/ 的机构 sameAs 和首页一样是 9 个（`f1f9734`），两篇博客中英 4 页补 BlogPosting（`3468e96`），部署运行 `46276155226` 上线后，关系检查线上 200 页 0 个问题，博客 12 篇都有作者边；事实检查 18 个来源 0 处冲突；本站那份 ASH 节点在分支上，等你定。v2.6 第一批，补检查、修错（11-27，见下）：ASH 非冻结页修好（`e200ca6e`），关系检查扩到每种页面模板、12 条规则、冻结页单列（`63cef48a`），11-27 06:31 UTC 上线后线上 200 页 0 个问题；事实检查 18 个来源 0 处冲突；公司官网改成 44 条规则、加别名 BRICKAI（Cloudflare `49ac6ae7`）；本站 `check-entities.mjs` 改成和 PERSON_PROFILES 逐条比、读不到 Person 就失败，SOP 2A、2B、2D 写明不做；冻结页的修复在 ASH 分支上，2027-01-02 合并。ASH 审计第 8 项认不出「混了别人作品的作者页」也一起修了（`63cef48a`）。ASH 每日任务第一次带「实体关系」检查，9 条都过（11-26，定时运行 `45745517933`，提交 `996dcf4`）：Entity relations 那步成功；线上 12 个页面（8 篇博客）、25 段 JSON-LD、12 个本人档案，0 处问题，没有页面抓取失败；日报里有「🔗 实体关系」一节，写的是「✅ 9 条都过」；13 个离线测试也通过，修复前混在一起的图照样报出 1–8 条。11-27 更正：这次「都过」只覆盖这 12 页，全站另有 36 页违反第 8 条，产品的 founder 断了也报不出来，见 v2.6。130K 数据集两个站的 `@id` 对上（11-25，ASH `4e90ec7`，09:11 UTC 上线）：首页和 /ai-info/ 的数据集 sameAs 里有总 DOI，identifier 仍是版本 DOI，所有 JSON-LD 都能解析，线上 9 条关系规则 VERIFIED；ASH 每天查人和公司分开（11-25，ASH `a57a0f5`）：9 条规则写成 `ops/geo/entity_edges.py`，并进审计第 1 项，每日 analytics 任务跑，日报加「实体关系」一节；改之前的文件查出 18 处，现在线上 0 处。公司官网看得见的 X 改标成创始人的（11-25，Cloudflare 版本 `786a9182`）；ASH 站人和公司拆开上线（11-25，`77e2eb2`）：线上 12 个页面的 JSON-LD 按 9 条查 0 个问题，上线前同一脚本查出 25 个；ASH 审计第 1–7 项 VERIFIED；jasonzhu.ai 实体检查通过；公司官网 gosailglobal.com 改好（11-25，Cloudflare 版本 `06c7b1de`）：Organization 补 `@id`、founder → #person、subOrganization → ASH，sameAs 只留公司 LinkedIn，9 处 X 链接去掉 rel="me"；线上 7 个页面和改后的文件逐字节一致；本人的别名去掉公司名 GoSailGlobal，实体检查加第 5 条（11-24，`9b68f62`，线上 21 页通过）；SOP 文档更正（11-24，`81d2e18`）：文首状态改成维护规则，Wikidata 个人条目写「不做」，个人档案 13 个改 12 个，第 5 节清单和外联文案里的 DOI 换成总 DOI；X 的 website 从 gosaillab.com 改成 jasonzhu.ai（11-24，你本人改的；`api.fxtwitter.com` 和 twitterapi.io 都读到）；npm 两个旧 token（`agentskillshub-4`、`agentskillshub -3`）删了，jasonzhu0526 账号下只剩 3 个早已过期的；2027-01 起跳过 2FA 的 token 不能直接发布，下次发版要换方式（11-24）；Google Scholar 个人页设成公开，不登录能打开了（11-24）；YouTube 频道加了 jasonzhu.ai 链接（11-24）；ORCID 加任职（11-22）；npm 两个包发布 cli 0.5.1、mcp 0.3.1（11-22）；Zenodo 纠错新版本 24432849、24432852、24432855、24432843、24432858、24435484，重复记录 24435488/89/90 指向正版，GitHub、HF、Kaggle 镜像和 dev.to 文章同步改正，给 Polar 的更正信已发（11-22）；每日实体检查 `check-entities.yml` 上线（11-22）。
+
+---
+
+## 2026-12-08 · 三件事定了：快讯页补编号、创始人打头、英国公司接进来
+
+### 证据
+
+- **光搜名字时 Google 怎么介绍本人。** 美国、英文、不登录搜「Jason Zhu」（12-08）：3 次都没有面板，jasonzhu.ai 排第 11、第 11、前 20 没有（12-02 是第 5、4、5）。同一页最上面的 AI 概览说有好几位同名的人，列了 6 位，第一位是本人，标签是「AI Writer & Enterprise Trainer」，引的是 11-29 以前首页上的旧句子。搜「Jason Zhu GEO」的面板标题已经是「Jason Zhu」。只抽了一次，不当结论。
+- **「他是谁」缺登记。** Person 的职位和 12-01 的标准简介都是「前大厂算法工程师」打头，这个身份查不到外部登记。查得到的是创始人：英国公司登记（Companies House）上，本人是 BRICKAI LIMITED（公司编号 16423601，2025-05-01 成立）的董事；GoSailGlobal LLC 在怀俄明州注册。
+- **快讯页的 Jason 是孤立节点。** 中英各 238 个快讯页，publisher 是只有名字和网址的 Person「Jason Zhu」，没带 `@id`。
+
+### 定了什么（Jason，12-08）
+
+- 本人别名去掉「JasonZhu.AI」，它只当网站名；快讯页的 Person 补 `@id`。
+- 标准简介改成创始人打头：「Jason Zhu (Yansen Zhu) is the founder of Agent Skills Hub and GoSailGlobal LLC and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs.」中文同理。
+- 英国公司登记接进图谱：Person 的 sameAs 加任职页，关于页写上这段任职。
+- 各平台显示名统一成「Jason Zhu (Yansen Zhu)」。
+- 公司那句去掉「又名 BRICKAI」：BRICKAI 只指英国的 BRICKAI LIMITED，和美国的 GoSailGlobal LLC 是两家公司。
+- 关于页「现在」一栏也改成创始人在前。
+
+### 改了什么
+
+- **现在上的（不碰冻结页）：**
+  - 本站：快讯页 JSON-LD 里的 Jason 带上 `#person`；`ops/geo/entity-bios.json` 的本人简介换顺序，非冻结博客页的作者卡跟着变；`experiments.json` 记一条。
+  - ASH：`standard-descriptions.mjs` 和 `brand-facts.json` 里本人那句换顺序，只影响 /about/；ASH 的 `experiments.json` 记一条。
+  - ASH 去掉公司的别名 BRICKAI：/about/、/ai-info/、/contact/、llms.txt、`.well-known/agent-card.json`、边缘代理的 well-known（另外部署 Worker）、公司那句标准简介、`operator_names`。
+  - 公司官网 gosailglobal.com：描述、分享描述、Organization 的别名和描述、页面上的「Also known as」都去掉 BRICKAI。
+  - 本站 `entity-bios.json` 公司那句同步（本站页面不用这句）。
+  - 账号：Hugging Face、Agensi 的显示名改成「Jason Zhu (Yansen Zhu)」，GitHub 简介改成创始人打头。
+- **2027-01-02 两个站同一天合并的（分支 `entity/gigalinks-frozen-fixes`）：**
+  - 两个站的分支先合了一次 main。ASH 那边两处冲突：`ash-org-ld.mjs` 只是注释，保留 `RETIRED_SAME_AS`，列表用分支的；`scenario-method.mjs` 保留分支的本人节点（`FOUNDER`）和 main 的复核日期（`reviewedOn`）。
+  - 本站：别名去掉「JasonZhu.AI」；Person 的职位写「创始人」，描述创始人打头；sameAs 加英国公司登记任职页，一共 14 条；页尾、/en/about、/zh/about 的简介换顺序；关于页分工段加 BRICKAI LIMITED 这句。
+  - 本站 `check-entities.mjs` 加第 7 条：本人别名不能和同一页上的机构或网站同名。顺手补上 yansenzhu.cv 的档案规则：12-01 加进名单时漏了，分支上的静态检查一直报这一条。
+  - ASH：首页和 /about/ 的本人节点去掉「JasonZhu.AI」，sameAs 补成和本站一样的 14 条，职位统一成「Founder of Agent Skills Hub and GoSailGlobal LLC」；首页那句简介换顺序；`entity_edges.py` 的备用名单同步。首页和首页的 Markdown 版（`home-markdown.mjs`）去掉 BRICKAI。
+  - 本站关于页「现在」一栏：创始人在前（「Founder of Agent Skills Hub & GoSailGlobal LLC · AI Blogger & Enterprise Trainer」）。
+  - 两个站要同一天合：ASH 第 2 条拿本站线上的 Person 比档案和别名，先合一边，另一边当天会报不一致。
+
+### 提交和上线（12-08，Jason：「推，放行」）
+
+- ASH main `3d751c6e`：本人那句、公司去掉 BRICKAI。GitHub Pages 部署运行 `48031644942`。
+- ASH 边缘代理（`ops/edge-proxy`）Worker 版本 `ad22d156`，agent-card 那份同步。**部署会重建路由，`request_limit_fail_open` 变回 false**（README 原来写「没测过」，这次测出来了）；部署后马上用 API 设回 true 并读回核对，中间约一分钟。
+- 公司官网 gosailglobal.com：Cloudflare 版本 `cf8545fc`（回滚到 `bca4c2b7`）。
+- 两个冻结修复分支（2027-01-02 同一天合并）：ASH `baa92189`（合并 main `83cf8b39`）；本站 `b8c8e552`（合并 main `f7591b37`，本机冻结页守卫按 Jason 的话用 `ALLOW_FROZEN_EDIT=1` 放行）。
+- 本站 main：这次提交（快讯页补编号、作者卡创始人打头、本记录）。
+
+### 怎么验证
+
+- **本站 main：** 改前改后各构建一次，32 个冻结页的 html、rsc 除构建编号外逐字节一致。作者卡换成新句子的：英文 88 页、中文 101 页；快讯 476 页的 publisher 都带 `#person`。/zh/about 开头那句在字典里，字典会进每个中文页的 RSC 数据（冻结的中文页也算），所以这次没改，放到 01-02。
+- **ASH main：** 生成器改前改后各跑一次，36 个输出文件只有 /about/、/ai-info/ 不同（本人那句、公司别名）；前端脚本测试 437 条、ops/geo 测试全过；改的文件都不在冻结守卫名单里。
+- **公司官网：** 改前把本地 11 个文件和线上逐个比过，一致；改后首页的 JSON-LD 能解析，页面上不再出现 BRICKAI。
+- **账号：** Hugging Face 公开接口读到 fullname「Jason Zhu (Yansen Zhu)」；Agensi 公开店铺页标题「Jason Zhu (Yansen Zhu) - AI Agent Skills Creator」；GitHub 接口读回新简介；ORCID 公开接口：名 Yansen、姓 Zhu、发表名 Jason Zhu。
+- **本站分支：** 构建通过；本地起服务，用新的 `check-entities.mjs` 查 /en、/zh、两个关于页、快讯页、博客页，0 个问题，Person sameAs 14 条。拿同一个脚本查 main 的构建，第 7 条在 4 页上都报出「JasonZhu.AI」。
+- **ASH 分支：** 前端脚本测试 439 条、ops/geo 测试全过。用 `entity_edges.check_pages` 拿本站分支的 14 条档案和 3 个别名查首页和 /about/，0 个问题；拿本站现在线上的名单查，第 2 条报 4 处，所以要同一天合。
+
+### 效果看哪
+
+- 每周知识图谱检查（本机，每周一）：AI 概览给本人的标签、光搜名字出不出面板、面板名字下面那行。
+- 消歧题（每周一面板）：角色对不对。
 
 ---
 

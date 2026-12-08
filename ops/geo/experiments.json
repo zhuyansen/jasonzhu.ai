@@ -172,6 +172,10 @@
     {
       "date": "2026-12-08",
       "note": "不是实验，只更新了数据页（冻结页 0 变更）：按每月惯例重跑 ops/geo/crawler_stats.py --until 2026-12-01，更新 /research/ai-crawlers（中英）及 /data/ai-crawlers/ 下载文件（ai-crawlers-2026-11.csv 补全 11 月整月、ai-crawlers-latest.json）。爬虫日志截至 2026-11-30（UTC，共 36 天，总请求 301,737、AI 爬虫 78,627、IP 段核验通过 31.8%），引用面板截至 2026-12-07。同时修正 crawler_stats.py 在遇到 0 回答的 incomplete 失败面板文件（如 results-2026-11-30.json）时跳过而非中止，与 panel_run.previous 口径一致。"
+    },
+    {
+      "date": "2026-12-08",
+      "note": "全站性改动（不是实验，没改任何题目对应页面的正文，冻结页 0 变更；上线日以 PR 合并为准）：按 Jason 12-08 定的实体两条（总文档 5.2 第 9、12 条）。① 快讯页（中英各 238 页，都不在冻结名单里）JSON-LD 里的 Jason 本人带上全站同一个 @id（#person）：publisher 和点评期的 Person 作者原来只有名字和网址，是孤立节点。快讯的作者仍是站点 Organization「JasonZhu.AI」，不署本人。② 本人标准简介换成创始人打头（ops/geo/entity-bios.json 的 person.zh / person.en），用到它的是非冻结博客文章页的文末作者卡（构建后英文 88 页、中文 115 页）；冻结博客页的作者卡本来走另一条分支，不变。/zh/about 开头那句在 src/dictionaries/zh.json，改字典会改到冻结页的 RSC 数据，这次没改，和本人别名去掉「JasonZhu.AI」、Person 的职位和 sameAs 一起放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。改动前后各构建一次对比，32 个冻结页的 html、rsc 除构建编号外逐字节一致。 同一天 ops/geo/entity-bios.json 的公司那句去掉「又名 BRICKAI」（Jason 定：BRICKAI 只指英国的 BRICKAI LIMITED）；本站页面不用公司那句，构建输出不受影响。"
     }
   ],
   "experiments": [
