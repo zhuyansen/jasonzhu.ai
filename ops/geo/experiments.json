@@ -176,6 +176,10 @@
     {
       "date": "2026-12-08",
       "note": "全站性改动（不是实验，没改任何题目对应页面的正文，冻结页 0 变更；上线日以 PR 合并为准）：按 Jason 12-08 定的实体两条（总文档 5.2 第 9、12 条）。① 快讯页（中英各 238 页，都不在冻结名单里）JSON-LD 里的 Jason 本人带上全站同一个 @id（#person）：publisher 和点评期的 Person 作者原来只有名字和网址，是孤立节点。快讯的作者仍是站点 Organization「JasonZhu.AI」，不署本人。② 本人标准简介换成创始人打头（ops/geo/entity-bios.json 的 person.zh / person.en），用到它的是非冻结博客文章页的文末作者卡（构建后英文 88 页、中文 115 页）；冻结博客页的作者卡本来走另一条分支，不变。/zh/about 开头那句在 src/dictionaries/zh.json，改字典会改到冻结页的 RSC 数据，这次没改，和本人别名去掉「JasonZhu.AI」、Person 的职位和 sameAs 一起放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。改动前后各构建一次对比，32 个冻结页的 html、rsc 除构建编号外逐字节一致。 同一天 ops/geo/entity-bios.json 的公司那句去掉「又名 BRICKAI」（Jason 定：BRICKAI 只指英国的 BRICKAI LIMITED）；本站页面不用公司那句，构建输出不受影响。"
+    },
+    {
+      "date": "2026-12-09",
+      "note": "外部新入链（不是实验，本站 0 改动）：getpptskills.com（Jason 的新站，PPT 技能目录）2026-12-09 08:15 UTC 上线。/about 链 https://jasonzhu.ai/en/about，/zh/about 链 https://jasonzhu.ai/zh/about（rel=\"author noreferrer\"，没有 nofollow）；6 个页面（/、/zh/、/about、/zh/about、/claude-powerpoint、/zh/claude-powerpoint）的 JSON-LD 用 @id 引用 https://jasonzhu.ai/#person（只有 @type、@id、name、url，没有复制 sameAs）。读个人实体和 /about 的引用、点击时，把 12-09 当作这条入链的起点。"
     }
   ],
   "experiments": [
