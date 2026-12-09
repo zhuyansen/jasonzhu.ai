@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-08T01:27:43.688Z",
- "statsCheckedAt": "2026-12-08T01:27:43.688Z",
+ "updatedAt": "2026-12-09T01:38:02.904Z",
+ "statsCheckedAt": "2026-12-09T01:38:02.904Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -108,6 +108,77 @@
      "url": "https://pbs.twimg.com/media/HYZqlGZWQAAKAaO.jpg",
      "width": 1024,
      "height": 1024
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129546275297132827",
+   "url": "https://x.com/Just_sharon7/status/2129546275297132827",
+   "author": {
+    "handle": "Just_sharon7",
+    "name": "Sharon Riley"
+   },
+   "postedAt": "2026-12-06T11:59:31.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "四张透明玻璃雕塑主题艺术海报",
+    "en": "Four fine-art editorial posters with glass sculptures"
+   },
+   "summary": {
+    "zh": "作者分享了将上传照片转化为带有透明光学玻璃雕塑与原创英文短诗的艺术海报提示词，使用 ElevenLabs 上的 GPT Image 2.6 生成，并在原帖中公布了完整提示词。",
+    "en": "Fine-art editorial poster series transforming uploaded photos with transparent optical glass sculptures and original poetry, made with GPT Image 2.6 on ElevenLabs using a shared prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Just_sharon7/status/2129546275297132827",
+    "text": "Prompt — The Poetry of Light\nUsing the uploaded photograph, create an exceptionally beautiful, poetic, and luxurious fine-art editorial poster in a vertical 3:4 aspect ratio.\nCombine realistic photography, sculptural transparent glass, delicate Fresnel-inspired optical geometry, elegant typography, and contemporary minimalist art direction.\nThe finished artwork should feel romantic, timeless, visually captivating, and worthy of a prestigious international art exhibition.\n01 — Discover the Beauty Within\nCarefully study the uploaded photograph and identify its most beautiful visual element, emotional atmosphere, natural movement, distinctive silhouette, and color palette.\nDevelop a unique artistic concept inspired by the photograph itself.\nEvery composition should feel individually designed rather than generated from a repetitive template.\n02 — A Sculptural Vertical Composition\nCreate an elegant, asymmetrical vertical composition against a warm ivory, soft cream, or delicately tinted paper background selected to complement the original photograph.\nPosition the photographic subject naturally within approximately 65–80% of the canvas, leaving carefully balanced negative space for typography and artistic breathing room.\nIntroduce a magnificent, elongated transparent optical sculpture beside and partially in front of the subject.\nThe sculpture should extend vertically through the composition, resembling a beautifully curved architectural glass installation with delicate Fresnel-inspired concentric microgrooves.\nIts silhouette may be elongated, gently arched, crescent-shaped, organically curved, or elliptical, depending on the photograph.\nAvoid dividing the composition into separate panels. Photography, glass, typography, and negative space must coexist as one harmonious artwork.\n03 — Preserve Photographic Beauty\nFaithfully preserve the original subject's identity, expression, natural proportions, pose, clothing, textures, and distinctive visual characteristics.\nMaintain realistic skin, hair, petals, feathers, architectural materials, or natural environmental details.\nEnhance the photograph only through delicate cinematic color grading, soft directional lighting, refined contrast, and subtle tonal adjustments.\nThe original subject must remain the most beautiful and emotionally compelling element of the artwork.\nDo not sacrifice photographic beauty for optical experimentation.\n04 — The Sculpture of Light\nCreate a breathtaking transparent optical sculpture inspired by fine crystal, precision-engineered Fresnel lenses, and contemporary glass installations.\nThe sculpture should feature exceptionally fine concentric grooves that gently catch and redirect natural light.\nIncorporate delicate curved reflections, translucent champagne highlights, soft pearlescent tones, subtle magnification, and beautifully refracted fragments of the original photograph.\nAllow selected areas of the subject to appear through the transparent sculpture, creating an elegant interplay between clarity and abstraction.\nThe optical effect should remain localized and carefully controlled.\nKeep approximately 70–85% of the photographic subject visually clear and recognizable.\nThe sculpture must enhance the photograph rather than dominate it.\nAvoid aggressive distortion, thick circular patterns, excessive rainbow dispersion, plastic textures, and artificial digital effects.\n05 — Artistic Interaction\nAllow the photographic subject and optical sculpture to interact naturally.\nFor human portraits, let strands of hair, flowing fabric, or delicate accessories overlap the transparent optical structure.\nFor flowers, allow petals and botanical details to extend beyond its curved boundaries.\nFor animals, let feathers, fur, or natural silhouettes interact with delicate optical reflections.\nFor architecture, use the sculpture to reinterpret selected structural curves and details.\nFor landscapes, allow natural light, mountains, water, or atmospheric colors to appear as delicate refracted reflections within the sculpture.\nCreate subtle layers of depth by placing some photographic elements in front of the optical sculpture and others behind it.\nThe result should feel like a carefully photographed physical art installation.\n06 — Delicate Artistic Details\nIntroduce a small number of exceptionally fine decorative details inspired exclusively by the original photograph.\nThese may include delicate engraved botanical contours, thin champagne-colored curves, subtle translucent silhouettes, microscopic optical markings, or elegant line illustrations.\nKeep these elements sparse, intentional, and sophisticated.\nAllow generous areas of untouched negative space.\nEvery artistic detail should contribute to the emotional atmosphere of the photograph.\nDo not overcrowd the composition.\n07 — Poetic Typography\nAutomatically generate one meaningful English word that expresses the deeper emotional essence of the photograph.\nExamples of possible titles include:\nREVERIE · BLOOM · SERENITY · LUMIÈRE · GRACE · ECHO · ELYSIAN · AURA · ETHEREAL · WHISPER\nUse oversized, elegant, high-contrast Didone serif typography with beautifully refined letterforms.\nPosition the title naturally within the composition, allowing selected letters to sit behind the transparent optical sculpture or partially behind the photographic subject.\nWhere appropriate, allow the glass to gently refract small portions of the typography.\nAdd an original two-line English poem in a miniature, understated serif or typewriter font.\nThe poem must be inspired by the photograph's unique emotional atmosphere.\nFor example:\nEven the quietest light\nLeaves something beautiful behind.\nOr:\nSome things are not meant to be held,\nOnly felt.\nGenerate entirely new wording for each photograph.\n08 — Color and Emotional Atmosphere\nDevelop a refined color palette directly from the uploaded photograph.\nCombine its natural colors with warm ivory, muted champagne, delicate pearl, soft beige, or other complementary tones.\nUse luminous highlights, gentle shadows, realistic glass transparency, and subtle photographic grain.\nThe overall atmosphere should feel soft, dreamy, graceful, romantic, and quietly luxurious.\nAvoid harsh contrast, oversaturated colors, neon lighting, heavy metallic effects, and excessive visual complexity.\n09 — Final Artistic Direction\nCreate an artwork that feels like a collaboration between a luxury fashion photographer, a contemporary glass sculptor, a poet, and an exceptional editorial designer.\nThe viewer should notice the beauty of the photograph first, discover the optical sculpture second, and appreciate the poetic meaning last.\nPrioritize emotional beauty over technical complexity.\nThe final composition must feel effortless, delicate, sophisticated, and visually unforgettable.\nStrict negative constraints: No split-screen layout, no diptych panels, no full-image distortion, no repetitive circular overlays, no vinyl record patterns, no fingerprints, no excessive optical effects, no clutter, no artificial glow, no distorted facial features, no duplicated subjects, and no watermarks.\nOutput: One independent 3:4 vertical fine-art poster per uploaded photograph, ultra-high resolution, exquisite photographic realism, delicate optical sculpture, poetic typography, and premium gallery-quality aesthetics."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "ElevenLabs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 130958,
+    "likes": 371,
+    "replies": 77,
+    "reposts": 26,
+    "bookmarks": 57,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY2oxl5bcAEJZqn.jpg",
+     "width": 1088,
+     "height": 1445
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY2o1oSaYAEkheZ.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY2o59La8AA1NxL.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY2o-dqbkAAbO-b.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -231,6 +302,57 @@
      "url": "https://pbs.twimg.com/media/HW1rrDoawAAA5jw.jpg",
      "width": 2459,
      "height": 2998
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129563862693474520",
+   "url": "https://x.com/filipugc/status/2129563862693474520",
+   "author": {
+    "handle": "filipugc",
+    "name": "filip"
+   },
+   "postedAt": "2026-12-06T13:09:24.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "戴墨镜穿粉色比基尼的户外高角度自拍",
+    "en": "High-angle outdoor selfie in pink bikini and sunglasses"
+   },
+   "summary": {
+    "zh": "使用 GPT-Image 2.6 配合详细 JSON 提示词与参考图生成的海边户外手机自拍照，画面中的女性戴着琥珀色太阳镜和多层银色项链，身穿粉白拼色比基尼坐在木椅上。",
+    "en": "A photorealistic coastal smartphone selfie of a woman in a pink-and-white bikini and amber sunglasses, generated with GPT-Image 2.6 using a detailed JSON prompt and a reference photograph."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/filipugc/status/2129563862693474520",
+    "text": "{\n\"image_type\": \"Ultra-photorealistic close-range smartphone selfie captured outdoors in a sunny coastal setting, authentic summer lifestyle social media photography with natural skin texture, realistic perspective and minimal image processing.\",\n\"aspect_ratio\": \"9:16 vertical\",\n\"subject\": {\n\"description\": \"Young adult woman with warm medium-bronze skin, long dark brunette hair, defined feminine facial features and naturally curvy proportions, seated on a wooden outdoor chair while taking a high-angle smartphone selfie.\",\n\"face\": {\n\"shape\": \"Soft oval face with defined cheekbones, a gently tapered jawline and rounded chin.\",\n\"eyes\": \"Almond-shaped dark brown eyes, partially visible above and through the amber-tinted sunglasses, looking upward toward the smartphone camera.\",\n\"eyebrows\": \"Thick dark brown eyebrows with clean edges, pronounced natural arches and individually visible hairs.\",\n\"nose\": \"Slim, softly defined nose with a rounded tip and subtle natural highlights.\",\n\"lips\": \"Full, naturally shaped lips with a prominent Cupid's bow and glossy muted pink-nude lip color.\",\n\"expression\": \"Playful closed-mouth kissing expression with lips gently pushed forward into a pronounced pout.\",\n\"skin\": \"Warm golden-brown complexion with realistic pores, subtle natural imperfections, soft tonal variations and a lightly moisturized satin finish.\",\n\"facial_details\": \"Natural facial asymmetry, softly defined cheek contours and delicate sunlight reflections.\"\n},\n\"makeup\": {\n\"style\": \"Polished summer soft-glam makeup with warm natural tones.\",\n\"foundation\": \"Light-to-medium coverage warm foundation with a natural satin finish.\",\n\"eyeshadow\": \"Soft neutral beige and warm brown eyeshadow blended naturally across the eyelids.\",\n\"eyelashes\": \"Long, dark, curled eyelashes with individually visible strands.\",\n\"eyeliner\": \"Subtle dark eyeliner emphasizing the upper lash line.\",\n\"eyebrows\": \"Precisely shaped and naturally feathered dark eyebrows.\",\n\"blush\": \"Soft warm peach-pink blush across the cheeks.\",\n\"bronzer\": \"Subtle golden bronzer along the cheekbones and temples.\",\n\"lip_makeup\": \"Muted brownish-pink lip liner blended into glossy pink-nude lip gloss with realistic reflective highlights.\"\n},\n\"hair\": {\n\"color\": \"Deep espresso brown, almost black, with subtle natural brown reflections.\",\n\"length\": \"Long hair extending below the chest toward the waist.\",\n\"texture\": \"Thick, smooth, predominantly straight hair with gentle natural bends.\",\n\"hairstyle\": \"Deep side-parted hairstyle with a broad, sweeping front section crossing the upper forehead.\",\n\"roots\": \"Smooth dark roots with subtle natural volume.\",\n\"face_framing\": \"Long side-swept strands curve naturally around the temple and outer edge of the sunglasses.\",\n\"placement\": \"Most of the hair falls heavily over the shoulder on the left side of the image, extending downward beside the torso. The opposite shoulder remains largely uncovered.\",\n\"details\": \"Individually visible strands, subtle natural flyaways, realistic layered density and soft directional daylight reflections.\",\n\"critical_requirement\": \"Preserve the original deep side part, sweeping front section and long dark hair placement over one shoulder.\"\n},\n\"physique\": {\n\"body_type\": \"Naturally curvy feminine physique with realistic anatomical proportions.\",\n\"waist\": \"Naturally defined waist with relaxed abdominal contours.\",\n\"abdomen\": \"Visible abdomen with realistic skin texture, natural tonal variation and anatomically accurate navel.\",\n\"shoulders\": \"Relaxed, naturally rounded shoulders.\",\n\"legs\": \"Upper thighs visible in the lower foreground, naturally positioned while seated.\",\n\"skin_finish\": \"Natural warm satin skin finish with subtle daylight reflections and no exaggerated artificial gloss.\"\n}\n},\n\"clothing\": {\n\"garment\": \"Matching pink-and-white two-piece bikini with minimalist contrasting trim.\",\n\"bikini_top\": {\n\"type\": \"Fitted bralette-style bikini top with a broad rounded scoop neckline.\",\n\"primary_color\": \"Soft bubblegum pink with a slightly muted rosy undertone.\",\n\"color_reference\": \"#EC8DB5\",\n\"trim_color\": \"Clean ivory-white.\",\n\"neckline\": \"Deep, broad, smoothly curved scoop neckline bordered by narrow contrasting white piping.\",\n\"straps\": \"Thin ivory-white shoulder straps matching the neckline trim.\",\n\"construction\": \"Smooth continuous front panel with a broad fitted lower band and clean curved edges.\",\n\"fabric\": \"Matte lightweight stretch swimwear fabric with subtle fine-knit texture, realistic stitching and natural elasticity.\",\n\"fit\": \"Natural close-fitting silhouette with physically realistic fabric tension.\",\n\"details\": \"Solid pink fabric without prints, decorative patterns, lettering or visible branding.\",\n\"critical_requirement\": \"Replace the original blue bikini fabric with soft bubblegum pink and replace the pale aqua contrasting trim and straps with ivory-white. Preserve the original neckline, shape, construction, proportions and fit.\"\n},\n\"bikini_bottom\": {\n\"type\": \"Matching minimalist high-cut string bikini bottoms.\",\n\"primary_color\": \"Identical soft bubblegum pink matching the bikini top.\",\n\"trim_color\": \"Clean ivory-white.\",\n\"design\": \"Small triangular front panel bordered along the upper edge by narrow contrasting white trim.\",\n\"side_straps\": \"Thin white side straps extending diagonally upward over both hips.\",\n\"fabric\": \"Smooth matte stretch swimwear material with realistic seams, subtle natural folds and authentic fabric tension.\",\n\"details\": \"Minimalist solid-colored construction without logos, graphics or decorative patterns.\",\n\"critical_requirement\": \"Maintain the original bikini-bottom silhouette and strap placement, changing only the blue fabric to pink and the pale aqua edging to white.\"\n}\n},\n\"accessories\": {\n\"sunglasses\": {\n\"type\": \"Oversized retro-inspired black cat-eye sunglasses.\",\n\"frame\": \"Thick glossy black acetate frame with softly rounded triangular lenses and subtly pointed outer corners.\",\n\"lens_color\": \"Translucent warm amber-orange tint with a golden-yellow gradient.\",\n\"lens_shape\": \"Broad rounded lenses with slightly upswept outer edges.\",\n\"bridge\": \"Distinctive curved black central bridge.\",\n\"temple_details\": \"Small decorative ridged gold-toned metallic accents near the hinges.\",\n\"placement\": \"Worn slightly lowered on the bridge of the nose, allowing the upper portions of the eyes and eyebrows to remain visible.\",\n\"reflections\": \"Subtle realistic reflections of nearby pale outdoor surfaces and wooden architectural elements.\",\n\"material_details\": \"Glossy acetate highlights, accurate lens transparency, realistic optical refraction and physically plausible contact with the nose.\",\n\"critical_requirement\": \"Preserve the exact oversized black frame shape, amber-tinted lenses and slightly lowered position on the nose.\"\n},\n\"nose_piercing\": {\n\"type\": \"Tiny silver-toned nose stud.\",\n\"placement\": \"On the nostril visible near the center of the photograph, directly beneath the sunglasses.\",\n\"appearance\": \"Small reflective metallic or clear gemstone stud with a delicate daylight highlight.\"\n},\n\"necklaces\": {\n\"short_necklace\": {\n\"type\": \"Fine silver-toned chain necklace.\",\n\"pendant\": \"Small sunburst-shaped pendant with pointed silver rays surrounding a bright turquoise-blue circular center.\",\n\"placement\": \"Resting centrally on the upper chest beneath the collarbones.\",\n\"material\": \"Polished silver-colored metal with a turquoise enamel or gemstone center.\",\n\"details\": \"Realistic tiny metallic reflections, delicate chain links and physically accurate pendant draping.\"\n},\n\"long_necklace\": {\n\"type\": \"Long delicate silver-toned lariat body necklace.\",\n\"design\": \"Fine chain forming an elongated V-shape across the upper chest, meeting at a small decorative circular sliding connector.\",\n\"central_chain\": \"Long vertical chain extending downward from the connector, passing behind the bikini band and continuing toward the navel.\",\n\"end_details\": \"Two delicate hanging silver chain ends finished with tiny metallic beads or teardrop-shaped tips.\",\n\"placement\": \"Following the natural contours of the torso, extending from the neckline to immediately above the navel.\",\n\"material\": \"Fine polished silver-colored metal with subtle realistic reflections.\",\n\"critical_requirement\": \"Preserve both layered silver necklaces, including the turquoise sunburst pendant and exceptionally long lariat chain extending toward the abdomen.\"\n}\n},\n\"other\": \"No hat, oversized earrings, bracelets or additional distracting accessories.\"\n},\n\"pose\": {\n\"body_position\": \"Seated upright on a natural wooden outdoor chair, upper body facing diagonally toward a smartphone held above the subject.\",\n\"torso\": \"Torso subtly rotated toward the right side of the image with a relaxed, natural seated posture.\",\n\"head_position\": \"Head turned slightly toward the right side of the image and angled downward relative to the elevated smartphone camera.\",\n\"chin\": \"Chin held naturally downward while maintaining an upward gaze toward the camera.\",\n\"shoulders\": \"Naturally asymmetrical shoulders, with the shoulder on the right side of the image raised slightly toward the selfie camera.\",\n\"selfie_arm\": \"Arm on the right side of the image extends outward and upward toward the smartphone, partially visible across the upper-right foreground before exiting the frame.\",\n\"opposite_arm\": \"Opposite arm extends naturally toward the left side of the image and is partially cropped.\",\n\"legs\": \"Seated with both upper thighs visible in the lower portion of the frame, knees and lower legs outside the photograph.\",\n\"gaze\": \"Looking upward toward the smartphone lens through the slightly lowered amber sunglasses.\",\n\"facial_gesture\": \"Playful pronounced kissing pout with relaxed facial muscles.\",\n\"overall_feeling\": \"Spontaneous, confident summer vacation selfie with natural body language and authentic handheld camera perspective.\"\n},\n\"environment\": {\n\"location\": \"Outdoor coastal terrace or beach-club seating area with traditional pale stone mosaic paving and minimalist outdoor furniture.\",\n\"ground\": {\n\"material\": \"Traditional irregular natural limestone cobblestone mosaic pavement.\",\n\"construction\": \"Numerous small uneven square and polygonal pale stone pieces fitted closely together with narrow dark mortar gaps.\",\n\"colors\": \"Off-white, light beige, muted cream, pale gray and subtle weathered brown.\",\n\"texture\": \"Highly realistic rough mineral surfaces, small chips, uneven stone edges and natural discoloration.\",\n\"pattern\": \"Organic mosaic arrangement with gently curved alignments typical of Mediterranean or Portuguese-style outdoor paving.\",\n\"placement\": \"Visible throughout the left background, upper corners and lower-left foreground.\",\n\"details\": \"Occasional tiny patches of dark dirt or green vegetation between individual paving stones.\"\n},\n\"wooden_chair\": {\n\"type\": \"Simple outdoor natural wooden chair with a slatted backrest.\",\n\"material\": \"Warm honey-colored timber.\",\n\"construction\": \"Straight vertical wooden backrest slats, broad horizontal support rails and squared wooden frame elements.\",\n\"placement\": \"Directly beneath and behind the seated woman, with the backrest prominently visible along the middle-right side of the photograph.\",\n\"left_detail\": \"Small visible wooden support section beneath the left edge of the bikini top.\",\n\"texture\": \"Natural wood grain, warm amber-brown coloration, subtle wear and realistic daylight reflections.\"\n},\n\"white_architectural_elements\": {\n\"upper_left\": \"Large low rectangular white concrete or stone block with clean squared edges.\",\n\"upper_right\": \"Broad pale white stone bench, platform or low architectural ledge extending diagonally behind the subject's head and shoulder.\",\n\"material\": \"Smooth matte white painted concrete or light-colored stone.\",\n\"texture\": \"Subtle mineral imperfections, realistic surface detail and softly illuminated edges.\",\n\"appearance\": \"Minimalist outdoor architectural elements contrasting with the irregular mosaic paving.\"\n},\n\"fabric\": {\n\"type\": \"Casually draped white or ivory towel.\",\n\"placement\": \"Partially visible beneath the seated woman and around the lower-left and lower-right edges of the wooden chair.\",\n\"texture\": \"Soft lightweight woven fabric with realistic folds, irregular creases and subtle ribbed details.\"\n},\n\"additional_details\": {\n\"small_object\": \"Tiny indistinct brown natural object resting between the paving stones near the lower-left corner.\",\n\"background_character\": \"Clean but naturally weathered outdoor terrace with practical furniture and realistic everyday imperfections.\",\n\"people\": \"No other people visible in the frame.\"\n},\n\"atmosphere\": \"Relaxed, sunny coastal vacation environment with pale Mediterranean-style stone surfaces, natural wooden furniture and an understated beach-club aesthetic.\"\n},\n\"composition\": {\n\"framing\": \"Extremely close vertical high-angle selfie showing the subject from the partially cropped top of her head to her upper thighs.\",\n\"subject_placement\": \"Woman occupies nearly the entire frame, with her face positioned prominently in the upper half and her seated torso extending diagonally downward.\",\n\"face_placement\": \"Face centered approximately 58 percent across the image and 22 percent down from the top.\",\n\"headroom\": \"Almost no headroom, with the top portion of the hairstyle cropped by the upper boundary.\",\n\"camera_angle\": \"Strongly elevated handheld smartphone angle looking steeply downward toward the face, torso and lap.\",\n\"camera_tilt\": \"Subtle diagonal camera rotation creating a naturally asymmetrical composition.\",\n\"camera_distance\": \"Approximately 40-60 centimeters from the subject's face.\",\n\"perspective\": \"Authentic close-range smartphone wide-angle perspective, producing realistic foreground enlargement of the face, sunglasses and raised shoulder.\",\n\"foreground\": \"Large black amber-tinted sunglasses, glossy pink-nude lips, long dark hair, layered silver necklaces, pink-and-white bikini and seated upper thighs.\",\n\"middle_ground\": \"Natural wooden chair backrest, pale towel and visible portions of the subject's arms.\",\n\"background\": \"Irregular cream-colored stone mosaic pavement and large white architectural blocks.\",\n\"cropping\": \"Top of the hair is partially cropped, both arms extend beyond the side boundaries and the legs are cropped at the upper thighs.\",\n\"visual_structure\": \"Strong diagonal lines created by the tilted head, extended selfie arm, long hair and seated torso, balanced by the geometric stone pavement and wooden chair.\",\n\"depth_of_field\": \"Relatively deep natural smartphone focus, preserving clear facial features, detailed jewelry, recognizable swimwear texture and visible stone pavement.\",\n\"critical_requirement\": \"Preserve the original steep overhead selfie perspective, tight framing, partially cropped hairstyle and diagonal seated composition. Do not replace it with an eye-level portrait or wider full-body photograph.\"\n},\n\"lighting\": {\n\"primary_source\": \"Bright natural outdoor daylight.\",\n\"secondary_source\": \"Soft reflected daylight bouncing from the pale limestone pavement and white architectural surfaces.\",\n\"direction\": \"Broad illumination arriving from above and slightly from the upper-left side of the image.\",\n\"quality\": \"Bright, softly directional daylight with gentle natural shadows and smooth tonal transitions.\",\n\"facial_lighting\": \"Even natural illumination across the forehead, cheeks, nose and glossy lips, with subtle shadows beneath the sunglasses and along the jawline.\",\n\"skin_highlights\": \"Soft satin highlights across the cheekbones, shoulders, collarbones and abdomen.\",\n\"hair_lighting\": \"Subtle cool-neutral reflections following the smooth dark hair strands, maintaining realistic dimensional depth.\",\n\"sunglasses_lighting\": \"Warm amber reflections inside the tinted lenses, contrasted with glossy black frame highlights and small golden metallic reflections near the hinges.\",\n\"jewelry_lighting\": \"Fine bright silver reflections along the necklaces, sunburst pendant and hanging lariat chain.\",\n\"swimwear_lighting\": \"Natural even illumination across the soft pink bikini fabric, preserving its rosy color and clean ivory-white contrasting trim.\",\n\"background_lighting\": \"Bright neutral daylight illuminating the pale mosaic pavement, white concrete surfaces and warm wooden chair.\",\n\"shadow_behavior\": \"Soft natural shadows beneath the hair, sunglasses, jewelry and clothing, with subtle deeper shadows between the paving stones.\",\n\"exposure\": \"Naturally bright outdoor smartphone exposure with preserved skin detail and realistic highlights.\",\n\"white_balance\": \"Neutral daylight white balance with warm natural skin tones and clean off-white environmental surfaces.\",\n\"critical_requirement\": \"Preserve the original natural daylight, exposure, contrast and shadow placement. Changing the bikini color must not introduce a pink tint into the skin, jewelry, sunglasses or surrounding environment.\"\n},\n\"camera_settings\": {\n\"device\": \"Modern premium smartphone front-facing camera.\",\n\"capture_method\": \"Handheld high-angle arm's-length selfie.\",\n\"focal_length_equivalent\": \"Approximately 24-26mm wide-angle lens.\",\n\"aperture_equivalent\": \"Approximately f/2.2.\",\n\"iso\": \"Low ISO appropriate for bright outdoor daylight.\",\n\"shutter_speed\": \"Fast shutter speed sufficient to preserve individual hair strands and delicate jewelry details.\",\n\"focus\": \"Automatic smartphone focus prioritizing the subject's face and sunglasses.\",\n\"sharpness\": \"Naturally crisp smartphone detail around facial features, hair, jewelry and stone pavement.\",\n\"dynamic_range\": \"Typical smartphone dynamic range with balanced daylight highlights and realistic natural shadows.\",\n\"image_texture\": \"Clean digital smartphone rendering with subtle JPEG compression and minimal visible noise.\",\n\"resolution_character\": \"Authentic high-quality casually uploaded social media selfie rather than pristine professional commercial photography.\",\n\"processing\": \"Subtle automatic smartphone exposure and white-balance correction without artificial portrait-mode background blur.\"\n},\n\"color_grading\": {\n\"style\": \"Natural, bright summer vacation smartphone photography with warm skin tones and understated coastal environmental colors.\",\n\"palette\": [\n\"Warm golden-bronze skin tones\",\n\"Soft bubblegum-pink bikini fabric\",\n\"Clean ivory-white bikini trim and straps\",\n\"Deep espresso-black hair\",\n\"Glossy black sunglasses frames\",\n\"Translucent amber-orange sunglasses lenses\",\n\"Glossy muted pink-nude lips\",\n\"Polished silver-toned jewelry\",\n\"Bright turquoise sunburst pendant\",\n\"Warm honey-brown wooden furniture\",\n\"Pale cream limestone mosaic pavement\",\n\"Soft neutral-white architectural surfaces\",\n\"Ivory-white towel fabric\"\n],\n\"contrast\": \"Medium natural contrast with clearly defined dark hair and sunglasses against the bright pale outdoor background.\",\n\"saturation\": \"Moderate natural saturation, with the pink bikini, amber lenses and turquoise pendant providing distinctive color accents.\",\n\"highlights\": \"Soft neutral daylight highlights with subtle realistic reflections across the skin, jewelry and sunglasses.\",\n\"shadows\": \"Natural deep brown and neutral-gray shadows with retained environmental detail.\",\n\"skin_tones\": \"Warm medium-bronze complexion with balanced golden undertones, avoiding excessive orange or pink coloration.\",\n\"processing\": \"Minimal stylized editing, no cinematic LUT, no artificial film grain, no exaggerated HDR and no excessive beauty retouching.\",\n\"critical_requirement\": \"Maintain the original photograph's overall color grading. Introduce pink exclusively into the original blue bikini panels and white exclusively into the original pale aqua bikini trim and straps.\"\n},\n\"realism_requirements\": [\n\"Preserve the exact steep high-angle smartphone selfie perspective.\",\n\"Maintain the original tight vertical framing and partially cropped hairstyle.\",\n\"Accurately reproduce the playful kissing pout and upward gaze.\",\n\"Preserve the oversized black cat-eye sunglasses with translucent amber lenses and gold-toned hinge details.\",\n\"Maintain the slightly lowered sunglasses position, allowing the eyes and eyebrows to remain partially visible.\",\n\"Include the tiny silver nose stud.\",\n\"Accurately reproduce the long dark side-parted hair cascading over the shoulder on the left side of the image.\",\n\"Preserve realistic skin texture, natural facial asymmetry and original anatomical proportions.\",\n\"Change the original blue bikini fabric to soft bubblegum pink.\",\n\"Change the original pale aqua bikini trim and straps to clean ivory-white.\",\n\"Preserve the exact original bikini construction, neckline, strap thickness, fabric texture and fit.\",\n\"Maintain both layered silver necklaces, including the turquoise sunburst pendant and long hanging lariat chain.\",\n\"Keep the turquoise pendant unchanged despite the bikini recoloring.\",\n\"Preserve the original seated posture and natural arm positioning.\",\n\"Reproduce the honey-brown wooden slatted outdoor chair.\",\n\"Maintain the irregular cream limestone mosaic pavement and white concrete architectural elements.\",\n\"Include the partially visible white towel beneath the subject.\",\n\"Preserve the original bright natural daylight, realistic shadows and neutral-warm color grading.\",\n\"Ensure physically plausible sunglasses reflections, realistic jewelry draping and authentic fabric tension.\",\n\"Apart from the requested bikini recoloring and removal of any visible text or interface elements, preserve all other visual characteristics of the reference photograph.\",\n\"The final result must resemble a genuine spontaneous summer vacation smartphone selfie rather than an AI-generated swimwear campaign.\"\n],\n\"negative_prompt\": [\n\"Text, lettering, typography, captions, subtitles, watermarks, logos, brand names, buttons, interface elements\",\n\"Blue bikini fabric, turquoise bikini trim, mint-green bikini straps\",\n\"Neon-pink bikini, hot-pink bikini, red bikini, purple bikini\",\n\"Pink sunglasses, pink jewelry, pink skin, pink environmental color cast\",\n\"Different bikini construction, different neckline, wider straps, patterned swimwear\",\n\"CGI, 3D render, illustration, cartoon, anime\",\n\"Plastic skin, waxy skin, excessive airbrushing, poreless skin\",\n\"Artificial facial symmetry, exaggerated facial features\",\n\"Unrealistic anatomy, distorted body proportions\",\n\"Duplicated limbs, malformed arms, unnatural shoulder positioning\",\n\"Exaggerated wide-angle facial distortion\",\n\"Neutral expression, smiling expression, open mouth\",\n\"Missing kissing pout\",\n\"Incorrect sunglasses shape, opaque black lenses, mirrored lenses\",\n\"Missing amber tint, missing gold hinge details\",\n\"Sunglasses positioned too high on the face\",\n\"Missing nose piercing\",\n\"Short hair, blonde hair, curly hair, center-parted hairstyle\",\n\"Artificial wig texture, excessive synthetic hair shine\",\n\"Missing necklaces, gold necklaces, altered pendant color\",\n\"Missing turquoise sunburst pendant\",\n\"Shortened lariat necklace, floating jewelry, distorted chains\",\n\"Different chair, plastic chair, metal chair\",\n\"Missing stone mosaic pavement, smooth concrete flooring\",\n\"Beach sand, swimming pool, ocean background, indoor lighting\",\n\"Golden-hour lighting, sunset, nighttime photography\",\n\"Artificial background blur, excessive bokeh\",\n\"Oversharpening, excessive HDR, extreme saturation\",\n\"Cinematic teal-and-orange color grading\",\n\"Professional editorial swimwear photography\",\n\"Visible smartphone, selfie stick, camera reflection or tripod\"\n]\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 109922,
+    "likes": 523,
+    "replies": 5,
+    "reposts": 26,
+    "bookmarks": 871,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY2Lk6RbIAA9C8N.jpg",
+     "width": 941,
+     "height": 1672
     }
    ],
    "evidence": {
@@ -786,6 +908,108 @@
    }
   },
   {
+   "id": "2129855856632291786",
+   "url": "https://x.com/filipugc/status/2129855856632291786",
+   "author": {
+    "handle": "filipugc",
+    "name": "filip"
+   },
+   "postedAt": "2026-12-07T08:29:41.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "棕榈树下的条纹比基尼度假自拍",
+    "en": "Tropical resort selfie in striped bikini under palms"
+   },
+   "summary": {
+    "zh": "作者使用 GPT-Image 2.6 搭配详细的 JSON 提示词，基于参考照片将比基尼改为粉白条纹，生成了一张热带度假自拍图像。",
+    "en": "A candid tropical vacation selfie created with GPT-Image 2.6 using a detailed JSON prompt to recolor the bikini in a reference photo to pink and white stripes."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/filipugc/status/2129855856632291786",
+    "text": "{\n\"image_type\": \"Ultra-photorealistic candid tropical vacation selfie captured outdoors beneath palm trees, authentic summer lifestyle photography with natural sunlight, windblown hair, realistic skin texture and subtle consumer-camera processing.\",\n\"aspect_ratio\": \"4:5 vertical\",\n\"subject\": {\n\"description\": \"Young adult woman with warm sun-kissed olive skin, dark wet-looking wavy hair, naturally feminine facial features and realistic body proportions, reclining outdoors in a tropical resort environment.\",\n\"face\": {\n\"shape\": \"Soft oval face with naturally defined cheekbones, a gently contoured jawline and rounded chin.\",\n\"eyes\": \"Dark brown eyes, partially concealed by the raised hand and loose strands of windblown hair, looking toward the right side of the image.\",\n\"eyebrows\": \"Naturally full dark brown eyebrows with a soft defined arch, partially obscured by hair and the raised hand.\",\n\"nose\": \"Straight, softly defined nose with a gently rounded tip, prominently visible in the three-quarter side profile.\",\n\"lips\": \"Naturally full lips with muted rosy-pink coloring and a subtle moisturized finish.\",\n\"expression\": \"Genuine relaxed smile with slightly parted lips revealing the upper teeth, naturally lifted cheeks and a carefree summer expression.\",\n\"skin\": \"Warm medium olive-tan complexion with subtle pink undertones across the cheeks, realistic pores, delicate natural imperfections and authentic tonal variations.\",\n\"facial_details\": \"Naturally flushed cheeks from tropical heat, subtle sunlight reflections, realistic facial asymmetry and fine strands of dark hair crossing the face.\"\n},\n\"makeup\": {\n\"style\": \"Minimal natural summer makeup with a fresh beach-day appearance.\",\n\"foundation\": \"Very light natural-looking complexion coverage with realistic visible skin texture.\",\n\"blush\": \"Natural rosy flush across the cheeks and nose.\",\n\"eyelashes\": \"Dark naturally defined eyelashes with subtle mascara.\",\n\"lips\": \"Soft natural pink lip color with a delicate satin finish.\",\n\"overall_finish\": \"Fresh, slightly sun-kissed appearance without heavy contouring, artificial beauty filters or excessive retouching.\"\n},\n\"hair\": {\n\"color\": \"Deep espresso brown, nearly black, with subtle warm brown reflections in direct sunlight.\",\n\"length\": \"Medium-long hair extending slightly below the shoulders.\",\n\"texture\": \"Thick, naturally wavy hair with irregular loose curls and damp-looking separated strands.\",\n\"hairstyle\": \"Messy, loosely swept-back beach hairstyle with natural volume around the crown.\",\n\"condition\": \"Slightly wet or damp hair, suggesting the subject has recently been swimming.\",\n\"placement\": \"Hair falls naturally around the neck and shoulders, with several loose strands blowing horizontally across the forehead, eyes, nose and cheeks.\",\n\"movement\": \"Natural tropical breeze gently lifting and displacing individual strands around the face and crown.\",\n\"details\": \"Visible individual hairs, irregular wave patterns, subtle natural frizz, overlapping damp strands, realistic flyaways and deep dimensional shadows.\",\n\"critical_requirement\": \"Preserve the original messy, damp, windblown hairstyle. Individual strands must cross the face naturally rather than appearing perfectly arranged.\"\n}\n},\n\"clothing\": {\n\"garment\": \"Bright pink-and-white vertically striped triangle bikini top.\",\n\"bikini_top\": {\n\"design\": \"Classic triangle-style bikini top with narrow adjustable shoulder straps, curved triangular fabric panels and a thin connecting underbust band.\",\n\"primary_color\": \"Vibrant saturated bright pink with a playful tropical hot-pink appearance.\",\n\"primary_color_reference\": \"#FF49A6\",\n\"secondary_color\": \"Clean bright white with subtle warm daylight reflections.\",\n\"secondary_color_reference\": \"#FFFFFF\",\n\"pattern\": \"Alternating bright pink and white vertical stripes following the exact curved orientation and spacing of the original blue-and-lime-green striped bikini.\",\n\"stripe_geometry\": \"Long narrow stripes that curve naturally with the shape and tension of the triangular fabric panels.\",\n\"straps\": \"Thin matching pink-and-white striped straps with small realistic metallic or plastic adjustment hardware.\",\n\"underbust_band\": \"Narrow matching pink-and-white connecting band preserving the original construction.\",\n\"fabric\": \"Smooth matte stretch swimwear material with subtle fine woven texture, realistic stitching, natural elasticity and delicate fabric folds.\",\n\"fit\": \"Natural close-fitting silhouette with realistic material tension and unchanged garment proportions.\",\n\"visibility\": \"Most of one triangular cup is visible in the lower-left foreground, while the opposite cup is partially cropped by the bottom edge.\",\n\"branding\": \"Completely free of logos, lettering, printed graphics and decorative branding.\",\n\"critical_requirement\": \"Replace all original bright turquoise-blue and lime-green bikini colors with vibrant bright pink and clean white. Preserve the exact original striped pattern, stripe spacing, garment shape, strap thickness, fit and fabric construction.\"\n}\n},\n\"accessories\": {\n\"earrings\": {\n\"type\": \"Large sculptural gold hoop earrings.\",\n\"design\": \"Thick twisted rope-style hoops with multiple overlapping curved metallic ridges.\",\n\"placement\": \"One prominently visible gold hoop earring beneath the dark hair on the left side of the subject's face.\",\n\"material\": \"Polished warm yellow-gold metal.\",\n\"details\": \"Realistic metallic reflections, delicate shadows between the twisted ridges and natural partial concealment by damp hair strands.\"\n},\n\"necklaces\": {\n\"first_necklace\": {\n\"type\": \"Medium-thickness gold chain necklace.\",\n\"design\": \"Closely connected polished gold links resting naturally around the base of the neck.\",\n\"placement\": \"Partially concealed beneath the hair and overlapping with the second necklace.\"\n},\n\"second_necklace\": {\n\"type\": \"Chunky decorative gold chain necklace.\",\n\"design\": \"Combination of elongated oval links and smaller interlocking gold chain segments.\",\n\"pendant\": \"Large irregular baroque pearl pendant with a natural creamy off-white color and subtle pearlescent reflections.\",\n\"placement\": \"Hanging naturally down the upper chest, with the pearl resting slightly left of the center of the image.\",\n\"details\": \"Physically plausible chain draping, realistic contact with the skin, warm metallic highlights and natural irregular pearl texture.\"\n},\n\"overall_appearance\": \"Layered gold jewelry creating an effortless, sophisticated tropical beach aesthetic.\"\n},\n\"bracelets\": {\n\"gold_bracelet\": {\n\"type\": \"Chunky polished gold Cuban-link bracelet.\",\n\"design\": \"Broad interlocking flattened oval links.\",\n\"placement\": \"Around the raised wrist near the right edge of the photograph.\",\n\"details\": \"Bright warm sunlight reflections and realistic metallic shadowing between individual links.\"\n},\n\"pink_bracelet\": {\n\"type\": \"Thin pink woven friendship bracelet with subtle gold accents.\",\n\"color\": \"Soft pink and muted rose.\",\n\"placement\": \"Positioned immediately below the chunky gold bracelet.\",\n\"texture\": \"Fine woven threads, small irregular knots and authentic fabric texture.\"\n}\n},\n\"rings\": {\n\"description\": \"Several delicate gold rings worn on the fingers of the raised hand.\",\n\"design\": \"Combination of thin minimalist bands and a slightly thicker rounded decorative ring.\",\n\"details\": \"Subtle metallic reflections, realistic finger contact and natural positioning.\"\n},\n\"nails\": {\n\"length\": \"Medium-length manicured nails.\",\n\"shape\": \"Soft almond shape with gently tapered tips.\",\n\"color\": \"Natural pale nude-pink with subtle ivory undertones.\",\n\"finish\": \"Smooth lightly glossy finish with realistic sunlight reflections.\"\n}\n},\n\"pose\": {\n\"body_position\": \"Reclining diagonally on a cushioned outdoor sun lounger beneath tropical palm trees.\",\n\"torso\": \"Upper body rotated naturally toward the right side of the photograph, with the near shoulder and upper torso prominently visible.\",\n\"head_position\": \"Head turned noticeably toward the right side of the image, presenting a strong three-quarter side profile.\",\n\"chin\": \"Chin held naturally forward with a subtle upward angle.\",\n\"raised_arm\": \"Arm entering from the upper-right side of the image, bent at the elbow and raised above the face.\",\n\"hand_position\": \"Raised hand resting horizontally across the forehead and hairline, gently pushing back damp hair while partially shielding the eyes from sunlight.\",\n\"finger_position\": \"Fingers relaxed, slightly separated and naturally curved across the upper forehead, with delicate gold rings clearly visible.\",\n\"opposite_arm\": \"Mostly outside the left edge of the photograph, consistent with a close-range handheld selfie.\",\n\"shoulders\": \"Naturally relaxed and asymmetrical due to the reclining position.\",\n\"gaze\": \"Looking toward something outside the right edge of the frame rather than directly into the camera.\",\n\"expression\": \"Spontaneous gentle smile with visible upper teeth.\",\n\"overall_feeling\": \"Carefree, intimate and naturally candid tropical vacation moment, with relaxed body language and no deliberate professional posing.\"\n},\n\"environment\": {\n\"location\": \"Sunny tropical resort garden or beach-club lounge area surrounded by mature coconut palm trees.\",\n\"sky\": {\n\"color\": \"Natural medium tropical blue with subtle pale-blue atmospheric gradients.\",\n\"clouds\": \"Large irregular soft white cumulus clouds scattered across the sky.\",\n\"placement\": \"Occupying much of the upper-middle background between the overlapping palm fronds.\",\n\"appearance\": \"Bright realistic tropical daylight with slightly overexposed white cloud highlights.\"\n},\n\"palm_trees\": {\n\"upper_left\": \"Large mature coconut palm trunk partially visible along the far-left edge, with long green fronds extending diagonally across the upper-left portion of the image.\",\n\"upper_edge\": \"Numerous long narrow palm leaflets hanging downward from outside the top boundary.\",\n\"upper_right\": \"Additional green and golden-yellow palm fronds extending inward from the right side.\",\n\"middle_left\": \"Dense overlapping coconut palm canopies with naturally curved green leaves and subtle yellow-green highlights.\",\n\"right_background\": \"Several pale slender palm trunks surrounded by lush tropical foliage.\",\n\"texture\": \"Highly realistic individual palm leaflets, natural irregular edges, subtle weathering and translucent sunlight passing through thinner leaves.\",\n\"colors\": \"Rich natural green, muted olive, fresh yellow-green and occasional dry golden-brown leaf tips.\",\n\"movement\": \"Subtle natural movement caused by a gentle tropical breeze.\"\n},\n\"sun_lounger\": {\n\"type\": \"Comfortable outdoor cushioned resort sun lounger.\",\n\"cushion_color\": \"Muted pale gray with subtle blue-gray undertones.\",\n\"placement\": \"Partially visible behind the subject's shoulder and raised arm on the lower-right side.\",\n\"material\": \"Matte outdoor upholstery fabric with realistic soft texture and natural folds.\"\n},\n\"towel\": {\n\"type\": \"Thick striped beach towel.\",\n\"pattern\": \"Broad alternating charcoal-gray and clean white stripes.\",\n\"material\": \"Soft cotton terrycloth with clearly visible fine looped fibers.\",\n\"placement\": \"Dominating the extreme lower-right foreground, partially overlapping the subject's arm and lounger cushion.\",\n\"details\": \"Natural curved fabric folds, realistic thick texture and softly illuminated raised fibers.\"\n},\n\"distant_architecture\": {\n\"description\": \"Small partially visible pale wooden or whitewashed architectural structure behind the palm trunks.\",\n\"placement\": \"Near the lower-right background, partially concealed by foliage and the subject's dark hair.\",\n\"details\": \"Subtle horizontal slatted construction and naturally shaded surfaces.\",\n\"importance\": \"Minor environmental detail that must not distract from the tropical vegetation.\"\n},\n\"atmosphere\": \"Relaxed tropical vacation environment with lush palm trees, warm sunshine, passing white clouds and an understated luxury resort atmosphere.\"\n},\n\"composition\": {\n\"framing\": \"Tight vertical close-up portrait showing the subject's head, raised hand, shoulders and upper torso.\",\n\"subject_placement\": \"Woman occupies most of the lower three-quarters of the photograph, with her head positioned slightly right of center.\",\n\"face_placement\": \"Face centered approximately 65 percent across the image and 46 percent down from the top.\",\n\"headroom\": \"Generous tropical sky and palm foliage above the subject, occupying approximately the upper 19 percent of the image.\",\n\"camera_angle\": \"Close-range handheld camera positioned slightly below face level, looking gently upward toward the subject and surrounding palm trees.\",\n\"camera_distance\": \"Approximately 40-70 centimeters from the subject.\",\n\"camera_tilt\": \"Noticeable diagonal handheld orientation creating a dynamic reclining composition.\",\n\"perspective\": \"Natural smartphone wide-angle perspective with realistic foreground enlargement and recognizable tropical scenery.\",\n\"foreground\": \"Pink-and-white striped bikini, layered gold necklaces, irregular pearl pendant, exposed shoulder and gray-and-white beach towel.\",\n\"middle_ground\": \"Smiling side-profile face, windblown dark hair, raised hand, gold rings and stacked bracelets.\",\n\"background\": \"Overlapping coconut palm fronds, slender palm trunks, tropical blue sky and scattered white clouds.\",\n\"cropping\": \"The near shoulder extends beyond the left edge, the raised forearm exits the right edge and the bikini is naturally cropped by the bottom boundary.\",\n\"visual_structure\": \"Strong diagonal lines created by the reclining body, raised forearm and curved bikini stripes, balanced by the organic shapes of palm fronds and windblown hair.\",\n\"depth_of_field\": \"Relatively deep natural smartphone focus, maintaining recognizable facial features, jewelry, towel texture and detailed tropical vegetation.\",\n\"critical_requirement\": \"Preserve the original intimate close-range diagonal composition, three-quarter side profile, raised hand across the forehead and low camera perspective.\"\n},\n\"lighting\": {\n\"primary_source\": \"Bright natural tropical daytime sunlight filtering through scattered clouds and overhead palm foliage.\",\n\"secondary_source\": \"Soft ambient daylight reflected from the surrounding pale resort surfaces and beach towel.\",\n\"direction\": \"Natural sunlight arriving primarily from above and slightly from the upper-left side of the photograph.\",\n\"quality\": \"Warm directional daylight softened intermittently by thin clouds and tropical foliage.\",\n\"facial_lighting\": \"Face partially shaded by the raised hand and loose hair, with warm natural highlights across the cheeks, nose, lips and jawline.\",\n\"hand_lighting\": \"Soft golden sunlight illuminating the back of the raised hand, revealing natural skin folds, pale nails and delicate gold rings.\",\n\"skin_highlights\": \"Natural warm highlights across the shoulders, collarbones and upper torso, maintaining realistic skin texture.\",\n\"hair_lighting\": \"Subtle warm reflections across the upper hair strands, contrasted with deep dark shadows inside the damp waves.\",\n\"jewelry_lighting\": \"Distinct warm metallic reflections on the chunky gold hoops, layered necklaces, rings and wrist bracelet.\",\n\"pearl_lighting\": \"Soft creamy iridescent highlights across the irregular baroque pearl pendant.\",\n\"swimwear_lighting\": \"Natural sunlight preserving the saturated bright pink stripes and clean white stripes without unnatural color bleeding.\",\n\"environmental_lighting\": \"Bright tropical sky and luminous palm leaflets contrasted against naturally darker shaded foliage.\",\n\"shadow_behavior\": \"Realistic shadows from the raised hand and windblown hair crossing the face, alongside soft irregular shadows across the torso.\",\n\"exposure\": \"Bright outdoor exposure with slightly luminous sky highlights and preserved skin texture in both sunlit and shaded areas.\",\n\"white_balance\": \"Natural warm-neutral daylight with subtle golden skin tones and realistic green tropical foliage.\",\n\"critical_requirement\": \"Preserve the original sunlight direction, soft facial shadows, skin tone, environmental brightness and color grading. The bikini recoloring must not affect the illumination or coloration of any surrounding elements.\"\n},\n\"camera_settings\": {\n\"device\": \"Modern smartphone front-facing camera or consumer compact digital camera.\",\n\"capture_method\": \"Handheld close-range vacation selfie.\",\n\"focal_length_equivalent\": \"Approximately 24-28mm wide-angle lens.\",\n\"aperture_equivalent\": \"Approximately f/2.2.\",\n\"iso\": \"Low ISO appropriate for bright natural outdoor daylight.\",\n\"shutter_speed\": \"Fast shutter speed sufficient to preserve individual windblown hair strands and fine jewelry details.\",\n\"focus\": \"Automatic camera focus prioritizing the subject's face, raised hand and nearby hair.\",\n\"sharpness\": \"Natural consumer-camera sharpness with visible individual hair strands, realistic skin texture and detailed terrycloth fibers.\",\n\"dynamic_range\": \"Typical smartphone dynamic range, allowing bright sky highlights and naturally deep hair shadows.\",\n\"image_texture\": \"Subtle digital grain, light JPEG compression and authentic consumer-camera softness.\",\n\"resolution_character\": \"High-quality casually uploaded summer vacation photograph rather than pristine professional fashion photography.\",\n\"processing\": \"Minimal automatic exposure and white-balance correction, without artificial portrait-mode background blur or excessive computational HDR.\"\n},\n\"color_grading\": {\n\"style\": \"Natural tropical summer smartphone photography with warm skin tones, vivid environmental colors and authentic vacation-photo character.\",\n\"palette\": [\n\"Warm sun-kissed olive skin\",\n\"Naturally flushed rosy cheeks\",\n\"Deep espresso-black hair\",\n\"Vibrant bright pink bikini stripes\",\n\"Clean bright white bikini stripes\",\n\"Warm yellow-gold jewelry\",\n\"Creamy iridescent baroque pearl\",\n\"Soft pink woven bracelet\",\n\"Natural tropical blue sky\",\n\"Bright white cumulus clouds\",\n\"Rich green palm foliage\",\n\"Muted golden-yellow palm leaflets\",\n\"Pale gray outdoor upholstery\",\n\"Charcoal-gray and white beach towel\"\n],\n\"contrast\": \"Medium natural contrast, with deep dark hair shadows and luminous outdoor highlights.\",\n\"saturation\": \"Moderately vivid natural saturation, particularly in the bright pink bikini, tropical greenery and blue sky.\",\n\"highlights\": \"Soft warm sunlight reflections with subtle natural clipping in the brightest cloud areas.\",\n\"shadows\": \"Natural warm-brown skin shadows, deep espresso hair shadows and muted green environmental shadows.\",\n\"skin_tones\": \"Warm natural olive complexion with subtle rosy undertones, avoiding excessive orange or pink coloration.\",\n\"processing\": \"Minimal stylized editing, no cinematic LUT, no artificial film filter, no exaggerated HDR and no excessive beauty retouching.\",\n\"critical_requirement\": \"Keep the original photograph's overall color grading completely unchanged. Introduce bright pink and white exclusively into the original blue-and-green bikini fabric and its matching straps.\"\n},\n\"realism_requirements\": [\n\"Preserve the exact original close-range diagonal reclining composition.\",\n\"Maintain the natural three-quarter side profile and relaxed smile with visible upper teeth.\",\n\"Accurately reproduce the raised hand resting horizontally across the forehead.\",\n\"Preserve the natural finger placement, delicate gold rings and pale nude manicure.\",\n\"Maintain the damp dark wavy hair and realistic windblown strands crossing the face.\",\n\"Preserve realistic skin texture, natural facial asymmetry and original anatomical proportions.\",\n\"Change the original turquoise-blue and lime-green striped bikini to vibrant bright pink and clean white stripes.\",\n\"Preserve the original stripe spacing, stripe orientation, triangle bikini construction and narrow adjustable straps.\",\n\"Do not change the bikini into a solid-colored garment.\",\n\"Accurately reproduce the large twisted gold hoop earrings.\",\n\"Maintain the layered gold necklaces and distinctive irregular baroque pearl pendant.\",\n\"Preserve the chunky gold wrist bracelet and thin pink woven friendship bracelet.\",\n\"Reproduce the overlapping coconut palm fronds and pale tropical palm trunks.\",\n\"Maintain the bright blue sky and irregular scattered white clouds.\",\n\"Include the pale gray sun-lounger cushion behind the subject.\",\n\"Preserve the charcoal-gray and white striped terrycloth towel in the lower-right foreground.\",\n\"Maintain the original natural tropical sunlight, exposure, shadow placement and environmental color balance.\",\n\"Ensure realistic jewelry reflections, individual hair strands, natural fabric tension and physically plausible hand positioning.\",\n\"Apart from changing the bikini colors and removing any text or interface elements, preserve all other visible characteristics of the reference photograph.\",\n\"The final image must resemble a genuine spontaneous tropical vacation selfie rather than an AI-generated swimwear advertising campaign.\"\n],\n\"negative_prompt\": [\n\"Text, lettering, typography, captions, subtitles, watermarks, logos, brand names, buttons, interface elements\",\n\"Blue bikini, turquoise bikini, lime-green bikini, yellow-green bikini\",\n\"Solid pink bikini, solid white bikini, missing striped pattern\",\n\"Pastel pink bikini, muted dusty-rose bikini, red bikini, purple bikini\",\n\"Incorrect stripe spacing, horizontal stripes, floral swimwear patterns\",\n\"Different bikini construction, wider straps, altered garment shape\",\n\"Pink color cast across the skin or surrounding environment\",\n\"CGI, 3D render, illustration, cartoon, anime\",\n\"Plastic skin, waxy skin, excessive airbrushing, poreless skin\",\n\"Artificial facial symmetry, exaggerated facial features\",\n\"Unrealistic anatomy, distorted body proportions\",\n\"Extra fingers, missing fingers, malformed hands\",\n\"Duplicated limbs, unnatural wrist positioning\",\n\"Incorrect hand gesture, hand covering the entire face\",\n\"Direct eye contact with the camera\",\n\"Neutral expression, exaggerated pout, exaggerated smile\",\n\"Perfectly dry hair, polished salon hairstyle, straight hair\",\n\"Artificial wig texture, excessive synthetic hair shine\",\n\"Missing windblown hair strands, perfectly arranged hair\",\n\"Missing gold hoop earrings, silver jewelry\",\n\"Missing layered necklaces, missing pearl pendant\",\n\"Incorrect pearl shape, perfectly spherical pearl\",\n\"Missing gold bracelet, missing pink friendship bracelet\",\n\"Different towel colors, missing terrycloth texture\",\n\"Different background, indoor environment, studio backdrop\",\n\"Missing palm trees, artificial tropical vegetation\",\n\"Completely cloudless sky, overcast gray sky\",\n\"Sunset lighting, golden-hour lighting, nighttime photography\",\n\"Professional studio lighting, direct camera flash, artificial rim lighting\",\n\"Altered exposure, altered white balance, different color grading\",\n\"Artificial background blur, excessive bokeh\",\n\"Oversharpening, excessive HDR, extreme saturation\",\n\"Cinematic teal-and-orange color grading\",\n\"Professional editorial swimwear photography\",\n\"Perfectly symmetrical composition, rigid posture\",\n\"Standing pose, full-body framing, distant camera perspective\",\n\"Visible smartphone, selfie stick, camera reflection or tripod\"\n]\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 55914,
+    "likes": 736,
+    "replies": 15,
+    "reposts": 17,
+    "bookmarks": 1148,
+    "checkedAt": "2026-12-09T01:38:02.904Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY7El-hacAAosRv.jpg",
+     "width": 1125,
+     "height": 1398
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129509352398889350",
+   "url": "https://x.com/filipugc/status/2129509352398889350",
+   "author": {
+    "handle": "filipugc",
+    "name": "filip"
+   },
+   "postedAt": "2026-12-06T09:32:48.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "飞机商务舱内敷眼膜比耶自拍",
+    "en": "Airplane cabin selfie with eye patches and peace sign"
+   },
+   "summary": {
+    "zh": "创作者在 ChatGPT 应用中使用 GPT-Image 2.6 与详细 JSON 提示词生成的机舱自拍图，基于参考图仅将内衣颜色改为浅粉色。",
+    "en": "An airplane cabin selfie generated in the ChatGPT app with GPT-Image 2.6 using a detailed JSON prompt to change the bra color in a reference image to pastel pink."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/filipugc/status/2129509352398889350",
+    "text": "{\n\"image_type\": \"Ultra-photorealistic casual smartphone selfie captured inside a premium airplane cabin, authentic social media lifestyle photography with warm ambient lighting, natural imperfections and subtle smartphone processing.\",\n\"aspect_ratio\": \"3:4 vertical\",\n\"subject\": {\n\"description\": \"Young adult woman with a deep golden-bronze complexion, long dark hair, defined feminine facial features and naturally curvy proportions, reclining inside a private business-class airplane seat while wearing under-eye skincare patches and making a playful facial expression.\",\n\"face\": {\n\"shape\": \"Soft oval face with prominent cheekbones, a gently tapered jawline and rounded chin.\",\n\"eyes\": \"Almond-shaped hazel-brown eyes with subtle olive undertones, looking toward the upper-left side of the image rather than directly into the camera.\",\n\"eyebrows\": \"Thick, dark brown, meticulously groomed eyebrows with a pronounced natural arch and individually visible hairs.\",\n\"nose\": \"Slim, softly contoured nose with a rounded tip and strong reflective highlights along the bridge.\",\n\"lips\": \"Full, defined lips with glossy dusty-pink nude lip gloss and realistic wet reflections.\",\n\"expression\": \"Playful, spontaneous expression with the mouth slightly open and tongue sticking out toward the right corner of the lips.\",\n\"skin\": \"Rich golden-bronze complexion with a dewy, slightly glossy finish, realistic pores, subtle natural tonal variations and small beauty marks near the forehead and chin.\",\n\"facial_details\": \"Strong natural highlights on the forehead, nose bridge, cheekbones and lips, with realistic facial asymmetry.\"\n},\n\"makeup\": {\n\"style\": \"Polished warm-toned soft-glam makeup with a luminous finish.\",\n\"foundation\": \"Warm bronze foundation with a natural dewy finish and visible skin texture.\",\n\"eyeshadow\": \"Softly blended warm brown and muted terracotta eyeshadow.\",\n\"eyelashes\": \"Long, dramatic, curled dark eyelashes with noticeable volume toward the outer corners.\",\n\"eyeliner\": \"Subtle dark eyeliner concentrated along the upper lash line.\",\n\"bronzer\": \"Warm golden bronzer across the forehead, temples and cheekbones.\",\n\"highlighter\": \"Pronounced luminous highlights along the nose bridge, forehead and upper cheekbones.\",\n\"lip_makeup\": \"Warm brown-pink lip liner blended into intensely glossy nude-rose lip gloss.\"\n},\n\"hair\": {\n\"color\": \"Deep espresso brown, almost black.\",\n\"length\": \"Long hair extending below the shoulders.\",\n\"texture\": \"Predominantly straight, smooth and silky with subtle natural bends.\",\n\"hairstyle\": \"Clean center part with hair worn loose and tucked slightly behind the ears.\",\n\"placement\": \"Hair falls along both sides of the face and rests naturally against the shoulders, shirt collar and airplane seat.\",\n\"details\": \"Visible individual hair strands, natural density, subtle flyaways and soft reflections from the cabin lighting.\"\n},\n\"skincare\": {\n\"product\": \"Two large pale-pink under-eye hydrogel skincare patches.\",\n\"shape\": \"Curved crescent-shaped patches with broader rounded outer ends and narrower inner ends.\",\n\"placement\": \"Positioned directly beneath both eyes, extending outward across the upper cheekbones toward the temples.\",\n\"color\": \"Very light translucent blush pink.\",\n\"texture\": \"Thin, moist, slightly translucent hydrogel material with subtle wrinkles and realistic contact against the skin.\",\n\"details\": \"The patches follow the natural contours of the cheeks, with slightly irregular edges and delicate surface reflections.\",\n\"critical_requirement\": \"Both skincare patches must remain clearly visible and match the original reference in size, position, color and material.\"\n}\n},\n\"clothing\": {\n\"outer_garment\": {\n\"type\": \"Oversized white long-sleeved button-down shirt.\",\n\"styling\": \"Worn casually open at the front with a wide spread collar and relaxed shoulders.\",\n\"fabric\": \"Lightweight matte cotton or linen-blend fabric with fine natural wrinkles, folded seams and realistic draping.\",\n\"color\": \"Soft cool white with subtle blue-gray shadows caused by the cabin lighting.\",\n\"details\": \"Small white buttons visible along the open front placket, naturally folded collar and loosely draped sleeves.\"\n},\n\"bra\": {\n\"type\": \"Minimalist fitted scoop-neck bra with smooth, softly structured cups.\",\n\"color\": \"Soft pastel baby pink with a subtle warm blush undertone.\",\n\"fabric\": \"Smooth matte stretch fabric with delicate woven texture, realistic stitching and natural elasticity.\",\n\"design\": \"Simple solid-colored construction with clean curved edges, without lace, patterns, embellishments or visible branding.\",\n\"fit\": \"Natural close-fitting silhouette with realistic fabric tension and anatomically accurate proportions.\",\n\"visibility\": \"Clearly visible beneath the open white button-down shirt, particularly around the lower portion of the photograph.\",\n\"critical_requirement\": \"Replace only the original white bra with a pastel pink bra. Preserve its original shape, construction, neckline, fit and placement. The oversized outer shirt must remain white.\"\n}\n},\n\"accessories\": {\n\"earbuds\": {\n\"type\": \"Small white wireless in-ear earbud.\",\n\"placement\": \"Visible in the ear on the right side of the image, partially surrounded by dark hair.\",\n\"details\": \"Smooth white plastic surface with subtle realistic reflections.\"\n},\n\"necklace\": {\n\"type\": \"Fine delicate gold chain necklace.\",\n\"pendant\": \"Tiny pale four-leaf clover-shaped pendant.\",\n\"placement\": \"Resting naturally near the base of the neck.\",\n\"details\": \"Subtle realistic metallic reflections and delicate natural draping.\"\n},\n\"bracelets\": {\n\"type\": \"Several stacked thin gold bangles around the raised wrist.\",\n\"design\": \"Combination of polished smooth gold bands and a narrow textured or stone-set bracelet.\",\n\"material\": \"Warm yellow-gold metal with realistic reflective highlights.\",\n\"placement\": \"Stacked closely together near the lower portion of the raised forearm.\"\n},\n\"nails\": {\n\"length\": \"Long manicured nails.\",\n\"shape\": \"Elegant almond shape with softly pointed tips.\",\n\"design\": \"Classic French manicure with a glossy pale-pink base and crisp white tips.\",\n\"details\": \"Realistic nail thickness, natural cuticles and delicate surface reflections.\"\n},\n\"tattoo\": {\n\"placement\": \"Outer edge of the raised hand and wrist.\",\n\"design\": \"Small partially visible dark fine-line ornamental tattoo.\",\n\"appearance\": \"Naturally embedded ink with subtle irregular edges and realistic skin interaction.\"\n}\n},\n\"pose\": {\n\"body_position\": \"Seated and slightly reclined inside a spacious private airplane seat, upper torso facing the smartphone with a subtle diagonal rotation.\",\n\"head_position\": \"Head tilted slightly toward the left side of the image, with the chin held naturally forward.\",\n\"raised_arm\": \"Arm on the left side of the image bent upward, forearm occupying much of the left foreground.\",\n\"hand_gesture\": \"Raised hand making a relaxed peace sign, with the index and middle fingers extended upward and separated into a V shape while the remaining fingers curl naturally toward the palm.\",\n\"hand_placement\": \"Peace-sign gesture positioned beside the face at approximately cheek and eye level.\",\n\"finger_details\": \"Natural finger curvature, realistic knuckle folds, anatomically correct hand proportions and clearly visible French-tip nails.\",\n\"opposite_arm\": \"Extended toward the smartphone outside the right boundary of the image, consistent with a handheld selfie.\",\n\"shoulders\": \"Relaxed, slightly asymmetrical shoulders resting against the airplane seat.\",\n\"gaze\": \"Eyes directed toward the upper-left side of the image, avoiding direct eye contact with the camera.\",\n\"overall_feeling\": \"Spontaneous, playful in-flight skincare selfie with casual body language and an unposed vacation atmosphere.\"\n},\n\"environment\": {\n\"location\": \"Private premium business-class or first-class suite inside a modern commercial passenger airplane.\",\n\"seat\": {\n\"upholstery\": \"Dark charcoal-gray or deep navy padded airplane seat with a broad supportive backrest.\",\n\"position\": \"Directly behind the woman, partially concealed by her hair and shoulders.\",\n\"details\": \"Subtle fabric texture, realistic seams and softly rounded cushioning.\"\n},\n\"privacy_partition\": {\n\"design\": \"Large sculptural airplane suite privacy shell with curved upper edges.\",\n\"lower_section\": \"Dark charcoal-brown matte partition occupying much of the left background.\",\n\"upper_section\": \"Broad curved ivory-white trim sweeping from the upper-left side toward the right.\",\n\"decorative_detail\": \"Small circular beige-gold inset fixture on the dark partition near the left edge.\",\n\"right_background\": \"Dark rectangular recessed wall panel surrounded by pale gray molded airplane interior surfaces.\",\n\"texture\": \"Smooth matte composite material with subtle realistic reflections and natural shadows.\"\n},\n\"ceiling\": {\n\"structure\": \"Modern airplane cabin ceiling with large rectangular overhead panels and visible panel seams.\",\n\"color\": \"Warm gray and muted beige.\",\n\"lighting\": \"Long recessed strips of warm amber-orange LED mood lighting running horizontally across the ceiling.\",\n\"fixtures\": \"Small rectangular overhead reading-light fixture near the upper center of the image.\",\n\"perspective\": \"Ceiling panels and lighting strips recede diagonally into the background, creating realistic airplane cabin depth.\"\n},\n\"additional_details\": {\n\"left_foreground\": \"Partially visible beige airplane armrest or side console.\",\n\"behind_subject\": \"Dark soft personal belongings or cushions resting near the back of the seat.\",\n\"right_edge\": \"Light-gray vertical cabin partition with narrow recessed rectangular details.\"\n},\n\"atmosphere\": \"Quiet, private, upscale airplane cabin during a long-haul flight, with warm mood lighting and a relaxed travel atmosphere.\"\n},\n\"composition\": {\n\"framing\": \"Vertical close-range upper-body selfie extending from the airplane ceiling panels to the lower torso.\",\n\"subject_placement\": \"Woman positioned slightly right of center, occupying most of the lower three-quarters of the image.\",\n\"face_placement\": \"Face centered approximately 47 percent across the image and 43 percent down from the top.\",\n\"headroom\": \"Generous environmental space above the head, showing the sculptural privacy partition, overhead cabin panels and amber lighting.\",\n\"foreground\": \"Raised forearm and peace-sign hand dominate the left side, while the open white shirt and pastel pink bra occupy the lower-right portion.\",\n\"camera_angle\": \"Handheld frontal selfie perspective from approximately face level, with a subtle diagonal tilt.\",\n\"camera_distance\": \"Approximately 50-70 centimeters from the subject.\",\n\"perspective\": \"Natural smartphone wide-angle perspective with mild foreground enlargement of the raised hand and forearm.\",\n\"background_visibility\": \"Airplane cabin architecture remains clearly recognizable and relatively detailed.\",\n\"cropping\": \"Forearm extends beyond the bottom-left boundary, opposite arm extends outside the right edge and lower torso is cropped naturally.\",\n\"depth_of_field\": \"Relatively deep smartphone focus with mild natural background softness.\",\n\"orientation\": \"Slightly imperfect handheld framing with authentic asymmetry rather than professionally centered portrait composition.\"\n},\n\"lighting\": {\n\"primary_source\": \"Bright directional natural light entering from an unseen airplane window.\",\n\"secondary_source\": \"Warm amber-orange recessed airplane cabin mood lighting.\",\n\"direction\": \"Main illumination arriving from the front and slightly from the right side of the image, with warm ambient illumination from above.\",\n\"quality\": \"Mixed directional daylight and soft warm interior illumination.\",\n\"facial_lighting\": \"Strong luminous highlights across the forehead, cheekbones, nose bridge and glossy lips, with gentle shadows around the jawline and hair.\",\n\"skincare_patch_lighting\": \"Soft pale reflections across the translucent pink hydrogel patches, maintaining their moist material appearance.\",\n\"body_lighting\": \"Warm bronze highlights across exposed skin, with darker natural shadows toward the lower portion of the image.\",\n\"shirt_lighting\": \"Cool white and faint lavender-gray shadows across the oversized white shirt, contrasting with the warm skin tones.\",\n\"bra_lighting\": \"Soft natural illumination across the pastel pink bra, preserving its delicate blush color, realistic fabric texture and original shadow placement.\",\n\"background_lighting\": \"Distinct glowing amber-orange ceiling strips combined with subdued charcoal and gray cabin surfaces.\",\n\"exposure\": \"Face and upper body naturally brighter than the surrounding seat, with preserved highlights and moderately deep background shadows.\",\n\"white_balance\": \"Mixed warm and neutral white balance, producing golden skin tones, orange cabin accents and slightly cool white fabric.\",\n\"shadow_behavior\": \"Natural uneven illumination characteristic of a real airplane cabin rather than controlled studio lighting.\",\n\"critical_requirement\": \"Match the original lighting, exposure, shadow placement and color grading exactly. Changing the bra color must not alter the complexion, white shirt, skincare patches or surrounding cabin illumination.\"\n},\n\"camera_settings\": {\n\"device\": \"Modern iPhone-style smartphone front-facing camera.\",\n\"capture_method\": \"Handheld arm's-length selfie.\",\n\"focal_length_equivalent\": \"Approximately 24-28mm wide-angle lens.\",\n\"aperture_equivalent\": \"Approximately f/2.2.\",\n\"focus\": \"Automatic smartphone focus prioritizing the woman's face and nearby raised hand.\",\n\"sharpness\": \"Moderate natural smartphone sharpness with slight softness in fine details.\",\n\"dynamic_range\": \"Typical smartphone dynamic range, preserving bright facial reflections while allowing darker cabin shadows.\",\n\"image_texture\": \"Subtle digital noise, light JPEG compression, realistic smartphone processing and faint atmospheric haze.\",\n\"resolution_character\": \"Authentic casually uploaded social media photograph rather than pristine commercial photography.\",\n\"processing\": \"Minimal computational photography, no artificial portrait-mode background blur.\"\n},\n\"color_grading\": {\n\"style\": \"Warm, authentic in-flight smartphone lifestyle photography.\",\n\"palette\": [\n\"Deep golden-bronze skin tones\",\n\"Glossy dusty-pink lips\",\n\"Translucent pale-pink skincare patches\",\n\"Soft pastel baby-pink bra\",\n\"Deep espresso-brown hair\",\n\"Cool ivory-white button-down shirt\",\n\"Warm yellow-gold jewelry\",\n\"Charcoal-gray airplane upholstery\",\n\"Muted beige cabin ceiling\",\n\"Glowing amber-orange mood lighting\"\n],\n\"contrast\": \"Medium natural contrast with luminous skin highlights and moderately deep background shadows.\",\n\"saturation\": \"Moderately warm saturation, particularly in the bronze complexion and amber cabin lighting.\",\n\"highlights\": \"Bright, glossy and naturally reflective without excessive artificial HDR.\",\n\"shadows\": \"Deep neutral-brown and cool gray shadows with retained environmental detail.\",\n\"processing\": \"Minimal editing, no cinematic LUT, no artificial film grain, no dramatic color correction and no excessive beauty retouching.\",\n\"critical_requirement\": \"Preserve the original photograph's color grading completely, introducing pastel pink only where the original white bra appears.\"\n},\n\"realism_requirements\": [\n\"Preserve the exact close-range vertical selfie composition.\",\n\"Maintain the playful tongue-out expression and off-camera gaze.\",\n\"Accurately reproduce the raised peace-sign gesture and French-tip manicure.\",\n\"Preserve both pale-pink crescent-shaped under-eye skincare patches.\",\n\"Maintain the long center-parted dark hair and visible white wireless earbud.\",\n\"Preserve the open oversized white button-down shirt exactly as in the reference.\",\n\"Change the original white bra to a soft pastel baby-pink bra without modifying its shape or fit.\",\n\"Maintain the delicate clover necklace and stacked gold bracelets.\",\n\"Include the small partially visible wrist tattoo.\",\n\"Preserve the curved airplane privacy partition and dark premium seat.\",\n\"Accurately reproduce the warm amber-orange overhead cabin lighting.\",\n\"Maintain realistic glossy skin reflections, natural pores and subtle beauty marks.\",\n\"Preserve the authentic smartphone perspective, slight digital softness and imperfect framing.\",\n\"Do not introduce any additional pink tint into the white shirt or surrounding environment.\",\n\"The bra color must be the only intentional visual change from the reference image.\",\n\"The final result must resemble a spontaneous personal photograph taken during a flight, not a staged advertising campaign.\"\n],\n\"negative_prompt\": [\n\"Text, lettering, captions, subtitles, watermarks, logos, buttons, interface elements\",\n\"White bra, red bra, purple bra, hot-pink bra, neon-pink bra\",\n\"Pink outer shirt, pink cabin lighting, pink color cast across the entire image\",\n\"Lace bra, patterned bra, decorative lingerie, altered bra construction\",\n\"CGI, 3D render, illustration, cartoon, anime\",\n\"Plastic skin, waxy skin, excessive airbrushing, poreless skin\",\n\"Artificial facial symmetry, exaggerated facial features\",\n\"Unrealistic anatomy, distorted body proportions\",\n\"Extra fingers, missing fingers, malformed hands\",\n\"Incorrect peace-sign gesture, unnatural wrist position\",\n\"Duplicated limbs, floating accessories\",\n\"Missing under-eye patches, incorrect patch shape or color\",\n\"Opaque facial mask, patches covering the eyes\",\n\"Missing tongue-out expression, exaggerated open mouth\",\n\"Direct eye contact with the camera\",\n\"Short hair, curly hair, different hair color\",\n\"Patterned shirt, closed shirt, missing white outer shirt\",\n\"Missing jewelry, incorrect bracelets, oversized necklace\",\n\"Missing wireless earbud\",\n\"Economy-class airplane seating, domestic bedroom, hotel room\",\n\"Incorrect cabin architecture, missing amber ceiling lights\",\n\"Professional studio lighting, artificial rim lighting\",\n\"Artificial background blur, excessive bokeh\",\n\"Oversharpening, excessive HDR, extreme saturation\",\n\"Altered exposure, altered white balance, different color grading\",\n\"Cinematic teal-and-orange color grading\",\n\"Professional editorial fashion photography\",\n\"Perfectly symmetrical composition\",\n\"Visible smartphone, selfie stick, camera reflection or tripod\"\n]\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 54491,
+    "likes": 159,
+    "replies": 3,
+    "reposts": 14,
+    "bookmarks": 222,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY2Ja7TbQAAQifT.jpg",
+     "width": 1098,
+     "height": 1433
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122244915946225682",
    "url": "https://x.com/bogdan_qclay/status/2122244915946225682",
    "author": {
@@ -1199,6 +1423,75 @@
    }
   },
   {
+   "id": "2129772558069506105",
+   "url": "https://x.com/DeepBlueX0/status/2129772558069506105",
+   "author": {
+    "handle": "DeepBlueX0",
+    "name": "DeepBlue深藍"
+   },
+   "postedAt": "2026-12-07T02:58:41.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "东方玄幻风四位动漫游戏女角 3D 海报",
+    "en": "Oriental fantasy 3D posters of four anime heroines"
+   },
+   "summary": {
+    "zh": "使用同一提示词生成的东方玄幻半写实 3D 动漫游戏角色海报，分别展示了聊天模式与工作模式各五张的生成结果。",
+    "en": "Oriental fantasy semi-realistic 3D posters of anime and game characters, comparing five images from chat mode and five from work mode using a shared prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/DeepBlueX0/status/2129772558069506105",
+    "text": "動漫遊戲女角色 × Semi-realistic 3D Character Art × Oriental Fantasy Aesthetics × Sculptural Pose Variations × Minimalist Luxury Editorial Typography。\n\n生成前先隨機抽取整組不同作品的成年動漫遊戲女性角色，完成角色去重後逐張獨立生成。以高精度半寫實 3D 呈現，保留原作標誌性五官、髮型、髮色、瞳色、人物氣質及專屬意象，融入精緻東方美學。\n\n從角色的原作衣裝、身份、性格與能力出發，重新設計具有東方玄幻美感的華麗服飾。自由選用露背剪裁、鎏金浮雕、金屬鏤雕、絲綢、絲繩、流蘇、半透明薄紗及雕塑感金屬高跟鞋等元素，依角色特徵決定服飾結構、配色與裝飾繁簡，形成清晰的視覺主次與細膩的材質反差。\n\n整組採用統一的雕塑式姿態美學，以優雅的人體曲線、自然的身體扭轉、富有韻律的肢體關係、近大遠小的立體透視及非對稱構圖為核心。依角色氣質自由變奏身體朝向、重心、軀幹傾斜、四肢舒展程度、手部姿態、頭部角度及視線方向。每張形成具有獨立輪廓與空間關係的優美姿態，同時維持整組一致的動作美學與藝術語言。\n\n高精度半寫實 3D 角色渲染，精緻立體五官，白皙細膩的瓷質肌膚，次表面散射，柔和環境光，細膩金屬反射，絲綢光澤，薄紗透光，精緻而克制的材質細節。\n\n與角色主色相協調的柔和漸變背景，充足留白，極簡奢華雜誌封面構成。僅保留一組大尺寸襯線主標題與一組精簡副標題，文字內容呼應角色身份及專屬意象，位置、字色與比例依畫面自由設計，與人物輪廓形成自然的空間層次。\n\n同組角色、服飾結構、姿態輪廓及機位各異，保持統一的渲染質感、姿態美學與封面藝術體系。\n\n9:16 豎版，極高完成度的東方玄幻角色藝術封面，逐張生成獨立單圖。\n\n左下深藍小圓點，後接白色極細體 DeepBlue。\n\nn=6"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 49186,
+    "likes": 707,
+    "replies": 5,
+    "reposts": 60,
+    "bookmarks": 375,
+    "checkedAt": "2026-12-09T01:38:02.904Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY542RtbUAAobzh.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY542PQbEAAdsPa.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY542POa8AAS68L.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY542PRa4AARrpq.jpg",
+     "width": 941,
+     "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123039101318255047",
    "url": "https://x.com/VaneAILab/status/2123039101318255047",
    "author": {
@@ -1453,6 +1746,57 @@
      "width": 1206,
      "height": 2474,
      "durationSec": 28
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129451326665073092",
+   "url": "https://x.com/PriskaDr/status/2129451326665073092",
+   "author": {
+    "handle": "PriskaDr",
+    "name": "dr.Priska Natalia"
+   },
+   "postedAt": "2026-12-06T05:42:14.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "“妈妈休假”新年客厅场景短片",
+    "en": "Living room New Year scene, \"Mom Is Off Duty\" video"
+   },
+   "summary": {
+    "zh": "名为《IBU CUTI! — MOM IS OFF DUTY》的动画作品，创作者称使用 GPT Image 2.6、Seedance 2.5 和 PixVerse Canvas 制作。",
+    "en": "An animation project titled 'IBU CUTI! — MOM IS OFF DUTY', created with GPT Image 2.6, Seedance 2.5, and PixVerse Canvas."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance",
+    "PixVerse"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43660,
+    "likes": 117,
+    "replies": 1,
+    "reposts": 9,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2129451176425078784/vid/avc1/1280x720/19byKzKrcYS9rm3T.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2129451176425078784/img/f4d2EU8XnW-cPbgL.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 30
     }
    ],
    "evidence": {
@@ -2610,6 +2954,77 @@
    }
   },
   {
+   "id": "2129602487602872478",
+   "url": "https://x.com/Just_sharon7/status/2129602487602872478",
+   "author": {
+    "handle": "Just_sharon7",
+    "name": "Sharon Riley"
+   },
+   "postedAt": "2026-12-06T15:42:53.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "四张超现实巨物比例杂志风双联海报",
+    "en": "Four surreal giant-scale editorial diptych posters"
+   },
+   "summary": {
+    "zh": "基于单张上传照片创作的 3:4 竖版超现实雕塑比例双联艺术海报，使用 TapNow 上的 GPT Image 2.6 生成，正文中附有完整提示词。",
+    "en": "A vertical 3:4 surreal sculptural scale diptych art poster generated from a single uploaded photo using GPT Image 2.6 on TapNow, with the full prompt included."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Just_sharon7/status/2129602487602872478",
+    "text": "Using the uploaded photograph, create an exceptionally beautiful, surreal, and sophisticated editorial art poster in a vertical 3:4 aspect ratio. Transform an ordinary photograph into an extraordinary visual experience through dramatic scale manipulation, realistic photography, imaginative storytelling, luxurious typography, and contemporary magazine art direction.\nThe final artwork should feel like a collectible art poster created for a prestigious international design exhibition or a luxury creative campaign.\n01 — Intelligent Image Analysis\nCarefully analyze the uploaded photograph and identify its:\nMost distinctive subject and secondary visual elements.\nEmotional atmosphere and underlying visual story.\nNatural relationship between subjects.\nDominant colors, textures, lighting, and environmental details.\nMost interesting element that could be dramatically enlarged to create a surreal visual contrast.\nAutomatically develop a unique artistic concept based on the photograph itself. Do not apply the same transformation to every image.\n02 — Vertical Diptych Composition\nDivide the vertical 3:4 canvas into two connected photographic sections.\nUpper section — 42%: Original photographic reality.\nLower section — 58%: Surreal sculptural reinterpretation.\nSeparate both sections using a single thin, elegant horizontal line.\nBoth sections must extend naturally to the edges of the canvas. Do not use external frames, rounded corners, decorative borders, collage effects, or artificial paper shadows.\n03 — Upper Section: Original Reality\nFaithfully preserve the uploaded photograph in the upper section.\nMaintain the original subject's facial identity, expression, body proportions, clothing, hairstyle, animal characteristics, environmental details, perspective, and natural relationships between objects.\nOnly apply subtle professional color grading, exposure correction, and natural cropping or background extension when necessary.\nKeep this section completely photographic and free from typography.\n04 — Lower Section: The Extraordinary World\nReimagine the original photograph through a dramatic and visually captivating transformation of scale.\nSelect the most conceptually interesting element from the original photograph and enlarge it approximately 4–10 times its natural size, depending on the composition.\nThe enlarged subject should become a magnificent sculptural presence while remaining completely photorealistic.\nFor example:\nA child holding a kitten becomes a child embracing an enormous cat.\nA woman holding a flower stands beside a monumental flower.\nA person holding a butterfly encounters a gigantic butterfly.\nA small coffee cup becomes an enormous porcelain sculpture.\nA person holding an umbrella stands beneath a monumental umbrella.\nA tiny bird becomes a majestic oversized companion.\nA small seashell becomes an extraordinary architectural sculpture.\nPreserve the recognizable identity, shape, colors, materials, and distinctive details of the enlarged element.\nKeep the remaining subjects at their natural scale to emphasize the extraordinary contrast.\nNaturally adapt their poses and physical interactions when necessary so they appear to genuinely coexist with the enlarged subject.\nThe transformation must feel magical, emotionally meaningful, and visually believable rather than humorous, grotesque, or artificially exaggerated.\n05 — Photorealistic Integration\nMaintain visual continuity between the original photograph and its surreal reinterpretation.\nPreserve the original environment, atmospheric conditions, lighting direction, and dominant color palette.\nEnsure physically convincing contact shadows, realistic depth of field, accurate perspective, natural reflections, detailed textures, and believable interactions between subjects.\nThe enlarged element must feel physically present within the environment rather than digitally pasted into the scene.\nPrioritize exquisite photographic details such as individual strands of hair, animal fur, flower petals, fabric fibers, skin texture, glass reflections, and natural surface imperfections.\n06 — Oversized Editorial Typography\nAutomatically generate a short, powerful English title containing approximately one to three words that reflects the surreal transformation.\nPossible examples include:\nGIANT CAT · WILD BLOOM · LITTLE WONDER · GENTLE GIANT · BEYOND SCALE · SOFT WORLD · INFINITE NATURE · THE COLOSSAL\nPlace the title across the upper portion of the lower section using enormous, elegant, high-contrast italic Didone serif typography inspired by luxury fashion magazines.\nThe typography should occupy approximately 85–95% of the canvas width.\nPosition the enlarged photographic subject partially in front of the typography, naturally obscuring selected letters and creating sophisticated visual depth.\nThe title must remain recognizable and readable.\nChoose a refined typography color inspired by the photograph, such as warm ivory, champagne cream, muted gold, soft white, or deep charcoal.\n07 — Intelligent Editorial Storytelling\nGenerate a short, poetic English subtitle based on the emotional relationship and visual narrative discovered within the uploaded photograph.\nDo not simply describe what is visible. Capture the deeper feeling behind the transformation.\nExamples:\nSmall hands. Infinite love.\nSome friendships are larger than life.\nWhere little things become extraordinary.\nNature beyond imagination.\nThe extraordinary within the ordinary.\nPosition the subtitle elegantly within available negative space using small, refined, widely spaced typography.\nAdd a discreet editorial issue number such as No. 01 and a minimal three-word conceptual classification inspired by the image.\nFor example:\nREALITY × SURREAL × SCALE\nNATURE × WONDER × IMAGINATION\nMEMORY × FORM × EMOTION\nUse delicate horizontal rules and carefully balanced spacing to create a sophisticated collectible magazine-cover aesthetic.\n08 — Luxury Color and Art Direction\nAutomatically extract a harmonious two-to-three-color palette from the uploaded photograph.\nMaintain rich photographic colors while introducing subtle cinematic contrast and refined tonal balance.\nThe overall aesthetic should combine:\nLuxury fashion magazine photography.\nSurreal conceptual art.\nMonumental sculptural installations.\nContemporary fine-art photography.\nSophisticated European editorial design.\nCinematic realism and imaginative visual storytelling.\nEvery poster must feel individually art-directed rather than generated from a repetitive template.\n09 — Strict Visual Requirements\nPreserve the original subject's identity. Avoid facial distortion, anatomical errors, unnatural expressions, duplicated subjects, excessive retouching, artificial CGI textures, cartoon aesthetics, cluttered typography, unrelated decorative elements, random text, misspelled words, logos, signatures, and watermarks.\nDo not enlarge every object. Select one dominant element to establish a clear and powerful contrast of scale.\nThe upper photograph must represent reality, while the lower photograph must reveal an extraordinary reinterpretation of that same reality.\n10 — Final Output\nGenerate one complete, ultra-high-resolution, vertical 3:4 surreal sculptural scale diptych art poster.\nThe result should be emotionally captivating, visually unexpected, luxurious, photorealistic, and worthy of being printed as a collectible fine-art piece.\nOne photograph. Two realities. An extraordinary transformation of scale."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26530,
+    "likes": 258,
+    "replies": 70,
+    "reposts": 23,
+    "bookmarks": 41,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY3clD7awAAW_GS.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY3clEAb0AE09P4.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY3dcNDakAEhErY.jpg",
+     "width": 1744,
+     "height": 2336
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY3dcNFa0AA1lwZ.jpg",
+     "width": 1744,
+     "height": 2336
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126295921642397833",
    "url": "https://x.com/Just_sharon7/status/2126295921642397833",
    "author": {
@@ -2724,6 +3139,71 @@
      "url": "https://pbs.twimg.com/media/HWpkNjDaEAA7Q95.jpg",
      "width": 4096,
      "height": 2289
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129472697986089275",
+   "url": "https://x.com/sipteaandcoffee/status/2129472697986089275",
+   "author": {
+    "handle": "sipteaandcoffee",
+    "name": "kold Coffee"
+   },
+   "postedAt": "2026-12-06T07:07:09.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "三张长虹玻璃折射杂志风双联海报",
+    "en": "Three fluted-glass refraction editorial diptych posters"
+   },
+   "summary": {
+    "zh": "基于上传照片创作的 3:4 杂志风双联海报，下半部分采用高密度竖纹玻璃光学折射效果，使用 Higgsfield 上的 GPT Image 2.6 生成并附有完整提示词。",
+    "en": "A vertical 3:4 editorial diptych poster pairing an original photo with a fluted-glass optical refraction lower half, made with GPT Image 2.6 on Higgsfield."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sipteaandcoffee/status/2129472697986089275",
+    "text": "For each uploaded photo, generate one standalone, high-end art diptych (two-panel) poster. Do not join, mix, or combine different photos. The canvas must be strictly vertical with an aspect ratio of 3:4, divided into upper and lower areas of 50% each. Separate them naturally with a clean, straight horizontal line. Do not use frames, cards, tape, torn paper, curled edges, collage-style shadows, or decorative borders. The overall style should blend realistic photography, luxury brand advertising, experimental photography, contemporary optical art, minimalism, and sophisticated editorial design. 【Upper Half】 Faithfully preserve the corresponding original photo. For people or animals, do not alter individual characteristics, facial features, eyes, expressions, fur or hair, clothing, movements, or poses. For flowers, plants, buildings, landscapes, vehicles, or still lifes, do not alter outlines, structure, placement, material qualities, perspective, the surrounding environment, depth of field, natural light and shadows, or color relationships. The only permitted adjustments are subtle, high-quality color grading, exposure optimization, and natural background extension. Do not stretch, distort, or replace the subject, or add unrelated elements. Place the original photo across the entire upper half, covering it edge to edge with no margins at the top, left, right, or center dividing line. Render it with the refined, realistic photographic quality of a high-end art magazine. 【Lower Half】 Use only the same original photo as the visual reference, preserving the subject’s characteristics, main structure, pose, spatial relationships, and original colors. Place a single sheet of fluted glass with an ultra-high-density pattern of extremely fine, continuous vertical ribs across 100% of the lower half, in front of the entire area. The glass should extend from the top to the bottom of the lower half and cover it completely from left to right. The glass texture must be strictly vertical, with a density approximately 3–5 times that of typical fluted glass, forming an extremely fine, continuous optical grid. Give the glass realistic variations in transparency, soft highlights, edge reflections, light transmission, and depth through refraction. Avoid the appearance of striped stickers, ordinary blinds, rain-covered glass, motion blur, or simple digital filters. Add vertical, wavy distortion, positional shifts, stretching, prismatic image splitting, and refraction into elongated bands of color to the subject and background. However, do not accidentally deform the subject’s actual physical structure. 【Visual Focus and Light Refraction】 Automatically identify the visual center of the original photo. For people or animals, use the eyes or face as the reference; for flowers, the center of the flower; for buildings, a distinctive structural feature; for landscapes, the main visual focal point; and for still lifes, the central detail. Keep the glass present in the central area, maintaining approximately 85–95% visual transparency and reducing refraction so that the subject’s key identifying features remain clearly recognizable. Smoothly increase the refraction intensity from the center outward, avoiding circular or rectangular masks or unnatural, sharply defined boundaries. In the surrounding areas, use approximately 75–95% intensity to create dense vertical bands of light, fragmented forms, and abstract light and shadow. At the same time, preserve the overall composition and color impression of the original photo. Do not allow the subject to disappear, duplicate, or become fragmented, or facial features to shift out of position or limbs to become distorted. 【Color, Lighting, and Texture】 Extract the background colors and colors created by refraction from the original photo. You may use low-contrast cream white, warm beige, light gray, soft gradients, and similar colors. Use soft, commercial-photography-style lighting to highlight the realistic glass texture. Avoid blown-out reflections, neon colors, messy patches of light, and cheap-looking special effects. 【Typography】 Add a meaningful English title, a short subtitle, or numbering subtly. Combine a high-contrast serif typeface with thin strokes and varying stroke weights with small, simple sans-serif lettering in a free, sophisticated, asymmetrical layout. Do not let the text obscure the subject’s visual focal point. Do not include garbled text, meaningless English, pseudo-English, or watermarks."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26112,
+    "likes": 321,
+    "replies": 44,
+    "reposts": 21,
+    "bookmarks": 241,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1nYxVboAA69EX.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1nYxKaEAAkn2w.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1nYxKbsAAApNJ.jpg",
+     "width": 880,
+     "height": 1168
     }
    ],
    "evidence": {
@@ -3676,6 +4156,75 @@
      "width": 308,
      "height": 304,
      "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129816542179443076",
+   "url": "https://x.com/Ziha_ai/status/2129816542179443076",
+   "author": {
+    "handle": "Ziha_ai",
+    "name": "Ziha"
+   },
+   "postedAt": "2026-12-07T05:53:28.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "摄影与几何徽章上下分屏海报系列",
+    "en": "Split-screen photo and geometric emblem poster series"
+   },
+   "summary": {
+    "zh": "将上传照片转化为 3:4 竖版海报的作品，上半部分保留原照片，下半部分将其特征提炼为带孔版印刷质感的抽象几何符号。",
+    "en": "A 3:4 vertical poster made from an uploaded photo, pairing the original photograph on top with a Risograph-textured abstract geometric symbol below."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Ziha_ai/status/2129816542179443076",
+    "text": "Transform the uploaded photo into a standalone 3:4 vertical poster. Divide the canvas horizontally through the exact center, allocating 50% to the top and 50% to the bottom; the two sections should abut directly, with no borders or gaps.\n\nTop Section | Photography\nBased on the original photo, preserve the structure, proportions, pose, authentic textures, natural lighting, and original color palette of the subject(s). If multiple subjects are present, maintain their relative positioning, gaze, and interactions. To accommodate the vertical format, the background may be extended naturally, ensuring the subjects themselves are not distorted or stretched. The color grading should be subtle and restrained, evoking the aesthetic of an independent photography publication.\n\nBottom Section | Symbol\nIdentify the defining characteristics that make the photo instantly recognizable—whether it be a distinctive silhouette, a recurring structural pattern, or the specific spatial relationship or pose between subjects. Select one or two key elements and distill them into an abstract symbol composed of geometric color blocks, structural lines, and negative space. Omit the full scene and secondary details, while ensuring the connection between the symbol and the original photograph remains clear.\n\nComposition and Color\nPlace the symbol in the center—or slightly off-center—of a warm-white or off-white paper background, surrounded by ample negative space. Extract two to three representative colors from the original photo, with the option to include a small, localized accent color. Drawing inspiration from deconstructivist Swiss graphic design and experimental brand identity, incorporate fine arcs, nodes, or tiny file reference numbers—positioned specifically to echo the structure of the subject. Maintain a single visual focal point; avoid large headlines, dense iconography, or commercial-style gradients.\n\nPrint Texture\nApply subtle paper grain, Risograph ink stippling, and slight registration shifts to the bottom section. While the geometric structures remain precise, the edges of the ink should bear the subtle imperfections characteristic of manual printing. The final piece should resemble a page from a design archive: the top section preserving a fleeting moment from the photograph, and the bottom section serving as a unique signature or \"imprint\" for that specific image."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 19963,
+    "likes": 447,
+    "replies": 19,
+    "reposts": 31,
+    "bookmarks": 400,
+    "checkedAt": "2026-12-09T01:38:02.904Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY6g1raasAAHAyt.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY6g1tzakAAMYX_.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY6g1ribcAAB2J_.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY6g1rea8AAj1iR.jpg",
+     "width": 1086,
+     "height": 1448
     }
    ],
    "evidence": {
@@ -5945,6 +6494,57 @@
    }
   },
   {
+   "id": "2129829698389823912",
+   "url": "https://x.com/sammgrowth/status/2129829698389823912",
+   "author": {
+    "handle": "sammgrowth",
+    "name": "Sam"
+   },
+   "postedAt": "2026-12-07T06:45:45.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "阳光海滩上的绿色印花比基尼人像",
+    "en": "Sunlit beach portrait in green patterned bikini"
+   },
+   "summary": {
+    "zh": "创作者使用详细的 JSON 提示词并结合参考图，生成了一张女性在湿润沙滩上双臂抬起拨弄头发的竖幅海滩抓拍人像。",
+    "en": "A candid vertical beach portrait of a woman on wet sand with both arms raised in her hair, generated using a detailed JSON prompt and a visual reference image."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/sammgrowth/status/2129829698389823912",
+    "text": "{\n\"image_type\": \"Ultra-photorealistic candid smartphone-style beach portrait of one adult woman standing on wet sand by the surf. Use xpic2.jpg as the visual reference for the raised-arm pose, dark green swimwear, coastline, and natural daylight. Render a full-bleed photograph with no on-screen text, buttons, or overlays.\",\n\"aspect_ratio\": \"9:16\",\n\"subject\": {\n\"description\": \"One adult woman with warm sun-tanned skin and long, highlighted dark-blonde hair, standing at the shoreline with both arms raised and both hands gathering her hair at the crown. Match the reference's relaxed posture, closed eyes, slight head turn, and natural proportions. She wears a dark forest-green string bikini with pale stitching and circular metal hardware.\",\n\"face\": {\n\"shape\": \"Soft oval face with gently pronounced cheekbones, a tapered jaw, and a rounded chin. Present the face at a shallow three-quarter angle toward image left so the profile of the nose and the image-right cheek remain visible.\",\n\"eyes\": \"Both eyes gently closed. Keep the lids relaxed and the dark upper lashes softly defined, with a slim line of shade at the creases.\",\n\"eyebrows\": \"Medium-to-dark brown brows with a natural soft arch, tapered ends, and visible fine hairs. Preserve the slanted brow line created by the tilted head.\",\n\"nose\": \"Softly defined bridge and rounded tip, caught in daylight. Show a gentle natural highlight along the near side of the bridge as the face turns toward image left.\",\n\"lips\": \"Muted rosy-beige lips with a soft natural sheen. Keep the mouth gently closed and the lips slightly pursed as in the reference.\",\n\"expression\": \"Quiet, relaxed expression with closed eyes, loose facial muscles, and a slightly lifted chin turned toward image left.\",\n\"makeup\": \"Subtle beach makeup with a softly defined lash line, understated bronzed cheeks, and neutral rosy lips. Preserve the natural contrast between brows, hair roots, and sunlit skin.\",\n\"skin\": \"Warm bronze tan with natural pores, faint beauty marks, and slight tonal changes across the face, shoulders, arms, and abdomen. Retain the bright sunlit sheen on the forehead and collarbones and the gentle shade beneath the chin.\"\n},\n\"hair\": {\n\"color\": \"Medium ash-brown to dark-blonde roots with sandy blonde and honey-toned highlights toward the lengths and tips.\",\n\"length\": \"Long hair with visible ends reaching the lower edge of the bikini top on image right.\",\n\"texture\": \"Loose, irregular waves with darker grouped strands near the roots and lighter strands lifting in the sea breeze. Keep a soft natural sheen.\",\n\"hairstyle\": \"Both hands rake the hair straight back from the forehead and hold it loosely at the crown. Most of the unsecured lengths fall over the image-right shoulder and down the outside of the torso.\",\n\"placement\": \"Keep the side of the face and the near ear clear. Let the thickest section of hair curve down inside the image-right elbow and along the shoulder, with a few strands sweeping outward toward the sea.\",\n\"details\": \"Show a few fine flyaways lit against the pale sky and ocean, individual dark roots at the hairline, and uneven blonde ribbons following the curves of the waves.\"\n},\n\"clothing\": {\n\"garment\": \"Dark forest-green triangle halter bikini with matching V-front tie-side bottoms. Use a single round antique-gold or bronze-colored connector between the top cups and matching rings at the front of both hips.\",\n\"pattern\": \"Subtle tone-on-tone dark green and black mottled markings, visible across the top and bottoms. Outline the green panels with closely spaced pale whipstitches. Keep the design free of lettering.\",\n\"fabric\": \"Matte stretch swim fabric with a fine textured print and softly gathered edges. Use thin off-white cords at the neck, center connector, and hips. Give the long side ties small gold-toned tips.\",\n\"fit\": \"Shape the triangle top and V-front bottoms to the relaxed standing pose. Position the hip rings just inside the white tie loops. Let the loose tie ends drop naturally along both hips, with the image-right cords hanging lower.\"\n},\n\"accessories\": {\n\"earrings\": \"Tiny warm-gold earrings at the visible ear on image right, including a small close-fitting hoop or stud, with brief highlights where the hair is brushed back.\",\n\"necklace\": \"One delicate gold-toned chain resting at the base of the neck, with a tiny bright bead or charm at the center.\",\n\"right_wrist\": \"The wrist crossing behind the crown from image left is mostly concealed by hair and the hand overlap. Keep any jewelry there unobtrusive.\",\n\"left_wrist\": \"A few slender gold-toned bangles sit close together on the raised wrist at image right, just above the temple. Give them narrow reflective edges in the sun.\"\n},\n\"pose\": {\n\"body_position\": \"Standing on firm wet sand with the torso mostly facing the camera, a subtle bend through the waist, and a relaxed shift through the hips. The lower thighs meet the bottom crop.\",\n\"head_position\": \"Turn the face toward image left and tip it slightly back into the sun. Keep the chin subtly lifted and the neck lengthened beneath the raised arms.\",\n\"arms\": \"The arm at image left rises almost vertically from the shoulder, bending high so its forearm crosses diagonally above the head. The image-right elbow points outward and lower, with the forearm rising toward the crown. Together the arms form an asymmetric arch around the head.\",\n\"hands\": \"Bring both hands into the hair at the crown. The hand at image right is visible over the hair with relaxed curved fingers. The opposite hand reaches behind it and is partly concealed. Keep natural wrist angles and believable overlap.\",\n\"gaze\": \"Eyes softly closed with the face angled toward the sunlight on image left.\"\n}\n},\n\"environment\": {\n\"location\": \"An open sandy beach with green-blue surf and a dark rock headland at the left of the coastline.\",\n\"walls\": \"The open shoreline and ocean form the backdrop. A steep, layered rock cliff marks the far-left frame edge and steps down toward a lower rocky point in the distance.\",\n\"ceiling\": \"Pale blue sky occupies roughly the upper third, with a light blue-gray veil of haze and faint cloud variation. Keep the horizon level.\",\n\"ceiling_lights\": \"Natural daylight from a high sun outside the frame.\",\n\"left_background\": \"A large dark gray-brown cliff enters from the left, with rough horizontal ledges, patches of muted green vegetation, and a low continuation of rock projecting behind the raised arm. White waves break near its base.\",\n\"right_background\": \"Open muted turquoise and gray-green ocean, with several nearly horizontal bands of choppy white breakers. A thin sheet of retreating water leaves streaks and scalloped lines of foam on the wet sand behind the subject.\",\n\"floor\": \"Smooth tan sand in the foreground, warmer and drier at image left and darker where the tide has washed it. Let the waterline and patchy foam sweep diagonally downward toward image right, with a few fine white flecks near the bottom edge.\",\n\"background_character\": \"A quiet, exposed stretch of beach with natural surf, open sky, layered coastal rock, and very little clutter. Keep ocean texture and the cliff legible behind the subject.\"\n},\n\"composition\": {\n\"framing\": \"Vertical portrait showing the full raised-arm pose down to the lower thighs. Preserve a broad area of pale sky above the elbows. In the 9:16 frame, keep both elbows, the cliff along the left edge, and the immediate shoreline visible.\",\n\"subject_placement\": \"Center the body slightly left of the vertical midline and let the head sit to the right of the torso. Set the highest elbow about one-quarter down the frame. Place the head just above and across the distant horizon, with the sea and foam spreading behind both sides of the figure.\",\n\"camera_angle\": \"Straight, near-frontal portrait from roughly chest height, with a level horizon and a clear view of the raised arms. Keep the camera far enough back to include the cliff and shoreline.\",\n\"camera_distance\": \"A few steps from the subject, framed from above the highest elbow through the lower thighs with enough space for the beach context.\",\n\"perspective\": \"Natural moderate focal length perspective with minimal edge distortion and distinct depth between the subject, tidal line, near surf, and distant cliff.\",\n\"depth_of_field\": \"Keep the face, hand placement, hair, swimwear stitching, and metal rings sharp. Let the distant cliff and waves look slightly softer while retaining recognizable ledges and foam lines.\",\n\"headroom\": \"Leave generous sky above the raised arms. The cliff starts high on the left edge and the horizon crosses the frame a little over one-third of the way down.\"\n},\n\"lighting\": {\n\"source\": \"Bright coastal daylight with mild atmospheric haze and natural fill from the pale sand and water.\",\n\"direction\": \"High frontal daylight angled from image left. Let it catch the turned face, the upper edges of the raised arms, and the center of the torso.\",\n\"quality\": \"Direct beach light with fairly defined shadows under the arms and chin and slightly softened transitions on the face. Keep the rocks darker and the open sky evenly lit.\",\n\"highlights\": \"Sunlit forehead, nose bridge, cheekbone, collarbones, and raised elbow. Add narrow highlights on blonde strands, bangles, bikini rings, and individual wave crests.\",\n\"shadows\": \"Natural shade below the chin, inside the raised-arm arch, between hair sections, and beneath the swimwear ties. Define the narrow shadows cast by the hanging side cords on the thighs.\",\n\"white_balance\": \"Neutral daylight with warm bronze skin and golden sand against a cooler blue sky, muted turquoise water, and deep green swimwear.\",\n\"exposure\": \"Retain texture in the sunlit skin, pale sky, white foam, and pale edges of the bikini. Preserve enough detail to distinguish the shaded cliff ledges and dark fabric print.\"\n},\n\"camera_settings\": {\n\"device\": \"Modern smartphone portrait-photography look.\",\n\"focal_length_equivalent\": \"Approximately 45–50mm equivalent as a visual estimate for the natural perspective and moderate distance.\",\n\"capture_style\": \"Casual handheld shoreline portrait taken from in front of the subject, with the standing pose and coastal background captured in a single frame.\",\n\"sharpness\": \"Natural detail on the face, windblown hair, fine pale stitching, jewelry, and foam edges.\",\n\"dynamic_range\": \"Moderate daylight dynamic range with controlled sun highlights and distinct textures in the darker hair, patterned swimwear, and rock.\",\n\"image_texture\": \"Realistic photographic texture with gently softened distant detail, visible beach haze, and natural skin and fabric texture.\"\n},\n\"color_grading\": {\n\"style\": \"Natural, minimally processed beach photograph with warm sunlit skin and subdued coastal colors.\",\n\"palette\": \"Pale sky blue, muted green-blue sea, warm tan and gray-brown wet sand, white foam, dark mossy rock, bronze skin, sandy blonde hair, forest-green swimwear, and subtle gold accents.\",\n\"contrast\": \"Moderate contrast with bright foam and sunlit shoulders, dark cliff ledges, and soft tonal transitions across the sky.\",\n\"saturation\": \"Natural restrained saturation. Keep the green fabric rich, the ocean muted, and the sand and skin warm without an orange cast.\",\n\"processing\": \"Preserve neutral daylight color, realistic skin detail, and coastal haze. Avoid dramatic filters, cinematic color shifts, heavy HDR, and glossy beauty retouching.\"\n},\n\"negative_prompt\": [\n\"On-screen text, captions, subtitles, watermarks, legible logos, buttons, icons, borders, interface overlays\",\n\"CGI, 3D render, illustration, cartoon, anime\",\n\"Plastic skin, waxy skin, erased skin texture, excessive airbrushing, artificial tanning color\",\n\"Unnaturally symmetrical face, mirrored arm placement, tilted horizon, stiff centered posing\",\n\"Open eyes, direct stare, exaggerated smile, heavy makeup, beauty filters\",\n\"Distorted anatomy, extreme lens distortion, stretched torso, altered body proportions\",\n\"Extra fingers, fused fingers, warped wrists, duplicated limbs, hands floating above the head\",\n\"Short hair, uniform curls, rigid hair, wig appearance, exaggerated wind\",\n\"Studio lighting, direct flash, sunset, theatrical rim light, cinematic color grading\",\n\"Excessive background blur, artificial bokeh, flat backdrop, crowded shoreline\",\n\"Oversharpening, excessive HDR, neon sea, oversaturation, heavy film grain\",\n\"Visible phone, selfie-arm perspective, cropped elbows, full-body framing, feet visible\",\n\"Different swimwear, missing circular hardware, missing pale side ties, different jewelry, missing rock headland\"\n]\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 12143,
+    "likes": 175,
+    "replies": 3,
+    "reposts": 11,
+    "bookmarks": 190,
+    "checkedAt": "2026-12-09T01:38:02.904Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY6sy4UawAAdFN8.jpg",
+     "width": 2160,
+     "height": 3840
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120682994029727756",
    "url": "https://x.com/Leviwoyun/status/2120682994029727756",
    "author": {
@@ -7270,6 +7870,75 @@
    }
   },
   {
+   "id": "2129456256448692273",
+   "url": "https://x.com/Just_sharon7/status/2129456256448692273",
+   "author": {
+    "handle": "Just_sharon7",
+    "name": "Sharon Riley"
+   },
+   "postedAt": "2026-12-06T06:01:49.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "design",
+   "title": {
+    "zh": "自然微距与人像的四张注解风杂志海报",
+    "en": "Four annotated editorial posters of nature and a portrait"
+   },
+   "summary": {
+    "zh": "一条用于生成社论风格艺术海报的提示词，通过分析上传的照片添加排版标题、细节注释、短文、手写句和提取的色卡。",
+    "en": "An editorial art poster prompt that analyzes an uploaded photograph and adds typography, detail annotations, a short paragraph, handwritten text, and color swatches."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Just_sharon7/status/2129456256448692273",
+    "text": "Using the uploaded photograph, create an exceptionally sophisticated, intellectually engaging, and aesthetically refined editorial art poster in a vertical 3:4 aspect ratio.\nThe photograph itself must become a visual canvas for meaningful storytelling through intelligent typography, conceptual annotations, subtle illustrations, and artistic graphic design.\n01 — Intelligent Image Analysis\nBefore designing the poster, deeply analyze the uploaded photograph and identify:\nThe primary subject and its distinctive characteristics.\nThe emotional atmosphere and visual symbolism.\nThe relationship between the subject and its surroundings.\nInteresting scientific, cultural, philosophical, or artistic associations.\nSubtle details that an ordinary viewer might overlook.\nThe dominant colors, textures, lighting, and compositional direction.\nDetermine what makes this particular photograph meaningful, beautiful, or intellectually interesting.\nNever apply generic motivational quotes or unrelated text. Every written element must have a meaningful connection to the photograph.\n02 — Photograph as the Canvas\nUse the original photograph as a full-bleed background covering the entire poster.\nPreserve the original subject, facial identity where applicable, natural proportions, environmental relationships, authentic textures, and photographic realism.\nApply subtle cinematic color grading inspired by premium independent art magazines and contemporary museum publications.\nDo not place the photograph inside a rectangular frame or separate it from the typography.\nThe text and graphic elements must exist directly within the photographic environment.\n03 — Intelligent Headline Generation\nAutomatically generate a powerful, original English headline containing approximately three to seven words, inspired by the deeper meaning of the photograph.\nThe headline should encourage the viewer to see the subject from an entirely different perspective.\nFor example:\nButterfly: BECOMING IS A BEAUTIFUL PROCESS\nOcean: THE ARCHITECTURE OF ENDLESS MOTION\nOld tree: TIME WRITES WITHOUT WORDS\nFlower: THE GEOMETRY OF GROWTH\nMountain: THE SILENCE THAT OUTLIVES US\nArchitecture: SPACE IS A FORM OF LANGUAGE\nHuman portrait: A THOUSAND UNWRITTEN STORIES\nThese are conceptual examples only. Generate completely original wording for each uploaded photograph.\nUse a sophisticated combination of oversized high-contrast serif typography and delicate italic lettering.\nAllow selected letters to pass naturally behind the photographic subject while other letters remain in front, creating an immersive sense of visual depth.\n04 — The Language of Details\nIdentify three to five visually interesting details within the photograph.\nConnect these details to small, beautifully arranged editorial annotations using exceptionally thin lines, miniature circles, delicate arrows, and understated reference numbers.\nEach annotation should reveal something meaningful about the selected detail.\nDepending on the photograph, these may include:\nScientific observations.\nNatural patterns and geometry.\nMaterial characteristics.\nArtistic interpretations.\nEnvironmental relationships.\nPhilosophical symbolism.\nKeep factual information accurate. Do not invent scientific measurements, species identifications, historical dates, or technical claims.\nUse poetic interpretations when factual identification is uncertain.\n05 — Typography That Follows Nature\nDo not arrange all text in conventional horizontal blocks.\nInstead, allow selected words and short sentences to follow the natural contours, movement, and structural direction of the photographic subject.\nFor example, typography may curve around flower petals, follow the movement of ocean waves, trace the silhouette of a mountain, travel along architectural curves, or follow the graceful movement of fabric.\nThe typography should feel as though it belongs to the photograph rather than being placed on top of it afterward.\nMaintain exceptional readability and elegant spacing.\n06 — The Invisible Geometry\nExtract the hidden visual patterns from the original photograph and selectively reveal them through delicate graphic overlays.\nDepending on the subject, incorporate organic growth lines, circular rhythms, botanical structures, architectural axes, flowing movement paths, or naturally occurring geometric relationships.\nUse extremely fine lines, translucent ink, subtle dotted patterns, and delicate hand-drawn contours.\nThese overlays should help the viewer understand the photograph from a new perspective.\nNever add arbitrary mathematical diagrams or decorative geometry without a meaningful visual connection.\n07 — The Editorial Story\nGenerate a short, original English paragraph of approximately 25–40 words that captures the photograph's deeper significance.\nCombine intelligent observation with poetic storytelling.\nPlace this paragraph directly over a visually quiet portion of the photograph using a refined, small serif or monospaced typeface.\nThe paragraph should feel like an excerpt from an exceptionally beautiful art book, philosophical essay, or natural history publication.\nAvoid clichés, repetitive language, and generic inspirational statements.\n08 — A Handwritten Human Touch\nIntroduce one short handwritten sentence containing approximately four to eight words.\nThe sentence should express the most intimate or unexpected interpretation of the photograph.\nUse elegant, naturally imperfect handwritten lettering, as though an artist has personally annotated the photograph inside a private visual journal.\nPosition it organically near a meaningful photographic detail.\nKeep this handwritten element subtle and emotionally expressive.\n09 — Adaptive Color and Typography\nExtract three to five dominant colors directly from the uploaded photograph.\nAutomatically select typography colors that create beautiful contrast while remaining harmonious with the original scene.\nUse combinations of warm ivory, muted gold, deep charcoal, faded cream, or photograph-inspired accent colors where appropriate.\nFor dark photographs, use luminous ivory typography and delicate pale annotations.\nFor bright photographs, use rich dark typography and restrained colored accents.\nAdapt the entire graphic composition to the photograph rather than forcing every image into the same design template.\n10 — Editorial Color Palette Archive\nNear one corner of the poster, introduce a miniature horizontal arrangement of four small color swatches extracted directly from the photograph.\nGive each color an original, poetic name inspired by its appearance and emotional atmosphere.\nFor example:\nMorning Mist · Silent Moss · Faded Sun · Earth Memory\nUse exceptionally small, refined typography beneath the swatches.\nThe palette should resemble a sophisticated visual research note rather than a conventional color chart.\n11 — Authentic Print Aesthetics\nIntroduce subtle tactile printing qualities throughout the composition:\nFine photographic film grain.\nDelicate paper texture.\nVintage ink absorption.\nExtremely subtle halftone patterns.\nSoftly faded editorial markings.\nFine engraved illustration details.\nPreserve the photographic clarity and realism of the original subject.\nAvoid excessive vintage filters, artificial distressing, heavy textures, or effects that obscure important details.\n12 — Final Art Direction\nCombine the aesthetics of Swiss editorial design, Japanese art magazines, contemporary museum exhibition posters, antique scientific journals, luxury fashion publications, and conceptual photographic storytelling.\nThe finished poster must feel like an intelligent visual essay in which photography, typography, knowledge, emotion, and artistic interpretation coexist seamlessly.\nEstablish a clear visual hierarchy between the main headline, photographic subject, educational annotations, poetic paragraph, and handwritten details.\nEvery written word must be accurately spelled, meaningful, and specifically generated for the uploaded photograph.\nNo generic quotes, fixed templates, meaningless text, random illustrations, excessive decoration, watermarks, borders, or presentation mockups.\nOutput only one exceptionally refined, high-resolution editorial art poster in a vertical 3:4 aspect ratio."
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 8914,
+    "likes": 154,
+    "replies": 56,
+    "reposts": 19,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1YxHCbAAE5xir.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1YxHCbQAAa1eD.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1YxHEaMAA07-O.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1YxHCawAAedEj.jpg",
+     "width": 880,
+     "height": 1168
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121082378047086863",
    "url": "https://x.com/DeryaTR_/status/2121082378047086863",
    "author": {
@@ -8379,6 +9048,56 @@
    }
   },
   {
+   "id": "2130056002888253791",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2130056002888253791",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-12-07T21:45:00.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "山间露营帐篷口的双马尾动漫少女动画",
+    "en": "Twin-tailed anime girl at camping tent, short animation"
+   },
+   "summary": {
+    "zh": "创作者使用 ChatGPT Images 2.6 和 Seedance 2.5 制作的露营主题作品，未发布提示词。",
+    "en": "A camping-themed visual work created with ChatGPT Images 2.6 and Seedance 2.5; no prompt was published."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance 2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6650,
+    "likes": 309,
+    "replies": 13,
+    "reposts": 31,
+    "bookmarks": 55,
+    "checkedAt": "2026-12-09T01:38:02.904Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2129946989764943872/vid/avc1/720x966/AjAhRu25lu0I2ZZQ.mp4",
+     "poster": "https://pbs.twimg.com/media/HY8X6tCa8AAYqqB.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120147921069019473",
    "url": "https://x.com/Mayz1169/status/2120147921069019473",
    "author": {
@@ -8487,6 +9206,56 @@
      "url": "https://pbs.twimg.com/media/HXyImC6aIAAUrw3.jpg",
      "width": 1536,
      "height": 1024
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129693615039324600",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2129693615039324600",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-12-06T21:45:00.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "比心魔法少女的动漫风动画",
+    "en": "Anime magical girl making a heart gesture, animation"
+   },
+   "summary": {
+    "zh": "使用 ChatGPT Images 2.6 和 Seedance 2.5 制作的名为“沉迷爱好的少女”的作品。",
+    "en": "A character work titled 'A girl who lives for her hobbies', created using ChatGPT Images 2.6 and Seedance 2.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Seedance"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6631,
+    "likes": 315,
+    "replies": 9,
+    "reposts": 30,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2129570216103555073/vid/avc1/720x966/B8sIZTSRLcVpGu2U.mp4",
+     "poster": "https://pbs.twimg.com/media/HY3BryKa4AAKada.jpg",
+     "width": 1120,
+     "height": 1504,
+     "durationSec": 30
     }
    ],
    "evidence": {
@@ -9163,6 +9932,75 @@
      "url": "https://pbs.twimg.com/media/HYiXca8agAAGJiR.jpg",
      "width": 1024,
      "height": 1536
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129466819824202110",
+   "url": "https://x.com/Ziha_ai/status/2129466819824202110",
+   "author": {
+    "handle": "Ziha_ai",
+    "name": "Ziha"
+   },
+   "postedAt": "2026-12-06T06:43:48.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "东京赏花园林线性植物风旅行插画四幅",
+    "en": "Four linear botanical illustrations of Tokyo gardens"
+   },
+   "summary": {
+    "zh": "一条用于生成线性植物旅行插画的模板提示词，通过前景植物框景呈现指定地点建筑，并在左上角标注小号城市名称。",
+    "en": "A template prompt for creating a vertical linear botanical travel illustration of a chosen place framed by foreground plants with a small uppercase city label."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Ziha_ai/status/2129466819824202110",
+    "text": "Create a refined linear botanical travel illustration of [Place] in [City]. Vertical 4:5 on pure-white paper.\n\nChoose an authentic planted setting with a recognizable bridge, pavilion or gateway. View it at human height through nearby destination-specific vegetation.\n\nLet elongated stems, hanging flowers or slender branches frame a broad opening toward the focal structure. Preserve authentic planting supports, architectural proportions and connected paths.\n\nUse fine dark contours, precisely defined flat colors and graceful irregular plant rhythms. Keep depth shallow and alternate intricate foreground passages with large quiet areas.\n\nGive the architecture one decisive contrasting color. Include a small visitor only where naturally appropriate.\n\nPlace “[City]” in very small uppercase SUIT-style sans-serif at the upper left, Regular or Medium, with restrained tracking and clear space.\n\nKeep inscriptions blank. No other lettering, logos, borders, signatures or watermarks. No fantasy plants, models or dioramas."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5331,
+    "likes": 137,
+    "replies": 20,
+    "reposts": 9,
+    "bookmarks": 94,
+    "checkedAt": "2026-12-09T01:31:40.886Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1ixPybgAA57QC.jpg",
+     "width": 1122,
+     "height": 1402
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1ixS6aUAAgPOT.jpg",
+     "width": 1122,
+     "height": 1402
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1ixQEbgAALerP.jpg",
+     "width": 1122,
+     "height": 1402
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HY1ixP3asAAepkL.jpg",
+     "width": 1122,
+     "height": 1402
     }
    ],
    "evidence": {

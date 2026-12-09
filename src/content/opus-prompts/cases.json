@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-08T01:17:15.261Z",
- "statsCheckedAt": "2026-12-08T01:17:15.261Z",
+ "updatedAt": "2026-12-09T01:17:20.419Z",
+ "statsCheckedAt": "2026-12-09T01:17:20.419Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -4160,6 +4160,61 @@
     "width": 720,
     "height": 910,
     "durationSec": 13
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129996505377300945",
+   "url": "https://x.com/0xJeyx/status/2129996505377300945",
+   "author": {
+    "handle": "0xJeyx",
+    "name": "Jey"
+   },
+   "postedAt": "2026-12-07T17:48:34.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "杠铃动作分析视频叠加",
+    "en": "Barbell form check video overlay"
+   },
+   "summary": {
+    "zh": "这是一个杠铃训练动作评估与视频叠加分析工具。作者将一段15秒的侧面健身视频交给 Claude Code 中的 Claude Opus 5.5，模型编写了基于 MediaPipe、OpenCV、NumPy 和 FFmpeg 的 Python 脚本完成检测与报告。",
+    "en": "A barbell workout form analysis and video overlay tool. The creator gave Claude Opus 5.5 in Claude Code 15s of gym footage, and it wrote Python scripts with MediaPipe, OpenCV, NumPy, and FFmpeg."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Python",
+    "MediaPipe",
+    "OpenCV",
+    "NumPy",
+    "FFmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 632081,
+    "likes": 4614,
+    "replies": 252,
+    "reposts": 411,
+    "bookmarks": 5258,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129581728037511168/img/p-OrUbD_3KticKt1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129581728037511168/vid/avc1/720x900/G4yHcvQHqMQh9GXi.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -9044,6 +9099,56 @@
    }
   },
   {
+   "id": "2129838676645740616",
+   "url": "https://x.com/IndieRoom_/status/2129838676645740616",
+   "author": {
+    "handle": "IndieRoom_",
+    "name": "IndieRoom"
+   },
+   "postedAt": "2026-12-07T07:21:25.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "多人开放世界点灯游戏",
+    "en": "Multiplayer open-world lamp lighting game"
+   },
+   "summary": {
+    "zh": "《A Little Light Between Us》是一款开放世界多人在线游戏。由游戏美术师使用 100 多个 Meshy 资产制作，代码主要由 Claude Opus 5.5 编写，多人服务器由工程师搭建。",
+    "en": "An open-world multiplayer game, A Little Light Between Us. Built by a game artist using 100+ Meshy assets, with code mostly written by Claude Opus 5.5 and multiplayer servers by an engineer."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Meshy"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 346860,
+    "likes": 349,
+    "replies": 5,
+    "reposts": 25,
+    "bookmarks": 96,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129836342033219584/img/V0lqzwBBt7NJpuXb.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129836342033219584/vid/avc1/1280x720/nLUOcKO01r5QJIm3.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 79
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105822678519001360",
    "url": "https://x.com/zAdrielsan/status/2105822678519001360",
    "author": {
@@ -10897,6 +11002,60 @@
     "width": 1280,
     "height": 720,
     "durationSec": 36
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129956932014219695",
+   "url": "https://x.com/Grrted/status/2129956932014219695",
+   "author": {
+    "handle": "Grrted",
+    "name": "Garret"
+   },
+   "postedAt": "2026-12-07T15:11:19.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "24小时开发的原创3D游戏",
+    "en": "Original 3D game made in 24 hours"
+   },
+   "summary": {
+    "zh": "一款在24小时内完成的原创游戏。作者结合 Claude Opus 5.5、Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js 制作了该作品。",
+    "en": "An original game created in 24 hours. The creator built it using Claude Opus 5.5 alongside Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 281253,
+    "likes": 18076,
+    "replies": 83,
+    "reposts": 1216,
+    "bookmarks": 794,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129576613776134144/img/nfjTm0Lf7R_B7GzS.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129576613776134144/vid/avc1/1280x720/pkyOakETzrLOxMQ4.mp4?tag=16",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 39
    },
    "evidence": {
     "via": "daily",
@@ -22902,6 +23061,62 @@
     "width": 1280,
     "height": 720,
     "durationSec": 74
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129932613246996714",
+   "url": "https://x.com/sjparthi93/status/2129932613246996714",
+   "author": {
+    "handle": "sjparthi93",
+    "name": "Parthi"
+   },
+   "postedAt": "2026-12-07T13:34:41.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D赛车场景生成模型对比",
+    "en": "3D racing scene model comparison"
+   },
+   "summary": {
+    "zh": "一个 3D 赛车场景的模型对比作品。作者向 ChatGPT Astra 6.2 和 Claude Opus 5.5（文中亦写为 Opus 5.6）输入同一提示词，用于对比生成效果。",
+    "en": "A 3D racing scene comparison between models. The creator gave the same prompt to ChatGPT Astra 6.2 and Claude Opus 5.5 (also noted as Opus 5.6) to compare the outputs."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/sjparthi93/status/2129932613246996714",
+    "text": "create a 3d racing scene"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "ChatGPT Astra 6.2",
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 138418,
+    "likes": 885,
+    "replies": 22,
+    "reposts": 29,
+    "bookmarks": 191,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129932562391035905/img/vFfmvCuTnACoBzF8.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129932562391035905/vid/avc1/720x898/pY8J6WR3lHmQWblD.mp4",
+    "width": 720,
+    "height": 898,
+    "durationSec": 25
    },
    "evidence": {
     "via": "daily",
@@ -50419,6 +50634,64 @@
    }
   },
   {
+   "id": "2129946540277928051",
+   "url": "https://x.com/0xKense1/status/2129946540277928051",
+   "author": {
+    "handle": "0xKense1",
+    "name": "Kensei"
+   },
+   "postedAt": "2026-12-07T14:30:02.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "森林巨怪3D游戏Boss建模与绑定",
+    "en": "Rigged and animated 3D forest boss"
+   },
+   "summary": {
+    "zh": "一个4.5米高的森林巨人游戏 Boss 绑定动画模型。作者先将三视图手稿通过 Tripo 生成3D模型，再通过 Claude Code 让 Claude Opus 5.5 编写 Python 代码在 Blender 中完成清理、骨骼绑定与动画。",
+    "en": "A rigged, animated 4.5 m forest giant game boss. A three-view drawing was turned into a 3D model via Tripo, then cleaned, rigged, and animated in Blender by Claude Opus 5.5 through Claude Code."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/0xKense1/status/2129946590374719727",
+    "text": "You (Claude Opus 5.5) turn a raw Tripo model of a big game boss into a rigged, animated character in Blender, with Python code you write yourself. Numbers only, no renders.\n\nInput: the Tripo .glb made from the front, side and back views of my drawing.\n\n1. Import: join all meshes, face -Y, feet on z=0, centred, metres, scale to the real height (mine: 4.5 m).\n2. Clean: merge duplicate vertices until it is one closed body (mine came in 859 loose pieces), recalculate normals, 0 open and 0 non-manifold edges. Report the counts before and after.\n3. Lighten: decimate to ~35k tris and bake the colour and roughness/metal maps onto the new mesh.\n4. Measure: slice the body by height to find where the arms leave the body, the shoulders, elbows, wrists, hips and knees. Place every joint from these measurements.\n5. Rig: ~20 bones, max 4 bones per vertex, 0 unweighted vertices. Legs = 2-bone IK, feet stay planted.\n6. Moves, keyed in code at 30 fps, 2 s each:\n- idle: a seamless loop\n- slam: arms up 150 deg in 0.8 s, lean back 8 deg, then strike the ground leaning 18 deg forward\n- sweep: wind-up 0.5 s (arms 100 deg, twist -70), then sweep 0.35 s (arms 75 deg, twist to +80)\n7. Check each move by numbers: edges stretched over 2x, the biggest stretch in metres, the lowest foot height. Fix the weights where it tears and run the check again.\n8. Save the .blend and a JSON report with every number."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Tripo",
+    "Blender",
+    "Claude Code",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 59526,
+    "likes": 828,
+    "replies": 29,
+    "reposts": 83,
+    "bookmarks": 1095,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129945825103249408/img/BoS8gPf-o8TB_U3O.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129945825103249408/vid/avc1/720x900/lb-kSRAHrHza8JI5.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2129670109677437295",
    "url": "https://x.com/AIMevzulari/status/2129670109677437295",
    "author": {
@@ -65217,6 +65490,59 @@
     "width": 1440,
     "height": 720,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129965741890003133",
+   "url": "https://x.com/MengTo/status/2129965741890003133",
+   "author": {
+    "handle": "MengTo",
+    "name": "Meng To"
+   },
+   "postedAt": "2026-12-07T15:46:20.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "交互式三维智能家居控制桌面应用",
+    "en": "Interactive 3D smart home control Mac app"
+   },
+   "summary": {
+    "zh": "一个基于 Three.js 环境的 3D Mac 应用，可控制家中的智能设备。作者在 Claude Code Desktop 中使用 Opus 5.5，结合 REA 技能和 Monid API 完成制作。",
+    "en": "A 3D Mac app in a Three.js environment that controls real smart home devices, built with Opus 5.5 in Claude Code Desktop using the REA skill and Monid APIs."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js",
+    "Claude Code",
+    "REA",
+    "Monid"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43736,
+    "likes": 673,
+    "replies": 32,
+    "reposts": 41,
+    "bookmarks": 984,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/ext_tw_video_thumb/2129965693068255233/pu/img/8dM9xtMRs9uQFG8I.jpg",
+    "mp4": "https://video.twimg.com/ext_tw_video/2129965693068255233/pu/vid/avc1/1280x720/MWkbUOiNtSyLvWYV.mp4?tag=12",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 74
    },
    "evidence": {
     "via": "daily",
@@ -80129,6 +80455,57 @@
    }
   },
   {
+   "id": "2129912167889830372",
+   "url": "https://x.com/rewind02/status/2129912167889830372",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-07T12:13:27.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "虚幻引擎与Blender三维场景演示",
+    "en": "3D scene built with Blender and Unreal Engine"
+   },
+   "summary": {
+    "zh": "作者使用 Opus 5.5 搭配 Blender 和 Unreal Engine 制作的一件 3D 作品。",
+    "en": "A 3D work created using Opus 5.5 together with Blender and Unreal Engine."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Unreal Engine"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 31006,
+    "likes": 460,
+    "replies": 21,
+    "reposts": 32,
+    "bookmarks": 448,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129912125350879232/img/SRzh4504hPH0zHKu.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129912125350879232/vid/avc1/1280x720/xmlUy6zcMnvsZGeP.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 9
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2127033628215390447",
    "url": "https://x.com/mbkcry_burak/status/2127033628215390447",
    "author": {
@@ -88716,6 +89093,56 @@
    }
   },
   {
+   "id": "2129754548877005266",
+   "url": "https://x.com/RezAIT00/status/2129754548877005266",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-07T01:47:08.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "嵌套3D弹珠无限缩放场景",
+    "en": "Nested 3D marble zoom scene"
+   },
+   "summary": {
+    "zh": "一个单文件 HTML 3D 动画，镜头潜入弹珠并穿越七层嵌套世界后无缝回到原点。由 Sonnet 5.5 编写约 7200 行代码生成，未用外部 3D 模型、贴图或音频。",
+    "en": "A single-HTML-file 3D animation diving through seven nested worlds inside a marble, generated by routed Sonnet 5.5 in about 7,200 lines of code from one prompt and one follow-up."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [
+    "https://github.com/RezAIT00/agent-demos/tree/main/prompts/ouroboros"
+   ],
+   "stats": {
+    "views": 26457,
+    "likes": 572,
+    "replies": 42,
+    "reposts": 49,
+    "bookmarks": 297,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129753684892348416/img/hYTG2bO6h4o7BrU2.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129753684892348416/vid/avc1/1280x720/dIXl-Gvu55_8xPnh.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2106248621519978867",
    "url": "https://x.com/chetaslua/status/2106248621519978867",
    "author": {
@@ -95876,6 +96303,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129968541616980022",
+   "url": "https://x.com/rewind02/status/2129968541616980022",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-07T15:57:27.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "霓虹城市回合制战术游戏",
+    "en": "Neon city turn-based tactics game"
+   },
+   "summary": {
+    "zh": "一款以夜间霓虹城市为背景的回合制策略游戏。作者通过 MCP 让 Opus 5.5 搭建 Blender 场景并渲染 Cycles 参考图，再匹配到自研引擎，结合 Substance 和 Codex 图像生成完成制作。",
+    "en": "A turn-based tactics game set in a neon city at night, built with Opus 5.5, Blender (via MCP and Cycles target renders), Substance, Codex image generation, and a custom engine."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Substance",
+    "Codex"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23090,
+    "likes": 582,
+    "replies": 40,
+    "reposts": 56,
+    "bookmarks": 485,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129968209231073280/img/K43ZongN2nF3gGm1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129968209231073280/vid/avc1/1280x720/EqtDh-rwpqIQ8sfH.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 93
    },
    "evidence": {
     "via": "daily",
@@ -107074,6 +107553,54 @@
    }
   },
   {
+   "id": "2129881933605908673",
+   "url": "https://x.com/pradeepXkapoor/status/2129881933605908673",
+   "author": {
+    "handle": "pradeepXkapoor",
+    "name": "Pradeep Kapoor"
+   },
+   "postedAt": "2026-12-07T10:13:18.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "多种视觉风格实验合集",
+    "en": "Visual style experiments compilation"
+   },
+   "summary": {
+    "zh": "一组不同视觉风格的实验作品，作者表示完全通过向 Opus 5.5 提词生成代码完成。",
+    "en": "A series of visual style experiments written purely in code by prompting Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 19303,
+    "likes": 310,
+    "replies": 14,
+    "reposts": 18,
+    "bookmarks": 246,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129881901959946240/img/dlSA1D5l8ZpA4DNd.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129881901959946240/vid/avc1/720x1280/oBohcqvj6eNQvvdF.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 2
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118317021935071339",
    "url": "https://x.com/camperaigg/status/2118317021935071339",
    "author": {
@@ -108172,6 +108699,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 56
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129762844325601517",
+   "url": "https://x.com/vtroc7/status/2129762844325601517",
+   "author": {
+    "handle": "vtroc7",
+    "name": "vtroc7"
+   },
+   "postedAt": "2026-12-07T02:20:05.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "AI狙击机器人编程1v1对战",
+    "en": "Sniper bot coding arena 1v1 match"
+   },
+   "summary": {
+    "zh": "《使命召唤：现代战争2》Rust 地图 1v1 狙击对战，由 Opus 5.5 和 Gemini 4 Neon 在一小时内各自编写狙击机器人代码展开对抗。",
+    "en": "A 1v1 Rust sniping match in Modern Warfare 2 between sniper bots coded in one hour by Opus 5.5 and Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18948,
+    "likes": 123,
+    "replies": 6,
+    "reposts": 14,
+    "bookmarks": 35,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129760948822974464/img/icG9RMZdQOFrE2GO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129760948822974464/vid/avc1/720x1280/Pj4_PxJrkXpYf9V_.mp4?tag=14",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 277
    },
    "evidence": {
     "via": "daily",
@@ -116836,6 +117413,56 @@
    }
   },
   {
+   "id": "2129834022889230550",
+   "url": "https://x.com/Jakeronthia_/status/2129834022889230550",
+   "author": {
+    "handle": "Jakeronthia_",
+    "name": "Jake"
+   },
+   "postedAt": "2026-12-07T07:02:56.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "手绘草图变为可玩游戏",
+    "en": "Hand-drawn prototype turned playable game"
+   },
+   "summary": {
+    "zh": "作者基于手绘图，用 Opus 5.5 和 Godot 历时六周制作了一款可玩游戏。",
+    "en": "Playable game built over six weeks from drawings using Opus 5.5 and Godot."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Godot"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16361,
+    "likes": 378,
+    "replies": 48,
+    "reposts": 19,
+    "bookmarks": 190,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129690499271249920/img/I6kDiNovy3fVjEeC.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129690499271249920/vid/avc1/1280x720/zMTv7HHQj9Vjd94B.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 47
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105376621737746716",
    "url": "https://x.com/techhalla/status/2105376621737746716",
    "author": {
@@ -121255,6 +121882,56 @@
     "width": 720,
     "height": 780,
     "durationSec": 10
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130057795966038367",
+   "url": "https://x.com/maxt3chno/status/2130057795966038367",
+   "author": {
+    "handle": "maxt3chno",
+    "name": "Max"
+   },
+   "postedAt": "2026-12-07T21:52:07.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "《绝命毒师》可交互三维场景复刻",
+    "en": "Playable Breaking Bad Three.js scene recreation"
+   },
+   "summary": {
+    "zh": "作者仅提供两张照片，用 Opus 5.5 耗时 3.5 小时、消耗 350 万输出 token，从零用 Three.js 复刻了《绝命毒师》经典场景并可在浏览器中游玩。",
+    "en": "Browser-playable Three.js recreation of a Breaking Bad scene built from scratch in 3.5 hours using two photos and 3.5M output tokens."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14963,
+    "likes": 336,
+    "replies": 17,
+    "reposts": 12,
+    "bookmarks": 135,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2130056187773100032/img/SiVoNdLvyIhavVym.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2130056187773100032/vid/avc1/1280x720/QlhZrb8EXrwNpY8B.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 42
    },
    "evidence": {
     "via": "daily",
@@ -126758,6 +127435,56 @@
     "width": 720,
     "height": 1504,
     "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130001936464396347",
+   "url": "https://x.com/Kaiven_official/status/2130001936464396347",
+   "author": {
+    "handle": "Kaiven_official",
+    "name": "Kaiven"
+   },
+   "postedAt": "2026-12-07T18:10:09.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "1:1维多利亚港香港城市三维重建",
+    "en": "1:1 scale Hong Kong harbour 3D city build"
+   },
+   "summary": {
+    "zh": "作者用自研技能 MANIFEST 将一张维多利亚港图表转为建造清单，由 Opus 5.5 分层生成包含 1700 余万个部件的 1:1 香港城市模型。",
+    "en": "1:1 Hong Kong 3D city build of 17,162,955 parts generated by Opus 5.5 using the creator's MANIFEST skill from one chart of Victoria Harbour."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "MANIFEST"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 13598,
+    "likes": 187,
+    "replies": 7,
+    "reposts": 23,
+    "bookmarks": 240,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129996762740056064/img/gRMRDTXx5iwveLXb.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129996762740056064/vid/avc1/720x900/tz5mS0wrB4G6ZA-h.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 24
    },
    "evidence": {
     "via": "daily",
@@ -144429,6 +145156,56 @@
    }
   },
   {
+   "id": "2129869452074516825",
+   "url": "https://x.com/pr0mptcat/status/2129869452074516825",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-07T09:23:43.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "双模型任务耗时与成本对比",
+    "en": "Two-model task speed and cost comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 MiniMax M4 与 Opus 5.5 在同一任务中的 API 成本与完成耗时。",
+    "en": "Side-by-side comparison of MiniMax M4 and Opus 5.5 API cost and completion time on the same task."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9899,
+    "likes": 153,
+    "replies": 25,
+    "reposts": 16,
+    "bookmarks": 34,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129867620417490944/img/_wNbQGo2aUvgoiPJ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129867620417490944/vid/avc1/720x898/ZQf5esQ2qvsNkKDY.mp4",
+    "width": 720,
+    "height": 898,
+    "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116148349791346698",
    "url": "https://x.com/marcthecreatorr/status/2116148349791346698",
    "author": {
@@ -153085,6 +153862,56 @@
    }
   },
   {
+   "id": "2129924134310441289",
+   "url": "https://x.com/aiwithadb/status/2129924134310441289",
+   "author": {
+    "handle": "aiwithadb",
+    "name": "A.D.BARRY"
+   },
+   "postedAt": "2026-12-07T13:01:00.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "in",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "双模型生成效果并排对比",
+    "en": "Side-by-side model generation comparison"
+   },
+   "summary": {
+    "zh": "Gemini 4 Neon 与 Opus 5.5 的对比帖，正文未说明具体任务内容，仅附带媒体链接。",
+    "en": "Comparison post pitting Gemini 4 Neon against Opus 5.5, with only a media link and no text description of the task."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7999,
+    "likes": 130,
+    "replies": 7,
+    "reposts": 9,
+    "bookmarks": 10,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129913955099279360/img/2HsfMEmy6OGNVWNI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129913955099279360/vid/avc1/1280x720/faqNrFxVMFr_oCws.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2128153123193495954",
    "url": "https://x.com/LexnLin/status/2128153123193495954",
    "author": {
@@ -153125,6 +153952,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130017272160780339",
+   "url": "https://x.com/Solvaix/status/2130017272160780339",
+   "author": {
+    "handle": "Solvaix",
+    "name": "Solvaix"
+   },
+   "postedAt": "2026-12-07T19:11:06.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "多智能体住宅水暖电管线协同布线模拟",
+    "en": "Multi-agent plumbing, HVAC and electrical routing in a house"
+   },
+   "summary": {
+    "zh": "作者让三个 Opus 5.5 智能体分别负责同一平面图的水暖、暖通与电气布线，在群聊中依据规范协商消除了 30 处碰撞，并由第四个智能体完成审图修正。",
+    "en": "Three Opus 5.5 agents separately routed plumbing, HVAC, and electrical on a Charlotte ranch house floor plan, then negotiated clashes to zero before a fourth agent reviewed the result."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7971,
+    "likes": 101,
+    "replies": 15,
+    "reposts": 10,
+    "bookmarks": 91,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2130016154496241664/img/sItFsK9RUfP4XYBv.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2130016154496241664/vid/avc1/1280x720/tvOIuJm5ABX6By73.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 40
    },
    "evidence": {
     "via": "daily",
@@ -154312,6 +155187,61 @@
     "width": 1280,
     "height": 720,
     "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129914500610761079",
+   "url": "https://x.com/KanaWorks_AI/status/2129914500610761079",
+   "author": {
+    "handle": "KanaWorks_AI",
+    "name": "KANA｜東京AI映像"
+   },
+   "postedAt": "2026-12-07T12:22:43.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "手写WebGPU日式茶庭三维渲染场景",
+    "en": "Custom WebGPU Japanese tea garden 3D scene"
+   },
+   "summary": {
+    "zh": "使用TypeScript、Vite和手写WGSL构建的自定义WebGPU渲染器（未使用Three.js），由Claude Opus 5.5负责代码与场景制作，Tripo生成3D模型，Seed Audio 1.5生成背景音乐。",
+    "en": "A custom WebGPU renderer built with TypeScript, Vite, and handwritten WGSL without Three.js, using Claude Opus 5.5 for code and scene creation, Tripo for 3D models, and Seed Audio 1.5 for BGM."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "WebGPU",
+    "WGSL",
+    "TypeScript",
+    "Vite",
+    "Tripo",
+    "Seed Audio 1.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7781,
+    "likes": 109,
+    "replies": 5,
+    "reposts": 14,
+    "bookmarks": 82,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129912648112447488/img/FymSqTGOiAiYiUE-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129912648112447488/vid/avc1/1280x720/aDANhCxXnqfZCD0N.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -157857,6 +158787,58 @@
    }
   },
   {
+   "id": "2130090319459016714",
+   "url": "https://x.com/seiiiiiiiiiiru/status/2130090319459016714",
+   "author": {
+    "handle": "seiiiiiiiiiiru",
+    "name": "SEIIIRU😈AIを使う映像クリエイター"
+   },
+   "postedAt": "2026-12-08T00:01:21.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "HappyWan角色配音同步短片",
+    "en": "HappyWan character short with synced AI voice"
+   },
+   "summary": {
+    "zh": "展示音画同步控制流程的AI视频作品，结合参考图使用Claude Opus 5.5撰写台本，并配合Pika与Seed Audio 1.5生成图像、音频和视频。",
+    "en": "An AI video workflow demonstrating scene and audio synchronization using Claude Opus 5.5 for scriptwriting alongside Pika, Seed Audio 1.5, and a reference image."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "HappyWan",
+    "Seed Audio 1.5",
+    "Pika"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7107,
+    "likes": 123,
+    "replies": 3,
+    "reposts": 14,
+    "bookmarks": 66,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2130089295411281921/img/2gISwmGKjHh5f1PX.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2130089295411281921/vid/avc1/720x1280/4Vs6lfhm5m7hwOGE.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2113170819635609957",
    "url": "https://x.com/bozzxyz/status/2113170819635609957",
    "author": {
@@ -157900,6 +158882,59 @@
     "width": 720,
     "height": 1280,
     "durationSec": 33
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2129971391457820979",
+   "url": "https://x.com/echtzeittokyo/status/2129971391457820979",
+   "author": {
+    "handle": "echtzeittokyo",
+    "name": "echtzeittokyo エヒトツァイト"
+   },
+   "postedAt": "2026-12-07T16:08:47.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "银翼杀手布拉德伯里街3D场景",
+    "en": "Blade Runner Bradbury Street 3D scene"
+   },
+   "summary": {
+    "zh": "在Unreal Engine 5.8中重现《银翼杀手》Bradbury街区的3D场景，搭配DLSS 5和改进的雨效系统，由Claude Fable 5.2和Opus 5.5协作搭建并结合Tripo批量生成的3D资产。",
+    "en": "A 3D recreation of Blade Runner's Bradbury Street built in Unreal Engine 5.8 with DLSS 5, directed via Claude Fable 5.2 and Opus 5.5 using batch-generated Tripo 3D assets."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Fable 5.2",
+    "Unreal Engine 5.8",
+    "DLSS 5",
+    "Tripo"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7038,
+    "likes": 269,
+    "replies": 11,
+    "reposts": 23,
+    "bookmarks": 112,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2129971303822086145/img/WEckWanKug9aZJrx.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2129971303822086145/vid/avc1/960x720/mmDIjvnLeDfP-JiX.mp4",
+    "width": 960,
+    "height": 720,
+    "durationSec": 19
    },
    "evidence": {
     "via": "daily",
@@ -160839,6 +161874,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130047688888684904",
+   "url": "https://x.com/Ovrento/status/2130047688888684904",
+   "author": {
+    "handle": "Ovrento",
+    "name": "Ovrento"
+   },
+   "postedAt": "2026-12-07T21:11:58.000Z",
+   "addedAt": "2026-12-09",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "人手肌腱与肌肉运动模拟",
+    "en": "Human hand tendon and muscle simulation"
+   },
+   "summary": {
+    "zh": "使用Claude Opus 5.5构建的人手与前臂肌腱力学解剖模拟作品。",
+    "en": "An anatomical simulation of the human hand and forearm tendons built with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6175,
+    "likes": 101,
+    "replies": 5,
+    "reposts": 11,
+    "bookmarks": 93,
+    "checkedAt": "2026-12-09T01:17:20.419Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2130047151128346625/img/m-d8Z98CfKDY-8tI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2130047151128346625/vid/avc1/720x900/xpHqIQ7zOkBOgurX.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 20
    },
    "evidence": {
     "via": "daily",
