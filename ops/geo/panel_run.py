@@ -666,6 +666,7 @@ def lineage(sets: list[str], plan: dict[str, int], engines_spec: dict, max_usd: 
         "max_usd": max_usd,
         "limit": limit,
         "stale_facts": file_hash(STALE),        # 2026-11-26 起：说错清单（stale-facts.json）
+        "delivery": delivery(),                 # 2026-12-10 起：standard_queue（排队）或 live（实时）
     }
 
 
@@ -692,7 +693,14 @@ def lineage_diff(now: dict | None, prev: dict | None) -> list[str]:
             out.append(f"{LABEL.get(e, e)} 每题问的次数变了（{old.get('samples')} → {cfg.get('samples')}），看命中率，别看命中题数。")
     if prev.get("backlink_guard") and prev.get("backlink_guard") != now.get("backlink_guard"):
         out.append(f"backlink-guard 版本变了（{prev['backlink_guard']} → {now.get('backlink_guard')}），解析方式可能不同。")
+    was, got = prev.get("delivery", "live"), now.get("delivery", "live")   # 12-10 以前没记，都是实时
+    if was != got:
+        out.append(f"DataForSEO 取数方式变了（{DELIVERY_ZH.get(was, was)} → {DELIVERY_ZH.get(got, got)}）：同一个接口、"
+                   "同一套参数，只是先交任务、过几分钟再取，回答应当可比；换的这一期读数时留意。")
     return out
+
+
+DELIVERY_ZH = {"live": "实时接口", "standard_queue": "排队接口"}
 
 
 # ───────────── 摘要 ─────────────
@@ -1269,16 +1277,18 @@ def cmd_disambig(a) -> int:
             if not engines or cap <= 0:
                 left_out += [f"{e}（预算用完）" for e in engines]
                 continue
-            res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap, fresh=True)
-            spent += res["cost"]
+            res, paid = queued(lambda: bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n,
+                                                max_usd=bg_cap(cap), fresh=True), cap)
+            spent += res["cost"] if paid is None else paid
             answers += res["answers"]
             errors += res["errors"]
-            left_out += res["left_out"]
+            left_out += res["left_out"] + (QUEUE.left_out if QUEUE is not None else [])
     rows, said = disambig_rows(answers, qs)
     fails = failed_cells(errors, qs, list(plan))
     lines = disambig_section(rows, qs, fails, day, spent / 1e6, plan, len(left_out), Path(a.replay).name if a.replay else "")
     public = {"date": day, "site": OWN, "questions": [q["id"] for q in qs], "engines": plan, "cost_usd": round(spent / 1e6, 4),
-              "lineage": {"questions": file_hash(DISAMBIG), "runner": file_hash(Path(__file__))},
+              "lineage": {"questions": file_hash(DISAMBIG), "runner": file_hash(Path(__file__)),
+                          "delivery": "replay" if a.replay else delivery()},
               "replay": bool(a.replay), "tiers": dict(Counter(r["tier"] for r in rows)),
               "failed": [{"engine": e, "question_id": q, "n": n} for (e, q), n in sorted(fails.items())],
               "left_out": len(left_out), "rows": rows}
@@ -1333,7 +1343,41 @@ def use_dataforseo_direct() -> bool:
 
     _dfs_rest._dfs_direct = True
     aisa.rest = _dfs_rest
+    if os.environ.get("DATAFORSEO_LIVE", "").strip() not in ("", "0"):
+        return True                     # 设了 DATAFORSEO_LIVE=1：照旧全走实时接口
+    global QUEUE
+    from backlink_guard import asked as bg
+    from backlink_guard.budget import OverBudget
+    import dfs_queue
+    estimates = {e["path"]: e["estimate"] for e in bg.ENGINES.values()} | {p: bg.RANK_ESTIMATE for p in bg.RANK_PATHS.values()}
+    QUEUE = dfs_queue.QueueRest(b64, _dfs_rest, aisa.AisaError, OverBudget, estimates=estimates)
+    QUEUE._dfs_direct = True
+    aisa.rest = QUEUE
     return True
+
+
+QUEUE = None        # dfs_queue.QueueRest：配了 DATAFORSEO_B64、没设 DATAFORSEO_LIVE=1 时由 use_dataforseo_direct() 装上
+UNCAPPED = 1_000.0  # 走排队时给 backlink-guard 的 max_usd：预算由排队那层按实际价格管（见 dfs_queue.py 开头）
+
+
+def queued(fn, cap_usd: float | None):
+    """fn() 里的 DataForSEO 调用走排队接口（2026-12-10 起，见 dfs_queue.py）。返回 (fn 的返回值, 这次实际花的微美元)；
+    没开排队时照旧直接调 fn()，花费返回 None，用 backlink-guard 自己记的。"""
+    if QUEUE is None:
+        return fn(), None
+    out = QUEUE.run(fn, cap_usd)
+    print(QUEUE.report(), file=sys.stderr)
+    return out, QUEUE.spent
+
+
+def bg_cap(cap: float) -> float:
+    """给 backlink-guard 的 max_usd：走排队时放宽（排队那层按实际价格管预算，不然它最后一轮会按估价拒掉已经付过钱的结果）。"""
+    return cap if QUEUE is None else UNCAPPED
+
+
+def delivery() -> str:
+    """DataForSEO 怎么取的数：standard_queue（先交任务再取，2026-12-10 起）或 live（实时）。记进 lineage。"""
+    return "standard_queue" if QUEUE is not None else "live"
 
 
 def cmd_run(a) -> int:
@@ -1358,11 +1402,12 @@ def cmd_run(a) -> int:
         if cap <= 0:
             left_out += [f"{e}（预算用完，没问）" for e in engines]
             continue
-        res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap, fresh=True)
-        spent += res["cost"]
+        res, paid = queued(lambda: bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n,
+                                            max_usd=bg_cap(cap), fresh=True), cap)
+        spent += res["cost"] if paid is None else paid
         answers += res["answers"]
         errors += res["errors"]
-        left_out += res["left_out"]
+        left_out += res["left_out"] + (QUEUE.left_out if QUEUE is not None else [])
     answers = [x | {"question_id": by_text[x["question"]]["id"]} for x in answers if x["question"] in by_text]
     rows = [score_row(x, by_text[x["question"]]) for x in answers]
     result = {"date": day, "site": OWN, "sets": a.sets.split(","), "engines": plan, "questions": len(qs),
@@ -1778,6 +1823,13 @@ def selftest() -> int:
     assert "a.example" in disambig_appendix([{"engine": "perplexity", "sample": 0, "question": q1["question"], "text": mix1,
                                               "cited": [page("https://a.example/x")]}], said, dq)
     assert not {q["id"] for q in load_questions(list(SETS))} & {q["id"] for q in dq}      # 不在任何一套面板题里
+
+    import dfs_queue
+    dfs_queue.selftest()                                    # 排队接口那层，用假的 DataForSEO，不连网、不花钱
+    base = {"questions": {}, "engines": {}}
+    assert any("排队接口" in s for s in lineage_diff(base | {"delivery": "standard_queue"}, base))  # 旧结果没记 = 实时
+    assert not any("取数方式" in s for s in lineage_diff(base | {"delivery": "live"}, base))
+    assert bg_cap(3.0) == 3.0 and delivery() == "live" and queued(lambda: 7, 1.0) == (7, None)   # 没开排队时照旧
     print("自测通过")
     return 0
 

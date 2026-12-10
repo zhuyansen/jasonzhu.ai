@@ -99,16 +99,18 @@ def cmd_run(a) -> int:
     by_text = {q["question"]: q for q in qs}
     spent, answers, errors, left = 0, [], [], []
     for engine, n in PLAN:
-        res = bg.asked(pr.OWN, list(by_text), names=pr.NAMES, engines=[engine], samples=n,
-                       max_usd=max(a.max_usd - spent / 1e6, 0.0), fresh=True)
-        spent += res["cost"]
+        cap = max(a.max_usd - spent / 1e6, 0.0)
+        res, paid = pr.queued(lambda: bg.asked(pr.OWN, list(by_text), names=pr.NAMES, engines=[engine], samples=n,
+                                               max_usd=pr.bg_cap(cap), fresh=True), cap)
+        spent += res["cost"] if paid is None else paid
         answers += [x | {"question_id": by_text[x["question"]]["id"]} for x in res["answers"] if x["question"] in by_text]
         errors += res["errors"]
-        left += res["left_out"]
+        left += res["left_out"] + (pr.QUEUE.left_out if pr.QUEUE is not None else [])
     ok = [r for r in answers if not r.get("left_out") and not r.get("error")]
     st = {e: stats(ok, e) for e, _ in PLAN}
     day = a.date or datetime.now(pr.CST).strftime("%Y-%m-%d")
     counts = {"date": day, "cost_usd": round(spent / 1e6, 4), "left_out": len(left), "errors": len(errors),
+              "delivery": pr.delivery(),
               "by_engine": {e: {k: v for k, v in s.items() if k != "chinese_searches"} | {"chinese_searches": len(s["chinese_searches"])}
                             for e, s in st.items()}}
     if not a.dry:
