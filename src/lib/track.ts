@@ -16,7 +16,8 @@ export type TrackEvent = "newsletter_subscribe" | "club_apply_submit" | "checkou
   | "ai_readiness_scan" // AI 网站急诊室查完一个站，参数只有 domain（主机名，不带路径和其他输入）
   | "ai_readiness_unlock" // 急诊室留邮箱解锁完整报告（2026-12-05 起的邮箱门禁）。不带邮箱，只带 email_type（work / free）、domain_match、placement
   | "entity_email_unlock" // 实体检查器游客额度用完后留邮箱换 3 次（2026-12-05 起）。不带邮箱，只带 email_type、domain_match、source
-  | "wechat_copy" // 复制微信号
+  | "wechat_copy" // 复制微信号，参数 method（clipboard / execCommand）
+  | "wechat_copy_failed" // 浏览器不给复制（2026-12-10 起记）：弹窗里改成手动选中或扫码
   | "contact_click" // 联系页、服务页上点邮箱或 X 私信，参数 method
   // 提示词宇宙（不是转化，看点击用）：点星打开作品、点「全屏看」
   | "universe_star" | "universe_fullscreen"
@@ -102,6 +103,7 @@ const HIGH_INTENT_EVENTS = new Set<TrackEvent>([
   "ai_readiness_unlock",
   "entity_email_unlock",
   "wechat_copy",
+  "wechat_copy_failed",
   "contact_click",
 ]);
 
