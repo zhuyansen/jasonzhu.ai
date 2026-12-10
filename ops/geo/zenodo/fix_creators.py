@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make every Zenodo record name its author the same way: one creator, "Zhu, Jason", with the ORCID.
 
-Why (found 2026-11-22, see ops/geo/ENTITY-GRAPH-ITERATION-LOG.md):
+Why (found 2026-11-22):
   - 21292799 (AI Agent Skills Security Grades, 130K) listed the same person twice, "zhu, yansen" and
     "Jason Zhu". OpenAlex matched "zhu, yansen" to an unrelated Japanese author (A5009989201), so the
     dataset shows up there under someone else's name.
