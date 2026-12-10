@@ -86,6 +86,11 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
 - 视频和封面是 X 的外链。`video.twimg.com` 拒绝带外站 Referer 的请求；靠 `no-referrer` 绕过它违反 X 条款（不许绕过技术限制），2026-11-21 起不再站内播放：只显示封面（pbs.twimg.com 带本站 Referer 也能加载），点封面去 X 看原视频。**不要再把 `no-referrer` 加回来。**
 - 客户端组件只能引 `@/lib/opus-prompts-shared`；`@/lib/opus-prompts` 导入整份 JSON，引了会打进 JS 包。
 - 提示词一律原文照录，出处必须可追溯；人工把关记录在 `scripts/opus-prompts/data/curation.json`，下架也走这里。
+- **详情页收不收录只看一处**：`src/lib/prompt-indexing.ts` 读 `src/content/opus-prompts/noindex.json`，三个库的详情页、sitemap、IndexNow 都走它。名单由 `ops/analytics/prompt_noindex.py` 生成（在 `ops/analytics/` 下跑，加 `--write` 才写文件）。规则：作品收进库里满 28 天、检查窗口内中英两个网址的 Google 点击合计为 0，才 `noindex`；有点击的、面板题目的目标页、不满 28 天的都可收录。新收录的作品不在名单里，默认可收录。
+  - 点击只能用 Search Console「按页面」一个维度取。页面再叠加查询词、国家或设备，接口只返回非匿名查询那部分（约两成点击），拿它定名单会把点击最高的页当成零点击。脚本写文件前有自检，不要手改名单。
+  - 不要再用白名单决定收录。2026-12-04 改成过只留 20 个作品的白名单，其余详情页全是 `noindex`，点击最高的页也在里面，12-10 改回。
+  - 名单不会自己更新。过期只会多收录，不会少收录；每月手动跑一次。改完上线后抓几个高点击页，看线上的 `robots` 标记对不对。
+  - `src/app/[lang]/prompts/noindex.ts` 是旧入口，已经没人引用；它所在目录对应冻结页 `/en/prompts`，提交守卫不让动，2027-01-01 解冻后删。
 - X 数据（两个库共用 `scripts/opus-prompts/lib/x.mjs`）：2026-11-07 起 Jason 定的顺序是先 AIsa（`AISA_API_KEY`，tool router 的 `get_twitter_tweet_advanced_search`）、出错再直连 twitterapi.io（`TWITTERAPI_IO_KEY`）。AIsa 的 X 工具底层就是 twitterapi.io，返回格式和价格一样（每条 $0.00015），换通道不影响数据；两边各自一个钱包，一边余额用完另一边顶上。起因：11-06 twitterapi.io 余额用完，两个库停了一天。
 - 三条自动任务：每日收录新作品（`opus-prompts-daily.yml`，Opus / Sonnet / Haiku / Fable 5.5，一天跑一次（北京 9:17；每次 push 都是一次 Vercel 部署、约 1.4 GB 按月计存储费，别再加档）、每次最多 80 个，延迟 24 小时，Jev 审核、拿不准的交 Opus 终审拍板，终审不可用才进滚动 PR `opus-prompts/pending`）、每周数据核验、GitHub 合集每日同步。细节在 `scripts/opus-prompts/README.md`。
 - **第二个库：ChatGPT Images 2.6 合集（2026-11-05 起，`app/[lang]/prompts/chatgpt-images-2-6`）**：OpenAI 11-04 发布的图像模型，收 X 上浏览 ≥5000、作者说用 Images 2.6 做的图片 / GIF / 视频。管线在 `scripts/image-prompts/`（流程同 Claude 库，共用 `opus-prompts/lib`，共用模块只加了可选参数，不传就是原行为），每天在同一个工作流里接着 Claude 库跑、一起提交一次（失败不挡 Claude 库）。源 `src/content/image-prompts/chatgpt-images-2-6.json` → `generate-image-prompts.mjs`（已接入 prebuild）。没有提示词的作品不建详情页，卡片直链原帖，别加回 noindex 详情页（robots.txt 会再涨）。分类之后有一步看图（第一张图 + 帖子文字交给能看图的 GPT）：重写标题、核对视觉分类，也是唯一看像素的安全检查；看图写的标题终审不能改。`/prompts` 是两个库的总览页（以前直接跳 Claude 库），导航「提示词」指向它。GitHub 合集 `zhuyansen/awesome-chatgpt-images-2.6`。细节见 `scripts/image-prompts/README.md`。
