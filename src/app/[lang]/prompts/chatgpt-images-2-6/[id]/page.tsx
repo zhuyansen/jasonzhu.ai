@@ -12,7 +12,7 @@ import { heardFromProps } from "@/lib/frozen-pages";
 import { libraryByline } from "@/lib/bio";
 import { PERSON_ID } from "@/lib/profiles";
 import CaseMedia from "../CaseMedia";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/prompt-indexing";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 const SITE_URL = "https://jasonzhu.ai";
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return withSocialCards({
     title,
     description,
-    // 短提示词、3 个月零点击的页面不收录（名单和规则见 src/content/opus-prompts/noindex.json）
+    // 收进库里满 28 天、零点击的详情页不收录；其余（包括新收录的）可收录。名单见 src/content/opus-prompts/noindex.json
     ...(isPromptNoindexed("chatgpt-images-2-6", id) ? { robots: NOINDEX_ROBOTS } : {}),
     alternates: {
       canonical: `${SITE_URL}/${lang}/${PATH}/${id}`,

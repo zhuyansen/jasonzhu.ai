@@ -12,7 +12,7 @@ import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
 import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/prompt-indexing";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 const SITE_URL = "https://jasonzhu.ai";
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return withSocialCards({
     title,
     description,
-    // 短提示词、3 个月零点击的页面不收录（名单和规则见 src/content/opus-prompts/noindex.json）
+    // 收进库里满 28 天、零点击的详情页不收录；其余（包括新收录的）可收录。名单见 src/content/opus-prompts/noindex.json
     ...(isPromptNoindexed("gemini-4", id) ? { robots: NOINDEX_ROBOTS } : {}),
     alternates: {
       canonical: `${SITE_URL}/${lang}/${PATH}/${id}`,
