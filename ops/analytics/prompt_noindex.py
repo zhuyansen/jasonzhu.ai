@@ -183,7 +183,8 @@ def main():
     for library in LIBRARIES:
         total, blocked, pending = len(works[library]), set(lists[library]["noindex"]), len(lists[library]["recheck"])
         print(f"{library}: 带提示词的作品 {total}，可收录 {total - len(blocked)}（其中不满 {MIN_AGE_DAYS} 天待复查 {pending}），noindex {len(blocked)}")
-        top = sorted(((n, work_id) for (lib, work_id), n in clicks.items() if lib == library), reverse=True)[:10]
+        # 点击最高的 10 个作品打出来给人看一眼：它们都应该是「可收录」（check_lists 已经保证，这里是第二双眼睛）
+        top = sorted(((n, work_id) for (lib, work_id), n in clicks.items() if lib == library and n > 0), reverse=True)[:10]
         for n, work_id in top:
             print(f"    {n:4d} 次点击  {work_id}  {'noindex ← 不应该出现' if work_id in blocked else '可收录'}")
     if not args.write:
