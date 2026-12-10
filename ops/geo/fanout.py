@@ -8,8 +8,13 @@
   A  Gemini（接口，开 Google 搜索）：每题问 1 次，它返回自己搜过的词。代表 Google 这一路
      （Gemini App 和 Google AI Mode 不给搜索词，只给引用）。
   B  面板这次的回答里 ChatGPT、Perplexity（每月加跑时还有 Claude）自带的搜索词，从 panel_run.py --full 的文件读。
-然后每条词查一次 Google 前 20 名，记下我们排第几。Bing 默认不查（加 --bing 才查）：AIsa 转的 Bing 结果对新品牌
-不可靠（2026-11-24 实测，几个新品牌词的第一页全是不相干的网站），也不支持 site: 搜索。
+然后每条词查一次 Google 前 20 名，记下我们排第几。
+
+Bing（加 --bing，2026-12-10 起每周查）：每条词再查一次 Bing 前 10 名，走 Glasser 调 AnyAPI 的 /bing.search（美国，
+GLASSER_API_KEY）。每条 $0.000935，没结果不收钱；12-08 那期 690 条约 $0.65。和 Google 排名同时跑，不加这一步的时长
+（12-10 本地实测：6 个并发约 11 分钟）。不用 backlink-guard 的 Bing（DataForSEO）：它和 SerpApi 读的是 bing.com 网页版，
+大多只按第一个词出结果（2026-12-09 拿当期 20 条真实子查询比过：DataForSEO 前 3 名对题 0/17，AnyAPI 20/20），也不支持
+site:。AnyAPI 支持 site:，所以 Bing 也先查自检词，第一条不是本站，这期 Bing 记「测不出来」，不出 0。
 
 Google 结果怎么认网站：2026-11 起 AIsa 给的 Google 结果网址全是读不出的 google.com/goto 跳转，backlink-guard 0.12.1
 认不出是哪个网站，每条搜索都会算成「我们没排上」（11-23 那次「336 条全是 0」就是这么来的，作废）。这里改从 breadcrumb
@@ -18,12 +23,13 @@ Google 结果怎么认网站：2026-11 起 AIsa 给的 Google 结果网址全是
 查不到就不查排名，报告写「测不出来」，不出 0。不用品牌词当自检：「jasonzhu ai」的结果每查一次都不一样
 （2026-11-24 一小时内从第 1 掉到前 10 以外），它测的是排名，不是工具坏没坏。
 
-「缺口」：一条词在 Google 前 20 没有 jasonzhu.ai（开了 --bing 时 Bing 前 20 也没有）。两家以上 AI 都搜过的缺口优先补：
+「缺口」：一条词在 Google 前 20 没有 jasonzhu.ai（开了 --bing 时 Bing 前 10 也没有）。两家以上 AI 都搜过的缺口优先补：
 那是多家共用的入口，排上去一次，几家都能看到。缺口只算不带品牌名的题：品牌题 AI 搜的多是 site:jasonzhu.ai 这类词，
 本站本来就该在，算进去会把「排上了」拉高（2026-11-24 起）。品牌题在邮件里单列一行。
 
 按题算的召回（2026-11-26 起）：上面「缺口」按搜索词汇总，搜得多的题占大头。另按题算：每道不带品牌名、查到排名的题，
-召回 = 我们进 Google 前 20 的词 ÷ 查到排名的词，每题同权取平均；覆盖 = 至少一条进前 20 的题占比。都按题有放回地重抽
+召回 = 我们进 Google 前 20 的词 ÷ 查到排名的词，每题同权取平均；覆盖 = 至少一条进前 20 的题占比（开了 --bing 也只算
+Google，和以前的期能比；「排上了」「缺口」才算两家）。都按题有放回地重抽
 （panel_run 的 BOOT、SEED）给 95% 区间。再拿同一次面板里 ChatGPT 引用本站的比例，比「有覆盖」和「没覆盖」两组题，
 在题目层面打乱分组 PERM 次算 p 值：p < 0.05 才说「卡在搜索这一步」和引用有关。查的是 Google，ChatGPT 实际用的检索
 后端不是 Google，所以这只是相关。
@@ -37,7 +43,7 @@ Google 结果怎么认网站：2026-11 起 AIsa 给的 Google 结果网址全是
 品牌词：另把几个品牌词（BRAND_TERMS）各查 3 次 Google，只记本站名次。这是实体图谱自己的效果指标：
 2026-11-24 抽样，直接搜「jasonzhu.ai」5 次都不在前 20，「jasonzhu ai」8 次里只有 2 次第 1。
 
-提问和查排名都走 backlink-guard（AIsa 接口，和面板同一批），这里只做合并、按题归类和出报告。
+提问和查 Google 排名走 backlink-guard（和面板同一批），Bing 排名走 Glasser（见上），这里只做合并、按题归类和出报告。
 
 公开仓库只提交计数（panel/fanout-<日期>.json：每题 AI 搜了几条、我们排上几条、缺口几条），不提交搜索词原文、
 别的网站的网址：它们来自付费接口，和面板一样只进邮件和加密存档。
@@ -45,7 +51,7 @@ Google 结果怎么认网站：2026-11 起 AIsa 给的 Google 结果网址全是
 用法：
   python3 ops/geo/fanout.py --selftest
   python3 ops/geo/fanout.py run --full panel-full.json --sets frozen,real --max-usd 6 --date 2026-11-23 \\
-      --public ops/geo/panel/fanout-2026-11-23.json --appendix fanout-appendix.md --archive fanout-full.json
+      --public ops/geo/panel/fanout-2026-11-23.json --appendix fanout-appendix.md --archive fanout-full.json --bing
   python3 ops/geo/fanout.py run --sets real --limit 2 --max-usd 0.5 --dry      # 试跑：只问前 2 题，什么都不写
 """
 from __future__ import annotations
@@ -58,8 +64,16 @@ import os
 import math
 import random
 import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -70,8 +84,16 @@ TOP = 20                # 查排名看前 20（backlink-guard 的 RANK_DEPTH）
 FIRST = 10
 SOURCES = ("chatgpt", "perplexity", "claude", "gemini")      # 会给出搜索词的几家
 LABEL = pr.LABEL
-CANARY = "site:" + pr.OWN  # 自检词：第一条必是本站。查不到，说明认网站这一步坏了或本站掉出索引（只查 Google，Bing 不支持 site:）
+CANARY = "site:" + pr.OWN  # 自检词：第一条必是本站。查不到，说明认网站这一步坏了或本站掉出索引（Google、Bing 各查一次）
 CANARY_USD = 0.02
+GLASSER_RUNS = "https://api.glasser.ai/v1/runs"
+BING_TOP = 10           # AnyAPI 的 /bing.search 一次最多给 10 条
+BING_USD = 1.5          # Bing 另算的封顶：平时 690 条左右约 $0.65，每月第一个周一加上 Gemini 的词多一些
+BING_PRICE = Decimal("0.000935")    # 2026-12-09 的报价：每条先按它占预算，结账按 Glasser 返回的 charge_usd
+BING_WORKERS = 6        # 2026-12-10 本地实测：6 个并发，每条中位 5.5 秒，690 条约 11 分钟，没碰到限流
+BING_MINUTES = 40       # 和 Google 排名同时跑；到点还没查的词记「没做到」，不拖住后面的步骤
+BING_JQ = "{found, items: [(.data.items // [])[] | {p: .position, u: .url}]}"
+BING_NS = uuid.UUID("2f0a5d0e-5b8c-4f43-8f3c-6c1d1e7a9b52")      # 同一天同一条词的 Idempotency-Key 固定：重跑不重复收钱
 BRAND_TERMS = ("jasonzhu.ai", "jasonzhu ai", "jason zhu gosail", "gosail club")   # 改了词前后就不能比，要改就加新词
 BRAND_SAMPLES = 3       # 同一个词每次查结果都可能不同，查 3 次看几次进前 3
 
@@ -129,6 +151,168 @@ def canary(bg, Budget) -> dict:
     ok = p["you"] == 1
     why = "" if ok else ("第一页一个网站都认不出" if not p["first_page"] else "第一页没有本站")
     return {"ok": ok, "position": p["you"], "why": why, "cost": budget.spent}
+
+
+# ───────────── Bing：Glasser 调 AnyAPI（2026-12-10 起） ─────────────
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ConnectionRefusedError("Glasser 跳到别处：不跟，密钥只发给 api.glasser.ai")
+
+
+_GLASSER = urllib.request.build_opener(_NoRedirect())
+
+
+def glasser_http(body: dict | None, idem: str = "", url: str = GLASSER_RUNS) -> tuple[int, dict, dict]:
+    """一次请求：(HTTP 状态码, 返回的 JSON, 响应头)；网络出错记 0。报错里不带请求，请求头里有密钥。"""
+    headers = {"Authorization": "Bearer " + os.environ.get("GLASSER_API_KEY", "").strip(),
+               "Accept": "application/json", "User-Agent": "jasonzhu.ai-geo-panel"}
+    data = None
+    if body is not None:
+        headers |= {"Content-Type": "application/json", "Idempotency-Key": idem}
+        data = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, headers=headers, method="GET" if body is None else "POST")
+    try:
+        with _GLASSER.open(req, timeout=90) as res:
+            got = json.load(res)
+            return res.status, got if isinstance(got, dict) else {}, {}
+    except urllib.error.HTTPError as exc:
+        try:
+            got = json.loads(exc.read().decode("utf-8", "replace"))
+        except (ValueError, OSError):
+            got = {}
+        return exc.code, got if isinstance(got, dict) else {}, dict(exc.headers or {})
+    except (OSError, ValueError) as exc:
+        return 0, {"error": {"code": type(exc).__name__}}, {}
+
+
+def _retry_after(run: dict, headers: dict) -> float:
+    """限流时等几秒：Glasser 给的 retry_after_ms，或 Retry-After 头；都没有等 2 秒，最多 60 秒。"""
+    err = run.get("error") if isinstance(run.get("error"), dict) else {}
+    details = err.get("details") if isinstance(err.get("details"), dict) else {}
+    for ms in (err.get("retry_after_ms"), details.get("retry_after_ms")):
+        try:
+            if ms is not None:
+                return min(60.0, float(ms) / 1000)
+        except (TypeError, ValueError):
+            pass
+    try:
+        return min(60.0, float(headers.get("Retry-After") or headers.get("retry-after") or 2))
+    except ValueError:
+        return 2.0
+
+
+def _usd(run: dict) -> Decimal:
+    try:
+        return Decimal(str(run.get("charge_usd") or "0"))
+    except InvalidOperation:
+        return Decimal(0)
+
+
+def bing_search(query: str, day: str, call=glasser_http) -> dict:
+    """一条词在 Bing 的前 10（美国）：{"items": [{"p", "u"}], "usd": 实收, "source": AnyAPI 背后哪个来源}，
+    或 {"error", "usd"}。同一天同一条词的 Idempotency-Key 一样，这一步重跑不会收两次钱。限流（429）按 Glasser 给的时间等，
+    同一个 key 再试一次；余额不足（402）带 stop，后面的词都不查了。"""
+    idem = str(uuid.uuid5(BING_NS, f"{day}|{norm(query)}"))
+    body = {"provider": "anyapi", "endpoint": "/bing.search", "endpoint_version": 1,
+            "input": {"query": query, "country": "US", "limit": BING_TOP, "jq": BING_JQ}}
+    code, run, headers = call(body, idem)
+    if code == 429:
+        time.sleep(_retry_after(run, headers))
+        code, run, headers = call(body, idem)
+    if code == 402:
+        return {"error": "Glasser 余额不足", "usd": Decimal(0), "stop": True}
+    if not 200 <= code < 300:
+        err = run.get("error")
+        why = (err.get("code") or err.get("message")) if isinstance(err, dict) else err
+        return {"error": f"HTTP {code}" + (f"（{str(why)[:60]}）" if why else ""), "usd": Decimal(0)}
+    for _ in range(45):             # 一般当场就有结果；还在排队的按 id 再取，不重新建
+        if run.get("status") not in ("QUEUED", "RUNNING"):
+            break
+        time.sleep(2)
+        code, polled, _ = call(None, "", f"{GLASSER_RUNS}/{urllib.parse.quote(str(run.get('id') or ''), safe='')}")
+        if 200 <= code < 300:
+            run = polled
+    usd = _usd(run)
+    if run.get("status") != "COMPLETED":
+        return {"error": f"Run {run.get('status')}", "usd": usd}
+    status = (run.get("provider_response") or {}).get("http_status")
+    if not isinstance(status, int) or not 200 <= status < 300:
+        return {"error": f"Bing 来源回 HTTP {status}", "usd": usd}
+    out = run.get("output") if isinstance(run.get("output"), dict) else {}
+    got = out.get("output")
+    if not isinstance(got, dict) or not isinstance(got.get("items") or [], list):
+        return {"error": "结果读不出", "usd": usd}
+    return {"items": got.get("items") or [], "usd": usd, "source": str((out.get("source") or {}).get("name") or "")}
+
+
+def _clean(url: str) -> str:
+    """Bing 的结果网址有时带它自己的 msockid 参数，去掉，同一页才对得上。"""
+    parts = urllib.parse.urlsplit(url)
+    kept = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True) if k.lower() != "msockid"]
+    return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(kept)))
+
+
+def bing_placed(items: list[dict], own: str, registrable) -> dict:
+    """和 backlink-guard 的 placed() 同样的格式（you、your_page、first_page、first_page_urls），两家能一起算。"""
+    rows = []
+    for n, item in enumerate(items, 1):
+        url = _clean(str(item.get("u") or ""))
+        if not url.startswith(("http://", "https://")):
+            continue
+        try:
+            position = int(item.get("p") or n)
+        except (TypeError, ValueError):
+            position = n
+        rows.append({"url": url, "site": registrable(url), "position": position})
+    mine = next((r for r in rows if r["site"] == own), None)
+    return {"you": mine["position"] if mine else None, "your_page": mine["url"] if mine else "",
+            "first_page": list(dict.fromkeys(r["site"] for r in rows if r["position"] <= BING_TOP)),
+            "first_page_urls": list(dict.fromkeys(r["url"] for r in rows if r["position"] <= BING_TOP))}
+
+
+def bing_canary(day: str, own: str, registrable, call=glasser_http) -> dict:
+    """Bing 也先查 site:本站（AnyAPI 支持 site:）。第一条不是本站，这期 Bing 记「测不出来」，不查。"""
+    if call is glasser_http and not os.environ.get("GLASSER_API_KEY", "").strip():
+        return {"ok": False, "position": None, "why": "没配 GLASSER_API_KEY", "usd": Decimal(0)}
+    got = bing_search(CANARY, day, call)
+    if "error" in got:
+        return {"ok": False, "position": None, "why": f"接口报错（{got['error']}）", "usd": got["usd"]}
+    p = bing_placed(got["items"], own, registrable)
+    ok = p["you"] == 1
+    return {"ok": ok, "position": p["you"], "results": len(p["first_page_urls"]), "usd": got["usd"],
+            "why": "" if ok else ("一条结果都没有" if not p["first_page_urls"] else "第一条不是本站")}
+
+
+def bing_ranks(queries: list[str], day: str, own: str, registrable, usd: float = BING_USD, call=glasser_http,
+               workers: int = BING_WORKERS, minutes: float = BING_MINUTES) -> tuple[dict, dict]:
+    """每条词查一次 Bing：({词: placed() 的格式，或 {"error"}、{"left_out": True}}, {"usd", "sources", "failed", "left_out"})。
+    每条先按报价占预算，查完按实收结账；超了预算、过了时间、余额不足之后的词记 left_out。"""
+    lock = threading.Lock()
+    state = {"usd": Decimal(0), "stop": False}
+    sources: dict[str, int] = defaultdict(int)
+    cap, deadline = Decimal(str(usd)), time.monotonic() + minutes * 60
+    out: dict[str, dict] = {}
+
+    def one(q: str) -> None:
+        with lock:
+            if state["stop"] or time.monotonic() > deadline or state["usd"] + BING_PRICE > cap:
+                out[q] = {"left_out": True}
+                return
+            state["usd"] += BING_PRICE
+        got = bing_search(q, day, call)
+        with lock:
+            state["usd"] += got["usd"] - BING_PRICE
+            state["stop"] = state["stop"] or bool(got.get("stop"))
+            if "error" in got:
+                out[q] = {"error": got["error"]}
+            else:
+                out[q] = bing_placed(got["items"], own, registrable) | {"source": got.get("source", "")}
+                sources[got.get("source") or "?"] += 1
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(one, queries))
+    return out, {"usd": state["usd"], "sources": dict(sources), "failed": sum("error" in v for v in out.values()),
+                 "left_out": sum("left_out" in v for v in out.values())}
 
 
 # ───────────── 合并、归类 ─────────────
@@ -190,9 +374,13 @@ def question_rows(qs: list[dict], fan: dict, placed: dict) -> list[dict]:
         top10 = [t for t in read if any(p is not None and p <= FIRST for p in (placed[t]["google"], placed[t]["bing"]))]
         gaps = [t for t in read if t not in ranked]
         shared_gaps = [t for t in gaps if len(terms[t]) >= 2]
+        bing_read = [t for t in terms if placed.get(t, {}).get("bing_read")]
         rows.append({"question_id": q["id"], "set": q["set"], "brand": q.get("kind") == "brand", "target_url": q.get("target_url", ""),
                      "searches": len(terms), "read": len(read), "ranked": len(ranked), "top10": len(top10),
                      "gaps": len(gaps), "shared_gaps": len(shared_gaps),
+                     # 只算 Google 的「排上了」：按题算的召回用它，开不开 Bing 都能和以前的期比
+                     "google_ranked": sum(placed[t]["google"] is not None for t in read),
+                     "bing_read": len(bing_read), "bing_ranked": sum(placed[t]["bing"] is not None for t in bing_read),
                      "by_engine": {e: sum(e in s for s in terms.values()) for e in SOURCES if any(e in s for s in terms.values())}})
     return rows
 
@@ -209,6 +397,9 @@ def totals(fan: dict, placed: dict) -> dict:
             "google_top10": sum(you(t, "google") and placed[t]["google"] <= FIRST for t in read),
             "bing_top10": sum(you(t, "bing") and placed[t]["bing"] <= FIRST for t in read),
             "either": sum(you(t, "google") or you(t, "bing") for t in read),
+            # Bing 自己的口径：Bing 查到的词（不管 Google 查没查到）里，本站进前 10 的几条
+            "bing_read": sum(bool(placed.get(t, {}).get("bing_read")) for t in terms),
+            "bing_all": sum(bool(placed.get(t, {}).get("bing_read")) and placed[t]["bing"] is not None for t in terms),
             "shared": sum(len(terms[t]) >= 2 for t in terms),
             "by_engine": {e: sum(e in s for s in terms.values()) for e in SOURCES if any(e in s for s in terms.values())}}
 
@@ -303,7 +494,7 @@ def recall_summary(rows: list[dict], scored: list[dict] | None = None, engine: s
     qs = sorted((r for r in rows if not r["brand"] and r["read"]), key=lambda r: r["question_id"])
     if not qs:
         return {"questions": 0}
-    rec = {r["question_id"]: r["ranked"] / r["read"] for r in qs}
+    rec = {r["question_id"]: r.get("google_ranked", r["ranked"]) / r["read"] for r in qs}     # 只算 Google
     cov = {q: rec[q] > 0 for q in rec}
     lo_hi = lambda ci: [round(ci[0], 4), round(ci[1], 4)] if ci else None
     out = {"questions": len(qs), "mean_recall": round(sum(rec.values()) / len(rec), 4),
@@ -351,9 +542,27 @@ def recall_lines(rec: dict | None) -> list[str]:
     return out
 
 
+def bing_lines(check: dict | None, meta: dict | None, tot: dict) -> list[str]:
+    """邮件里 Bing 那一段：测没测成、查了几条、本站进前 10 几条，口径怎么算。"""
+    if not check:
+        return []
+    if not check.get("ok"):
+        return [f"**Bing 排名这次测不出来**：自检词「{CANARY}」{check.get('why') or '原因不明'}，没查 Bing，"
+                "下面的「排上了」「缺口」只按 Google 算。", ""]
+    meta = meta or {}
+    src = "、".join(f"{k} {v}" for k, v in sorted((meta.get("sources") or {}).items()))
+    miss = [f"{meta['failed']} 条没查成" if meta.get("failed") else "", f"{meta['left_out']} 条预算或时间没做到" if meta.get("left_out") else ""]
+    miss = "、".join(x for x in miss if x)
+    return [f"Bing（Glasser 调 AnyAPI，美国，前 {BING_TOP}）：{tot.get('bing_read', 0)} 条查到结果（含 Google 没查到排名的词）"
+            + (f"（{miss}）" if miss else "") + f"，本站进前 {BING_TOP} 的 {tot.get('bing_all', 0)} 条；"
+            f"自检词「{CANARY}」本站排第 {check.get('position')}" + (f"；结果来源 {src}" if src else "") + "。"
+            f"「排上了」「缺口」算 Google 前 {TOP} 或 Bing 前 {BING_TOP}；按题算的召回、配对口径只算 Google，能和以前的期比。", ""]
+
+
 def appendix(day: str, qs: list[dict], fan: dict, placed: dict, ranks: dict, tot: dict, gemini_model: str,
              cost: float, left_out: int, check: dict, bing: bool = False, unreadable: int = 0,
-             brand: dict | None = None, serp: dict | None = None, recall: dict | None = None, pair: dict | None = None) -> str:
+             brand: dict | None = None, serp: dict | None = None, recall: dict | None = None, pair: dict | None = None,
+             bing_check: dict | None = None, bing_meta: dict | None = None) -> str:
     """只进邮件和加密存档：搜索词原文、我们的名次、缺口、AI 搜这些词时常见的页面。
     fan 只放不带品牌名的题；brand = {"questions": 品牌题数, "tot": 品牌题的 totals}，只出一行。"""
     q_of = {q["id"]: q for q in qs}
@@ -367,15 +576,17 @@ def appendix(day: str, qs: list[dict], fan: dict, placed: dict, ranks: dict, tot
                 "所以没查排名，也没有缺口表。下面只列每道题 AI 搜了几条。", "", "| 题 | AI 搜了几条 |", "|---|---|"]
         out += [f"| {qid} | {len(terms)} |" for qid, terms in fan.items()]
         return "\n".join(out) + "\n"
-    where = f"Google 前 {TOP}" + (f"、Bing 前 {TOP}" if bing else "")
+    bing = bing and (bing_check is None or bool(bing_check.get("ok")))       # Bing 自检没过：这期只按 Google 算
+    where = f"Google 前 {TOP}" + (f"、Bing 前 {BING_TOP}" if bing else "")
     line = (f"查到排名的 {tot['read']} 条里（这期 AI 搜到哪些词就查哪些，是这一期的抽样范围），"
             f"我们在 Google 前 {TOP} 的有 {tot['google']} 条（前 {FIRST}：{tot['google_top10']}）")
     if bing:
-        line += f"，Bing 前 {TOP} 的有 {tot['bing']} 条（前 {FIRST}：{tot['bing_top10']}；Bing 结果对新品牌不可靠，只作参考）"
+        line += f"，Bing 前 {BING_TOP} 的有 {tot['bing']} 条"
     line += (f"，{'都' if bing else ''}没有的 {tot['read'] - tot['either']} 条。自检词「{CANARY}」本站在 Google 排第 {check.get('position')}。"
              + (f"另有 {unreadable} 条 Google 结果认不出是哪些网站，没算进去。" if unreadable else "")
              + f"这部分花费 ${cost:.2f}" + (f"，预算没查到 {left_out} 次" if left_out else "") + "。")
     out += [line, ""]
+    out += bing_lines(bing_check, bing_meta, tot)
     out += paired_lines(pair)
     if recall is not None:
         out += recall_lines(recall)
@@ -461,18 +672,35 @@ def cmd_run(a) -> int:
 
     searches = bg.search_tally(answers)
     patch_google(bg)
-    if not a.bing:
-        bg.RANK_PATHS = {"google": bg.RANK_PATHS["google"]}     # backlink-guard 每次都现读这个表
+    # backlink-guard 每次都现读这个表：只让它查 Google。Bing 走 Glasser（它的 Bing 是 DataForSEO，不能用，见开头）
+    bg.RANK_PATHS = {"google": bg.RANK_PATHS["google"]}
     ranks = {"searches": [], "pages": [], "by_engine": [], "left_out": []}
     check = {"ok": False, "position": None, "why": "没有搜索词或没有预算"}
+    bing_check, bing_meta = None, {}
     if searches and a.max_usd - spent / 1e6 > 0:
         check = canary(bg, Budget)
         spent += check.pop("cost", 0)
         room = a.max_usd - spent / 1e6
         if check["ok"] and room > 0:
             budget = Budget(room)
-            ranks = bg.ranks(searches, pr.OWN, bg.site_tally(answers, pr.OWN), budget, True, bg.page_tally(answers))
-            spent += budget.spent
+            bing_job = pool = None
+            if a.bing:
+                bing_check = bing_canary(day, pr.OWN, bg.page.registrable)
+                spent += int(bing_check.pop("usd") * 1_000_000)
+                if bing_check["ok"]:        # Bing 和 Google 排名同时查，这一步不变长
+                    pool = ThreadPoolExecutor(1)
+                    bing_job = pool.submit(bing_ranks, [s["query"] for s in searches], day, pr.OWN, bg.page.registrable,
+                                           a.bing_usd)
+            try:
+                ranks = bg.ranks(searches, pr.OWN, bg.site_tally(answers, pr.OWN), budget, True, bg.page_tally(answers))
+            finally:
+                spent += budget.spent
+                if bing_job is not None:
+                    got, bing_meta = bing_job.result()
+                    pool.shutdown()
+                    spent += int(bing_meta.pop("usd") * 1_000_000)
+                    for r in ranks.get("searches") or []:
+                        r["bing"] = got.get(r["query"], {"left_out": True})
     unreadable = sum(1 for r in ranks.get("searches") or []
                      if "first_page" in (r.get("google") or {}) and not readable(r["google"]))
     serp = {"terms": [], "cost": 0}
@@ -494,11 +722,14 @@ def cmd_run(a) -> int:
     else:
         prev_day, prev_keys = previous_keys(day)
         pair = (paired(keys, prev_keys) | {"prev_date": prev_day}) if prev_day else {"why": "还没有上一期存了哈希的结果（第一次记）"}
+    bing_ran = bool(bing_check and bing_check.get("ok"))
     public = {"date": day, "site": pr.OWN, "sets": a.sets.split(","), "questions": len(qs), "cost_usd": round(spent / 1e6, 4),
               "lineage": {"backlink_guard": bg_version, "gemini_model": model, "gemini_samples": a.gemini, "depth": TOP,
-                          "engines": list(bg.RANK_PATHS), "google_sites_from": "breadcrumb",
+                          "engines": list(bg.RANK_PATHS) + (["bing"] if bing_ran else []), "google_sites_from": "breadcrumb",
+                          **({"bing_via": f"glasser anyapi /bing.search v1, US, top {BING_TOP}"} if bing_check else {}),
                           "panel_answers": len(panel), "fanout_script": pr.file_hash(Path(__file__))},
               "google_check": check, "unreadable_google": unreadable,
+              **({"bing_check": bing_check, "bing": bing_meta} if bing_check else {}),
               "brand_serp": serp["terms"],
               "totals": totals(fan_all, placed), "totals_unbranded": tot, "totals_brand": tot_brand,
               "paired_unbranded": pair, "query_keys": keys,
@@ -506,7 +737,7 @@ def cmd_run(a) -> int:
               "recall": recall_summary(question_rows(qs, fan_all, placed), scored) if check["ok"] else {"questions": 0},
               "errors": len(errors), "left_out": len(left) + len(ranks.get("left_out") or [])}
     text = appendix(day, qs, fan, placed, ranks, tot, model, spent / 1e6, public["left_out"], check, a.bing, unreadable,
-                    {"questions": len(brand_ids), "tot": tot_brand}, serp, public["recall"], pair)
+                    {"questions": len(brand_ids), "tot": tot_brand}, serp, public["recall"], pair, bing_check, bing_meta)
     if not a.dry:
         if a.public:
             Path(a.public).parent.mkdir(parents=True, exist_ok=True)
@@ -525,7 +756,10 @@ def cmd_run(a) -> int:
     b3 = sum(r["top3"] for r in serp["terms"]), sum(r["read"] for r in serp["terms"])
     print(f"子查询：不带品牌名的 {len(qs) - len(brand_ids)} 题，AI 搜了 {t['searches']} 条不同的词（{t['by_engine']}），查到排名 {t['read']} 条"
           f"（另有 {unreadable} 条认不出网站）；自检词本站排第 {check['position']}；品牌词进前 3：{b3[0]}/{b3[1]} 次；我们在 Google 前 {TOP} {t['google']} 条"
-          f"（前 {FIRST} {t['google_top10']} 条）" + (f"，Bing 前 {TOP} {t['bing']} 条" if a.bing else "")
+          f"（前 {FIRST} {t['google_top10']} 条）"
+          + ((f"；Bing 查到 {t['bing_read']} 条，前 {BING_TOP} {t['bing_all']} 条（自检第 {bing_check['position']}，"
+              f"没查成 {bing_meta.get('failed', 0)}、没做到 {bing_meta.get('left_out', 0)}）") if bing_ran else
+             (f"；Bing 测不出来（{bing_check.get('why')}）" if bing_check else ""))
           + f"；花费 ${spent / 1e6:.2f}；接口报错 {len(errors)}，预算没做到 {public['left_out']}"
           + (f"；按题算：平均召回 {round(public['recall']['mean_recall'] * 100)}%，覆盖 {public['recall']['covered']}/{public['recall']['questions']} 题"
              if public["recall"].get("questions") else ""))
@@ -643,6 +877,64 @@ def selftest() -> int:
         assert previous_keys("2026-12-21", Path(d)) == ("2026-12-07", k0) and previous_keys("2026-12-07", Path(d)) == ("", {})
     assert "共 1 条" in "".join(paired_lines(paired(k1, k0) | {"prev_date": "2026-12-07"}))
     assert "第一次" in "".join(paired_lines({"why": "还没有上一期存了哈希的结果（第一次记）"}))
+    # Bing（2026-12-10 起）：AnyAPI 的结果换成 placed() 的格式；自检、限流重试、排队、预算、余额不足
+    reg = lambda u: u.split("/")[2].removeprefix("www.")
+    bp = bing_placed([{"p": 1, "u": "https://a.com/x?msockid=abc"}, {"p": 2, "u": "https://www.jasonzhu.ai/en/b?msockid=1&q=2"},
+                      {"p": 3, "u": "not a url"}], "jasonzhu.ai", reg)
+    assert bp["you"] == 2 and bp["your_page"] == "https://www.jasonzhu.ai/en/b?q=2", bp
+    assert bp["first_page"] == ["a.com", "jasonzhu.ai"] and bp["first_page_urls"][0] == "https://a.com/x", bp
+    sent = []
+
+    def done(items, src="Caracal", usd="0.000935"):
+        return 200, {"id": "r1", "status": "COMPLETED", "charge_usd": usd, "provider_response": {"http_status": 200},
+                     "output": {"output": {"found": bool(items), "items": items}, "source": {"name": src}}}, {}
+
+    def fake_call(body, idem="", url=GLASSER_RUNS):
+        if body is None:                                    # 按 id 取排队中的 Run
+            assert url.endswith("/r9"), url
+            return done([{"p": 1, "u": "https://c.com/"}], "Badger")
+        q = body["input"]["query"]
+        assert body["input"]["country"] == "US" and body["provider"] == "anyapi" and idem
+        sent.append((q, idem))
+        if q == "slow" and len([x for x in sent if x[0] == "slow"]) == 1:
+            return 429, {"error": {"code": "rate_limited", "retry_after_ms": 1}}, {}
+        if q == "queued":
+            return 200, {"id": "r9", "status": "QUEUED"}, {}
+        if q == "broke":
+            return 402, {"error": {"code": "insufficient_balance"}}, {}
+        if q == "empty":
+            return done([], usd="0.00")
+        return done([{"p": 1, "u": "https://jasonzhu.ai/"}] if q in (CANARY, "mine") else [{"p": 1, "u": "https://b.com/"}])
+    bc = bing_canary("2026-12-14", "jasonzhu.ai", reg, fake_call)
+    assert bc["ok"] and bc["position"] == 1 and bc["usd"] == Decimal("0.000935"), bc
+    got, meta = bing_ranks(["mine", "other", "slow", "queued", "empty"], "2026-12-14", "jasonzhu.ai", reg, 1.0, fake_call, 2)
+    assert got["mine"]["you"] == 1 and got["other"]["you"] is None and got["slow"]["first_page"] == ["b.com"], got
+    assert got["queued"]["first_page"] == ["c.com"] and got["empty"]["first_page"] == [], got
+    assert meta == {"usd": Decimal("0.000935") * 4, "sources": {"Caracal": 4, "Badger": 1}, "failed": 0, "left_out": 0}, meta
+    slow = [i for q, i in sent if q == "slow"]
+    assert len(slow) == 2 and slow[0] == slow[1], slow          # 限流后用同一个 key 再试一次，不会收两次钱
+    assert dict(sent)["mine"] == str(uuid.uuid5(BING_NS, "2026-12-14|mine"))
+    got2, meta2 = bing_ranks(["a1", "a2", "a3"], "2026-12-14", "jasonzhu.ai", reg, 0.002, fake_call, 1)
+    assert [("left_out" in got2[q]) for q in ("a1", "a2", "a3")] == [False, False, True] and meta2["usd"] == Decimal("0.00187"), meta2
+    got3, meta3 = bing_ranks(["broke", "x1"], "2026-12-14", "jasonzhu.ai", reg, 1.0, fake_call, 1)
+    assert got3["broke"] == {"error": "Glasser 余额不足"} and got3["x1"] == {"left_out": True} and meta3["failed"] == 1, got3
+    other_first = lambda body, idem="", url="": done([{"p": 1, "u": "https://b.com/"}])
+    assert bing_canary("2026-12-14", "jasonzhu.ai", reg, other_first)["why"] == "第一条不是本站"
+    assert bing_canary("2026-12-14", "jasonzhu.ai", reg, lambda body, idem="", url="": done([]))["why"] == "一条结果都没有"
+    assert not bing_canary("2026-12-14", "jasonzhu.ai", reg, lambda body, idem="", url="": (0, {"error": {"code": "URLError"}}, {}))["ok"]
+    # 每题的 Bing 几列；按题算的召回只算 Google（Bing 才排上的不算进召回）
+    rb = {r["question_id"]: r for r in question_rows(qs, fan, placed)}
+    assert rb["q1"]["bing_read"] == 2 and rb["q1"]["bing_ranked"] == 0 and rb["q2"]["bing_ranked"] == 1, rb
+    assert rb["q1"]["google_ranked"] == 1 and rb["q2"]["google_ranked"] == 1, rb
+    only_bing = [{"question_id": "z", "brand": False, "read": 2, "ranked": 1, "google_ranked": 0}]
+    assert recall_summary(only_bing)["mean_recall"] == 0, recall_summary(only_bing)
+    assert tot["bing_read"] == 3 and tot["bing_all"] == 1, tot
+    tb = appendix("2026-12-14", qs, fan, placed, ranks, tot, "m", 0.1, 0, {"ok": True, "position": 1}, True,
+                  bing_check={"ok": True, "position": 1}, bing_meta={"sources": {"Caracal": 2}, "failed": 1, "left_out": 0})
+    assert "Bing 前 10 的有 1 条" in tb and "AnyAPI" in tb and "1 条没查成" in tb and "Google 前 20、Bing 前 10 都没有" in tb, tb
+    tb2 = appendix("2026-12-14", qs, fan, placed, ranks, tot, "m", 0.1, 0, {"ok": True, "position": 1}, True,
+                   bing_check={"ok": False, "why": "第一条不是本站"})
+    assert "Bing 排名这次测不出来" in tb2 and "Bing 前 10 的有" not in tb2 and "，Bing —" not in tb2, tb2
     print("fanout selftest ok")
     return 0
 
@@ -662,7 +954,8 @@ def main() -> int:
     r.add_argument("--public", help="只有计数的结果，提交到公开仓库")
     r.add_argument("--appendix", help="邮件里看的部分（含搜索词原文）")
     r.add_argument("--archive", help="完整结果，加密存档用")
-    r.add_argument("--bing", action="store_true", help="也查 Bing（AIsa 转的 Bing 结果对新品牌不可靠，默认不查）")
+    r.add_argument("--bing", action="store_true", help="也查 Bing 前 10（Glasser 调 AnyAPI，要 GLASSER_API_KEY；约 $0.000935 一条）")
+    r.add_argument("--bing-usd", type=float, default=BING_USD, help=f"Bing 另算的封顶，默认 {BING_USD}")
     r.add_argument("--no-brand", dest="brand", action="store_false", help="不查品牌词（默认查，约 $0.05）")
     r.add_argument("--dry", action="store_true", help="什么文件都不写")
     a = ap.parse_args()

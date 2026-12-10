@@ -10,7 +10,9 @@
 #         解密：gh release download geo-panel-state -p 'panel-<日期>.json.gz.enc' &&
 #               openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SELLER_STATE_KEY -in panel-<日期>.json.gz.enc | gunzip
 #   子查询 ops/geo/fanout.py：ChatGPT、Perplexity 回答里自带的搜索词（每周），加上每月第一个周一让 Gemini（接口）每题答 1 次拿的搜索词，
-#         每条查 Google 前 20，看我们排不排得上；先查 site:jasonzhu.ai 自检，第一条不是本站就写「测不出来」、不查排名
+#         每条查 Google 前 20，看我们排不排得上；先查 site:jasonzhu.ai 自检，第一条不是本站就写「测不出来」、不查排名。
+#         2026-12-10 起每条也查 Bing 前 10（--bing：Glasser 调 AnyAPI，GLASSER_API_KEY；和 Google 排名同时查，不加时长；
+#         约 $0.65 一周，另有 --bing-usd 封顶 1.5；Bing 也先查 site: 自检，没过这期 Bing 就写「测不出来」）。
 #         再把 4 个品牌词各查 3 次（实体图谱的效果指标）。平时约 $2.5，每月第一个周一会碰到 fanout_usd 封顶（默认 8，填 0 不跑）。计数提交到
 #         ops/geo/panel/fanout-<日期>.json，搜索词原文只进邮件和加密存档。这一步失败不挡面板本身。
 #   行动清单 ops/geo/fanout_actions.py：不另花钱，读面板和子查询的结果，出四张表进邮件：每道题的公共词（几次回答都用过的词）
@@ -144,6 +146,7 @@ jobs:
           IN_PUBLISH: ${{ inputs.publish }}
           IN_FANOUT_USD: ${{ inputs.fanout_usd }}
           SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}   # 配对口径：搜索词的带密钥哈希（2026-12-01 起）
+          GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}     # Bing 前 10：Glasser 调 AnyAPI（2026-12-10 起）
         run: |
           USD="${IN_FANOUT_USD:-8}"
           if [ "$USD" = "0" ]; then echo "fanout_usd=0，不跑"; exit 0; fi
@@ -152,7 +155,7 @@ jobs:
           GEMINI=0
           [ "$(TZ=Asia/Shanghai date +%-d)" -le 7 ] && GEMINI=1
           ARGS=(--sets "${IN_SETS:-$DEFAULT_SETS}" --full "$RUNNER_TEMP/panel-full.json" --max-usd "$USD" --date "$DAY" --gemini "$GEMINI"
-                --public "ops/geo/panel/fanout-$DAY.json" --appendix "$RUNNER_TEMP/fanout.md" --archive "$RUNNER_TEMP/fanout-full.json")
+                --public "ops/geo/panel/fanout-$DAY.json" --appendix "$RUNNER_TEMP/fanout.md" --archive "$RUNNER_TEMP/fanout-full.json" --bing)
           [ -n "$IN_LIMIT" ] && ARGS+=(--limit "$IN_LIMIT")
           [ "$IN_PUBLISH" = "0" ] && ARGS+=(--dry)
           python ops/geo/fanout.py run "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
