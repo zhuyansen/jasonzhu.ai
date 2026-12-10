@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { getAllPosts, getWeeklyIssues } from "@/lib/mdx";
 import { getAllDigests, isDigestIndexable } from "@/lib/news";
 import { getOpusLibrary } from "@/lib/opus-prompts";
-import { isPromptIndexAllowlisted } from "@/lib/promptIndexAllowlist";
+import { getImageLibrary } from "@/lib/image-prompts";
+import { getGeminiLibrary } from "@/lib/gemini-prompts";
+import { isPromptNoindexed, opusCanonicalId } from "@/lib/prompt-indexing";
 import { GUIDES } from "@/lib/go-global-guides";
 import { GEO_SKILLS } from "@/lib/geo-skills";
 
@@ -143,13 +145,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // 2026-12-03（主题权威收拢 + 精选 allowlist）：
-  // 除 STATIC_PATHS 里的 8 组聚合 Hub 页（中英共 16 条）外，仅将 src/lib/promptIndexAllowlist.ts 中
-  // 表现最好的 20 个高点击/AI 引用详情页纳入 sitemap.xml（中英共 40 条）；
-  // 其余数百个推文级瘦页统一移出 sitemap.xml 并标记 robots `noindex, follow`，把抓取预算集中回核心 B2B/GEO/研究页。
+  // 提示词库详情页：只有带提示词的作品有详情页。不在 noindex 名单里的都进 sitemap，新收录的作品也是
+  // （判断只在 src/lib/prompt-indexing.ts 一处，名单是 src/content/opus-prompts/noindex.json）。
+  // lastModified 用单条作品真实的收录/发布时间，不跟整库 updatedAt 每天全量刷新。
+
+  // Claude 5.5 提示词库：标题/简介中英都是人工写的，zh/en 都收。
+  // 同款提示词分组里 canonical 指向主案例的那些作品不重复进 sitemap。
   const opus = getOpusLibrary();
+  const opusWithPrompt = new Set(opus.cases.filter((x) => x.prompt).map((x) => x.id));
   for (const c of opus.cases.filter(
-    (x) => x.prompt && isPromptIndexAllowlisted("claude-opus-5-5", x.id)
+    (x) =>
+      x.prompt &&
+      !isPromptNoindexed("claude-opus-5-5", x.id) &&
+      opusCanonicalId(x, (id) => opusWithPrompt.has(id)) === x.id
   )) {
     for (const lang of LANGS) {
       entries.push({
@@ -160,6 +168,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
   }
+
+  // ChatGPT Images 2.6 合集详情页
+  const images = getImageLibrary();
+  for (const c of images.cases.filter((x) => x.prompt && !isPromptNoindexed("chatgpt-images-2-6", x.id))) {
+    const imgDate = c.addedAt || c.postedAt || images.updatedAt;
+    for (const lang of LANGS) {
+      entries.push({
+        url: `${SITE_URL}/${lang}/prompts/chatgpt-images-2-6/${c.id}`,
+        ...(imgDate ? { lastModified: new Date(imgDate) } : {}),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  // Gemini 4 合集详情页
+  const gemini = getGeminiLibrary();
+  for (const c of gemini.cases.filter((x) => x.prompt && !isPromptNoindexed("gemini-4", x.id))) {
+    const gemDate = c.addedAt || c.postedAt || gemini.updatedAt;
+    for (const lang of LANGS) {
+      entries.push({
+        url: `${SITE_URL}/${lang}/prompts/gemini-4/${c.id}`,
+        ...(gemDate ? { lastModified: new Date(gemDate) } : {}),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  // Claude 动画提示词库的详情页不进 sitemap：canonical 指向 Claude 5.5 库的同一作品页（2026-11-21），
+  // 只有列表页（上面 STATIC_PATHS 里的 /prompts/claude-animation）参与收录。
 
   // 开源 GEO / SEO SKILL.md 落地页（双语 + Raw /skill.md 由页内直链发现）
   for (const skill of GEO_SKILLS) {

@@ -7,7 +7,7 @@ import { relatedEnglishArticles } from "@/lib/related-articles";
 import { fitTitle } from "@/lib/social";
 import fullData from "@/generated/opus-prompts-full.json";
 import CaseVideo from "../CaseVideo";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
+import { isPromptNoindexed, NOINDEX_ROBOTS, opusCanonicalId } from "@/lib/prompt-indexing";
 import PromptsSubscribe from "../PromptsSubscribe";
 import PostCopySubscribeToast from "../PostCopySubscribeToast";
 import SubscribeForm from "@/components/SubscribeForm";
@@ -56,20 +56,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${isZh ? c.title.zh : c.title.en}${isZh ? `｜${modelName} 提示词` : ` | ${modelName} Prompt`}`;
   const description = describe(isZh, isZh ? c.title.zh : c.title.en, c.author.handle, c.stats.views, c.prompt.kind, modelName);
   const noindexed = isPromptNoindexed("claude-opus-5-5", id);
-  // 同款提示词分组的非主案例将 canonical 指向该组最高播放主案例 group.key；
-  // 若本页已 noindex 或主案例本身在 noindex 名单里，则保持自指向，避免 canonical 指向 noindex 页的冲突信号。
-  const canonicalId =
-    !noindexed &&
-    c.group &&
-    c.group.key !== id &&
-    getOpusCase(c.group.key)?.prompt &&
-    !isPromptNoindexed("claude-opus-5-5", c.group.key)
-      ? c.group.key
-      : id;
+  // 同款提示词分组：自己和主案例都可收录时，canonical 指向播放最高的主案例 group.key；
+  // 有一边是 noindex 就指向自己，免得 canonical 指向一个 noindex 页。
+  const canonicalId = opusCanonicalId(c, (key) => Boolean(getOpusCase(key)?.prompt));
   return {
     title: fitTitle(title),
     description,
-    // 28 天零点击的推文级详情页标记 noindex, follow（名单和规则见 src/content/opus-prompts/noindex.json）
+    // 收进库里满 28 天、零点击的详情页 noindex, follow；其余（包括新收录的）可收录。名单见 src/content/opus-prompts/noindex.json
     ...(noindexed ? { robots: NOINDEX_ROBOTS } : {}),
     alternates: {
       canonical: `${SITE_URL}/${lang}/${PATH}/${canonicalId}`,

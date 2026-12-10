@@ -12,7 +12,7 @@ import PromptsSubscribe from "../../claude-opus-5-5/PromptsSubscribe";
 import PostCopySubscribeToast from "../../claude-opus-5-5/PostCopySubscribeToast";
 import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
-import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/promptIndexAllowlist";
+import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/prompt-indexing";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 
 // 结构同 Gemini 4 库的详情页；作品同时也在 Claude 5.5 库里（同一个 id），页面链回那边的条目
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const summary = full[id]?.summary;
   const description = fitDescription((isZh ? summary?.zh : summary?.en) || c.prompt.excerpt.slice(0, 150));
   const image = coverOf(c.media[0]);
-  // 和 canonical 指向的 Claude 5.5 库那页一起：那页因为短提示词、零点击不收录时，这页也不收录（src/content/opus-prompts/noindex.json）。
+  // 和 canonical 指向的 Claude 5.5 库那页一起：那页在 noindex 名单里时，这页也不收录（src/content/opus-prompts/noindex.json）。
   // 不收录时 canonical 和 hreflang 指回本页：指向一个 noindex 页，等于同时说「合并到那页」和「那页不要」，
   // 2026-11-22 站点审计把这两页（中英）记成 canonical 指向 noindex 页。
   const noindexed = isPromptNoindexed("claude-animation", id);

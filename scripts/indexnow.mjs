@@ -43,9 +43,13 @@ function isNewsDigestIndexable(file) {
   }
 }
 
-/** 读取本地已标为 noindex 或同款分组副案例的提示词详情页，避免为它们空等 15 分钟 */
+/**
+ * 不用推的提示词详情页：在 noindex 名单里的，和 canonical 指向主案例的同款分组副案例。
+ * 两条都和 src/lib/prompt-indexing.ts 保持一致（副案例只有自己和主案例都可收录时才指向主案例）。
+ */
 function loadSkippedPromptUrls() {
   const skipped = new Set();
+  const noindexedOpus = new Set();
   try {
     const raw = JSON.parse(fs.readFileSync("src/content/opus-prompts/noindex.json", "utf8"));
     const libs = raw?.libraries && typeof raw.libraries === "object" ? raw.libraries : raw;
@@ -53,6 +57,7 @@ function loadSkippedPromptUrls() {
       const ids = Array.isArray(entry) ? entry : entry?.noindex;
       if (!Array.isArray(ids)) continue;
       for (const id of ids) {
+        if (libSlug === "claude-opus-5-5") noindexedOpus.add(id);
         skipped.add(`${SITE_URL}/zh/prompts/${libSlug}/${id}`);
         skipped.add(`${SITE_URL}/en/prompts/${libSlug}/${id}`);
       }
@@ -62,7 +67,8 @@ function loadSkippedPromptUrls() {
     const opus = JSON.parse(fs.readFileSync("src/generated/opus-prompts.json", "utf8"));
     const withPrompt = new Set((opus.cases || []).filter((x) => x.prompt).map((x) => x.id));
     for (const c of opus.cases || []) {
-      if (c.group && c.group.key !== c.id && withPrompt.has(c.group.key)) {
+      const key = c.group?.key;
+      if (key && key !== c.id && withPrompt.has(key) && !noindexedOpus.has(c.id) && !noindexedOpus.has(key)) {
         skipped.add(`${SITE_URL}/zh/prompts/claude-opus-5-5/${c.id}`);
         skipped.add(`${SITE_URL}/en/prompts/claude-opus-5-5/${c.id}`);
       }
@@ -97,9 +103,11 @@ function urlsForFile(file) {
     return [...both(PROMPT_LIBS["gemini-prompts"]), ...both("/prompts")];
   if (file.startsWith("src/app/[lang]/prompts/claude-animation/"))
     return [...both("/prompts/claude-animation"), ...both("/prompts")];
-  // 2026-12-03：推文级提示词详情页已全部移出 sitemap.xml（仅保留聚合 Hub 页），新增作品 JSON 时只推对应聚合 Hub 页，避免白等 15 分钟
+  // 作品详情页按 public/data/<库>/<id>.json 推：生成脚本只给有提示词的作品写这个文件，正好是有详情页的那些。
+  // 新收录的作品默认可收录、进 sitemap；在 noindex 名单里的和 canonical 指向主案例的副案例不推。
+  // 文件只含提示词全文，数据核验改播放量不会动它。
   const work = file.match(/^public\/data\/(opus-prompts|image-prompts|gemini-prompts)\/(\d{15,})\.json$/);
-  if (work) return both(PROMPT_LIBS[work[1]]);
+  if (work) return both(`${PROMPT_LIBS[work[1]]}/${work[2]}`).filter((u) => !SKIPPED_PROMPT_URLS.has(u));
 
   // GEO 月榜数据更新
   if (file === "src/generated/ai-visibility-leaderboard.json")
