@@ -40,7 +40,23 @@ const GRANTED_PATENTS = [
     assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
     assigneeZh: "上海明略人工智能（集团）有限公司",
   },
+    {
+    number: "CN113364702B",
+    titleEn: "Advertisement traffic abnormality detection method, system, storage medium and electronic equipment",
+    titleZh: "广告流量异常检测方法、系统、存储介质及电子设备",
+    granted: "2024-04-12",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
   {
+    number: "CN112084648B",
+    titleEn: "Method, device and electronic equipment for predicting remaining service life of equipment",
+    titleZh: "设备剩余使用寿命的预测方法、装置及电子设备",
+    granted: "2024-05-24",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+{
     number: "CN113239276B",
     titleEn: "Method and device for determining recommended materials based on session information",
     titleZh: "一种基于会话信息确定推荐物料的方法和装置",
