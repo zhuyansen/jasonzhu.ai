@@ -41,7 +41,7 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
 
 ## ops/geo 只放脚本和数据
 
-`ops/geo/` 里只提交脚本和数据（题库、实验表、面板结果、指数 CSV）。手写的文档（方法手册、计划、记录、草稿）只留本机，不提交；`.gitignore` 已经按路径拦住，不要用 `git add -f` 绕过。
+`ops/geo/` 里只提交脚本和数据（题库、实验表、面板结果、指数 CSV）。手写的文档（方法手册、计划、记录、草稿）只留本机，不提交，`ops/growth/` 下的文档同样；`.gitignore` 已经按路径拦住，不要用 `git add -f` 绕过。
 
 ## Architecture
 
