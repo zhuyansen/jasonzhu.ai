@@ -39,6 +39,10 @@ MODE=preview POST_SLUG=chuhai-weekly-01 PREVIEW_OUT=/tmp/w.html node scripts/sen
 
 Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `git pull --rebase` 再 push。
 
+## ops/geo 只放脚本和数据
+
+`ops/geo/` 里只提交脚本和数据（题库、实验表、面板结果、指数 CSV）。手写的文档（方法手册、计划、记录、草稿）只留本机，不提交；`.gitignore` 已经按路径拦住，不要用 `git add -f` 绕过。
+
 ## Architecture
 
 **内容管线（核心模式：md 是源，generated JSON 是编译产物）**

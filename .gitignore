@@ -72,10 +72,13 @@ scripts/gemini-prompts/data/.work/
 # Python 缓存
 __pycache__/
 
-# 面板原始回答来自付费接口，不进公开仓库（ops/geo/PANEL.md）
+# 面板原始回答来自付费接口，不进公开仓库
 ops/geo/panel/raw-*/
 
-# 内部记录不进公开仓库（2026-12-10 起放本机私有目录）
-ops/geo/ENTITY-GRAPH-ITERATION-LOG.md
-ops/geo/entity-consistency-sop.md
+# ops/geo 只提交脚本和数据；手写文档只留本机，不进仓库（2026-12-10 起）
+ops/geo/*.md
+ops/geo/citations/
+ops/geo/outreach/
 ops/geo/wikidata/
+ops/geo/indexes/ROADMAP.md
+ops/geo/papers/*.md
