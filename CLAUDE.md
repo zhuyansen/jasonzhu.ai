@@ -89,7 +89,7 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
 - **详情页收不收录只看一处**：`src/lib/prompt-indexing.ts` 读 `src/content/opus-prompts/noindex.json`，三个库的详情页、sitemap、IndexNow 都走它。名单由 `ops/analytics/prompt_noindex.py` 生成（在 `ops/analytics/` 下跑，加 `--write` 才写文件）。规则：作品收进库里满 28 天、检查窗口内中英两个网址的 Google 点击合计为 0，才 `noindex`；有点击的、面板题目的目标页、不满 28 天的都可收录。新收录的作品不在名单里，默认可收录。
   - 点击只能用 Search Console「按页面」一个维度取。页面再叠加查询词、国家或设备，接口只返回非匿名查询那部分（约两成点击），拿它定名单会把点击最高的页当成零点击。脚本写文件前有自检，不要手改名单。
   - 不要再用白名单决定收录。2026-12-04 改成过只留 20 个作品的白名单，其余详情页全是 `noindex`，点击最高的页也在里面，12-10 改回。
-  - 名单不会自己更新。过期只会多收录，不会少收录；每月手动跑一次。改完上线后抓几个高点击页，看线上的 `robots` 标记对不对。
+  - 名单不会自己更新，过期只会多收录，不会少收录。重算要手动跑，注意两点：进了名单的页再也拿不到 Google 点击，名单只增不减，点击少的页碰上一个零点击的窗口就永久出局，所以窗口宁可取长（`--start` 往前放到 90 天）；12-04 到 12-10 被关过的页要等 Google 重新收录、有了完整窗口再判，2027-01 中旬之前先别重算。改完上线后抓几个高点击页，看线上的 `robots` 标记对不对。
   - `src/app/[lang]/prompts/noindex.ts` 是旧入口，已经没人引用；它所在目录对应冻结页 `/en/prompts`，提交守卫不让动，2027-01-01 解冻后删。
 - X 数据（两个库共用 `scripts/opus-prompts/lib/x.mjs`）：2026-11-07 起 Jason 定的顺序是先 AIsa（`AISA_API_KEY`，tool router 的 `get_twitter_tweet_advanced_search`）、出错再直连 twitterapi.io（`TWITTERAPI_IO_KEY`）。AIsa 的 X 工具底层就是 twitterapi.io，返回格式和价格一样（每条 $0.00015），换通道不影响数据；两边各自一个钱包，一边余额用完另一边顶上。起因：11-06 twitterapi.io 余额用完，两个库停了一天。
 - 三条自动任务：每日收录新作品（`opus-prompts-daily.yml`，Opus / Sonnet / Haiku / Fable 5.5，一天跑一次（北京 9:17；每次 push 都是一次 Vercel 部署、约 1.4 GB 按月计存储费，别再加档）、每次最多 80 个，延迟 24 小时，Jev 审核、拿不准的交 Opus 终审拍板，终审不可用才进滚动 PR `opus-prompts/pending`）、每周数据核验、GitHub 合集每日同步。细节在 `scripts/opus-prompts/README.md`。
