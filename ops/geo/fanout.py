@@ -451,11 +451,12 @@ def cmd_run(a) -> int:
     spent, errors, left = 0, [], []
     gemini = []
     if a.gemini:
-        res = bg.asked(pr.OWN, [q["question"] for q in qs], names=pr.NAMES, engines=["gemini"], samples=a.gemini,
-                       max_usd=a.max_usd * GEMINI_SHARE, fresh=True)
-        spent += res["cost"]
+        cap = a.max_usd * GEMINI_SHARE
+        res, paid = pr.queued(lambda: bg.asked(pr.OWN, [q["question"] for q in qs], names=pr.NAMES, engines=["gemini"],
+                                               samples=a.gemini, max_usd=pr.bg_cap(cap), fresh=True), cap)
+        spent += res["cost"] if paid is None else paid
         errors += res["errors"]
-        left += res["left_out"]
+        left += res["left_out"] + (pr.QUEUE.left_out if pr.QUEUE is not None else [])
         gemini = [x | {"question_id": by_text[x["question"]]["id"]} for x in res["answers"] if x["question"] in by_text]
     answers = panel + gemini
 
@@ -466,19 +467,25 @@ def cmd_run(a) -> int:
     ranks = {"searches": [], "pages": [], "by_engine": [], "left_out": []}
     check = {"ok": False, "position": None, "why": "没有搜索词或没有预算"}
     if searches and a.max_usd - spent / 1e6 > 0:
-        check = canary(bg, Budget)
-        spent += check.pop("cost", 0)
+        check, paid = pr.queued(lambda: canary(bg, Budget), CANARY_USD)
+        cost = check.pop("cost", 0)
+        spent += cost if paid is None else paid
         room = a.max_usd - spent / 1e6
         if check["ok"] and room > 0:
-            budget = Budget(room)
-            ranks = bg.ranks(searches, pr.OWN, bg.site_tally(answers, pr.OWN), budget, True, bg.page_tally(answers))
-            spent += budget.spent
+            def rank_all():
+                budget = Budget(pr.bg_cap(room))       # 走排队时预算由排队那层管（pr.bg_cap）
+                got = bg.ranks(searches, pr.OWN, bg.site_tally(answers, pr.OWN), budget, True, bg.page_tally(answers))
+                return got, budget.spent
+            (ranks, cost), paid = pr.queued(rank_all, room)
+            spent += cost if paid is None else paid
+            if pr.QUEUE is not None:
+                ranks["left_out"] = list(ranks.get("left_out") or []) + pr.QUEUE.left_out
     unreadable = sum(1 for r in ranks.get("searches") or []
                      if "first_page" in (r.get("google") or {}) and not readable(r["google"]))
     serp = {"terms": [], "cost": 0}
     if check["ok"] and a.brand:
-        serp = brand_serp(bg, Budget)
-        spent += serp["cost"]
+        serp, paid = pr.queued(lambda: brand_serp(bg, Budget), None)
+        spent += serp["cost"] if paid is None else paid
     brand_ids = {q["id"] for q in qs if q.get("kind") == "brand"}
     fan_all = by_question(answers)
     fan = {k: v for k, v in fan_all.items() if k not in brand_ids}         # 缺口只看不带品牌名的题
@@ -496,7 +503,7 @@ def cmd_run(a) -> int:
         pair = (paired(keys, prev_keys) | {"prev_date": prev_day}) if prev_day else {"why": "还没有上一期存了哈希的结果（第一次记）"}
     public = {"date": day, "site": pr.OWN, "sets": a.sets.split(","), "questions": len(qs), "cost_usd": round(spent / 1e6, 4),
               "lineage": {"backlink_guard": bg_version, "gemini_model": model, "gemini_samples": a.gemini, "depth": TOP,
-                          "engines": list(bg.RANK_PATHS), "google_sites_from": "breadcrumb",
+                          "engines": list(bg.RANK_PATHS), "google_sites_from": "breadcrumb", "delivery": pr.delivery(),
                           "panel_answers": len(panel), "fanout_script": pr.file_hash(Path(__file__))},
               "google_check": check, "unreadable_google": unreadable,
               "brand_serp": serp["terms"],
