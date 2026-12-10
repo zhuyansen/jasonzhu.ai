@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2026-12-11",
+    "date": "2026-12-11",
+    "title": "AI 快讯 · 12月11日",
+    "items": [
+      {
+        "title": "context-mode 爆火：为编程智能体削减 99% 上下文",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/mksglu/context-mode",
+        "summary": "开源本地插件 context-mode 已获 3.5 万星与 110 万次 npm 下载，支持 Claude Code、Codex、Gemini CLI 等 11 款编程智能体。通过沙盒与 SQLite FTS5 检索将工具输出移出上下文，体积减少 99% 且零遥测。",
+        "titleEn": "context-mode Cuts Coding Agent Context Usage by 99%",
+        "summaryEn": "Free local plugin context-mode has reached 35K GitHub stars and 1.1M npm downloads across 11 coding agents including Claude Code, Codex, and Gemini CLI. Using sandboxing and SQLite FTS5 search, it keeps tool output out of the context window, cutting context bytes by 99% with zero telemetry."
+      },
+      {
+        "title": "Salesforce 开源 sf-skills：企业级智能体技能库",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/forcedotcom/sf-skills",
+        "summary": "Salesforce 开源精选智能体技能与插件库 sf-skills，覆盖 Agentforce、Flow、Apex、SOQL 及 LWC 等开发场景。该技能集针对 Agentforce Vibes 优化并兼容主流 AI 编程工具，为企业级 Skills 生态提供标准范例。",
+        "titleEn": "Salesforce Open-Sources sf-skills Library for Agentic App Building",
+        "summaryEn": "Salesforce released sf-skills, a curated library of agent skills, plugins, and sample apps covering Agentforce, Lightning, Flow, Apex, SOQL, and LWC. Optimized for Agentforce Vibes yet compatible with all AI tools, it gives enterprise developers reusable building blocks for agentic workflows."
+      },
+      {
+        "title": "Google AI Ultra 订阅正式接入多款第三方编程智能体",
+        "source": "Google AI Blog",
+        "category": "AI 工具动态",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+        "summary": "谷歌宣布开发者现可将 Google AI Ultra 订阅配额直接用于 Gemini 4 驱动的第三方编程智能体，首批支持 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 与 Pi，大幅降低重度开发者使用高阶模型的门槛。",
+        "titleEn": "Google AI Ultra Plan Unlocks Gemini 4 in Coding Agents",
+        "summaryEn": "Google now lets subscribers use their Google AI Ultra plan with Gemini 4 inside third-party coding agents, including Amp, Vercel's fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. This expands subscription-backed access to frontier coding models beyond Google's first-party tools."
+      },
+      {
+        "title": "Nous Research 开源自进化智能体 Hermes Agent",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "summary": "Nous Research 推出内置学习闭环的开源智能体 Hermes Agent，能从经验中自动提炼并迭代技能、持久化知识及检索历史对话。它支持低至 5 美元的 VPS 或 GPU 集群部署，正成为长周期个人智能体的热门底座。",
+        "titleEn": "Nous Research Open-Sources Self-Improving Hermes Agent",
+        "summaryEn": "Nous Research open-sourced Hermes Agent, an AI agent featuring a built-in learning loop that creates and refines skills from experience, persists knowledge, and searches past conversations across sessions. Deployable on anything from a $5 VPS to GPU clusters, it targets continuous personal workflows."
+      },
+      {
+        "title": "Magnitude 开源推理引擎：跨 GPU、内存与 SSD 跑大模型",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "summary": "开源推理引擎 Magnitude 可将大模型切分并调度至 GPU、内存与 SSD 协同运行，兼容 Apple Silicon、NVIDIA、AMD、Intel 及纯 CPU 环境。这让普通 Mac 与 PC 无需昂贵显卡即可本地运行大型开源模型。",
+        "titleEn": "Magnitude Spreads Open Models Across GPU, RAM, and SSD",
+        "summaryEn": "Magnitude is an open-source inference engine that distributes model execution across GPU, RAM, and SSD on everyday Macs and PCs. Supporting Apple Silicon, NVIDIA, AMD, Intel, and CPU-only setups, it lowers the hardware barrier for running large open models locally."
+      },
+      {
+        "title": "防劫持安全评测：Gemini 决策模型领跑工具调用防护",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/decision-models-security/",
+        "summary": "Latent Space 对 Gemini、Jev 和 Clef 开展工具调用安全决策评测，考察模型在拦截被劫持调用的同时避免误杀正常请求的能力。结果显示 Gemini 表现领先，Jev 存在漏防问题，而 Clef 成本高达两倍，为智能体安全选型提供直接参考。",
+        "titleEn": "Gemini Leads Tool-Call Security Benchmarks Against Hijacking",
+        "summaryEn": "Latent Space benchmarked Gemini, Jev, and Clef on blocking hijacked tool calls without obstructing legitimate actions. Gemini delivered the strongest security accuracy, while Jev leaked attacks and Clef cost twice as much, offering concrete guidance for securing production agent tool use."
+      },
+      {
+        "title": "谷歌更新 SynthID Detector 并推出 Verify AI 鉴伪 API",
+        "source": "Google AI Blog",
+        "category": "AI 工具动态",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "summary": "谷歌升级内容溯源工具 SynthID Detector，新增对 C2PA 内容凭证的检测能力，并面向开发者发布 Verify AI API。该更新让平台与应用能够以标准化接口核验 AI 生成内容来源，进一步完善内容安全基础设施。",
+        "titleEn": "Google Adds C2PA Checks and Verify AI API to SynthID",
+        "summaryEn": "Google updated SynthID Detector to verify C2PA Content Credentials alongside its watermarking checks and launched the Verify AI API. The API gives developers a programmatic way to authenticate media provenance and detect AI-generated assets at scale."
+      },
+      {
+        "title": "post-graph-rag：基于 Postgres 的可审计智能体记忆架构",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.14093",
+        "summary": "长期智能体常因信息过期、本体漂移或覆盖写入导致记忆失效并破坏审计日志。该研究在单个 PostgreSQL 中引入纯增量时间衰减信号、概念叠加与自审计本体，让开发者无需复杂图数据库即可构建可追溯的可靠记忆。",
+        "titleEn": "post-graph-rag Brings Governed Agent Memory to PostgreSQL",
+        "summaryEn": "Long-lived agents often fail as sources go stale, schemas drift, or destructive updates break audit logs. post-graph-rag adds time-decaying signals, concept overlays, and self-auditing ontologies as strictly additive layers inside a single PostgreSQL database, letting developers build auditable agent memory without extra graph infrastructure."
+      }
+    ],
+    "jasonSays": "编程智能体正加速走向低上下文开销与跨平台订阅共享，同时工具调用安全与可审计记忆成为工程落地的核心门槛。",
+    "jasonSaysEn": "Coding agents are rapidly converging on leaner context management and broader subscription access, while tool-call security and auditable memory emerge as key engineering bottlenecks.",
+    "filename": "2026-12-11.md",
+    "coverImage": "/news/2026-12-11.png",
+    "coverImageEn": "/news/en/2026-12-11.png",
+    "coverWebp": "/news/2026-12-11.webp",
+    "coverWebpEn": "/news/en/2026-12-11.webp"
+  },
+  {
     "slug": "2026-12-10",
     "date": "2026-12-10",
     "title": "AI 快讯 · 12月10日",
