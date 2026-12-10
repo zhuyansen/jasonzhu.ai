@@ -13,6 +13,43 @@ import { READINESS_LATEST } from "@/lib/check-counts";
 
 const SITE_URL = "https://jasonzhu.ai";
 
+// 已授权的中国发明专利（发明人署名：祝彦森）。来源：Google Patents；只列授权的发明专利，不含实用新型和仅公开的申请。
+const GRANTED_PATENTS = [
+  {
+    number: "CN110826335B",
+    titleEn: "Named entity identification method and device",
+    titleZh: "一种命名实体识别的方法和装置",
+    granted: "2023-06-02",
+    assigneeEn: "Beijing Mininglamp Software System Co., Ltd.",
+    assigneeZh: "北京明略软件系统有限公司",
+  },
+  {
+    number: "CN112611563B",
+    titleEn: "Method and device for determining target fault information",
+    titleZh: "一种目标故障信息的确定方法和装置",
+    granted: "2023-07-14",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+  {
+    number: "CN112817333B",
+    titleEn:
+      "Inspection planning method, inspection planning device, inspection planning equipment and computer readable medium",
+    titleZh: "巡检规划方法、装置、设备及计算机可读介质",
+    granted: "2023-12-29",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+  {
+    number: "CN113239276B",
+    titleEn: "Method and device for determining recommended materials based on session information",
+    titleZh: "一种基于会话信息确定推荐物料的方法和装置",
+    granted: "2024-07-05",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+];
+
 export async function generateStaticParams() {
   return [{ lang: "zh" }, { lang: "en" }];
 }
@@ -388,6 +425,50 @@ export default async function ResearchPage({
                   className="px-2.5 py-1 rounded bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700"
                 >
                   GitHub / Rubric
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Granted Invention Patents */}
+      <section className="mb-10">
+        <h2 className="text-xl font-bold text-gray-900 mb-5 pb-2 border-b border-gray-200">
+          {isEn ? "Granted Invention Patents (China)" : "已授权发明专利（中国）"}
+        </h2>
+        <p className="text-sm text-gray-600 leading-relaxed mb-4">
+          {isEn
+            ? "Granted Chinese invention patents that name Yansen Zhu (祝彦森) as an inventor, from earlier work as a search, recommendation and knowledge-graph algorithm engineer. The assignee is the employer at the time."
+            : "祝彦森（Yansen Zhu）署名发明人的已授权中国发明专利，来自此前做搜索、推荐与知识图谱算法工程师时的工作；专利权人是当时任职的公司。"}
+        </p>
+        <div className="space-y-4">
+          {GRANTED_PATENTS.map((patent) => (
+            <div
+              key={patent.number}
+              className="p-5 rounded-xl border border-gray-200 bg-white flex flex-col gap-3"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-sm font-semibold text-gray-900">
+                  {isEn ? patent.titleEn : patent.titleZh}
+                </h3>
+                <span className="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  {patent.number}
+                </span>
+              </div>
+              <p className="text-xs text-gray-500 leading-relaxed">
+                {isEn
+                  ? `${patent.titleZh} · Granted ${patent.granted} · Assignee: ${patent.assigneeEn}`
+                  : `${patent.titleEn} · 授权日 ${patent.granted} · 专利权人：${patent.assigneeZh}`}
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <a
+                  href={`https://patents.google.com/patent/${patent.number}/${isEn ? "en" : "zh"}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1 rounded bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700"
+                >
+                  Google Patents
                 </a>
               </div>
             </div>

@@ -180,6 +180,10 @@
     {
       "date": "2026-12-09",
       "note": "外部新入链（不是实验，本站 0 改动）：getpptskills.com（Jason 的新站，PPT 技能目录）2026-12-09 08:15 UTC 上线。/about 链 https://jasonzhu.ai/en/about，/zh/about 链 https://jasonzhu.ai/zh/about（rel=\"author noreferrer\"，没有 nofollow）；6 个页面（/、/zh/、/about、/zh/about、/claude-powerpoint、/zh/claude-powerpoint）的 JSON-LD 用 @id 引用 https://jasonzhu.ai/#person（只有 @type、@id、name、url，没有复制 sameAs）。读个人实体和 /about 的引用、点击时，把 12-09 当作这条入链的起点。"
+    },
+    {
+      "date": "2026-12-10",
+      "note": "实体改动（不是实验，冻结页 0 变更；上线日以推送为准）：按 Jason 12-10 定的第 19 条方案 B。① 本站 /research（中英两页，都不在冻结名单里）加一节「已授权发明专利」，列 4 件发明人署名祝彦森的中国发明专利（CN110826335B、CN112611563B、CN112817333B、CN113239276B），只链 Google Patents，没改 JSON-LD。② 站外：Wikidata 新建本人条目 Q142447949（主名 Yansen Zhu）和 4 个专利条目 Q142448018、Q142448021、Q142448022、Q142448023；ORCID、Google Scholar、领英各加这 4 件专利；通过知识面板的「一般性反馈」请 Google 在名字下面加一行。Person 的 sameAs 还没加 Wikidata 条目，等条目站稳，随 2027-01-02 的分支加。读个人实体、面板和「Yansen Zhu」相关读数时，把 12-10 当作起点。"
     }
   ],
   "experiments": [
