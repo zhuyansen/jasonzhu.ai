@@ -7,6 +7,7 @@ import { getGeminiLibrary } from "@/lib/gemini-prompts";
 import { isPromptNoindexed, opusCanonicalId } from "@/lib/prompt-indexing";
 import { GUIDES } from "@/lib/go-global-guides";
 import { GEO_SKILLS } from "@/lib/geo-skills";
+import { PAGE_VIDEOS, sitemapVideo } from "@/lib/videos";
 
 const SITE_URL = "https://jasonzhu.ai";
 const LANGS = ["zh", "en"] as const;
@@ -82,10 +83,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       p === "/go-global/open-account" ||
       p === "/go-global/ai-readiness";
     for (const lang of LANGS) {
+      const video = PAGE_VIDEOS[`/${lang}${p}`]; // a YouTube video embedded on this page → <video:video> entry
       entries.push({
         url: `${SITE_URL}/${lang}${p}`,
         changeFrequency: p === "" || p === "/blog" || p === "/geo" ? "daily" : "weekly",
         priority: p === "" ? 1.0 : isTopMoney ? 0.95 : isCoreHub ? 0.9 : 0.7,
+        ...(video ? { videos: [sitemapVideo(video)] } : {}),
       });
     }
   }
