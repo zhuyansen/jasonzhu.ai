@@ -115,5 +115,6 @@ If nothing else, this naming collision is a sign that the Claude Code Skills eco
 - [JeffLi1993/seo-audit-skill](https://github.com/JeffLi1993/seo-audit-skill) — Python + LLM hybrid SEO inspection
 - [Agent Skills Hub](https://agentskillshub.top) — A curated aggregator for high-quality Claude Code Skills
 - [OpenClaw](https://openclaw.com) — Claude Code Skills discovery platform
+- Two audit skills I open-sourced: [Technical SEO & Crawl Budget Pre-Launch Audit](/en/skills/technical-seo-crawl-budget) and [SEO & GEO Content Factory Pipeline](/en/skills/seo-content-factory-audit)
 
 > For more AI tool and skill recommendations, visit the [AI Tools page](/en/tools) or explore [Agent Skills Hub](https://agentskillshub.top) to discover more quality skills.

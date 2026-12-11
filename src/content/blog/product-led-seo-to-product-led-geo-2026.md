@@ -129,4 +129,5 @@ Eli Schwartz 在书中最后给初学者留了一套**不靠玄学技巧、直�
 - 流派坐标：[全球 SEO / GEO 六大流派地图（含 Eli Schwartz 所在第 1 派）](/zh/go-global/seo-geo-schools)
 - 立即自测：[AI 网站急诊室（30 秒实测你的网站走到哪一层，支持 14 天复测）](/zh/go-global/ai-readiness)
 - 学术与数据集索引：[Jason Zhu 工作论文与 Zenodo / SSRN 开放数据集](/zh/research)
+- 配套开源 Skill：[GEO 与知识图谱实体缺口诊断](/zh/skills/geo-entity-gap-audit)、[AEO 行业推荐月榜与多引擎引用基准](/zh/skills/aeo-answer-index)
 - 原书参考：[Eli Schwartz — Product-Led SEO Playbooks](https://www.productledseo.com/t/playbooks)

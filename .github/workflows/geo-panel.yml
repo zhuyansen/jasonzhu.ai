@@ -80,7 +80,7 @@ env:
 jobs:
   panel:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360   # GitHub 托管机器单个 job 的上限。12-08 的月度全量跑了 225 分钟，240 快不够用（Jason 12-11 定）
     steps:
       - uses: actions/checkout@v4
 

@@ -11,6 +11,10 @@ interface Tool {
   xUrl?: string;
 }
 
+// 带邀请码、有返佣的推荐链接（网址里有 ?aff= / ?ref= / ?via= 这类参数）：渲染成 rel="sponsored"（Google 对推广链接的要求）。
+// 按网址判断，不在字典里加标记：整份字典会进每个页面的 RSC 数据，改字典等于改所有页面（含 GEO 实验的冻结页）。
+const REFERRAL_PARAM = /[?&](aff|aff_id|ref|via|invite|referral|fpr)=/i;
+
 interface ToolsClientProps {
   tools: Tool[];
   categories: string[];
@@ -111,7 +115,7 @@ export default function ToolsClient({ tools, categories, lang }: ToolsClientProp
                 <a
                   href={tool.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={REFERRAL_PARAM.test(tool.url) ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                   className="text-lg font-semibold text-gray-900 group-hover:text-[var(--primary)] transition-colors after:absolute after:inset-0 after:rounded-xl after:content-['']"
                 >
                   {tool.name}
