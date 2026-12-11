@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-10T01:22:36.313Z",
- "statsCheckedAt": "2026-12-10T01:22:36.313Z",
+ "updatedAt": "2026-12-11T01:23:24.519Z",
+ "statsCheckedAt": "2026-12-11T01:23:24.519Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -643,6 +643,59 @@
    }
   },
   {
+   "id": "2130486265703465150",
+   "url": "https://x.com/xxuln1/status/2130486265703465150",
+   "author": {
+    "handle": "xxuln1",
+    "name": "光年外的Ping"
+   },
+   "postedAt": "2026-12-09T02:14:42.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "zh",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Nano Banana 3 与 GPT Image 2.6 的街头早点摊对比",
+    "en": "Street breakfast stall in Nano Banana 3 vs GPT Image 2.6"
+   },
+   "summary": {
+    "zh": "作者使用同一段提示词，对比了 Nano Banana 3 和 GPT Image 2.6 生成中国北方小城清晨街边早餐摊照片的效果。",
+    "en": "A comparison between Nano Banana 3 and GPT Image 2.6 generating a realistic morning breakfast stall scene in northern China from the same prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/xxuln1/status/2130486485891833895",
+    "text": "清晨六点半，中国北方小城街边的早餐摊，手机随手拍的真实照片。摊主阿姨正掀开蒸笼，白色热气往上冒。摊位前挂着一块手写粉笔小黑板，上面从上到下清楚写着： 今日早点 肉包 2元 豆腐脑 4元 油条 1.5元 茶叶蛋 2元 小米粥 3元 扫码支付，概不赊账 背景是停着的电动车和穿校服排队的学生。阴天自然光，不要电影感调色。画幅4：3。"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 104232,
+    "likes": 154,
+    "replies": 144,
+    "reposts": 6,
+    "bookmarks": 41,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZEARYEaIAEb86D.jpg",
+     "width": 1496,
+     "height": 2244
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119841736679686222",
    "url": "https://x.com/DmytroKrasun/status/2119841736679686222",
    "author": {
@@ -1033,6 +1086,59 @@
    }
   },
   {
+   "id": "2130490543255998889",
+   "url": "https://x.com/argofowl/status/2130490543255998889",
+   "author": {
+    "handle": "argofowl",
+    "name": "🥔🥔🥔"
+   },
+   "postedAt": "2026-12-09T02:31:42.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Nano Banana 3 与 GPT Image 2.6 的烧杯土豆对比",
+    "en": "Potato in beaker: Nano Banana 3 vs GPT Image 2.6"
+   },
+   "summary": {
+    "zh": "作者用完全相同的六组土豆主题提示词对比了 Nano Banana 3 与 GPT Image 2.6 的生成与连续编辑效果，其中第五组测试附带了个人头像作为参考图。",
+    "en": "A side-by-side comparison of Nano Banana 3 and GPT Image 2.6 across six potato-themed image generation and editing tests, using identical prompts and a profile photo in one test."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/argofowl/status/2130490543255998889",
+    "text": "half a potato in a glass beaker of water on pitch black, harsh left light, an upside-down blue chair at the bottom"
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 83672,
+    "likes": 645,
+    "replies": 33,
+    "reposts": 15,
+    "bookmarks": 152,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZED4kXbgAAYhmu.jpg",
+     "width": 2508,
+     "height": 1254
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118263296520519786",
    "url": "https://x.com/tianmakibo/status/2118263296520519786",
    "author": {
@@ -1070,6 +1176,65 @@
      "url": "https://pbs.twimg.com/media/HWWVPNxbkAARj_K.jpg",
      "width": 1220,
      "height": 2944
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130494258587328866",
+   "url": "https://x.com/masahirochaen/status/2130494258587328866",
+   "author": {
+    "handle": "masahirochaen",
+    "name": "チャエン | デジライズ CEO《重要AIニュースを毎日最速で発信⚡️》"
+   },
+   "postedAt": "2026-12-09T02:46:28.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "ja",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Nano Banana 3 与 GPT-image 2.6 的秋日古寺人像对比",
+    "en": "Autumn temple portrait: Nano Banana 3 vs GPT-image 2.6"
+   },
+   "summary": {
+    "zh": "作者对比了 Nano Banana 3 与 GPT-image 2.6 在参考图人物街拍、日语信息图和广告海报上的生成效果，并记录了两者的分辨率、单张成本与生成耗时。",
+    "en": "A multi-category comparison between Nano Banana 3 and GPT-image 2.6 across travel portraits from reference photos, an infographic, and an ad poster, detailing resolution, cost, and speed."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/masahirochaen/status/2130494281156866164",
+    "text": "夕暮れのトロカデロ広場で、エッフェル塔を背にカメラを持つ"
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 77237,
+    "likes": 173,
+    "replies": 12,
+    "reposts": 8,
+    "bookmarks": 91,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZEJOxIbAAEuB9s.jpg",
+     "width": 3000,
+     "height": 4000
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZEJPIWacAAhZDz.jpg",
+     "width": 2480,
+     "height": 3312
     }
    ],
    "evidence": {
@@ -2121,6 +2286,56 @@
      "url": "https://pbs.twimg.com/media/HZB5MmRWQAA0So6.jpg",
      "width": 1536,
      "height": 2048
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130586604322402698",
+   "url": "https://x.com/mark_k/status/2130586604322402698",
+   "author": {
+    "handle": "mark_k",
+    "name": "Mark Kretschmann"
+   },
+   "postedAt": "2026-12-09T08:53:25.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "GPT 2.6 与 Nano Banana 3 连续十次人像编辑对比",
+    "en": "Ten sequential portrait edits: GPT 2.6 vs Nano Banana 3"
+   },
+   "summary": {
+    "zh": "作者展示了图像经过多次连续编辑后的画质变化，对比了 Nano Banana 3 与多轮编辑后画质下降的 GPT Images 2.6。",
+    "en": "A comparison of image quality retention across repeated edits, showing Nano Banana 3 alongside GPT Images 2.6 degrading after several rounds."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 47560,
+    "likes": 654,
+    "replies": 39,
+    "reposts": 38,
+    "bookmarks": 156,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130435803482349569/vid/avc1/902x720/7SctjaBONCH7PRj6.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130435803482349569/img/yafonmu24ALzrcp-.jpg",
+     "width": 1066,
+     "height": 850,
+     "durationSec": 11
     }
    ],
    "evidence": {
@@ -4581,6 +4796,57 @@
    }
   },
   {
+   "id": "2130769724485386253",
+   "url": "https://x.com/altryne/status/2130769724485386253",
+   "author": {
+    "handle": "altryne",
+    "name": "Alex Volkov"
+   },
+   "postedAt": "2026-12-09T21:01:04.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "25 次连续人像编辑：GPT 2.6、NB3 与 Ideogram 4.6 对比",
+    "en": "25 sequential portrait edits: GPT 2.6, NB3, Ideogram 4.6"
+   },
+   "summary": {
+    "zh": "作者在 Nano Banana 3、GPT Image 2.6 和 Ideogram 4.6 上连续运行了 26 个图像编辑提示词，对比三者在多轮编辑后的画质保持、连贯性与成本。",
+    "en": "A comparison of 26 consecutive image editing prompts across Nano Banana 3, GPT Image 2.6, and Ideogram 4.6, evaluating consistency, visual degradation, and cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Ideogram 4.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 25341,
+    "likes": 114,
+    "replies": 9,
+    "reposts": 7,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130768545889898496/vid/avc1/1026x720/lPDnbMfHHAM5D7BV.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130768545889898496/img/Mgycp6LkUADTsyqs.jpg",
+     "width": 1338,
+     "height": 938,
+     "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122497368625184947",
    "url": "https://x.com/viktoroddy/status/2122497368625184947",
    "author": {
@@ -5346,6 +5612,66 @@
      "url": "https://pbs.twimg.com/media/HXlVedyaMAAoFzC.jpg",
      "width": 1792,
      "height": 2240
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130676710354059674",
+   "url": "https://x.com/tas_buppan/status/2130676710354059674",
+   "author": {
+    "handle": "tas_buppan",
+    "name": "Tas"
+   },
+   "postedAt": "2026-12-09T14:51:28.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "ja",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "日式精华液电商详情页：GPT-Image-2.6 与 NanoBanana3 对比",
+    "en": "Japanese serum LP ad: GPT-Image-2.6 vs NanoBanana3"
+   },
+   "summary": {
+    "zh": "作者使用同一段详细提示词，对比了 GPT Image 2.6 和 Nano Banana 3 一次性生成日本护肤品落地页首屏广告图的效果。",
+    "en": "A one-shot comparison of GPT Image 2.6 and Nano Banana 3 generating a Japanese skincare landing page first-view image from the same detailed prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/tas_buppan/status/2130676714183516202",
+    "text": "日本国内のD2C・定期通販向けリポソーム美容液のLP（ランディングページ）のファーストビューを作成してください。\n\n単なる化粧品のイメージ広告ではなく、商品の魅力・高級感・信頼性・購入意欲を最大限に引き出す、コンバージョンを重視した日本の定期通販LPとしてデザインしてください。\n\n【画像サイズ】\n\nアスペクト比：9:16\nスマートフォン閲覧を想定した縦長デザイン\n高解像度\n実際の広告クリエイティブとして使用できるレベルの完成度\n\n【商品設定】\n\nブランド名：LIPO AURA（リポアウラ）\n商品名：モイストカプセル セラム\n商品ジャンル：高保湿リポソーム美容液\n内容量：30mL\nターゲット：乾燥やハリ不足が気になる30〜50代の日本人女性\n販売形式：定期購入\n\n【全体のデザインコンセプト】\n\n高級化粧品ブランドの世界観と、日本の定期通販LPならではの販売訴求力を融合させてください。\n\nディープパープル、ラベンダー、パールホワイトを基調とする\nシャンパンゴールドをアクセントカラーとして使用\n透明感、光沢感、みずみずしさ、高級感を演出\n先端美容技術を感じさせる科学的なビジュアル\n光の反射や繊細な輝きによって、商品の価値を視覚的に高める\n安価な通販商品ではなく、百貨店で販売されているような高級美容液に見せる\n日本の美容広告に精通した一流のアートディレクターが制作したようなクオリティ\n\n【人物モデル】\n\n画面右側から中央にかけて、日本人女性の美容モデルを大きく配置してください。\n\n30歳前後の日本人女性\n透明感のある、みずみずしい肌\nナチュラルで上品なメイク\n控えめで自然な微笑み\n視線はカメラに向ける\n髪は自然にまとめ、顔周りに少し後れ毛を残す\n白またはアイボリーの清潔感のある衣装\n美容液のボトルを実際に手に持ち、頬の近くに添える\n商品ラベルが正面から認識できるように持つ\n肌の質感や指の形状はリアルに描写する\n過度な美肌加工や不自然なAI生成感を避ける\n\n高級化粧品の広告撮影を行ったような、フォトリアリスティックな人物写真にしてください。\n\n【商品パッケージ】\n\n既存ブランドの模倣ではなく、完全オリジナルの高級美容液パッケージをデザインしてください。\n\n美容液ボトル：\n\n深い紫色から透明感のあるラベンダーへ変化するグラデーションガラス容器\nシャンパンゴールドの高級感のあるポンプ\n透明なキャップ\n洗練されたシンプルなブランドロゴ\n重厚感と透明感を兼ね備えた容器\n\n外箱：\n\n深い紫色を基調とした高級感のある化粧箱\n繊細なゴールドの曲線装飾\n上品な光沢と箔押し加工\nボトルと統一されたブランドデザイン\n\nパッケージには以下の文字を記載してください。\n\n「LIPO AURA」\n「リポアウラ」\n「モイストカプセル セラム」\n「Moist Capsule Serum」\n「30mL」\n女性が手に持つ美容液とは別に、商品の外箱を画面左下に配置してください。\n【背景・リポソームの表現】\n背景はパールホワイトから淡いラベンダーへと変化する、明るく透明感のある空間にしてください。\n商品の周辺には、リポソームの多重層構造をイメージした透明な球体を配置してください。\n\n幾重にも重なる微細なカプセル構造\n\n美容成分を内包しているような球体\n\nガラスのような透明感\n\n紫色の繊細な発光\n\n光の屈折と反射\nみずみずしい美容成分を連想させる質感\n科学的な先進性を感じさせながらも、背景が主張しすぎないようにしてください。\n【ヘッダー】\n画像最上部にブランドロゴ「LIPO AURA」を配置してください。\n深い紫色の背景に、ゴールドのシンボルマークと上品な欧文セリフ体を使用してください。\n\n【キャッチコピー】\n\n画面左上に以下のキャッチコピーを配置してください。\n\nサブコピー：\n\n「カプセル、ほどける。」\n\nメインコピー：\n\n「角層まで、\n満ちる。」\n\n商品説明：\n\n「高保湿リポソーム美容液」\n\nメインコピーは大きく、余白を活かした印象的な組み方にしてください。\n\n上品で高級感のある明朝体を使用し、深い紫色で表現してください。\n文章を増やしすぎず、短い言葉とビジュアルだけで商品の魅力が直感的に伝わるようにしてください。\n\n【実績・権威性を訴求するエンブレム】\n\nメインビジュアルの下部に、3つの豪華なエンブレムを横並びで配置してください。\n\n月桂樹、王冠、金属の光沢、ゴールドの縁取りなどを活用し、受賞歴や販売実績を訴求する日本の美容通販LPのデザインを再現してください。\n\n以下の数値はデザイン確認用の仮データです。各エンブレムに「仮実績」と明記してください。\n\n左側：ゴールドの月桂樹型エンブレム\n\n「シリーズ累計」\n「500万本」\n「突破」\n\n中央：紫色とゴールドの盾型エンブレム\n\n「楽天市場」\n「美容液」\n「ランキング」\n「1位」\n\n右側：ゴールドの円形エンブレム\n\n「Amazon」\n「レビュー」\n「★4.8」\n「/5.0」\n\n特に「500万本」「1位」「4.8」の数字を大きく表示し、ひと目で認識できるデザインにしてください。\n3つのエンブレムは統一感を持たせながら、それぞれ異なる形状にして豪華さを演出してください。\n【定期購入オファー】\n\n画像下部には、購入を促進するオファーエリアを配置してください。\n\nパールホワイトの背景とゴールドの細い縁取りを使用し、メインビジュアルとは明確に区別してください。\n以下の内容を記載してください。\n「定期初回限定」\n「通常価格 7,980円（税込）」\n\n通常価格には取り消し線を入れてください。\n\n初回限定価格：\n「2,980円（税込）」\n初回限定価格は大きく、濃いマゼンタまたは赤紫色で表示し、視線を集めてください。\n価格の右側に以下の購入メリットをアイコン付きで縦に並べてください。\n\n送料無料\n\n回数縛りなし\n\nいつでも休止OK\n\n【CTAボタン】\n\nオファーエリアの最下部に、横幅いっぱいの大きなCTAボタンを配置してください。\n\nボタンの文言：\n\n「初回限定で申し込む」\n\nボタンの右端には右向きの矢印を配置してください。\n\n濃いマゼンタから深い紫色のグラデーション\n\nゴールドの縁取り\n\n立体感と適度な光沢\n\n白色の大きく読みやすい文字\n\nクリックしたくなる存在感\n\nブランドの高級感を損なわず、購入ボタンであることが明確に伝わるようにしてください。\n【注釈】\n画像の最下部に、以下の注釈を小さく、読み取れるサイズで配置してください。\n\n「※販売実績・レビュー評価・ランキング順位・価格・購入条件はデザイン確認用の仮設定です。」\n「※Amazonレビュー評価：2026年12月8日時点（仮設定）」\n「※楽天市場『美容液』デイリーランキング：2026年12月8日更新（仮設定）」\n「※架空の商品を使用したLPデザインサンプルです。」\n\n【レイアウト構成】\n\n画像上部から下部に向けて、以下の順番で構成してください。\n\nブランドロゴ\n\nサブコピー・メインキャッチコピー\n\n美容液を手に持つ女性モデル\n商品パッケージ・リポソームのイメージCG\n3つの豪華な実績エンブレム\n定期初回限定価格・購入メリット\nCTAボタン\n\n注釈\n\n女性モデルとキャッチコピー、商品ビジュアルには画像全体の約55％、エンブレムには約16％、オファーとCTAには約25％、注釈には約4％のスペースを使用してください。\n\n【最終的な品質要件】\n\n日本語の文字を正確に描画する\nスマートフォンでも読みやすい文字サイズにする\n情報の優先順位を明確にする\n商品と人物のサイズ感を自然にする\n\n過度な装飾による安っぽさを避ける\n\n高級感とダイレクトレスポンス広告としての訴求力を両立させる\n\nテンプレート感やAI生成感を極力排除する\n美容専門の広告制作会社が制作したような完成度にする\nLPのファーストビューとして、スクロールする前に商品の魅力、信頼性、お得感が伝わるデザインにする\n以上の条件を満たす、非常に高品質な9:16のLPファーストビュー画像を生成してください。"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Gemini"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21342,
+    "likes": 144,
+    "replies": 1,
+    "reposts": 4,
+    "bookmarks": 162,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZGuEqeaoAEeQDL.jpg",
+     "width": 941,
+     "height": 1672
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZGuF4bbkAAiye0.jpg",
+     "width": 1530,
+     "height": 2720
     }
    ],
    "evidence": {
@@ -9606,6 +9932,72 @@
    }
   },
   {
+   "id": "2130514411542696435",
+   "url": "https://x.com/rovvmut_/status/2130514411542696435",
+   "author": {
+    "handle": "rovvmut_",
+    "name": "Heisenberg"
+   },
+   "postedAt": "2026-12-09T04:06:33.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "三款模型对比：红墨镜青年棚拍时尚肖像",
+    "en": "Red-tinted sunglasses portrait across three image models"
+   },
+   "summary": {
+    "zh": "对比展示了使用同一段详细文本提示词在 Nano Banana 3、Nano Banana Pro 和 GPT Image 2.6 中生成的影棚时尚人像效果。",
+    "en": "A comparison of studio fashion portrait outputs generated with Nano Banana 3, Nano Banana Pro, and GPT Image 2.6 using the same detailed text prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/rovvmut_/status/2130514411542696435",
+    "text": "Ultra-realistic cinematic fashion portrait of a handsome young man with thick, messy, wavy dark brown hair, a defined jawline, subtle stubble, and a neatly trimmed mustache. He is wearing oversized rectangular dark burgundy sunglasses with translucent red-orange tinted lenses, casting a warm reddish glow across his cheeks. Dressed in a premium black wool blazer layered over a fitted black turtleneck.\n\nShot from a slightly low camera angle, with his chin raised, head facing directly forward, and a confident, serious expression. Perfectly centered, symmetrical chest-up composition against a completely pitch-black studio background.\n\nDramatic low-key studio lighting with a soft, warm overhead key light illuminating his face, highlighting natural skin texture, facial contours, and individual hair strands. Deep shadows around the neck and shoulders, with the black outfit gradually blending into the background. Subtle rectangular softbox reflections visible on the sunglasses.\n\nLuxury fashion editorial photography, mysterious and sophisticated aesthetic, cinematic color grading, rich blacks, warm skin tones, high contrast, photorealistic details, sharp facial focus, natural skin imperfections, professional studio photography, 85mm portrait lens, f/2.8, 8K resolution, vertical 3:4 aspect ratio. No text, no watermark, no distracting elements."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Nano Banana Pro"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8881,
+    "likes": 150,
+    "replies": 22,
+    "reposts": 19,
+    "bookmarks": 88,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZEbb2AaAAAYzRu.jpg",
+     "width": 3072,
+     "height": 4096
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZEbcsXb0AAAayz.jpg",
+     "width": 3058,
+     "height": 4096
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZEbjyGaUAADIRl.jpg",
+     "width": 2480,
+     "height": 3312
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121082378047086863",
    "url": "https://x.com/DeryaTR_/status/2121082378047086863",
    "author": {
@@ -10488,6 +10880,57 @@
    }
   },
   {
+   "id": "2130645057682464876",
+   "url": "https://x.com/filipugc/status/2130645057682464876",
+   "author": {
+    "handle": "filipugc",
+    "name": "filip"
+   },
+   "postedAt": "2026-12-09T12:45:41.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "海滨度假露台白比基尼女子对镜自拍",
+    "en": "Coastal resort terrace mirror selfie in white bikini"
+   },
+   "summary": {
+    "zh": "一张海滨度假村户外镜前自拍，作者提供了详细 JSON 提示词，要求模型在保留原图人物、构图和光照的基础上，将原本的红色比基尼替换为白色。",
+    "en": "An outdoor coastal resort mirror selfie of a woman in a white bikini, made by providing an original photo with a JSON prompt to recolor the red bikini to white."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/filipugc/status/2130645057682464876",
+    "text": "{\n\"image_type\": \"Ultra-photorealistic outdoor smartphone mirror selfie captured on a scenic coastal resort terrace, authentic summer vacation lifestyle photography with intense natural sunlight, realistic skin texture, expansive ocean views and subtle consumer-camera processing.\",\n\"aspect_ratio\": \"11:12 vertical\",\n\"subject\": {\n\"description\": \"Young adult woman with warm golden-tan skin, long straight dark brunette hair, defined feminine facial features and naturally athletic proportions, standing in front of a large outdoor mirror overlooking a dramatic mountainous coastline.\",\n\"face\": {\n\"shape\": \"Soft oval face with prominent cheekbones, a naturally defined jawline and gently tapered chin.\",\n\"eyes\": \"Almond-shaped dark brown eyes with relaxed eyelids, looking slightly upward toward the smartphone screen.\",\n\"eyebrows\": \"Thick dark brown eyebrows with clearly defined edges and pronounced natural arches.\",\n\"nose\": \"Straight, delicately defined nose with a softly rounded tip and subtle directional sunlight reflections.\",\n\"lips\": \"Full naturally shaped lips with a defined Cupid's bow and muted rosy-pink coloring.\",\n\"expression\": \"Calm, composed and confident expression with slightly pursed lips and a subtly elevated chin.\",\n\"skin\": \"Warm golden-tan complexion with realistic pores, subtle natural imperfections, authentic tonal variations and lightly sun-kissed cheeks.\",\n\"facial_details\": \"Natural facial asymmetry, softly sculpted cheekbones and irregular shadows across the forehead and eyes created by the raised hand and loose hair strands.\"\n},\n\"makeup\": {\n\"style\": \"Natural warm-toned summer soft-glam makeup.\",\n\"foundation\": \"Light natural-looking coverage with a soft satin finish preserving realistic skin texture.\",\n\"eyebrows\": \"Defined dark eyebrows with naturally feathered inner edges.\",\n\"eyelashes\": \"Dark curled eyelashes with subtle mascara.\",\n\"eyeliner\": \"Light dark definition along the upper lash line.\",\n\"blush\": \"Subtle warm peach-pink blush blended across the cheeks.\",\n\"bronzer\": \"Natural golden-bronze definition around the cheekbones and temples.\",\n\"lips\": \"Muted rosy-pink lip tint with a delicate satin finish.\",\n\"overall_finish\": \"Fresh sun-kissed appearance without excessive contouring, heavy foundation or artificial beauty filters.\"\n},\n\"hair\": {\n\"color\": \"Deep espresso brown, almost black.\",\n\"length\": \"Long hair extending below the shoulders and toward the middle of the back.\",\n\"texture\": \"Predominantly straight, smooth hair with subtle natural bends and slightly damp-looking strands.\",\n\"hairstyle\": \"Loose natural hairstyle with the upper sections swept backward by the raised hand.\",\n\"parting\": \"Subtle irregular center part with naturally displaced strands around the forehead.\",\n\"placement\": \"Most of the hair falls behind both shoulders, leaving the neckline and upper torso unobstructed.\",\n\"face_framing\": \"Several thin loose strands fall diagonally across the forehead and near the eyes.\",\n\"details\": \"Visible individual strands, realistic dark hair density, subtle natural flyaways and delicate sunlight reflections.\",\n\"critical_requirement\": \"Preserve the original long, dark, predominantly straight hairstyle and natural interaction between the raised hand and hairline.\"\n},\n\"physique\": {\n\"body_type\": \"Naturally athletic feminine physique with realistic anatomical proportions.\",\n\"shoulders\": \"Naturally rounded shoulders with subtle athletic definition.\",\n\"arms\": \"Toned arms with realistic muscle contours and natural joint positioning.\",\n\"waist\": \"Naturally defined waist with subtle abdominal contours.\",\n\"abdomen\": \"Relaxed abdomen with realistic skin texture, natural tonal variation and anatomically accurate navel.\",\n\"legs\": \"Naturally proportioned athletic thighs visible in the lower portion of the photograph.\",\n\"skin_finish\": \"Natural sun-kissed satin appearance with subtle reflective highlights across the shoulders and arms.\"\n}\n},\n\"clothing\": {\n\"garment\": \"Matching solid white two-piece bikini with minimalist construction.\",\n\"bikini_top\": {\n\"type\": \"Classic triangle bikini top with thin adjustable shoulder straps.\",\n\"primary_color\": \"Clean bright white with subtle natural ivory undertones.\",\n\"color_reference\": \"#FFFFFF\",\n\"construction\": \"Two triangular fabric cups connected by a narrow horizontal underbust band and small central connecting section.\",\n\"neckline\": \"Natural V-shaped neckline preserving the exact construction of the original red bikini.\",\n\"straps\": \"Thin matching white shoulder straps extending vertically over both shoulders.\",\n\"edges\": \"Clean narrow white seams following the triangular fabric panels.\",\n\"fabric\": \"Smooth opaque matte stretch swimwear material with subtle fine-knit texture, realistic stitching and natural elasticity.\",\n\"fit\": \"Natural close-fitting silhouette preserving the original garment shape, coverage and proportions.\",\n\"lighting_behavior\": \"Bright white highlights in direct sunlight, with subtle warm ivory and neutral-gray shadows following the natural fabric contours.\",\n\"branding\": \"Completely free of lettering, logos, decorative graphics and patterns.\",\n\"critical_requirement\": \"Replace the original red bikini top with a clean white bikini top. Preserve the exact original triangle construction, strap thickness, neckline, seams, coverage, shape and fit.\"\n},\n\"bikini_bottom\": {\n\"type\": \"Matching minimalist high-cut bikini bottoms.\",\n\"primary_color\": \"Identical clean white matching the bikini top.\",\n\"design\": \"Smooth triangular front panel with narrow side sections rising naturally over both hips.\",\n\"waistband\": \"Gently curved narrow waistband following the natural hip contours.\",\n\"fabric\": \"Opaque matte stretch swimwear material with realistic fine texture, subtle stitching and natural fabric tension.\",\n\"details\": \"Minimalist solid-colored construction without additional ties, decorative hardware, patterns or branding.\",\n\"lighting_behavior\": \"Natural white fabric highlights with realistic soft gray and warm beige shadows.\",\n\"critical_requirement\": \"Recolor the original red bikini bottoms to white while maintaining their exact original silhouette, waistband position, strap width, coverage and fabric construction.\"\n},\n\"global_clothing_instruction\": \"Only the bikini color should change. Do not modify the original garment construction or introduce additional clothing.\"\n},\n\"accessories\": {\n\"necklace\": {\n\"type\": \"Extremely fine delicate gold chain necklace.\",\n\"pendant\": \"Tiny horizontal oval or interlocking-loop-shaped metallic pendant.\",\n\"placement\": \"Resting naturally near the center of the collarbones.\",\n\"material\": \"Warm polished yellow-gold metal.\",\n\"details\": \"Subtle realistic metallic reflections, delicate individual chain links and natural draping.\"\n},\n\"bracelets\": {\n\"raised_hand_wrist\": {\n\"type\": \"Several thin delicate gold bangles or metallic bracelets.\",\n\"placement\": \"Around the wrist of the arm extending horizontally across the forehead.\",\n\"details\": \"Minimal polished metallic construction with subtle sunlight reflections.\"\n},\n\"phone_hand_wrist\": {\n\"type\": \"Bright blue resort-style wristband.\",\n\"color\": \"Vivid medium turquoise-blue.\",\n\"design\": \"Narrow flat wristband featuring several small circular white fastening details.\",\n\"placement\": \"Clearly visible around the wrist holding the smartphone.\",\n\"critical_requirement\": \"Preserve the original blue wristband. Do not recolor it to match the white bikini.\"\n}\n},\n\"rings\": {\n\"description\": \"Several small delicate metallic rings worn on the fingers of the raised hand.\",\n\"material\": \"Polished silver-toned or gold-toned metal.\",\n\"details\": \"Subtle sunlight reflections and physically realistic finger contact.\"\n},\n\"nails\": {\n\"length\": \"Medium-to-long manicured nails.\",\n\"shape\": \"Elegant almond shape with gently tapered tips.\",\n\"color\": \"Clean opaque ivory-white.\",\n\"finish\": \"Smooth glossy finish with realistic sunlight reflections.\"\n},\n\"tattoo\": {\n\"placement\": \"Small partially visible tattoo on the outer upper thigh on the left side of the image.\",\n\"design\": \"Subtle dark ornamental or abstract linework.\",\n\"appearance\": \"Naturally embedded ink with realistic skin interaction and softly defined edges.\"\n},\n\"other\": \"No sunglasses, hat, handbag or additional distracting accessories.\"\n},\n\"smartphone\": {\n\"type\": \"Modern premium smartphone with a triple-lens rear camera system.\",\n\"orientation\": \"Vertical portrait orientation.\",\n\"case\": {\n\"color\": \"Muted pale blue-gray.\",\n\"material\": \"Smooth matte protective phone case.\",\n\"design\": \"Simple case featuring a small decorative peach-pink double-circle graphic near its center.\",\n\"lettering\": \"Completely omit all readable lettering, brand names and typography while preserving the original case color and decorative graphic.\"\n},\n\"camera_module\": {\n\"shape\": \"Rounded square rear camera housing.\",\n\"lenses\": \"Three prominent black circular camera lenses with realistic optical reflections.\",\n\"details\": \"Small additional flash and sensor elements within the camera housing.\"\n},\n\"placement\": \"Held vertically in the raised hand on the right side of the photograph, immediately beside and slightly above the subject's face.\",\n\"interaction\": \"Fingers naturally extend across the back and side of the smartphone, with the white manicure clearly visible.\",\n\"details\": \"Accurate smartphone proportions, realistic hand contact, subtle lens reflections and natural material texture.\"\n},\n\"pose\": {\n\"body_position\": \"Standing upright directly in front of a large outdoor mirror, with the torso facing almost directly toward the reflective surface.\",\n\"head_position\": \"Head tilted gently backward and slightly toward the right side of the image.\",\n\"chin\": \"Chin raised noticeably, creating a confident upward-facing facial angle.\",\n\"gaze\": \"Looking toward the smartphone screen rather than directly into the mirror.\",\n\"left_arm_in_image\": {\n\"position\": \"Raised outward and upward beside the head, bent naturally at the elbow.\",\n\"elbow\": \"Extends prominently toward the upper-left side of the photograph.\",\n\"forearm\": \"Runs diagonally and almost horizontally above the forehead.\",\n\"hand\": \"Palm resting gently across the top of the forehead and hairline.\",\n\"fingers\": \"Fingers naturally spread and softly curved across the dark hair, partially shielding the face from direct sunlight.\"\n},\n\"right_arm_in_image\": {\n\"position\": \"Raised beside the face with the elbow bent naturally.\",\n\"forearm\": \"Extends upward toward the vertically held smartphone.\",\n\"hand\": \"Naturally gripping the smartphone with relaxed fingers positioned across the case.\",\n\"wrist\": \"Bright blue wristband remains prominently visible.\"\n},\n\"shoulders\": \"Naturally asymmetrical shoulders following the raised-arm positions.\",\n\"torso\": \"Upright posture with subtle natural abdominal definition and minimal rotation.\",\n\"hips\": \"Relaxed hips with a slight natural weight shift.\",\n\"legs\": \"Standing with both legs relatively close together, continuing beyond the bottom edge of the frame.\",\n\"overall_feeling\": \"Spontaneous summer vacation mirror selfie with natural body language, confident posture and realistic asymmetry.\"\n},\n\"environment\": {\n\"location\": \"Elevated luxury coastal resort terrace overlooking a dramatic dry mountainous landscape, sandy beach and expansive blue ocean.\",\n\"terrace_floor\": {\n\"material\": \"Traditional irregular natural flagstone paving.\",\n\"construction\": \"Large irregular polygonal stone slabs separated by broad pale cream mortar joints.\",\n\"colors\": [\n\"Muted dusty rose\",\n\"Weathered terracotta\",\n\"Warm beige\",\n\"Pale brown\",\n\"Soft gray\",\n\"Muted taupe\"\n],\n\"texture\": \"Realistic rough mineral surfaces, subtle weathering, irregular stone edges and natural tonal variations.\",\n\"position\": \"Occupies the entire lower background and foreground surrounding the subject.\",\n\"perspective\": \"Stone slabs become progressively smaller toward the distant terrace wall.\",\n\"lighting\": \"Strong natural sunlight illuminates the paving, revealing its warm muted colors and irregular texture.\"\n},\n\"terrace_wall\": {\n\"type\": \"Low solid outdoor parapet wall.\",\n\"color\": \"Warm sandy beige with subtle peach undertones.\",\n\"material\": \"Smooth matte stucco or painted concrete.\",\n\"top_edge\": \"Broad pale cream stone coping running horizontally behind the subject.\",\n\"position\": \"Extends across the middle background behind the woman's torso.\",\n\"details\": \"Subtle natural weathering, realistic edge shadows and gently uneven surface texture.\"\n},\n\"greenery\": {\n\"hedge\": \"Dense low hedge composed of glossy dark-green tropical leaves immediately behind the beige parapet wall.\",\n\"palm_tree\": \"Large tropical palm fronds extending inward from the left edge of the photograph.\",\n\"palm_details\": \"Long narrow green leaflets with natural yellow-green highlights, realistic overlapping foliage and subtle wind displacement.\",\n\"placement\": \"Palm foliage fills much of the left background while the hedge extends horizontally behind the subject.\",\n\"lighting\": \"Bright sunlight produces vivid green highlights and deep organic shadows between individual leaves.\"\n},\n\"white_framework\": {\n\"type\": \"Large white rectangular architectural framework or terrace enclosure.\",\n\"construction\": \"Thick white vertical posts intersected by broad horizontal crossbars, creating large open rectangular sections.\",\n\"left_post\": \"Prominent vertical white support extending through the left portion of the photograph.\",\n\"central_post\": \"Second thick vertical white support immediately behind the smartphone and raised arm.\",\n\"upper_crossbar\": \"Broad horizontal white beam extending across the upper part of the image.\",\n\"lower_crossbar\": \"Horizontal white beam partially visible behind the hedge and distant coastal scenery.\",\n\"material\": \"Matte white painted timber or metal.\",\n\"details\": \"Clean straight edges, subtle surface weathering and realistic directional sunlight shadows.\",\n\"critical_requirement\": \"Preserve the original positions, proportions and rectangular geometry of the white architectural framework.\"\n},\n\"mountain\": {\n\"position\": \"Dominates the upper-left and central distant background.\",\n\"shape\": \"Large rugged coastal mountain descending diagonally from the upper-left corner toward the ocean on the right.\",\n\"surface\": \"Dry rocky terrain with irregular ridges, steep slopes and sparse natural vegetation.\",\n\"colors\": \"Muted gray-brown, dusty beige, pale olive and weathered stone tones.\",\n\"details\": \"Fine natural geological textures, layered rocky formations and subtle atmospheric haze.\",\n\"perspective\": \"Distant mountain remains recognizable and expansive without appearing artificially enlarged.\"\n},\n\"coastal_landscape\": {\n\"beach\": \"Long pale golden sandy beach curving naturally along the base of the mountain.\",\n\"position\": \"Visible in the upper-right background between the rocky hillside and blue ocean.\",\n\"vegetation\": \"Irregular green landscaped patches and dry sandy terrain extending inland from the coastline.\",\n\"architecture\": \"Small scattered distant resort buildings and understated coastal structures partially visible near the mountain base.\",\n\"details\": \"Natural terrain variations, pale walking paths and subtle distant environmental texture.\"\n},\n\"ocean\": {\n\"position\": \"Occupies the upper-right background beyond the sandy beach.\",\n\"primary_color\": \"Natural medium turquoise-blue.\",\n\"secondary_colors\": \"Deep muted ocean blue, pale aqua and soft seafoam white near the shoreline.\",\n\"surface\": \"Gently textured distant water with small white breaking waves along the sandy coast.\",\n\"horizon\": \"Subtle nearly horizontal distant ocean horizon blending into the pale blue sky.\",\n\"details\": \"Realistic atmospheric perspective, natural coastline curvature and visible white surf.\"\n},\n\"sky\": {\n\"color\": \"Bright pale cyan-blue with subtle natural atmospheric gradients.\",\n\"clouds\": \"Mostly clear sky without prominent clouds.\",\n\"visibility\": \"Visible through the large rectangular architectural openings above the mountain and ocean.\",\n\"appearance\": \"Slightly hazy bright coastal daylight rather than an artificially saturated blue sky.\"\n},\n\"mirror\": {\n\"type\": \"Large outdoor full-length mirror.\",\n\"visibility\": \"Mirror edges mostly outside the photograph.\",\n\"reflection\": \"Physically plausible reflection of the woman, smartphone, terrace architecture, mountain, beach and ocean.\",\n\"surface\": \"Natural reflective glass with subtle consumer-camera softness.\",\n\"critical_requirement\": \"The scene must read as a genuine mirror selfie, including the visible smartphone and coherent reflected environment.\"\n},\n\"atmosphere\": \"Sunny, quiet elevated coastal resort terrace with expansive mountainous ocean views, warm architectural materials, tropical vegetation and an authentic vacation atmosphere.\"\n},\n\"composition\": {\n\"framing\": \"Nearly square vertical three-quarter-length mirror selfie extending from above the raised hands to approximately mid-thigh.\",\n\"subject_placement\": \"Woman positioned centrally, occupying most of the middle and lower portions of the photograph.\",\n\"face_placement\": \"Face centered approximately 50 percent across the frame and 25 percent down from the top.\",\n\"headroom\": \"Moderate space above the raised hands and smartphone, revealing the white architectural framework and distant mountain.\",\n\"camera_angle\": \"Nearly straight-on mirror reflection from a smartphone held slightly above the subject's eye level.\",\n\"camera_distance\": \"Approximately 0.8 to 1.5 meters between the subject and mirror.\",\n\"perspective\": \"Natural smartphone mirror-selfie perspective with minimal wide-angle distortion and realistic anatomical proportions.\",\n\"foreground\": \"Subject's raised arms, white bikini, dark hair, smartphone, delicate jewelry and naturally positioned legs.\",\n\"middle_ground\": \"Warm beige parapet wall, dense green hedge, palm fronds and white rectangular architectural framework.\",\n\"background\": \"Expansive rugged coastal mountain, sandy beach, landscaped terrain, blue ocean and pale cyan sky.\",\n\"ground_visibility\": \"Large uninterrupted sections of irregular flagstone paving visible around both sides of the subject and behind her legs.\",\n\"cropping\": \"Lower legs and feet remain outside the bottom boundary. Raised hands and smartphone remain fully visible.\",\n\"visual_structure\": \"Strong vertical and horizontal architectural lines contrast with the triangular raised-arm pose, descending mountain slope and irregular flagstone pavement.\",\n\"depth_of_field\": \"Relatively deep natural smartphone focus, preserving recognizable detail in the subject, terrace and distant coastline.\",\n\"critical_requirement\": \"Preserve the exact original centered mirror-selfie composition, raised-arm silhouette, smartphone placement, subject scale, mountain position and surrounding terrace geometry.\"\n},\n\"lighting\": {\n\"primary_source\": \"Intense direct natural midday sunlight in a bright coastal resort environment.\",\n\"secondary_source\": \"Subtle reflected ambient daylight from the pale stone terrace, white architectural framework and surrounding coastal surfaces.\",\n\"direction\": \"Strong directional sunlight arriving from above and slightly from the upper-left side of the photograph.\",\n\"quality\": \"Hard, bright natural sunlight with clearly defined cast shadows and strong tonal contrast.\",\n\"facial_lighting\": \"Uneven direct sunlight illuminates portions of the cheeks, nose, lips and jawline, while the raised hand creates distinct irregular shadows across the forehead and eyes.\",\n\"arm_lighting\": \"Strong warm sunlight illuminates the raised forearms and outer shoulders, creating realistic dimensional contrast.\",\n\"body_lighting\": \"Natural golden highlights across the shoulders and upper torso, transitioning into deeper warm shadows around the abdomen and lower body.\",\n\"hair_lighting\": \"Subtle bright reflections along exposed dark hair strands with deep natural shadows throughout the hairstyle.\",\n\"bikini_lighting\": \"Clean bright white fabric highlights in direct sunlight, with realistic neutral-gray and warm ivory shadows following the fabric folds and contours.\",\n\"jewelry_lighting\": \"Small sharp metallic sunlight reflections across the necklace, rings and delicate bracelets.\",\n\"background_lighting\": \"Bright natural sunlight illuminates the white framework, green foliage, beige parapet and irregular stone paving.\",\n\"distant_lighting\": \"Slight atmospheric haze softens contrast across the distant mountain, beach and ocean.\",\n\"shadow_behavior\": \"Strong realistic cast shadows beneath the raised arms, across the forehead, around the torso and along the architectural framework.\",\n\"exposure\": \"Bright outdoor exposure with pronounced directional contrast, preserving realistic skin texture and recognizable distant environmental details.\",\n\"white_balance\": \"Natural neutral-warm daylight balance with golden skin tones, warm sandy architectural colors and cool blue ocean tones.\",\n\"critical_requirement\": \"Preserve the original photograph's hard midday sunlight, exact shadow placement, skin coloration, environmental brightness and overall exposure. The white bikini must retain realistic material texture without becoming overexposed.\"\n},\n\"camera_settings\": {\n\"device\": \"Modern premium smartphone rear-facing camera.\",\n\"capture_method\": \"Handheld outdoor mirror selfie.\",\n\"focal_length_equivalent\": \"Approximately 26-28mm wide-angle lens.\",\n\"aperture_equivalent\": \"Approximately f/1.8-f/2.2.\",\n\"iso\": \"Low ISO appropriate for intense natural outdoor daylight.\",\n\"shutter_speed\": \"Fast shutter speed sufficient to preserve individual hair strands and fine environmental details.\",\n\"focus\": \"Automatic smartphone focus prioritizing the reflected subject and smartphone while retaining distant landscape detail.\",\n\"sharpness\": \"Natural consumer-camera sharpness with slightly softened fine facial details and realistic environmental textures.\",\n\"dynamic_range\": \"Typical smartphone dynamic range with strong sunlight highlights, moderately compressed shadows and realistic atmospheric depth.\",\n\"image_texture\": \"Subtle digital grain, light JPEG compression and authentic smartphone processing.\",\n\"resolution_character\": \"High-quality casually uploaded social media photograph rather than pristine professional commercial photography.\",\n\"processing\": \"Minimal automatic exposure and white-balance correction without artificial portrait-mode background blur, excessive HDR or aggressive beauty processing.\"\n},\n\"color_grading\": {\n\"style\": \"Natural warm coastal vacation smartphone photography with strong midday contrast, subdued earthy tones and authentic summer colors.\",\n\"palette\": [\n\"Warm golden-tan skin tones\",\n\"Clean bright white bikini\",\n\"Subtle ivory-white fabric highlights\",\n\"Deep espresso-black hair\",\n\"Muted rosy-pink lips\",\n\"Delicate yellow-gold jewelry\",\n\"Bright turquoise-blue wristband\",\n\"Muted pale blue-gray smartphone case\",\n\"Warm sandy-beige terrace wall\",\n\"Weathered dusty-rose flagstone paving\",\n\"Muted terracotta and gray stone slabs\",\n\"Rich green tropical foliage\",\n\"Matte white architectural framework\",\n\"Muted gray-brown coastal mountain\",\n\"Pale golden sandy beach\",\n\"Natural turquoise-blue ocean\",\n\"Soft pale cyan-blue sky\"\n],\n\"contrast\": \"Medium-to-high natural contrast created by intense direct sunlight and realistic deep directional shadows.\",\n\"saturation\": \"Moderate natural saturation with vivid green foliage and ocean colors, balanced by muted earthy architectural tones.\",\n}"
+   },
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7263,
+    "likes": 178,
+    "replies": 1,
+    "reposts": 11,
+    "bookmarks": 228,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZGSVsUbsAACWyQ.jpg",
+     "width": 1203,
+     "height": 1308
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121765678382252363",
    "url": "https://x.com/AIna_artmusic/status/2121765678382252363",
    "author": {
@@ -10727,6 +11170,56 @@
      "url": "https://pbs.twimg.com/media/HX9c2vqaAAAKIfj.jpg",
      "width": 880,
      "height": 1168
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130780778313203889",
+   "url": "https://x.com/a0mUYucgm3JTJp9/status/2130780778313203889",
+   "author": {
+    "handle": "a0mUYucgm3JTJp9",
+    "name": "izumi"
+   },
+   "postedAt": "2026-12-09T21:45:00.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "ja",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "双马尾蓝蝴蝶结少女卧室比耶眨眼动画",
+    "en": "Winking twin-tailed anime girl in cozy room, animation"
+   },
+   "summary": {
+    "zh": "名为“363 居家时光”的作品，作者表示使用 ChatGPT Images 2.6 与 happywan 720p 制作，并通过分辨率提升软件进行了编辑。",
+    "en": "A work titled \"Time at Home\" (363) made with ChatGPT Images 2.6, HappyWan at 720p, and upscaling software."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "HappyWan"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6949,
+    "likes": 406,
+    "replies": 9,
+    "reposts": 35,
+    "bookmarks": 95,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130669586823667713/vid/avc1/720x958/NcioOLVMTe8I7MoI.mp4",
+     "poster": "https://pbs.twimg.com/media/HZGqDbGaYAAANrZ.jpg",
+     "width": 1668,
+     "height": 2224,
+     "durationSec": 43
     }
    ],
    "evidence": {
@@ -11916,6 +12409,58 @@
      "url": "https://pbs.twimg.com/media/HXqtwLqacAALNEx.jpg",
      "width": 880,
      "height": 1168
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130809655219704239",
+   "url": "https://x.com/littlepulse4/status/2130809655219704239",
+   "author": {
+    "handle": "littlepulse4",
+    "name": "Little Pulse"
+   },
+   "postedAt": "2026-12-09T23:39:44.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "3D 动画爱情短片：两名男子温柔相拥",
+    "en": "3D-animated romantic short film of two men embracing"
+   },
+   "summary": {
+    "zh": "名为《ALMOST MET》的短片，讲述两人在同一条街上屡次擦肩而过直到被一只猫留住脚步的故事，在 Higgsfield 中使用 GPT Image 2.6、MAGI-2 与 ElevenLabs Music v2.5 制作。",
+    "en": "A short film titled \"ALMOST MET\" about two people passing on the same street until a cat stops them, made in Higgsfield with GPT Image 2.6, MAGI-2, and ElevenLabs Music v2.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "MAGI-2",
+    "ElevenLabs Music v2.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5044,
+    "likes": 232,
+    "replies": 3,
+    "reposts": 19,
+    "bookmarks": 46,
+    "checkedAt": "2026-12-11T01:23:24.519Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130809321281765376/vid/avc1/1280x720/nlzkZICKkTZDV5BO.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130809321281765376/img/maVyOpAK5XVJm7tS.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 85
     }
    ],
    "evidence": {

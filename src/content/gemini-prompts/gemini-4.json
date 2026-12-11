@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-10T01:39:52.023Z",
- "statsCheckedAt": "2026-12-10T01:32:20.433Z",
+ "updatedAt": "2026-12-11T01:36:45.295Z",
+ "statsCheckedAt": "2026-12-11T01:28:01.754Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -7154,6 +7154,60 @@
    }
   },
   {
+   "id": "2130705585272410116",
+   "url": "https://x.com/iamtanzil_/status/2130705585272410116",
+   "author": {
+    "handle": "iamtanzil_",
+    "name": "Tanzil Chowdhury"
+   },
+   "postedAt": "2026-12-09T16:46:12.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "tl",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "网页设计与生成图像结合效果",
+    "en": "Website design with generated visuals"
+   },
+   "summary": {
+    "zh": "展示了一个使用 Gemini 4 Neon 和 Nano Banana 3 制作的网页设计，并在后续回复中附带了网页模板库链接。",
+    "en": "Showcased a web design made with Gemini 4 Neon and Nano Banana 3, with a follow-up link to a website template library."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 47699,
+    "likes": 753,
+    "replies": 19,
+    "reposts": 37,
+    "bookmarks": 610,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130704637984694272/vid/avc1/1156x720/k8pJ021iFS5O-nNj.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130704637984694272/img/4HmvmhbyXoN7p1ZT.jpg",
+     "width": 1736,
+     "height": 1080,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110087305163854042",
    "url": "https://x.com/luckeyfaraday/status/2110087305163854042",
    "author": {
@@ -7260,6 +7314,60 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130641290241196237",
+   "url": "https://x.com/gf_t97/status/2130641290241196237",
+   "author": {
+    "handle": "gf_t97",
+    "name": "ゴトウシュウヘイ"
+   },
+   "postedAt": "2026-12-09T12:30:43.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "游戏着色器调整演示",
+    "en": "Game shader adjustment demo"
+   },
+   "summary": {
+    "zh": "作者让 Gemini 4 Neon 为其正在开发的游戏中竹林小路调整着色器，并表示相比 Nano Banana 3 更满意前者的效果，后续还整理了制作过程文章。",
+    "en": "Had Gemini 4 Neon adjust the shaders for a bamboo forest path in a game in development, preferring it over Nano Banana 3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 47045,
+    "likes": 558,
+    "replies": 19,
+    "reposts": 24,
+    "bookmarks": 331,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130639511671689217/vid/avc1/1280x720/8g_khwtJRAEBg2pF.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130639511671689217/img/Z7QZtY4xIJVetbG7.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 14
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -8336,6 +8444,66 @@
      "width": 1080,
      "height": 1192,
      "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130520010221355298",
+   "url": "https://x.com/akokoi1/status/2130520010221355298",
+   "author": {
+    "handle": "akokoi1",
+    "name": "WY"
+   },
+   "postedAt": "2026-12-09T04:28:48.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "可游玩的网页版《地下城与勇士》",
+    "en": "Playable Dungeon & Fighter web game"
+   },
+   "summary": {
+    "zh": "作者用一句提示词耗时 50 分钟，通过 Gemini 4 Neon 结合 Nano Banana 3 生成图像素材，制作了一款可玩的《地下城与勇士》网页游戏，并用 Google Flow Music 补全了音效和配乐。",
+    "en": "Built a playable Dungeon & Fighter web game in 50 minutes using Gemini 4 Neon and Nano Banana 3 for image assets, plus Google Flow Music for audio."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/akokoi1/status/2130520010221355298",
+    "text": "帮我做一个地下城与勇士的网页游戏，图片素材通过 Nano Banana 3 的能力生成"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Google Flow Music"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 42742,
+    "likes": 266,
+    "replies": 46,
+    "reposts": 25,
+    "bookmarks": 212,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130514362028998656/vid/avc1/1096x720/wT5jRHrj8c2ptcRA.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130514362028998656/img/afMIvEgVt4YpEfty.jpg",
+     "width": 1644,
+     "height": 1080,
+     "durationSec": 55
     }
    ],
    "evidence": {
@@ -9791,6 +9959,67 @@
    }
   },
   {
+   "id": "2130668532962570463",
+   "url": "https://x.com/Zyphorrl/status/2130668532962570463",
+   "author": {
+    "handle": "Zyphorrl",
+    "name": "Zyphor"
+   },
+   "postedAt": "2026-12-09T14:18:58.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "可喂食的交互式锦鲤池塘",
+    "en": "Interactive koi pond you can feed"
+   },
+   "summary": {
+    "zh": "作者用同一提示词对比了 Claude Opus 5.5 和 Gemini 4 Argon 制作可喂食锦鲤池塘的效果：Opus 生成了细节丰富的自然池塘，而 Gemini 的池塘在喂食时会出现像排水口一样的漩涡并吸走鱼群。",
+    "en": "Compared Claude Opus 5.5 and Gemini 4 Argon on an interactive koi pond prompt; Opus built a detailed garden pond while Gemini created a low-poly pond with a whirlpool drain effect."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/Zyphorrl/status/2130668532962570463",
+    "text": "a koi pond you can feed"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 36133,
+    "likes": 508,
+    "replies": 4,
+    "reposts": 10,
+    "bookmarks": 380,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130668471306330113/vid/avc1/1280x720/0uEt_da237EYgfQ5.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130668471306330113/img/q136E1WwpgMjF-Rv.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124148150525128836",
    "url": "https://x.com/DeepBlueX0/status/2124148150525128836",
    "author": {
@@ -10258,6 +10487,58 @@
      "url": "https://pbs.twimg.com/media/HYOSWnhWoAAKlgd.jpg",
      "width": 1258,
      "height": 1502
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130658474787037457",
+   "url": "https://x.com/MobWeth/status/2130658474787037457",
+   "author": {
+    "handle": "MobWeth",
+    "name": "MobΞth"
+   },
+   "postedAt": "2026-12-09T13:39:00.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "in",
+   "kind": "work",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "动作角色扮演游戏原型",
+    "en": "Action RPG gameplay prototype"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Hydrogen 为 PlayJadebound 制作了一个类似《原神》风格的游戏玩法原型。",
+    "en": "Built a Genshin Impact-style game prototype for PlayJadebound using Gemini 4 Hydrogen."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 32803,
+    "likes": 179,
+    "replies": 29,
+    "reposts": 5,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130658409066467328/vid/avc1/1280x720/tLDIBDg6tKkYCvta.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130658409066467328/img/vcx4qHWxK6pVVGCj.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 10
     }
    ],
    "evidence": {
@@ -10823,6 +11104,60 @@
    }
   },
   {
+   "id": "2130799830436020512",
+   "url": "https://x.com/tomkrcha/status/2130799830436020512",
+   "author": {
+    "handle": "tomkrcha",
+    "name": "Tom Krcha"
+   },
+   "postedAt": "2026-12-09T23:00:42.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "交互式界面设计作品",
+    "en": "Interactive UI design showcase"
+   },
+   "summary": {
+    "zh": "展示了使用 Gemini 4 Neon 在 Pen.dev 中生成的界面设计，并分享了设计文件链接。",
+    "en": "Showcased a UI design created with Gemini 4 Neon in Pen.dev and shared the design file."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Pen.dev"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 30701,
+    "likes": 671,
+    "replies": 13,
+    "reposts": 18,
+    "bookmarks": 458,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130799644284493824/vid/avc1/1280x720/Ru8vO_siQqI436Qt.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130799644284493824/img/e-mLqWiu8aoQTeDP.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 27
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110522878701736446",
    "url": "https://x.com/higgsfield_ai/status/2110522878701736446",
    "author": {
@@ -10926,6 +11261,63 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 188
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130720639959114117",
+   "url": "https://x.com/uixninja/status/2130720639959114117",
+   "author": {
+    "handle": "uixninja",
+    "name": "uixNinja"
+   },
+   "postedAt": "2026-12-09T17:46:02.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "sim",
+   "title": {
+    "zh": "交互式全球海运贸易三维模拟",
+    "en": "Interactive 3D global maritime trade simulation"
+   },
+   "summary": {
+    "zh": "作者历时 5 天、经过 554 次提示词与 162 次视觉审查，使用 Gemini 4 Neon High 构建了交互式 3D 全球海运贸易模拟。",
+    "en": "Built an interactive 3D global maritime trade simulation with Gemini 4 Neon High over 5 days, 554 prompts, and 162 visual reviews."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/uixninja/status/2130720639959114117",
+    "text": "What happens to global trade if we close the Suez Canal, the Strait of Hormuz, or the Panama Canal?"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 30616,
+    "likes": 672,
+    "replies": 27,
+    "reposts": 73,
+    "bookmarks": 682,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130720396743737344/vid/avc1/1280x720/t_yMkMJt0Sj6heR8.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130720396743737344/img/qMJ-jFQfB_K3hf10.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 14
     }
    ],
    "evidence": {
@@ -17248,6 +17640,60 @@
    }
   },
   {
+   "id": "2130508264093917554",
+   "url": "https://x.com/miumiu1919810/status/2130508264093917554",
+   "author": {
+    "handle": "miumiu1919810",
+    "name": "moonbow"
+   },
+   "postedAt": "2026-12-09T03:42:07.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "雪绒大冒险网页游戏",
+    "en": "Aemeath Adventure browser game"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 制作了网页游戏《雪绒大冒险》并发布试玩链接，称其综合体验不输 Opus。",
+    "en": "Built a web game (Xuerong Adventure) with Gemini 4 Neon and shared playable links, noting the model is comparable to Opus."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17094,
+    "likes": 358,
+    "replies": 8,
+    "reposts": 28,
+    "bookmarks": 77,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130508235216125952/vid/avc1/1280x576/CBmIOtr3mLHxZs4X.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130508235216125952/img/KXnCiGX0HANojiA0.jpg",
+     "width": 1280,
+     "height": 576,
+     "durationSec": 22
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2129804659716243940",
    "url": "https://x.com/chetaslua/status/2129804659716243940",
    "author": {
@@ -21139,6 +21585,60 @@
    }
   },
   {
+   "id": "2130746289814139134",
+   "url": "https://x.com/thtbee_/status/2130746289814139134",
+   "author": {
+    "handle": "thtbee_",
+    "name": "Bee"
+   },
+   "postedAt": "2026-12-09T19:27:57.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "迭代生成的游戏级质感 3D 场景",
+    "en": "Game-style 3D scene from iterative loop"
+   },
+   "summary": {
+    "zh": "作者耗时约 4.5 小时，将 Gemini 4 Neon 与 Nano Banana 3 图像生成及审查反馈循环结合，迭代制作出 3D 游戏场景。",
+    "en": "Created a 3D game scene over 4.5 hours using Gemini 4 Neon in an iterative feedback loop with Nano Banana 3 image generation and a critique agent."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9426,
+    "likes": 236,
+    "replies": 14,
+    "reposts": 6,
+    "bookmarks": 99,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130744689833967616/vid/avc1/1280x720/wLLHF3q1IVnFtzlz.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130744689833967616/img/yC8yPtBI1N_DQQxz.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 59
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2129286713595850935",
    "url": "https://x.com/zodchiii/status/2129286713595850935",
    "author": {
@@ -21549,6 +22049,58 @@
      "url": "https://pbs.twimg.com/media/HXPyUd6W0AAPgjy.jpg",
      "width": 2400,
      "height": 1497
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130648626687066217",
+   "url": "https://x.com/techartist_/status/2130648626687066217",
+   "author": {
+    "handle": "techartist_",
+    "name": "Techartist"
+   },
+   "postedAt": "2026-12-09T12:59:52.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "计算机原理交互式教学页面",
+    "en": "Interactive lesson on how computers work"
+   },
+   "summary": {
+    "zh": "展示了一个使用 Gemini 4 Neon 制作的“计算机工作原理”交互式课程预览。",
+    "en": "Shared a preview of interactive lessons on how computers work built with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 8945,
+    "likes": 203,
+    "replies": 13,
+    "reposts": 18,
+    "bookmarks": 161,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130647488571084801/vid/avc1/960x720/GDrS1HNssHUeB_8k.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130647488571084801/img/GifNyeOuK7D_YWAb.jpg",
+     "width": 1440,
+     "height": 1080,
+     "durationSec": 13
     }
    ],
    "evidence": {
@@ -22022,6 +22574,65 @@
      "width": 1440,
      "height": 1440,
      "durationSec": 38
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130554951722307820",
+   "url": "https://x.com/pankajkumar_dev/status/2130554951722307820",
+   "author": {
+    "handle": "pankajkumar_dev",
+    "name": "Pankaj Kumar"
+   },
+   "postedAt": "2026-12-09T06:47:38.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "krypton"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "隐藏在森林中的神庙",
+    "en": "Temple hidden in a forest"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中让模型生成了一个隐藏在森林中的神庙场景，并称当时 Gemini 4 Neon 可能路由到了 Krypton。",
+    "en": "A scene of a temple hidden in a forest generated in Antigravity while Gemini 4 Neon was allegedly routing to Krypton."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/pankajkumar_dev/status/2130554951722307820",
+    "text": "build a temple hidden in a forest"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8160,
+    "likes": 149,
+    "replies": 18,
+    "reposts": 11,
+    "bookmarks": 29,
+    "checkedAt": "2026-12-11T01:28:01.754Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130552089898336256/vid/avc1/1106x720/ECfrjADxpRrZ3evD.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130552089898336256/img/5op3FZXnLEb0xvUa.jpg",
+     "width": 1660,
+     "height": 1080,
+     "durationSec": 31
     }
    ],
    "evidence": {
