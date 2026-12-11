@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { findWork, PERSON_REF, workNode } from "@/lib/profiles";
+import { GEO_SKILLS } from "@/lib/geo-skills";
 import { withSocialCards } from "@/lib/social";
 import ToolsClient from "./ToolsClient";
 import CopyCommandButton from "./CopyCommandButton";
@@ -437,6 +438,33 @@ export default async function ToolsPage({
             </article>
           ))}
         </div>
+      </section>
+
+      {/* 开源 GEO / SEO Skills：每个详情页一条直达链接（2026-12-11：新页要有内链才容易被抓取和收录） */}
+      <section id="geo-skills" className="mb-14 scroll-mt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <h2 className="text-xl font-bold text-gray-900">
+            {isZh
+              ? `${GEO_SKILLS.length} 套开源 GEO / SEO Agent Skills`
+              : `${GEO_SKILLS.length} Open-Source GEO / SEO Agent Skills`}
+          </h2>
+          <Link href={`/${lang}/skills`} className="text-sm font-medium text-blue-600 hover:underline">
+            {isZh ? "全部 Skills 与安装方法 →" : "All skills & install guide →"}
+          </Link>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5">
+          {GEO_SKILLS.map((skill) => (
+            <li key={skill.slug} className="text-sm leading-relaxed">
+              <Link
+                href={`/${lang}/skills/${skill.slug}`}
+                className="font-medium text-gray-900 hover:text-blue-600 hover:underline"
+              >
+                {skill.title[lang]}
+              </Link>
+              <span className="text-gray-400"> · {skill.category[lang]}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* 精选第三方出海与 AI 工具库 */}

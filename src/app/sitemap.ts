@@ -57,7 +57,7 @@ const STATIC_PATHS = [
   "/geo/top50-ai-ceos", // a16z Top 50 Gen AI 产品 CEO 实体健康度月榜 + 免费实体体检
   "/geo/entity-checker", // 免费创始人与品牌 GEO 实体健康度体检工具（DeepSeek 免费版 + $1 实时 SERP/ChatGPT 高级版）
   "/skills", // 开源 GEO / SEO Agent Skills 落地页索引（il.ly/skills/<slug> 模式）
-  "/contact",
+  // "/contact" 已 301 到 /services（next.config.ts），不进 sitemap：sitemap 只放返回 200 的规范网址（2026-12-11）
   "/sitemap-html",
   "/privacy",
   "/terms",

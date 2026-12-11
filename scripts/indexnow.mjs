@@ -129,6 +129,16 @@ function urlsForFile(file) {
   if (file === "src/lib/go-global.ts" || file === "src/lib/go-global-guides.ts")
     return both("/go-global");
 
+  // 开源 GEO / SEO Skills：数据在 src/lib/geo-skills.ts，页面在 src/app/[lang]/skills/。改了就推列表页和全部详情页。
+  // 2026-12-11 之前这个页型不在映射里，12 月初上线时没推过；同一天查 20 个详情页，Google 一个都没收录。
+  if (file === "src/lib/geo-skills.ts" || file.startsWith("src/app/[lang]/skills/")) {
+    let slugs = [];
+    try {
+      slugs = [...fs.readFileSync("src/lib/geo-skills.ts", "utf8").matchAll(/^\s+slug: "([a-z0-9-]+)",/gm)].map((m) => m[1]);
+    } catch {}
+    return [...both("/skills"), ...slugs.flatMap((slug) => both(`/skills/${slug}`))];
+  }
+
   // 核心静态/专题路由页面（geo / research / go-global / tools / contact / services / about / handbook / ai-learning-guide / backlink-spam-list / club）
   const appPage = file.match(
     /^src\/app\/\[lang\]\/(geo|research|go-global|tools|contact|services|about|handbook|ai-learning-guide|backlink-spam-list|club)(?:\/(.*))?\/[^/]+\.tsx?$/

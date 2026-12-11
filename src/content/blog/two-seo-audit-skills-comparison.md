@@ -110,5 +110,6 @@ cp -r seo-audit-skill ~/.claude/skills/
 - [JeffLi1993/seo-audit-skill](https://github.com/JeffLi1993/seo-audit-skill) — Python+LLM混合架构SEO检测
 - [Agent Skills Hub](https://agentskillshub.top) — AI Agent Skills聚合站，收录和推荐优质的Claude Code Skills
 - [OpenClaw](https://openclaw.com) — Claude Code Skills聚合平台
+- 我自己开源的两套审计 Skill：[Next.js / SaaS 技术 SEO 与抓取预算上线前审计](/zh/skills/technical-seo-crawl-budget)、[SEO / GEO 内容工厂流水线质检](/zh/skills/seo-content-factory-audit)
 
 > 更多AI工具和Skills推荐请查看 [AI工具页面](/zh/tools)，或访问 [Agent Skills Hub](https://agentskillshub.top) 发现更多优质Skills。

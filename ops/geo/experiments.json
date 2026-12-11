@@ -208,6 +208,14 @@
     {
       "date": "2026-12-11",
       "note": "冻结页改动（/en/services，Jason 12-11 同意）：(1) PR #39（12-11 06:37 UTC 合并）：服务页「微信 GoSail_AI」按钮点击后弹出小窗（复制结果、微信号、二维码、在微信里怎么加），复制失败时提示手动复制并记 wechat_copy_failed。小窗只在点击后渲染，冻结页 HTML/RSC 改前改后 66/66 一致（屏蔽构建号、哈希文件名和模块编号后比对）。(2) 本条所在的提交：/en/services、/zh/services 的顶部导航去掉 Prompts（桌面和手机菜单），别的页不变；32 个冻结页里只有 /en/services 的 HTML 变了。读 /en/services 对应的题目时，把 12-11 起算作变量。"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Google 更新窗口（12-11 照 Google 搜索状态面板补记，之前账本里没有）：8 月垃圾内容更新 08-18 至 08-21；9 月垃圾内容更新 09-24 至 10-08；11 月核心更新 11-10 至 11-24；12 月垃圾内容更新 12-08 至 12-09；12 月核心更新 11-24 预告，到 12-11 还没开始。11-10 至 11-24 之间的面板读数（含 bluf-real-2026-11-25 的基线 11-23）和 12-08 那一期，读的时候把 Google 更新算作变量。以后每次更新开始、铺完各补一条。"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "页面改动（不是实验，没改任何题目对应页面的正文；32 个冻结页改前改后 64 个 .html/.rsc 一致，屏蔽构建号、哈希文件名和模块编号后比对；上线日以 PR 合并为准）：照《The Art of SEO》对照出来的几件事。(1) /tools（中英）：3 条带返佣的推荐链接（APIMart、云雾、PipeLLM）加 rel=sponsored，按网址里的 ?aff= / ?ref= 判断，没动字典（字典会进每个页面的数据）；新加一节列出 11 套 GEO / SEO Skill 的直达链接。(2) 3 篇博客（中英共 6 页，都不在冻结名单里）文末各加一行指向对应的 skill 详情页：product-led-seo-to-product-led-geo-2026、two-seo-audit-skills-comparison、reddit-product-promotion-subreddits。起因：22 个 /skills 详情页 12-11 查了 20 个，Google 一个都没收录。(3) sitemap 去掉 /zh/contact、/en/contact（都 301 到 /services），1,204 条变 1,202 条。(4) geo-panel 任务时限 240 改 360 分钟。"
     }
   ],
   "experiments": [

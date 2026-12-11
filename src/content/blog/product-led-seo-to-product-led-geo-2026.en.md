@@ -112,4 +112,5 @@ Eli Schwartz closes his SEO fundamentals with a no-fluff, hypothesis-driven loop
 - Landscape: [Six Schools of SEO and GEO (featuring Eli Schwartz in School 1)](/en/go-global/seo-geo-schools)
 - Free Audit: [AI Readiness Clinic (26 Checks + L6 Probes + 14-Day Re-Check)](/en/go-global/ai-readiness)
 - Research & DOIs: [Working Papers & Open Datasets](/en/research)
+- Open-source skills: [GEO & Knowledge Graph Entity Gap Audit](/en/skills/geo-entity-gap-audit), [AEO Answer Index & Multi-Engine Citation Benchmark](/en/skills/aeo-answer-index)
 - Original Book: [Eli Schwartz — Product-Led SEO Playbooks](https://www.productledseo.com/t/playbooks)

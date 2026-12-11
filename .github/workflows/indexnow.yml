@@ -22,6 +22,8 @@ on:
       - "src/app/[lang]/research/**"
       - "src/app/[lang]/go-global/**"
       - "src/app/[lang]/tools/**"
+      - "src/app/[lang]/skills/**"
+      - "src/lib/geo-skills.ts"
       - "src/app/[lang]/contact/**"
       - "src/app/[lang]/services/**"
       - "src/app/[lang]/about/**"
