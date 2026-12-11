@@ -208,6 +208,10 @@
     {
       "date": "2026-12-11",
       "note": "冻结页改动（/en/services，Jason 12-11 同意）：(1) PR #39（12-11 06:37 UTC 合并）：服务页「微信 GoSail_AI」按钮点击后弹出小窗（复制结果、微信号、二维码、在微信里怎么加），复制失败时提示手动复制并记 wechat_copy_failed。小窗只在点击后渲染，冻结页 HTML/RSC 改前改后 66/66 一致（屏蔽构建号、哈希文件名和模块编号后比对）。(2) 本条所在的提交：/en/services、/zh/services 的顶部导航去掉 Prompts（桌面和手机菜单），别的页不变；32 个冻结页里只有 /en/services 的 HTML 变了。读 /en/services 对应的题目时，把 12-11 起算作变量。"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "视频（不是实验，没有对照组，不碰冻结页）：/en/geo/entity-checker 在检测工具下面、FAQ 上面加英文长青第 1 期 YouTube 视频（90Di0koiZgo，7:29，点击才加载 youtube-nocookie 播放器，下面列 6 个章节），JSON-LD @graph 加 VideoObject（6 个章节 Clip，作者 @id #person），sitemap.xml 这一页加 <video:video>。/zh/ 页不变。依据：《The Art of SEO》第 4 版第 12 章（视频与页面内容相关、关键时刻、VideoObject、视频 sitemap）。读 entity-checker 对应的题目时，把 12-11 起算作变量。"
     }
   ],
   "experiments": [
