@@ -216,6 +216,10 @@
     {
       "date": "2026-12-11",
       "note": "页面改动（不是实验，没改任何题目对应页面的正文；32 个冻结页改前改后 64 个 .html/.rsc 一致，屏蔽构建号、哈希文件名和模块编号后比对；上线日以 PR 合并为准）：照《The Art of SEO》对照出来的几件事。(1) /tools（中英）：3 条带返佣的推荐链接（APIMart、云雾、PipeLLM）加 rel=sponsored，按网址里的 ?aff= / ?ref= 判断，没动字典（字典会进每个页面的数据）；新加一节列出 11 套 GEO / SEO Skill 的直达链接。(2) 3 篇博客（中英共 6 页，都不在冻结名单里）文末各加一行指向对应的 skill 详情页：product-led-seo-to-product-led-geo-2026、two-seo-audit-skills-comparison、reddit-product-promotion-subreddits。起因：22 个 /skills 详情页 12-11 查了 20 个，Google 一个都没收录。(3) sitemap 去掉 /zh/contact、/en/contact（都 301 到 /services），1,204 条变 1,202 条。(4) geo-panel 任务时限 240 改 360 分钟。"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "页面改动（不是实验，没改任何题目对应页面的正文；32 个冻结页改前改后 64 个 .html/.rsc 一致，比法同上一条；上线日以 PR 合并为准）：/tools（中英）常见问题「有付费软广吗」的回答后面加一句：APIMart、云雾 AI、PipeLLM 这 3 个 AI 中转站用的是带邀请码的推荐链接，通过它注册，推荐方可能获得返佣，3 条链接都标了 sponsored。页面上的回答和 FAQPage 结构化数据用的是同一份文字。Jason 12-11 定。"
     }
   ],
   "experiments": [

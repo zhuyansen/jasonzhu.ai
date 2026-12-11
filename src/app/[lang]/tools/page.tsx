@@ -207,8 +207,9 @@ const TOOLS_FAQ = [
       en: "How are the 40+ curated third-party tools below selected? Are any sponsored?",
     },
     a: {
-      zh: "没有付费软广。列表里的工具都是我们在做独立出海产品、GEO/SEO 增长、跨境收款与 AI 工程实战里真实长期在用、且经得起对比的效率工具，按场景分类方便直接查找。",
-      en: "No paid placements. Every third-party tool listed below is something we have actively used in shipping indie global products, SEO/GEO growth, cross-border payments, or AI engineering workflows.",
+      // 2026-12-11 加后半句（Jason 定）：3 个 AI 中转站的链接带邀请码，和 ToolsClient 里按网址参数标的 rel="sponsored" 对应。列表里再加带邀请码的工具，这里的名字要跟着补。
+      zh: "没有付费软广。列表里的工具都是我们在做独立出海产品、GEO/SEO 增长、跨境收款与 AI 工程实战里真实长期在用、且经得起对比的效率工具，按场景分类方便直接查找。其中 APIMart、云雾 AI、PipeLLM 这 3 个 AI 中转站用的是带邀请码的推荐链接：通过它注册，推荐方可能获得返佣。这 3 条链接在代码里都标了 sponsored。",
+      en: "No paid placements. Every third-party tool listed below is something we have actively used in shipping indie global products, SEO/GEO growth, cross-border payments, or AI engineering workflows. Three AI proxy services (APIMart, Yunwu AI and PipeLLM) are listed with referral links that carry an invite code: if you sign up through one, the referrer may earn a commission. Those three links are marked as sponsored in the page code.",
     },
   },
   {
