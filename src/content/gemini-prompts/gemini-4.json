@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-11T01:36:45.295Z",
- "statsCheckedAt": "2026-12-11T01:28:01.754Z",
+ "updatedAt": "2026-12-11T16:35:08.929Z",
+ "statsCheckedAt": "2026-12-11T16:31:14.042Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -10933,6 +10933,65 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 34
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130851204565483679",
+   "url": "https://x.com/majidmanzarpour/status/2130851204565483679",
+   "author": {
+    "handle": "majidmanzarpour",
+    "name": "Majid Manzarpour"
+   },
+   "postedAt": "2026-12-10T02:24:51.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "Three.js 战斗游戏原型",
+    "en": "Three.js combat game prototype"
+   },
+   "summary": {
+    "zh": "作者使用 Three.js 游戏开发 Agent 技能，通过 Neon 提供提示并由 Antigravity 中的 Gemini 4 Nano 编写代码，配合 Tripo 3.5 模型、NanoBanana 3 贴图、ElevenLabs 音效和 NeDO 制作了一款 3D 游戏演示。",
+    "en": "A 3D Three.js game demo built with Gemini 4 Nano in Antigravity using Three.js agent skills, Tripo 3.5 models, NanoBanana 3 textures, ElevenLabs audio, and NeDO, prompted with Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Antigravity",
+    "Tripo 3.5",
+    "NanoBanana 3",
+    "ElevenLabs",
+    "NeDO"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 31095,
+    "likes": 390,
+    "replies": 33,
+    "reposts": 30,
+    "bookmarks": 357,
+    "checkedAt": "2026-12-11T16:31:14.042Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130851013389123584/vid/avc1/1280x720/5ZQVjePtyomdhrnf.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130851013389123584/img/sYjexQ2r_aVIV469.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 44
     }
    ],
    "evidence": {
@@ -23540,6 +23599,63 @@
      "width": 1440,
      "height": 1440,
      "durationSec": 131
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2130960475580227625",
+   "url": "https://x.com/tomo_ok07/status/2130960475580227625",
+   "author": {
+    "handle": "tomo_ok07",
+    "name": "大川智也@マーケ×AI"
+   },
+   "postedAt": "2026-12-10T09:39:03.000Z",
+   "addedAt": "2026-12-11",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "根据参考帖复刻的交互动效",
+    "en": "Interactive UI motion recreated from reference post"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中将引用帖子的链接发给 Gemini 4 Carbon，让其复现第 3 页的动画效果，表示成品质量与原版相当，并推荐觉得 Claude Opus 5.5 变弱的用户尝试 Gemini 4 Neon 或 Carbon。",
+    "en": "The creator gave Gemini 4 Carbon in Antigravity a quoted post's URL to reproduce its third motion, concluding it matches that quality and recommending Neon or Carbon over Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.5",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5218,
+    "likes": 114,
+    "replies": 0,
+    "reposts": 3,
+    "bookmarks": 40,
+    "checkedAt": "2026-12-11T16:31:14.042Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130960160202149888/vid/avc1/1280x720/bamk7Vm5lb07vJoq.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130960160202149888/img/k9pmW6NxKdoWno7A.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 29
     }
    ],
    "evidence": {
