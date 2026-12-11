@@ -25,7 +25,7 @@ export default function Header({ lang, dict }: HeaderProps) {
       : `/${lang}${pathname === "/" ? "" : pathname}`;
   const frozen = isFrozenPath(servedPath);
 
-  const navItems: { href: string; label: string; match?: string; matchAlso?: string[] }[] = frozen
+  const allNavItems: { href: string; label: string; match?: string; matchAlso?: string[] }[] = frozen
     ? [
         { href: `/${lang}/blog`, label: dict.nav.blog },
         { href: `/${lang}/news`, label: dict.nav.news },
@@ -48,6 +48,10 @@ export default function Header({ lang, dict }: HeaderProps) {
         { href: `/${lang}/club`, label: "GoSail Club" },
         { href: `/${lang}/about`, label: dict.nav.about, matchAlso: [`/${lang}/services`] },
       ];
+  // 服务页的顶部导航不放 Prompts（2026-12-11 Jason 定）：12 月初 /en/services 约四分之一的访客点 Prompts 离开了服务页。
+  // 只在 /en/services、/zh/services 生效，别的页不变。/en/services 是冻结页，这次改动经 Jason 同意，记在 ops/geo/experiments.json。
+  const onServices = servedPath === `/${lang}/services` || servedPath.startsWith(`/${lang}/services/`);
+  const navItems = onServices ? allNavItems.filter((item) => item.href !== `/${lang}/prompts`) : allNavItems;
 
   const isNavActive = (item: { href: string; match?: string; matchAlso?: string[] }) =>
     pathname.startsWith(item.match ?? item.href) ||
