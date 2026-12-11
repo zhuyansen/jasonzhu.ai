@@ -185,7 +185,7 @@ export function SeoSchoolsMap({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
 }
 
 // 页面优化：GSC 气泡图四象限（Jesse Lau 的帖子 + Google 官方教程），加同一栏目的两篇官方文档
-// 增长这一步的总框架：Jason 的「通用 SEO 水系模型 v8」（14 个构件按水流顺序 1–14 + 六层水表 + 六道放水闸门 + Jason 6 条排名理论；v9 的条目待验证）
+// 增长这一步的总框架：Jason 的「通用 SEO 水系模型 v9」（15 个构件：1–14 按水流顺序，15 是 2026-12-11 加的进水口；六层水表 + 六道放水闸门 + Jason 6 条排名理论；其余候选待验证）
 export function SeoSystem({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
   const w = SEO_WATER_SYSTEM_V8;
   const byId = new Map(w.components.map((c) => [c.id, c]));
@@ -196,11 +196,11 @@ export function SeoSystem({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
         <h2 className="text-base font-semibold text-gray-900">
           {isZh
-            ? "SEO 系统：通用 SEO 水系模型 v8（14 个构件 · 6 层水表 · 6 道放水闸门）"
-            : "The SEO System: Water System Model v8 (14 Components · 6-Layer Meters · 6 Release Gates)"}
+            ? "SEO 系统：通用 SEO 水系模型 v9（15 个构件 · 6 层水表 · 6 道放水闸门）"
+            : "The SEO System: Water System Model v9 (15 Components · 6-Layer Meters · 6 Release Gates)"}
         </h2>
         <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">
-          {isZh ? "v8 已验证 · v9 待验证" : "v8 tested · v9 pending"}
+          {isZh ? "v9 · 其余候选待验证" : "v9 · more candidates pending"}
         </span>
       </div>
       <p className="text-sm text-gray-600 leading-relaxed mb-3">{w.lead[l]}</p>
@@ -233,7 +233,7 @@ export function SeoSystem({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
         <p className="mt-2.5 text-xs text-sky-900 leading-relaxed">↺ {w.flowLoop[l]}</p>
       </div>
 
-      {/* 14 个构件，按水流顺序 1–14 */}
+      {/* 15 个构件，按水流顺序排（15 是后加的进水口，排在 4 后面） */}
       <div className="grid gap-2 sm:grid-cols-2 mb-3">
         {w.components.map((c) => (
           <div key={c.id} id={`water-${c.id}`} className="scroll-mt-24 rounded-xl border border-gray-200 bg-gray-50/80 p-3 text-xs leading-relaxed">
@@ -286,7 +286,7 @@ export function SeoSystem({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
       {/* 待验证：v9 候选，转正标准写在 rule 里 */}
       <div className="mt-3 rounded-xl border border-dashed border-gray-300 bg-white p-3 text-xs leading-relaxed">
         <p className="font-semibold text-gray-900 mb-1">
-          {isZh ? `🧪 待验证（v9 候选，${w.pending.date} 降级）` : `🧪 Pending (v9 candidates, moved here on ${w.pending.date})`}
+          {isZh ? `🧪 待验证（下一版的候选，${w.pending.date} 降级）` : `🧪 Pending (candidates for the next version, moved here on ${w.pending.date})`}
         </p>
         <p className="text-gray-600 mb-2">{w.pending.rule[l]}</p>
         <ul className="space-y-1.5">
@@ -304,6 +304,7 @@ export function SeoSystem({ l, isZh }: { l: "zh" | "en"; isZh: boolean }) {
       <p className="mt-3 text-[11px] text-gray-500 leading-relaxed">
         {isZh ? "旧编号对照（2026-11-21 起按水流顺序编号）：" : "Old numbers (renumbered in flow order on Nov 21, 2026): "}
         {w.renumber.map(([n, o]) => `${n} = ${o}`).join(isZh ? "，" : ", ")}
+        {isZh ? "；15 是 2026-12-11 新加的，没有旧编号" : "; 15 was added on Dec 11, 2026 and has no old number"}
       </p>
       <p className="mt-1 text-[11px] text-gray-500 leading-relaxed">{w.corrections[l]}</p>
 

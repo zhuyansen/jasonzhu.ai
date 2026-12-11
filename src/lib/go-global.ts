@@ -241,13 +241,14 @@ export const SEO_TOOLS_DIRECTORY = {
   repo: "https://github.com/zhuyansen/awesome-claude-seo-skills",
 };
 
-/** 通用 SEO 水系模型 v8（14 个构件 + 六层水表 + 六道放水闸门 + Jason 6 条排名理论），v9 的条目待验证。
+/** 通用 SEO 水系模型 v9（15 个构件 + 六层水表 + 六道放水闸门 + Jason 6 条排名理论），其余候选待验证。常量名里的 V8 是历史名字。
+ *  2026-12-11 升 v9：加构件 15「进水口 · 自有声量（视频）」，排在来水一段（flow 里跟在 4 后面），1–14 的编号不动。
  *  源自 ops/geo/seo-watersystem-model.md。2026-11-21 起构件按水流顺序编成 1–14（旧编号对照见 renumber），
  *  2026-11-20 加的 v9 降为「待验证」（pending），转正标准写在文档末尾。 */
 export const SEO_WATER_SYSTEM_V8 = {
   lead: {
-    zh: "把 SEO 当成一套水系来搭：先有源头才有水可流，力气按「最不 AI（人主导）」排序，不是按「最省事（批量造页）」排序。v4 到 v8 的每一条规则都来自自己踩过的坑：三个月实战（v5）、Google 搜索中心的技术门（v6）、Ahrefs 的需求汇水区（v7）、哥飞教程的六道闸门（v8）。14 个构件按水流顺序编号：",
-    en: "Build SEO as a water system: you need inflows before pipes can carry water, and effort goes first to what is least automatable (human-led authority), not to what is easiest (spinning up pages). Every rule from v4 to v8 comes from a mistake we made: three months of practice (v5), Google Search Central's technical gates (v6), Ahrefs' demand catchment (v7) and the six gates from Gefei's tutorials (v8). The 14 components are numbered in the order water flows:",
+    zh: "把 SEO 当成一套水系来搭：先有源头才有水可流，力气按「最不 AI（人主导）」排序，不是按「最省事（批量造页）」排序。v4 到 v8 的每一条规则都来自自己踩过的坑：三个月实战（v5）、Google 搜索中心的技术门（v6）、Ahrefs 的需求汇水区（v7）、哥飞教程的六道闸门（v8）；v9 把自己的视频列为进水口，因为量出来它带来的访客比自然搜索多。15 个构件按水流顺序排，编号 1–14 是 2026-11-21 定的，15 是 2026-12-11 新加的进水口，排在来水一段：",
+    en: "Build SEO as a water system: you need inflows before pipes can carry water, and effort goes first to what is least automatable (human-led authority), not to what is easiest (spinning up pages). Every rule from v4 to v8 comes from a mistake we made: three months of practice (v5), Google Search Central's technical gates (v6), Ahrefs' demand catchment (v7) and the six gates from Gefei's tutorials (v8); v9 adds our own video as an inflow, because measured traffic showed it brings more visitors than organic search. The 15 components follow the order water flows. Numbers 1–14 were set on Nov 21, 2026; 15 is the inflow added on Dec 11, 2026 and sits in the first stage:",
   },
   components: [
     {
@@ -293,6 +294,17 @@ export const SEO_WATER_SYSTEM_V8 = {
         en: "Internal search engines of GitHub, npm, PyPI, Chrome Web Store, Toolify, and Product Hunt (repo-name keywords, all 20 GitHub topics filled, structured READMEs, daily auto-updated awesome repos with domain attribution, plus CLI/MCP packages).",
       },
       meter: { zh: "平台内搜索排位 / 安装量 / GitHub 榜单浏览量", en: "In-platform rank, installs & GitHub repo views" },
+    },
+    {
+      id: "15",
+      tag: "v9",
+      name: { zh: "进水口 · 自有声量（视频）", en: "Inflow · Owned Audience (Video)" },
+      who: { zh: "🧑 人主导", en: "🧑 Human-led" },
+      rule: {
+        zh: "自己出镜、自己发的视频是一条独立的来水：观众从简介和置顶评论里的链接进站，不经过搜索排名。上不上 YouTube 先看有没有人搜，我们的做法是一周 2–3 支，不跟着日更。发片前照清单核对：标题不超过 100 个字符，搜索词写进标题和简介开头，章节从 0:00 起至少 3 个、每章至少 10 秒，传自己的字幕，最后 5–20 秒放结尾画面。本站 GA4 在 2026-10-23 至 11-19 这 28 天里，视频带来的会话是自然搜索的 2.2 倍，所以 v9 把它列为进水口；清单照做是不是更好、视频来的访客转化多少，都还没单独测。",
+        en: "Videos you appear in and publish yourself are an inflow of their own: viewers arrive through the links in the description and the pinned comment, with no search ranking in between. Put a video on YouTube only when people search for the topic; we publish two or three a week there instead of daily. Before each upload, run a checklist: a title of at most 100 characters, the search term in the title and at the start of the description, chapters that start at 0:00 with at least three entries of 10 seconds or more, your own subtitle file, and an end screen in the last 5–20 seconds. On this site, GA4 for the 28 days from Oct 23 to Nov 19, 2026 shows video bringing 2.2 times the sessions of organic search, which is why v9 lists it as an inflow. Whether the checklist improves results, and how well video visitors convert, have not been tested separately.",
+      },
+      meter: { zh: "GA4 的 Organic Video 会话数 + 视频带来的订阅和下单", en: "GA4 Organic Video sessions, plus signups and orders that come from video" },
     },
     {
       id: "5",
@@ -444,7 +456,7 @@ export const SEO_WATER_SYSTEM_V8 = {
   },
   /** 流向图：按水流分 5 段，每段列出构件编号 */
   flow: [
-    { stage: { zh: "来水", en: "Water in" }, ids: ["1", "2", "3", "4"] },
+    { stage: { zh: "来水", en: "Water in" }, ids: ["1", "2", "3", "4", "15"] },
     { stage: { zh: "蓄水", en: "Store" }, ids: ["5"] },
     { stage: { zh: "输水", en: "Carry" }, ids: ["6", "7", "8", "9", "10", "11"] },
     { stage: { zh: "出水", en: "Water out" }, ids: ["12", "13"] },
@@ -511,8 +523,8 @@ export const SEO_WATER_SYSTEM_V8 = {
   },
   /** 2026-11-21 事实更正，不升版本（和 ops/geo/seo-watersystem-model.md 文首的变更记录对应） */
   corrections: {
-    zh: "变更记录：2026-11-21 事实更正，不升版本。构件 3 的相关系数改按 Ahrefs 原文，llms.txt 的依据换成 Google 原文和 Ahrefs 2026-06 的数据；9 的 KGR 降为冷启动筛子；14 注明 GSC 生成式 AI 报告只有展示数、IndexNow 不覆盖 Google；待验证表改了转正标准，移出 @id 图谱一条。",
-    en: "Change log: factual corrections on 2026-11-21, no version change. Component 3's correlations now follow Ahrefs' text and its llms.txt basis is Google's own guidance plus Ahrefs' June 2026 data; 9's KGR is now only a cold-start filter; 14 notes that the GSC generative AI report shows impressions only and that IndexNow does not reach Google; the pending list has a new bar for moving in, and the @id graph item moved out.",
+    zh: "变更记录：2026-12-11 升到 v9，加构件 15「进水口 · 自有声量（视频）」，1–14 的编号不动。2026-11-21 事实更正，不升版本。构件 3 的相关系数改按 Ahrefs 原文，llms.txt 的依据换成 Google 原文和 Ahrefs 2026-06 的数据；9 的 KGR 降为冷启动筛子；14 注明 GSC 生成式 AI 报告只有展示数、IndexNow 不覆盖 Google；待验证表改了转正标准，移出 @id 图谱一条。",
+    en: "Change log: v9 on 2026-12-11 adds component 15, Inflow · Owned Audience (Video); numbers 1–14 are unchanged. Factual corrections on 2026-11-21, no version change. Component 3's correlations now follow Ahrefs' text and its llms.txt basis is Google's own guidance plus Ahrefs' June 2026 data; 9's KGR is now only a cold-start filter; 14 notes that the GSC generative AI report shows impressions only and that IndexNow does not reach Google; the pending list has a new bar for moving in, and the @id graph item moved out.",
   },
 };
 
