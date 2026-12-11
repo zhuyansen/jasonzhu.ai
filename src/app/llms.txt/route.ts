@@ -118,7 +118,7 @@ export async function GET(request: Request) {
     "",
     `- [出海收款 / MoR 平台选择器](${SITE_URL}/zh/go-global/payments): 按个人/公司身份和产品类型算清真实净到手与开户路径`,
     `- [AI 就绪度 & GEO 28 项急诊室](${SITE_URL}/zh/go-global/ai-readiness): 实时探测任意域名 28 项 GEO/Agent 协议指标（拆出 24 项核心基础分 vs 4 项实验标准，含 AI Assistants 实测抓取与 Cloudflare Managed robots.txt 注入检测）`,
-    `- [SEO 水系模型](${SITE_URL}/zh/go-global/seo-water-model): 14 个技术 SEO/GEO 构件按水流顺序拆解`,
+    `- [SEO 水系模型](${SITE_URL}/zh/go-global/seo-water-model): 15 个 SEO/GEO 构件按水流顺序拆解`,
     `- [全球 SEO / GEO 六大流派地图](${SITE_URL}/zh/go-global/seo-geo-schools): 海内外实战派按站内站外与长短期拆解`,
     `- [六层 Agent 友好协议栈（L1–L6）](${SITE_URL}/zh/go-global/agent-protocol-stack): 从 L0 IndexNow 到 L5 远程 MCP 与 L6 前沿生态观察位（A2A / x402 / Web Bot Auth）的工程哲学与双站实测`,
     `- [GEO 选词与品牌证据决策器（免费交互工具 + WebMCP）](${SITE_URL}/zh/go-global/geo-decision-kit): 5 信号 Product vs Brand 词分类器 + 品牌外部证据加权分（提及数×独立性×时效）+ AI-Proof 50 分护城河速检`,

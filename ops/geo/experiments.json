@@ -220,6 +220,10 @@
     {
       "date": "2026-12-11",
       "note": "页面改动（不是实验，没改任何题目对应页面的正文；32 个冻结页改前改后 64 个 .html/.rsc 一致，比法同上一条；上线日以 PR 合并为准）：/tools（中英）常见问题「有付费软广吗」的回答后面加一句：APIMart、云雾 AI、PipeLLM 这 3 个 AI 中转站用的是带邀请码的推荐链接，通过它注册，推荐方可能获得返佣，3 条链接都标了 sponsored。页面上的回答和 FAQPage 结构化数据用的是同一份文字。Jason 12-11 定。"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "页面改动（不是实验，没改任何题目对应页面的正文）：/go-global/seo-water-model（中英）的水系模型从 v8 改成 v9，加第 15 个构件「进水口 · 自有声量（视频）」，排在来水一段，1–14 的编号不动；页面标题、描述、版本标签和 llms.txt 里那一行跟着从 14 个构件改成 15 个。这次用了 ALLOW_FROZEN_EDIT=1：改的 src/app/[lang]/go-global/seo-sections.tsx 被提交守卫按目录算进冻结页 /en/go-global，Jason 2026-12-11 明确同意。这个文件只给 seo-water-model、seo-geo-schools、growth-stack 三个子页用，不参与渲染 /en/go-global；改前改后各构建一次，32 个冻结页的 64 个 .html/.rsc 一致（比法同前两条）。出海专题首页（page.tsx，冻结路由自己的文件）中文卡片上的「14 个构件」没有改，等 2027-01-01。上线日以 PR 合并为准。"
     }
   ],
   "experiments": [
