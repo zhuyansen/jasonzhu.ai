@@ -1,22 +1,33 @@
 """提示词库详情页的 noindex 名单 → src/content/opus-prompts/noindex.json
 
-规则（三个库一样）：作品收进库里满 MIN_AGE_DAYS 天，并且检查窗口内中英两个网址的 Google 点击合计为 0，
-才进 noindex 名单。其余一律可收录：有点击的、面板题目的目标页、收录不满 28 天的（记进 recheck，下次再判）。
-新收录的作品不在名单里，所以默认可收录。
+规则（三个库一样）。作品同时满足下面三条才进 noindex 名单：
+  1. 收进库里满 MIN_AGE_DAYS 天；
+  2. 检查窗口内中英两个网址的 Google 点击合计为 0；
+  3. 检查窗口内中英两个网址的 Google 曝光合计不超过 MAX_IMPRESSIONS。
+其余一律可收录：有点击的、还在被搜到的（曝光超过上限）、面板题目的目标页、收录不满 28 天的（记进 recheck，
+下次再判）。新收录的作品不在名单里，所以默认可收录。
 
-点击只按 Search Console「按页面」一个维度取。页面再叠加查询词、国家或设备，接口只返回非匿名查询那部分
+为什么要第 3 条：长尾页单页点击很少，一个月零点击是常态，不等于没人搜。2026-12-12 回测，把「满 28 天且零点击」
+放到 11-05（当时详情页全部可收录）去切，被切掉的作品之后 16 天仍拿到同期点击的 11.7%；再加「曝光不超过 5」，
+降到 1.2%。以后改规则或门槛，先做同样的回测。
+
+已经在名单里的页：重算时窗口内没有点击就留在名单里，不再看曝光（noindex 之后的曝光只是 Google 还没处理完，
+说明不了什么）；有点击就放出来。所以平时重算不会让页面在收录和 noindex 之间来回跳。现有名单如果是按别的门槛
+建的，脚本拒绝沿用，要加 --from-scratch 全部重判。
+
+点击和曝光只按 Search Console「按页面」一个维度取。页面再叠加查询词、国家或设备，接口只返回非匿名查询那部分
 （本站约两成点击）。2026-12-04 的白名单就是这样把点击最高的详情页关掉的，所以写文件前有两道自检，
 有一道不过就不写：
   1. 按页面汇总的点击，不能比按日期汇总的少一成以上；
-  2. 名单里不能有带点击的、收录不满 28 天的、面板题目目标页的作品。
+  2. 名单里不能有带点击的、收录不满 28 天的、面板题目目标页的作品；新进名单的作品曝光不能超过上限。
 
-重算时注意：进了名单的页再也拿不到 Google 点击，所以名单只增不减。点击少的页碰上一个零点击的窗口就永久出局，
-窗口宁可取长（--start 往前放到 90 天）；刚从 noindex 恢复的页，要等 Google 重新收录、有了完整窗口再判。
+重算时注意：页面进了名单、被 Google 移出索引之后就拿不到点击了，基本出不来。所以窗口宁可取长（窗口越长，
+「零点击且低曝光」越难满足）；刚从 noindex 恢复的页，要等 Google 重新收录、有了完整窗口再判。
 
 用法（在 ops/analytics/ 下跑）：
   python3 prompt_noindex.py                                              # 只算、只打印
   python3 prompt_noindex.py --write                                      # 写文件，窗口 = 最近 28 天定稿数据
-  python3 prompt_noindex.py --start 2026-11-05 --end 2026-12-08 --write
+  python3 prompt_noindex.py --start 2026-11-05 --end 2026-12-08 --from-scratch --write   # 规则变了，全部重判
 凭证同 fetch_gsc.py：环境变量 GSC_TOKEN_JSON，或 .secrets/gsc_token.json。
 """
 import argparse
@@ -33,6 +44,7 @@ API = "https://www.googleapis.com/webmasters/v3"
 SITE = "sc-domain:jasonzhu.ai"
 OUT_PATH = os.path.join(REPO_ROOT, "src", "content", "opus-prompts", "noindex.json")
 MIN_AGE_DAYS = 28
+MAX_IMPRESSIONS = 5  # 窗口内中英两个网址的曝光合计超过这个数 = 还在被搜到，不算死页
 PAGE_ROWS = 25000  # 接口单次上限
 
 # 库 → 作品清单（生成脚本的产物）。只有带提示词的作品有详情页。
@@ -45,9 +57,11 @@ DETAIL_URL = re.compile(r"^https://jasonzhu\.ai/(?:zh|en)/prompts/([a-z0-9-]+)/(
 
 RULE = (
     "提示词库详情页 noindex 名单。三个库同一条规则：作品收进库里满 {min_age} 天，并且 {start}～{end} "
-    "中英两个网址的 Google 点击合计为 0，才进 noindex（robots noindex, follow，不进 sitemap）。"
-    "其余一律可收录：有点击的、面板题目的目标页、收录不满 {min_age} 天的（记在 recheck，下次再判）。"
-    "新收录的作品不在名单里，默认可收录。点击只按 Search Console「按页面」一个维度取。"
+    "中英两个网址的 Google 点击合计为 0、曝光合计不超过 {max_impressions}，才进 noindex（robots noindex, follow，不进 sitemap）。"
+    "其余一律可收录：有点击的、曝光超过 {max_impressions} 次的（还在被搜到）、面板题目的目标页、"
+    "收录不满 {min_age} 天的（记在 recheck，下次再判）。新收录的作品不在名单里，默认可收录。"
+    "已在名单里的页，之后重算时没有点击就留着，有点击就放出来。"
+    "点击和曝光只按 Search Console「按页面」一个维度取。"
     "名单由 ops/analytics/prompt_noindex.py 生成，不要手改；页面和 sitemap 只通过 src/lib/prompt-indexing.ts 读它。"
     "Claude 动画库详情页的 canonical 指向 Claude 5.5 库的同一个 id，跟着 claude-opus-5-5 的名单走。"
 )
@@ -59,14 +73,22 @@ def detail_key(url):
     return (m.group(1), m.group(2)) if m and m.group(1) in LIBRARIES else None
 
 
-def clicks_by_work(page_rows):
-    """Search Console 按页面的行 [{page, clicks}] → {(库, id): 中英两个网址的点击合计}"""
+def totals_by_work(page_rows, metric):
+    """Search Console 按页面的行 [{page, clicks, impressions}] → {(库, id): 中英两个网址的 metric 合计}"""
     out = {}
     for row in page_rows:
         key = detail_key(row.get("page"))
         if key:
-            out[key] = out.get(key, 0) + int(row.get("clicks", 0))
+            out[key] = out.get(key, 0) + int(row.get(metric, 0))
     return out
+
+
+def clicks_by_work(page_rows):
+    return totals_by_work(page_rows, "clicks")
+
+
+def impressions_by_work(page_rows):
+    return totals_by_work(page_rows, "impressions")
 
 
 def age_days(work, check_date):
@@ -77,18 +99,27 @@ def age_days(work, check_date):
     return (check_date - date.fromisoformat(raw[:10])).days
 
 
-def classify(library, works, clicks, check_date, protected=frozenset(), min_age_days=MIN_AGE_DAYS):
-    """一个库的作品分出 noindex、recheck 两份名单（都排好序）。两份都不在的 = 有点击或受保护，可收录。"""
+def classify(library, works, clicks, impressions, check_date, protected=frozenset(), listed=frozenset(),
+             min_age_days=MIN_AGE_DAYS, max_impressions=MAX_IMPRESSIONS):
+    """一个库的作品分出 noindex、recheck 两份名单（都排好序）。两份都不在的 = 可收录。
+
+    listed 是这个库现有名单里的 id。已在名单里的页不再看曝光：noindex 之后的曝光只是 Google 还没处理完，
+    说明不了什么；没有点击就留着，有点击（或成了受保护页）就放出来。
+    """
     noindex, recheck = [], []
     for work in works:
         key = (library, work["id"])
         if clicks.get(key, 0) > 0 or key in protected:
             continue
-        age = age_days(work, check_date)
-        if age is not None and age >= min_age_days:
+        if work["id"] in listed:
             noindex.append(work["id"])
-        else:  # 不满 28 天，或者没有日期：数据不够，先收录，下次再判
+            continue
+        age = age_days(work, check_date)
+        if age is None or age < min_age_days:  # 不满 28 天，或者没有日期：数据不够，先收录，下次再判
             recheck.append(work["id"])
+        elif impressions.get(key, 0) <= max_impressions:
+            noindex.append(work["id"])
+        # 剩下的：满 28 天、零点击，但曝光超过上限。还在被搜到的长尾页，可收录
     return {"noindex": sorted(noindex), "recheck": sorted(recheck)}
 
 
@@ -100,11 +131,14 @@ def check_complete(page_clicks_total, date_clicks_total):
         )
 
 
-def check_lists(lists, works_by_lib, clicks, check_date, protected=frozenset(), min_age_days=MIN_AGE_DAYS):
-    """名单自检：noindex 里不能有查不到的、带点击的、受保护的、收录不满 28 天的作品。有问题抛 ValueError。"""
+def check_lists(lists, works_by_lib, clicks, impressions, check_date, protected=frozenset(), listed=None,
+                min_age_days=MIN_AGE_DAYS, max_impressions=MAX_IMPRESSIONS):
+    """名单自检：noindex 里不能有查不到的、带点击的、受保护的、收录不满 28 天的作品；
+    新进名单的（不在 listed 里的）曝光不能超过上限。有问题抛 ValueError。"""
     problems = []
     for library, entry in lists.items():
         known = {work["id"]: work for work in works_by_lib[library]}
+        carried = (listed or {}).get(library, frozenset())
         for work_id in entry["noindex"]:
             work = known.get(work_id)
             if work is None:
@@ -117,8 +151,36 @@ def check_lists(lists, works_by_lib, clicks, check_date, protected=frozenset(), 
             age = age_days(work, check_date)
             if age is None or age < min_age_days:
                 problems.append(f"{library}/{work_id}: 收录不满 {min_age_days} 天")
+            shown = impressions.get((library, work_id), 0)
+            if work_id not in carried and shown > max_impressions:
+                problems.append(f"{library}/{work_id}: 窗口内有 {shown} 次曝光")
     if problems:
         raise ValueError("noindex 名单没过自检：\n  " + "\n  ".join(problems[:20]))
+
+
+def carry_over(previous, min_age_days=MIN_AGE_DAYS, max_impressions=MAX_IMPRESSIONS):
+    """现有名单里要沿用的作品 → {库: frozenset(id)}。previous 是现有 noindex.json 的内容，没有文件传 None。
+
+    现有名单是按别的门槛建的（或者建的时候还没有曝光这一条），抛 ValueError：要加 --from-scratch 全部重判。
+    """
+    if previous is None:
+        return {library: frozenset() for library in LIBRARIES}
+    built_with = (previous.get("minAgeDays"), previous.get("maxImpressions"))
+    if built_with != (min_age_days, max_impressions):
+        raise ValueError(
+            f"现有名单是按 minAgeDays={built_with[0]}、maxImpressions={built_with[1]} 建的，"
+            f"现在的门槛是 {min_age_days}、{max_impressions}：不能沿用，加 --from-scratch 全部重判"
+        )
+    libraries = previous.get("libraries", {})
+    return {library: frozenset(libraries.get(library, {}).get("noindex", [])) for library in LIBRARIES}
+
+
+def load_previous():
+    """现有的 noindex.json；没有这个文件返回 None。"""
+    if not os.path.exists(OUT_PATH):
+        return None
+    with open(OUT_PATH, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def load_works():
@@ -160,13 +222,20 @@ def gsc_rows(session, start, end, dims):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="按 Search Console 页面级点击重算提示词详情页的 noindex 名单")
+    ap = argparse.ArgumentParser(description="按 Search Console 页面级的点击和曝光重算提示词详情页的 noindex 名单")
     ap.add_argument("--start", type=date.fromisoformat, help="窗口第一天，默认 = 最后一天往前 27 天")
     ap.add_argument("--end", type=date.fromisoformat, help="窗口最后一天，默认 = 北京时间今天往前 3 天（等 Search Console 定稿）")
     ap.add_argument("--write", action="store_true", help="写 src/content/opus-prompts/noindex.json；不加只打印")
+    ap.add_argument("--from-scratch", action="store_true", help="不沿用现有名单，全部按规则重判（规则或门槛变了才用）")
     args = ap.parse_args()
     end = args.end or today_cst() - timedelta(days=3)
     start = args.start or end - timedelta(days=27)
+
+    previous = load_previous()
+    try:  # 联网之前先定下沿用哪些：现有名单的门槛和现在不一样，当场停下
+        listed = {library: frozenset() for library in LIBRARIES} if args.from_scratch else carry_over(previous)
+    except ValueError as e:
+        raise SystemExit(str(e))
 
     from fetch_gsc import session  # 放在这里导入：跑测试不需要 google-auth
 
@@ -178,14 +247,23 @@ def main():
     page_total, date_total = sum(r["clicks"] for r in pages), sum(r["clicks"] for r in by_date)
     check_complete(page_total, date_total)
 
-    works, clicks, protected = load_works(), clicks_by_work(pages), protected_from_questions()
-    lists = {library: classify(library, works[library], clicks, end, protected) for library in LIBRARIES}
-    check_lists(lists, works, clicks, end, protected)
+    works, protected = load_works(), protected_from_questions()
+    clicks, impressions = clicks_by_work(pages), impressions_by_work(pages)
+    lists = {
+        library: classify(library, works[library], clicks, impressions, end, protected, listed[library])
+        for library in LIBRARIES
+    }
+    check_lists(lists, works, clicks, impressions, end, protected, listed)
 
     print(f"窗口 {start}～{end}：按页面 {page_total} 次点击，按日期 {date_total} 次；面板题目的目标页 {len(protected)} 个")
+    print("现有名单：" + ("不沿用，全部重判（--from-scratch）" if args.from_scratch else "沿用，名单里的页只看有没有点击"))
     for library in LIBRARIES:
         total, blocked, pending = len(works[library]), set(lists[library]["noindex"]), len(lists[library]["recheck"])
-        print(f"{library}: 带提示词的作品 {total}，可收录 {total - len(blocked)}（其中不满 {MIN_AGE_DAYS} 天待复查 {pending}），noindex {len(blocked)}")
+        before = set((previous or {}).get("libraries", {}).get(library, {}).get("noindex", []))
+        print(
+            f"{library}: 带提示词的作品 {total}，可收录 {total - len(blocked)}（其中不满 {MIN_AGE_DAYS} 天待复查 {pending}），"
+            f"noindex {len(blocked)}；和现有名单比：放回 {len(before - blocked)}，新进 {len(blocked - before)}"
+        )
         # 点击最高的 10 个作品打出来给人看一眼：它们都应该是「可收录」（check_lists 已经保证，这里是第二双眼睛）
         top = sorted(((n, work_id) for (lib, work_id), n in clicks.items() if lib == library and n > 0), reverse=True)[:10]
         for n, work_id in top:
@@ -194,10 +272,11 @@ def main():
         print("没加 --write，没有写文件")
         return
     data = {
-        "rule": RULE.format(min_age=MIN_AGE_DAYS, start=start, end=end),
+        "rule": RULE.format(min_age=MIN_AGE_DAYS, max_impressions=MAX_IMPRESSIONS, start=start, end=end),
         "checkedAt": str(today_cst()),
         "gscWindow": [str(start), str(end)],
         "minAgeDays": MIN_AGE_DAYS,
+        "maxImpressions": MAX_IMPRESSIONS,
         "libraries": lists,
     }
     with open(OUT_PATH, "w", encoding="utf-8") as f:

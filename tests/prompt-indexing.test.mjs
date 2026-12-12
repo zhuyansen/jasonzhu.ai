@@ -47,6 +47,10 @@ const SOURCES = {
 test("noindex.json covers the three libraries and never lists an id twice", () => {
   assert.deepEqual(Object.keys(data.libraries).sort(), Object.keys(SOURCES).sort());
   assert.ok(Number.isInteger(data.minAgeDays) && data.minAgeDays >= 28, "minAgeDays must be at least 28");
+  assert.ok(
+    Number.isInteger(data.maxImpressions) && data.maxImpressions >= 0,
+    "maxImpressions must be recorded: a list is only valid for the thresholds it was built with",
+  );
   for (const [lib, { noindex, recheck }] of Object.entries(data.libraries)) {
     assert.equal(new Set(noindex).size, noindex.length, `${lib}: duplicate ids in noindex`);
     assert.deepEqual(noindex.filter((id) => recheck.includes(id)), [], `${lib}: an id is in both noindex and recheck`);
