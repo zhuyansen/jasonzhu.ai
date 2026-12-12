@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-11T16:23:16.697Z",
- "statsCheckedAt": "2026-12-11T16:23:16.697Z",
+ "updatedAt": "2026-12-12T01:17:17.002Z",
+ "statsCheckedAt": "2026-12-12T01:17:17.002Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -92757,6 +92757,56 @@
    }
   },
   {
+   "id": "2131087490769637502",
+   "url": "https://x.com/Aurelien_Gz/status/2131087490769637502",
+   "author": {
+    "handle": "Aurelien_Gz",
+    "name": "Aurelien"
+   },
+   "postedAt": "2026-12-10T18:03:46.000Z",
+   "addedAt": "2026-12-12",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "五分钟视觉创作演示",
+    "en": "Five-minute visual creation demo"
+   },
+   "summary": {
+    "zh": "作者使用 Nano Banana 3 和 Claude Opus 5.5 在五分钟内完成了一项作品。",
+    "en": "A work created in five minutes using Nano Banana 3 and Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 25428,
+    "likes": 485,
+    "replies": 18,
+    "reposts": 20,
+    "bookmarks": 407,
+    "checkedAt": "2026-12-12T01:17:17.002Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131085853959020544/img/s7I8YGHwfPLJvdkh.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131085853959020544/vid/avc1/1200x720/UeWHEclBsd2iY8_F.mp4",
+    "width": 1200,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2115203917277716899",
    "url": "https://x.com/mmmiyama_D/status/2115203917277716899",
    "author": {
@@ -114143,6 +114193,69 @@
    }
   },
   {
+   "id": "2131196313026920475",
+   "url": "https://x.com/luccacerf/status/2131196313026920475",
+   "author": {
+    "handle": "luccacerf",
+    "name": "Lucca Cerf"
+   },
+   "postedAt": "2026-12-11T01:16:11.000Z",
+   "addedAt": "2026-12-12",
+   "lang": "en",
+   "models": [
+    "opus-5.5",
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "医院夜班守卫丧尸射击游戏",
+    "en": "Hospital night guard zombie shooting game"
+   },
+   "summary": {
+    "zh": "作者使用 Three.js 和 TypeScript 制作了一款医院第三人称打僵尸游戏，通过 Claude Code 调度多模型代理，并结合 Nano Banana 3、Tripo H3.5、Mixamo 和 ElevenLabs 生成美术、3D 模型与音效。",
+    "en": "A third-person hospital zombie shooter built in Three.js and TypeScript using Claude Code with 59 agent runs across multiple models, plus Nano Banana 3, Tripo H3.5, Mixamo, and ElevenLabs."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/luccacerf/status/2131196313026920475",
+    "text": "third person, behind a counter, starting with a rifle, a dark creepy hospital, zombies pouring from the door, shoot them all for score."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Tripo H3.5",
+    "Nano Banana 3",
+    "Claude Code",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "Gemini 4 Neon",
+    "Mixamo",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17768,
+    "likes": 182,
+    "replies": 26,
+    "reposts": 24,
+    "bookmarks": 195,
+    "checkedAt": "2026-12-12T01:17:17.002Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131195670681825281/img/wd-_0CbgtdiMPyUx.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131195670681825281/vid/avc1/1280x720/hY1O1auAdLsOFf8w.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 158
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103433947040415996",
    "url": "https://x.com/Michaelzsguo/status/2103433947040415996",
    "author": {
@@ -126101,6 +126214,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 42
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131147010770100657",
+   "url": "https://x.com/vib3coded/status/2131147010770100657",
+   "author": {
+    "handle": "vib3coded",
+    "name": "Vib3Coded"
+   },
+   "postedAt": "2026-12-10T22:00:16.000Z",
+   "addedAt": "2026-12-12",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "果冻物理模拟对比",
+    "en": "Jelly physics simulation comparison"
+   },
+   "summary": {
+    "zh": "作者对比了 GPT-6.3 Astra 与 Claude Opus 5.5 在果冻物理效果任务上的耗时和费用。",
+    "en": "A speed and cost comparison between GPT-6.3 Astra and Claude Opus 5.5 on a jelly physics task."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14206,
+    "likes": 117,
+    "replies": 30,
+    "reposts": 16,
+    "bookmarks": 39,
+    "checkedAt": "2026-12-12T01:17:17.002Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131146954797088768/img/cjA2Hi50cozBAiC_.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131146954797088768/vid/avc1/720x810/GzcB3b73lgb1xSe_.mp4",
+    "width": 720,
+    "height": 810,
+    "durationSec": 20
    },
    "evidence": {
     "via": "daily",
@@ -139870,6 +140033,58 @@
    }
   },
   {
+   "id": "2131095462975291865",
+   "url": "https://x.com/maxt3chno/status/2131095462975291865",
+   "author": {
+    "handle": "maxt3chno",
+    "name": "Max"
+   },
+   "postedAt": "2026-12-10T18:35:26.000Z",
+   "addedAt": "2026-12-12",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Blender 3D 任务对比",
+    "en": "Blender 3D task comparison"
+   },
+   "summary": {
+    "zh": "作者通过 Blender MCP 让模型根据参考图在 Blender 中构建奇幻风格插石长剑场景，并对比了 Claude Opus 5.5 与 Gemini 4 Hydrogen 的表现。",
+    "en": "A 3D dark-fantasy sword-in-the-rock scene built in Blender from a reference image via Blender MCP, comparing Claude Opus 5.5 with Gemini 4 Hydrogen."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini 4 Hydrogen",
+    "Blender",
+    "Blender MCP"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11401,
+    "likes": 113,
+    "replies": 11,
+    "reposts": 7,
+    "bookmarks": 59,
+    "checkedAt": "2026-12-12T01:17:17.002Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131095039761645568/img/25Oj_AD8qd5EW4es.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131095039761645568/vid/avc1/720x900/x_vUt8vrTptNMrXR.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 13
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2114084322227503206",
    "url": "https://x.com/Y0urDumble/status/2114084322227503206",
    "author": {
@@ -140931,6 +141146,56 @@
     "width": 720,
     "height": 720,
     "durationSec": 10
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131088271446863891",
+   "url": "https://x.com/0xJeyx/status/2131088271446863891",
+   "author": {
+    "handle": "0xJeyx",
+    "name": "Jey"
+   },
+   "postedAt": "2026-12-10T18:06:52.000Z",
+   "addedAt": "2026-12-12",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "AI 健身动作教练演示",
+    "en": "AI gym form coach demo"
+   },
+   "summary": {
+    "zh": "作者用 Claude Opus 5.5 开发了一款健身动作纠错工具，通过 MediaPipe 追踪侧面视频中的 33 个身体关键点来切分次数并给出动作改进提示。",
+    "en": "A workout form-checking tool built with Claude Opus 5.5 that uses MediaPipe to track 33 body points from side-view video, split sets into reps, and give form cues."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MediaPipe"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11203,
+    "likes": 123,
+    "replies": 17,
+    "reposts": 5,
+    "bookmarks": 163,
+    "checkedAt": "2026-12-12T01:17:17.002Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131065022512078848/img/J_bCAoPx49YeM3lP.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131065022512078848/vid/avc1/720x900/yI2l16BtxSupS8-W.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 11
    },
    "evidence": {
     "via": "daily",
