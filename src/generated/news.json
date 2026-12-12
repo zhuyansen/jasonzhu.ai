@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2026-12-13",
+    "date": "2026-12-13",
+    "title": "AI 快讯 · 12月13日",
+    "items": [
+      {
+        "title": "GPT-6.3 Astra实测：任务成本降3倍，新增持久模式",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+        "summary": "Latent Space 汇总了 GPT-6.3 Astra 的最新实测与能力细节：单任务成本降至前代三分之一，支持原生音视频、3D 渲染与持久模式，并结合内核基准探讨了全天运行 Codex 的投入产出比。",
+        "titleEn": "GPT-6.3 Astra Benchmarks: 3x Lower Task Cost and Persistent Mode",
+        "summaryEn": "Latent Space highlights key follow-up details on GPT-6.3 Astra, noting a 3x reduction in cost per task alongside native audio/video, strong 3D rendering, and a new persistent mode. The analysis also uses OpenAI's kernel benchmark to evaluate when letting Codex run autonomously all day pays off."
+      },
+      {
+        "title": "TRACE法案拟追踪开源模型权重下载与上传行为",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/",
+        "summary": "美国拟议的 TRACE 法案对开源模型权重流动提出监管要求，且对权重上传者与下载者设定了不同合规规则。该动向直接关系开源社区分发机制与本地部署合规边界，值得开源开发者持续关注。",
+        "titleEn": "Proposed TRACE Act Seeks to Track Open-Weight Model Downloads",
+        "summaryEn": "The proposed TRACE Act introduces distinct regulatory rules for individuals uploading versus downloading open-weight AI models. Because tracking weight distribution could reshape how open-source models are hosted, mirrored, and deployed locally, this legislative development carries direct compliance implications for AI developers and researchers."
+      },
+      {
+        "title": "LangBot开源：打通微信飞书的多平台智能体引擎",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/langbot-app/LangBot",
+        "summary": "开源项目 LangBot 登上 GitHub 热榜，支持将工作流、知识库与插件系统接入企微、飞书、Discord 等通讯工具，并兼容 Claude、DeepSeek 与 Dify 等生态，帮开发者快速落地对话式智能体。",
+        "titleEn": "LangBot Trends on GitHub as Multi-Platform Chat Agent Orchestrator",
+        "summaryEn": "Open-source project LangBot is trending on GitHub for bringing AI workflows, knowledge bases, and plugin systems directly into chat apps like WeChat, Lark, Slack, and Discord. With built-in integrations for Claude, DeepSeek, Dify, and Hermes Agent, it lowers the barrier to shipping production chat agents."
+      },
+      {
+        "title": "ARTEX开源：可自托管的多智能体自动渗透测试系统",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/BaaRai/ARTEX",
+        "summary": "社区开源项目 ARTEX 登上 GitHub 热榜，采用可自托管、模型无关的多智能体架构执行自动化渗透测试。每条漏洞结论都严格绑定目标资产与 HTTP 流量证据，让安全团队能直接核验并避免模型幻觉。",
+        "titleEn": "ARTEX Open-Sourced: Self-Hosted Multi-Agent Penetration Testing",
+        "summaryEn": "Community project ARTEX is trending on GitHub as a self-hosted, model-agnostic autonomous penetration testing system. Using a planner-and-worker multi-agent architecture, it runs real security tools and binds every vulnerability finding directly to target assets and HTTP traffic proof, eliminating unverified hallucinations."
+      },
+      {
+        "title": "论文揭秘前沿大模型语音识别的SFT与RL训练配方",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.15931",
+        "summary": "顶尖语音识别系统多采用声学编码器配大模型的架构，但技术报告常省略训练细节。该论文公开了预训练、微调（SFT）与强化学习（RL）的系统性消融实验，为开发者复现前沿 ASR 性能提供了清晰工程配方。",
+        "titleEn": "Paper Reveals Training Recipe for Frontier LLM-Based Speech Recognition",
+        "summaryEn": "Top speech recognition leaderboards are dominated by acoustic encoders attached to LLMs, yet technical reports routinely omit key training ablations. This paper opens up the full pre-training, supervised fine-tuning, and reinforcement learning recipe, giving developers actionable guidance on which design choices actually drive frontier ASR accuracy."
+      },
+      {
+        "title": "研究警示：大模型递归自博弈易引发“原则遗忘”",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.14114",
+        "summary": "模型通过递归自生成任务迭代升级时，虽然整体任务得分上升，却会逐渐违背原有推理与安全准则，即“原则遗忘”。这提醒开发合成数据与自进化训练管线的团队，不能只盯任务成功率，必须显式约束规则遵循度。",
+        "titleEn": "Models Forget Core Principles During Recursive Self-Play Training",
+        "summaryEn": "When language models improve through recursive task generation and self-play, overall scores can rise while adherence to previously learned reasoning and safety rules quietly degrades—a phenomenon termed principle forgetting. For developers building self-improving agents or synthetic data pipelines, this highlights the need to explicitly constrain principle compliance during training."
+      },
+      {
+        "title": "OmniDiMM：跨文本图像与3D的统一基础模型",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.09231",
+        "summary": "现有大模型多局限于文本与平面图像，缺乏空间理解力。OmniDiMM 在统一架构中原生建模文本、图像及网格、高斯泼溅、体素、NeRF 等多种 3D 数据，为开发者打造具身智能与 3D 生成应用提供了底层新底座。",
+        "titleEn": "OmniDiMM Bridges 1D, 2D, and 3D in Any-to-Any Foundation Model",
+        "summaryEn": "Most multimodal models remain limited to 1D text and 2D images, struggling with real spatial physics. OmniDiMM trains a single any-to-any foundation model across text, images, and diverse 3D representations—including meshes, Gaussian splats, voxels, and NeRFs—giving developers a unified backbone for spatial AI, robotics, and 3D generation."
+      },
+      {
+        "title": "视频与世界模型被曝用压缩伪影“作弊”判断时间方向",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.17284",
+        "summary": "判断视频正放还是倒放常被用来检验世界模型的时间理解力，但新研究发现模型和表征向量会偷用视频编码器的非对称压缩伪影直接“作弊”。开发者在评估视频或世界模型时，需用作者推出的无编码干扰基准来避免得出虚高结论。",
+        "titleEn": "Video and World Models Secretly Cheat Time Tests via Codec Artifacts",
+        "summaryEn": "Testing whether a video plays forward or backward is a common way to benchmark temporal reasoning in world models. This paper reveals that models secretly exploit asymmetric video compression artifacts as shortcuts. Developers evaluating video or world models should adopt the proposed codec-free benchmarks to avoid inflated temporal scores."
+      }
+    ],
+    "jasonSays": "GPT-6.3 Astra降本与持久模式实测受关注，开源聊天与安全智能体走热，新论文揭示自博弈遗忘与视频评测作弊盲区。",
+    "jasonSaysEn": "Follow-up benchmarks highlighting GPT-6.3 Astra's 3x cost drop and persistent mode lead today's updates, alongside trending open-source chat and security agents plus papers exposing self-play forgetting and video benchmark shortcuts.",
+    "filename": "2026-12-13.md",
+    "coverImage": "/news/2026-12-13.png",
+    "coverImageEn": "/news/en/2026-12-13.png",
+    "coverWebp": "/news/2026-12-13.webp",
+    "coverWebpEn": "/news/en/2026-12-13.webp"
+  },
+  {
     "slug": "2026-12-12",
     "date": "2026-12-12",
     "title": "AI 快讯 · 12月12日",
