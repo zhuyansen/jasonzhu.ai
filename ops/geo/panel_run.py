@@ -59,6 +59,7 @@ import os
 import random
 import re
 import sys
+import tempfile
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -1013,6 +1014,11 @@ def summary(result: dict, prev: list[dict] | None = None, prev_day: str = "", pr
            f"每题问：{plan}。共 {len(rows)} 个回答，花费 ${result['cost_usd']:.2f}。", ""]
     if result.get("incomplete"):
         out += ["**这次不完整**：有的 AI 有效回答不到应有的一半，下面的数只能当参考。", ""]
+    if result.get("resumed"):
+        rs = result["resumed"]
+        out += [f"**这一期是续跑的**：接着运行 {rs.get('run') or '（没记编号）'} 没跑完的部分。那次已经付过钱的回答直接用了存档"
+                f"（缓存 {rs.get('cache_files', 0)} 条），这次只补没拿到的，上面的花费只算这次补的。"
+                "回答是同一天问的，和一次跑完的结果一样能比。", ""]
     out += [f"每格是「命中的回答数/有效回答数（命中率，区间）」。区间是按题算的 95% 区间：同一题的几个回答几乎一样，"
             f"有效样本是题数，不是回答数，所以按题重抽 {BOOT:,} 次（随机种子固定，同一份结果重算不变）。"
             "全都没命中（或全都命中）的格重抽给不出宽度，改用按题数算的精确界（约 3.7/题数）。", "",
@@ -1262,6 +1268,7 @@ def cmd_disambig(a) -> int:
         except ImportError:
             raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
         use_dataforseo_direct()
+        resume_note(a)
         answers = []
         for n in sorted(set(plan.values()), reverse=True):
             engines = [e for e, k in plan.items() if k == n and e in bg.ENGINES]
@@ -1269,7 +1276,8 @@ def cmd_disambig(a) -> int:
             if not engines or cap <= 0:
                 left_out += [f"{e}（预算用完）" for e in engines]
                 continue
-            res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap, fresh=True)
+            res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap,
+                           fresh=not a.resume)  # 续跑时读缓存：上次付过钱的回答直接用
             spent += res["cost"]
             answers += res["answers"]
             errors += res["errors"]
@@ -1298,6 +1306,47 @@ def cmd_disambig(a) -> int:
 
 
 # ───────────── 命令 ─────────────
+
+def cache_dir() -> Path:
+    """backlink-guard 存付费结果的目录：BACKLINK_GUARD_STATE/cache。工作流每次运行把它设成这一次专用的目录。"""
+    try:
+        from backlink_guard import state_dir
+        return state_dir() / "cache"
+    except ImportError:
+        base = os.environ.get("BACKLINK_GUARD_STATE")
+        return (Path(base) if base else Path.home() / ".backlink-guard") / "cache"
+
+
+def tidy_cache(folder: Path | None = None) -> tuple[int, int]:
+    """续跑前清一遍缓存，返回（能用的条数，删掉的条数）。
+
+    backlink-guard 每拿到一个付费回答，马上写一个文件（cache.py，按引擎、题目、第几次分开存；fresh=True 只是不读，照样写），
+    所以中途出错时，已经付过钱的回答都在这里。--resume 时 asked 不传 fresh，命中的直接用、不再花钱。
+    要删的是不能当回答用的：排队接口（PR #37）在任务还没出结果时先给 {}、这一轮作废，崩在那一轮，缓存里留下的就是 {}；
+    写到一半被杀掉的文件读不出来。删掉的这些，续跑时会重新问（重新花钱）。"""
+    folder = folder or cache_dir()
+    kept = dropped = 0
+    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            value = None
+        if value is None or value == {} or value == [] or value == "":
+            path.unlink()
+            dropped += 1
+        else:
+            kept += 1
+    return kept, dropped
+
+
+def resume_note(a) -> dict | None:
+    """--resume 时清缓存、说清楚这次是接着哪一次跑的；不续跑时什么都不做。"""
+    if not getattr(a, "resume", False):
+        return None
+    kept, dropped = tidy_cache()
+    print(f"续跑：缓存里有 {kept} 个付费结果可以直接用，清掉 {dropped} 个空占位或坏文件（{cache_dir()}）", file=sys.stderr)
+    return {"run": os.environ.get("PANEL_RESUME_RUN", ""), "cache_files": kept, "dropped": dropped}
+
 
 def use_dataforseo_direct() -> bool:
     """配置了 DATAFORSEO_B64 时，把 backlink-guard 的 asked/ranks 请求直连 DataForSEO v3（同协议、不经 AIsa）。"""
@@ -1342,6 +1391,7 @@ def cmd_run(a) -> int:
     except ImportError:
         raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
     use_dataforseo_direct()
+    resumed = resume_note(a)
     day = a.date or datetime.now(CST).strftime("%Y-%m-%d")
     qs = load_questions(a.sets.split(","))
     if a.limit:
@@ -1358,7 +1408,8 @@ def cmd_run(a) -> int:
         if cap <= 0:
             left_out += [f"{e}（预算用完，没问）" for e in engines]
             continue
-        res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap, fresh=True)
+        res = bg.asked(OWN, [q["question"] for q in qs], names=NAMES, engines=engines, samples=n, max_usd=cap,
+                       fresh=not a.resume)      # 续跑时读缓存：上次付过钱的回答直接用
         spent += res["cost"]
         answers += res["answers"]
         errors += res["errors"]
@@ -1368,6 +1419,8 @@ def cmd_run(a) -> int:
     result = {"date": day, "site": OWN, "sets": a.sets.split(","), "engines": plan, "questions": len(qs),
               "cost_usd": round(spent / 1e6, 4), "errors": len(errors), "left_out": len(left_out), "rows": rows,
               "lineage": lineage(a.sets.split(","), plan, bg.ENGINES, a.max_usd, a.limit)}
+    if resumed:
+        result["resumed"] = resumed
     done = tally(rows)
     result["incomplete"] = any(done.get(e, {}).get("valid", 0) * 2 < len(qs) * n for e, n in plan.items())
     if a.ga and Path(a.ga).exists():
@@ -1778,6 +1831,17 @@ def selftest() -> int:
     assert "a.example" in disambig_appendix([{"engine": "perplexity", "sample": 0, "question": q1["question"], "text": mix1,
                                               "cited": [page("https://a.example/x")]}], said, dq)
     assert not {q["id"] for q in load_questions(list(SETS))} & {q["id"] for q in dq}      # 不在任何一套面板题里
+    # 续跑：清缓存时，空占位（排队接口先给的 {}）、空列表、null、写到一半的坏文件都删掉，真回答留着
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        for name, body in {"a": "{}", "b": "[]", "c": "null", "d": '{"items": [{"text": "x"}]}', "e": '{"tru', "f": '""'}.items():
+            (folder / f"{name}.json").write_text(body, encoding="utf-8")
+        assert tidy_cache(folder) == (1, 5), sorted(p.name for p in folder.iterdir())
+        assert sorted(p.name for p in folder.iterdir()) == ["d.json"] and tidy_cache(folder / "nope") == (0, 0)
+    assert resume_note(argparse.Namespace(resume=False)) is None
+    resumed = summary(result | {"resumed": {"run": "123", "cache_files": 7, "dropped": 1}})
+    assert "这一期是续跑的" in resumed and "接着运行 123" in resumed and "缓存 7 条" in resumed
+    assert "续跑" not in summary(result)
     print("自测通过")
     return 0
 
@@ -1797,6 +1861,8 @@ def main() -> int:
     r.add_argument("--full", default="", help="完整结果（含回答原文）写到这个文件，不进仓库")
     r.add_argument("--appendix", default="", help="只进邮件的那部分写到这个文件")
     r.add_argument("--dry", action="store_true", help="不写 panel/ 下的文件，只打印摘要")
+    r.add_argument("--resume", action="store_true",
+                   help="续跑：先清掉缓存里的空占位，命中缓存（BACKLINK_GUARD_STATE/cache）的回答直接用、不再花钱")
     d = sub.add_parser("disambig", help="消歧题：3 道题问几家 AI，分角色对、角色混了、证据不足（或 --replay 拿存档回放）")
     d.add_argument("--engines", default=DISAMBIG_ENGINES, help=f"引擎:次数（默认 {DISAMBIG_ENGINES}）")
     d.add_argument("--max-usd", type=float, default=0.5, help="最多花多少美元（默认 0.5；一次约 $0.17）")
@@ -1807,6 +1873,7 @@ def main() -> int:
     d.add_argument("--appendix", default="", help="只进邮件的原文片段写到这里")
     d.add_argument("--full", default="", help="完整结果（含回答原文）写到这里，不进仓库")
     d.add_argument("--dry", action="store_true", help="什么文件都不写，只打印")
+    d.add_argument("--resume", action="store_true", help="续跑：命中缓存的回答直接用、不再花钱（同 run --resume）")
     s = sub.add_parser("summary", help="从一份结果重新出摘要")
     s.add_argument("results")
     m = sub.add_parser("mail", help="把摘要发到邮箱（Resend）")

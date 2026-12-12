@@ -29,6 +29,11 @@
 #         AI 回答时现抓本站的次数（crawler_diag.py → crawler-diag-<日期>.json）。都接在当天摘要后面，不算效果。
 #   通知  摘要发到 ALERT_EMAIL。失败、或有的 AI 有效回答不到一半（结果不完整），也发邮件。
 #   手动  Actions → Run workflow。试跑填 limit=3、publish=0：只问前 3 题，不提交、不存档、不发邮件。
+#   续跑  2026-12-12 起：每个回答一拿到就写进 backlink-guard 的缓存（这次运行专用的目录）；最后一步不管成功、失败还是超时，
+#         都把缓存加密传到 geo-panel-state，文件名 bgcache-<运行编号>.tar.gz.enc，留 6 周。中途失败或超时，就手动运行，
+#         resume_run 填那次的运行编号（Actions 网址里 runs/ 后面那串数字）：日期、题库、引擎、试跑题数照那次的，缓存里有的回答
+#         直接用、不再花钱，只补没拿到的，再照常打分、提交、发邮件，摘要里会写明这一期是续跑的。面板和消歧题能接上；
+#         子查询、中文检查两步续跑时照旧重新花钱（平时约 $2.5）。解开看：同上，文件名换成 bgcache-<运行编号>.tar.gz.enc，gunzip 换成 tar -xz。
 #   改动  改页面前先在 ops/geo/experiments.json 记一笔（改了哪些题的页面、哪些故意不改），周报会按处理组和对照组分开算。
 #         两套题的题目都不要改，要加题就加新 id：ops/geo/questions.json 是冻结组，GIGALinks 的实验要在 12-01、12-15、01-01
 #         用同一套题复测；ops/geo/questions-real.json 改了题，前后就没法比。
@@ -62,6 +67,9 @@ on:
       zh_usd:
         description: "中文检查最多花多少美元（只在每月第一个周一、且 ZH_MONTHLY=1 时跑）；填 0 不跑"
         default: "3"
+      resume_run:
+        description: "续跑：填上次没跑完的那次运行编号（Actions 网址 runs/ 后面那串数字）。日期、题库、引擎照那次的，已经付过钱的回答不再花钱。留空 = 从头跑"
+        default: ""
 
 permissions:
   contents: write
@@ -92,6 +100,29 @@ jobs:
         # gemini_app 引擎从 backlink-guard 0.12.0 起有
         run: pip install -q "backlink-guard>=0.12,<0.13" markdown requests google-auth
 
+      - name: 这次运行专用的缓存目录（续跑时先把那次已经付过钱的回答放回来）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}
+          IN_RESUME_RUN: ${{ inputs.resume_run }}
+        run: |
+          STATE="$RUNNER_TEMP/bg-state"
+          mkdir -p "$STATE/cache"
+          echo "BACKLINK_GUARD_STATE=$STATE" >> "$GITHUB_ENV"
+          if [ -z "$IN_RESUME_RUN" ]; then echo "从头跑"; exit 0; fi
+          case "$IN_RESUME_RUN" in (*[!0-9]*) echo "::error::resume_run 只能填运行编号（一串数字）"; exit 1;; esac
+          gh release download geo-panel-state -p "bgcache-$IN_RESUME_RUN.tar.gz.enc" -D "$RUNNER_TEMP" -R "$GITHUB_REPOSITORY"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SELLER_STATE_KEY -in "$RUNNER_TEMP/bgcache-$IN_RESUME_RUN.tar.gz.enc" | tar -xz -C "$STATE"
+          [ -f "$STATE/run.json" ] || { echo "::error::留底里没有 run.json，不知道那次的日期和题库"; exit 1; }
+          python3 - "$STATE/run.json" >> "$GITHUB_ENV" <<'PY'
+          import json, sys
+          m = json.load(open(sys.argv[1], encoding="utf-8"))
+          for k in ("day", "sets", "engines", "limit"):
+              print(f"RESUME_{k.upper()}={m.get(k) or ''}")
+          PY
+          echo "PANEL_RESUME_RUN=$IN_RESUME_RUN" >> "$GITHUB_ENV"
+          echo "续跑运行 $IN_RESUME_RUN：放回 $(ls "$STATE/cache" | wc -l | tr -d ' ') 个缓存文件" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: 自测
         run: python ops/geo/panel_run.py --selftest
 
@@ -112,19 +143,25 @@ jobs:
           IN_LIMIT: ${{ inputs.limit }}
           IN_PUBLISH: ${{ inputs.publish }}
         run: |
-          DAY=$(TZ=Asia/Shanghai date +%F)
+          DAY="${RESUME_DAY:-$(TZ=Asia/Shanghai date +%F)}"   # 续跑时日期、引擎、题库、试跑题数都照那次的，缓存才对得上
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
-          ENGINES="$IN_ENGINES"
+          ENGINES="${RESUME_ENGINES:-$IN_ENGINES}"
           if [ -z "$ENGINES" ]; then
             ENGINES="$DEFAULT_ENGINES"
             # 每月第一个周一加问 Claude
             [ "$(TZ=Asia/Shanghai date +%-d)" -le 7 ] && ENGINES="$ENGINES,claude:1"
           fi
-          ARGS=(--sets "${IN_SETS:-$DEFAULT_SETS}" --engines "$ENGINES" --max-usd "${IN_MAX_USD:-11.5}" --date "$DAY"
+          SETS="${RESUME_SETS:-${IN_SETS:-$DEFAULT_SETS}}"
+          LIMIT="$IN_LIMIT"; [ -n "${PANEL_RESUME_RUN:-}" ] && LIMIT="${RESUME_LIMIT:-}"
+          { echo "PANEL_SETS=$SETS"; echo "PANEL_LIMIT=$LIMIT"; } >> "$GITHUB_ENV"
+          printf '{"day": "%s", "sets": "%s", "engines": "%s", "limit": "%s", "run": "%s"}\n' \
+            "$DAY" "$SETS" "$ENGINES" "$LIMIT" "$GITHUB_RUN_ID" > "$BACKLINK_GUARD_STATE/run.json"
+          ARGS=(--sets "$SETS" --engines "$ENGINES" --max-usd "${IN_MAX_USD:-11.5}" --date "$DAY"
                 --full "$RUNNER_TEMP/panel-full.json" --appendix "$RUNNER_TEMP/appendix.md")
           [ -f ops/analytics/out/ga.json ] && ARGS+=(--ga ops/analytics/out/ga.json)
-          [ -n "$IN_LIMIT" ] && ARGS+=(--limit "$IN_LIMIT")
+          [ -n "$LIMIT" ] && ARGS+=(--limit "$LIMIT")
           [ "$IN_PUBLISH" = "0" ] && ARGS+=(--dry)
+          [ -n "${PANEL_RESUME_RUN:-}" ] && ARGS+=(--resume)
           set +e
           python ops/geo/panel_run.py run "${ARGS[@]}" > "$RUNNER_TEMP/summary.md"
           CODE=$?
@@ -154,9 +191,9 @@ jobs:
           # Gemini 每题约 $0.047，一次约 $2.4：只在每月第一个周一问（和 Claude 加跑同一天）。平时只用面板回答里自带的搜索词
           GEMINI=0
           [ "$(TZ=Asia/Shanghai date +%-d)" -le 7 ] && GEMINI=1
-          ARGS=(--sets "${IN_SETS:-$DEFAULT_SETS}" --full "$RUNNER_TEMP/panel-full.json" --max-usd "$USD" --date "$DAY" --gemini "$GEMINI"
+          ARGS=(--sets "${PANEL_SETS:-${IN_SETS:-$DEFAULT_SETS}}" --full "$RUNNER_TEMP/panel-full.json" --max-usd "$USD" --date "$DAY" --gemini "$GEMINI"
                 --public "ops/geo/panel/fanout-$DAY.json" --appendix "$RUNNER_TEMP/fanout.md" --archive "$RUNNER_TEMP/fanout-full.json" --bing)
-          [ -n "$IN_LIMIT" ] && ARGS+=(--limit "$IN_LIMIT")
+          [ -n "${PANEL_LIMIT-$IN_LIMIT}" ] && ARGS+=(--limit "${PANEL_LIMIT-$IN_LIMIT}")
           [ "$IN_PUBLISH" = "0" ] && ARGS+=(--dry)
           python ops/geo/fanout.py run "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           # 邮件里的附录接在面板附录后面
@@ -172,10 +209,10 @@ jobs:
           IN_PUBLISH: ${{ inputs.publish }}
         run: |
           python ops/geo/fanout_actions.py --selftest
-          ARGS=(--sets "${IN_SETS:-$DEFAULT_SETS}" --full "$RUNNER_TEMP/panel-full.json" --date "$DAY"
+          ARGS=(--sets "${PANEL_SETS:-${IN_SETS:-$DEFAULT_SETS}}" --full "$RUNNER_TEMP/panel-full.json" --date "$DAY"
                 --public "ops/geo/panel/actions-$DAY.json" --appendix "$RUNNER_TEMP/actions.md")
           [ -f "$RUNNER_TEMP/fanout-full.json" ] && ARGS+=(--archive "$RUNNER_TEMP/fanout-full.json")
-          [ -n "$IN_LIMIT" ] && ARGS+=(--limit "$IN_LIMIT")
+          [ -n "${PANEL_LIMIT-$IN_LIMIT}" ] && ARGS+=(--limit "${PANEL_LIMIT-$IN_LIMIT}")
           [ "$IN_PUBLISH" = "0" ] && ARGS+=(--dry)
           python ops/geo/fanout_actions.py run "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -f "$RUNNER_TEMP/actions.md" ] && { echo; cat "$RUNNER_TEMP/actions.md"; } >> "$RUNNER_TEMP/appendix.md" || true
@@ -197,7 +234,7 @@ jobs:
           python ops/geo/zh_check.py --selftest
           ARGS=(--max-usd "$USD" --date "$DAY" --public "ops/geo/panel/zh-$DAY.json" --appendix "$RUNNER_TEMP/zh.md"
                 --archive "$RUNNER_TEMP/zh-full.json")
-          [ -n "$IN_LIMIT" ] && ARGS+=(--limit "$IN_LIMIT")
+          [ -n "${PANEL_LIMIT-$IN_LIMIT}" ] && ARGS+=(--limit "${PANEL_LIMIT-$IN_LIMIT}")
           [ "$IN_PUBLISH" = "0" ] && ARGS+=(--dry)
           python ops/geo/zh_check.py run "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -f "$RUNNER_TEMP/zh.md" ] && { echo; cat "$RUNNER_TEMP/zh.md"; } >> "$RUNNER_TEMP/appendix.md" || true
@@ -226,10 +263,11 @@ jobs:
           IN_LIMIT: ${{ inputs.limit }}
           IN_PUBLISH: ${{ inputs.publish }}
         run: |
-          if [ "$DISAMBIG_USD" = "0" ] || [ -n "$IN_LIMIT" ]; then echo "消歧题这次不问（DISAMBIG_USD=$DISAMBIG_USD，limit=$IN_LIMIT）"; exit 0; fi
+          if [ "$DISAMBIG_USD" = "0" ] || [ -n "${PANEL_LIMIT-$IN_LIMIT}" ]; then echo "消歧题这次不问（DISAMBIG_USD=$DISAMBIG_USD，limit=${PANEL_LIMIT-$IN_LIMIT}）"; exit 0; fi
           ARGS=(--engines "$DISAMBIG_ENGINES" --max-usd "$DISAMBIG_USD" --date "$DAY" --section "$RUNNER_TEMP/disambig.md"
                 --appendix "$RUNNER_TEMP/disambig-mail.md" --full "$RUNNER_TEMP/disambig-full.json")
           if [ "$IN_PUBLISH" = "0" ]; then ARGS+=(--dry); else ARGS+=(--public "ops/geo/panel/disambig-$DAY.json"); fi
+          [ -n "${PANEL_RESUME_RUN:-}" ] && ARGS+=(--resume)
           python ops/geo/panel_run.py disambig "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           S="ops/geo/panel/summary-$DAY.md"
           [ -f "$RUNNER_TEMP/disambig.md" ] && [ -f "$S" ] && { echo; cat "$RUNNER_TEMP/disambig.md"; } >> "$S"
@@ -335,6 +373,31 @@ jobs:
           done
           echo "当天的分数已在仓库里：results-$DAY.json、summary-$DAY.md"
 
+      - name: 这次已经付过钱的回答加密留底（成功、失败、超时都存；没跑完就用 resume_run 接着跑）
+        id: bgsave
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}
+        run: |
+          STATE="${BACKLINK_GUARD_STATE:-}"
+          if [ -z "$STATE" ] || [ -z "$(ls -A "$STATE/cache" 2>/dev/null)" ]; then echo "这次没有付费回答要留底"; exit 0; fi
+          if [ -z "$SELLER_STATE_KEY" ]; then echo "::warning::没有 SELLER_STATE_KEY，付费回答没留底"; exit 0; fi
+          NAME="bgcache-$GITHUB_RUN_ID.tar.gz.enc"
+          tar -cz -C "$STATE" . | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SELLER_STATE_KEY -out "$RUNNER_TEMP/$NAME"
+          gh release view geo-panel-state -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create geo-panel-state --draft --title "GEO 面板完整结果（加密）" \
+              --notes "ops/geo/panel_run.py 每次运行的完整结果，含回答原文。用 SELLER_STATE_KEY 解密，见 .github/workflows/geo-panel.yml 开头。" \
+              -R "$GITHUB_REPOSITORY"
+          gh release upload geo-panel-state "$RUNNER_TEMP/$NAME" --clobber -R "$GITHUB_REPOSITORY"
+          echo "saved=1" >> "$GITHUB_OUTPUT"
+          echo "付费回答已留底：$NAME（$(ls "$STATE/cache" | wc -l | tr -d ' ') 个缓存文件，$(du -h "$RUNNER_TEMP/$NAME" | cut -f1)）。这次没跑完的话，手动运行时 resume_run 填 $GITHUB_RUN_ID。" | tee -a "$GITHUB_STEP_SUMMARY"
+          CUT=$(date -u -d '42 days ago' +%Y-%m-%dT%H:%M:%SZ)   # 只留最近 6 周的留底
+          gh release view geo-panel-state --json assets -R "$GITHUB_REPOSITORY" \
+            -q ".assets[] | select(.name | startswith(\"bgcache-\")) | select(.createdAt < \"$CUT\") | .name" |
+            while read -r old; do gh release delete-asset geo-panel-state "$old" -y -R "$GITHUB_REPOSITORY" && echo "删掉 6 周前的留底：$old"; done
+
       - name: 结果不完整，这次运行算失败
         if: steps.run.outputs.code == '2'
         run: |
@@ -342,13 +405,15 @@ jobs:
           exit 1
 
       - name: 失败告警
-        if: failure() && (inputs.publish || '1') != '0'
+        if: (failure() || cancelled()) && (inputs.publish || '1') != '0'   # 超时也算 cancelled
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
           CODE: ${{ steps.run.outputs.code }}
           LANDED: ${{ steps.landed.outcome }}
+          SAVED: ${{ steps.bgsave.outputs.saved }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
@@ -357,7 +422,10 @@ jobs:
           elif os.environ.get("CODE") == "2":
               why = "结果不完整：有的 AI 有效回答不到应有的一半，摘要已经另发。"
           else:
-              why = "工作流中途失败了，这周没有结果。"
+              why = "工作流中途失败、超时或被取消了，这周没有结果。"
+              if os.environ.get("SAVED") == "1":
+                  why += (f"已经付过钱的回答留了底：在 Actions 里手动运行这个工作流，resume_run 填 {os.environ['RUN_ID']}，"
+                          "接着跑，留底里有的回答不再花钱。")
           req = urllib.request.Request("https://api.resend.com/emails", method="POST",
               data=json.dumps({"from": "GEO 引用面板 <news@jasonzhu.ai>", "to": [os.environ["ALERT_EMAIL"]], "subject": "GEO 引用面板这周有问题",
                                "html": f"<p>{why}</p><p><a href='{os.environ['RUN_URL']}'>看运行日志</a></p>"}).encode(),
