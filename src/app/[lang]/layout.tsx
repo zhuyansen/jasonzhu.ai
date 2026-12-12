@@ -7,7 +7,7 @@ import GoogleOneTap from "@/components/GoogleOneTap";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import "../globals.css";
 import ThirdPartyAnalytics from "@/components/ThirdPartyAnalytics";
-import { AUTHOR_ALT_NAMES, AUTHOR_NAME, ORCID_ID, ORCID_URL, PERSON_ID, PERSON_PROFILES, RELATED_SITES } from "@/lib/profiles";
+import { AUTHOR_ALT_NAMES, AUTHOR_NAME, EDUCATION, ORCID_ID, ORCID_URL, PERSON_ID, PERSON_PROFILES, RELATED_SITES } from "@/lib/profiles";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,6 +51,14 @@ function buildSiteJsonLd(lang: Locale) {
     sameAs: PERSON_PROFILES.map((p) => p.url),
     // 2026-12-08 Jason 定：创始人打头（有外部登记可查的身份），工程师经历放后面，和 ops/geo/entity-bios.json 一致
     jobTitle: isZh ? "Agent Skills Hub 和 GoSailGlobal LLC 创始人" : "Founder of Agent Skills Hub and GoSailGlobal LLC",
+    // 2026-12-12 Jason 定：写明学历。Google 的 AI 概览把同名者的清华学历算到本人头上（见 src/lib/profiles.ts 的 EDUCATION）
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: isZh ? EDUCATION.school.zh : EDUCATION.school.en,
+      alternateName: isZh ? EDUCATION.school.en : EDUCATION.school.zh,
+      url: EDUCATION.website,
+      sameAs: [...EDUCATION.sameAs],
+    },
     description: isZh
       ? "Agent Skills Hub 和 GoSailGlobal LLC 的创始人，前大厂搜广推与知识图谱算法工程师（jasonzhu.ai / GitHub: zhuyansen）。工作论文和数据集见 jasonzhu.ai/zh/research。"
       : "Founder of Agent Skills Hub and GoSailGlobal LLC and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs (jasonzhu.ai / GitHub: zhuyansen). Working papers and datasets: jasonzhu.ai/en/research.",

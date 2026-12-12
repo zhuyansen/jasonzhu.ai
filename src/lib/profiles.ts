@@ -50,6 +50,25 @@ export const PERSON_PROFILES: { label: string; url: string }[] = [
 /** 英国公司登记上本人的任职记录（/about 的分工段也链它） */
 export const COMPANIES_HOUSE_URL = PERSON_PROFILES.find((p) => p.label === "Companies House")!.url;
 
+/**
+ * 本人的学历（2026-12-12 加，Jason 定）。起因：登录状态搜「Yansen Zhu」，Google 的 AI 概览把同名者的清华学历
+ * 算到本人头上，而本人的学历当时只有旧简历站写了。同一天 ORCID 和领英也补上了这一条。
+ * 全站 Person 的 alumniOf 和 /about 的经历读它。学校的 sameAs 用它自己的 Wikidata 和维基百科（12-12 核对都能打开）；
+ * ror 是 ORCID 教育经历上挂的机构编号，只记在这里，不进 sameAs（ror.org 对脚本请求回 429）。
+ * Person 每页都输出（冻结页也有），所以和冻结修复一起在 2027-01-02 上线。
+ */
+export const EDUCATION = {
+  school: { zh: "南京信息工程大学", en: "Nanjing University of Information Science and Technology" },
+  degree: { zh: "控制工程硕士", en: "Master's degree, Control Engineering" },
+  period: "2016–2019",
+  website: "https://www.nuist.edu.cn/",
+  ror: "https://ror.org/02y0rxk19",
+  sameAs: [
+    "https://www.wikidata.org/wiki/Q6963692",
+    "https://en.wikipedia.org/wiki/Nanjing_University_of_Information_Science_and_Technology",
+  ],
+} as const;
+
 export type WorkType = "ScholarlyArticle" | "Dataset" | "SoftwareSourceCode";
 
 export interface Work {

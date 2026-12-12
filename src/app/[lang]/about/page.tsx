@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
-import { COMPANIES_HOUSE_URL, ORCID_ID, ORCID_URL, PERSON_ID, SITE_URL } from "@/lib/profiles";
+import { COMPANIES_HOUSE_URL, EDUCATION, ORCID_ID, ORCID_URL, PERSON_ID, SITE_URL } from "@/lib/profiles";
 
 export async function generateMetadata({
   params,
@@ -42,6 +42,12 @@ export default async function AboutPage({
       period: dict.about.before,
       title: dict.about.beforeTitle,
       desc: dict.about.beforeDesc,
+    },
+    // 2026-12-12 加（Jason 定）：学历。文案放在这里不放字典：字典会整份进每个页面的数据。
+    {
+      period: lang === "zh" ? "学历" : "School",
+      title: `${EDUCATION.school[lang]} · ${EDUCATION.degree[lang]}`,
+      desc: EDUCATION.period,
     },
   ];
 
