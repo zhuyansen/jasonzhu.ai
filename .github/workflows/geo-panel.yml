@@ -106,6 +106,7 @@ jobs:
           SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}
           IN_RESUME_RUN: ${{ inputs.resume_run }}
         run: |
+          set -o pipefail                      # 默认的 bash -e 不管管道中间那段失败
           STATE="$RUNNER_TEMP/bg-state"
           mkdir -p "$STATE/cache"
           echo "BACKLINK_GUARD_STATE=$STATE" >> "$GITHUB_ENV"
@@ -381,6 +382,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SELLER_STATE_KEY: ${{ secrets.SELLER_STATE_KEY }}
         run: |
+          set -o pipefail                      # 打包失败就别传一个不完整的包上去
           STATE="${BACKLINK_GUARD_STATE:-}"
           if [ -z "$STATE" ] || [ -z "$(ls -A "$STATE/cache" 2>/dev/null)" ]; then echo "这次没有付费回答要留底"; exit 0; fi
           if [ -z "$SELLER_STATE_KEY" ]; then echo "::warning::没有 SELLER_STATE_KEY，付费回答没留底"; exit 0; fi
