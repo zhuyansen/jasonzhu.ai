@@ -45,6 +45,10 @@ export const PERSON_PROFILES: { label: string; url: string }[] = [
   { label: "YouTube", url: "https://www.youtube.com/@JasonZhuGoSail" },
   { label: "抖音", url: "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E" },
   { label: "小红书", url: "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90" },
+  // 2026-12-12 加（Jason 定）：Google 知识面板。它是本人自建的 Google 搜索资料页带出来的那个面板，已认领在本人账号下。
+  // 编号 /g/11_1x5y0my 取自面板本身，Google 知识图谱的公开搜索接口查不到它；接口里那几个只有名字的「Jason Zhu」编号
+  // 都没确认是本人，不要换成它们。Wikidata 本人条目 Q142447949 正被提删，删了的话由这条顶替原计划加的 Wikidata 链接。
+  { label: "Google Knowledge Panel", url: "https://www.google.com/search?kgmid=/g/11_1x5y0my" },
 ];
 
 /** 英国公司登记上本人的任职记录（/about 的分工段也链它） */

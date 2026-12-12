@@ -4,7 +4,7 @@
  *     都不行（2026-11-27 起；之前按网址格式放行，产品的 x.com/agentskillshub 写进 Person 也能过）。PERSON_PROFILES 自己的
  *     每一条还要像个人档案（下面的 PROFILE_PATTERNS）：ORCID、Google Scholar、SSRN 作者页、LinkedIn 个人页、Product Hunt、
  *     X、GitHub 用户页、Hugging Face 用户页、Kaggle 用户页、旧简历站 yansenzhu.cv、英国公司登记的任职页（12-08 加）、
- *     YouTube、抖音、小红书。DOI、Zenodo、pypi.org、SSRN 论文页
+ *     YouTube、抖音、小红书、Google 知识面板（kgmid 网址，12-12 加）。DOI、Zenodo、pypi.org、SSRN 论文页
  *     （abstract_id）、agentskillshub、GitHub 仓库页都不行；B 站 11-24 拿掉了，改名后要加回来，先把规则加回 PROFILE_PATTERNS。
  *     以后有了 Wikidata 个人条目，也先加进 PROFILE_PATTERNS。
  *  2. 同一个网址不能既在 Person 的 sameAs 里，又在别的节点的 sameAs 里（所有被查的页面合起来算）。
@@ -52,6 +52,7 @@ const PROFILE_PATTERNS = [
   /^https:\/\/(www\.)?youtube\.com\/@[\w.-]+$/,
   /^https:\/\/(www\.)?douyin\.com\/user\/[\w-]+$/,
   /^https:\/\/(www\.)?xiaohongshu\.com\/user\/profile\/\w+$/,
+  /^https:\/\/www\.google\.com\/search\?kgmid=\/g\/\w+$/, // Google 知识面板（本人搜索资料页带出的那个，12-12 加）
 ];
 const NOT_PROFILE = [
   [/doi\.org\//i, "DOI"],
