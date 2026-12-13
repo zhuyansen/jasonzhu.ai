@@ -48,7 +48,7 @@ def main():
     s = session()
     if not s:
         return save("gsc", {"ok": False, "skipped": True, "reason": "没配 GSC_TOKEN_JSON"})
-    end = today_cst() - timedelta(days=2)          # GSC 约有 2 天延迟，取已定稿的数据
+    end = today_cst() - timedelta(days=3)          # 日报 08:20 CST 跑时 today-2 尚未定稿，取 today-3 保证 7 天对 7 天完整定稿数据
     start28 = end - timedelta(days=27)
     cur7, prev7 = (end - timedelta(days=6), end), (end - timedelta(days=13), end - timedelta(days=7))
 

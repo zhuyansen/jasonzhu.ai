@@ -450,7 +450,7 @@ if section_status("gsc", gsc, "GSC "):
     if op["count"]:
         w(f"> 已剔除 {op['count']} 个搜索操作符查询（曝光 {op['impressions']:,}，点击 {op['clicks']}）——排名监控工具，不是真人")
         w()
-    w(f"*28 天 {gsc['window'][0]} → {gsc['window'][1]}（GSC 有 2 天延迟）*")
+    w(f"*28 天 {gsc['window'][0]} → {gsc['window'][1]}（GSC 定稿延迟 3 天）*")
     w()
     w("| 搜索词 | 点击 | 曝光 | CTR% | 排名 |")
     w("|---|--:|--:|--:|--:|")
