@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-14",
+    "date": "2026-12-14",
+    "title": "AI 快讯 · 12月14日",
+    "items": [
+      {
+        "title": "Ponytail 5 发布：为编程智能体削减 53% 冗余代码",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "summary": "面向编程智能体的开源 Skill Ponytail 5 迎来重构更新，旨在让 AI 像资深工程师一样克制编码。在 Claude Code 的 39 项基准测试中，该技能平均减少了 53% 代码量、41% 耗时与 45% Token 消耗，同时将高风险逻辑的测试覆盖率从 68% 提升至 98%。",
+        "titleEn": "Ponytail 5 Cuts Coding Agent Code Output by 53%",
+        "summaryEn": "Rebuilt from the ground up, the open-source coding agent skill Ponytail 5 trains agents to write minimal, high-impact code. Across 39 Claude Code benchmark tasks, it cut code volume by 53%, execution time by 41%, and token usage by 45%, while raising test coverage on risky logic from 68% to 98%."
+      },
+      {
+        "title": "Causal Self Forcing：因果教师反超双向教师，优化视频蒸馏",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2611.38678",
+        "summary": "针对少步自回归交互视频世界模型蒸馏效果受限的问题，论文提出 Causal Self Forcing，挑战了“因果教师误差累积导致学生模型变弱”的传统认知。研究表明架构对齐的因果教师在交互式视频蒸馏中优于双向教师，有助于开发者更高效地构建低延迟实时视频生成与世界模型。",
+        "titleEn": "Causal Teachers Beat Bidirectional Teachers in Video Model Distillation",
+        "summaryEn": "Challenging the assumption that autoregressive error accumulation weakens causal teachers, this paper shows architecturally aligned causal teachers outperform bidirectional teachers in few-step interactive video world model distillation, paving the way for faster, higher-quality real-time video generation."
+      },
+      {
+        "title": "FlowRDM：用特征空间分布匹配革新流模型后训练",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.16508",
+        "summary": "针对流模型在不可微奖励下的后训练难题，研究提出 FlowRDM 统一框架，将更新过程建模为特征空间中的表征分布匹配。相比独立加权样本或单一均值方向优化，该方法直接借助高奖励样本分布引导更新且无需奖励梯度，显著提升具身控制与复杂生成任务的对齐效果。",
+        "titleEn": "FlowRDM Unifies Flow Model Post-Training via Distribution Matching",
+        "summaryEn": "FlowRDM reformulates flow-model post-training under non-differentiable rewards as representation distribution matching in feature space. By aligning samples with reward-weighted distributions without needing reward gradients, it captures inter-sample relations and improves optimization in domains like embodied control."
+      },
+      {
+        "title": "TokenBrush 开源：单次前向推理实现 3D 高斯数字人风格重绘",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.13194",
+        "summary": "现有 3D 风格迁移往往耗时极长且仅停留在表面换贴图，TokenBrush 提出基于 Token 调制的前馈生成模型，可在单次推理中将写实 3D 高斯数字人重绘为指定艺术风格。这大幅降低了游戏、影视及远程临场应用批量制作风格化 3D 角色的算力与开发门槛。",
+        "titleEn": "TokenBrush Enables Feed-Forward 3D Gaussian Avatar Stylization",
+        "summaryEn": "Instead of slow per-scene optimization that merely retextures surfaces, TokenBrush uses token modulation in a feed-forward model to redraw 3D Gaussian avatars in target artistic styles in a single pass, making stylized avatar creation practical for games, film, and telepresence."
+      },
+      {
+        "title": "本周十大融资揭晓：AI、太空与国防科技领跑年末投资",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/",
+        "summary": "Crunchbase 盘点本周全球前十大融资交易，AI、商业航天与国防科技成为年末资本核心流向。尽管临近假期，风投市场依然保持高强度出手，除贝索斯旗下 Blue Origin 获 100 亿美元融资外，多家科技企业也接连完成数亿美元级别融资，硬科技赛道吸金能力突出。",
+        "titleEn": "AI, Space, and Defense Tech Lead the Week's Biggest Funding Rounds",
+        "summaryEn": "Crunchbase's roundup of the week's 10 largest funding rounds shows investor appetite remains strong heading into the holidays, led by AI, space, and defense tech—including multiple nine-figure deals alongside a $10 billion financing for Jeff Bezos' Blue Origin."
+      },
+      {
+        "title": "Crunchbase：今年上市公司收购初创企业支出创历史新高",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/ma/public-company-startup-acquisitions-2026-spacex-cursor-nvda-hugging-face-data/",
+        "summary": "Crunchbase 最新统计显示，上市公司在 2026 年投入了史无前例的资金用于收购初创企业。随着行业巨头加速通过直接并购整合外部前沿技术与核心团队，战略并购正成为科技与 AI 生态中越来越重要的退出与整合路径。",
+        "titleEn": "Public Companies Spent Record Sums Acquiring Startups in 2026",
+        "summaryEn": "New Crunchbase data shows public companies spent unprecedented sums acquiring startups in 2026, underscoring a major wave of strategic M&A consolidation as large incumbents absorb emerging tech talent and platforms."
+      },
+      {
+        "title": "2027 金融科技展望：Q3 融资降两成，AI 降本成核心看点",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/fintech-ecommerce/fintech-startup-funding-ipo-acquisition-predictions-2027/",
+        "summary": "Crunchbase 数据显示，第三季度全球金融科技融资额同比下降 21%，交易笔数下滑近 31%。展望 2027 年，风投机构普遍认可 AI 在降低信贷及金融服务运营成本上的空间，但对于这类效率提升能否带动更多金融科技初创企业获得融资，投资人仍存分歧。",
+        "titleEn": "VCs Eye AI Cost Cuts for Fintech in 2027 After Q3 Funding Drop",
+        "summaryEn": "Global fintech funding fell 21% year over year in Q3 with deal counts down nearly 31%. Looking to 2027, VCs see strong potential for AI to lower lending and financial service costs, though opinions diverge on whether that will spur broader startup funding."
+      }
+    ],
+    "jasonSays": "编程智能体正从堆叠上下文转向追求极简代码输出，同时年底资本对 AI 硬科技与战略并购的投入力度持续维持高位。",
+    "jasonSaysEn": "Coding agents are shifting toward leaner, more disciplined code generation while late-year capital continues flowing heavily into AI deep tech and strategic startup M&A.",
+    "filename": "2026-12-14.md",
+    "coverImage": "/news/2026-12-14.png",
+    "coverImageEn": "/news/en/2026-12-14.png",
+    "coverWebp": "/news/2026-12-14.webp",
+    "coverWebpEn": "/news/en/2026-12-14.webp"
+  },
+  {
     "slug": "2026-12-13",
     "date": "2026-12-13",
     "title": "AI 快讯 · 12月13日",
