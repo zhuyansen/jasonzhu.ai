@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-12T01:22:00.517Z",
- "statsCheckedAt": "2026-12-12T01:19:33.847Z",
+ "updatedAt": "2026-12-13T01:29:13.833Z",
+ "statsCheckedAt": "2026-12-13T01:24:28.099Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -1565,6 +1565,64 @@
      "width": 1080,
      "height": 1156,
      "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131205998043934890",
+   "url": "https://x.com/GeminiMeowMeow/status/2131205998043934890",
+   "author": {
+    "handle": "GeminiMeowMeow",
+    "name": "哈基米·四代目🐈‍⬛"
+   },
+   "postedAt": "2026-12-11T01:54:40.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "月抛模拟器 2.0 网页游戏",
+    "en": "Midnight Gamble 2.0 browser simulation game"
+   },
+   "summary": {
+    "zh": "分享使用 Gemini 4 Neon 和 Antigravity 开发的网页游戏《月抛模拟器 2.0》的开发日志及游玩链接。",
+    "en": "A devlog for Midnight Gamble 2.0, a web game built with Gemini 4 Neon and Antigravity, with a link to play it."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 148504,
+    "likes": 907,
+    "replies": 25,
+    "reposts": 33,
+    "bookmarks": 734,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZOQLuYXgAAhWTe.jpg",
+     "width": 1086,
+     "height": 1448
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZOQNp0X0AAdYw2.png",
+     "width": 790,
+     "height": 725
     }
    ],
    "evidence": {
@@ -3559,6 +3617,64 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131479410520010844",
+   "url": "https://x.com/AI_Screening/status/2131479410520010844",
+   "author": {
+    "handle": "AI_Screening",
+    "name": "Pranav Reddy"
+   },
+   "postedAt": "2026-12-11T20:01:07.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "多模型代码输出同屏对比",
+    "en": "Side-by-side coding output comparison"
+   },
+   "summary": {
+    "zh": "对比了 GPT-6.3 Astra、GPT-6.3 Astra (medium）、Claude Fable 5.2 和 Gemini 4 Neon，作者表示 OpenAI 借 GPT-6.3 Astra 回归。",
+    "en": "Compares GPT-6.3 Astra, GPT-6.3 Astra (medium), Claude Fable 5.2, and Gemini 4 Neon, noting OpenAI's comeback with GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Claude Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 91997,
+    "likes": 154,
+    "replies": 19,
+    "reposts": 9,
+    "bookmarks": 52,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131479335064489984/vid/avc1/720x1280/r0Xc0vKDJGwjbqM0.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131479335064489984/img/0wUzhUBGKavnoS1v.jpg",
+     "width": 2160,
+     "height": 3840,
+     "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -9130,6 +9246,61 @@
      "width": 720,
      "height": 1280,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131239567093305809",
+   "url": "https://x.com/_philschmid/status/2131239567093305809",
+   "author": {
+    "handle": "_philschmid",
+    "name": "Philipp Schmid"
+   },
+   "postedAt": "2026-12-11T04:08:03.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "本地视觉结果对比投票应用",
+    "en": "Local preference voting app for visuals"
+   },
+   "summary": {
+    "zh": "用 Gemini 4 Neon 构建了一个本地应用，用于无标签并排对比多种输出并打标签和评论，作者借此从 100 个视觉方案中筛选深度研究技能的效果。",
+    "en": "Built a local app with Gemini 4 Neon to compare unlabeled outputs side by side, add tags, and leave feedback, used here to pick among 100 visuals for a deep research skill."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/_philschmid/status/2131239570696270190",
+    "text": "Generate [N] different versions of [task] and build a tiny local app where i can compare them side by side without labels. Add quick tags, a comment box for additional feedback."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 38950,
+    "likes": 592,
+    "replies": 73,
+    "reposts": 15,
+    "bookmarks": 641,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZOthbWaMAAGMQF.jpg",
+     "width": 3092,
+     "height": 1590
     }
    ],
    "evidence": {
@@ -19095,6 +19266,58 @@
    }
   },
   {
+   "id": "2131298731412914196",
+   "url": "https://x.com/Untethered_X/status/2131298731412914196",
+   "author": {
+    "handle": "Untethered_X",
+    "name": "不系舟"
+   },
+   "postedAt": "2026-12-11T08:03:09.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "东方水墨风 3D 户型漫游",
+    "en": "Wabi-sabi ink-wash 3D floorplan walkthrough"
+   },
+   "summary": {
+    "zh": "向 Gemini 4 Neon 提供黑白户型图并结合 MengTo 的三项技能，生成了一段 20 秒的东方水墨与京都侘寂风 3D 室内漫游视频。",
+    "en": "Used Gemini 4 Neon and three MengTo agent skills with a black-and-white floor plan image to generate a 20-second ink-wash and Kyoto wabi-sabi 3D interior tour."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 14526,
+    "likes": 304,
+    "replies": 6,
+    "reposts": 39,
+    "bookmarks": 274,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131297728055615488/vid/avc1/1280x720/kvd5V6-f0oWXDRjH.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131297728055615488/img/xaOGD0qfj79OjD61.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110056429931610237",
    "url": "https://x.com/AI_Screening/status/2110056429931610237",
    "author": {
@@ -19147,6 +19370,64 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131494008824246490",
+   "url": "https://x.com/jony_palino/status/2131494008824246490",
+   "author": {
+    "handle": "jony_palino",
+    "name": "Jony Palino"
+   },
+   "postedAt": "2026-12-11T20:59:07.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "高细节生成效果对比",
+    "en": "High-detail visual coding comparison"
+   },
+   "summary": {
+    "zh": "对比了 GPT-6.3 Astra Max、GPT-6 Astra、GPT-6.3 Astra 和 Gemini 4 Carbon，指出 Astra 6.3 细节丰富，价格为每百万 token 8/40 美元，是 Carbon 的两倍。",
+    "en": "Compares GPT-6.3 Astra Max, GPT-6 Astra, GPT-6.3 Astra, and Gemini 4 Carbon, noting Astra 6.3's high detail at $8/$40 per 1M tokens versus Carbon's $4/$20."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra Max",
+    "GPT-6 Astra",
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14348,
+    "likes": 151,
+    "replies": 9,
+    "reposts": 7,
+    "bookmarks": 20,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131491917535842305/vid/avc1/720x720/QOAG7cCkoHgcMwiG.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131491917535842305/img/jXNO7lrAOxqotHXY.jpg",
+     "width": 2160,
+     "height": 2160,
+     "durationSec": 17
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -19824,6 +20105,59 @@
      "width": 3840,
      "height": 2160,
      "durationSec": 33
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131263131334938732",
+   "url": "https://x.com/TimJayas/status/2131263131334938732",
+   "author": {
+    "handle": "TimJayas",
+    "name": "Tim Jayas"
+   },
+   "postedAt": "2026-12-11T05:41:42.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon",
+    "krypton"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "同提示词生成效果对比",
+    "en": "Same-prompt output comparison"
+   },
+   "summary": {
+    "zh": "使用相同提示词对比未发布的 Gemini 4 Krypton 与 Gemini 4 Neon，并提到 Krypton 据称是 Gemini 4 Carbon 的继任版本。",
+    "en": "Compares the unreleased Gemini 4 Krypton against Gemini 4 Neon using the same prompt, noting Krypton is reportedly Gemini 4 Carbon's successor."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13210,
+    "likes": 117,
+    "replies": 11,
+    "reposts": 1,
+    "bookmarks": 22,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131262945686663168/vid/avc1/720x1184/YpgcjmmpvY8KzHUY.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131262945686663168/img/GylBeJXb0fUleE9y.jpg",
+     "width": 1206,
+     "height": 1986,
+     "durationSec": 18
     }
    ],
    "evidence": {
@@ -21493,6 +21827,115 @@
    }
   },
   {
+   "id": "2131222768364761445",
+   "url": "https://x.com/husky__create/status/2131222768364761445",
+   "author": {
+    "handle": "husky__create",
+    "name": "はすきー｜Midjourneyマニア🐺"
+   },
+   "postedAt": "2026-12-11T03:01:18.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "可切换蓝图模式的交互式等距 SVG 网站",
+    "en": "Interactive isometric SVG site with blueprint mode"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 和 Nano Banana 3 制作的等距视角网站，包含 10 个纯 SVG 动画组件，并支持组件拆解和蓝图模式切换。",
+    "en": "An isometric website with 10 animated pure SVG parts, part-breakdown mode, and blueprint mode, built using Gemini 4 Neon and Nano Banana 3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9805,
+    "likes": 135,
+    "replies": 4,
+    "reposts": 5,
+    "bookmarks": 131,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131222699389370368/vid/avc1/1352x720/YymBurQbpuOMPYfq.mp4?tag=16",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131222699389370368/img/tx97uDlpg04d30LD.jpg",
+     "width": 3344,
+     "height": 1780,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131209532923936862",
+   "url": "https://x.com/ai_for_success/status/2131209532923936862",
+   "author": {
+    "handle": "ai_for_success",
+    "name": "AshutoshShrivastava"
+   },
+   "postedAt": "2026-12-11T02:08:43.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "基于图像 API 的迷你 Photoshop 应用",
+    "en": "Mini Photoshop app powered by image API"
+   },
+   "summary": {
+    "zh": "基于 Google Nano Banana 3 API 构建的迷你 Photoshop 应用，全部代码由 Antigravity 中的 Gemini 4 Neon 编写。",
+    "en": "A mini Photoshop application built using the Google Nano Banana 3 API, coded with Gemini 4 Neon inside Antigravity."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Google Nano Banana 3 API",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9732,
+    "likes": 181,
+    "replies": 33,
+    "reposts": 14,
+    "bookmarks": 89,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131208511443116032/vid/avc1/1280x720/i0pkhAHwtlCXxjnS.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131208511443116032/img/EYR_pBqIkal6E_xz.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 32
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125639642330357994",
    "url": "https://x.com/samsheffer/status/2125639642330357994",
    "author": {
@@ -22762,6 +23205,60 @@
      "width": 1440,
      "height": 1440,
      "durationSec": 38
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131438734583201864",
+   "url": "https://x.com/0xKapri/status/2131438734583201864",
+   "author": {
+    "handle": "0xKapri",
+    "name": "Kapri"
+   },
+   "postedAt": "2026-12-11T17:19:29.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "es",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "mechanics",
+   "title": {
+    "zh": "交互式 3D 分层 ESP32 机器人学习指南",
+    "en": "Interactive 3D exploded ESP32 robotics guide"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 和 Three.js 制作的 3D 机器人模拟器，通过分层爆炸视图展示 ESP32 开发板，并结合交互式标签介绍硬件与机器人 AI 流程及学习步骤。",
+    "en": "A 3D robotics simulator showing an exploded ESP32 board with interactive labels linking hardware to robot AI workflows, built with Gemini 4 and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8299,
+    "likes": 165,
+    "replies": 16,
+    "reposts": 23,
+    "bookmarks": 126,
+    "checkedAt": "2026-12-13T01:24:28.099Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131430185568215040/vid/avc1/720x900/mak2bMaWUDwIoaP8.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131430185568215040/img/totfqNIi1KpEloth.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 11
     }
    ],
    "evidence": {

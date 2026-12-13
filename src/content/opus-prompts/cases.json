@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-12T01:17:17.002Z",
- "statsCheckedAt": "2026-12-12T01:17:17.002Z",
+ "updatedAt": "2026-12-13T01:17:17.426Z",
+ "statsCheckedAt": "2026-12-13T01:17:17.426Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -7526,6 +7526,54 @@
    }
   },
   {
+   "id": "2131442132250439826",
+   "url": "https://x.com/heshie/status/2131442132250439826",
+   "author": {
+    "handle": "heshie",
+    "name": "Heshie Brody"
+   },
+   "postedAt": "2026-12-11T17:32:59.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "高位下拉健身动作视频分析",
+    "en": "Lateral pulldown workout form analysis"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 对包括高位下拉在内的晨练视频进行分析生成的健身动作分析视频，作者称仅用一条提示词完成。",
+    "en": "Workout analysis videos of morning exercises, including lateral pulldowns, analyzed by Claude Opus 5.5 from a single prompt."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 397693,
+    "likes": 114,
+    "replies": 12,
+    "reposts": 6,
+    "bookmarks": 140,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131442064118235137/img/ngjbwTlawy1ILAaq.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131442064118235137/vid/avc1/720x1280/ejVtbH_dQ-pSL-97.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 31
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2104211036534718882",
    "url": "https://x.com/okota_tsu_/status/2104211036534718882",
    "author": {
@@ -12301,6 +12349,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 54
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131313056668172453",
+   "url": "https://x.com/evima0/status/2131313056668172453",
+   "author": {
+    "handle": "evima0",
+    "name": "えびま"
+   },
+   "postedAt": "2026-12-11T09:00:05.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "模型裸玉将棋对局测试",
+    "en": "Naked-king shogi match between models"
+   },
+   "summary": {
+    "zh": "让 Claude Opus 5.5 以裸玉（仅剩王将）对阵 Opus 3 的将棋对局实验，期间会忽略 Opus 3 输出的非法着法。",
+    "en": "A shogi match where Claude Opus 5.5 plays with only a bare king against Opus 3, with illegal moves from Opus 3 ignored."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 252853,
+    "likes": 615,
+    "replies": 2,
+    "reposts": 78,
+    "bookmarks": 72,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131306482058833920/img/kpoTyOlLkW8I8Nua.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131306482058833920/vid/avc1/720x960/MOANkwStKIdRKp5_.mp4?tag=14",
+    "width": 720,
+    "height": 960,
+    "durationSec": 34
    },
    "evidence": {
     "via": "daily",
@@ -22319,6 +22417,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 883
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131491238235025830",
+   "url": "https://x.com/motion_so/status/2131491238235025830",
+   "author": {
+    "handle": "motion_so",
+    "name": "Motion"
+   },
+   "postedAt": "2026-12-11T20:48:07.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "AI视频剪辑模型效果对比",
+    "en": "AI video editing model comparison"
+   },
+   "summary": {
+    "zh": "在相同输入视频、提示词和 Motion 框架下，对比 GPT 6.3 Astra、GPT 6.2 与 Claude Opus 5.5 的视频剪辑表现。",
+    "en": "A video editing comparison among GPT 6.3 Astra, GPT 6.2, and Claude Opus 5.5 using the same video, prompt, and Motion harness."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT 6.3 Astra",
+    "GPT 6.2",
+    "Motion"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 143752,
+    "likes": 1465,
+    "replies": 67,
+    "reposts": 56,
+    "bookmarks": 857,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131491206672842752/img/YMDZxofVKY9ipvUr.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131491206672842752/vid/avc1/1280x720/_xDuoSv4TzKcwb9S.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 78
    },
    "evidence": {
     "via": "daily",
@@ -52961,6 +53111,62 @@
    }
   },
   {
+   "id": "2131346725185175783",
+   "url": "https://x.com/DerekNee/status/2131346725185175783",
+   "author": {
+    "handle": "DerekNee",
+    "name": "Derek Nee"
+   },
+   "postedAt": "2026-12-11T11:13:52.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "三维群山飞行短片与网页游戏",
+    "en": "3D mountain flight film and web game"
+   },
+   "summary": {
+    "zh": "兼具影片与可飞行网页游戏形态的开源 3D 项目：由 Nano Banana 3 绘制山峰并扩展为 570 座 3D 山峰，经 Blender 路径追踪渲染，并由 Codex GPT-6.3 Astra 与 Claude Code Opus 5.5 在 Flowith 上共同构建。",
+    "en": "An open-source film and interactive 3D web game built by Codex GPT-6.3 Astra and Claude Code Opus 5.5 on Flowith, combining Nano Banana 3 mountain paintings and Blender path tracing."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT 6.3 Astra",
+    "Nano Banana 3",
+    "Blender",
+    "Flowith Agentbox",
+    "Codex",
+    "Claude Code",
+    "Flowith"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 57104,
+    "likes": 590,
+    "replies": 27,
+    "reposts": 33,
+    "bookmarks": 412,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131334357331972096/img/yQlHhgNUkP7xpqKK.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131334357331972096/vid/avc1/1718x720/Ztu9EJNJWJZ7IMly.mp4?tag=29",
+    "width": 1718,
+    "height": 720,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105288003543564590",
    "url": "https://x.com/AbaneChan/status/2105288003543564590",
    "author": {
@@ -56289,6 +56495,59 @@
    }
   },
   {
+   "id": "2131326969803354206",
+   "url": "https://x.com/Sumus_Os/status/2131326969803354206",
+   "author": {
+    "handle": "Sumus_Os",
+    "name": "Sumus Os"
+   },
+   "postedAt": "2026-12-11T09:55:22.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "黑龙飞行动画多模型对比",
+    "en": "Black dragon flying animation comparison"
+   },
+   "summary": {
+    "zh": "在 Sumus 平台上对比 MiniMax M4、Claude Opus 5.5、GPT-6.2 与 DeepSeek V4.1 Flash 生成黑龙飞行动画的效果。",
+    "en": "A comparison of black dragon flying animations created with MiniMax M4, Claude Opus 5.5, GPT-6.2, and DeepSeek V4.1 Flash on Sumus."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4",
+    "GPT-6.2",
+    "DeepSeek V4.1 Flash",
+    "Sumus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 53140,
+    "likes": 199,
+    "replies": 9,
+    "reposts": 11,
+    "bookmarks": 36,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131326866636296192/img/H0d6fsBw6hYuoTyj.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131326866636296192/vid/avc1/720x1280/M9yQfzjorfAmBEYT.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120122000727220618",
    "url": "https://x.com/tapehead_Lab/status/2120122000727220618",
    "author": {
@@ -58940,6 +59199,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 46
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131452733442170898",
+   "url": "https://x.com/vib3coded/status/2131452733442170898",
+   "author": {
+    "handle": "vib3coded",
+    "name": "Vib3Coded"
+   },
+   "postedAt": "2026-12-11T18:15:06.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "任务耗时与成本模型对比",
+    "en": "Task speed and cost model comparison"
+   },
+   "summary": {
+    "zh": "对比 GPT-6.3 Astra 与 Claude Opus 5.5 的耗时与费用，前者为 24 分钟、9.21 美元，后者为 55 分钟、28.88 美元。",
+    "en": "A speed and cost comparison between GPT-6.3 Astra and Claude Opus 5.5, reporting 24 minutes at $9.21 versus 55 minutes at $28.88."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 50108,
+    "likes": 161,
+    "replies": 29,
+    "reposts": 20,
+    "bookmarks": 63,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131452102501117952/img/AMMutOEyrf7jWIvb.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131452102501117952/vid/avc1/720x810/PrcS1g4pJIdE52Iw.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 20
    },
    "evidence": {
     "via": "daily",
@@ -84520,6 +84829,58 @@
    }
   },
   {
+   "id": "2131286680506077280",
+   "url": "https://x.com/0x_kern/status/2131286680506077280",
+   "author": {
+    "handle": "0x_kern",
+    "name": "Kern"
+   },
+   "postedAt": "2026-12-11T07:15:16.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "交互式3D房屋建造四阶段演示",
+    "en": "Interactive 3D house construction stages"
+   },
+   "summary": {
+    "zh": "这是一个由 Claude Opus 5.5 编写的 Three.js 网页，利用 TSL 着色器在浏览器中实时呈现房屋从草图到建成实景的四个阶段。",
+    "en": "An interactive Three.js browser page with TSL shaders showing a house evolve through four stages from sketch to finished home, written by Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "TSL",
+    "Claude Code"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 29245,
+    "likes": 345,
+    "replies": 17,
+    "reposts": 48,
+    "bookmarks": 598,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131278381735931904/img/e304pMLf6wRMFHQ1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131278381735931904/vid/avc1/1086x720/ITS8mu5T0gj3WPPS.mp4?tag=29",
+    "width": 1086,
+    "height": 720,
+    "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2127963830340698481",
    "url": "https://x.com/evanpark99/status/2127963830340698481",
    "author": {
@@ -89633,6 +89994,56 @@
    }
   },
   {
+   "id": "2131494501633892454",
+   "url": "https://x.com/jacobwillemsma/status/2131494501633892454",
+   "author": {
+    "handle": "jacobwillemsma",
+    "name": "Jacob Willemsma"
+   },
+   "postedAt": "2026-12-11T21:01:05.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "同一照片提示词的并排生成对比",
+    "en": "Side-by-side outputs from one photo prompt"
+   },
+   "summary": {
+    "zh": "作者以个人主页头图作为提示输入，对比展示了 Opus 5.5 与 Astra 6.3 的生成结果。",
+    "en": "A side-by-side comparison of outputs from Opus 5.5 and Astra 6.3 generated from a photo prompt."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26675,
+    "likes": 563,
+    "replies": 15,
+    "reposts": 20,
+    "bookmarks": 99,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131494424056102912/img/t1ZchFx-9fJk7vVZ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131494424056102912/vid/avc1/960x720/K8BlNIoSX6jLs4px.mp4?tag=29",
+    "width": 960,
+    "height": 720,
+    "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2108199183983497433",
    "url": "https://x.com/kelanoo/status/2108199183983497433",
    "author": {
@@ -94161,6 +94572,59 @@
    }
   },
   {
+   "id": "2131388129177174182",
+   "url": "https://x.com/bebuu_ai/status/2131388129177174182",
+   "author": {
+    "handle": "bebuu_ai",
+    "name": "bebu"
+   },
+   "postedAt": "2026-12-11T13:58:23.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "Three.js 3D汽车模型",
+    "en": "Three.js 3D car model"
+   },
+   "summary": {
+    "zh": "一个 Three.js 3D 汽车模型，作者在 Claude Code 中用 Opus 5.5 担任协调者，通过 MCP 将具体编码任务委派给本地运行的 Qwen 4 35B 完成。",
+    "en": "A 3D car model built in Three.js using Opus 5.5 in Claude Code as an orchestrator delegating coding tasks via MCP to a local Qwen 4 35B worker agent."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Qwen 4 35B",
+    "Three.js",
+    "Claude Code",
+    "oMLX"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24629,
+    "likes": 279,
+    "replies": 16,
+    "reposts": 30,
+    "bookmarks": 411,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131380294079123456/img/45UoDwto4Nh-VtdI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131380294079123456/vid/avc1/1280x720/oE_Fw5MXuG1qVm--.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 24
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103500583948952019",
    "url": "https://x.com/KanaWorks_AI/status/2103500583948952019",
    "author": {
@@ -97315,6 +97779,58 @@
    }
   },
   {
+   "id": "2131466158809153704",
+   "url": "https://x.com/0xJeyx/status/2131466158809153704",
+   "author": {
+    "handle": "0xJeyx",
+    "name": "Jey"
+   },
+   "postedAt": "2026-12-11T19:08:27.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "篮球跳投逐帧动作分析工具",
+    "en": "Basketball jump shot frame analyzer"
+   },
+   "summary": {
+    "zh": "一个逐帧分析跳投动作的篮球教练工具，由 Claude Code 中的 Opus 5.5 基于两段跳投视频，结合 MediaPipe 和 OpenCV 构建。",
+    "en": "A frame-by-frame basketball jump shot analyzer built by Opus 5.5 in Claude Code using MediaPipe Pose Landmarker Heavy and OpenCV from two shot clips."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "MediaPipe Pose Landmarker Heavy",
+    "OpenCV"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23191,
+    "likes": 190,
+    "replies": 10,
+    "reposts": 19,
+    "bookmarks": 276,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131116389981167616/img/l4DrA-ewXt-kjsgM.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131116389981167616/vid/avc1/720x900/X85bS5ZLTAP4E6I0.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 23
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2127518566668714143",
    "url": "https://x.com/Jacob_Treb/status/2127518566668714143",
    "author": {
@@ -97624,6 +98140,60 @@
     "width": 1280,
     "height": 720,
     "durationSec": 93
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131274262564761957",
+   "url": "https://x.com/RatteSub/status/2131274262564761957",
+   "author": {
+    "handle": "RatteSub",
+    "name": "Ratte*【らて☕】🎬AI動画クリエイター"
+   },
+   "postedAt": "2026-12-11T06:25:56.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "圣诞天使快节奏MV",
+    "en": "Christmas angel music video"
+   },
+   "summary": {
+    "zh": "一部 25 秒的圣诞主题 MV，主要角色图像与视频素材由 Newtake（Seedance 2.5）生成，配乐来自 Suno，并配合 Claude Code（Fable 5.2 与 Opus 5.5）制作。",
+    "en": "A 25-second Christmas music video created with visual assets from Newtake (Seedance 2.5), music from Suno, and assembly via Claude Code using Fable 5.2 and Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Newtake",
+    "Seedance 2.5",
+    "Suno",
+    "Claude Code",
+    "Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23090,
+    "likes": 239,
+    "replies": 26,
+    "reposts": 28,
+    "bookmarks": 10,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131273657020473344/img/1QhqHc_ILEQ2AJ3s.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131273657020473344/vid/avc1/1280x720/a1pDfBVlI8nH1XtL.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 28
    },
    "evidence": {
     "via": "daily",
@@ -102300,6 +102870,58 @@
    }
   },
   {
+   "id": "2131517659976261993",
+   "url": "https://x.com/EnvolDev/status/2131517659976261993",
+   "author": {
+    "handle": "EnvolDev",
+    "name": "Tony"
+   },
+   "postedAt": "2026-12-11T22:33:06.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "高山湖泊场景生成效果对比",
+    "en": "Alpine lake scene generation comparison"
+   },
+   "summary": {
+    "zh": "作者使用同一“Alpine Gold”场景提示词，对比测试了 GPT-6.3 Astra、Fable 5.2、GPT-6.2 Astra 与 Opus 5.5 的生成效果与成本，其中 Fable 附带了参考视频。",
+    "en": "A benchmark comparison of GPT-6.3 Astra, Fable 5.2, GPT-6.2 Astra, and Opus 5.5 running the creator's Alpine Gold scene prompt, with Fable using a reference video."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Fable 5.2",
+    "GPT-6.2 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21530,
+    "likes": 163,
+    "replies": 15,
+    "reposts": 11,
+    "bookmarks": 34,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131516017176412161/img/6nHK6psyf9Hywn0G.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131516017176412161/vid/avc1/810x720/LeoDV5XiXJZ5qr-_.mp4?tag=29",
+    "width": 810,
+    "height": 720,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118685753299349699",
    "url": "https://x.com/sorenxet/status/2118685753299349699",
    "author": {
@@ -106131,6 +106753,57 @@
     "width": 720,
     "height": 822,
     "durationSec": 56
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131426284790292891",
+   "url": "https://x.com/angelomanalo_/status/2131426284790292891",
+   "author": {
+    "handle": "angelomanalo_",
+    "name": "Angelo Manalo"
+   },
+   "postedAt": "2026-12-11T16:30:00.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "电影引擎自动制作纪录片",
+    "en": "Automated documentary via cinema engine"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 结合 Claude Code 插件与自研 Rust 电影引擎制作的开源纪录片，整合了智能体技能、真实档案素材与物理合成音效。",
+    "en": "An open-source documentary film generated with Opus 5.5 using a Claude Code plugin and a custom Rust cinema engine combining agent skills, real archives, and physics-synthesized sound."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Rust"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20204,
+    "likes": 368,
+    "replies": 15,
+    "reposts": 20,
+    "bookmarks": 627,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131356566960107520/img/KaugvqX_fX48UJPo.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131356566960107520/vid/avc1/720x1280/VIhRKvTl7K5KNqfQ.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 73
    },
    "evidence": {
     "via": "daily",
@@ -115680,6 +116353,56 @@
    }
   },
   {
+   "id": "2131434808739836356",
+   "url": "https://x.com/Lumitri_x/status/2131434808739836356",
+   "author": {
+    "handle": "Lumitri_x",
+    "name": "Lumitrix"
+   },
+   "postedAt": "2026-12-11T17:03:53.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "单网格3D角色拆解与骨骼动画",
+    "en": "Fused 3D character mesh split and animated"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 将一个 499 万三角面的融合角色网格按原有 UV 和贴图拆分为 10 个独立网格，并在 Blender 中完成姿态调整与呼吸动作动画。",
+    "en": "Opus 5.5 split a fused 4.99-million-triangle 3D character mesh with one texture set into 10 standalone meshes with original UVs and textures, then posed and animated it in Blender."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17345,
+    "likes": 226,
+    "replies": 2,
+    "reposts": 13,
+    "bookmarks": 230,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131434600949841920/img/IvyK6-KjCbNKB_I2.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131434600949841920/vid/avc1/1280x720/dlCGrIYxmMFT0RsI.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 43
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120156294099452402",
    "url": "https://x.com/Iancu_ai/status/2120156294099452402",
    "author": {
@@ -115770,6 +116493,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 61
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131498365745783110",
+   "url": "https://x.com/vtroc7/status/2131498365745783110",
+   "author": {
+    "handle": "vtroc7",
+    "name": "vtroc7"
+   },
+   "postedAt": "2026-12-11T21:16:26.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "MW2狙击机器人编程1v1对战",
+    "en": "1v1 MW2 sniper bot coding match"
+   },
+   "summary": {
+    "zh": "一场《现代战争 2》Rust 地图 1v1 狙击对战，双方使用的狙击机器人分别由 Opus 5.5 和 Astra 6.3 在一小时内编写。",
+    "en": "A 1v1 Rust sniping match in MW2 between sniper bots coded in one hour by Opus 5.5 and Astra 6.3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17221,
+    "likes": 119,
+    "replies": 9,
+    "reposts": 8,
+    "bookmarks": 38,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131498093409337344/img/Bpvg4OZr5aitxUro.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131498093409337344/vid/avc1/720x1280/7jTBgWARuo_bwwxs.mp4?tag=14",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 312
    },
    "evidence": {
     "via": "daily",
@@ -132540,6 +133313,56 @@
    }
   },
   {
+   "id": "2131478128111354271",
+   "url": "https://x.com/RezAIT00/status/2131478128111354271",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-11T19:56:01.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "狂欢节场景双模型生成对比",
+    "en": "Carnival scene comparison across two models"
+   },
+   "summary": {
+    "zh": "使用同一里约狂欢节提示词，对比 GPT 6.3 Astra（20 分钟）与 Opus 5.5（75 分钟）生成结果的展示。",
+    "en": "A comparison of outputs generated by GPT 6.3 Astra in 20 minutes and Opus 5.5 in 75 minutes from a Rio Carnival prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT 6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12871,
+    "likes": 219,
+    "replies": 21,
+    "reposts": 4,
+    "bookmarks": 37,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131477849756340224/img/G6gs6T6fzJK2vzB8.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131477849756340224/vid/avc1/1440x720/6P6sIjbJdpR5z89Y.mp4?tag=29",
+    "width": 1440,
+    "height": 720,
+    "durationSec": 12
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121097161589039470",
    "url": "https://x.com/konstantinsaifo/status/2121097161589039470",
    "author": {
@@ -139730,6 +140553,56 @@
     "width": 960,
     "height": 720,
     "durationSec": 6
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131353049277067498",
+   "url": "https://x.com/iamtanzil_/status/2131353049277067498",
+   "author": {
+    "handle": "iamtanzil_",
+    "name": "Tanzil Chowdhury"
+   },
+   "postedAt": "2026-12-11T11:39:00.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "提示词生成网页设计展示",
+    "en": "Prompt-built website design demo"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 结合 Nano Banana 3 制作的网页设计作品展示。",
+    "en": "A web design showcase created with Opus 5.5 and Nano Banana 3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11478,
+    "likes": 184,
+    "replies": 5,
+    "reposts": 15,
+    "bookmarks": 132,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131317485945409536/img/imC5wYhYlaM1kTq4.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131317485945409536/vid/avc1/1080x720/d65mz9g_g-Ni59-U.mp4?tag=29",
+    "width": 1080,
+    "height": 720,
+    "durationSec": 23
    },
    "evidence": {
     "via": "daily",
@@ -150314,6 +151187,54 @@
     "width": 1434,
     "height": 720,
     "durationSec": 99
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131355057287581977",
+   "url": "https://x.com/Kaiven_official/status/2131355057287581977",
+   "author": {
+    "handle": "Kaiven_official",
+    "name": "Kaiven"
+   },
+   "postedAt": "2026-12-11T11:46:58.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "日本1:1全境3D建筑与城市漫游",
+    "en": "1:1 3D map and flythrough of Japan"
+   },
+   "summary": {
+    "zh": "创作者使用自研技能 MANIFEST，结合 OpenStreetMap 与哥白尼高程数据，让 Claude Opus 5.5 按 1:1 比例构建了包含 3140 万座建筑、新干线及 10 座日本城市的 3D 场景并完成街道漫游。",
+    "en": "A 1:1 3D model of Japan with 31.4 million buildings, Shinkansen tracks, and 10 cities generated by Claude Opus 5.5 using the creator's MANIFEST skill, OpenStreetMap, and Copernicus elevation data."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9204,
+    "likes": 118,
+    "replies": 8,
+    "reposts": 12,
+    "bookmarks": 178,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131354241600262144/img/3Z32S7t5ErEb6gN_.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131354241600262144/vid/avc1/720x900/6BgHUTwjMu05HWfU.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 114
    },
    "evidence": {
     "via": "daily",
@@ -162426,6 +163347,55 @@
    }
   },
   {
+   "id": "2131418726230548799",
+   "url": "https://x.com/0xpeepai/status/2131418726230548799",
+   "author": {
+    "handle": "0xpeepai",
+    "name": "PEEP"
+   },
+   "postedAt": "2026-12-11T15:59:58.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5",
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "海盗梦境故事生成对比",
+    "en": "Pirate dream 3D story comparison"
+   },
+   "summary": {
+    "zh": "对比展示了 Claude Opus 5.5 与 Sonnet 5.5 生成的第一人称海盗梦境 3D 场景，详细说明了两者在画面风格、结局设计以及耗时和费用上的差异。",
+    "en": "A comparison of a first-person pirate dream 3D scene generated by Claude Opus 5.5 and Sonnet 5.5, detailing the visual differences, endings, runtime, and cost of each model."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6725,
+    "likes": 103,
+    "replies": 5,
+    "reposts": 4,
+    "bookmarks": 69,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131418516381143040/img/lf2LIogAdbxOFB5N.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131418516381143040/vid/avc1/720x1280/lBJ4qwPyxf6QXSkW.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103730428901498972",
    "url": "https://x.com/chetanankola/status/2103730428901498972",
    "author": {
@@ -163672,6 +164642,57 @@
    }
   },
   {
+   "id": "2131362559538102454",
+   "url": "https://x.com/rewind02/status/2131362559538102454",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-11T12:16:47.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "GTA 6风格3D城市",
+    "en": "GTA 6 style 3D city"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5、Blender 和 Unreal Engine 制作的一座 GTA 6 风格城市 3D 场景。",
+    "en": "A GTA 6-style city environment created using Claude Opus 5.5, Blender, and Unreal Engine."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Unreal Engine"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6315,
+    "likes": 103,
+    "replies": 9,
+    "reposts": 7,
+    "bookmarks": 91,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131362482320982017/img/6XTP-ybbzJsFgALH.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131362482320982017/vid/avc1/1280x720/hVMWB9TcKGzrgiuk.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103089094666686850",
    "url": "https://x.com/gunsturn_tw/status/2103089094666686850",
    "author": {
@@ -164678,6 +165699,59 @@
     "width": 1280,
     "height": 720,
     "durationSec": 126
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131381825859674524",
+   "url": "https://x.com/0X_Vetra/status/2131381825859674524",
+   "author": {
+    "handle": "0X_Vetra",
+    "name": "VETRA"
+   },
+   "postedAt": "2026-12-11T13:33:21.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "models": [
+    "opus-5.5",
+    "sonnet-5.5",
+    "haiku-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "可漫游岛屿城堡小镇生成对比",
+    "en": "Walkable island castle town comparison"
+   },
+   "summary": {
+    "zh": "对比了 Astra 6.2、Sonnet 5.5、Claude Opus 5.5 与 Astra 6 生成的可漫游 3D 城堡小镇岛屿，记录了各模型的耗时、画面细节与评分。",
+    "en": "A comparison of walkable 3D castle town islands generated by Astra 6.2, Sonnet 5.5, Claude Opus 5.5, and Astra 6, noting each model's build time, visual details, and rating."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.2",
+    "Astra 6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6011,
+    "likes": 227,
+    "replies": 1,
+    "reposts": 4,
+    "bookmarks": 86,
+    "checkedAt": "2026-12-13T01:17:17.426Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2131381684796792832/img/EwZOmRLCPI1f4hDr.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2131381684796792832/vid/avc1/720x1280/dZXBKdeZF19Bwh1j.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 13
    },
    "evidence": {
     "via": "daily",

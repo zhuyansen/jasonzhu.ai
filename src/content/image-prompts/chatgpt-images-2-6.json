@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-11T16:27:02.665Z",
- "statsCheckedAt": "2026-12-11T16:27:02.665Z",
+ "updatedAt": "2026-12-13T01:23:47.704Z",
+ "statsCheckedAt": "2026-12-13T01:23:47.704Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -5028,6 +5028,57 @@
      "width": 1338,
      "height": 938,
      "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131559070179971165",
+   "url": "https://x.com/ar_portuga/status/2131559070179971165",
+   "author": {
+    "handle": "ar_portuga",
+    "name": "André Rocha"
+   },
+   "postedAt": "2026-12-12T01:17:39.000Z",
+   "addedAt": "2026-12-13",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "小猕猴与毛绒猩猩相伴的写实风短片",
+    "en": "Baby monkey and plush orangutan, cinematic short film"
+   },
+   "summary": {
+    "zh": "一部关于小猴子 Punch 被它的毛绒猩猩玩偶拥抱的 AI 短片。作者通过 Higgsfield 平台制作，使用 GPT Image 2.6 生成图像，并使用 HappyWan 生成视频。",
+    "en": "A short AI film depicting Punch, a monkey, being hugged back by its stuffed orangutan. Created in Higgsfield using GPT Image 2.6 for AI images and HappyWan for AI video."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "HappyWan"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 25270,
+    "likes": 1188,
+    "replies": 21,
+    "reposts": 220,
+    "bookmarks": 338,
+    "checkedAt": "2026-12-13T01:23:47.704Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131558044131573760/vid/avc1/1280x720/HdqRjrnfg0rQRD6s.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131558044131573760/img/0psWWoXAihu-DHMA.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 86
     }
    ],
    "evidence": {
