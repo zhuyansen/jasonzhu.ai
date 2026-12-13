@@ -104,8 +104,9 @@ jobs:
       - name: 采集、判断、审核
         if: ${{ !inputs.only || inputs.only == 'claude' }}
         env:
-          AISA_API_KEY: ${{ secrets.AISA_API_KEY }}            # X 数据主通道（AIsa，底层就是 twitterapi.io，同价）
-          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}  # X 数据备用：AIsa 出错时直连
+          AISA_API_KEY: ${{ secrets.AISA_API_KEY }}            # X 数据备 2（AIsa，底层同 twitterapi.io）
+          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}  # X 数据主通道（twitterapi.io 直连）
+          XDATAAPI_IO_KEY: ${{ secrets.XDATAAPI_IO_KEY }}      # X 数据备 1（xdataapi.io 独立上游）
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}  # Jev 官方（优先）
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -118,12 +119,12 @@ jobs:
           IGNORE_SEEN: ${{ inputs.ignore_seen }}
           SKIP_TOP: ${{ inputs.skip_top }}
         run: |
-          if [ -z "$AISA_API_KEY" ] && [ -z "$TWITTERAPI_IO_KEY" ]; then
-            echo "::error::AISA_API_KEY 和 TWITTERAPI_IO_KEY 都没配，无法搜索新帖"
+          if [ -z "$TWITTERAPI_IO_KEY" ] && [ -z "$XDATAAPI_IO_KEY" ] && [ -z "$AISA_API_KEY" ]; then
+            echo "::error::TWITTERAPI_IO_KEY、XDATAAPI_IO_KEY 和 AISA_API_KEY 都没配，无法搜索新帖"
             exit 1
           fi
-          if [ -z "$AISA_API_KEY" ]; then echo "::warning::没配 AISA_API_KEY：X 数据只走 twitterapi.io 直连"; fi
-          if [ -z "$TWITTERAPI_IO_KEY" ]; then echo "::warning::没配 TWITTERAPI_IO_KEY：AIsa 出错时没有备用通道"; fi
+          if [ -z "$TWITTERAPI_IO_KEY" ]; then echo "::warning::没配 TWITTERAPI_IO_KEY：X 数据将直接回退到备用通道"; fi
+          if [ -z "$XDATAAPI_IO_KEY" ]; then echo "::warning::没配 XDATAAPI_IO_KEY：twitterapi.io 出错时将跳过 xdataapi.io"; fi
           if [ -z "$JEV_API_KEY" ]; then
             echo "::warning::没配 JEV_API_KEY：审核会退回到 GPT（flatrouter），Jev 不会启用"
           fi
@@ -142,6 +143,7 @@ jobs:
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          XDATAAPI_IO_KEY: ${{ secrets.XDATAAPI_IO_KEY }}
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -167,6 +169,7 @@ jobs:
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          XDATAAPI_IO_KEY: ${{ secrets.XDATAAPI_IO_KEY }}
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
