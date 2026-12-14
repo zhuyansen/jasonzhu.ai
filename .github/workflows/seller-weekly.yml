@@ -19,7 +19,7 @@ on:
         description: "这期覆盖到哪天（周日，YYYY-MM-DD）；留空 = 北京时间昨天"
         default: ""
       skip_data:
-        description: "填 1：跳过数据步骤（数据已经更新过，只重写稿）"
+        description: "填 1：跳过全部数据步骤（只重写稿）；填 update：只跳过外链/首页拉取，仍跑 Jev 分类与本周汇总"
         default: ""
       publish:
         description: "填 0：只写稿和构建，不提交、不建 X 草稿（试跑用）"
@@ -107,9 +107,11 @@ jobs:
           LOG="$RUNNER_TEMP/data.log"
           mask() { sed -E 's/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/<host>/g'; }
           step() { echo "== $1"; shift; "$@" >> "$LOG" 2>&1 || { echo "::error::$1 失败"; tail -25 "$LOG" | mask; exit 1; }; }
-          cd "$RADAR_SRC"
-          step "新卖家（Glasser / DataForSEO）" python3 -m radar history update --config config.example.json --state "$STATE" --max-usd 3
-          step "读首页" python3 -m radar history read --config config.example.json --state "$STATE" --workers 32
+          if [ "${{ inputs.skip_data }}" != "update" ]; then
+            cd "$RADAR_SRC"
+            step "新卖家（Glasser / DataForSEO）" python3 -m radar history update --config config.example.json --state "$STATE" --max-usd 3
+            step "读首页" python3 -m radar history read --config config.example.json --state "$STATE" --workers 32
+          fi
           cd "$GITHUB_WORKSPACE"
           step "Jev 分类" python3 ops/seller-weekly/jev_kinds.py run
           step "本周汇总" python3 ops/seller-weekly/weekly_report.py "$WEEK_END"
