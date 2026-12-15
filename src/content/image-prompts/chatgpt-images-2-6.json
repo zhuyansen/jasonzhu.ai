@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-14T01:25:29.186Z",
- "statsCheckedAt": "2026-12-14T01:25:29.186Z",
+ "updatedAt": "2026-12-15T01:19:50.829Z",
+ "statsCheckedAt": "2026-12-15T01:19:50.829Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -102,6 +102,81 @@
      "url": "https://pbs.twimg.com/media/HZCIWAeWkAIQXjD.jpg",
      "width": 1086,
      "height": 1448
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132040258556694547",
+   "url": "https://x.com/VibeEverything/status/2132040258556694547",
+   "author": {
+    "handle": "VibeEverything",
+    "name": "LOOPY"
+   },
+   "postedAt": "2026-12-13T09:09:43.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "ko",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "仰拍女子与跃起猫咪的闪光灯自拍多模型对比",
+    "en": "Flash selfie with leaping cat across image models"
+   },
+   "summary": {
+    "zh": "这是一条多模型对比帖，作者使用同一段包含女性和跳跃虎斑猫的闪光灯抓拍提示词，对比了 GPT Image 2.6 等六款生图模型的效果。",
+    "en": "A model comparison post testing six image models, including GPT Image 2.6, with the same flash-snapshot prompt of a woman and a jumping tabby cat."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/VibeEverything/status/2132040262440669380",
+    "text": "A candid direct-flash snapshot taken at very close range with an ultra-wide lens, looking slightly upward toward the ceiling of a small room.\n\nWOMAN: A woman in her twenties with a small oval face, almond-shaped light brown eyes with soft double eyelids, straight thin brows, a slim straight nose, full lips with a natural rosy tint. Short, layered, chin-length bob in soft dark brown, flung hard toward the left side of the frame, strands separated and frozen mid-motion by the flash, a few flyaway strands standing up from the crown. She leans in close to the camera from the bottom edge of the frame, head tilted slightly forward, chin lowered, eyes looking straight into the lens. A deadpan, slightly sultry blank expression, lips closed and relaxed in a soft pout, heavy-lidded eyes. Small sparkling stud earrings. A fitted black sleeveless turtleneck top in a fine knit, with a high folded collar covering her neck and collarbones, leaving her shoulders bare. Only her head, turtleneck-covered neck, and bare shoulders are in frame.\n\nCAT: A chubby brown tabby cat with dark mackerel stripes and a pale cream belly, caught at the peak of a jump in the upper right of the frame, level with her head or slightly higher, a little farther from the camera than she is. Its belly faces the camera, all four legs are flung outward with toes spread and claws slightly out, and the tail hangs straight down. Its ears are up and its wide-open eyes, with large dark pupils, stare into the lens. Its mouth is open, with a pink tongue visible. Dense, individual fur strands, slightly ruffled by the jump, and whiskers catching the flash. Around its neck is a thin black leather collar with a small round brushed-steel tag hanging at its chest; the word \"NEKO\" is engraved into the metal in recessed letters, the cut grooves catching the flash.\n\nCOMPOSITION: Her face sits left of center in the lower half of the frame, cropped at the upper chest; the airborne cat fills the upper right. Behind them is a plain off-white painted ceiling and the corner where it meets the upper walls, with a simple molding line. The ceiling edges bend slightly from wide-angle distortion. Deep focus, so her face and the cat are both sharp.\n\nLIGHTING: A single hard, direct flash from the camera, positioned slightly to the right of the lens, freezing the flying hair and the jumping cat. Flat, frontal light on her face with crisp specular highlights on the tip of her nose, her lips and her earrings. The cat casts a hard, dark shadow onto the wall behind it, offset to the left. The flash falls off toward the edges, darkening the corners and the lower left of the frame; the room beyond the flash's reach goes grey.\n\nSKIN: ultra-realistic bare skin, visible pores, subtle freckles, natural skin luminance, dewy texture, uneven skin tone, natural flush on cheeks, no retouching, no AI smoothing, no plastic skin, authentic skin imperfections.\n\nCOLOR: Cool, neutral white balance, muted and slightly desaturated colors, a grey-white ceiling, soft contrast, the tonal feel of a film flash snapshot.\n\nno film border, no scan artifacts, no HDR, no AI enhancement, no bokeh, no motion blur on the cat, no watermark, no text other than \"NEKO\" on the tag."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Seedream 5.0 Pro",
+    "Kling Image 4.0",
+    "Minimax H3 Image",
+    "Ideogram 4.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 450877,
+    "likes": 1827,
+    "replies": 83,
+    "reposts": 277,
+    "bookmarks": 2348,
+    "checkedAt": "2026-12-15T01:19:50.829Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZaGCwRbUAA2Q_4.jpg",
+     "width": 2304,
+     "height": 4096
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZaGDIrbMAAYUH7.jpg",
+     "width": 1152,
+     "height": 2048
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZaGFF-bsAENXog.jpg",
+     "width": 1536,
+     "height": 2720
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZaGIOLbsAADyOU.jpg",
+     "width": 1536,
+     "height": 2720
     }
    ],
    "evidence": {
@@ -716,6 +791,60 @@
      "url": "https://pbs.twimg.com/media/HZAJCkBaIAAQFRT.jpg",
      "width": 941,
      "height": 1672
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132032608813093243",
+   "url": "https://x.com/chongdashu/status/2132032608813093243",
+   "author": {
+    "handle": "chongdashu",
+    "name": "Chong-U"
+   },
+   "postedAt": "2026-12-13T08:39:19.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "雨中码头街道的 3D 第一人称游戏视频",
+    "en": "Rainy harbor street in 3D first-person game video"
+   },
+   "summary": {
+    "zh": "一个可试玩的非传统第一人称射击项目，作者表示其结合使用了 GPT 6.3 Astra、Unreal Engine 5.9、Meshy 7.5、Blender、ElevenLabs 和 GPT Images 2.6。",
+    "en": "A playable non-traditional first-person shooter project created using GPT 6.3 Astra, Unreal Engine 5.9, Meshy 7.5, Blender, ElevenLabs, and GPT Images 2.6."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT 6.3 Astra",
+    "Unreal Engine 5.9",
+    "Meshy 7.5",
+    "Blender",
+    "ElevenLabs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 117685,
+    "likes": 1237,
+    "replies": 31,
+    "reposts": 28,
+    "bookmarks": 176,
+    "checkedAt": "2026-12-15T01:19:50.829Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132031781138567168/vid/avc1/1280x720/P57gtvnqxkHvIWS0.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132031781138567168/img/nkLwjyo53uAIiN2q.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 40
     }
    ],
    "evidence": {
@@ -6653,6 +6782,58 @@
    }
   },
   {
+   "id": "2131960793017053630",
+   "url": "https://x.com/DRPC777/status/2131960793017053630",
+   "author": {
+    "handle": "DRPC777",
+    "name": "Dr. PC7 🥷🏽"
+   },
+   "postedAt": "2026-12-13T03:53:57.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "科幻短片《AFTER US》：沙漠精灵手捧发光嫩芽",
+    "en": "Desert elf with glowing sprout in AFTER US short video"
+   },
+   "summary": {
+    "zh": "一部名为《AFTER US》的沙漠星球题材短片，在 Higgsfield 中使用 GPT Image 2.6 Sunburst 生成图像、Cinema Studio 4.0 生成视频并由 ElevenLabs 配乐。",
+    "en": "A short video titled AFTER US set on a desert planet, made in Higgsfield with GPT Image 2.6 Sunburst for images, Cinema Studio 4.0 for video, and ElevenLabs for music."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Cinema Studio 4.0",
+    "ElevenLabs",
+    "Higgsfield"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 19170,
+    "likes": 404,
+    "replies": 201,
+    "reposts": 105,
+    "bookmarks": 15,
+    "checkedAt": "2026-12-15T01:19:50.829Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131960403751993344/vid/avc1/1280x720/IdQDLUtTmSOw37UX.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/media/HZY-sRJWcAA3Z51.jpg",
+     "width": 2048,
+     "height": 1151,
+     "durationSec": 89
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124213815697158160",
    "url": "https://x.com/kevin_t_ngo/status/2124213815697158160",
    "author": {
@@ -9958,6 +10139,61 @@
    }
   },
   {
+   "id": "2131998661089579110",
+   "url": "https://x.com/on3boi_1/status/2131998661089579110",
+   "author": {
+    "handle": "on3boi_1",
+    "name": "joseph"
+   },
+   "postedAt": "2026-12-13T06:24:26.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "未来飞行汽车飞越海上大坝动画短片",
+    "en": "Flying car over futuristic ocean dam, short animation"
+   },
+   "summary": {
+    "zh": "一条名为《EUREKA》的 RUN:TIME 参赛视频作品，在 Higgsfield 中结合 GPT Image 2.6、Seedance 2.5、Nano Banana 系列及音频模型制作。",
+    "en": "A RUN:TIME contest entry titled EUREKA created in Higgsfield using GPT Image 2.6 alongside Seedance 2.5, Nano Banana Pro, Nano Banana 2.1, Seed Audio 1.5, and Magenta RealTime 2 Small."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "Seedance 2.5",
+    "Nano Banana Pro",
+    "Nano Banana 2.1",
+    "Seed Audio 1.5",
+    "Magenta RealTime 2 Small"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10485,
+    "likes": 252,
+    "replies": 72,
+    "reposts": 56,
+    "bookmarks": 20,
+    "checkedAt": "2026-12-15T01:19:50.829Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131997778683310080/vid/avc1/1280x720/aTlBqlY7cYiTrJZN.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131997778683310080/img/JH8wb9Nrvrx4QIcd.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 84
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118543259257712714",
    "url": "https://x.com/buusk4/status/2118543259257712714",
    "author": {
@@ -12583,6 +12819,58 @@
      "url": "https://pbs.twimg.com/media/HZBUn2jboAAYIWK.jpg",
      "width": 1024,
      "height": 1536
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132034367551926688",
+   "url": "https://x.com/AdegbemboB/status/2132034367551926688",
+   "author": {
+    "handle": "AdegbemboB",
+    "name": "sweet_coder"
+   },
+   "postedAt": "2026-12-13T08:46:19.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "机械手指轻触迸出碎屑的 3D 动画",
+    "en": "Robotic fingers touching with debris, 3D animation"
+   },
+   "summary": {
+    "zh": "一条名为《OLIVE》的 Higgsfield Runtime 竞赛参赛作品，在 Higgsfield 中使用 GPT Image 2.6、Seedance 2.5 和 ElevenLabs Music 制作。",
+    "en": "A Higgsfield Runtime Contest entry titled OLIVE created in Higgsfield using GPT Image 2.6, Seedance 2.5, and ElevenLabs Music."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "Seedance 2.5",
+    "ElevenLabs Music"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5703,
+    "likes": 261,
+    "replies": 55,
+    "reposts": 68,
+    "bookmarks": 13,
+    "checkedAt": "2026-12-15T01:19:50.829Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132033806886473728/vid/avc1/1280x720/0wvO2qRflZ_9-5uu.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132033806886473728/img/opNvfYD20RrS5r8l.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 68
     }
    ],
    "evidence": {
