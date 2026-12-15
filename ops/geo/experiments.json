@@ -299,7 +299,7 @@
       "id": "cegad-critic-2026-11-27",
       "note": "CE-GAD 对抗式引用诊断最小补丁对照实验：3 个完全非冻结页（中英双语，每页 ≤3 条核实补丁）vs 4 个同类非冻结对照页（不动）",
       "started": "2026-11-27",
-      "baseline": "results-2026-11-23.json",
+      "baseline": "results-2026-12-07.json",
       "treated": [
         "real-co-us-or-uk-remote",
         "real-pay-tax-headaches",
@@ -351,13 +351,13 @@
       "改了什么": "全部 3 页均只落 ≤3 条最小补丁且中英双语同步：(1) /go-global/payments（page.tsx + PaymentPicker.tsx）：H1 下新增 3 句 MoR 代收代缴 BLUF；全部平台表新增「谁报销售税/VAT」与「适合谁」两列；选择器下方新增「非大陆卖家边界（Stripe/Polar 官方费率链接）+ Lemon Squeezy 2026-11-16 停收新店 / 2027-03-31 停服官方迁移链接」警示框。(2) /go-global（page.tsx + go-global.ts）：H1 下、新手块前新增远程注册美/英公司 + 收款 3 句 BLUF 与 1 张 US LLC vs UK Ltd 官方费率对比表（怀俄明 LLC $100 / 年报 $60 + IRS Form SS-4 免费 EIN；英国 Companies House 2026-02-01 起电子官费 £100、24h 出证、电子年审 £50）；Step 2 收款段与 FAQ（含 FAQPage JSON-LD）新增美 LLC / 特拉华 C-Corp / 英国 Ltd 3 条决策边界与金融账户 KYC 限制说明；GO_GLOBAL_CHECKED 升至 2026-11-27。(3) /blog/ai-agent-complete-picture（中英 Markdown + generate-posts）：重写开头 BLUF 为 Harness vs Framework 与三支柱定义句（去自我引用，外链 Microsoft Learn Harness 与 MCP 规范），统一小节标题为「Three Pillars + Safety Boundary」，新增三支柱别名对照表，将无出处数字核实更正为带日期与一手链接的统计（MCP 2026 年 1–3 月 60 天 30+ CVE + CVE-2025-6514 / CVE-2025-49596；2026-02 ClawHavoc 安天 CERT 1,184 / Koi Security 341→824 / Snyk ToxicSkills 36.82%），补 updated: 2026-11-27。questions-real-zh.json 里同号 zh-real-co-us-or-uk-remote、zh-real-pay-tax-headaches 对应中文页同样改了。",
       "故意不改": "/go-global/open-account（有 GIGALinks 主题软关联提醒，刻意留作未改对照组避免串扰）、/go-global/payment-risk、/blog/ai-proxy-services-recommendation、/blog/video-to-live-photo 全程不动，并与处理组 3 页一并加入 src/lib/frozen-pages.ts 冻结至 2026-12-21 复测结束。",
       "readout": [
-        "2026-11-30",
         "2026-12-07",
         "2026-12-14",
+        "2026-12-15",
         "2026-12-21"
       ],
       "decision_date": "2026-12-21",
-      "判定规则": "3 周验证节点为 2026-12-18，取 2026-11-30 / 12-07 / 12-14 / 12-21 周一面板与 read_vs_cited.py 读数（real-* 题对照 11-23 基线，grid-* / gsc-* 题看 11-30→12-21 跨期趋势），2026-12-21 下结论；若处理组引用率未显著高于对照组，停止该类补丁不推广至解冻页。"
+      "判定规则": "2026-12-15 Jason 定改看全量 43 题跨期口径（baseline 由 results-2026-11-23.json 切为首期完整 104 题快照 results-2026-12-07.json：11-23 仅含 5/43 道 real-* 题且在 11-26 SEO Round 1/2 同时改动两组页面之前，11-30 因 AIsa 402 全空、12-01 仅跑 frozen+real；5 道 real-* 在 11-23 目标页均为 0/6 与 0/9）。看 12-07 → 12-14 → 12-15 → 12-21 全量 43 题跨期变化 + 同期横截面（处理组 vs 对照组）+ read_vs_cited.py，2026-12-21 下结论；若处理组未显著高于对照组，停止该类补丁不推广至解冻页。"
     }
   ]
 }
