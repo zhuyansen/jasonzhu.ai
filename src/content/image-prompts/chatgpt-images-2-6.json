@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-15T01:19:50.829Z",
- "statsCheckedAt": "2026-12-15T01:19:50.829Z",
+ "updatedAt": "2026-12-15T20:22:35.437Z",
+ "statsCheckedAt": "2026-12-15T20:22:35.437Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -1291,6 +1291,55 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 11
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132525711328223244",
+   "url": "https://x.com/AriaWestcott/status/2132525711328223244",
+   "author": {
+    "handle": "AriaWestcott",
+    "name": "Aria Westcott"
+   },
+   "postedAt": "2026-12-14T17:18:44.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "室内设计三项任务：GPT Image 2.6 与 Nano Banana 3 对比",
+    "en": "Interior design tasks: GPT Image 2.6 vs. Nano Banana 3"
+   },
+   "summary": {
+    "zh": "对比了 Nano Banana 3 和 GPT Image 2.6 在三项室内设计编辑任务中的表现，包括物体提取、家具重新摆放以及反视角房间重建。",
+    "en": "Comparison of Nano Banana 3 and GPT Image 2.6 across three interior design editing tasks, including object extraction, furniture rearrangement, and reverse-angle room reconstruction."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "CapCut"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 85882,
+    "likes": 311,
+    "replies": 0,
+    "reposts": 45,
+    "bookmarks": 62,
+    "checkedAt": "2026-12-15T20:22:35.437Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZhA0yXWEAECXgp.jpg",
+     "width": 1280,
+     "height": 3409
     }
    ],
    "evidence": {
@@ -5971,6 +6020,80 @@
      "url": "https://pbs.twimg.com/media/HW3FDgeWkAAqpqj.jpg",
      "width": 1150,
      "height": 2048
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132432422084243486",
+   "url": "https://x.com/Satori_btc/status/2132432422084243486",
+   "author": {
+    "handle": "Satori_btc",
+    "name": "Satori 🎴 💀"
+   },
+   "postedAt": "2026-12-14T11:08:02.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "四款模型下的男子抱小狗闪光灯人像对比",
+    "en": "Man holding puppy flash portrait across four models"
+   },
+   "summary": {
+    "zh": "使用同一段提示词测试了包括 ChatGPT Images 2.6 在内的五款 AI 图像模型，生成男子抱着小狗的 35mm 闪光灯抓拍风格照片。",
+    "en": "Model comparison testing five AI image models, including ChatGPT Images 2.6, using the same prompt for a 35mm flash snapshot of a man holding a puppy."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/Satori_btc/status/2132432510147498283",
+    "text": "A candid 35mm film direct-flash snapshot taken at very close range with an ultra-wide lens, looking slightly upward in a cozy, lived-in apartment room.\n\nMAN: A man in his twenties with a defined jawline, almond-shaped light brown eyes, straight thick brows, a straight nose, and natural lips. Messy, layered, textured short-to-medium hair in soft dark brown, with loose strands and flyaways frozen mid-motion by the flash. He leans in from the left side of the frame, head tilted slightly upward as he looks affectionately at the puppy he is holding, wearing a warm, subtle, natural half-smile. Small silver stud earrings. He wears a vintage cream-white athletic tracksuit jacket with dark green and navy striped collar and shoulder piping, unzipped slightly at the neck. His upper body is cropped at the chest, with both arms raised toward the upper right to lift the puppy.\n\nDOG: A chubby brown-and-tan brindle puppy with a pale cream belly, held up high in the upper right of the frame by the man's hands. The man's hands support the puppy under its chest and front legs, while one of the puppy's front paws playfully rests against the man's chin. Its floppy-tipped ears are perked up and its bright eyes look toward the camera, mouth open in a happy pant with a pink tongue visible. Dense, individual fur strands and muzzle hairs catch the flash. Around its neck is a thin black leather collar with a small round brushed-steel tag hanging at its chest, engraved with the word \"INU\" in recessed letters.\n\nCOMPOSITION: The man sits on the left side of the frame in profile/three-quarter view looking up at the puppy, while the held puppy occupies the upper right, creating a candid, natural moment of interaction. Behind them is a warm off-white ceiling corner with simple crown molding, a glimpse of an open closet doorway with books on the left, and a framed vintage poster on the wall in the dim background. Subtle wide-angle distortion along the ceiling edges. Deep focus keeps both the man and the puppy sharp.\n\nLIGHTING: A single hard, direct on-camera flash positioned slightly to the right of the lens, freezing their movement and casting a soft-edged dark shadow behind them onto the wall to the left. Crisp specular highlights on the puppy's wet nose, the man's skin, and the metal tag. Natural flash falloff darkens the room corners and background edges.\n\nSKIN & FILM TEXTURE: Ultra-realistic bare skin with visible pores, subtle freckles, natural flush on cheeks, and authentic imperfections—no retouching or AI smoothing. 90s point-and-shoot 35mm film aesthetic with subtle Kodak Portra 400 grain, warm skin highlights, slightly cool-green shadows, muted contrast, and a genuine spontaneous snapshot feel.\nno film border, no scan artifacts, no HDR, no AI enhancement, no bokeh, no watermark, no text other than \"INU\" on the tag."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Seedream 5.5",
+    "Kling Image 4.0",
+    "Grok Imagine"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 22729,
+    "likes": 109,
+    "replies": 28,
+    "reposts": 10,
+    "bookmarks": 7,
+    "checkedAt": "2026-12-15T20:22:35.437Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZfry28asAARXqD.jpg",
+     "width": 1402,
+     "height": 1122
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZfrzcTaQAAuZxQ.jpg",
+     "width": 1752,
+     "height": 2336
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZfrz9paEAAEc7K.jpg",
+     "width": 1288,
+     "height": 1408
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZfr0gHaYAAvO4r.png",
+     "width": 612,
+     "height": 846
     }
    ],
    "evidence": {

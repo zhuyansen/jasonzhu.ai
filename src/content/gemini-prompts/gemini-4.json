@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-15T01:23:33.103Z",
- "statsCheckedAt": "2026-12-15T01:21:13.583Z",
+ "updatedAt": "2026-12-15T20:27:05.424Z",
+ "statsCheckedAt": "2026-12-15T20:24:28.271Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -24393,6 +24393,60 @@
    }
   },
   {
+   "id": "2132423810225979731",
+   "url": "https://x.com/thebuggeddev/status/2132423810225979731",
+   "author": {
+    "handle": "thebuggeddev",
+    "name": "The Bugged Dev"
+   },
+   "postedAt": "2026-12-14T10:33:49.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "交互式漫画阅读体验",
+    "en": "Interactive manga reading experience"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 和 Nano Banana 3 制作的交互式漫画阅读体验。",
+    "en": "An interactive manga reading experience built with Gemini 4 Neon and Nano Banana 3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6357,
+    "likes": 118,
+    "replies": 15,
+    "reposts": 10,
+    "bookmarks": 82,
+    "checkedAt": "2026-12-15T20:24:28.271Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132423248881352704/vid/avc1/1100x720/pehqM_vVtKhdtCJK.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132423248881352704/img/RffiKH7HYCypGn7N.jpg",
+     "width": 2828,
+     "height": 1848,
+     "durationSec": 52
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110423328016220179",
    "url": "https://x.com/notjazii/status/2110423328016220179",
    "author": {
@@ -24661,6 +24715,62 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 29
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132352987737817166",
+   "url": "https://x.com/nuvolore/status/2132352987737817166",
+   "author": {
+    "handle": "nuvolore",
+    "name": "Lorenzo Nuvoletta"
+   },
+   "postedAt": "2026-12-14T05:52:24.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "代码生成的视觉特效展示",
+    "en": "Code-generated VFX showcase"
+   },
+   "summary": {
+    "zh": "使用 Astra 6.3 和 Gemini 4 Neon 协作生成的视觉特效。",
+    "en": "Visual effects created using Astra 6.3 and Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5003,
+    "likes": 110,
+    "replies": 2,
+    "reposts": 7,
+    "bookmarks": 70,
+    "checkedAt": "2026-12-15T20:24:28.271Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132352935673950208/vid/avc1/1068x720/O3ziKkKRg0hyvFVp.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132352935673950208/img/BMDePZOWRuVk9QIF.jpg",
+     "width": 1822,
+     "height": 1228,
+     "durationSec": 10
     }
    ],
    "evidence": {

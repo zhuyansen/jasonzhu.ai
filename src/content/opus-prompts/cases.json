@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-15T01:17:15.830Z",
- "statsCheckedAt": "2026-12-15T01:17:15.830Z",
+ "updatedAt": "2026-12-15T20:19:10.511Z",
+ "statsCheckedAt": "2026-12-15T20:19:10.511Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -10468,6 +10468,58 @@
    }
   },
   {
+   "id": "2132513253599437277",
+   "url": "https://x.com/EnvolDev/status/2132513253599437277",
+   "author": {
+    "handle": "EnvolDev",
+    "name": "Tony"
+   },
+   "postedAt": "2026-12-14T16:29:14.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "雪地车轮3D场景模型对比",
+    "en": "Snowy wheel 3D scene model comparison"
+   },
+   "summary": {
+    "zh": "使用相同的 Wheel 提示词，在无素材、纯代码条件下对 GPT-6.3 Astra、Fable 5.2 和 Opus 5.5 进行的一次性生成对比。",
+    "en": "A one-shot, code-only comparison of GPT-6.3 Astra, Fable 5.2, and Opus 5.5 on the same Wheel prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Fable 5.2",
+    "GPT-6.2 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 315232,
+    "likes": 266,
+    "replies": 18,
+    "reposts": 25,
+    "bookmarks": 116,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132512099901595649/img/uLwB5uk-ndqJ0gu1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132512099901595649/vid/avc1/720x1280/vh0qegekfOjm8m7W.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2107139558173520177",
    "url": "https://x.com/dylan_ebert_/status/2107139558173520177",
    "author": {
@@ -15567,6 +15619,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 54
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132317153068032435",
+   "url": "https://x.com/JamesMalsawm/status/2132317153068032435",
+   "author": {
+    "handle": "JamesMalsawm",
+    "name": "James Malsawm"
+   },
+   "postedAt": "2026-12-14T03:30:00.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "田野武士对决模型对比",
+    "en": "Samurai fight in a field comparison"
+   },
+   "summary": {
+    "zh": "使用相同提示词，对比 GPT-6.3 Astra 与 Opus 5.5 生成田野武士对决效果的展示。",
+    "en": "A side-by-side comparison of GPT-6.3 Astra and Opus 5.5 generating a samurai fight in a field from the same prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 203987,
+    "likes": 242,
+    "replies": 107,
+    "reposts": 5,
+    "bookmarks": 137,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132143115381485568/img/H-Kqj-MUe8iiNmfa.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132143115381485568/vid/avc1/1280x720/tv5r628YAvsAx4ga.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 28
    },
    "evidence": {
     "via": "daily",
@@ -73874,6 +73976,56 @@
    }
   },
   {
+   "id": "2132462759807795390",
+   "url": "https://x.com/RezAIT00/status/2132462759807795390",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-14T13:08:35.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Deepseek Flash与Sonnet对比",
+    "en": "Deepseek Flash vs Sonnet comparison"
+   },
+   "summary": {
+    "zh": "DeepSeek V4.1 Flash 1214 与 Sonnet 5.5 在同一未公开提示词下的生成效果对比。",
+    "en": "A comparison between DeepSeek V4.1 Flash 1214 and Sonnet 5.5 on an unspecified prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash 1214"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 37475,
+    "likes": 256,
+    "replies": 35,
+    "reposts": 11,
+    "bookmarks": 43,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132462734595776512/img/RNwUDsw6Za9VjeOS.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132462734595776512/vid/avc1/720x810/YWSHGyaj79mKsmMW.mp4",
+    "width": 720,
+    "height": 810,
+    "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124760560445030409",
    "url": "https://x.com/SPAC89/status/2124760560445030409",
    "author": {
@@ -74516,6 +74668,61 @@
     "width": 1280,
     "height": 720,
     "durationSec": 108
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132318681346760727",
+   "url": "https://x.com/mycharmspace/status/2132318681346760727",
+   "author": {
+    "handle": "mycharmspace",
+    "name": "Tianyi Zhang"
+   },
+   "postedAt": "2026-12-14T03:36:04.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "中文隐藏手写体识别模型对比",
+    "en": "Chinese hidden handwriting model test"
+   },
+   "summary": {
+    "zh": "包含 Opus 5.5 在内的四个模型在中文隐藏手写体识别测试中的表现对比。",
+    "en": "A comparison of four models including Opus 5.5 on a hidden Chinese handwriting recognition test."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Codex",
+    "Claude Code",
+    "Carbon",
+    "Neon",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 37018,
+    "likes": 359,
+    "replies": 30,
+    "reposts": 30,
+    "bookmarks": 92,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132315677621108736/img/_uOWlabuDeJgM4TW.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132315677621108736/vid/avc1/1280x720/c7NO6U2E7s5_H0Nc.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 29
    },
    "evidence": {
     "via": "daily",
@@ -90695,6 +90902,57 @@
    }
   },
   {
+   "id": "2132514452381851947",
+   "url": "https://x.com/marcthecreatorr/status/2132514452381851947",
+   "author": {
+    "handle": "marcthecreatorr",
+    "name": "Marcel"
+   },
+   "postedAt": "2026-12-14T16:34:00.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Three.js体素浮空王国模型对比",
+    "en": "Three.js voxel kingdom comparison"
+   },
+   "summary": {
+    "zh": "对比 DeepSeek V4.1 Flash 与 Opus 5.5 使用相同提示词在 Three.js 中构建体素浮空王国的效果。",
+    "en": "A comparison of DeepSeek V4.1 Flash and Opus 5.5 building a voxel floating kingdom in Three.js from the same prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash 1214",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26829,
+    "likes": 383,
+    "replies": 25,
+    "reposts": 15,
+    "bookmarks": 85,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132513984024641537/img/QQ1R8DgHoygg50Nr.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132513984024641537/vid/avc1/828x720/iMh8J7XC07S8zGEb.mp4",
+    "width": 828,
+    "height": 720,
+    "durationSec": 43
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116296321313521795",
    "url": "https://x.com/kloss_xyz/status/2116296321313521795",
    "author": {
@@ -96415,6 +96673,56 @@
     "width": 480,
     "height": 852,
     "durationSec": 28
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132478338203885687",
+   "url": "https://x.com/AdamPolify/status/2132478338203885687",
+   "author": {
+    "handle": "AdamPolify",
+    "name": "AKA Venom"
+   },
+   "postedAt": "2026-12-14T14:10:30.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Astra与Opus 5.5生成效果对比",
+    "en": "Astra vs Opus 5.5 output comparison"
+   },
+   "summary": {
+    "zh": "对比展示了使用相同提示词和参考素材时 Astra 与 Opus 5.5 的生成效果。",
+    "en": "A side-by-side comparison of outputs from Astra and Opus 5.5 using the same prompt and references."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24246,
+    "likes": 121,
+    "replies": 9,
+    "reposts": 6,
+    "bookmarks": 86,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132478124726099969/img/ZKtYK62o9D5pPVZ_.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132478124726099969/vid/avc1/960x720/w-HzJsTTVh0hWgLj.mp4",
+    "width": 960,
+    "height": 720,
+    "durationSec": 6
    },
    "evidence": {
     "via": "daily",
@@ -108445,6 +108753,57 @@
     "width": 720,
     "height": 900,
     "durationSec": 29
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132323066671927525",
+   "url": "https://x.com/motion_so/status/2132323066671927525",
+   "author": {
+    "handle": "motion_so",
+    "name": "Motion"
+   },
+   "postedAt": "2026-12-14T03:53:30.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "动态设计模型对比",
+    "en": "Motion design comparison"
+   },
+   "summary": {
+    "zh": "使用相同提示词和 Motion 工具链，对比 GPT 6.3 Astra 与 Opus 5.5 在动态设计上的表现。",
+    "en": "A motion design comparison between GPT 6.3 Astra and Opus 5.5 using the same prompt and Motion harness."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT 6.3 Astra",
+    "Motion"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20068,
+    "likes": 249,
+    "replies": 42,
+    "reposts": 11,
+    "bookmarks": 137,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132322446028218368/img/RdqeqeTJn8HBa7Vv.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132322446028218368/vid/avc1/1280x720/8Drptxbz3vIGqfGO.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 16
    },
    "evidence": {
     "via": "daily",
@@ -123455,6 +123814,56 @@
    }
   },
   {
+   "id": "2132501833906348531",
+   "url": "https://x.com/karanC_12/status/2132501833906348531",
+   "author": {
+    "handle": "karanC_12",
+    "name": "KC"
+   },
+   "postedAt": "2026-12-14T15:43:51.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "吉卜力风格自行车SVG对比",
+    "en": "Ghibli bike SVG comparison"
+   },
+   "summary": {
+    "zh": "对比 DeepSeek 与 Opus 5.5 一次性生成纯 SVG 吉卜力风格自行车的效果、API 成本和耗时。",
+    "en": "A comparison of pure SVG Ghibli bike generations from DeepSeek and Opus 5.5, noting API cost and generation time."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15572,
+    "likes": 161,
+    "replies": 6,
+    "reposts": 3,
+    "bookmarks": 12,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132501788188409857/img/prLPi4splJbwsCMC.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132501788188409857/vid/avc1/1280x720/sEsgk5sOhqNWu6hq.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2105927781678747965",
    "url": "https://x.com/twoclipping/status/2105927781678747965",
    "author": {
@@ -137695,6 +138104,61 @@
    }
   },
   {
+   "id": "2132292714079101351",
+   "url": "https://x.com/nakazakifam/status/2132292714079101351",
+   "author": {
+    "handle": "nakazakifam",
+    "name": "中崎工房 | AIで1時間の仕事を5分で終わらせる人"
+   },
+   "postedAt": "2026-12-14T01:52:53.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "通过MCP制作AI网红风格视频",
+    "en": "AI influencer video via MCP"
+   },
+   "summary": {
+    "zh": "通过 Pollo MCP 在 Claude Code（Opus 5.5）中调用 Midjourney、Nano Banana 3、Seed Audio 1.5 和 HappyWan 制作 AI 网红风格视频。",
+    "en": "An AI influencer-style video created using Claude Code (Opus 5.5) via Pollo MCP to orchestrate Midjourney, Nano Banana 3, Seed Audio 1.5, and HappyWan."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Pollo MCP",
+    "Midjourney",
+    "Nano Banana 3",
+    "Seed Audio 1.5",
+    "HappyWan"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12235,
+    "likes": 179,
+    "replies": 1,
+    "reposts": 9,
+    "bookmarks": 185,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132291848961945600/img/r9ckVmQLEWOBADq6.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132291848961945600/vid/avc1/720x720/lyReyUbVlTFZisXt.mp4",
+    "width": 720,
+    "height": 720,
+    "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2119361788810875016",
    "url": "https://x.com/nono_ai_archive/status/2119361788810875016",
    "author": {
@@ -147595,6 +148059,54 @@
    }
   },
   {
+   "id": "2132312830057595078",
+   "url": "https://x.com/RileyRalmuto/status/2132312830057595078",
+   "author": {
+    "handle": "RileyRalmuto",
+    "name": "Riley Coyote"
+   },
+   "postedAt": "2026-12-14T03:12:49.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "《First Light》短片",
+    "en": "First Light short film"
+   },
+   "summary": {
+    "zh": "一部名为《First Light》的影片，由 Claude Opus 5.5 独立完成编剧、导演、代码编写、画面生成及声音合成。",
+    "en": "A film titled First Light written, directed, and produced entirely by Claude Opus 5.5, including all code, visuals, and synthesized sound."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 10270,
+    "likes": 158,
+    "replies": 26,
+    "reposts": 31,
+    "bookmarks": 124,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/media/HZd-xXhWwAEYyOZ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132312335209332736/vid/avc1/1280x720/KXID3xsPYDvH-0aQ.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 675
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124525186988839409",
    "url": "https://x.com/rewind02/status/2124525186988839409",
    "author": {
@@ -153325,6 +153837,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 31
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132492749232656629",
+   "url": "https://x.com/karanC_12/status/2132492749232656629",
+   "author": {
+    "handle": "karanC_12",
+    "name": "KC"
+   },
+   "postedAt": "2026-12-14T15:07:45.000Z",
+   "addedAt": "2026-12-15",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D天空之城代码生成对比",
+    "en": "3D sky city code comparison"
+   },
+   "summary": {
+    "zh": "对比 DeepSeek V4.1 Flash、Kimi K3.1 Pro、GPT-6.2 Astra 与 Opus 5.5 纯代码生成 3D 天空之城的效果、成本和耗时。",
+    "en": "A comparison of pure-code 3D sky city generations across DeepSeek V4.1 Flash, Kimi K3.1 Pro, GPT-6.2 Astra, and Opus 5.5, listing cost and time."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash",
+    "Kimi K3.1 Pro",
+    "GPT-6.2 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9082,
+    "likes": 119,
+    "replies": 13,
+    "reposts": 7,
+    "bookmarks": 15,
+    "checkedAt": "2026-12-15T20:19:10.511Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2132492689568608257/img/YrNRMngVeVbTqPEF.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2132492689568608257/vid/avc1/1280x720/9K0XmeD_TQRjcw5t.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 20
    },
    "evidence": {
     "via": "daily",
