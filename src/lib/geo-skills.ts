@@ -210,8 +210,8 @@ These Dataset checks apply to any data page you publish (the rest of section 3 i
   {
     slug: "gsc-genai-branded-halo",
     name: "gsc-genai-branded-halo",
-    version: "1.2.0",
-    updated: "2026-12-03",
+    version: "1.2.1",
+    updated: "2026-12-15",
     category: { en: "AI Search Analytics", zh: "AI 搜索归因与数据分析" },
     title: {
       en: "GSC Branded Classification & AI Search Halo Tracker Skill",
@@ -243,7 +243,7 @@ These Dataset checks apply to any data page you publish (the rest of section 3 i
     skillMd: `---
 name: gsc-genai-branded-halo
 description: Measure AI search attribution without vanity metrics by combining Google Search Console native brandedClassification, the Search Console Generative AI performance report, and GA4 AI referral channel groups.
-version: 1.2.0
+version: 1.2.1
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
@@ -257,9 +257,9 @@ Most AI search traffic does **not** arrive via a clean referrer click—users re
 ### Layer 1: Direct AI Organic Referrals in GA4
 Create a custom GA4 Channel Group (or Explore free-form segment) matching \`Session source\` via regex:
 \`\`\`regex
-^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)$
+^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com|doubao\\.com|yuanbao\\.tencent\\.com)$
 \`\`\`
-(Anchored because GA4's "matches regex" must match the whole value; same list as the ga4-chatgpt-ai-traffic skill.)
+(Anchored because GA4's "matches regex" must match the whole value; same list as the ga4-chatgpt-ai-traffic skill.) Treat this layer as a floor: AI clicks that arrive with no referrer and no tag land in Direct and never match (see ga4-chatgpt-ai-traffic, Step 5).
 Rules:
 - Exclude paid media (\`Medium\` does not match \`.*(cpc|ppc|paid|display|cpm|affiliate|sponsored).*\`) so paid placements do not contaminate organic AI traffic.
 - Track **engaged sessions**, **landing page**, and **key events (demo/signup/checkout)**—not raw pageviews. AI referral sessions are usually low volume; compare their conversion rate with organic on your own data.
@@ -609,16 +609,16 @@ Before finishing any implementation, and when auditing an existing site (fetch e
   {
     slug: "ga4-chatgpt-ai-traffic",
     name: "ga4-chatgpt-ai-traffic",
-    version: "1.1.0",
-    updated: "2026-12-03",
+    version: "1.2.0",
+    updated: "2026-12-15",
     category: { en: "AI Search Analytics", zh: "AI 流量归因与 GA4 实战" },
     title: {
       en: "Track Organic ChatGPT & AI Search Traffic in GA4 Skill",
       zh: "GA4 追踪 ChatGPT 与 AI 搜索自然流量实战 Skill",
     },
     summary: {
-      en: "Configure a dedicated GA4 AI Search channel group, maintained referral regex (ChatGPT, Perplexity, Claude, Gemini, Copilot), and conversion comparison report—without paid UTM pollution.",
-      zh: "在 GA4 中配置专属 AI Search 渠道分组、维护完整的 ChatGPT / Perplexity / Claude / Gemini 引荐正则，并对比 AI 流量与传统自然搜索的真实转化率。",
+      en: "Configure a dedicated GA4 AI Search channel group with a maintained referral regex (ChatGPT, Perplexity, Claude, Gemini, Copilot, Meta AI, Doubao, Yuanbao), compare conversions without paid UTM pollution, and split out the Direct visits where AI clicks without a referrer hide.",
+      zh: "在 GA4 中配置专属 AI Search 渠道分组，维护 ChatGPT / Perplexity / Claude / Gemini / 豆包 / 元宝等引荐正则，对比 AI 流量与传统自然搜索的真实转化率，并把直接访问里从别的网站点过来的那部分拆出来（不带来源的 AI 点击就藏在这里）。",
     },
     tags: ["GA4", "ChatGPT Traffic", "AI Referrals", "Attribution", "Analytics"],
     worksWith: ["Claude Code", "Cursor", "GA4", "Looker Studio", "BigQuery"],
@@ -627,6 +627,7 @@ Before finishing any implementation, and when auditing an existing site (fetch e
       "ga4 ai search channel group regex",
       "perplexity traffic ga4",
       "chatgpt referral analytics",
+      "ai assistant clicks direct traffic ga4",
     ],
     rawPath: "/skills/ga4-chatgpt-ai-traffic/skill.md",
     relatedLinks: [
@@ -641,23 +642,25 @@ Before finishing any implementation, and when auditing an existing site (fetch e
     ],
     skillMd: `---
 name: ga4-chatgpt-ai-traffic
-description: Set up accurate organic ChatGPT, Perplexity, Claude, Gemini, and Copilot referral tracking in GA4 via custom Channel Groups, Explorations, and BigQuery SQL—excluding paid traffic and vanity pageviews.
-version: 1.1.0
+description: Set up accurate organic ChatGPT, Perplexity, Claude, Gemini, Copilot, Meta AI, Doubao and Yuanbao referral tracking in GA4 via custom Channel Groups, Explorations, and BigQuery SQL, and split out the Direct visits where AI clicks without a referrer hide—excluding paid traffic and vanity pageviews.
+version: 1.2.0
 author: Jason Zhu (Yansen Zhu) <https://jasonzhu.ai>
 license: MIT
 ---
 
 # Track Organic Traffic from ChatGPT & AI Search in GA4
 
-By default, GA4 dumps ChatGPT, Perplexity, and Claude clicks into generic **Referral** (or **Direct** when links strip referrers), hiding your highest-intent buyers. Use this skill to isolate and benchmark AI organic traffic cleanly.
+Since May 2026, GA4's default channel group has an **AI Assistant** channel, but it only recognises a click that arrives with a known AI referrer or a ChatGPT \`utm_source\` tag. Some AI referrers still land in **Referral** (in our own property, November–December 2026: \`l.meta.ai\`, \`doubao.com\`, \`yuanbao.tencent.com\`), and clicks that carry neither a referrer nor a tag land in **Direct** (Step 5). Use this skill to isolate the AI traffic GA4 can see, benchmark it against organic, and report it as a floor, not the whole.
 
 ## Step 1: Canonical AI Search Source Regex (2026)
-Use this regex for \`Session source\`. GA4's **matches regex** must match the whole value, so the pattern is anchored: it accepts subdomains (\`chat.deepseek.com\`) and rejects look-alike domains (\`notchatgpt.com\`). Referrer domains arrive in lowercase, but GA4 keeps the case of \`utm_source\` / \`utm_medium\`, so keep your own UTM tags lowercase (or add the capitalised variants).
+Use this regex for \`Session source\`. GA4's **matches regex** must match the whole value, so the pattern is anchored: it accepts subdomains (\`chat.deepseek.com\`, \`l.meta.ai\`) and rejects look-alike domains (\`notchatgpt.com\`). Referrer domains arrive in lowercase, but GA4 keeps the case of \`utm_source\` / \`utm_medium\`, so keep your own UTM tags lowercase (or add the capitalised variants).
 \`\`\`regex
-^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)$
+^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com|doubao\\.com|yuanbao\\.tencent\\.com)$
 \`\`\`
 Test it against your own source list before saving: every AI row should match and nothing else.
-Note: ChatGPT automatically appends \`?utm_source=chatgpt.com\` on many outbound citation links—matching \`Session source\` captures **both** UTM-tagged clicks and referrer-only clicks.
+Note: ChatGPT automatically appends \`?utm_source=chatgpt.com\` on many outbound citation links—matching \`Session source\` captures **both** UTM-tagged clicks and referrer-only clicks. In our own property (November–December 2026), every session GA4 filed in its built-in AI Assistant channel showed the medium \`ai-assistant\` (e.g. \`chatgpt.com / ai-assistant\`); older data, and AI sessions GA4 did not recognise, show \`referral\` or \`(not set)\` (usually a \`utm_source\` without a \`utm_medium\`). The regex matches all of them by source, and the paid exclusion in Step 2 keeps them.
+Bare \`openai.com\` is OpenAI's company site, not a chat surface, so it stays out. Leave \`bing.com\` in Organic Search: this regex cannot tell a click from an AI answer inside Bing from a web-result click.
+Compare your channel with GA4's built-in AI Assistant channel for the same dates: rows in yours but not in GA4's are AI traffic GA4 still files under Referral; rows in GA4's but not in yours mean your regex needs another domain.
 
 ## Step 2: Create a Custom GA4 Channel Group
 1. Go to **GA4 Admin -> Data display -> Channel groups -> Create new channel group** (copy Default Channel Group).
@@ -670,15 +673,16 @@ Note: ChatGPT automatically appends \`?utm_source=chatgpt.com\` on many outbound
 Create a GA4 **Free-form Exploration** comparing your custom channel group's dimension (GA4 names it after the group, e.g. \`Session <your group name>\`) = \`AI Search\` vs \`Organic Search\`:
 - **Rows:** \`Landing page + query string\`, \`Session source\`
 - **Metrics:** \`Sessions\`, \`Engaged sessions\`, \`Engagement rate\`, \`Key events\`, \`Session key event rate\`
-- **Why:** AI search sessions are usually a small share of Google organic, and their conversion rate can differ a lot from it. Measure the ratio on your own data instead of assuming one.
+- **Why:** AI search sessions are usually a small share of Organic Search, and their conversion rate can differ a lot from it. Measure the ratio on your own data instead of assuming one.
+- With only an export (no Exploration), key events ÷ sessions is a different metric from \`Session key event rate\` (the share of sessions with at least one key event); say which one you report.
 
 ## Step 4: Optional BigQuery SQL Snippet
-Use the session's own source. \`traffic_source.*\` in the export is the user's **first** acquisition source, not this session's. \`session_traffic_source_last_click.cross_channel_campaign\` (in exports since mid-2024) mirrors GA4's session source/medium. The regex and the paid exclusion are the same as in Steps 1–2, so the numbers match the UI channel.
+Use the session's own source. \`traffic_source.*\` in the export is the user's **first** acquisition source, not this session's. \`session_traffic_source_last_click.cross_channel_campaign\` (in exports since mid-2024) mirrors GA4's session source/medium. The regex and the paid exclusion are the same as in Steps 1–2, so the numbers match the UI channel closely (GA4's interface estimates session counts, and the SQL lowercases sources, so keep your own UTM tags lowercase as Step 1 says).
 \`\`\`sql
 SELECT
   CASE
     WHEN REGEXP_CONTAINS(LOWER(IFNULL(session_traffic_source_last_click.cross_channel_campaign.source, '')),
-           r'^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com)$')
+           r'^(.*\\.)?(chatgpt\\.com|chat\\.openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google\\.com|copilot\\.microsoft\\.com|edgeservices\\.bing\\.com|you\\.com|phind\\.com|meta\\.ai|deepseek\\.com|grok\\.com|doubao\\.com|yuanbao\\.tencent\\.com)$')
       AND NOT REGEXP_CONTAINS(LOWER(IFNULL(session_traffic_source_last_click.cross_channel_campaign.medium, '')),
            r'(cpc|ppc|paid|display|cpm|affiliate|sponsored)')
     THEN 'AI Search'
@@ -695,8 +699,27 @@ GROUP BY 1, 2
 ORDER BY sessions DESC;
 \`\`\`
 
-## Step 5: Pair With Branded Search Halo
-Always remind stakeholders that direct AI clicks undercount true AI impact (many users copy your brand name from ChatGPT into Google). Pair this report with **GSC \`brandedClassification\`** (\`gsc-genai-branded-halo\`) for the full attribution picture.
+## Step 5: Size the AI Clicks Hiding in Direct
+The channel above only sees a click that carries a referrer or a tag. In a controlled test (Andre Alpar, Search Engine Journal, 2026-12-14: 6 assistants × 4 access paths, clicks on plain links the assistant was asked to return, October–November 2026), GA4 filed 18 of the 24 combinations as **Direct**:
+- **Arrived with a tag or a referrer (GA4 saw them, 6 combinations):** ChatGPT consumer accounts added \`utm_source=chatgpt.com\` on all four paths; Gemini's web app sent a \`gemini.google.com\` referrer in both Chrome and Firefox.
+- **Arrived with neither (Direct):** ChatGPT in a business workspace, Codex, Claude and Copilot on every path; Gemini's desktop and iPhone apps.
+- **The author's limits:** one tester, German prompts, no Perplexity, AI Mode or Android, and links the assistant was asked for rather than its own citation links. 18 of 24 counts combinations, not a share of traffic. Assistants change how they hand out links without notice, so re-test on your own site.
+
+So report the AI Search channel as a **floor**, and never multiply it by a correction factor: the gap depends on which assistants, account types and devices your audience uses.
+
+To see part of the gap, record the **\`Sec-Fetch-Site\`** request header of each HTML page request. Current browsers send it with page requests over HTTPS (see the cautions for who doesn't); page JavaScript cannot read it, so only your server or edge (CDN worker, middleware) sees it:
+1. Read \`Sec-Fetch-Site\` on top-level page loads (\`Sec-Fetch-Mode: navigate\`): \`cross-site\` means the visit started on another website; \`none\` means a typed address, a bookmark or, in the test above, most links opened from desktop and phone apps; later pages in the same visit carry \`same-origin\`.
+2. Hand the value to the page for that request only: an inline variable in HTML rendered for that request, or a short-lived first-party cookie your edge sets on every page response. Never bake it into cached HTML, or every visitor gets the first visitor's value. Send it to GA4 with the page view as an event parameter, e.g. \`nav_site\` (send \`missing\` when the header is absent, so it differs from \`(not set)\` when your code did not run), and register it as an event-scoped custom dimension.
+3. Split **Direct** sessions by the value on each session's first page view. \`cross-site\` Direct sessions landing on pages that AI assistants link to (the landing pages of your AI Search channel in Step 3) are the best clue to unattributed AI clicks. In the test, the parameter reached GA4 in 17 of the 18 second-round clicks, each with the value the server had logged.
+
+Cautions:
+- It is not AI-specific: any site that withholds its referrer looks the same, and the header never says *which* assistant.
+- Treat a missing value as unknown (older browsers, plain HTTP, simple bots), not as a typed address.
+- Clicks opened from desktop and phone apps mostly arrive as \`none\`, so that part of the gap stays hidden.
+- It needs code that runs on every HTML request; fully cached or static pages need an edge worker or middleware, which can be awkward to add. Custom dimensions count only from the day you add them.
+
+## Step 6: Pair With Branded Search Halo
+Always remind stakeholders that AI referral sessions undercount true AI impact: besides the Direct gap in Step 5, many users copy your brand name from ChatGPT into Google. Pair this report with **GSC \`brandedClassification\`** (\`gsc-genai-branded-halo\`) for a fuller picture.
 `,
   },
   {
