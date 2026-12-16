@@ -232,6 +232,10 @@
     {
       "date": "2026-12-11",
       "note": "视频（不是实验，没有对照组，不碰冻结页）：/en/geo/entity-checker 在检测工具下面、FAQ 上面加英文长青第 1 期 YouTube 视频（90Di0koiZgo，7:29，点击才加载 youtube-nocookie 播放器，下面列 6 个章节），JSON-LD @graph 加 VideoObject（6 个章节 Clip，作者 @id #person），sitemap.xml 这一页加 <video:video>。/zh/ 页不变。依据：《The Art of SEO》第 4 版第 12 章（视频与页面内容相关、关键时刻、VideoObject、视频 sitemap）。读 entity-checker 对应的题目时，把 12-11 起算作变量；上线日以 PR 合并为准。"
+    },
+    {
+      "date": "2026-12-16",
+      "note": "解冻（不是实验，页面本身这次没改）：bluf-real-2026-11-25 结束（12-15 读数：测不出），只因为它冻结的 4 页移出冻结名单：/en/blog/openai-academy-vs-anthropic-learning-paths、/en/blog/nvidia-dli-free-courses、/en/prompts、/en/prompts/claude-opus-5-5/fable-5-5。从上线起，这 4 页换上非冻结页的样子：新导航；两篇博客加回 inLanguage/articleSection、作者简介、「设为首选来源 / AI 总结」按钮、推广链接的点击记录、图片走 next/image、文末 GEO 核心链接卡（链 /geo、/research、急诊室，不链任何实验的处理组或对照组页）、英文订阅框和「从哪知道这里」。读这 4 页对应的题（real-learn-anthropic-free、gsc-anthropic-course-alternatives、gsc-openai-academy-alternatives、real-learn-nvidia-dli、gsc-nvidia-dli-free-courses、gsc-fable-55-release-date、real-prompts-gallery、real-prompts-three-models）时，把上线日算作变量。另外 3 个 bluf 对照页（/en/blog/ai-free-learning-hub、/en/prompts/claude-opus-5-5、/en/prompts/chatgpt-images-2-6）也在 GIGALinks 对照组，继续冻结到 01-01。check-frozen-pages.mjs 从这次起跳过带 ended 的实验，并认顶层 unfrozen 名单。Jason 12-16 定（「解决」）；上线日以 PR 合并为准。"
     }
   ],
   "experiments": [
@@ -293,7 +297,9 @@
         "2026-12-14"
       ],
       "decision_date": "2026-12-14",
-      "判定规则": "看 11-30、12-07、12-14 连续三期面板读数，2026-12-14 下结论。"
+      "判定规则": "看 11-30、12-07、12-14 连续三期面板读数，2026-12-14 下结论。",
+      "ended": "2026-12-16",
+      "结论": "测不出（2026-12-15 读数，判定规则 12-03 锁定）：引用对应页面，12-01 / 12-07 / 12-14 三期合并 +10 个百分点，p = 0.226；引用本站合并 +11，p = 0.237。每期都是正的，没有一期显著。只有 Google AI Mode 动了（12-14 处理组 0/18 → 6/18，对照 1/19 → 0/21，+40，p = 0.12）；ChatGPT 两组三期都是 0。报告：本机 ~/出海/specs/geo-readout-tools/out/readout-2026-12-15.md。"
     },
     {
       "id": "cegad-critic-2026-11-27",
