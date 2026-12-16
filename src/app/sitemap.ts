@@ -4,6 +4,7 @@ import { getAllDigests, isDigestIndexable } from "@/lib/news";
 import { getOpusLibrary } from "@/lib/opus-prompts";
 import { getImageLibrary } from "@/lib/image-prompts";
 import { getGeminiLibrary } from "@/lib/gemini-prompts";
+import { getAstraLibrary } from "@/lib/astra-prompts";
 import { isPromptNoindexed, opusCanonicalId } from "@/lib/prompt-indexing";
 import { GUIDES } from "@/lib/go-global-guides";
 import { GEO_SKILLS } from "@/lib/geo-skills";
@@ -46,6 +47,7 @@ const STATIC_PATHS = [
   "/prompts/chatgpt-images-2-6", // ChatGPT Images 2.6 合集（2026-11-05）
   "/prompts/gemini-4", // Gemini 4 合集（2026-11-16，种子来自 Claude 库里的同题对比）
   "/prompts/claude-animation", // Claude 动画提示词库（2026-11-21，从 Claude 库挑出来的动画作品）
+  "/prompts/gpt-6-3-astra", // GPT-6.3 Astra 合集（2026-12-16，种子来自 Claude 库和 Gemini 库）
   "/backlink-spam-list", // 垃圾外链来源库（名单在 GitHub zhuyansen/backlink-spam-list，页面每天重读）
   "/research", // 学术工作论文与开源数据集索引（PDF + SSRN + CERN Zenodo DOI + BibTeX）
   "/research/indie-saas-payments-mor-shift-2026",
@@ -194,6 +196,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({
         url: `${SITE_URL}/${lang}/prompts/gemini-4/${c.id}`,
         ...(gemDate ? { lastModified: new Date(gemDate) } : {}),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  // GPT-6.3 Astra 合集详情页（只有带提示词的作品有详情页）
+  const astra = getAstraLibrary();
+  for (const c of astra.cases.filter((x) => x.prompt && !isPromptNoindexed("gpt-6-3-astra", x.id))) {
+    const astraDate = c.addedAt || c.postedAt || astra.updatedAt;
+    for (const lang of LANGS) {
+      entries.push({
+        url: `${SITE_URL}/${lang}/prompts/gpt-6-3-astra/${c.id}`,
+        ...(astraDate ? { lastModified: new Date(astraDate) } : {}),
         changeFrequency: "monthly",
         priority: 0.6,
       });

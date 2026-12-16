@@ -11,9 +11,12 @@ on:
       - "src/content/opus-prompts/cases.json"
       - "src/content/image-prompts/**"
       - "src/content/gemini-prompts/**"
+      - "src/content/astra-prompts/**"
+      - "src/content/animation-prompts/**"
       - "public/data/opus-prompts/**"
       - "public/data/image-prompts/**"
       - "public/data/gemini-prompts/**"
+      - "public/data/astra-prompts/**"
       - "src/generated/ai-visibility-leaderboard.json"
       - "src/data/indexes/**"
       - "src/lib/guides/**"
@@ -32,6 +35,7 @@ on:
       - "src/app/[lang]/backlink-spam-list/**"
       - "src/app/[lang]/club/page.tsx"
       - "src/app/[lang]/prompts/claude-animation/**"
+      - "src/app/[lang]/prompts/gpt-6-3-astra/**"
   workflow_run:
     # 注意：GitHub workflow_run 按中文/全角括号工作流名匹配不可靠（2026-11-06 起提示词库每日收录从未触发过本工作流，导致 Bing 报 IndexNow 红警告）。
     # 因此 opus-prompts-daily.yml / seller-weekly.yml / translate-content.yml 改为 push 后直接调 scripts/indexnow.mjs；

@@ -8,7 +8,7 @@
 
 `assemble.mjs` 是唯一写 `src/content/animation-prompts/animation.json` 的地方，每次都从 Claude 5.5 库（`src/content/opus-prompts/cases.json`）重新挑：
 
-- 播放量跟着 Claude 库的每周核验更新；Claude 库下架的作品这里也跟着消失；Claude 库每天新收的作品，下次组装时按同一条规则自动进来。
+- 播放量跟着 Claude 库的每周核验更新；Claude 库下架的作品这里也跟着消失；Claude 库每天新收的作品，下次组装时按同一条规则自动进来。2026-12-16 起每日收录工作流在 Claude 库组装后紧跟着组装这个库（失败只告警、不挡别的库）。
 - 提示词、标题、摘要、出处都原样沿用 Claude 库（已经过 Jev 审核和 Opus 终审），这里不改。
 - `updatedAt` / `statsCheckedAt` 也沿用 Claude 库的，所以重复组装、Claude 库没变时输出不变。
 
@@ -66,7 +66,7 @@ Claude 库下架的作品不用在这里处理，下次组装自动消失。改�
 
 ## 还没做
 
-- **每日收录**：v1 没有自己的采集，也没进 `opus-prompts-daily.yml`。Claude 库每天收的新作品要等有人重跑 `assemble.mjs --write` 才进来（prebuild 只跑 `generate-animation-prompts.mjs`，不重新挑）。以后要自己收，流程照 `../gemini-prompts/daily.mjs`，X 搜索词先用这些：
+- **自己的采集**：还没有。2026-12-16 起 `opus-prompts-daily.yml` 每天在 Claude 库组装之后重跑 `assemble.mjs --write`，Claude 库新收的作品第二天就进来（之前建库后一直没重组，库停在 11-20 发的作品；12-16 补组装一次，1,104 → 1,232 个，抽查剔掉 9 个健身动作分析工具、雨滴分析、测评长视频这类，原因在 `data/curation.json`）。不在 Claude 库里的动画作品还是收不到；以后要自己收，流程照 `../gemini-prompts/daily.mjs`，X 搜索词先用这些：
   - `claude animation`、`claude motion graphics`、`claude remotion`、`claude manim`、`claude cinematic`、`opus animation`、`fable animation`
   - 印尼语：`claude animasi`、`animasi claude`、`bikin animasi pakai claude`、`video animasi AI claude`（调研里印尼搜索最强）
 - **印尼语页面 / 关键词**：现在只有中英两版，印尼、印度、孟加拉的流量只能吃英文页。

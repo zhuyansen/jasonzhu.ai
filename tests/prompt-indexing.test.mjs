@@ -15,6 +15,7 @@ test("a work is indexable unless its id is on its own library's noindex list", (
   assert.equal(isNoindexed("chatgpt-images-2-6", "old-zero"), false, "lists are per library");
   assert.equal(isNoindexed("chatgpt-images-2-6", "img-zero"), true);
   assert.equal(isNoindexed("gemini-4", "anything"), false);
+  assert.equal(isNoindexed("gpt-6-3-astra", "anything"), false, "a library with no list yet is fully indexable");
 });
 
 test("claude-animation follows the claude-opus-5-5 list", () => {

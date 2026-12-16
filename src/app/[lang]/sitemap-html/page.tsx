@@ -156,6 +156,11 @@ export default async function HtmlSitemapPage({
             </Link>
           </li>
           <li>
+            <Link href={`/${lang}/prompts/gpt-6-3-astra`} className="text-[var(--primary)] hover:underline">
+              {isZh ? "GPT-6.3 Astra 提示词合集" : "GPT-6.3 Astra Prompts"}
+            </Link>
+          </li>
+          <li>
             <Link href={`/${lang}/tools`} className="text-[var(--primary)] hover:underline">
               {isZh ? "AI 工具箱 (/tools)" : "AI Tools Directory (/tools)"}
             </Link>
