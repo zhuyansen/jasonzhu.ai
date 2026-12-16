@@ -4,7 +4,7 @@
 import raw from "@/generated/ai-crawler-stats.json";
 
 export type Lang = "zh" | "en";
-export type BotType = "ai_search" | "training" | "user_triggered" | "search_engine" | "other";
+export type BotType = "ai_search" | "training" | "user_triggered" | "search_engine" | "common_crawl" | "other";
 export type StatusCol = "status_2xx" | "status_3xx" | "status_4xx" | "status_5xx" | "status_other";
 export type VerifyCol =
   | "verified_in_published_ranges"
@@ -167,6 +167,7 @@ export const TYPE_LABEL: Record<BotType, Record<Lang, string>> = {
   training: { en: "Training", zh: "训练" },
   user_triggered: { en: "User-triggered", zh: "用户触发" },
   search_engine: { en: "Search engines", zh: "传统搜索引擎" },
+  common_crawl: { en: "Common Crawl", zh: "Common Crawl" },
   other: { en: "Other", zh: "其他" },
 };
 

@@ -25,7 +25,8 @@
    "training": 23176,
    "user_triggered": 10142,
    "search_engine": 62692,
-   "other": 160418
+   "common_crawl": 390,
+   "other": 160028
   },
   "status": {
    "status_2xx": 285865,
@@ -72,6 +73,7 @@
     "training": 2187,
     "user_triggered": 1950,
     "search_engine": 8725,
+    "common_crawl": 0,
     "other": 21391
    },
    "status": {
@@ -118,7 +120,8 @@
     "training": 20989,
     "user_triggered": 8192,
     "search_engine": 53967,
-    "other": 139027
+    "common_crawl": 390,
+    "other": 138637
    },
    "status": {
     "status_2xx": 244972,
@@ -828,7 +831,7 @@
   {
    "vendor": "Common Crawl",
    "bot": "CCBot",
-   "bot_type": "other",
+   "bot_type": "common_crawl",
    "requests": 390,
    "verification": {
     "verified_in_published_ranges": 374,
@@ -1191,6 +1194,7 @@
    "training": 106,
    "user_triggered": 126,
    "search_engine": 637,
+   "common_crawl": 0,
    "other": 2398
   },
   {
@@ -1200,6 +1204,7 @@
    "training": 369,
    "user_triggered": 415,
    "search_engine": 1507,
+   "common_crawl": 0,
    "other": 5549
   },
   {
@@ -1209,6 +1214,7 @@
    "training": 410,
    "user_triggered": 386,
    "search_engine": 1388,
+   "common_crawl": 0,
    "other": 4444
   },
   {
@@ -1218,6 +1224,7 @@
    "training": 272,
    "user_triggered": 329,
    "search_engine": 1444,
+   "common_crawl": 0,
    "other": 2618
   },
   {
@@ -1227,6 +1234,7 @@
    "training": 689,
    "user_triggered": 366,
    "search_engine": 1694,
+   "common_crawl": 0,
    "other": 4350
   },
   {
@@ -1236,6 +1244,7 @@
    "training": 341,
    "user_triggered": 328,
    "search_engine": 2055,
+   "common_crawl": 0,
    "other": 2032
   },
   {
@@ -1245,6 +1254,7 @@
    "training": 194,
    "user_triggered": 317,
    "search_engine": 1761,
+   "common_crawl": 0,
    "other": 2067
   },
   {
@@ -1254,6 +1264,7 @@
    "training": 704,
    "user_triggered": 298,
    "search_engine": 1999,
+   "common_crawl": 0,
    "other": 2362
   },
   {
@@ -1263,6 +1274,7 @@
    "training": 773,
    "user_triggered": 363,
    "search_engine": 1430,
+   "common_crawl": 0,
    "other": 2876
   },
   {
@@ -1272,6 +1284,7 @@
    "training": 254,
    "user_triggered": 260,
    "search_engine": 1117,
+   "common_crawl": 0,
    "other": 2986
   },
   {
@@ -1281,7 +1294,8 @@
    "training": 281,
    "user_triggered": 344,
    "search_engine": 5091,
-   "other": 2515
+   "common_crawl": 2,
+   "other": 2513
   },
   {
    "date": "2026-11-06",
@@ -1290,6 +1304,7 @@
    "training": 752,
    "user_triggered": 327,
    "search_engine": 1153,
+   "common_crawl": 0,
    "other": 4309
   },
   {
@@ -1299,6 +1314,7 @@
    "training": 353,
    "user_triggered": 326,
    "search_engine": 1831,
+   "common_crawl": 0,
    "other": 5527
   },
   {
@@ -1308,6 +1324,7 @@
    "training": 245,
    "user_triggered": 250,
    "search_engine": 1259,
+   "common_crawl": 0,
    "other": 7031
   },
   {
@@ -1317,7 +1334,8 @@
    "training": 274,
    "user_triggered": 319,
    "search_engine": 1427,
-   "other": 7002
+   "common_crawl": 176,
+   "other": 6826
   },
   {
    "date": "2026-11-10",
@@ -1326,6 +1344,7 @@
    "training": 565,
    "user_triggered": 339,
    "search_engine": 1225,
+   "common_crawl": 0,
    "other": 3720
   },
   {
@@ -1335,6 +1354,7 @@
    "training": 339,
    "user_triggered": 372,
    "search_engine": 1600,
+   "common_crawl": 0,
    "other": 2884
   },
   {
@@ -1344,6 +1364,7 @@
    "training": 234,
    "user_triggered": 273,
    "search_engine": 1387,
+   "common_crawl": 0,
    "other": 2729
   },
   {
@@ -1353,6 +1374,7 @@
    "training": 939,
    "user_triggered": 275,
    "search_engine": 1101,
+   "common_crawl": 0,
    "other": 5328
   },
   {
@@ -1362,6 +1384,7 @@
    "training": 252,
    "user_triggered": 191,
    "search_engine": 945,
+   "common_crawl": 0,
    "other": 4012
   },
   {
@@ -1371,6 +1394,7 @@
    "training": 302,
    "user_triggered": 234,
    "search_engine": 1048,
+   "common_crawl": 0,
    "other": 7358
   },
   {
@@ -1380,6 +1404,7 @@
    "training": 893,
    "user_triggered": 206,
    "search_engine": 1871,
+   "common_crawl": 0,
    "other": 4780
   },
   {
@@ -1389,7 +1414,8 @@
    "training": 743,
    "user_triggered": 278,
    "search_engine": 1214,
-   "other": 6912
+   "common_crawl": 9,
+   "other": 6903
   },
   {
    "date": "2026-11-18",
@@ -1398,7 +1424,8 @@
    "training": 776,
    "user_triggered": 199,
    "search_engine": 1205,
-   "other": 2547
+   "common_crawl": 192,
+   "other": 2355
   },
   {
    "date": "2026-11-19",
@@ -1407,6 +1434,7 @@
    "training": 1005,
    "user_triggered": 189,
    "search_engine": 1542,
+   "common_crawl": 0,
    "other": 3272
   },
   {
@@ -1416,7 +1444,8 @@
    "training": 834,
    "user_triggered": 201,
    "search_engine": 2012,
-   "other": 5568
+   "common_crawl": 2,
+   "other": 5566
   },
   {
    "date": "2026-11-21",
@@ -1425,6 +1454,7 @@
    "training": 722,
    "user_triggered": 432,
    "search_engine": 3179,
+   "common_crawl": 0,
    "other": 5761
   },
   {
@@ -1434,6 +1464,7 @@
    "training": 2372,
    "user_triggered": 225,
    "search_engine": 2241,
+   "common_crawl": 0,
    "other": 3976
   },
   {
@@ -1443,6 +1474,7 @@
    "training": 1103,
    "user_triggered": 225,
    "search_engine": 1807,
+   "common_crawl": 0,
    "other": 5551
   },
   {
@@ -1452,6 +1484,7 @@
    "training": 1458,
    "user_triggered": 309,
    "search_engine": 1547,
+   "common_crawl": 0,
    "other": 3402
   },
   {
@@ -1461,6 +1494,7 @@
    "training": 1776,
    "user_triggered": 277,
    "search_engine": 1873,
+   "common_crawl": 0,
    "other": 7621
   },
   {
@@ -1470,6 +1504,7 @@
    "training": 701,
    "user_triggered": 286,
    "search_engine": 2527,
+   "common_crawl": 0,
    "other": 4738
   },
   {
@@ -1479,6 +1514,7 @@
    "training": 393,
    "user_triggered": 208,
    "search_engine": 1768,
+   "common_crawl": 0,
    "other": 8228
   },
   {
@@ -1488,6 +1524,7 @@
    "training": 330,
    "user_triggered": 234,
    "search_engine": 1839,
+   "common_crawl": 0,
    "other": 5417
   },
   {
@@ -1497,7 +1534,8 @@
    "training": 613,
    "user_triggered": 179,
    "search_engine": 2354,
-   "other": 5233
+   "common_crawl": 2,
+   "other": 5231
   },
   {
    "date": "2026-11-30",
@@ -1506,7 +1544,8 @@
    "training": 809,
    "user_triggered": 256,
    "search_engine": 2614,
-   "other": 3315
+   "common_crawl": 7,
+   "other": 3308
   }
  ],
  "sections": [
@@ -1519,7 +1558,8 @@
     "training": 8528,
     "user_triggered": 5920,
     "search_engine": 26979,
-    "other": 98233
+    "common_crawl": 288,
+    "other": 97945
    },
    "status": {
     "status_2xx": 158640,
@@ -1545,6 +1585,7 @@
     "training": 7418,
     "user_triggered": 54,
     "search_engine": 25861,
+    "common_crawl": 0,
     "other": 22107
    },
    "status": {
@@ -1571,7 +1612,8 @@
     "training": 2488,
     "user_triggered": 1054,
     "search_engine": 2786,
-    "other": 14596
+    "common_crawl": 62,
+    "other": 14534
    },
    "status": {
     "status_2xx": 26027,
@@ -1597,7 +1639,8 @@
     "training": 2860,
     "user_triggered": 21,
     "search_engine": 1239,
-    "other": 11241
+    "common_crawl": 7,
+    "other": 11234
    },
    "status": {
     "status_2xx": 15936,
@@ -1623,7 +1666,8 @@
     "training": 806,
     "user_triggered": 492,
     "search_engine": 692,
-    "other": 3955
+    "common_crawl": 7,
+    "other": 3948
    },
    "status": {
     "status_2xx": 7478,
@@ -1649,7 +1693,8 @@
     "training": 305,
     "user_triggered": 878,
     "search_engine": 1834,
-    "other": 3442
+    "common_crawl": 5,
+    "other": 3437
    },
    "status": {
     "status_2xx": 6964,
@@ -1675,7 +1720,8 @@
     "training": 79,
     "user_triggered": 1397,
     "search_engine": 1024,
-    "other": 812
+    "common_crawl": 10,
+    "other": 802
    },
    "status": {
     "status_2xx": 3474,
@@ -1701,6 +1747,7 @@
     "training": 110,
     "user_triggered": 4,
     "search_engine": 1177,
+    "common_crawl": 0,
     "other": 1687
    },
    "status": {
@@ -1727,7 +1774,8 @@
     "training": 259,
     "user_triggered": 11,
     "search_engine": 162,
-    "other": 124
+    "common_crawl": 2,
+    "other": 122
    },
    "status": {
     "status_2xx": 555,
@@ -1753,6 +1801,7 @@
     "training": 44,
     "user_triggered": 5,
     "search_engine": 129,
+    "common_crawl": 0,
     "other": 119
    },
    "status": {
@@ -1779,6 +1828,7 @@
     "training": 43,
     "user_triggered": 20,
     "search_engine": 110,
+    "common_crawl": 0,
     "other": 199
    },
    "status": {
@@ -1805,7 +1855,8 @@
     "training": 20,
     "user_triggered": 32,
     "search_engine": 43,
-    "other": 211
+    "common_crawl": 1,
+    "other": 210
    },
    "status": {
     "status_2xx": 368,
@@ -1831,7 +1882,8 @@
     "training": 17,
     "user_triggered": 34,
     "search_engine": 42,
-    "other": 182
+    "common_crawl": 1,
+    "other": 181
    },
    "status": {
     "status_2xx": 353,
@@ -1857,6 +1909,7 @@
     "training": 14,
     "user_triggered": 85,
     "search_engine": 232,
+    "common_crawl": 0,
     "other": 701
    },
    "status": {
@@ -1883,7 +1936,8 @@
     "training": 174,
     "user_triggered": 102,
     "search_engine": 358,
-    "other": 2421
+    "common_crawl": 5,
+    "other": 2416
    },
    "status": {
     "status_2xx": 2672,
@@ -1909,7 +1963,8 @@
     "training": 11,
     "user_triggered": 33,
     "search_engine": 24,
-    "other": 388
+    "common_crawl": 2,
+    "other": 386
    },
    "status": {
     "status_2xx": 3,
@@ -2465,7 +2520,7 @@
    {
     "vendor": "Common Crawl",
     "bot": "CCBot",
-    "bot_type": "other",
+    "bot_type": "common_crawl",
     "requests": 9
    },
    {
@@ -4631,6 +4686,1832 @@
      ],
      "user_triggered_fetches": null
     }
+   },
+   {
+    "date": "2026-12-08",
+    "baseline": false,
+    "questions": {
+     "frozen": 21,
+     "real": 30,
+     "gsc": 17,
+     "grid": 36
+    },
+    "brand_questions": 4,
+    "unbranded_questions": 100,
+    "engines": [
+     {
+      "engine": "chatgpt",
+      "label": "ChatGPT",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 22,
+         "answers": 63,
+         "pct": 34,
+         "ci_pct": [
+          15,
+          56
+         ]
+        },
+        "page_cited": {
+         "hits": 16,
+         "answers": 63,
+         "pct": 25,
+         "ci_pct": [
+          9,
+          45
+         ]
+        },
+        "named": {
+         "hits": 22,
+         "answers": 63,
+         "pct": 34,
+         "ci_pct": [
+          15,
+          56
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 87,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 87,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 87,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 48,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 48,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 48,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 5,
+         "answers": 108,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          11
+         ]
+        },
+        "page_cited": {
+         "hits": 5,
+         "answers": 108,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          11
+         ]
+        },
+        "named": {
+         "hits": 5,
+         "answers": 108,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          11
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 16,
+       "answers": 294,
+       "pct": 5,
+       "ci_pct": [
+        2,
+        11
+       ]
+      }
+     },
+     {
+      "engine": "gemini_app",
+      "label": "Gemini App",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 5,
+         "answers": 41,
+         "pct": 12,
+         "ci_pct": [
+          4,
+          21
+         ]
+        },
+        "page_cited": {
+         "hits": 2,
+         "answers": 41,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 13,
+         "answers": 41,
+         "pct": 31,
+         "ci_pct": [
+          13,
+          54
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 76,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        },
+        "page_cited": {
+         "hits": 1,
+         "answers": 76,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 76,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 37,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          9
+         ]
+        },
+        "page_cited": {
+         "hits": 1,
+         "answers": 37,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          9
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 37,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          9
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 100,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 100,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 100,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 2,
+       "answers": 12,
+       "pct": 16,
+       "ci_pct": [
+        0,
+        34
+       ]
+      },
+      "unbranded": {
+       "hits": 6,
+       "answers": 242,
+       "pct": 2,
+       "ci_pct": [
+        0,
+        5
+       ]
+      }
+     },
+     {
+      "engine": "ai_mode",
+      "label": "Google AI Mode",
+      "surface": "Google search results page (US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 20,
+         "answers": 60,
+         "pct": 33,
+         "ci_pct": [
+          16,
+          53
+         ]
+        },
+        "page_cited": {
+         "hits": 12,
+         "answers": 60,
+         "pct": 20,
+         "ci_pct": [
+          4,
+          38
+         ]
+        },
+        "named": {
+         "hits": 25,
+         "answers": 60,
+         "pct": 41,
+         "ci_pct": [
+          22,
+          63
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 9,
+         "answers": 88,
+         "pct": 10,
+         "ci_pct": [
+          1,
+          22
+         ]
+        },
+        "page_cited": {
+         "hits": 6,
+         "answers": 88,
+         "pct": 6,
+         "ci_pct": [
+          0,
+          16
+         ]
+        },
+        "named": {
+         "hits": 9,
+         "answers": 88,
+         "pct": 10,
+         "ci_pct": [
+          1,
+          22
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 2,
+         "answers": 51,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "page_cited": {
+         "hits": 2,
+         "answers": 51,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 2,
+         "answers": 51,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          12
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          3
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          3
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 5,
+       "answers": 10,
+       "pct": 50,
+       "ci_pct": [
+        12,
+        84
+       ]
+      },
+      "unbranded": {
+       "hits": 27,
+       "answers": 297,
+       "pct": 9,
+       "ci_pct": [
+        4,
+        15
+       ]
+      }
+     },
+     {
+      "engine": "perplexity",
+      "label": "Perplexity",
+      "surface": "API with web search",
+      "model": "sonar",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 45,
+         "answers": 63,
+         "pct": 71,
+         "ci_pct": [
+          52,
+          91
+         ]
+        },
+        "page_cited": {
+         "hits": 42,
+         "answers": 63,
+         "pct": 66,
+         "ci_pct": [
+          47,
+          86
+         ]
+        },
+        "named": {
+         "hits": 19,
+         "answers": 63,
+         "pct": 30,
+         "ci_pct": [
+          11,
+          51
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 24,
+         "answers": 90,
+         "pct": 26,
+         "ci_pct": [
+          13,
+          44
+         ]
+        },
+        "page_cited": {
+         "hits": 15,
+         "answers": 90,
+         "pct": 16,
+         "ci_pct": [
+          3,
+          30
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 90,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 24,
+         "answers": 51,
+         "pct": 47,
+         "ci_pct": [
+          23,
+          71
+         ]
+        },
+        "page_cited": {
+         "hits": 12,
+         "answers": 51,
+         "pct": 23,
+         "ci_pct": [
+          5,
+          48
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 51,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 48,
+         "answers": 108,
+         "pct": 44,
+         "ci_pct": [
+          27,
+          62
+         ]
+        },
+        "page_cited": {
+         "hits": 30,
+         "answers": 108,
+         "pct": 27,
+         "ci_pct": [
+          13,
+          42
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 129,
+       "answers": 300,
+       "pct": 43,
+       "ci_pct": [
+        34,
+        53
+       ]
+      }
+     }
+    ],
+    "ai_referrals": {
+     "window_first_day": "2026-12-01",
+     "window_last_day": "2026-12-07",
+     "sessions": 106,
+     "by_assistant": [
+      [
+       "ChatGPT",
+       79
+      ],
+      [
+       "Doubao",
+       11
+      ],
+      [
+       "Gemini",
+       8
+      ],
+      [
+       "Claude",
+       6
+      ],
+      [
+       "Perplexity",
+       2
+      ]
+     ],
+     "user_triggered_fetches": null
+    }
+   },
+   {
+    "date": "2026-12-14",
+    "baseline": false,
+    "questions": {
+     "frozen": 21,
+     "real": 30,
+     "gsc": 17,
+     "grid": 36
+    },
+    "brand_questions": 4,
+    "unbranded_questions": 100,
+    "engines": [
+     {
+      "engine": "chatgpt",
+      "label": "ChatGPT",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 22,
+         "answers": 63,
+         "pct": 34,
+         "ci_pct": [
+          15,
+          56
+         ]
+        },
+        "page_cited": {
+         "hits": 13,
+         "answers": 63,
+         "pct": 20,
+         "ci_pct": [
+          6,
+          39
+         ]
+        },
+        "named": {
+         "hits": 22,
+         "answers": 63,
+         "pct": 34,
+         "ci_pct": [
+          15,
+          56
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 87,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 87,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 87,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 46,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 46,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 46,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 7,
+         "answers": 108,
+         "pct": 6,
+         "ci_pct": [
+          0,
+          14
+         ]
+        },
+        "page_cited": {
+         "hits": 5,
+         "answers": 108,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 7,
+         "answers": 108,
+         "pct": 6,
+         "ci_pct": [
+          0,
+          14
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 18,
+       "answers": 292,
+       "pct": 6,
+       "ci_pct": [
+        2,
+        11
+       ]
+      }
+     },
+     {
+      "engine": "gemini_app",
+      "label": "Gemini App",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 17,
+         "answers": 63,
+         "pct": 26,
+         "ci_pct": [
+          11,
+          45
+         ]
+        },
+        "page_cited": {
+         "hits": 11,
+         "answers": 63,
+         "pct": 17,
+         "ci_pct": [
+          3,
+          34
+         ]
+        },
+        "named": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          15,
+          51
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 4,
+         "answers": 90,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "page_cited": {
+         "hits": 3,
+         "answers": 90,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          9
+         ]
+        },
+        "named": {
+         "hits": 4,
+         "answers": 90,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 4,
+         "answers": 51,
+         "pct": 7,
+         "ci_pct": [
+          0,
+          18
+         ]
+        },
+        "page_cited": {
+         "hits": 4,
+         "answers": 51,
+         "pct": 7,
+         "ci_pct": [
+          0,
+          18
+         ]
+        },
+        "named": {
+         "hits": 4,
+         "answers": 51,
+         "pct": 7,
+         "ci_pct": [
+          0,
+          18
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 2,
+         "answers": 108,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 2,
+         "answers": 108,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 10,
+       "answers": 12,
+       "pct": 83,
+       "ci_pct": [
+        66,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 17,
+       "answers": 300,
+       "pct": 5,
+       "ci_pct": [
+        2,
+        10
+       ]
+      }
+     },
+     {
+      "engine": "ai_mode",
+      "label": "Google AI Mode",
+      "surface": "Google search results page (US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 19,
+         "answers": 63,
+         "pct": 30,
+         "ci_pct": [
+          14,
+          48
+         ]
+        },
+        "page_cited": {
+         "hits": 10,
+         "answers": 63,
+         "pct": 15,
+         "ci_pct": [
+          3,
+          32
+         ]
+        },
+        "named": {
+         "hits": 22,
+         "answers": 63,
+         "pct": 34,
+         "ci_pct": [
+          17,
+          54
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 6,
+         "answers": 90,
+         "pct": 6,
+         "ci_pct": [
+          0,
+          17
+         ]
+        },
+        "page_cited": {
+         "hits": 6,
+         "answers": 90,
+         "pct": 6,
+         "ci_pct": [
+          0,
+          17
+         ]
+        },
+        "named": {
+         "hits": 6,
+         "answers": 90,
+         "pct": 6,
+         "ci_pct": [
+          0,
+          17
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 5,
+         "answers": 51,
+         "pct": 9,
+         "ci_pct": [
+          0,
+          26
+         ]
+        },
+        "page_cited": {
+         "hits": 3,
+         "answers": 51,
+         "pct": 5,
+         "ci_pct": [
+          0,
+          18
+         ]
+        },
+        "named": {
+         "hits": 5,
+         "answers": 51,
+         "pct": 9,
+         "ci_pct": [
+          0,
+          26
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 9,
+       "answers": 12,
+       "pct": 75,
+       "ci_pct": [
+        50,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 21,
+       "answers": 300,
+       "pct": 7,
+       "ci_pct": [
+        2,
+        12
+       ]
+      }
+     },
+     {
+      "engine": "perplexity",
+      "label": "Perplexity",
+      "surface": "API with web search",
+      "model": "sonar",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 51,
+         "answers": 63,
+         "pct": 80,
+         "ci_pct": [
+          61,
+          96
+         ]
+        },
+        "page_cited": {
+         "hits": 45,
+         "answers": 63,
+         "pct": 71,
+         "ci_pct": [
+          52,
+          91
+         ]
+        },
+        "named": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          14,
+          58
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 27,
+         "answers": 90,
+         "pct": 30,
+         "ci_pct": [
+          13,
+          47
+         ]
+        },
+        "page_cited": {
+         "hits": 21,
+         "answers": 90,
+         "pct": 23,
+         "ci_pct": [
+          10,
+          40
+         ]
+        },
+        "named": {
+         "hits": 2,
+         "answers": 90,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          7
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 27,
+         "answers": 51,
+         "pct": 52,
+         "ci_pct": [
+          29,
+          77
+         ]
+        },
+        "page_cited": {
+         "hits": 12,
+         "answers": 51,
+         "pct": 23,
+         "ci_pct": [
+          5,
+          48
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 51,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 48,
+         "answers": 108,
+         "pct": 44,
+         "ci_pct": [
+          27,
+          62
+         ]
+        },
+        "page_cited": {
+         "hits": 30,
+         "answers": 108,
+         "pct": 27,
+         "ci_pct": [
+          13,
+          42
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 141,
+       "answers": 300,
+       "pct": 47,
+       "ci_pct": [
+        37,
+        56
+       ]
+      }
+     }
+    ],
+    "ai_referrals": {
+     "window_first_day": "2026-12-07",
+     "window_last_day": "2026-12-13",
+     "sessions": 74,
+     "by_assistant": [
+      [
+       "ChatGPT",
+       65
+      ],
+      [
+       "Gemini",
+       6
+      ],
+      [
+       "Doubao",
+       3
+      ]
+     ],
+     "user_triggered_fetches": null
+    }
+   },
+   {
+    "date": "2026-12-15",
+    "baseline": false,
+    "questions": {
+     "frozen": 21,
+     "real": 30,
+     "gsc": 17,
+     "grid": 36
+    },
+    "brand_questions": 4,
+    "unbranded_questions": 100,
+    "engines": [
+     {
+      "engine": "chatgpt",
+      "label": "ChatGPT",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          14,
+          53
+         ]
+        },
+        "page_cited": {
+         "hits": 15,
+         "answers": 63,
+         "pct": 23,
+         "ci_pct": [
+          9,
+          43
+         ]
+        },
+        "named": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          14,
+          53
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 1,
+         "answers": 86,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 86,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 1,
+         "answers": 86,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 45,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 45,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 45,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 6,
+         "answers": 108,
+         "pct": 5,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "page_cited": {
+         "hits": 5,
+         "answers": 108,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 6,
+         "answers": 108,
+         "pct": 5,
+         "ci_pct": [
+          0,
+          12
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 16,
+       "answers": 290,
+       "pct": 5,
+       "ci_pct": [
+        2,
+        11
+       ]
+      }
+     },
+     {
+      "engine": "gemini_app",
+      "label": "Gemini App",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 13,
+         "answers": 63,
+         "pct": 20,
+         "ci_pct": [
+          7,
+          35
+         ]
+        },
+        "page_cited": {
+         "hits": 7,
+         "answers": 63,
+         "pct": 11,
+         "ci_pct": [
+          3,
+          23
+         ]
+        },
+        "named": {
+         "hits": 17,
+         "answers": 63,
+         "pct": 26,
+         "ci_pct": [
+          11,
+          45
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 2,
+         "answers": 90,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          6
+         ]
+        },
+        "page_cited": {
+         "hits": 1,
+         "answers": 90,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          4
+         ]
+        },
+        "named": {
+         "hits": 2,
+         "answers": 90,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          6
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 9,
+         "answers": 51,
+         "pct": 17,
+         "ci_pct": [
+          3,
+          34
+         ]
+        },
+        "page_cited": {
+         "hits": 8,
+         "answers": 51,
+         "pct": 15,
+         "ci_pct": [
+          3,
+          30
+         ]
+        },
+        "named": {
+         "hits": 9,
+         "answers": 51,
+         "pct": 17,
+         "ci_pct": [
+          3,
+          34
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 3,
+         "answers": 108,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          8
+         ]
+        },
+        "page_cited": {
+         "hits": 3,
+         "answers": 108,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          8
+         ]
+        },
+        "named": {
+         "hits": 3,
+         "answers": 108,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          8
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 7,
+       "answers": 12,
+       "pct": 58,
+       "ci_pct": [
+        33,
+        84
+       ]
+      },
+      "unbranded": {
+       "hits": 20,
+       "answers": 300,
+       "pct": 6,
+       "ci_pct": [
+        3,
+        11
+       ]
+      }
+     },
+     {
+      "engine": "ai_mode",
+      "label": "Google AI Mode",
+      "surface": "Google search results page (US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 19,
+         "answers": 63,
+         "pct": 30,
+         "ci_pct": [
+          14,
+          48
+         ]
+        },
+        "page_cited": {
+         "hits": 10,
+         "answers": 63,
+         "pct": 15,
+         "ci_pct": [
+          3,
+          32
+         ]
+        },
+        "named": {
+         "hits": 23,
+         "answers": 63,
+         "pct": 36,
+         "ci_pct": [
+          17,
+          56
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 8,
+         "answers": 90,
+         "pct": 8,
+         "ci_pct": [
+          0,
+          20
+         ]
+        },
+        "page_cited": {
+         "hits": 8,
+         "answers": 90,
+         "pct": 8,
+         "ci_pct": [
+          0,
+          20
+         ]
+        },
+        "named": {
+         "hits": 8,
+         "answers": 90,
+         "pct": 8,
+         "ci_pct": [
+          0,
+          20
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 5,
+         "answers": 51,
+         "pct": 9,
+         "ci_pct": [
+          0,
+          22
+         ]
+        },
+        "page_cited": {
+         "hits": 3,
+         "answers": 51,
+         "pct": 5,
+         "ci_pct": [
+          0,
+          16
+         ]
+        },
+        "named": {
+         "hits": 5,
+         "answers": 51,
+         "pct": 9,
+         "ci_pct": [
+          0,
+          22
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 8,
+       "answers": 12,
+       "pct": 66,
+       "ci_pct": [
+        33,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 24,
+       "answers": 300,
+       "pct": 8,
+       "ci_pct": [
+        3,
+        13
+       ]
+      }
+     },
+     {
+      "engine": "perplexity",
+      "label": "Perplexity",
+      "surface": "API with web search",
+      "model": "sonar",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 44,
+         "answers": 59,
+         "pct": 74,
+         "ci_pct": [
+          55,
+          95
+         ]
+        },
+        "page_cited": {
+         "hits": 38,
+         "answers": 59,
+         "pct": 64,
+         "ci_pct": [
+          44,
+          85
+         ]
+        },
+        "named": {
+         "hits": 15,
+         "answers": 59,
+         "pct": 25,
+         "ci_pct": [
+          8,
+          45
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 21,
+         "answers": 90,
+         "pct": 23,
+         "ci_pct": [
+          10,
+          37
+         ]
+        },
+        "page_cited": {
+         "hits": 18,
+         "answers": 90,
+         "pct": 20,
+         "ci_pct": [
+          6,
+          34
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 90,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 24,
+         "answers": 51,
+         "pct": 47,
+         "ci_pct": [
+          23,
+          71
+         ]
+        },
+        "page_cited": {
+         "hits": 15,
+         "answers": 51,
+         "pct": 29,
+         "ci_pct": [
+          11,
+          53
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 51,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 48,
+         "answers": 108,
+         "pct": 44,
+         "ci_pct": [
+          27,
+          62
+         ]
+        },
+        "page_cited": {
+         "hits": 29,
+         "answers": 108,
+         "pct": 26,
+         "ci_pct": [
+          12,
+          42
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 8,
+       "answers": 8,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 129,
+       "answers": 300,
+       "pct": 43,
+       "ci_pct": [
+        34,
+        53
+       ]
+      }
+     }
+    ],
+    "ai_referrals": {
+     "window_first_day": "2026-12-08",
+     "window_last_day": "2026-12-14",
+     "sessions": 73,
+     "by_assistant": [
+      [
+       "ChatGPT",
+       62
+      ],
+      [
+       "Gemini",
+       7
+      ],
+      [
+       "Doubao",
+       4
+      ]
+     ],
+     "user_triggered_fetches": null
+    }
    }
   ],
   "engines": [
@@ -4692,7 +6573,7 @@
    "month": "2026-11",
    "partial": false,
    "rows": 785,
-   "bytes": 58977
+   "bytes": 59026
   },
   {
    "file": "ai-crawlers-latest.json",
@@ -4711,7 +6592,8 @@
    "training": "crawlers that collect model training data (GPTBot, ClaudeBot, Bytespider ...)",
    "user_triggered": "fetches an AI assistant makes while answering a user (ChatGPT-User, Claude-User ...)",
    "search_engine": "traditional search engine crawlers (Googlebot, bingbot ...)",
-   "other": "SEO tools, Common Crawl and user agents that look automated but are not mapped to an operator"
+   "common_crawl": "Common Crawl's CCBot, which builds an open web archive used for research and widely used to train AI models (its own type since 2026-12-16; not counted in ai_crawlers)",
+   "other": "SEO tools and user agents that look automated but are not mapped to an operator"
   },
   "ai_crawlers": "ai_search + training + user_triggered",
   "verification": {
@@ -4740,8 +6622,12 @@
  ],
  "changelog": [
   {
+   "date": "2026-12-16",
+   "note": "Common Crawl's CCBot now has its own crawler type, common_crawl (it was counted in other). Totals are unchanged and it is still not counted as an AI crawler."
+  },
+  {
    "date": "2026-12-01",
-   "note": "Monthly update: crawler logs through 2026-11-30 (UTC); answer panel through 2026-12-07."
+   "note": "Monthly update: crawler logs through 2026-11-30 (UTC); answer panel through 2026-12-15."
   },
   {
    "date": "2026-11-26",
