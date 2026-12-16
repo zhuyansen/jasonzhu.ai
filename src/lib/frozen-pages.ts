@@ -37,7 +37,6 @@ const FROZEN_PATHS: ReadonlySet<string> = new Set([
   "/en/prompts/chatgpt-images-2-6",
   "/en/prompts/claude-opus-5-5",
   "/en/prompts/gemini-4",
-  "/en/services",
   "/zh/blog/video-to-live-photo",
 ]);
 
