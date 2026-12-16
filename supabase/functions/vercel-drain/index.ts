@@ -14,12 +14,16 @@
 // A second sender (2026-12-01): the agentskillshub.top edge Worker posts its crawler requests
 // in the same record shape, signed with EDGE_DRAIN_SECRET. Those wait in vercel_drain for the
 // relay like the rest; hits.ts keeps only jasonzhu.ai, so ai_crawler_hits is unchanged.
-// Deploy with --no-verify-jwt: neither caller sends a Supabase JWT.
+// A third sender (2026-12-15): the getpptskills.com Worker, same record shape, signed with
+// GPPT_DRAIN_SECRET. Its rows wait for the relay too (geo-chain chain.json lists the host).
+// Deploy with --no-verify-jwt: none of the callers sends a Supabase JWT.
 import { recordHits } from './hits.ts';
 
 const SECRET = Deno.env.get('VERCEL_DRAIN_SECRET') ?? '';
 /** The edge Worker's own secret, so either sender's can be rotated without the other. */
 const EDGE_SECRET = Deno.env.get('EDGE_DRAIN_SECRET') ?? '';
+/** getpptskills.com's Worker, with a secret of its own for the same reason. */
+const GPPT_SECRET = Deno.env.get('GPPT_DRAIN_SECRET') ?? '';
 const RELAY_TOKEN = Deno.env.get('RELAY_TOKEN') ?? '';
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -100,7 +104,8 @@ async function receive(request: Request) {
   const given = request.headers.get('x-vercel-signature') ?? '';
   const signed =
     same(await sign(body, SECRET), given) ||
-    (!!EDGE_SECRET && same(await sign(body, EDGE_SECRET), given));
+    (!!EDGE_SECRET && same(await sign(body, EDGE_SECRET), given)) ||
+    (!!GPPT_SECRET && same(await sign(body, GPPT_SECRET), given));
   if (!signed)
     return Response.json({ code: 'invalid_signature', error: "signature didn't match" }, { status: 403 });
   let rows: { id: string; entry: Entry }[];
