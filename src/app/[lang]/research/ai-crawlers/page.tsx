@@ -403,8 +403,8 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
         <h2 className={h2}>{t(lang, "Which AI crawlers came", "哪些 AI 爬虫来过")}</h2>
         <p className={`${p} mb-4`}>
           {isEn
-            ? `For comparison, search engine crawlers made ${fmt(totals.by_type.search_engine)} requests and other crawlers ${fmt(totals.by_type.other)}, ${fmt(unmapped?.requests ?? 0)} of them from automated user agents not mapped to any operator. Those are in the totals and the CSV, not in the AI numbers.`
-            : `对照：传统搜索引擎爬虫 ${fmt(totals.by_type.search_engine)} 次，其他爬虫 ${fmt(totals.by_type.other)} 次，其中 ${fmt(unmapped?.requests ?? 0)} 次来自认不出是哪家的自动程序。它们算在总数和 CSV 里，不算进 AI 的数字。`}
+            ? `For comparison, search engine crawlers made ${fmt(totals.by_type.search_engine)} requests, Common Crawl's CCBot ${fmt(totals.by_type.common_crawl ?? 0)} and other crawlers ${fmt(totals.by_type.other)}, ${fmt(unmapped?.requests ?? 0)} of them from automated user agents not mapped to any operator. Those are in the totals and the CSV, not in the AI numbers.`
+            : `对照：传统搜索引擎爬虫 ${fmt(totals.by_type.search_engine)} 次，Common Crawl 的 CCBot ${fmt(totals.by_type.common_crawl ?? 0)} 次，其他爬虫 ${fmt(totals.by_type.other)} 次，其中 ${fmt(unmapped?.requests ?? 0)} 次来自认不出是哪家的自动程序。它们算在总数和 CSV 里，不算进 AI 的数字。`}
         </p>
         <div className="relative overflow-x-auto rounded-2xl border border-gray-100">
           <table className="w-full text-sm">
@@ -792,8 +792,8 @@ export default async function AiCrawlersPage({ params }: { params: Promise<{ lan
           </li>
           <li>
             {isEn
-              ? `Search engines (${byTypeBots("search_engine").slice(0, 4).join(", ")} …) and other crawlers are in the totals and the CSV: SEO tools, Common Crawl's CCBot (grouped as other even though its archive is widely used to train models) and ${fmt(unmapped?.requests ?? 0)} requests from automated user agents not mapped to any operator.`
-              : `传统搜索引擎（${byTypeBots("search_engine").slice(0, 4).join("、")} 等）和其他爬虫算在总数和 CSV 里：SEO 工具、Common Crawl 的 CCBot（归在其他，虽然它的存档常被拿去训练模型），以及 ${fmt(unmapped?.requests ?? 0)} 次认不出是哪家的自动访问。`}
+              ? `Search engines (${byTypeBots("search_engine").slice(0, 4).join(", ")} …), Common Crawl and other crawlers are in the totals and the CSV. Common Crawl's CCBot is its own type: its open archive is widely used to train models but also serves research, so it is neither counted as a training crawler nor folded into other. Other crawlers are SEO tools and ${fmt(unmapped?.requests ?? 0)} requests from automated user agents not mapped to any operator.`
+              : `传统搜索引擎（${byTypeBots("search_engine").slice(0, 4).join("、")} 等）、Common Crawl 和其他爬虫算在总数和 CSV 里。Common Crawl 的 CCBot 单独一类：它的公开存档常被拿去训练模型，也给研究用，所以既不算训练爬虫，也不并进其他。其他爬虫是 SEO 工具，以及 ${fmt(unmapped?.requests ?? 0)} 次认不出是哪家的自动访问。`}
           </li>
         </ul>
 

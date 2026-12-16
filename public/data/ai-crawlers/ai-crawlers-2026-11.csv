@@ -127,7 +127,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-05,full,Qwant,Qwantbot,search_engine,3,0,0,0,3,0,0,3,0,0,0,0
 2026-11-05,full,Semrush,SemrushBot,other,3,0,0,0,3,0,0,3,0,0,0,0
 2026-11-05,full,Qihoo 360,360Spider,search_engine,2,0,0,0,2,0,0,1,1,0,0,0
-2026-11-05,full,Common Crawl,CCBot,other,2,2,0,0,0,0,0,2,0,0,0,0
+2026-11-05,full,Common Crawl,CCBot,common_crawl,2,2,0,0,0,0,0,2,0,0,0,0
 2026-11-05,full,DuckDuckGo,DuckAssistBot,ai_search,2,2,0,0,0,0,0,2,0,0,0,0
 2026-11-05,full,OpenAI,GPTBot,training,1,1,0,0,0,0,0,1,0,0,0,0
 2026-11-06,full,Unknown,Unmapped,other,4191,0,0,0,0,4191,0,4161,2,28,0,0
@@ -212,7 +212,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-09,full,Exa,ExaSearchBot,ai_search,849,0,0,0,849,0,0,847,0,2,0,0
 2026-11-09,full,Google,Googlebot,search_engine,688,654,34,0,0,0,0,686,1,1,0,0
 2026-11-09,full,Microsoft,bingbot,search_engine,407,407,0,0,0,0,0,402,0,5,0,0
-2026-11-09,full,Common Crawl,CCBot,other,176,176,0,0,0,0,0,175,1,0,0,0
+2026-11-09,full,Common Crawl,CCBot,common_crawl,176,176,0,0,0,0,0,175,1,0,0,0
 2026-11-09,full,OpenAI,OAI-SearchBot,ai_search,133,133,0,0,0,0,0,133,0,0,0,0
 2026-11-09,full,Yandex,YandexBot,search_engine,130,0,0,0,130,0,0,129,0,1,0,0
 2026-11-09,full,ByteDance,Bytespider,training,123,0,0,0,123,0,0,123,0,0,0,0
@@ -446,7 +446,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-17,full,DuckDuckGo,DuckDuckBot,search_engine,22,22,0,0,0,0,0,22,0,0,0,0
 2026-11-17,full,Mistral AI,MistralAI-User,user_triggered,20,20,0,0,0,0,0,20,0,0,0,0
 2026-11-17,full,Baidu,Baiduspider-render,search_engine,17,0,0,0,17,0,0,17,0,0,0,0
-2026-11-17,full,Common Crawl,CCBot,other,9,0,9,0,0,0,0,9,0,0,0,0
+2026-11-17,full,Common Crawl,CCBot,common_crawl,9,0,9,0,0,0,0,9,0,0,0,0
 2026-11-17,full,Anthropic,Claude-SearchBot,ai_search,9,0,0,9,0,0,0,9,0,0,0,0
 2026-11-17,full,Anthropic,ClaudeBot,training,9,0,0,9,0,0,0,9,0,0,0,0
 2026-11-17,full,Seznam,SeznamBot,search_engine,7,0,0,0,7,0,0,7,0,0,0,0
@@ -460,7 +460,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-18,full,Meta,Meta-ExternalAgent,training,222,0,0,0,222,0,0,172,0,50,0,0
 2026-11-18,full,ByteDance,Bytespider,training,202,0,0,0,202,0,0,195,0,7,0,0
 2026-11-18,full,Majestic,MJ12bot,other,201,0,0,0,201,0,0,201,0,0,0,0
-2026-11-18,full,Common Crawl,CCBot,other,192,192,0,0,0,0,0,191,1,0,0,0
+2026-11-18,full,Common Crawl,CCBot,common_crawl,192,192,0,0,0,0,0,191,1,0,0,0
 2026-11-18,full,Perplexity,PerplexityBot,ai_search,189,0,0,189,0,0,0,179,0,10,0,0
 2026-11-18,full,Sogou,Sogou web spider,search_engine,158,0,0,0,158,0,0,157,0,1,0,0
 2026-11-18,full,Yandex,YandexBot,search_engine,148,0,0,0,148,0,0,69,0,79,0,0
@@ -528,7 +528,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-20,full,DuckDuckGo,DuckDuckBot,search_engine,20,20,0,0,0,0,0,20,0,0,0,0
 2026-11-20,full,DuckDuckGo,DuckAssistBot,ai_search,3,3,0,0,0,0,0,3,0,0,0,0
 2026-11-20,full,Seznam,SeznamBot,search_engine,3,0,0,0,3,0,0,3,0,0,0,0
-2026-11-20,full,Common Crawl,CCBot,other,2,0,2,0,0,0,0,2,0,0,0,0
+2026-11-20,full,Common Crawl,CCBot,common_crawl,2,0,2,0,0,0,0,2,0,0,0,0
 2026-11-20,full,Qwant,Qwantbot,search_engine,2,0,0,0,2,0,0,2,0,0,0,0
 2026-11-20,full,Mistral AI,MistralAI-User,user_triggered,1,1,0,0,0,0,0,1,0,0,0,0
 2026-11-21,full,Unknown,Unmapped,other,5459,0,0,0,0,5459,0,4672,5,782,0,0
@@ -755,7 +755,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-29,full,DuckDuckGo,DuckAssistBot,ai_search,9,9,0,0,0,0,0,9,0,0,0,0
 2026-11-29,full,Qwant,Qwantbot,search_engine,5,0,0,0,5,0,0,5,0,0,0,0
 2026-11-29,full,Seznam,SeznamBot,search_engine,5,5,0,0,0,0,0,5,0,0,0,0
-2026-11-29,full,Common Crawl,CCBot,other,2,2,0,0,0,0,0,2,0,0,0,0
+2026-11-29,full,Common Crawl,CCBot,common_crawl,2,2,0,0,0,0,0,2,0,0,0,0
 2026-11-30,full,Unknown,Unmapped,other,2995,0,0,0,0,2995,0,2761,61,173,0,0
 2026-11-30,full,Microsoft,bingbot,search_engine,1208,1208,0,0,0,0,0,1095,108,5,0,0
 2026-11-30,full,Google,Googlebot,search_engine,662,662,0,0,0,0,0,655,7,0,0,0
@@ -779,7 +779,7 @@ date,day_coverage,vendor,bot,bot_type,requests,verified_in_published_ranges,outs
 2026-11-30,full,DuckDuckGo,DuckDuckBot,search_engine,19,19,0,0,0,0,0,19,0,0,0,0
 2026-11-30,full,Amazon,Amazonbot,training,14,14,0,0,0,0,0,14,0,0,0,0
 2026-11-30,full,DuckDuckGo,DuckAssistBot,ai_search,12,12,0,0,0,0,0,12,0,0,0,0
-2026-11-30,full,Common Crawl,CCBot,other,7,2,5,0,0,0,0,7,0,0,0,0
+2026-11-30,full,Common Crawl,CCBot,common_crawl,7,2,5,0,0,0,0,7,0,0,0,0
 2026-11-30,full,Seznam,SeznamBot,search_engine,7,7,0,0,0,0,0,7,0,0,0,0
 2026-11-30,full,Anthropic,Claude-SearchBot,ai_search,5,0,5,0,0,0,0,5,0,0,0,0
 2026-11-30,full,Perplexity,Perplexity-User,user_triggered,5,0,5,0,0,0,0,5,0,0,0,0

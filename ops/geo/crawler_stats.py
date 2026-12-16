@@ -56,7 +56,11 @@ DATASET_NAME = "AI crawler traffic and AI answer citations on jasonzhu.ai"
 
 # bot_type → 英文代码。前三类合起来叫「AI 爬虫」
 TYPE = {"训练": "training", "搜索": "ai_search", "用户触发": "user_triggered", "传统搜索": "search_engine", "其他": "other"}
-TYPE_ORDER = ("ai_search", "training", "user_triggered", "search_engine", "other")
+# Common Crawl 的 CCBot 单独一类（2026-12-16 Jason 定）：它的公开存档常被拿去训练模型，但也给研究用，
+# 归「训练」不对，留在「其他」又会在按类别汇总时被漏掉。数据库和 GEOInflow 里它仍是「其他」（两边保持一一对应），
+# 只在这里按爬虫名拆出来；不算进「AI 爬虫」。
+SPLIT = {"CCBot": "common_crawl"}
+TYPE_ORDER = ("ai_search", "training", "user_triggered", "search_engine", "common_crawl", "other")
 AI_TYPES = ("ai_search", "training", "user_triggered")
 # 公司名里的中文翻成英文；没翻的中文名会让脚本报错停住（英文页和下载文件里不能有中文）
 VENDOR = {"字节跳动": "ByteDance", "搜狗": "Sogou", "百度": "Baidu", "360": "Qihoo 360", "其他": "Unknown", "": "Unknown"}
@@ -233,11 +237,13 @@ def fetch_logs(until: date) -> dict:
         f"status, sum(n) AS n FROM public.ai_crawler_all WHERE {where} GROUP BY 1, 2, 3, 4, 5, 6"
     )
     # 不以 / 开头的路径（整条网址之类）第一段记成 ':'，本站没有这个栏目，落进「不是本站路径」
+    split = ", ".join(db.lit(b) for b in SPLIT)
     sections = query_db(
         f"SELECT to_char(day, 'YYYY-MM') AS month, "
         f"CASE WHEN left({clean}, 1) = '/' THEN split_part({clean}, '/', 2) ELSE ':' END AS seg1, "
         f"CASE WHEN split_part({clean}, '/', 2) IN ('zh', 'en') THEN split_part({clean}, '/', 3) ELSE '' END AS seg2, "
-        f"bot_type, status, sum(n) AS n FROM public.ai_crawler_all WHERE {where} GROUP BY 1, 2, 3, 4, 5"
+        f"bot_type, CASE WHEN bot IN ({split}) THEN bot ELSE '' END AS split_bot, "
+        f"status, sum(n) AS n FROM public.ai_crawler_all WHERE {where} GROUP BY 1, 2, 3, 4, 5, 6"
     )
     files = ", ".join(db.lit(p) for p in MACHINE_FILES)
     machine = query_db(
@@ -278,7 +284,7 @@ def build_crawl(raw: dict, until: date) -> dict:
 
     per_bot_day: dict[tuple, Counter] = defaultdict(Counter)      # (day, vendor, bot, type) → 各列
     for r in raw["main"]:
-        typ = TYPE.get(r["bot_type"])
+        typ = type_code(r)
         if not typ:
             raise Abort(f"不认识的 bot_type {r['bot_type']!r}：加进 TYPE 表")
         key = (r["day"], english(r["vendor"], VENDOR, "公司"), english(r["bot"], BOT, "爬虫"), typ)
@@ -357,7 +363,9 @@ def build_crawl(raw: dict, until: date) -> dict:
     sec: dict[str, dict] = {}
     for r in raw["sections"]:
         name = section_of(r["seg1"], r["seg2"], known)
-        typ = TYPE.get(r["bot_type"])
+        typ = type_code(r)
+        if not typ:
+            raise Abort(f"不认识的 bot_type {r['bot_type']!r}：加进 TYPE 表")
         s = sec.setdefault(name, {"section": name, "requests": 0, "ai_requests": 0, "by_type": {t: 0 for t in TYPE_ORDER},
                                   "status": {k: 0 for k in STATUS_COLS}, "ai_status": {k: 0 for k in STATUS_COLS}})
         n = int(r["n"])
@@ -394,7 +402,7 @@ def build_crawl(raw: dict, until: date) -> dict:
         f = mf[r["file"]]
         n = int(r["n"])
         f["requests"] += n
-        if TYPE.get(r["bot_type"]) in AI_TYPES:
+        if type_code(r) in AI_TYPES:
             f["ai_requests"] += n
         col = status_class(int(r["status"]))
         if col in ("status_2xx", "status_4xx"):
@@ -551,6 +559,24 @@ def csv_text(rows: list[dict]) -> str:
     return buf.getvalue()
 
 
+NOTES = [{"date": "2026-12-16",
+          "en": "Common Crawl's CCBot now has its own crawler type, common_crawl (it was counted in other). "
+                "Totals are unchanged and it is still not counted as an AI crawler.",
+          "zh": "Common Crawl 的 CCBot 单独成一类 common_crawl（原来算在 other 里）。总数不变，仍不算进 AI 爬虫。"}]
+
+
+def type_code(r: dict) -> str | None:
+    """一行原始数据属于哪一类：单列的爬虫（SPLIT）优先，其余按 bot_type 查 TYPE 表；查不到返回 None。"""
+    return SPLIT.get(r.get("bot") or r.get("split_bot") or "") or TYPE.get(r["bot_type"])
+
+
+def with_notes(log: list[dict]) -> list[dict]:
+    """把 NOTES 并进 changelog（同一天已有就不重复），按日期倒序。"""
+    have = {(c["date"], c["en"]) for c in log}
+    merged = log + [n for n in NOTES if (n["date"], n["en"]) not in have]
+    return sorted(merged, key=lambda c: c["date"], reverse=True)
+
+
 def changelog(prev: dict | None, crawl: dict, cites: dict, release: str) -> list[dict]:
     """沿用上一次的 changelog；数据范围变了才加一条（同一截止日重跑不加，输出不变）。
     同一个截止日又跑了一次、数据范围却变了（比如面板多了一次），改写这一天那条，不加第二条。"""
@@ -560,8 +586,8 @@ def changelog(prev: dict | None, crawl: dict, cites: dict, release: str) -> list
     prev_cov = (prev or {}).get("coverage") or {}
     prev_runs = ((prev or {}).get("citations") or {}).get("runs") or [{}]
     if log and prev_cov.get("last_day") == cov["last_day"] and prev_runs[-1].get("date") == panel_last:
-        return log
-    log = [c for c in log if c["date"] != release]
+        return with_notes(log)
+    log = [c for c in log if c["date"] != release or c in NOTES]
     if not log:
         entry = {"date": release,
                  "en": f"First release. Crawler logs {cov['first_day']} to {cov['last_day']} (UTC); "
@@ -572,7 +598,7 @@ def changelog(prev: dict | None, crawl: dict, cites: dict, release: str) -> list
         entry = {"date": release,
                  "en": f"Monthly update: crawler logs through {cov['last_day']} (UTC); answer panel through {panel_last}.",
                  "zh": f"每月更新：爬虫日志截至 {cov['last_day']}（UTC），引用面板截至 {panel_last}。"}
-    return [entry] + log
+    return with_notes([entry] + [c for c in log if c not in NOTES])
 
 
 def assemble(crawl: dict, cites: dict, release: str, prev: dict | None) -> tuple[dict, dict, dict[str, str]]:
@@ -618,7 +644,9 @@ def assemble(crawl: dict, cites: dict, release: str, prev: dict | None) -> tuple
                          "training": "crawlers that collect model training data (GPTBot, ClaudeBot, Bytespider ...)",
                          "user_triggered": "fetches an AI assistant makes while answering a user (ChatGPT-User, Claude-User ...)",
                          "search_engine": "traditional search engine crawlers (Googlebot, bingbot ...)",
-                         "other": "SEO tools, Common Crawl and user agents that look automated but are not mapped to an operator"},
+                         "common_crawl": "Common Crawl's CCBot, which builds an open web archive used for research and widely used to "
+                                         "train AI models (its own type since 2026-12-16; not counted in ai_crawlers)",
+                         "other": "SEO tools and user agents that look automated but are not mapped to an operator"},
             "ai_crawlers": "ai_search + training + user_triggered",
             "verification": {
                 "verified_in_published_ranges": "request IP inside the operator's published IP ranges",
@@ -739,6 +767,14 @@ def selftest() -> int:
     lo, hi = pr.cluster_ci(rows, "chatgpt", "site_cited", ids)
     # 和 summary-2026-11-23.md 冻结组 ChatGPT「引用本站」那格逐字相同：18/63（28%，区间 11–48%）
     assert pct_cell(hit, n, lo, hi) == {"hits": 18, "answers": 63, "pct": 28, "ci_pct": [11, 48]}, pct_cell(hit, n, lo, hi)
+    assert type_code({"bot": "CCBot", "bot_type": "其他"}) == "common_crawl"
+    assert type_code({"split_bot": "CCBot", "bot_type": "其他"}) == "common_crawl"
+    assert type_code({"split_bot": "", "bot_type": "其他"}) == "other"
+    assert type_code({"bot": "GPTBot", "bot_type": "训练"}) == "training" and type_code({"bot": "X", "bot_type": "新"}) is None
+    assert "common_crawl" in TYPE_ORDER and "common_crawl" not in AI_TYPES
+    old = [{"date": "2026-12-01", "en": "m", "zh": "m"}, {"date": "2026-11-26", "en": "f", "zh": "f"}]
+    assert [c["date"] for c in with_notes(old)] == ["2026-12-16", "2026-12-01", "2026-11-26"]
+    assert with_notes(with_notes(old)) == with_notes(old)
     print("selftest ok")
     return 0
 
