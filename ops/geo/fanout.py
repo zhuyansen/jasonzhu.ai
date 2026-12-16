@@ -649,7 +649,7 @@ def cmd_run(a) -> int:
         raise SystemExit('没装 backlink-guard：pip install "backlink-guard>=0.12"')
     pr.use_dataforseo_direct()
     day = a.date or datetime.now(pr.CST).strftime("%Y-%m-%d")
-    qs = pr.load_questions(a.sets.split(","))
+    qs = pr.load_questions(a.sets.split(","), day)
     if a.limit:
         qs = qs[:a.limit]
     by_text = {q["question"]: q for q in qs}

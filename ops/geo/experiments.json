@@ -240,6 +240,10 @@
     {
       "date": "2026-12-16",
       "note": "冻结页提前解冻并改版（不是实验，没有对照组）：/en/services 移出冻结名单（记在顶层 unfrozen），改成实测 GEO 的 B2B 服务页，照《英文首页与 services 收口方案》（12-05）2.1 节。(1) H1 换成「GEO audits and sprints for brands selling into English-speaking markets」，导语、title、description 改写。(2) 三档沿用 GeoSprintOffer，英文页传 variant=\"measured\"：第 2 档标价 $199（表单收单、人工交付），第 3 档 $3,500–$6,000 写清交付（前测 10–20 题 × 4 个 AI × 每题 3 次、28 项技术修复、实体、第 30 天后测），冲刺介绍和保证条款跟着换成这四项，去掉划线价和「限量席位」，紫色强调色换成站点蓝。(3) 新加「How I measure」、「Case: this site」（读 src/generated/ai-crawler-stats.json 里最近一次四家都问全的面板，现在是 12-01）、「Evidence」（收款榜、Top 50 CEO 实体榜、Top 100 可读性榜、Agent Skills 安全论文和两个数据集 DOI，数字读数据文件）、「Who this is for」和 6 题 FAQ。(4) 拿掉 AI Enterprise Training、AI MCN、AI Consulting 三块和顶部联系条，底部留一行「Other work」，等 01-01 之后挪到 /en/about。(5) JSON-LD 加 3 个 Service + Offer（provider 指 #person）和 FAQPage。(6) 页面主体新增的站内链接只到 /en/geo/*、/en/research/* 和急诊室；原来两处指向 /en/about 的链接拿掉，没有新增指向任何冻结页、处理组或对照组页的链接。(7) 解冻后顶部导航换成非冻结页那套（和 /zh/services 一样，仍不放 Prompts）。/zh/services 输出不变。brand-ai-consulting 的题面（企业 AI 培训和咨询）和新页面对不上了，题不改，新题等 Jason 定（方案 3.4）。读 brand-ai-consulting 时把上线日算作变量；上线日以 PR 合并为准。"
+    },
+    {
+      "date": "2026-12-04",
+      "note": "补登记（12-16 补，Jason 12-16「补上登记」）：PR #7（c4bf0487，12-04 03:14 UTC 合并，Round 1 第 7 天的修补：复制后订阅提示、CTA、几篇文章的标题和链接）改了几个冻结页的源文件，当时没记 event。12-16 把 #7 合并前（95e6f1b9）和合并后（c4bf0487）各构建一次，逐页比较预渲染输出（屏蔽构建号、哈希文件名、模块编号）：当时 32 个冻结页里只有 2 页的输出变了，都是间接的——#7 改了 yunwu 那篇（不是冻结页）的英文标题和摘要，这两页恰好列着它：(1) /en 首页「最新文章」里这篇的标题和摘要；(2) /en/blog/ai-proxy-services-recommendation 相关文章里这篇的标题（「Yunwu API Review & 7 Alternatives (2026): Pricing & Safety」→「Yunwu API Review (2026): Channel Pricing Risks & 7 Alternatives」）。/en 对应冻结组的品牌题 brand-site-overview；ai-proxy-services-recommendation 对应 gsc-yunwu-api，是 CE-GAD 的对照组。#7 动过源文件的其他冻结页（/go-global/open-account、chatgpt-images-2-6、claude-opus-5-5、gemini-4 三个列表页、博客页模板、两篇英国公司文章的中文 md）输出没变：改的是中文分支的文字、非冻结页才显示的部分或中文页。读这两道题时把 12-04 算作变量。"
     }
   ],
   "experiments": [

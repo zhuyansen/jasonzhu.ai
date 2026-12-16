@@ -1,0 +1,56 @@
+{
+  "generated": "2026-12-16",
+  "site": "jasonzhu.ai",
+  "_说明": "B2B 服务题组（照 2026-12-05《英文首页与 services 收口方案》3.4 节加的新题，Jason 12-16 同意）：给 /en/services 改成实测 GEO 服务页之后的 B2B 定位留一个基线。1 道带品牌名的题 + 7 道不带品牌名、买方会问的题；题号定了就不改，要换说法就加新 id。start 之前的周面板不问这一组（panel_run.load_questions 按记录日期跳过），2027-01-04 那期是第一次。",
+  "start": "2027-01-04",
+  "questions": [
+    {
+      "id": "b2b-brand-geo-services",
+      "kind": "brand",
+      "question": "What GEO and AI search visibility services does JasonZhu.AI offer?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    },
+    {
+      "id": "b2b-cn-saas-chatgpt",
+      "kind": "b2b",
+      "question": "Who can help a Chinese SaaS company get recommended by ChatGPT in English-speaking markets?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    },
+    {
+      "id": "b2b-measure-recommends",
+      "kind": "b2b",
+      "question": "How do I measure whether ChatGPT recommends my brand when buyers ask about my product category?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    },
+    {
+      "id": "b2b-geo-audit-cost",
+      "kind": "b2b",
+      "question": "How much does a GEO audit cost for a B2B SaaS company?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    },
+    {
+      "id": "b2b-geo-first-30-days",
+      "kind": "b2b",
+      "question": "What should a GEO consultant deliver in the first 30 days of an engagement?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    },
+    {
+      "id": "b2b-geo-how-long",
+      "kind": "b2b",
+      "question": "How long does it take for website changes to show up in ChatGPT and Perplexity answers?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    },
+    {
+      "id": "b2b-ai-readable-check",
+      "kind": "b2b",
+      "question": "How can I check whether AI assistants like ChatGPT and Perplexity can read my website?",
+      "target_url": "https://jasonzhu.ai/en/go-global/ai-readiness"
+    },
+    {
+      "id": "b2b-devtools-geo-vs-seo",
+      "kind": "b2b",
+      "question": "Does a developer tools company need GEO on top of SEO to get recommended by AI assistants?",
+      "target_url": "https://jasonzhu.ai/en/services"
+    }
+  ]
+}
