@@ -160,6 +160,7 @@ flowchart LR
       <li class="step"><input type="checkbox" id="g3-2" aria-label="G3-2"><div class="body"><span class="act">在平台后台看到自己的访问。</span><dl class="kv"><dt>验证</dt><dd>GA4「实时」报告；Vercel aggregate 接口；Clarity 两小时后看 Traffic。</dd><dt>通过</dt><dd>能看到这次访问。只看到 0，回到 G2。</dd></dl></div></li>
       <li class="step"><input type="checkbox" id="g3-3" aria-label="G3-3"><div class="body"><span class="act">触发一次每个转化事件。</span><dl class="kv"><dt>验证</dt><dd>用测试邮箱订阅一次、复制一次提示词，然后看 GA4 DebugView 或实时事件。</dd><dt>通过</dt><dd><code>newsletter_subscribe</code>、<code>prompt_copy</code> 等事件出现，参数正确。</dd></dl></div></li>
       <li class="step"><input type="checkbox" id="g3-4" aria-label="G3-4"><div class="body"><span class="act">定时任务手动跑一次。</span><pre class="cmd">gh workflow run &lt;file&gt;.yml &amp;&amp; gh run watch</pre><dl class="kv"><dt>通过</dt><dd>每个数据源都是 <code>[ok]</code>，邮件真的到了收件箱。</dd></dl></div></li>
+      <li class="step"><input type="checkbox" id="g3-5" aria-label="G3-5"><div class="body"><span class="act">新页面和改版页：在 Search Console 看 Google 渲染出来的 HTML。</span><dl class="kv"><dt>验证</dt><dd>Search Console →「网址检查」→ 输入线上网址 →「测试实际网址」→「查看已测试的网页」→「HTML」。</dd><dt>通过</dt><dd>正文、H1、<code>canonical</code>、<code>robots</code> 标记和 JSON-LD 都在 Google 渲染出来的 HTML 里。只在自己的浏览器里看到、或者只用第三方爬虫测过，不算通过：Google 自己渲染的结果比任何第三方工具都准。</dd></dl></div></li>
     </ol>
   </article>
 
