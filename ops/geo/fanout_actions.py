@@ -707,7 +707,7 @@ def public_counts(day: str, rows: list[dict], sites: list[dict], quoted: tuple[d
 # ───────────── 命令 ─────────────
 
 def cmd_run(a) -> int:
-    qs = pr.load_questions(a.sets.split(","))
+    qs = pr.load_questions(a.sets.split(","), a.date or datetime.now(pr.CST).strftime("%Y-%m-%d"))
     if a.limit:
         qs = qs[:a.limit]
     q_of = {q["id"]: q for q in qs}

@@ -82,7 +82,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DEFAULT_SETS: frozen,real,gsc,grid # gsc = Search Console 真题组，2026-11-24 Jason 确认加入（每周约多 $1.4）；grid = 收款格子组，2026-11-25 Jason 确认加入（每周约多 $2）
+  DEFAULT_SETS: frozen,real,gsc,grid,b2b # b2b = B2B 服务题组，2026-12-16 Jason 同意加，题库 start 2027-01-04 之前自动跳过（每题每月约 $0.2）；gsc = Search Console 真题组，2026-11-24 Jason 确认加入（每周约多 $1.4）；grid = 收款格子组，2026-11-25 Jason 确认加入（每周约多 $2）
   ZH_MONTHLY: "1"                    # 每月第一个周一的中文检查，2026-11-24 Jason 确认打开（每月约 $1.8）；改成 "0" 就停
   DEFAULT_ENGINES: chatgpt:3,gemini_app:3,ai_mode:3,perplexity:3
   DISAMBIG_ENGINES: perplexity:3,chatgpt:3,ai_mode:3,gemini_app:3   # 消歧题，2026-12-01 Jason 批准

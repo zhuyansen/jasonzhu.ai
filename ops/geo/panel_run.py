@@ -73,7 +73,8 @@ from pathlib import Path
 GEO = Path(__file__).resolve().parent
 PANEL = GEO / "panel"
 GRID = GEO / "questions-grid-payments.json"
-SETS = {"frozen": GEO / "questions.json", "real": GEO / "questions-real.json", "gsc": GEO / "questions-gsc.json", "grid": GRID}
+SETS = {"frozen": GEO / "questions.json", "real": GEO / "questions-real.json", "gsc": GEO / "questions-gsc.json", "grid": GRID,
+        "b2b": GEO / "questions-b2b.json"}   # b2b：B2B 服务题组，2026-12-16 Jason 同意加，文件里的 start（2027-01-04）之前不问
 # 收款格子组的三个维度（题库里每题的 grid 字段），摘要按它排成 9 × 4 的格子表
 GRID_AXES = {"scene": ("AI 订阅", "课程和数字产品", "实物"), "who": ("大陆个人", "香港公司", "美国 LLC"),
              "ask": ("能不能开户", "到手多少", "审核多久", "被冻结怎么办")}
@@ -126,7 +127,7 @@ DISAMBIG = GEO / "questions-disambig.json"
 DISAMBIG_ENGINES = "perplexity:3,chatgpt:3,ai_mode:3,gemini_app:3"
 TIERS = ("right", "mixed", "thin", "failed")
 TIER_ZH = {"right": "角色对", "mixed": "角色混了", "thin": "证据不足", "failed": "接口失败"}
-SET_ZH = {"frozen": "冻结组", "real": "真实问法组", "gsc": "Search Console 真题组", "grid": "收款格子组"}
+SET_ZH = {"frozen": "冻结组", "real": "真实问法组", "gsc": "Search Console 真题组", "grid": "收款格子组", "b2b": "B2B 服务题组"}
 MIN_CHARS = 200                 # 没有任何引用、正文又短于这个长度的，当作没答出来
 REFUSAL = re.compile(r"safety (filters?|checks?)|can(no|['’])t help with that|unable to (help|assist) with", re.I)
 RESULT_NAME = re.compile(r"^results-(\d{4}-\d{2}-\d{2})\.json$")
@@ -139,14 +140,19 @@ AI_REFERRERS = ("chatgpt.com", "chat.openai.com", "perplexity.ai", "gemini.googl
 
 # ───────────── 题库 ─────────────
 
-def load_questions(sets: list[str]) -> list[dict]:
-    """几套题合在一起。id 和问法都不能重复：asked 按问法去重，重复了就对不回题目。"""
+def load_questions(sets: list[str], day: str | None = None) -> list[dict]:
+    """几套题合在一起。id 和问法都不能重复：asked 按问法去重，重复了就对不回题目。
+    day（记录日期 YYYY-MM-DD）早于题库文件里的 start 时，这一套跳过（b2b 组 2027-01-04 才开始问）；不给 day 就全给。"""
     out, ids, texts = [], set(), set()
     for name in sets:
         path = SETS.get(name)
         if not path or not path.exists():
             raise SystemExit(f"没有这套题：{name}（{path}）")
-        for q in json.loads(path.read_text(encoding="utf-8"))["questions"]:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if day and data.get("start") and day < data["start"]:
+            print(f"{SET_ZH.get(name, name)} {data['start']} 才开始问，这次（{day}）跳过", file=sys.stderr)
+            continue
+        for q in data["questions"]:
             text = " ".join(q["question"].split())
             if q["id"] in ids or text in texts:
                 raise SystemExit(f"题目重复：{q['id']}")
@@ -1492,7 +1498,7 @@ def cmd_run(a) -> int:
     use_dataforseo_direct()
     resumed = resume_note(a)
     day = a.date or datetime.now(CST).strftime("%Y-%m-%d")
-    qs = load_questions(a.sets.split(","))
+    qs = load_questions(a.sets.split(","), day)
     if a.limit:
         qs = qs[:a.limit]
     plan = parse_engines(a.engines)
@@ -1519,9 +1525,10 @@ def cmd_run(a) -> int:
         left_out += res["left_out"] + (QUEUE.left_out if QUEUE is not None else [])
     answers = [x | {"question_id": by_text[x["question"]]["id"]} for x in answers if x["question"] in by_text]
     rows = [score_row(x, by_text[x["question"]]) for x in answers]
-    result = {"date": day, "site": OWN, "sets": a.sets.split(","), "engines": plan, "questions": len(qs),
+    asked_sets = [s for s in a.sets.split(",") if any(q["set"] == s for q in qs)]   # 还没到 start 的题组不算（2026-12-16）
+    result = {"date": day, "site": OWN, "sets": asked_sets, "engines": plan, "questions": len(qs),
               "cost_usd": round(spent / 1e6, 4), "errors": len(errors), "left_out": len(left_out), "rows": rows,
-              "lineage": lineage(a.sets.split(","), plan, bg.ENGINES, a.max_usd, a.limit)}
+              "lineage": lineage(asked_sets, plan, bg.ENGINES, a.max_usd, a.limit)}
     if resumed:
         result["resumed"] = resumed
     done = tally(rows)
@@ -1899,6 +1906,11 @@ def selftest() -> int:
                 or (ref and ref.group(1) in others), (q["id"], src)
         assert [q["id"] for q in load_questions(["grid"])] == [q["id"] for q in gq]
         assert len(load_questions(list(SETS))) == sum(len(json.loads(p.read_text(encoding="utf-8"))["questions"]) for p in SETS.values())
+        # b2b 组：start 之前跳过，当天起才问；不给日期就全给（2026-12-16）
+        b2b = json.loads(SETS["b2b"].read_text(encoding="utf-8"))
+        assert b2b["start"] == "2027-01-04" and all(q["id"].startswith("b2b-") for q in b2b["questions"])
+        assert not any(q["set"] == "b2b" for q in load_questions(["frozen", "b2b"], "2027-01-03"))
+        assert sum(q["set"] == "b2b" for q in load_questions(["frozen", "b2b"], "2027-01-04")) == len(b2b["questions"])
     # 没署名（逐条核对，2026-12-01 起）：题里本来就有的数、能自己算出的手续费、出处是自家渠道的，都不算；别人的页面、找不到出处的才算
     facts = [{"id": "spam", "study": "spam", "re": re.compile(r"\b581\b"), "near": []},
              {"id": "waffo", "study": "fees", "re": re.compile(r"\$1\.28"), "near": []},
