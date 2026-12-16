@@ -18,6 +18,10 @@
 另记一项，不算口径（2026-11-26 起）：wrong_facts 是回答里说错、过时、认错的事（stale-facts.json 的 id），
 摘要「AI 说错的事」一段按事列出：哪几家、几个回答、哪些题、这些回答有没有引用本站、引用的是本站哪页。
 
+另记两个比例，也不算口径（2026-12-16 起）：只算不带品牌名的题，摘要单独一段，每个题组一行加合计，旁边是上次的。
+Perplexity「点名 ÷ 引用」= 引用了本站的回答里，正文也点了名的占多少；Gemini App「来源卡显示率」= 回答里带来源卡
+（cited_count > 0，哪个网站都算）的占多少，这个数低的那一期，Gemini App 的「引用本站」只是下限。
+
 每次结果都记下运行配置（lineage）：题库、事实清单、说错清单、这个脚本的哈希，backlink-guard 版本，每家的模型和
 采样次数。和上次比之前先对配置，题库或事实清单变了就明说，不硬比。
 
@@ -1011,6 +1015,53 @@ def grid_section(rows: list[dict], meta: dict[str, dict] | None = None) -> list[
     return out + [""]
 
 
+def unbranded(rows: list[dict], s: str | None = None) -> list[dict]:
+    """不带品牌名的题的回答（kind 不是 brand）；给了题组 s 就只要这一组的。"""
+    return [r for r in rows if r.get("kind") != "brand" and (s is None or r.get("set") == s)]
+
+
+def named_of_cited(rows: list[dict]) -> tuple[int, int]:
+    """Perplexity「点名 ÷ 引用」：(引用了本站、正文也点了名的有效回答数, 引用了本站的有效回答数)。"""
+    cited = [r for r in valid(rows) if r["engine"] == "perplexity" and r.get("site_cited")]
+    return sum(1 for r in cited if r.get("named")), len(cited)
+
+
+def card_rate(rows: list[dict]) -> tuple[int, int]:
+    """Gemini App「来源卡显示率」：(带来源卡的有效回答数, 有效回答数)。带来源卡 = 列出了至少一个来源（cited_count > 0），哪个网站都算。"""
+    ok = [r for r in valid(rows) if r["engine"] == "gemini_app"]
+    return sum(1 for r in ok if (r.get("cited_count") or 0) > 0), len(ok)
+
+
+def pct1(k: int, n: int) -> str:
+    """「k/n（x.x%）」，保留一位小数、四舍五入；n = 0 是「–」。"""
+    return f"{k}/{n}（{k / n * 100:.1f}%）" if n else "–"
+
+
+def ratios_section(rows: list[dict], prev: list[dict] | None = None, prev_day: str = "") -> list[str]:
+    """周报的两个比例（2026-12-16 加，Jason 的原话：「周报加两列：Perplexity 的「点名 ÷ 引用」，Gemini 的「来源卡显示率」」）。
+    只算不带品牌名的题的有效回答，每个题组一行，最后一行合计。有上次的结果，每个数右边一列是上次的，按上次自己问到的题算，和上次摘要里的数一样。
+    这一期没问 Perplexity、Gemini App 就不出这一段。"""
+    if not any(r["engine"] in ("perplexity", "gemini_app") for r in rows):
+        return []
+    sets = [s for s in SETS if any(r.get("set") == s for r in rows)]
+    then = [f"上次（{prev_day}）"] if prev is not None else []
+    head = ["题组", "Perplexity 点名 ÷ 引用", *then, "Gemini App 来源卡显示率", *then]
+    out = ["## Perplexity 点名 ÷ 引用、Gemini App 来源卡显示率（不带品牌名的题）", "",
+           "只算不带品牌名的题的有效回答，每个题组一行，最后一行是几组合在一起。", "",
+           "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for label, s in [(SET_ZH[s], s) for s in sets] + [("不带品牌名合计", None)]:
+        cells = [label]
+        for share in (named_of_cited, card_rate):
+            cells.append(pct1(*share(unbranded(rows, s))))
+            if prev is not None:
+                cells.append(pct1(*share(unbranded(prev, s))))
+        out.append("| " + " | ".join(cells) + " |")
+    return out + ["", "「点名 ÷ 引用」= Perplexity 引用了本站的回答里，正文也写出了域名或名字的占多少；"
+                      "它常引用本站，正文却很少点名，这个数看引用有没有变成点名。", "",
+                  "「来源卡显示率」= Gemini App 的回答里带来源卡（列出了至少一个来源，哪个网站都算）的占多少；"
+                  "没有来源卡就看不到它引用了什么，这个数低的那一期，Gemini App 的「引用本站」只能当下限。", ""]
+
+
 def summary(result: dict, prev: list[dict] | None = None, prev_day: str = "", prev_lineage: dict | None = None) -> str:
     rows, day = result["rows"], result["date"]
     base_path = PANEL / BASELINE
@@ -1052,6 +1103,7 @@ def summary(result: dict, prev: list[dict] | None = None, prev_day: str = "", pr
         out += ["## 带品牌名的题和不带的分开看", "", "| AI | 带品牌名：引用本站 | 不带品牌名：引用本站 |", "|---|---|---|"]
         out += [f"| {LABEL.get(e, e)} | {pct_ci(rows, e, 'site_cited', brand)} | {pct_ci(rows, e, 'site_cited', others)} |"
                 for e in engines_in(rows)] + ["", "带品牌名的题本来就容易被引用，真正要看的是右边一列。", ""]
+    out += ratios_section(rows, prev, prev_day)
     exps = json.loads(EXPERIMENTS.read_text(encoding="utf-8")) if EXPERIMENTS.exists() else {}
     present = {r["question_id"] for r in rows}
     for exp in exps.get("experiments", []):
@@ -1699,6 +1751,33 @@ def selftest() -> int:
     assert "怎么问的：ChatGPT、Gemini App 抓网页界面" in text and "区间不重叠，大约差 10–15 个百分点以上才算数" in text
     assert "| ChatGPT | 1 | 1/1（100%，区间 2–100%） | 0/1（0%，区间 0–98%） | 区间重叠，不算数 |" in text
     assert "other.example" not in text and "other.example" not in json.dumps(rows)              # 公开的部分没有别人的网址
+    # 两个比例（2026-12-16 起）：上面这几行里 Perplexity 引用了本站 2 个、1 个点了名；Gemini App 有效回答 1 个、没带来源卡；
+    # 上次只有 ChatGPT，两格都是「–」
+    assert "| 题组 | Perplexity 点名 ÷ 引用 | 上次（2026-11-17） | Gemini App 来源卡显示率 | 上次（2026-11-17） |" in text
+    assert "| 冻结组 | 1/2（50.0%） | – | 0/1（0.0%） | – |" in text and "| 不带品牌名合计 | 1/2（50.0%） | – | 0/1（0.0%） | – |" in text
+    # 带品牌名的题、拒答、空回答都不算；Perplexity 只看引用了本站的回答；每个题组一行，上次没问的组是「–」
+    rr = lambda e, qid, s="real", **kw: {"engine": e, "question_id": qid, "set": s, "kind": "", "status": "answered",
+                                         "site_cited": True, "named": False, "cited_count": 1} | kw
+    now_r = [rr("perplexity", "a", named=True), rr("perplexity", "b"), rr("perplexity", "c", site_cited=False, named=True),
+             rr("perplexity", "d", kind="brand", named=True), rr("perplexity", "e", named=True, status="refused"), rr("perplexity", "g", "grid"),
+             rr("gemini_app", "a"), rr("gemini_app", "b", cited_count=0), rr("gemini_app", "g", "grid", cited_count=0),
+             rr("gemini_app", "d", kind="brand"), rr("gemini_app", "e", status="empty")]
+    assert named_of_cited(unbranded(now_r)) == (1, 3) and card_rate(unbranded(now_r)) == (1, 3)
+    assert named_of_cited(now_r) == (2, 4) and card_rate(unbranded(now_r, "grid")) == (0, 1)
+    sec = ratios_section(now_r, [rr("perplexity", "a", named=True), rr("gemini_app", "a")], "2026-12-14")
+    assert sec[4:9] == ["| 题组 | Perplexity 点名 ÷ 引用 | 上次（2026-12-14） | Gemini App 来源卡显示率 | 上次（2026-12-14） |",
+                        "|---|---|---|---|---|",
+                        "| 真实问法组 | 1/2（50.0%） | 1/1（100.0%） | 1/2（50.0%） | 1/1（100.0%） |",
+                        "| 收款格子组 | 0/1（0.0%） | – | 0/1（0.0%） | – |",
+                        "| 不带品牌名合计 | 1/3（33.3%） | 1/1（100.0%） | 1/3（33.3%） | 1/1（100.0%） |"], sec
+    assert "| 不带品牌名合计 | 1/3（33.3%） | 1/3（33.3%） |" in ratios_section(now_r)       # 没有上次：只有两列
+    assert ratios_section([mk("x", True)]) == [] and pct1(7, 129) == "7/129（5.4%）" and pct1(0, 0) == "–"
+    # 和 12-14、12-15 两期提交的结果文件对得上（不带品牌名合计）
+    for day, want in (("2026-12-14", ((11, 141), (264, 300))), ("2026-12-15", ((7, 129), (190, 300)))):
+        res_path = PANEL / f"results-{day}.json"
+        if res_path.exists():
+            ub = unbranded(load_rows(res_path))
+            assert (named_of_cited(ub), card_rate(ub)) == want, (day, named_of_cited(ub), card_rate(ub))
     assert "other.example（2）" in appendix([{"cited": [page("https://other.example/a")], "fan_out": ["Best  X"]},
                                            {"cited": [page("https://other.example/b")], "fan_out": ["best x"]}])
     # 吸收：用了我们独有的数字，却没点名也没引用
