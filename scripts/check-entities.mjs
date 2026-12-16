@@ -18,6 +18,9 @@
  *     「测不出来」，退出码 1：之前一个 Person 都没读到也打印「通过」（2026-11-27）。别的页面只引用 @id 就行。
  *  7. Person 的 alternateName 不能和同一页上任何机构（Organization）或网站（WebSite）的名字一样（2026-12-08）：
  *     「JasonZhu.AI」原来既是本人别名，又是网站名和 AI 快讯的作者机构名，故意不署本人名的快讯会经别名挂回本人。
+ *  8. Person 的 worksFor（任职机构，2026-12-16 加）和 src/lib/profiles.ts 的 EMPLOYERS 一模一样：多一个、少一个都不行。
+ *     每条只写引用（@type、@id、name、url），name、url 和 EMPLOYERS 一致，和同一页上同 @id 的节点也一致；
+ *     带 sameAs 的本人 Person（定义）必须有 worksFor。个人站不定义公司，所以引用里多写别的属性也算问题。
  * 联网之前先查一遍源文件：博客 frontmatter 的 doi、src/lib/research.ts 里的 DOI 都要在 src/lib/profiles.ts 的 WORKS 里
  * （Zenodo 发新版本换 DOI 时三处一起换），PERSON_PROFILES 每条都符合第 1 条。
  *
@@ -36,6 +39,7 @@ const PERSON_ID = "https://jasonzhu.ai/#person";
 const HUB_ID = "https://agentskillshub.top/#organization";
 const COMPANY_NAMES = /gosail\s*global|brickai/i;   // 运营公司 GoSailGlobal LLC 的名字，不能当人的别名
 const WORK_TYPES = new Set(["ScholarlyArticle", "Dataset", "SoftwareSourceCode"]);
+const EMPLOYER_REF_KEYS = new Set(["@type", "@id", "name", "url"]); // worksFor 里的一条只能有这几个键
 
 const PROFILE_PATTERNS = [
   /^https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/,
@@ -78,6 +82,8 @@ const asList = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const refsPerson = (v) => asList(v).some((x) => x && typeof x === "object" && x["@id"] === PERSON_ID);
 
 const PROFILES = new Map(); // PERSON_PROFILES：规范化网址 -> 原网址，第 1 条的基准，不取自被查的页面
+const EMPLOYERS = new Map(); // EMPLOYERS：@id -> { name, url }，第 8 条的基准，同样不取自被查的页面
+const worksForPages = new Set(); // 读到本人 worksFor 的页面
 const personPages = new Set(); // 读到本人 Person 和 sameAs 的页面
 const problems = new Set();
 const fail = (where, msg) => problems.add(`${where}: ${msg}`);
@@ -104,6 +110,16 @@ function staticChecks() {
     PROFILES.set(norm(u), u);
   }
 
+  // 到「] as const」或「];」为止：名单写成字面量，这里按字面量读
+  const empBlock = (profiles.match(/export const EMPLOYERS = \[([\s\S]*?)\n\]/) || [])[1] || "";
+  for (const m of empBlock.matchAll(/\{\s*id:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*url:\s*"([^"]+)"\s*\}/g)) {
+    EMPLOYERS.set(m[1], { name: m[2], url: m[3] });
+  }
+  if (EMPLOYERS.size === 0) fail("src/lib/profiles.ts", "没读到 EMPLOYERS（本人任职的机构）");
+  for (const id of EMPLOYERS.keys()) {
+    if (id.startsWith("https://jasonzhu.ai")) fail("src/lib/profiles.ts EMPLOYERS", `${id} 在 jasonzhu.ai 上（个人站不定义公司）`);
+  }
+
   const cited = [];
   const blogDir = path.join(ROOT, "src/content/blog");
   for (const f of fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
@@ -115,7 +131,7 @@ function staticChecks() {
   for (const [file, doi] of cited) {
     if (!workDois.has(doi.toLowerCase())) fail(file, `DOI ${doi} 不在 src/lib/profiles.ts 的 WORKS 里`);
   }
-  console.log(`源文件：PERSON_PROFILES ${personUrls.length} 条，WORKS 里 ${workDois.size} 个 DOI，博客和 research.ts 引用 ${new Set(cited.map((c) => c[1])).size} 个 DOI`);
+  console.log(`源文件：PERSON_PROFILES ${personUrls.length} 条，EMPLOYERS ${EMPLOYERS.size} 条，WORKS 里 ${workDois.size} 个 DOI，博客和 research.ts 引用 ${new Set(cited.map((c) => c[1])).size} 个 DOI`);
 }
 
 // ---------- 线上 / 本地页面 ----------
@@ -181,6 +197,40 @@ function checkPage(where, html) {
     }
   }
 
+  // 第 8 条：本人的 worksFor 和 EMPLOYERS 一模一样，每条只写引用
+  const employerRefs = new Set(); // worksFor 里的节点对象；下面 AgentSkillsHub 的 founder 规则不查它们
+  for (const n of nodes) {
+    if (n["@id"] !== PERSON_ID || n.worksFor == null) continue;
+    worksForPages.add(where);
+    const refs = asList(n.worksFor);
+    for (const w of refs) {
+      if (!w || typeof w !== "object") {
+        fail(where, "Person 的 worksFor 有一条不是节点（只写了字符串）");
+        continue;
+      }
+      employerRefs.add(w);
+      const wid = w["@id"];
+      const want = EMPLOYERS.get(wid);
+      if (!want) {
+        fail(where, `Person 的 worksFor 指向 ${wid ?? "没有 @id 的节点"}（不在 src/lib/profiles.ts 的 EMPLOYERS 里）`);
+        continue;
+      }
+      const extra = Object.keys(w).filter((k) => !EMPLOYER_REF_KEYS.has(k));
+      if (extra.length) fail(where, `Person 的 worksFor ${wid} 多写了 ${extra.join("、")}（只写引用：@type、@id、name、url）`);
+      if (w.name !== want.name) fail(where, `Person 的 worksFor ${wid} 的名字是「${w.name}」，EMPLOYERS 里是「${want.name}」`);
+      if (w.url !== want.url) fail(where, `Person 的 worksFor ${wid} 的网址是 ${w.url}，EMPLOYERS 里是 ${want.url}`);
+      for (const o of nodes) {
+        if (o !== w && o["@id"] === wid && o.name != null && o.name !== w.name) {
+          fail(where, `${wid} 在这一页上两处名字不一样：「${o.name}」和「${w.name}」`);
+        }
+      }
+    }
+    const seen = new Set(refs.map((w) => w && w["@id"]));
+    const missing = [...EMPLOYERS.keys()].filter((id) => !seen.has(id));
+    if (missing.length) fail(where, `Person 的 worksFor 少了 ${missing.join("、")}`);
+    if (seen.size !== refs.length) fail(where, "Person 的 worksFor 有重复的一条");
+  }
+
   const workAuthored = new Map(); // 作品 @id -> 这一页上有没有一处写了作者 / creator 指向 #person
   for (const n of nodes) {
     const id = n["@id"];
@@ -209,6 +259,7 @@ function checkPage(where, html) {
         const seen = new Set(sameAs.map(norm));
         const missing = [...PROFILES.keys()].filter((k) => !seen.has(k)).map((k) => PROFILES.get(k));
         if (missing.length) fail(where, `Person 的 sameAs 少了 ${missing.join("、")}`);
+        if (EMPLOYERS.size && n.worksFor == null) fail(where, "本人的 Person 没写 worksFor（任职机构，见 src/lib/profiles.ts 的 EMPLOYERS）");
         personPages.add(where);
       }
     } else {
@@ -222,7 +273,7 @@ function checkPage(where, html) {
       const ok = refsPerson(n.author) || refsPerson(n.creator);
       workAuthored.set(id, Boolean(workAuthored.get(id)) || ok);
     }
-    if (id === HUB_ID && Object.keys(n).length > 3) {
+    if (id === HUB_ID && Object.keys(n).length > 3 && !employerRefs.has(n)) {
       if (!refsPerson(n.founder)) fail(where, "AgentSkillsHub 节点的 founder 没有指向 #person");
       if (n.parentOrganization) fail(where, "AgentSkillsHub 节点还挂在别的组织下面（parentOrganization）");
     }
@@ -255,7 +306,7 @@ if (!args.includes("--static")) {
     if (!personPages.has(p)) fail(p, "没读到本人的 Person（#person）和它的 sameAs：测不出来（关于页是本人的定义页）");
   }
   if (!given.length && personPages.size === 0) fail("全站", "一个带 sameAs 的本人 Person 都没读到：测不出来");
-  console.log(`Person 的 sameAs 共 ${personSameAs.size} 个网址；其他节点的 sameAs 共 ${otherSameAs.size} 个网址`);
+  console.log(`Person 的 sameAs 共 ${personSameAs.size} 个网址；其他节点的 sameAs 共 ${otherSameAs.size} 个网址；读到本人 worksFor 的页面 ${worksForPages.size} 个`);
 }
 
 if (problems.size) {

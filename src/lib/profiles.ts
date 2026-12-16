@@ -77,6 +77,19 @@ export const EDUCATION = {
   ],
 } as const;
 
+/**
+ * 本人任职的机构（2026-12-16 加，Jason 定：「雇主那一项加进 01-02 那批：指向 Agent Skills Hub 和 GoSailGlobal LLC 两个节点」）。
+ * 全站 Person 的 worksFor 读它。起因：对照目标图里 Dennis Yu 关于页的标记（职位、任职机构、学历都写了），本站只缺任职机构这一项。
+ * 只写引用（@type、@id、name、url）：三个值和两家自己网站上的 JSON-LD 一致（12-16 核对过 agentskillshub.top 和 gosailglobal.com 线上）。
+ * 「个人站不写公司」（11-21）不变：这里只是指过去，不在本站定义公司，公司的其他属性只写在 gosailglobal.com 上。
+ * 每条写成字面量：scripts/check-entities.mjs 按字面量读这份名单（第 8 条）。
+ * Person 每页都输出（冻结页也有），所以和冻结修复一起在 2027-01-02 上线。
+ */
+export const EMPLOYERS = [
+  { id: "https://agentskillshub.top/#organization", name: "Agent Skills Hub", url: "https://agentskillshub.top/" },
+  { id: "https://gosailglobal.com/#organization", name: "GoSailGlobal LLC", url: "https://gosailglobal.com/" },
+] as const;
+
 export type WorkType = "ScholarlyArticle" | "Dataset" | "SoftwareSourceCode";
 
 export interface Work {

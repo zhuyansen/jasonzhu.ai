@@ -7,7 +7,7 @@ import GoogleOneTap from "@/components/GoogleOneTap";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import "../globals.css";
 import ThirdPartyAnalytics from "@/components/ThirdPartyAnalytics";
-import { AUTHOR_ALT_NAMES, AUTHOR_NAME, EDUCATION, ORCID_ID, ORCID_URL, PERSON_ID, PERSON_PROFILES, RELATED_SITES } from "@/lib/profiles";
+import { AUTHOR_ALT_NAMES, AUTHOR_NAME, EDUCATION, EMPLOYERS, ORCID_ID, ORCID_URL, PERSON_ID, PERSON_PROFILES, RELATED_SITES } from "@/lib/profiles";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +26,8 @@ const SITE_URL = "https://jasonzhu.ai";
 // 全站 JSON-LD：Person（本人）+ WebSite + Service（GoSail Club）+ AgentSkillsHub。
 // 个人站，不写公司（2026-11-21 Jason 定）：没有 Organization 节点，网站的作者和发布者、GoSail Club 的提供者都是 #person。
 // AgentSkillsHub 是作者办的另一个网站，单独一个节点，只写引用和 founder（指向 #person）。
+// 2026-12-16 Jason 定：Person 加 worksFor，指向 Agent Skills Hub 和 GoSailGlobal LLC 在它们自己网站上的节点。
+// 只写引用（@type、@id、name、url），不在本站定义公司，所以「不写公司」这条不变。
 // 论文、数据集、开源工具不放进全站图，只在 /research、引用它的博客文章页和 /backlink-spam-list 输出（src/lib/profiles.ts 的 WORKS）。
 // 按路由语言输出中/英文描述与对应语言 URL，避免 /en 页向英文知识图谱与 Gemini 喂中文实体文本。
 function buildSiteJsonLd(lang: Locale) {
@@ -59,6 +61,8 @@ function buildSiteJsonLd(lang: Locale) {
       url: EDUCATION.website,
       sameAs: [...EDUCATION.sameAs],
     },
+    // 2026-12-16 Jason 定：写明任职机构，两条都只是引用（见 src/lib/profiles.ts 的 EMPLOYERS）
+    worksFor: EMPLOYERS.map((e) => ({ "@type": "Organization", "@id": e.id, name: e.name, url: e.url })),
     description: isZh
       ? "Agent Skills Hub 和 GoSailGlobal LLC 的创始人，前大厂搜广推与知识图谱算法工程师（jasonzhu.ai / GitHub: zhuyansen）。工作论文和数据集见 jasonzhu.ai/zh/research。"
       : "Founder of Agent Skills Hub and GoSailGlobal LLC and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs (jasonzhu.ai / GitHub: zhuyansen). Working papers and datasets: jasonzhu.ai/en/research.",
