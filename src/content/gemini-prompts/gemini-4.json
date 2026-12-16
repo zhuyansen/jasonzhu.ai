@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-15T20:27:05.424Z",
- "statsCheckedAt": "2026-12-15T20:24:28.271Z",
+ "updatedAt": "2026-12-16T01:18:41.832Z",
+ "statsCheckedAt": "2026-12-16T01:17:53.138Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -24105,6 +24105,118 @@
      "width": 3024,
      "height": 1606,
      "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132623668106674286",
+   "url": "https://x.com/intheworldofai/status/2132623668106674286",
+   "author": {
+    "handle": "intheworldofai",
+    "name": "WorldofAI"
+   },
+   "postedAt": "2026-12-14T23:47:59.000Z",
+   "addedAt": "2026-12-16",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "deepseek"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "程序化 3D 赛博朋克驾驶模拟",
+    "en": "Procedural 3D cyberpunk driving simulation"
+   },
+   "summary": {
+    "zh": "对比了 DeepSeek V4.1 Flash 1214 与 Gemini 4 Neon 生成程序化 3D 赛博朋克驾驶模拟的效果，Gemini 画面更精致，DeepSeek 速度更快且成本低得多。",
+    "en": "Compared DeepSeek V4.1 Flash 1214 and Gemini 4 Neon on a procedural 3D cyberpunk driving simulation. Gemini had better visuals, while DeepSeek was faster and much cheaper."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash 1214"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7100,
+    "likes": 120,
+    "replies": 4,
+    "reposts": 7,
+    "bookmarks": 17,
+    "checkedAt": "2026-12-16T01:17:53.138Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132622392543399936/vid/avc1/1280x720/nEo3zdluHJN2Y_4P.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132622392543399936/img/Ohw0uewYOIF8bO2d.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132615049311031534",
+   "url": "https://x.com/intheworldofai/status/2132615049311031534",
+   "author": {
+    "handle": "intheworldofai",
+    "name": "WorldofAI"
+   },
+   "postedAt": "2026-12-14T23:13:44.000Z",
+   "addedAt": "2026-12-16",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "deepseek"
+   ],
+   "category": "ui",
+   "title": {
+    "zh": "网页生成效果对比",
+    "en": "Website generation comparison"
+   },
+   "summary": {
+    "zh": "对比了 DeepSeek V4.1 Flash 1214 与 Gemini 4 Neon 在同一提示词下生成网站的表现，DeepSeek 速度快两倍且成本低 22.7 倍。",
+    "en": "Compared DeepSeek V4.1 Flash 1214 and Gemini 4 Neon on building a website with the same prompt. DeepSeek was 2x faster and 22.7x cheaper."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash 1214"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6864,
+    "likes": 142,
+    "replies": 7,
+    "reposts": 7,
+    "bookmarks": 27,
+    "checkedAt": "2026-12-16T01:17:53.138Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132614973377404928/vid/avc1/1280x720/16LDqcz3hBbl284P.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132614973377404928/img/Q6zKGkULnOeXYEQ1.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 18
     }
    ],
    "evidence": {
