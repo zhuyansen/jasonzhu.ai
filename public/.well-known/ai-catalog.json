@@ -30,8 +30,9 @@
     {
       "identifier": "urn:air:jasonzhu.ai:search:markdown",
       "displayName": "JasonZhu.AI Search for Agents",
-      "type": "text/markdown",
-      "url": "https://jasonzhu.ai/.well-known/search?q={query}",
+      "type": "application/openapi+json",
+      "url": "https://jasonzhu.ai/openapi.json",
+      "description": "Searches jasonzhu.ai articles and tools. Call GET https://jasonzhu.ai/.well-known/search?q={query}; it returns ranked Markdown passages. The OpenAPI 3.1 document at url describes it as operation searchSitePassages.",
       "representativeQueries": [
         "search jasonzhu.ai articles on GEO, Stripe, and MoR",
         "find guides on going global for indie SaaS founders"
