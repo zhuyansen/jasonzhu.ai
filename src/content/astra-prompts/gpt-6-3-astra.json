@@ -3,8 +3,8 @@
  "model": "GPT-6.3 Astra",
  "released": "2026-12-11T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-16T09:26:20.701Z",
- "statsCheckedAt": "2026-12-16T09:07:28.082Z",
+ "updatedAt": "2026-12-16T09:31:17.029Z",
+ "statsCheckedAt": "2026-12-16T09:29:02.402Z",
  "inclusionRule": "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -2190,6 +2190,58 @@
    }
   },
   {
+   "id": "2130941699446734966",
+   "url": "https://x.com/Octoberry/status/2130941699446734966",
+   "author": {
+    "handle": "Octoberry",
+    "name": "O🌷"
+   },
+   "postedAt": "2026-12-10T08:24:26.000Z",
+   "addedAt": "2026-12-16",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "Three.js 3D 场景",
+    "en": "Three.js 3D scene"
+   },
+   "summary": {
+    "zh": "使用 GPT-6.3 Astra 在一小时内通过多轮提示词用 Three.js 构建了一个项目，称相比上一代提升很大。",
+    "en": "Built a Three.js project with GPT-6.3 Astra in one hour across multiple prompts, noting a major improvement over the previous Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 89646,
+    "likes": 751,
+    "replies": 78,
+    "reposts": 41,
+    "bookmarks": 211,
+    "checkedAt": "2026-12-16T09:29:02.402Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130939863222411265/vid/avc1/1280x720/h3P2RwN_j_Q4mfzf.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130939863222411265/img/3Yz3RWdNhBjM2QAK.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 76
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131510090822029437",
    "url": "https://x.com/gabrielchua/status/2131510090822029437",
    "author": {
@@ -2896,6 +2948,65 @@
    }
   },
   {
+   "id": "2130845751328780481",
+   "url": "https://x.com/Maxq5xs/status/2130845751328780481",
+   "author": {
+    "handle": "Maxq5xs",
+    "name": "Max"
+   },
+   "postedAt": "2026-12-10T02:03:10.000Z",
+   "addedAt": "2026-12-16",
+   "lang": "zh",
+   "kind": "comparison",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 冰霜之剑模型",
+    "en": "3D frost sword model"
+   },
+   "summary": {
+    "zh": "对比 Opus 5.6 与 GPT-6.3 Astra 制作 3D 冰霜之剑：Opus 5.6 生成 29 万面、94 KB 纯代码，Astra 生成 500 万面、157 MB GLB 文件。",
+    "en": "Compares Opus 5.6 and GPT-6.3 Astra on building a 3D frost sword: Opus 5.6 produced 290k faces in 94 KB of code, while Astra produced 5M faces in a 157 MB GLB."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/Maxq5xs/status/2130845751328780481",
+    "text": "做一把 3D 冰霜之剑"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 54569,
+    "likes": 210,
+    "replies": 50,
+    "reposts": 8,
+    "bookmarks": 42,
+    "checkedAt": "2026-12-16T09:29:02.402Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130807743506198528/vid/avc1/1066x720/IWKkwPy7jlJ2z6lY.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130807743506198528/img/LlinztwWTuwIPrNe.jpg",
+     "width": 1600,
+     "height": 1080,
+     "durationSec": 19
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131518653451669635",
    "url": "https://x.com/mernit/status/2131518653451669635",
    "author": {
@@ -3220,6 +3331,67 @@
    }
   },
   {
+   "id": "2130901428747292894",
+   "url": "https://x.com/YxzRainy/status/2130901428747292894",
+   "author": {
+    "handle": "YxzRainy",
+    "name": "兴雨"
+   },
+   "postedAt": "2026-12-10T05:44:25.000Z",
+   "addedAt": "2026-12-16",
+   "lang": "zh",
+   "kind": "comparison",
+   "efforts": [],
+   "rivals": [
+    "claude",
+    "gemini"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 猫咪建模任务",
+    "en": "3D cat modeling task"
+   },
+   "summary": {
+    "zh": "对比 GPT-6.3 Astra、Claude Opus 5.6 和 Gemini 4 Neon 的 3D 猫咪建模任务，称 Astra 耗时 61 分钟、花费 4.20 美元，效果比 Claude 更逼真。",
+    "en": "Compares GPT-6.3 Astra, Claude Opus 5.6, and Gemini 4 Neon on a 3D cat modeling task, noting Astra took 61 minutes ($4.20) and produced a more realistic cat than Claude."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/YxzRainy/status/2130901428747292894",
+    "text": "3D 猫咪建模"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 47290,
+    "likes": 178,
+    "replies": 85,
+    "reposts": 5,
+    "bookmarks": 43,
+    "checkedAt": "2026-12-16T09:29:02.402Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2130421005344464899/vid/avc1/720x1280/SpW0fid6F02rbPuV.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130421005344464899/img/bjrpmuJg7_Spnfkc.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 21
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131528006225084892",
    "url": "https://x.com/skirano/status/2131528006225084892",
    "author": {
@@ -3497,6 +3669,60 @@
      "width": 1440,
      "height": 1468,
      "durationSec": 17
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131054081179357265",
+   "url": "https://x.com/pr0mptcat/status/2131054081179357265",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-10T15:51:00.000Z",
+   "addedAt": "2026-12-16",
+   "lang": "en",
+   "kind": "comparison",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "成本与细节效果对比",
+    "en": "Cost and detail comparison"
+   },
+   "summary": {
+    "zh": "对比 GPT-6.3 Astra（7.44 美元、21 分钟）与 Opus 5.6（13.22 美元、47 分钟），认为 Astra 速度快一倍、成本低一半且细节更好。",
+    "en": "Compares GPT-6.3 Astra ($7.44, 21 min) and Opus 5.6 ($13.22, 47 min), concluding Astra was twice as fast, twice as cheap, and more detailed."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 34917,
+    "likes": 215,
+    "replies": 28,
+    "reposts": 20,
+    "bookmarks": 71,
+    "checkedAt": "2026-12-16T09:29:02.402Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131050256645115904/vid/avc1/720x898/oek-0hgBCrzqfVNf.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131050256645115904/img/4qCfWsgzX1h8A8la.jpg",
+     "width": 1440,
+     "height": 1796,
+     "durationSec": 30
     }
    ],
    "evidence": {
