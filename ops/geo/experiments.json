@@ -236,6 +236,10 @@
     {
       "date": "2026-12-16",
       "note": "解冻（不是实验，页面本身这次没改）：bluf-real-2026-11-25 结束（12-15 读数：测不出），只因为它冻结的 4 页移出冻结名单：/en/blog/openai-academy-vs-anthropic-learning-paths、/en/blog/nvidia-dli-free-courses、/en/prompts、/en/prompts/claude-opus-5-5/fable-5-5。从上线起，这 4 页换上非冻结页的样子：新导航；两篇博客加回 inLanguage/articleSection、作者简介、「设为首选来源 / AI 总结」按钮、推广链接的点击记录、图片走 next/image、文末 GEO 核心链接卡（链 /geo、/research、急诊室，不链任何实验的处理组或对照组页）、英文订阅框和「从哪知道这里」。读这 4 页对应的题（real-learn-anthropic-free、gsc-anthropic-course-alternatives、gsc-openai-academy-alternatives、real-learn-nvidia-dli、gsc-nvidia-dli-free-courses、gsc-fable-55-release-date、real-prompts-gallery、real-prompts-three-models）时，把上线日算作变量。另外 3 个 bluf 对照页（/en/blog/ai-free-learning-hub、/en/prompts/claude-opus-5-5、/en/prompts/chatgpt-images-2-6）也在 GIGALinks 对照组，继续冻结到 01-01。check-frozen-pages.mjs 从这次起跳过带 ended 的实验，并认顶层 unfrozen 名单。Jason 12-16 定（「解决」）；上线日以 PR 合并为准。"
+    },
+    {
+      "date": "2026-12-16",
+      "note": "冻结页提前解冻并改版（不是实验，没有对照组）：/en/services 移出冻结名单（记在顶层 unfrozen），改成实测 GEO 的 B2B 服务页，照《英文首页与 services 收口方案》（12-05）2.1 节。(1) H1 换成「GEO audits and sprints for brands selling into English-speaking markets」，导语、title、description 改写。(2) 三档沿用 GeoSprintOffer，英文页传 variant=\"measured\"：第 2 档标价 $199（表单收单、人工交付），第 3 档 $3,500–$6,000 写清交付（前测 10–20 题 × 4 个 AI × 每题 3 次、28 项技术修复、实体、第 30 天后测），冲刺介绍和保证条款跟着换成这四项，去掉划线价和「限量席位」，紫色强调色换成站点蓝。(3) 新加「How I measure」、「Case: this site」（读 src/generated/ai-crawler-stats.json 里最近一次四家都问全的面板，现在是 12-01）、「Evidence」（收款榜、Top 50 CEO 实体榜、Top 100 可读性榜、Agent Skills 安全论文和两个数据集 DOI，数字读数据文件）、「Who this is for」和 6 题 FAQ。(4) 拿掉 AI Enterprise Training、AI MCN、AI Consulting 三块和顶部联系条，底部留一行「Other work」，等 01-01 之后挪到 /en/about。(5) JSON-LD 加 3 个 Service + Offer（provider 指 #person）和 FAQPage。(6) 页面主体新增的站内链接只到 /en/geo/*、/en/research/* 和急诊室；原来两处指向 /en/about 的链接拿掉，没有新增指向任何冻结页、处理组或对照组页的链接。(7) 解冻后顶部导航换成非冻结页那套（和 /zh/services 一样，仍不放 Prompts）。/zh/services 输出不变。brand-ai-consulting 的题面（企业 AI 培训和咨询）和新页面对不上了，题不改，新题等 Jason 定（方案 3.4）。读 brand-ai-consulting 时把上线日算作变量；上线日以 PR 合并为准。"
     }
   ],
   "experiments": [
@@ -364,6 +368,13 @@
       ],
       "decision_date": "2026-12-21",
       "判定规则": "3 周验证节点为 2026-12-18，取 2026-11-30 / 12-07 / 12-14 / 12-21 周一面板与 read_vs_cited.py 读数（real-* 题对照 11-23 基线，grid-* / gsc-* 题看 11-30→12-21 跨期趋势），2026-12-21 下结论；若处理组引用率未显著高于对照组，停止该类补丁不推广至解冻页。"
+    }
+  ],
+  "unfrozen": [
+    {
+      "path": "/en/services",
+      "date": "2026-12-16",
+      "why": "Jason 12-05 同意 12-15 面板跑完后提前改，12-16 定；对应题 brand-ai-consulting 在冻结组，不在任何实验的处理组或对照组里。"
     }
   ]
 }

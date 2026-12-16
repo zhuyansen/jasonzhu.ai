@@ -7,6 +7,11 @@ import { track } from "@/lib/track";
 interface Props {
   wechatId: string;
   isZh: boolean;
+  /**
+   * 换按钮本身的样式。英文服务页（2026-12-16 起）传深一档的绿：原来的 bg-green-600 配白字只有 3.2:1，不到 4.5:1。
+   * 不传就是原来的样式；中文服务页不传，输出不变。
+   */
+  buttonClassName?: string;
 }
 
 /** 复制到剪贴板：先用 Clipboard API，不给用（微信内置浏览器、没权限）就退回 execCommand。返回用上的方法，都不行返回 null。 */
@@ -40,9 +45,9 @@ async function copyText(text: string): Promise<"clipboard" | "execCommand" | nul
 /**
  * 服务页的「微信 GoSail_AI」按钮。点了复制微信号，并弹出一个小窗：复制结果、可手动选中的微信号、二维码、下一步怎么加。
  * 以前只把按钮字换成「✓ 已复制」两秒，复制失败时什么都不显示；2026-12 有访客在 /en/services 上连点了 10 次。
- * 小窗只在点击后渲染（portal 到 body），按钮本身的 HTML 和以前一字不差：/en/services 是 GEO 冻结页，服务端输出不能变。
+ * 小窗只在点击后渲染（portal 到 body），按钮本身的 HTML 和以前一字不差（当时 /en/services 是 GEO 冻结页，12-16 解冻）。
  */
-export default function CopyWechatButton({ wechatId, isZh }: Props) {
+export default function CopyWechatButton({ wechatId, isZh, buttonClassName }: Props) {
   const [copied, setCopied] = useState(false);
   const [dialog, setDialog] = useState<null | "copied" | "manual">(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -81,7 +86,10 @@ export default function CopyWechatButton({ wechatId, isZh }: Props) {
         ref={buttonRef}
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-green-600 text-white rounded-lg text-xs font-medium hover:bg-green-700 transition-colors"
+        className={
+          buttonClassName ??
+          "inline-flex items-center gap-1.5 px-3.5 py-2 bg-green-600 text-white rounded-lg text-xs font-medium hover:bg-green-700 transition-colors"
+        }
         title={isZh ? "点击复制微信号" : "Click to copy WeChat ID"}
       >
         <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
