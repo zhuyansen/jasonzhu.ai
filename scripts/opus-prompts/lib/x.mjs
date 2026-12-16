@@ -188,7 +188,13 @@ async function viaDirect(pathname, params) {
       const j = JSON.parse(text);
       if (Array.isArray(j.tweets)) cost.direct.tweets += j.tweets.length;
       return j;
-    } catch (e) { if (e.fatal || attempt >= 3) throw e; await sleep(2000 * attempt); }
+    } catch (e) {
+      // 翻页深的时候常连着返回几次 503「This search couldn't be completed right now. Please retry in a few seconds. You were not charged.」
+      // （2026-12-16 Astra 库补跑）。原来 3 次、共等约 6 秒就放弃，整次运行里这个主通道就不再用了，备用通道又不可用时整窗失败。
+      // 现在最多 6 次，等 3、6、12、24、30 秒（共约 75 秒）；401/402/403 照旧不重试。
+      if (e.fatal || attempt >= 6) throw e;
+      await sleep(Math.min(3000 * 2 ** (attempt - 1), 30000));
+    }
   }
 }
 

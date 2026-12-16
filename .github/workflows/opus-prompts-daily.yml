@@ -99,7 +99,9 @@ jobs:
     # guard 跳过（不是 GitHub 定时）或出错时照常跑：宁可多跑一次，不漏一天
     if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    # 2026-12-16 起放宽（公开仓库，Actions 分钟不计费）：Astra 库不设条数上限，一天可能几百个作品要判断；
+    # 只跑 Astra 的手动补跑给 340 分钟（GitHub 上限 360），其余 180 分钟
+    timeout-minutes: ${{ inputs.only == 'astra' && 340 || 180 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -198,6 +200,8 @@ jobs:
       - name: GPT-6.3 Astra 合集：采集、判断、审核
         if: ${{ !inputs.only || inputs.only == 'astra' }}
         continue-on-error: true  # 新库出问题不挡别的库上线
+        # 每日定时里最多 90 分钟，超时只丢这一个库这一天（窗口不推进，下次重跑），别的库照常提交；只跑 Astra 的补跑不限
+        timeout-minutes: ${{ inputs.only == 'astra' && 330 || 90 }}
         env:
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
@@ -206,7 +210,8 @@ jobs:
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
-          CAP: ${{ inputs.cap || '80' }}
+          # Astra 库不设 400 条搜索上限（daily.mjs 默认 5000、接着往前搜）；每天最多判断 300 个，约 70 分钟，补跑时手动传更大的 cap
+          CAP: ${{ inputs.cap || '300' }}
           # 补跑参数只在 only=astra 时给 Astra 库
           WINDOW_FROM: ${{ inputs.only == 'astra' && inputs.window_from || '' }}
           WINDOW_TO: ${{ inputs.only == 'astra' && inputs.window_to || '' }}
