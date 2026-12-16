@@ -21,6 +21,9 @@
  *  8. Person 的 worksFor（任职机构，2026-12-16 加）和 src/lib/profiles.ts 的 EMPLOYERS 一模一样：多一个、少一个都不行。
  *     每条只写引用（@type、@id、name、url），name、url 和 EMPLOYERS 一致，和同一页上同 @id 的节点也一致；
  *     带 sameAs 的本人 Person（定义）必须有 worksFor。个人站不定义公司，所以引用里多写别的属性也算问题。
+ *  9. Person 的 birthDate（出生日期，2026-12-16 加）和 src/lib/profiles.ts 的 BIRTH_DATE 一样，是 YYYY-MM-DD 格式的真实日期；
+ *     带 sameAs 的本人 Person（定义）必须有 birthDate。出生日期只进本人 Person 的标记：别的节点不能写 birthDate，
+ *     页面正文里也不能出现这个日期（Jason 只同意放进标记）。
  * 联网之前先查一遍源文件：博客 frontmatter 的 doi、src/lib/research.ts 里的 DOI 都要在 src/lib/profiles.ts 的 WORKS 里
  * （Zenodo 发新版本换 DOI 时三处一起换），PERSON_PROFILES 每条都符合第 1 条。
  *
@@ -80,10 +83,32 @@ const norm = (u) =>
 const types = (n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]).filter(Boolean).map(String);
 const asList = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const refsPerson = (v) => asList(v).some((x) => x && typeof x === "object" && x["@id"] === PERSON_ID);
+// YYYY-MM-DD，而且日历上真有这一天（1993-02-30 不算）
+const isIsoDate = (v) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+  if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+};
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// 同一个日期在正文里常见的几种写法（第 9 条：正文里不能出现）
+function dateSpellings(iso) {
+  const [y, mm, dd] = iso.split("-");
+  const m = String(+mm);
+  const d = String(+dd);
+  const month = MONTHS[+mm - 1];
+  return [
+    iso, `${y}/${mm}/${dd}`, `${y}.${mm}.${dd}`, `${y}/${m}/${d}`, `${y}.${m}.${d}`, `${y}${mm}${dd}`,
+    `${y}年${m}月${d}日`, `${y} 年 ${m} 月 ${d} 日`, `${y}年${mm}月${dd}日`,
+    `${month} ${d}, ${y}`, `${month.slice(0, 3)} ${d}, ${y}`, `${d} ${month} ${y}`, `${d} ${month.slice(0, 3)} ${y}`,
+  ];
+}
 
 const PROFILES = new Map(); // PERSON_PROFILES：规范化网址 -> 原网址，第 1 条的基准，不取自被查的页面
 const EMPLOYERS = new Map(); // EMPLOYERS：@id -> { name, url }，第 8 条的基准，同样不取自被查的页面
 const worksForPages = new Set(); // 读到本人 worksFor 的页面
+let BIRTH_DATE = null; // BIRTH_DATE：第 9 条的基准，同样不取自被查的页面
+const birthDatePages = new Set(); // 读到本人 birthDate 的页面
 const personPages = new Set(); // 读到本人 Person 和 sameAs 的页面
 const problems = new Set();
 const fail = (where, msg) => problems.add(`${where}: ${msg}`);
@@ -120,6 +145,16 @@ function staticChecks() {
     if (id.startsWith("https://jasonzhu.ai")) fail("src/lib/profiles.ts EMPLOYERS", `${id} 在 jasonzhu.ai 上（个人站不定义公司）`);
   }
 
+  // 出生日期写成字面量，这里按字面量读
+  BIRTH_DATE = (profiles.match(/export const BIRTH_DATE = "([^"]*)"/) || [])[1] ?? null;
+  if (BIRTH_DATE == null) fail("src/lib/profiles.ts", "没读到 BIRTH_DATE（本人的出生日期）");
+  else if (!isIsoDate(BIRTH_DATE)) {
+    fail("src/lib/profiles.ts BIRTH_DATE", `「${BIRTH_DATE}」不是 YYYY-MM-DD 格式的真实日期`);
+    BIRTH_DATE = null;
+  } else if (BIRTH_DATE < "1900-01-01" || BIRTH_DATE > new Date().toISOString().slice(0, 10)) {
+    fail("src/lib/profiles.ts BIRTH_DATE", `${BIRTH_DATE} 不在 1900-01-01 到今天之间`);
+  }
+
   const cited = [];
   const blogDir = path.join(ROOT, "src/content/blog");
   for (const f of fs.readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
@@ -131,7 +166,7 @@ function staticChecks() {
   for (const [file, doi] of cited) {
     if (!workDois.has(doi.toLowerCase())) fail(file, `DOI ${doi} 不在 src/lib/profiles.ts 的 WORKS 里`);
   }
-  console.log(`源文件：PERSON_PROFILES ${personUrls.length} 条，EMPLOYERS ${EMPLOYERS.size} 条，WORKS 里 ${workDois.size} 个 DOI，博客和 research.ts 引用 ${new Set(cited.map((c) => c[1])).size} 个 DOI`);
+  console.log(`源文件：PERSON_PROFILES ${personUrls.length} 条，EMPLOYERS ${EMPLOYERS.size} 条，BIRTH_DATE ${BIRTH_DATE ? "读到了" : "没读到"}，WORKS 里 ${workDois.size} 个 DOI，博客和 research.ts 引用 ${new Set(cited.map((c) => c[1])).size} 个 DOI`);
 }
 
 // ---------- 线上 / 本地页面 ----------
@@ -231,6 +266,25 @@ function checkPage(where, html) {
     if (seen.size !== refs.length) fail(where, "Person 的 worksFor 有重复的一条");
   }
 
+  // 第 9 条：birthDate 只在本人的 Person 上写，值和 BIRTH_DATE 一样；正文里不出现这个日期
+  for (const n of nodes) {
+    if (n.birthDate == null) continue;
+    if (n["@id"] !== PERSON_ID) {
+      fail(where, `${n["@id"] ?? (types(n).join("/") || "节点")} 写了 birthDate（出生日期只进本人的 Person）`);
+      continue;
+    }
+    birthDatePages.add(where);
+    if (typeof n.birthDate !== "string") fail(where, "Person 的 birthDate 不是字符串（要写成 YYYY-MM-DD）");
+    else if (n.birthDate !== BIRTH_DATE) {
+      fail(where, `Person 的 birthDate 是「${n.birthDate}」，和 src/lib/profiles.ts 的 BIRTH_DATE 不一样`);
+    }
+  }
+  if (BIRTH_DATE) {
+    const visible = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ");
+    const hit = dateSpellings(BIRTH_DATE).find((x) => visible.includes(x));
+    if (hit) fail(where, `页面正文（标记以外）出现了本人的出生日期「${hit}」：Jason 只同意放进 Person 的标记`);
+  }
+
   const workAuthored = new Map(); // 作品 @id -> 这一页上有没有一处写了作者 / creator 指向 #person
   for (const n of nodes) {
     const id = n["@id"];
@@ -260,6 +314,7 @@ function checkPage(where, html) {
         const missing = [...PROFILES.keys()].filter((k) => !seen.has(k)).map((k) => PROFILES.get(k));
         if (missing.length) fail(where, `Person 的 sameAs 少了 ${missing.join("、")}`);
         if (EMPLOYERS.size && n.worksFor == null) fail(where, "本人的 Person 没写 worksFor（任职机构，见 src/lib/profiles.ts 的 EMPLOYERS）");
+        if (BIRTH_DATE && n.birthDate == null) fail(where, "本人的 Person 没写 birthDate（出生日期，见 src/lib/profiles.ts 的 BIRTH_DATE）");
         personPages.add(where);
       }
     } else {
@@ -306,7 +361,7 @@ if (!args.includes("--static")) {
     if (!personPages.has(p)) fail(p, "没读到本人的 Person（#person）和它的 sameAs：测不出来（关于页是本人的定义页）");
   }
   if (!given.length && personPages.size === 0) fail("全站", "一个带 sameAs 的本人 Person 都没读到：测不出来");
-  console.log(`Person 的 sameAs 共 ${personSameAs.size} 个网址；其他节点的 sameAs 共 ${otherSameAs.size} 个网址；读到本人 worksFor 的页面 ${worksForPages.size} 个`);
+  console.log(`Person 的 sameAs 共 ${personSameAs.size} 个网址；其他节点的 sameAs 共 ${otherSameAs.size} 个网址；读到本人 worksFor 的页面 ${worksForPages.size} 个；读到本人 birthDate 的页面 ${birthDatePages.size} 个`);
 }
 
 if (problems.size) {

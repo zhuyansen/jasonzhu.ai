@@ -90,6 +90,16 @@ export const EMPLOYERS = [
   { id: "https://gosailglobal.com/#organization", name: "GoSailGlobal LLC", url: "https://gosailglobal.com/" },
 ] as const;
 
+/**
+ * 本人的出生日期（2026-12-16 加，Jason 定：「出生日期放。这是私人信息，放」，日期是他当天给的）。
+ * 全站 Person 的 birthDate 读它。起因：目标图里 Dennis Yu 的知识面板显示出生日期，和他关于页标记里写的是同一天；
+ * 本站对照下来只缺这一项。格式是 schema.org 要的 ISO 8601 日期（YYYY-MM-DD）。
+ * 只进本人 Person 的标记：简介、llms.txt、关于页正文都不写，要在别处写先问 Jason。
+ * 写成字面量：scripts/check-entities.mjs 按字面量读（第 9 条）。
+ * Person 每页都输出（冻结页也有），所以和冻结修复一起在 2027-01-02 上线。
+ */
+export const BIRTH_DATE = "1993-05-26";
+
 export type WorkType = "ScholarlyArticle" | "Dataset" | "SoftwareSourceCode";
 
 export interface Work {
