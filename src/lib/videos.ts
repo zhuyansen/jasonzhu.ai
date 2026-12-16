@@ -35,9 +35,35 @@ export const ENTITY_AUDIT_VIDEO: SiteVideo = {
   ],
 };
 
-// Page URL (with language prefix) → the video it shows. The sitemap reads this.
+// Evergreen episode 3 (ep3-agent-ready), live since 2026-12-16.
+export const AGENT_READY_VIDEO: SiteVideo = {
+  id: "HVR1gjIP0uo",
+  title: "How to Pass Cloudflare IsItAgentReady (Markdown + /.well-known Guide)",
+  description:
+    "On IsItAgentReady, example.com scores 0; Agent Skills Hub and JasonZhu.ai score 92, Level 5. Every header and file behind that result, on two stacks: Next.js on Vercel and a static site behind a Cloudflare Worker.",
+  uploadDate: "2026-12-16T00:10:43-08:00",
+  durationSeconds: 527,
+  inLanguage: "en",
+  chapters: [
+    { start: 0, title: "IsItAgentReady Results: Level 0 vs Level 5" },
+    { start: 57, title: "Level 1: robots.txt, Sitemap and Link Headers" },
+    { start: 111, title: "Level 2: AI Bot Rules and Content-Signal in robots.txt" },
+    { start: 154, title: "Level 3: Accept: text/markdown in Next.js and Cloudflare Workers" },
+    { start: 232, title: "Level 4: API Catalog, MCP Server Card and A2A Agent Card" },
+    { start: 323, title: "Agent Skills index.json with SHA-256 Digests" },
+    { start: 362, title: "Level 5 (Agent-Native): What the A2A Agent Card Changes" },
+    { start: 409, title: "WebMCP and ARD: The Rest of the Discovery Score" },
+    { start: 450, title: "Why 92, Not 100: What Still Fails" },
+    { start: 477, title: "Fix It Fast: Paste the Scanner's Prompt into Claude Code" },
+    { start: 504, title: "Agent-Ready Checklist + Code Links" },
+  ],
+};
+
+// Page URL (with language prefix) → the video it shows. The sitemap reads this. The videos are English (English
+// narration, English + Chinese captions), so only the English pages show them.
 export const PAGE_VIDEOS: Record<string, SiteVideo> = {
   "/en/geo/entity-checker": ENTITY_AUDIT_VIDEO,
+  "/en/go-global/agent-protocol-stack": AGENT_READY_VIDEO,
 };
 
 export const watchUrl = (id: string, startSeconds = 0) =>

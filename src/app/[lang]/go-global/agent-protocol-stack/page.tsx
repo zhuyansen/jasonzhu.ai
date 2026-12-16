@@ -3,6 +3,8 @@ import Link from "@/components/Link";
 import { GO_GLOBAL } from "@/lib/go-global";
 import { PERSON_REF } from "@/lib/profiles";
 import { withSocialCards } from "@/lib/social";
+import { AGENT_READY_VIDEO, videoObjectLd } from "@/lib/videos";
+import VideoWalkthrough from "@/components/VideoWalkthrough";
 import GoGlobalBreadcrumb from "../Breadcrumb";
 import Community from "../Community";
 import { BOX, OUT, PANEL } from "../ui";
@@ -147,6 +149,8 @@ export default async function AgentProtocolStackPage({
       name: "JasonZhu.AI",
       url: SITE_URL,
     },
+    // The walkthrough video (evergreen episode 3) is English, so only the English page carries it.
+    ...(isZh ? {} : { video: videoObjectLd(AGENT_READY_VIDEO, canonicalUrl) }),
   };
 
   return (
@@ -190,6 +194,8 @@ export default async function AgentProtocolStackPage({
           )}
         </div>
       </header>
+
+      {!isZh && <VideoWalkthrough video={AGENT_READY_VIDEO} headingId="agent-ready-video-heading" className="mb-10" />}
 
       {/* 一、核心工程哲学：为什么必须分层，绝不能一把梭？ */}
       <section className={PANEL}>

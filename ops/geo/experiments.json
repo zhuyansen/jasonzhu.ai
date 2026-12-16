@@ -244,6 +244,10 @@
     {
       "date": "2026-12-04",
       "note": "补登记（12-16 补，Jason 12-16「补上登记」）：PR #7（c4bf0487，12-04 03:14 UTC 合并，Round 1 第 7 天的修补：复制后订阅提示、CTA、几篇文章的标题和链接）改了几个冻结页的源文件，当时没记 event。12-16 把 #7 合并前（95e6f1b9）和合并后（c4bf0487）各构建一次，逐页比较预渲染输出（屏蔽构建号、哈希文件名、模块编号）：当时 32 个冻结页里只有 2 页的输出变了，都是间接的——#7 改了 yunwu 那篇（不是冻结页）的英文标题和摘要，这两页恰好列着它：(1) /en 首页「最新文章」里这篇的标题和摘要；(2) /en/blog/ai-proxy-services-recommendation 相关文章里这篇的标题（「Yunwu API Review & 7 Alternatives (2026): Pricing & Safety」→「Yunwu API Review (2026): Channel Pricing Risks & 7 Alternatives」）。/en 对应冻结组的品牌题 brand-site-overview；ai-proxy-services-recommendation 对应 gsc-yunwu-api，是 CE-GAD 的对照组。#7 动过源文件的其他冻结页（/go-global/open-account、chatgpt-images-2-6、claude-opus-5-5、gemini-4 三个列表页、博客页模板、两篇英国公司文章的中文 md）输出没变：改的是中文分支的文字、非冻结页才显示的部分或中文页。读这两道题时把 12-04 算作变量。"
+    },
+    {
+      "date": "2026-12-16",
+      "note": "视频（不是实验，没有对照组，不碰冻结页）：/en/go-global/agent-protocol-stack 在开头摘要框下面加英文长青第 3 期 YouTube 视频（HVR1gjIP0uo，8:47，点击才加载，下面列 11 个章节），TechArticle 加 video（VideoObject，11 个章节 Clip），sitemap.xml 这一页加 <video:video>。/zh/ 页不变。「视频＋章节」一块抽成 src/components/VideoWalkthrough.tsx，/en/geo/entity-checker 改用它（渲染结果不变）。go-global 目录下冻结的共享文件（Breadcrumb、Community、ui 等）没改。读 agent-protocol-stack 对应的题目时，把 12-16 起算作变量。"
     }
   ],
   "experiments": [
