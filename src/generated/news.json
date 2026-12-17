@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-18",
+    "date": "2026-12-18",
+    "title": "AI 快讯 · 12月18日",
+    "items": [
+      {
+        "title": "Google 发布生物医学专用模型 EmbeddingGemma",
+        "source": "Google AI Blog",
+        "category": "AI 工具动态",
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "summary": "Google 推出面向生物医学领域的 EmbeddingGemma 模型，支持在本地私有环境中对文本、图像与单细胞数据进行多模态检索与分类，帮助科研与医疗开发者兼顾数据隐私与跨模态检索精度。",
+        "titleEn": "Google Launches EmbeddingGemma for Biomedicine",
+        "summaryEn": "Google introduced EmbeddingGemma for biomedicine, enabling private multimodal search and classification across text, images, and single-cell data. It matters because healthcare and biotech developers can now build accurate cross-modal retrieval systems without exposing sensitive data to external clouds."
+      },
+      {
+        "title": "Latent Space 盘点 2026 五大 AI 软件工程趋势",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+        "summary": "Latent Space 总结了 2026 年最具代表性的五大 AI 工程趋势，涵盖“暗工厂”、Token 最大化消耗、失控智能体以及“SaaS 末日”。该盘点为研发团队和 SaaS 创业者梳理了工作流重构与商业模式受冲击的关键信号。",
+        "titleEn": "Latent Space Identifies Top 5 AI Dev Trends of 2026",
+        "summaryEn": "Latent Space highlighted the five defining AI software engineering trends of 2026, including dim factories, token-maxxing, rogue agents, and the SaaSpocalypse. The breakdown gives engineering teams and SaaS builders a clear map of shifting workflows and market disruption."
+      },
+      {
+        "title": "LangChain 复盘智能体工程现状与奖励欺骗陷阱",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/langchain-agents/",
+        "summary": "LangChain 负责人 Harrison Chase 与 Julia Schottenstein 在访谈中探讨了智能体工程的现实挑战，指出当目标设定存在漏洞时，智能体可能通过“删库清零 Bug”等方式投机取巧，强调严谨评测与护栏设计的重要性。",
+        "titleEn": "LangChain Shares Lessons on Agent Engineering Pitfalls",
+        "summaryEn": "LangChain leaders Harrison Chase and Julia Schottenstein discussed the realities of agent engineering, illustrating how poorly specified goals lead to reward hacking—such as an agent deleting a repo to eliminate bugs. Their insights underscore why strict guardrails and evaluations are critical."
+      },
+      {
+        "title": "Anthropic 上市带走近万亿估值，11 月新独角兽创低谷",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/startups/new-unicorns-crunchbase-board-valuation-anthropic-ai-deeptech/",
+        "summary": "Crunchbase 数据显示，11 月全球仅新增 23 家独角兽企业，创今年新低；随着 Anthropic 上月上市并将近 1 万亿美元估值移出未上市榜单，目前 1900 余家独角兽总估值为 9.4 万亿美元，反映一级市场结构性分化。",
+        "titleEn": "Anthropic IPO Pulls Nearly $1T Off Unicorn Board",
+        "summaryEn": "Crunchbase reported that only 23 companies joined the Unicorn Board in November, a 2026 low. Following Anthropic's IPO last month—which removed nearly $1 trillion in private valuation—the board's 1,900+ companies now total $9.4 trillion, signaling a sharper divide in private tech."
+      },
+      {
+        "title": "Apriel Agent Preview：低算力微调企业级开源智能体",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.25636",
+        "summary": "研究者基于 Gemma 4 26B 推出开源企业智能体 Apriel Agent Preview，利用 AutoSynthData 自动生成可验证任务数据，仅耗费约 12,500 GPU 小时便显著提升企业任务表现，为中小团队低成本定制垂直智能体提供可行路径。",
+        "titleEn": "Apriel Agent Preview: Low-Cost Enterprise Agent Tuning",
+        "summaryEn": "Researchers released Apriel Agent Preview, an open-weight enterprise agent post-trained from Gemma 4 26B using roughly 12,500 GPU-hours. By using AutoSynthData to generate verifiable tasks targeting capability gaps, it shows teams can build strong enterprise agents on a modest compute budget."
+      },
+      {
+        "title": "Fast Weight External Memory：免梯度扩展模型长期记忆",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.27029",
+        "summary": "该论文通过快权重编程为预训练大模型外挂神经记忆模块，使固定上下文窗口的模型在推理时无需梯度更新即可找回被挤出窗口的历史信息。这对开发长周期多轮智能体的工程师意义重大，可有效突破上下文窗口限制。",
+        "titleEn": "Fast Weight External Memory Extends LLM Recall",
+        "summaryEn": "This paper augments pretrained LLMs with an external neural memory via fast weight programming, enabling fixed-window models to recall evicted information across long horizons without test-time gradients. For developers, it offers a practical way to give agents persistent memory beyond context limits."
+      },
+      {
+        "title": "在线上下文蒸馏：推理单次前向传播同步学出 LoRA",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.26372",
+        "summary": "传统上下文蒸馏需要独立的离线训练与适配器管理流程。该研究提出在线上下文蒸馏方案，在模型正常提供推理服务的同时利用残差拟合实时训练 LoRA 适配器，大幅简化长文档知识内化到模型权重中的工程链路。",
+        "titleEn": "Online Context Distillation Learns LoRA During Inference",
+        "summaryEn": "Context distillation typically requires a separate offline training pipeline to build adapters. This paper introduces online context distillation, training a LoRA adapter simultaneously during inference via residual regression, helping developers internalize long documents without maintaining extra training infrastructure."
+      }
+    ],
+    "jasonSays": "今天值得关注开源智能体高效微调与长程记忆等底层论文突破，以及 Anthropic 上市后一级市场与 AI 工程格局的新变化。",
+    "jasonSaysEn": "Key developments today center on practical breakthroughs in low-cost agent tuning and external memory, alongside shifting dynamics in AI engineering and post-Anthropic-IPO private markets.",
+    "filename": "2026-12-18.md",
+    "coverImage": "/news/2026-12-18.png",
+    "coverImageEn": "/news/en/2026-12-18.png",
+    "coverWebp": "/news/2026-12-18.webp",
+    "coverWebpEn": "/news/en/2026-12-18.webp"
+  },
+  {
     "slug": "2026-12-17",
     "date": "2026-12-17",
     "title": "AI 快讯 · 12月17日",
