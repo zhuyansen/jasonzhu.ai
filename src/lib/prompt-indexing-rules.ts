@@ -2,7 +2,8 @@
  * 提示词库详情页收录规则里的纯函数。不读文件、不引别的模块，tests/prompt-indexing.test.mjs 直接跑它。
  * 名单绑在 prompt-indexing.ts；页面和 sitemap 都从那边引，不要直接引这个文件。
  */
-export type PromptLibrary = "claude-opus-5-5" | "chatgpt-images-2-6" | "gemini-4" | "claude-animation";
+// gpt-6-3-astra（2026-12-16）还不在 noindex.json 里（名单 2027-01 中旬以后才重算），没有名单 = 全部可收录
+export type PromptLibrary = "claude-opus-5-5" | "chatgpt-images-2-6" | "gemini-4" | "claude-animation" | "gpt-6-3-astra";
 
 /** noindex.json 的 libraries：库 → 不收录的作品 id */
 export type NoindexLists = Record<string, { noindex: string[] }>;

@@ -5,6 +5,7 @@ import { getOpusLibrary, formatCount } from "@/lib/opus-prompts";
 import { getImageLibrary, IMAGE_LIBRARY_PATH, coverOf } from "@/lib/image-prompts";
 import { getGeminiLibrary, GEMINI_LIBRARY_PATH } from "@/lib/gemini-prompts";
 import { getAnimationLibrary, ANIMATION_LIBRARY_PATH } from "@/lib/animation-prompts";
+import { getAstraLibrary, ASTRA_LIBRARY_PATH } from "@/lib/astra-prompts";
 import { withSocialCards } from "@/lib/social";
 
 const SITE_URL = "https://jasonzhu.ai";
@@ -36,7 +37,18 @@ export default async function PromptsIndexPage({ params }: { params: Promise<{ l
   const images = getImageLibrary();
   const gemini = getGeminiLibrary();
   const animation = getAnimationLibrary();
+  const astra = getAstraLibrary();
   const libraries = [
+    {
+      // 2026-12-16：第五个库，OpenAI 12-11 发布的 GPT-6.3 Astra，种子来自 Claude 库和 Gemini 库，之后每天收录
+      href: `/${lang}${ASTRA_LIBRARY_PATH}`,
+      name: "GPT-6.3 Astra",
+      badge: "New",
+      desc: isZh ? "Astra 6.3 写代码做的 3D 场景、动画、游戏，和它剪出来的视频。OpenAI 12 月 11 日发布，大多是和 Claude、Gemini 的同题对比。" : "3D scenes, animation and games built in code by Astra 6.3, plus videos it edited. Released by OpenAI on December 11, mostly same-prompt comparisons against Claude and Gemini.",
+      works: astra.cases.length,
+      prompts: astra.withPrompt,
+      cover: astra.cases[0] ? coverOf(astra.cases[0].media[0]) : null,
+    },
     {
       href: `/${lang}${IMAGE_LIBRARY_PATH}`,
       name: "ChatGPT Images 2.6",

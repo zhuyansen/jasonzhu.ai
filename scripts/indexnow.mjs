@@ -26,6 +26,7 @@ const PROMPT_LIBS = {
   "opus-prompts": "/prompts/claude-opus-5-5",
   "image-prompts": "/prompts/chatgpt-images-2-6",
   "gemini-prompts": "/prompts/gemini-4",
+  "astra-prompts": "/prompts/gpt-6-3-astra",
 };
 
 /** 检查快讯是否有人工点评（与 src/lib/news.ts 的 isDigestIndexable 保持一致，无点评的快讯 noindex 不进 sitemap） */
@@ -101,12 +102,17 @@ function urlsForFile(file) {
     return [...both(PROMPT_LIBS["image-prompts"]), ...both("/prompts")];
   if (file === "src/content/gemini-prompts/gemini-4.json")
     return [...both(PROMPT_LIBS["gemini-prompts"]), ...both("/prompts")];
+  if (file === "src/content/astra-prompts/gpt-6-3-astra.json")
+    return [...both(PROMPT_LIBS["astra-prompts"]), ...both("/prompts")];
+  // Claude 动画库 2026-12-16 起每天跟着 Claude 库重新组装：数据变了推列表页（详情页 canonical 指向 Claude 库，不推）
+  if (file === "src/content/animation-prompts/animation.json")
+    return [...both("/prompts/claude-animation"), ...both("/prompts")];
   if (file.startsWith("src/app/[lang]/prompts/claude-animation/"))
     return [...both("/prompts/claude-animation"), ...both("/prompts")];
   // 作品详情页按 public/data/<库>/<id>.json 推：生成脚本只给有提示词的作品写这个文件，正好是有详情页的那些。
   // 新收录的作品默认可收录、进 sitemap；在 noindex 名单里的和 canonical 指向主案例的副案例不推。
   // 文件只含提示词全文，数据核验改播放量不会动它。
-  const work = file.match(/^public\/data\/(opus-prompts|image-prompts|gemini-prompts)\/(\d{15,})\.json$/);
+  const work = file.match(/^public\/data\/(opus-prompts|image-prompts|gemini-prompts|astra-prompts)\/(\d{15,})\.json$/);
   if (work) return both(`${PROMPT_LIBS[work[1]]}/${work[2]}`).filter((u) => !SKIPPED_PROMPT_URLS.has(u));
 
   // GEO 月榜数据更新

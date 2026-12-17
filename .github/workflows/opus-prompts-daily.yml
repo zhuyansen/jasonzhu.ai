@@ -10,6 +10,8 @@ name: 提示词库每日收录（Claude 5.5 + ChatGPT Images 2.6）
 # 图片库那步失败不挡 Claude 库上线。它拿不准的作品留在自己的 pending.json，下次运行先交 Opus 终审（没有滚动 PR）。
 #
 # 2026-11-16 起再接着收 Gemini 4 合集（scripts/gemini-prompts，流程同图片库），三个库一起提交一次；失败同样不挡别的库。
+# 2026-12-16 起再接着收 GPT-6.3 Astra 合集（scripts/astra-prompts，照抄 Gemini 库，只收视频）；同一天起 Claude 动画库
+# （scripts/animation-prompts，没有自己的采集，从 Claude 库挑）每天跟着 Claude 库重新组装，以前建库后一直没重组，停在 11-20。
 # 名字没改（还写着两个库）：indexnow.yml 按 name 挂钩，改名要两边一起改。
 #
 # 需要的 Secrets：AISA_API_KEY（X 数据主通道）和 TWITTERAPI_IO_KEY（AIsa 出错时直连）至少一个，两个都配才有备用；
@@ -43,7 +45,7 @@ on:
         description: "补跑：只搜这些词（如 \"Haiku 5.5\" OR \"Haiku5.5\"）；留空 = 全部模型"
         default: ""
       only:
-        description: "只跑一个库：claude / images / gemini；留空 = 都跑（上面的补跑参数只作用于选中的库，都跑时只给 Claude 库）"
+        description: "只跑一个库：claude / images / gemini / astra；留空 = 都跑（上面的补跑参数只作用于选中的库，都跑时只给 Claude 库；claude 会顺带重组 Claude 动画库）"
         default: ""
 
 permissions:
@@ -63,6 +65,10 @@ env:
   IMG_OUTPUTS: src/content/image-prompts src/generated/image-prompts.json src/generated/image-prompts-full.json public/data/image-prompts
   GEM_DATA: scripts/gemini-prompts/data
   GEM_OUTPUTS: src/content/gemini-prompts src/generated/gemini-prompts.json src/generated/gemini-prompts-full.json public/data/gemini-prompts
+  AST_DATA: scripts/astra-prompts/data
+  AST_OUTPUTS: src/content/astra-prompts src/generated/astra-prompts.json src/generated/astra-prompts-full.json public/data/astra-prompts
+  ANI_DATA: scripts/animation-prompts/data
+  ANI_OUTPUTS: src/content/animation-prompts src/generated/animation-prompts.json src/generated/animation-prompts-full.json public/data/animation-prompts
 
 jobs:
   # 只管 GitHub 自己的定时（备用）：今天（北京）已经正常收录过一次就跳过。
@@ -93,7 +99,9 @@ jobs:
     # guard 跳过（不是 GitHub 定时）或出错时照常跑：宁可多跑一次，不漏一天
     if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    # 2026-12-16 起放宽（公开仓库，Actions 分钟不计费）：Astra 库不设条数上限，一天可能几百个作品要判断；
+    # 只跑 Astra 的手动补跑给 340 分钟（GitHub 上限 360），其余 180 分钟
+    timeout-minutes: ${{ inputs.only == 'astra' && 340 || 180 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -189,12 +197,43 @@ jobs:
             if grep -q "CAUGHT_UP" "$RUNNER_TEMP/gemini-$i.log"; then break; fi
           done
 
+      - name: GPT-6.3 Astra 合集：采集、判断、审核
+        if: ${{ !inputs.only || inputs.only == 'astra' }}
+        continue-on-error: true  # 新库出问题不挡别的库上线
+        # 每日定时里最多 90 分钟，超时只丢这一个库这一天（窗口不推进，下次重跑），别的库照常提交；只跑 Astra 的补跑不限
+        timeout-minutes: ${{ inputs.only == 'astra' && 330 || 90 }}
+        env:
+          AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
+          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          XDATAAPI_IO_KEY: ${{ secrets.XDATAAPI_IO_KEY }}
+          FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
+          JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
+          # Astra 库不设 400 条搜索上限（daily.mjs 默认 5000、接着往前搜）；每天最多判断 300 个，约 70 分钟，补跑时手动传更大的 cap
+          CAP: ${{ inputs.cap || '300' }}
+          # 补跑参数只在 only=astra 时给 Astra 库
+          WINDOW_FROM: ${{ inputs.only == 'astra' && inputs.window_from || '' }}
+          WINDOW_TO: ${{ inputs.only == 'astra' && inputs.window_to || '' }}
+          SEARCH_TERMS: ${{ inputs.only == 'astra' && inputs.search_terms || '' }}
+          IGNORE_SEEN: ${{ inputs.only == 'astra' && inputs.ignore_seen || '' }}
+          SKIP_TOP: ${{ inputs.only == 'astra' && inputs.skip_top || '' }}
+        run: |
+          set -o pipefail
+          if [ -n "$WINDOW_FROM" ]; then ROUNDS=1; else ROUNDS="1 2 3"; fi
+          for i in $ROUNDS; do
+            node scripts/astra-prompts/daily.mjs | tee "$RUNNER_TEMP/astra-$i.log"
+            if grep -q "CAUGHT_UP" "$RUNNER_TEMP/astra-$i.log"; then break; fi
+          done
+
       - name: 组装并编译
         run: |
           ONLY="${{ inputs.only }}"
           if [ -z "$ONLY" ] || [ "$ONLY" = "claude" ]; then
             node scripts/opus-prompts/assemble.mjs --write
             node scripts/generate-opus-prompts.mjs
+            # Claude 动画库从 Claude 库挑作品，紧跟着重组；人工剔除在 scripts/animation-prompts/data/curation.json
+            node scripts/animation-prompts/assemble.mjs --write && node scripts/generate-animation-prompts.mjs || echo "::warning::Claude 动画库组装失败，这次不更新它"
           fi
           if [ -z "$ONLY" ] || [ "$ONLY" = "images" ]; then
             node scripts/image-prompts/assemble.mjs --write && node scripts/generate-image-prompts.mjs || echo "::warning::ChatGPT Images 2.6 合集组装失败，这次不更新它"
@@ -203,13 +242,17 @@ jobs:
           if [ -z "$ONLY" ] || [ "$ONLY" = "gemini" ]; then
             node scripts/gemini-prompts/assemble.mjs --write && node scripts/generate-gemini-prompts.mjs || echo "::warning::Gemini 4 合集组装失败，这次不更新它"
           fi
+          # 放在 Claude 库、Gemini 库之后：种子取自这两个库
+          if [ -z "$ONLY" ] || [ "$ONLY" = "astra" ]; then
+            node scripts/astra-prompts/assemble.mjs --write && node scripts/generate-astra-prompts.mjs || echo "::warning::GPT-6.3 Astra 合集组装失败，这次不更新它"
+          fi
 
       - name: 上线（提交到 main）
         id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add $DATA $OUTPUTS $IMG_DATA $IMG_OUTPUTS $GEM_DATA $GEM_OUTPUTS
+          git add $DATA $OUTPUTS $IMG_DATA $IMG_OUTPUTS $GEM_DATA $GEM_OUTPUTS $AST_DATA $AST_OUTPUTS $ANI_DATA $ANI_OUTPUTS
           if git diff --cached --quiet; then
             echo "没有变化，不提交"
           else
@@ -221,7 +264,8 @@ jobs:
           fi
 
       - name: 推送 IndexNow（Bing 收录）
-        if: steps.publish.outputs.pushed == 'true'
+        # 只在 main 上推：在别的分支上手动补跑（比如新库合并前先补收录）时，页面还没上线，推了 Bing 抓到的是 404
+        if: steps.publish.outputs.pushed == 'true' && github.ref == 'refs/heads/main'
         continue-on-error: true
         run: node scripts/indexnow.mjs "${{ steps.publish.outputs.sha }}~1..${{ steps.publish.outputs.sha }}"
 
