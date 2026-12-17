@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-16T01:18:41.832Z",
- "statsCheckedAt": "2026-12-16T01:17:53.138Z",
+ "updatedAt": "2026-12-17T01:25:14.151Z",
+ "statsCheckedAt": "2026-12-17T01:20:44.484Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -22649,6 +22649,60 @@
    }
   },
   {
+   "id": "2132877570492555424",
+   "url": "https://x.com/AI_Screening/status/2132877570492555424",
+   "author": {
+    "handle": "AI_Screening",
+    "name": "Pranav Reddy"
+   },
+   "postedAt": "2026-12-15T16:36:54.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "krypton"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "新检查点与当前版本的生成效果对比",
+    "en": "Checkpoint output compared with current version"
+   },
+   "summary": {
+    "zh": "将新的 Gemini 4 Arena 检查点与 Gemini 4 Neon 进行对比，认为新检查点表现更强。",
+    "en": "Compares a new Gemini 4 Arena checkpoint against Gemini 4 Neon, noting the new checkpoint looks stronger."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Arena"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9353,
+    "likes": 129,
+    "replies": 3,
+    "reposts": 5,
+    "bookmarks": 16,
+    "checkedAt": "2026-12-17T01:20:44.484Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132877426611105792/vid/avc1/720x876/Fk-7kqdewhKXqvPH.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132877426611105792/img/FRK8M8cLk0_9h-Y-.jpg",
+     "width": 0,
+     "height": 0,
+     "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2129286713595850935",
    "url": "https://x.com/zodchiii/status/2129286713595850935",
    "author": {
@@ -23763,6 +23817,58 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132977644698251526",
+   "url": "https://x.com/0xKapri/status/2132977644698251526",
+   "author": {
+    "handle": "0xKapri",
+    "name": "Kapri"
+   },
+   "postedAt": "2026-12-15T23:14:33.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "es",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "mechanics",
+   "title": {
+    "zh": "浏览器端 3D Arduino Uno 拆解实验",
+    "en": "Interactive 3D Arduino Uno disassembly lab"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 制作的浏览器端 3D 交互式 Arduino Uno 实验室，支持拆解、组装及测试 LED 电路。",
+    "en": "A browser-based 3D interactive Arduino Uno lab built with Gemini 4, allowing users to disassemble, reassemble, and test an LED circuit."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7602,
+    "likes": 208,
+    "replies": 10,
+    "reposts": 28,
+    "bookmarks": 150,
+    "checkedAt": "2026-12-17T01:20:44.484Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132977590495305729/vid/avc1/1280x720/8xyyceaL6MG44mzx.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132977590495305729/img/IwCTQA0SLE1pRn5Q.jpg",
+     "width": 0,
+     "height": 0,
+     "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },

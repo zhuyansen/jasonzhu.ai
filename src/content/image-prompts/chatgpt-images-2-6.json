@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-15T20:22:35.437Z",
- "statsCheckedAt": "2026-12-15T20:22:35.437Z",
+ "updatedAt": "2026-12-17T01:19:08.007Z",
+ "statsCheckedAt": "2026-12-17T01:19:08.007Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -7877,6 +7877,71 @@
    }
   },
   {
+   "id": "2132889308520657049",
+   "url": "https://x.com/Just_sharon7/status/2132889308520657049",
+   "author": {
+    "handle": "Just_sharon7",
+    "name": "Sharon Riley"
+   },
+   "postedAt": "2026-12-15T17:23:32.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "en",
+   "kind": "work",
+   "category": "edit",
+   "title": {
+    "zh": "三张复古照片与手绘结合的记忆海报",
+    "en": "Three vintage photo-and-sketch memory posters"
+   },
+   "summary": {
+    "zh": "作者通过 TapNow 使用 GPT Image 2.6，将上传的照片转化为上半部分写实摄影、下半部分复古蜡笔手绘插画的分屏艺术海报。",
+    "en": "A split-panel vintage editorial poster combining an uploaded photo with a crayon-style illustration, made with GPT Image 2.6 on TapNow."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/Just_sharon7/status/2132889354066678167",
+    "text": "Transform my uploaded reference photograph into a premium 3:4 vertical split-panel editorial art poster, combining realistic photography with a charming, handcrafted illustration. Create a nostalgic Japanese stationery-inspired aesthetic with expressive typography, natural colors and tactile paper textures.\n\nUpper Section — Photographic Reality (55%)\n\nPreserve the original reference photograph, maintaining the subject’s identity, facial features, expressions, poses, clothing, accessories, proportions and environment.\n\nUse soft natural daylight, vibrant yet harmonious colors, realistic textures, gentle highlights and cinematic depth of field. Create a warm, emotionally engaging atmosphere.\n\nMiddle Section — Expressive Typography\n\nBlend both sections seamlessly using a large, sweeping, organic curved transition.\n\nAdd oversized handwritten brush-script typography reading “[MAIN TITLE]”.\nUse warm ivory or cream-colored lettering.\nIncorporate visible dry-brush textures, distressed ink edges and expressive calligraphic strokes.\nAllow the typography to overlap both sections naturally.\nAdd a small hand-drawn decorative element inspired by the original photograph.\n\nLower Section — Handcrafted Artistic Reinterpretation (45%)\n\nRecreate the exact same photographic scene as a charming, simplified hand-drawn illustration on warm ivory paper.\n\nPreserve the original composition, interactions, expressions and recognizable characteristics.\nUse fine, irregular ink outlines combined with textured wax crayons, colored pencils and traditional relief-print details.\nApply loose scribbled shading, broken pigment strokes, subtle crosshatching and imperfect handmade edges.\nSimplify the background into minimal expressive shapes and decorative accents.\nUse a limited color palette extracted from the original photograph.\nMaintain generous negative space and a playful, nostalgic storybook quality.\n\nEditorial Design Details\n\nAdd a short poetic phrase reading “[SHORT QUOTE]” in elegant, slightly irregular handwritten serif typography beside the illustration.\n\nInclude a subtle hand-drawn underline, small thematic doodles, delicate paper grain, faded pigments and naturally imperfect printing textures.\n\nOverall Aesthetic\n\nJapanese vintage illustrated postcards, artisanal printmaking, textured crayon illustration, contemporary editorial design, nostalgic scrapbook artwork, premium archival gift print, warm and uplifting visual storytelling.\n\nNegative Prompt: Hard horizontal divisions, rigid borders, glossy digital illustration, 3D rendering, vector-perfect outlines, excessive decorations, unrelated objects, altered identities, distorted anatomy, duplicated subjects, misspelled typography, watermarks, logos, signatures and unnecessary text.\n\nAspect Ratio: 3:4 vertical\nQuality: Ultra-high resolution, 4K, print-ready.\nThe illustration style follows your reference image, which features textured crayon and hand-drawn artwork rather than traditional monochrome engraving."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "TapNow"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16677,
+    "likes": 330,
+    "replies": 37,
+    "reposts": 6,
+    "bookmarks": 7,
+    "checkedAt": "2026-12-17T01:19:08.007Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZmLBFOa8AAAkpP.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZmLHNRbsAA2_Pw.jpg",
+     "width": 880,
+     "height": 1168
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZmLHNsb0AEe8IY.jpg",
+     "width": 880,
+     "height": 1168
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123073957800898969",
    "url": "https://x.com/Super_Nius/status/2123073957800898969",
    "author": {
@@ -13530,6 +13595,57 @@
      "url": "https://pbs.twimg.com/media/HXqtwLqacAALNEx.jpg",
      "width": 880,
      "height": 1168
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132807176695509460",
+   "url": "https://x.com/johnAGI168/status/2132807176695509460",
+   "author": {
+    "handle": "johnAGI168",
+    "name": "John"
+   },
+   "postedAt": "2026-12-15T11:57:11.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "暖光客厅里戴棒球帽穿镂空针织衫的女性人像",
+    "en": "Candid living room portrait in sheer knit top and cap"
+   },
+   "summary": {
+    "zh": "作者使用 ChatGPT Images 2.6 生成了一张夜间现代公寓客厅内景的东亚女性写实抓拍风格人像。",
+    "en": "A nighttime indoor candid-style photograph of an East Asian woman in a modern apartment living room, generated with ChatGPT Images 2.6."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/johnAGI168/status/2132807176695509460",
+    "text": "A crisp, candid nighttime indoor still photograph captured in a cozy modern apartment living room — a slightly low-angle vertical medium-three-quarter composition of an East Asian woman standing centered in the room facing straight toward camera, framed from mid-thigh to the off-white ceiling fixture above her head, completely sharp and still with an effortless, flattering real-life presence.\n\nThe East Asian woman has a slender toned waist, full bust, and naturally curvy silhouette, with a delicate dark black-ink botanical tattoo curving along her right ribcage and side waist. Wearing shoulder-length straight silky jet-black hair framing both sides of her face, she looks directly into the camera with refined East Asian features — fair velvety matte skin with soft cool-pink blush across her cheeks, defined dark almond eyes with delicate lashes and a subtle glint at the inner corners, a slender straight nose, and full natural rose-tinted lips softly parted in a confident, subtly playful expression. On her head sits a slightly worn dark navy baseball cap featuring ornate metallic silver gothic-style script embroidery across the front crown. She wears an ultra-cropped, sheer taupe-grey open-knit mesh long-sleeve top slipping naturally off her right shoulder to show her collarbone, with softly ruched flared cuffs and an asymmetrical high hem exposing her bare midriff, while a soft pastel-pink and white fitted bralette reads subtly through the translucent knit. Below, she wears low-rise cozy cream-white plush fleece lounge pants patterned with tiny muted multicolor speckles, tied at her left hip with a pale satin ribbon bow and trailing drawstrings. Standing relaxed and poised, both elbows bend lightly outward with her forearms raised to the sides and her slender hands turned palms-up in a breezy, playful shrug-like gesture.\n\nBehind her stretches a dimly lit, intimate apartment living room at night. A glowing warm amber-yellow globe floor lamp tucked behind the left side of the room casts a rich golden halo across the off-white paneled wall and wraps a cozy warm rim around her hair and right shoulder, while a small dark cross hangs high on the wall behind her right shoulder. A low modern charcoal-grey fabric L-shaped sectional sofa spans the lower background, accented with a few plush cushions, a reddish-pink teddy bear plush, and a small orange plush resting near the right corner. Above her hangs a square brushed-chrome flush-mount ceiling fixture with recessed glass accents switched off in the ambient glow, a slim mirror frame edge sits at far camera-right, and a dark charcoal rug with ornate cream scroll patterns covers the floor beneath her.\n\nClean, soft, flattering neutral-warm frontal room light illuminates her face, eyes, cap embroidery, sheer knit weave, midriff tattoo, and dotted fleece pants evenly and clearly, balancing naturally against the deeper amber glow of the background floor lamp with gentle anatomical shadow falloff along her jawline, collarbones, and waist.\n\nCaptured cleanly on a real full-frame cinema camera with a fast 35mm-equivalent prime lens at a crisp shutter speed — completely sharp and frozen across her face, eyes, hands, and fabric with gentle natural background falloff, wide-latitude dynamic range, subtle warm-amber indoor tungsten color-negative film rendition, fine organic 35mm grain across skin, knitwear, and walls, lifted open shadows, and soft highlight roll-off around the glowing floor lamp, in an M1 cinematic narrative register. Fine, flattering, even matte skin texture with subtle natural pores, faint peach fuzz at the jawline, warm subsurface scattering, strand-by-strand hair, and crisp tactile knit and plush fabric detail. Real photographic frame captured on a real camera in a real apartment — tack-sharp, zero motion blur, zero shutter smear, no CGI, no plastic skin, no waxy AI smoothness, no digital oversharpening."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5074,
+    "likes": 122,
+    "replies": 0,
+    "reposts": 9,
+    "bookmarks": 88,
+    "checkedAt": "2026-12-17T01:19:08.007Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZlA0BBWoAEw0Ty.jpg",
+     "width": 941,
+     "height": 1672
     }
    ],
    "evidence": {
