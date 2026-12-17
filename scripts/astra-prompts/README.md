@@ -20,7 +20,7 @@
    - 两个库以后又收了提到 Astra 6.3 的作品：`node scripts/astra-prompts/seed-from-libs.mjs` 会列出没定题材的 ID，补进 `seed-curation.json`（不补也行：组装时跳过，每日收录通常自己也会收到）。
    - 发布前（12-11 之前）的帖子：12-10 已经有人在 Codex 里用上并写明是 GPT-6.3 Astra 的照收（以作者自述为准）；只是猜测「快发布了」的、型号前后对不上的不收。
 2. **每日收录**（`daily.mjs`，流程同 Gemini 库，共用 `../opus-prompts/lib/`）：
-   - 搜索 `"GPT-6.3" OR "GPT 6.3" OR "Astra 6.3" OR "6.3 Astra" OR "Astra6.3" OR "GPT6.3" OR "GPT63Astra"`（`lib/media.mjs`），带媒体、点赞 ≥100、浏览 ≥5000，延迟 24 小时，每天最多 80 个。
+   - 搜索 `"GPT-6.3" OR "GPT 6.3" OR "Astra 6.3" OR "6.3 Astra" OR "Astra6.3" OR "GPT6.3" OR "GPT63Astra"`（`lib/media.mjs`），带媒体、点赞 ≥100、浏览 ≥5000，延迟 24 小时。搜索不设条数上限：一次翻不到窗口起点就接着往前搜（2026-12-17 核对过，按整天搜和切成 20 分钟一段搜，结果一条不差）。每次最多判断 300 个（工作流里的 `CAP`，约 70 分钟；本机默认 80）。
    - 作者自己写的正文没提 Astra 6.3 的先剔掉（`lib/profile.mjs` 的 `mentionsModel`，先做 NFKC，认得「𝗚𝗣𝗧-𝟲.𝟯 𝗔𝘀𝘁𝗿𝗮」这种花体字；「GPT-6.3」后面跟 Sol / Terra / mini / nano 的不算）；没有视频的剔掉；种子里已经有的跳过；官方 / 平台账号（OpenAI、ChatGPT、sama…）在 `PLATFORM_HANDLES` 里剔掉。
    - 分类（`prompts/classify.md`）按题材分，同题对比照收；只收 Astra 6.3 写代码做的和它剪的，Sora / Veo / Seedance 直接出的片、识字测试、只做了一小部分的不收。
    - 抓作者回复 → 定位提示词 → 代码逐字对账 → Jev 审核（`JEV_PROFILE`）→ 拿不准的交 Opus 终审，终审不可用留在 `data/pending.json`，下次先补。
@@ -30,7 +30,11 @@
 
 在 `.github/workflows/opus-prompts-daily.yml` 里接在 Gemini 库后面跑（北京 9:17，Vercel Cron 按点触发），所有库一起提交一次，不多一次部署；这一步失败不挡别的库。组装放在 Claude 库和 Gemini 库组装之后，种子拿到的是当天的两个库。只跑这个库或补跑某段时间：手动运行时 `only=astra`，再填 `window_from` / `window_to`。
 
-建库时每日收录还没跑过：12-10 到 12-15 之间、两个库没收到的作品，合并后手动跑 `only=astra` 按天补（`window_from=2026-12-10T00:00Z`、`window_to=2026-12-11T00:00Z`，依次往后）。
+建库后的补跑（2026-12-16 起；Jason「不要设置限制 400」）：手动跑 `only=astra`、`cap=2000`，按段补 12-10 → 12-16 12:00，共 11 段（12-10、12-11 各一整天，之后每段 12 小时，12-15 拆成 00–09、09–24 两段）。
+- 12-10 到 12-12 12:00 这几段在 PR 分支上跑完。12-11 用 `ignore_seen=1` 重跑过一次，第一次被旧的 80 条上限截断了。
+- 12-17 合并上线后，剩下的几段在 main 上接着跑。
+- 合并时把 `data/state.json` 的 `windowEnd` 直接设成 12-16T12:00Z，每日收录从那里接上，不会一次吃 40 小时、被 300 的上限截断。
+- 补跑一段要 25–75 分钟，同一时间只能跑一个（工作流的 concurrency 组）。派发前先确认工作流空闲：排队中的 run 会被新派发的顶掉。
 
 GitHub 公开合集 `zhuyansen/awesome-astra6-3-videos`（2026-12-16 建，名字 Jason 定）的 `.github/workflows/sync.yml` 每天北京 13:30 拉 `src/content/astra-prompts/gpt-6-3-astra.json` 和 `build-repo.mjs` 重新生成，同 Gemini 库：新结果少于上一次的八成就不覆盖。本机看生成结果：`node scripts/astra-prompts/build-repo.mjs /tmp/astra-repo`。
 
@@ -50,7 +54,12 @@ node scripts/astra-prompts/assemble.mjs --write && node scripts/generate-astra-p
 ## 下架与更正
 
 - 种子：`data/seed-curation.json` 的 `dropSeed` 加 ID 和原因。
-- 每日收录的：`data/curation.json`（`dropCase` / `dropPrompt` / `title` / `category`，同 Gemini 库；文件不存在时按空处理，第一次要下架时建）。
+- 每日收录的：`data/curation.json`（`dropCase` / `dropPrompt` / `title` / `category`，同 Gemini 库；2026-12-17 上线前建。当时改了 32 个空泛标题和 10 个题材，下架 2 条转帖。剪电视转播、演出录像的作品没有下架：库里已经有梅西进球分析、Hendrix 吉他教学这类，审核时判法不一，先都留着；要不要只收作者自己素材的，等 Jason 定）。
+- 破例收录（收录规则拦下、但 Jason 点名要收的）：写进 `data/curation.json` 的 `include`（`{ID: {category, title: [中文, 英文], summary: [中文, 英文], prompt?, reason}}`），跑 `node scripts/astra-prompts/include.mjs`（要 `TWITTERAPI_IO_KEY`）。它按 ID 取帖子，写进 candidates / classified / extracted（`via: "manual"`），每日收录就不会再把它们筛掉。`prompt` 只能填帖子正文里的原文，脚本会逐字核对。2026-12-17 收了 4 条，Jason「都收」：
+  - OpenAI 官方发布片；
+  - Higgsfield 的镜头；
+  - nayuengin 的雨夜都市，66 个赞；
+  - 分类器误判的 Dimillian 巴黎地铁。
 - 改完重跑 `assemble.mjs --write` 和 `generate-astra-prompts.mjs`。
 
 ## 还没做

@@ -3,10 +3,62 @@
  "model": "GPT-6.3 Astra",
  "released": "2026-12-11T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-17T08:37:24.503Z",
- "statsCheckedAt": "2026-12-17T07:03:20.238Z",
- "inclusionRule": "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded.",
+ "updatedAt": "2026-12-17T08:42:04.236Z",
+ "statsCheckedAt": "2026-12-17T08:41:33.968Z",
+ "inclusionRule": "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded. A few posts outside these rules were added by hand (OpenAI's launch film, a platform account's shot, a post under the like threshold); they are listed under include in scripts/astra-prompts/data/curation.json.",
  "cases": [
+  {
+   "id": "2131466959531442389",
+   "url": "https://x.com/OpenAI/status/2131466959531442389",
+   "author": {
+    "handle": "OpenAI",
+    "name": "OpenAI"
+   },
+   "postedAt": "2026-12-11T19:11:38.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "OpenAI 官方发布短片",
+    "en": "OpenAI launch film"
+   },
+   "summary": {
+    "zh": "OpenAI 的 GPT-6.3 Astra 发布短片，正文说这段视频本身也是 Astra 端到端做出来的。",
+    "en": "OpenAI's GPT-6.3 Astra launch film; the post says Astra built this video end to end."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 20308377,
+    "likes": 92708,
+    "replies": 3764,
+    "reposts": 9115,
+    "bookmarks": 22934,
+    "checkedAt": "2026-12-17T08:41:33.968Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131461993253273600/vid/avc1/1280x720/2kckLYsN-AznlCTa.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/media/HZSqUCta8AA8gsE.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 129
+    }
+   ],
+   "evidence": {
+    "via": "manual",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
   {
    "id": "2131710174582960467",
    "url": "https://x.com/xikhar/status/2131710174582960467",
@@ -773,8 +825,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "早期概念演示",
-    "en": "Early concept demo"
+    "zh": "3D 场景、地牢游戏与界面改版合集",
+    "en": "Montage of 3D scenes, a dungeon game and a UI redesign"
    },
    "summary": {
     "zh": "展示了多个用 GPT-6.3 Astra 制作的项目，包括自定义 3D 场景、三人地牢游戏、interleave 界面重设计以及家用服务器负载均衡系统。",
@@ -933,8 +985,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "单次生成作品",
-    "en": "One-shot creation"
+    "zh": "带 3D 与漫游视图的住宅户型图工具",
+    "en": "House floor plan tool with 3D and walkthrough views"
    },
    "summary": {
     "zh": "由 GPT-6.3 Astra 一次生成的作品，未提供更多细节。",
@@ -1768,10 +1820,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "scene3d",
+   "category": "game",
    "title": {
-    "zh": "24 小时持续模式生成作品",
-    "en": "24-hour persistence mode build"
+    "zh": "Linea GT 赛车游戏（Gran Turismo 风格）",
+    "en": "Linea GT, a Gran Turismo-style racing game"
    },
    "summary": {
     "zh": "Skirano 使用 Astra 6.3 的持久模式在 24 小时内通过单条提示词并结合 Blender 制作了赛车游戏 Linea GT。",
@@ -3334,10 +3386,10 @@
    "rivals": [
     "claude"
    ],
-   "category": "scene3d",
+   "category": "ui",
    "title": {
-    "zh": "同提示词生成作品",
-    "en": "Same-prompt generated work"
+    "zh": "液态玻璃位移效果欢迎界面",
+    "en": "Welcome screen with liquid glass displacement"
    },
    "summary": {
     "zh": "对比了 GPT-6.3 Astra 与 Fable 使用 Appllama MCP 制作液态玻璃位移效果欢迎界面的速度；Astra 耗时 7 分钟，Fable 耗时 2 小时 10 分钟。",
@@ -4192,10 +4244,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "scene3d",
+   "category": "game",
    "title": {
-    "zh": "耗时三天构建的作品",
-    "en": "Three-day build project"
+    "zh": "4K 120 FPS Mac 游戏",
+    "en": "4K 120 FPS Mac game"
    },
    "summary": {
     "zh": "作者用 GPT-6.3 Astra 花费三天制作了一款可在 Mac 上以 4K 120FPS 运行的游戏，包含视频剪辑和游戏内音效，配乐来自 @lamorn_music。",
@@ -6055,8 +6107,8 @@
    "rivals": [],
    "category": "game",
    "title": {
-    "zh": "AI 制作的游戏",
-    "en": "Game built with AI"
+    "zh": "第一人称都市开放世界动作游戏",
+    "en": "First-person open-world city action game"
    },
    "summary": {
     "zh": "使用 GPT-6.3 Astra 制作的游戏。",
@@ -7517,8 +7569,8 @@
    "rivals": [],
    "category": "motion",
    "title": {
-    "zh": "客户项目演示",
-    "en": "Client project demo"
+    "zh": "splitting 标志动画",
+    "en": "\"splitting\" logo animation"
    },
    "summary": {
     "zh": "作者分享了一件用 GPT-6.3 Astra 在 6.9 秒内生成的效果展示。",
@@ -8070,6 +8122,56 @@
    ],
    "evidence": {
     "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131480908460957867",
+   "url": "https://x.com/Dimillian/status/2131480908460957867",
+   "author": {
+    "handle": "Dimillian",
+    "name": "Thomas Ricouard"
+   },
+   "postedAt": "2026-12-11T20:07:04.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "sim",
+   "title": {
+    "zh": "巴黎地铁 1:1 实时模拟",
+    "en": "1:1 Paris Métro simulation with live data"
+   },
+   "summary": {
+    "zh": "用持续模式几乎一次做成的巴黎地铁 1:1 模拟，接入实时数据，可以当乘客，也可以自己开车。",
+    "en": "A 1:1 Paris Métro simulation with live data, built almost in one go with a persistent run; ride as a passenger or drive the train."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 137118,
+    "likes": 1465,
+    "replies": 68,
+    "reposts": 122,
+    "bookmarks": 938,
+    "checkedAt": "2026-12-17T08:41:33.968Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131296453607690240/vid/avc1/1536x720/PaLrsY2pbcNVfaC3.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131296453607690240/img/5d1q9G9L0mdOLcHX.jpg",
+     "width": 3840,
+     "height": 1800,
+     "durationSec": 53
+    }
+   ],
+   "evidence": {
+    "via": "manual",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -8897,56 +8999,6 @@
    }
   },
   {
-   "id": "2131467757418131498",
-   "url": "https://x.com/athrix_codes/status/2131467757418131498",
-   "author": {
-    "handle": "athrix_codes",
-    "name": "Athrix ☄️"
-   },
-   "postedAt": "2026-12-11T19:14:48.000Z",
-   "addedAt": "2026-12-16",
-   "lang": "en",
-   "kind": "work",
-   "efforts": [],
-   "rivals": [],
-   "category": "ui",
-   "title": {
-    "zh": "单条提示词生成的界面",
-    "en": "Interface generated from a single prompt"
-   },
-   "summary": {
-    "zh": "作者展示了 GPT-6.3 Astra 的生成结果，未在帖文中公开提示词。",
-    "en": "The creator shared results from GPT-6.3 Astra without publishing the prompt in the thread."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 121209,
-    "likes": 252,
-    "replies": 23,
-    "reposts": 8,
-    "bookmarks": 38,
-    "checkedAt": "2026-12-16T09:33:12.995Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2131467675931152384/vid/avc1/1280x720/pXEobz0Jus4fApOy.mp4",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131467675931152384/img/kpSoJMjStYs-cwBU.jpg",
-     "width": 1920,
-     "height": 1080,
-     "durationSec": 60
-    }
-   ],
-   "evidence": {
-    "via": "daily",
-    "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2131764542120312927",
    "url": "https://x.com/TrungTPhan/status/2131764542120312927",
    "author": {
@@ -9011,8 +9063,8 @@
    "rivals": [],
    "category": "game",
    "title": {
-    "zh": "用 Astra 制作的可玩游戏",
-    "en": "Playable game built with Astra"
+    "zh": "幻想花园世界 3D 游戏",
+    "en": "Fantasy garden world 3D game"
    },
    "summary": {
     "zh": "使用 GPT-6.3 Astra 制作的可玩游戏，作者称通过细致描述自己想表达的世界观完成了创作。",
@@ -10387,8 +10439,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "Three.js 3D 场景",
-    "en": "Three.js 3D scene"
+    "zh": "灯笼池塘中的蓝龙 Three.js 场景",
+    "en": "Blue dragon in a lantern pond, Three.js scene"
    },
    "summary": {
     "zh": "使用 GPT-6.3 Astra 在一小时内通过多轮提示词用 Three.js 构建了一个项目，称相比上一代提升很大。",
@@ -10759,6 +10811,56 @@
    ],
    "evidence": {
     "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2131507598625255747",
+   "url": "https://x.com/higgsfield_ai/status/2131507598625255747",
+   "author": {
+    "handle": "higgsfield_ai",
+    "name": "Higgsfield AI 🧩"
+   },
+   "postedAt": "2026-12-11T21:53:07.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "城市高楼间的玻璃碎片风暴",
+    "en": "Storm of glass shards among city towers"
+   },
+   "summary": {
+    "zh": "Higgsfield 发的镜头，正文说没用视频生成模型，每一帧都是 Astra 写代码渲染的。",
+    "en": "A Higgsfield shot; the post says no video generation was used and Astra wrote every frame in code."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 85170,
+    "likes": 1023,
+    "replies": 56,
+    "reposts": 258,
+    "bookmarks": 269,
+    "checkedAt": "2026-12-17T08:41:33.968Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131505715110191104/vid/avc1/960x720/fPF5vKF6_MeAGurj.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131505715110191104/img/Oo4LJCttZftDf_oy.jpg",
+     "width": 1440,
+     "height": 1080,
+     "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "manual",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -13589,10 +13691,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "ui",
+   "category": "game",
    "title": {
-    "zh": "界面复刻测试",
-    "en": "UI replication test"
+    "zh": "第一人称射击游戏复刻",
+    "en": "First-person shooter game recreation"
    },
    "summary": {
     "zh": "展示了 GPT-6.3 Astra 的模仿复刻能力，未提供具体提示词或细节。",
@@ -13910,8 +14012,8 @@
    "rivals": [],
    "category": "ui",
    "title": {
-    "zh": "单次生成交互式演示",
-    "en": "One-shot interactive demo"
+    "zh": "地球地平线太空画面",
+    "en": "Earth horizon seen from space"
    },
    "summary": {
     "zh": "分享了 GPT-6.3 Astra 的一次性生成作品，未提供提示词或具体细节。",
@@ -14223,8 +14325,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "Three.js 3D 场景",
-    "en": "Three.js 3D scene"
+    "zh": "齿轮机械眼 Three.js 3D 场景",
+    "en": "Three.js mechanical eye with gears"
    },
    "summary": {
     "zh": "GPT Astra 6.3 在 xHigh 模式下用 17 分钟完成了该 Three.js 项目，类似任务做 6 个消耗的额度还不到 1%。",
@@ -16252,8 +16354,8 @@
    "rivals": [],
    "category": "motion",
    "title": {
-    "zh": "GPT-6.3 Astra 作品展示",
-    "en": "GPT-6.3 Astra showcase"
+    "zh": "Live2D 动漫角色动画",
+    "en": "Live2D anime character animation"
    },
    "summary": {
     "zh": "展示 GPT-6.3 Astra 生成结果的简短帖子，未提供具体提示词或制作细节。",
@@ -16726,7 +16828,7 @@
    "rivals": [],
    "category": "motion",
    "title": {
-    "zh": "15 分钟生成的电影感大片",
+    "zh": "电影感短片",
     "en": "Cinematic short film"
    },
    "summary": {
@@ -16990,8 +17092,8 @@
    ],
    "category": "scene3d",
    "title": {
-    "zh": "纯代码 Three.js 3D 场景",
-    "en": "Pure-code Three.js 3D scene"
+    "zh": "纯代码 Three.js 鳞片生物眼部特写",
+    "en": "Pure-code Three.js scaled-creature eye close-up"
    },
    "summary": {
     "zh": "作者对比了 Sonnet 5.6/Next 和 GPT-6.3 Astra 在纯 Three.js 场景上的表现，认为 Sonnet 5.6/Next 在创意和审美上更胜一筹，而 Astra 基础能力更强但较懒惰。",
@@ -19236,8 +19338,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "耗时 41 分钟生成的 3D 作品",
-    "en": "41-minute generated 3D work"
+    "zh": "纽约天际线 3D 场景",
+    "en": "New York skyline 3D scene"
    },
    "summary": {
     "zh": "使用 GPT-6.3 Astra 耗时约 41 分钟制作了一件作品。",
@@ -19513,8 +19615,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "Three.js 3D 场景",
-    "en": "Three.js 3D scene"
+    "zh": "Three.js 星系与环状行星场景",
+    "en": "Three.js galaxy and ringed planet scene"
    },
    "summary": {
     "zh": "作者分享了一个由 GPT-6.3 Astra 结合 Three.js 在 18 分钟内完成的项目。",
@@ -20099,8 +20201,8 @@
    "rivals": [],
    "category": "motion",
    "title": {
-    "zh": "单次生成的视频作品",
-    "en": "One-shot generative video"
+    "zh": "戴礼帽的橙色卡通角色解说动画",
+    "en": "Animation with a top-hatted orange cartoon character"
    },
    "summary": {
     "zh": "作者展示了使用 GPT-6.3 Astra 单次生成（one-shot）的视频作品，但未说明具体内容或公开提示词。",
@@ -20792,10 +20894,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "scene3d",
+   "category": "video",
    "title": {
-    "zh": "首次测试演示",
-    "en": "First test demo"
+    "zh": "KSW 12 格斗赛事集锦剪辑",
+    "en": "KSW 12 fight highlights edit"
    },
    "summary": {
     "zh": "作者展示了 Astra 6.3 的首次测试结果，未说明具体内容或提示词。",
@@ -21429,8 +21531,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "18 分钟一次成型的演示",
-    "en": "One-shot 18-minute demo"
+    "zh": "暴风雨中的独木舟 3D 场景",
+    "en": "Canoe in a thunderstorm 3D scene"
    },
    "summary": {
     "zh": "作者用单次提示词在 18 分钟内生成了一个带环境音效的 Three.js 暴雨雷电与独木舟落水非交互演示场景。",
@@ -21932,56 +22034,6 @@
      "url": "https://video.twimg.com/amplify_video/2131569182156419072/vid/avc1/960x720/LCG1fqx2mOo3hpjp.mp4",
      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131569182156419072/img/kkVB6tAbaLjJGLYv.jpg",
      "width": 1440,
-     "height": 1080,
-     "durationSec": 60
-    }
-   ],
-   "evidence": {
-    "via": "daily",
-    "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2131465283864764802",
-   "url": "https://x.com/ziwenxu_/status/2131465283864764802",
-   "author": {
-    "handle": "ziwenxu_",
-    "name": "Ziwen"
-   },
-   "postedAt": "2026-12-11T19:04:59.000Z",
-   "addedAt": "2026-12-16",
-   "lang": "en",
-   "kind": "work",
-   "efforts": [],
-   "rivals": [],
-   "category": "scene3d",
-   "title": {
-    "zh": "生成的演示作品",
-    "en": "Generated demo"
-   },
-   "summary": {
-    "zh": "作者展示了 Astra 6.3 生成的作品，但未公开提示词或制作过程。",
-    "en": "The creator shared a result generated by Astra 6.3, without stating the prompt or workflow."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 28529,
-    "likes": 372,
-    "replies": 8,
-    "reposts": 9,
-    "bookmarks": 52,
-    "checkedAt": "2026-12-16T09:33:12.995Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2131465191980175360/vid/avc1/1280x720/w4-xggvEEzbronVT.mp4",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131465191980175360/img/Ysp_Mae6AugHdKr_.jpg",
-     "width": 1920,
      "height": 1080,
      "durationSec": 60
     }
@@ -23571,10 +23623,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "scene3d",
+   "category": "motion",
    "title": {
-    "zh": "单次生成的代码场景",
-    "en": "One-shot code-generated scene"
+    "zh": "Omarchy 动态图形作品集短片",
+    "en": "Omarchy motion graphics showreel"
    },
    "summary": {
     "zh": "使用纯代码和官方 SVG 一次性生成的 30 秒 Omarchy 主题动态图形展示视频。",
@@ -24976,8 +25028,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "单提示词生成作品",
-    "en": "Single-prompt creation"
+    "zh": "Blockbench 制作的 Minecraft 风格像素龙",
+    "en": "Minecraft-style pixel dragon built in Blockbench"
    },
    "summary": {
     "zh": "用单个提示词让模型在 Blockbench 中制作了《我的世界》巨龙模型并生成展示视频。",
@@ -25194,8 +25246,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "耗时 24 分钟的生成作品",
-    "en": "24-minute build"
+    "zh": "卡通海港城市 3D 场景",
+    "en": "Cartoon harbor city 3D scene"
    },
    "summary": {
     "zh": "作者展示了用 GPT-6.3 Astra xHigh 耗时 24 分钟生成的作品，随后在回复中贴出的提示词被作者本人更正为发错了会话。",
@@ -25618,8 +25670,8 @@
    "rivals": [],
    "category": "motion",
    "title": {
-    "zh": "Astra 6.3 创意展示",
-    "en": "Astra 6.3 creative showcase"
+    "zh": "晨雾旷野日出场景",
+    "en": "Sunrise over a misty field"
    },
    "summary": {
     "zh": "作者分享了一个用 GPT-6.3 Astra 制作的作品，未提供具体说明或提示词。",
@@ -29715,10 +29767,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "scene3d",
+   "category": "mechanics",
    "title": {
-    "zh": "简短提示词耗时 20 分钟的计算结果",
-    "en": "20-minute calculation result from short prompt"
+    "zh": "塑料射出成型：勺子与叉子的制作过程",
+    "en": "Plastic injection molding of a spoon and fork"
    },
    "summary": {
     "zh": "使用 GPT-6.3 Astra 通过几行提示词在约 20 分钟内计算生成了该结果。",
@@ -30189,8 +30241,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "Three.js 三维场景",
-    "en": "Three.js 3D scene"
+    "zh": "Three.js 彩色火焰中的有翼形象",
+    "en": "Winged figure in rainbow flames, Three.js scene"
    },
    "summary": {
     "zh": "创作者用 GPT-6.3 Astra 和 Three.js 花费 1 小时 10 分钟生成了一个 3D 场景。",
@@ -30414,8 +30466,8 @@
    "rivals": [],
    "category": "scene3d",
    "title": {
-    "zh": "重新打磨的 3D 场景作品",
-    "en": "Refined 3D build, second pass"
+    "zh": "夜晚奇幻城镇 3D 场景",
+    "en": "Fantasy night town 3D scene"
    },
    "summary": {
     "zh": "作者展示了 GPT-6.3 Astra 在此前 GPT-6.2 Astra 生成作品基础上的大幅改进。",
@@ -34730,8 +34782,8 @@
    "rivals": [],
    "category": "ui",
    "title": {
-    "zh": "十二分钟生成的编程作品",
-    "en": "Twelve-minute coded project"
+    "zh": "The Gilded Tide 瓶中帆船体素场景",
+    "en": "The Gilded Tide voxel ship-in-a-bottle scene"
    },
    "summary": {
     "zh": "创作者展示了一个由 GPT-6.3 Astra 在 12 分钟内以 4.65 美元成本生成的项目。",
@@ -36944,8 +36996,8 @@
    "rivals": [],
    "category": "game",
    "title": {
-    "zh": "六秒一键生成的电子游戏",
-    "en": "One-shot video game"
+    "zh": "戴圣诞帽圆球角色的圣诞游戏",
+    "en": "Christmas game with a Santa-hatted round character"
    },
    "summary": {
     "zh": "使用 GPT-6.3 Astra 在 6 秒内一次性生成了一款电子游戏。",
@@ -37744,10 +37796,10 @@
    "rivals": [
     "claude"
    ],
-   "category": "ui",
+   "category": "scene3d",
    "title": {
-    "zh": "手机端单次提示词生成的作品",
-    "en": "One-shotted project on mobile"
+    "zh": "暴风雨海面上的小船 3D 场景",
+    "en": "Rowboat on a stormy sea 3D scene"
    },
    "summary": {
     "zh": "在手机端用 GPT-6.3 Astra 一次生成完成作品，耗时 11 分 56 秒，并提到其成本低于 Fable 5.2。",
@@ -37846,10 +37898,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "motion",
+   "category": "ui",
    "title": {
-    "zh": "开放式惊喜创意作品",
-    "en": "Open-ended surprise creation"
+    "zh": "摄像头手势空中乐器",
+    "en": "Camera-based air musical instrument"
    },
    "summary": {
     "zh": "让 GPT-6.3 Astra 自由发挥，结果它制作了一个通过笔记本摄像头隔空演奏《钟声颂歌》的乐器。",
@@ -39581,6 +39633,61 @@
    }
   },
   {
+   "id": "2131481616233193778",
+   "url": "https://x.com/nayuengin/status/2131481616233193778",
+   "author": {
+    "handle": "nayuengin",
+    "name": "なゆえんじん"
+   },
+   "postedAt": "2026-12-11T20:09:52.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "ja",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "雨夜未来都市到云上日出的镜头短片",
+    "en": "Rainy future city at night rising to a sunrise"
+   },
+   "summary": {
+    "zh": "给了详细的分镜要求，让 Astra 自己写渲染代码、执行并编码成 mp4：从霓虹倒映在湿路面的小巷升到云上的日出。",
+    "en": "Given a detailed shot brief, Astra wrote and ran the rendering code and encoded the mp4 itself, rising from a neon-lit wet alley to a sunrise above the clouds."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/nayuengin/status/2131481616233193778",
+    "text": "動画ファイルそのものを作ってください。成果物は mp4 ファイル1つです。\n\n題材：『雨の未来都市、夜』\n- ネオンの看板が濡れた路面に反射する路地から始まる\n- カメラがゆっくり上昇し、雨の中を進む\n- ビルの谷間を抜けると、雲の上で朝日が昇り始める\n- 最後は都市全体の夜景と朝焼けで終わる\n\n長さは30〜45秒、1280×720 以上、24fps 以上。作り方は任せます（レンダリングするコードを書いて実行し、エンコードまで済ませること）。完成した mp4 のパスを最後に示してください。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 6190,
+    "likes": 66,
+    "replies": 0,
+    "reposts": 6,
+    "bookmarks": 16,
+    "checkedAt": "2026-12-17T08:41:33.968Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2131481429511155713/vid/avc1/1280x720/F1rH8O6AOOrdakmZ.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2131481429511155713/img/pLFg34Gsex7ZdgvJ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 36
+    }
+   ],
+   "evidence": {
+    "via": "manual",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131485494903021889",
    "url": "https://x.com/AdamHoltererer/status/2131485494903021889",
    "author": {
@@ -39643,10 +39750,10 @@
    "kind": "work",
    "efforts": [],
    "rivals": [],
-   "category": "motion",
+   "category": "scene3d",
    "title": {
-    "zh": "50 分钟创意作品",
-    "en": "50-minute creative project"
+    "zh": "古典神庙废墟 3D 场景",
+    "en": "Classical temple ruins 3D scene"
    },
    "summary": {
     "zh": "作者使用 GPT-6.3 Astra 制作的项目，称整个过程仅耗时 50 分钟。",
