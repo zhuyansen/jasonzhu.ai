@@ -93,7 +93,7 @@ cases.sort((a, b) => b.stats.views - a.stats.views);
 const checked = [...C.map((c) => c.checkedAt), ...seeds.map((c) => c.stats.checkedAt)].filter(Boolean).sort().at(-1);
 const now = process.env.OPUS_UPDATED_AT || new Date().toISOString();
 const out = { library: LIBRARY.id, model: LIBRARY.name, released: LIBRARY.released, threshold: 5000, updatedAt: now, statsCheckedAt: checked || now,
-  inclusionRule: "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded.", cases };
+  inclusionRule: "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded. A few posts outside these rules were added by hand (OpenAI's launch film, a platform account's shot, a post under the like threshold); they are listed under include in scripts/astra-prompts/data/curation.json.", cases };
 if (process.argv.includes("--write")) {
   fs.writeFileSync(path.join(D, "added.json"), "{\n" + Object.keys(ADDED).sort().map((k) => `${JSON.stringify(k)}: ${JSON.stringify(ADDED[k])}`).join(",\n") + "\n}\n");
   fs.mkdirSync(`${SITE}/src/content/astra-prompts`, { recursive: true });

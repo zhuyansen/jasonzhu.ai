@@ -1,0 +1,204 @@
+{
+ "_note": "每日收录作品的人工把关（同 Gemini 库）：dropCase 下架 {推文ID: 原因}，dropPrompt 去掉提示词，promptText 换成原帖里的另一段原文，title {ID: [中文, 英文]}，category {ID: 题材}。种子的下架写在 seed-curation.json 的 dropSeed。2026-12-17 上线前：36 个标题只写了「一次生成的作品」「Three.js 3D 场景」这类话、看不出做的是什么的，看过视频封面换成作品本身（33 个改了，3 个看不出保持原样），顺带改了 11 个题材；下架 2 条转帖（剪电视转播、演出录像的不下架：库里已有梅西进球分析、Hendrix 吉他教学这类，标准保持一致，要不要只收作者自己素材的等 Jason 定）。 include：收录规则拦下、但 Jason 点名要收的（12-17「都收」4 条），由 include.mjs 写进 candidates / classified / extracted。",
+ "dropCase": {
+  "2131465283864764802": "转帖：发的是 @sharifshameem 的苏特罗浴场复原（同一段视频，原帖 2131470229683548483 已收），正文没说是自己做的",
+  "2131467757418131498": "转帖：发的是 @sharifshameem 的苏特罗浴场复原（同一段视频，原帖 2131470229683548483 已收），正文没说是自己做的"
+ },
+ "dropPrompt": {},
+ "promptText": {},
+ "promptPrefixFix": {},
+ "title": {
+  "2130941699446734966": [
+   "灯笼池塘中的蓝龙 Three.js 场景",
+   "Blue dragon in a lantern pond, Three.js scene"
+  ],
+  "2131410478731530256": [
+   "纯代码 Three.js 鳞片生物眼部特写",
+   "Pure-code Three.js scaled-creature eye close-up"
+  ],
+  "2131468244158726622": [
+   "Linea GT 赛车游戏（Gran Turismo 风格）",
+   "Linea GT, a Gran Turismo-style racing game"
+  ],
+  "2131476754468397559": [
+   "4K 120 FPS Mac 游戏",
+   "4K 120 FPS Mac game"
+  ],
+  "2131479284850335892": [
+   "暴风雨中的独木舟 3D 场景",
+   "Canoe in a thunderstorm 3D scene"
+  ],
+  "2131482130106773628": [
+   "3D 场景、地牢游戏与界面改版合集",
+   "Montage of 3D scenes, a dungeon game and a UI redesign"
+  ],
+  "2131482311401013591": [
+   "齿轮机械眼 Three.js 3D 场景",
+   "Three.js mechanical eye with gears"
+  ],
+  "2131483496497426749": [
+   "Three.js 星系与环状行星场景",
+   "Three.js galaxy and ringed planet scene"
+  ],
+  "2131493992152088818": [
+   "卡通海港城市 3D 场景",
+   "Cartoon harbor city 3D scene"
+  ],
+  "2131501797529244063": [
+   "KSW 12 格斗赛事集锦剪辑",
+   "KSW 12 fight highlights edit"
+  ],
+  "2131501928890949632": [
+   "Three.js 彩色火焰中的有翼形象",
+   "Winged figure in rainbow flames, Three.js scene"
+  ],
+  "2131502738722996550": [
+   "摄像头手势空中乐器",
+   "Camera-based air musical instrument"
+  ],
+  "2131503341771645090": [
+   "液态玻璃位移效果欢迎界面",
+   "Welcome screen with liquid glass displacement"
+  ],
+  "2131512029043114022": [
+   "戴圣诞帽圆球角色的圣诞游戏",
+   "Christmas game with a Santa-hatted round character"
+  ],
+  "2131522345877569634": [
+   "古典神庙废墟 3D 场景",
+   "Classical temple ruins 3D scene"
+  ],
+  "2131547349813973127": [
+   "戴礼帽的橙色卡通角色解说动画",
+   "Animation with a top-hatted orange cartoon character"
+  ],
+  "2131548839438156118": [
+   "暴风雨海面上的小船 3D 场景",
+   "Rowboat on a stormy sea 3D scene"
+  ],
+  "2131555399749021772": [
+   "塑料射出成型：勺子与叉子的制作过程",
+   "Plastic injection molding of a spoon and fork"
+  ],
+  "2131558535834345569": [
+   "地球地平线太空画面",
+   "Earth horizon seen from space"
+  ],
+  "2131564694372569403": [
+   "第一人称都市开放世界动作游戏",
+   "First-person open-world city action game"
+  ],
+  "2131569781367271769": [
+   "splitting 标志动画",
+   "\"splitting\" logo animation"
+  ],
+  "2131595043450282251": [
+   "Blockbench 制作的 Minecraft 风格像素龙",
+   "Minecraft-style pixel dragon built in Blockbench"
+  ],
+  "2131601376056934424": [
+   "幻想花园世界 3D 游戏",
+   "Fantasy garden world 3D game"
+  ],
+  "2131606865507414464": [
+   "带 3D 与漫游视图的住宅户型图工具",
+   "House floor plan tool with 3D and walkthrough views"
+  ],
+  "2131630139553562813": [
+   "纽约天际线 3D 场景",
+   "New York skyline 3D scene"
+  ],
+  "2131645005865632064": [
+   "夜晚奇幻城镇 3D 场景",
+   "Fantasy night town 3D scene"
+  ],
+  "2131655015723069737": [
+   "The Gilded Tide 瓶中帆船体素场景",
+   "The Gilded Tide voxel ship-in-a-bottle scene"
+  ],
+  "2131674156655951949": [
+   "Omarchy 动态图形作品集短片",
+   "Omarchy motion graphics showreel"
+  ],
+  "2131690028791414870": [
+   "电影感短片",
+   "Cinematic short film"
+  ],
+  "2131692292838715900": [
+   "第一人称射击游戏复刻",
+   "First-person shooter game recreation"
+  ],
+  "2131693062883881127": [
+   "Live2D 动漫角色动画",
+   "Live2D anime character animation"
+  ],
+  "2131716706783687047": [
+   "晨雾旷野日出场景",
+   "Sunrise over a misty field"
+  ]
+ },
+ "category": {
+  "2131468244158726622": "game",
+  "2131476754468397559": "game",
+  "2131501797529244063": "video",
+  "2131502738722996550": "ui",
+  "2131503341771645090": "ui",
+  "2131522345877569634": "scene3d",
+  "2131548839438156118": "scene3d",
+  "2131555399749021772": "mechanics",
+  "2131674156655951949": "motion",
+  "2131692292838715900": "game"
+ },
+ "referenceAssets": [],
+ "include": {
+  "2131466959531442389": {
+   "category": "motion",
+   "title": [
+    "OpenAI 官方发布短片",
+    "OpenAI launch film"
+   ],
+   "summary": [
+    "OpenAI 的 GPT-6.3 Astra 发布短片，正文说这段视频本身也是 Astra 端到端做出来的。",
+    "OpenAI's GPT-6.3 Astra launch film; the post says Astra built this video end to end."
+   ],
+   "reason": "官方账号（OpenAI）按规则不收；@zhouluobo 精选第 1 条，Jason 12-17「都收」"
+  },
+  "2131507598625255747": {
+   "category": "motion",
+   "title": [
+    "城市高楼间的玻璃碎片风暴",
+    "Storm of glass shards among city towers"
+   ],
+   "summary": [
+    "Higgsfield 发的镜头，正文说没用视频生成模型，每一帧都是 Astra 写代码渲染的。",
+    "A Higgsfield shot; the post says no video generation was used and Astra wrote every frame in code."
+   ],
+   "reason": "平台账号（Higgsfield）按规则不收；@zhouluobo 精选第 12 条「纯代码粒子城」，Jason 12-17「都收」"
+  },
+  "2131481616233193778": {
+   "category": "motion",
+   "title": [
+    "雨夜未来都市到云上日出的镜头短片",
+    "Rainy future city at night rising to a sunrise"
+   ],
+   "summary": [
+    "给了详细的分镜要求，让 Astra 自己写渲染代码、执行并编码成 mp4：从霓虹倒映在湿路面的小巷升到云上的日出。",
+    "Given a detailed shot brief, Astra wrote and ran the rendering code and encoded the mp4 itself, rising from a neon-lit wet alley to a sunrise above the clouds."
+   ],
+   "prompt": "動画ファイルそのものを作ってください。成果物は mp4 ファイル1つです。\n\n題材：『雨の未来都市、夜』\n- ネオンの看板が濡れた路面に反射する路地から始まる\n- カメラがゆっくり上昇し、雨の中を進む\n- ビルの谷間を抜けると、雲の上で朝日が昇り始める\n- 最後は都市全体の夜景と朝焼けで終わる\n\n長さは30〜45秒、1280×720 以上、24fps 以上。作り方は任せます（レンダリングするコードを書いて実行し、エンコードまで済ませること）。完成した mp4 のパスを最後に示してください。",
+   "reason": "66 个赞，不到收录门槛 100；@zhouluobo 精选第 14 条，Jason 12-17「都收」"
+  },
+  "2131480908460957867": {
+   "category": "sim",
+   "title": [
+    "巴黎地铁 1:1 实时模拟",
+    "1:1 Paris Métro simulation with live data"
+   ],
+   "summary": [
+    "用持续模式几乎一次做成的巴黎地铁 1:1 模拟，接入实时数据，可以当乘客，也可以自己开车。",
+    "A 1:1 Paris Métro simulation with live data, built almost in one go with a persistent run; ride as a passenger or drive the train."
+   ],
+   "reason": "分类器误判成「转发官方演示」（作者写的是自己用持续模式做的），12-17 核对漏收时发现，Jason「都收」"
+  }
+ }
+}
