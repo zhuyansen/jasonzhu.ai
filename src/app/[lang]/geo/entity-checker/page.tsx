@@ -3,8 +3,8 @@ import Link from "@/components/Link";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import top50Data from "@/data/indexes/top50-ai-ceos-entity-2026-12.json";
-import YouTubeFacade from "@/components/YouTubeFacade";
-import { ENTITY_AUDIT_VIDEO, clock, videoObjectLd, watchUrl } from "@/lib/videos";
+import VideoWalkthrough from "@/components/VideoWalkthrough";
+import { ENTITY_AUDIT_VIDEO, videoObjectLd } from "@/lib/videos";
 import EntityCheckerClient from "./EntityCheckerClient";
 
 const PATH = "/geo/entity-checker";
@@ -191,35 +191,7 @@ export default async function GeoEntityCheckerPage({
         }}
       />
 
-      {!isZh && (
-        <section aria-labelledby="entity-checker-video-heading" className="mt-14 space-y-4">
-          <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-              Video walkthrough · {clock(ENTITY_AUDIT_VIDEO.durationSeconds)}
-            </p>
-            <h2 id="entity-checker-video-heading" className="text-xl md:text-2xl font-bold text-gray-900">
-              {ENTITY_AUDIT_VIDEO.title}
-            </h2>
-            <p className="text-sm text-gray-600 leading-relaxed max-w-3xl">{ENTITY_AUDIT_VIDEO.description}</p>
-          </div>
-          <YouTubeFacade id={ENTITY_AUDIT_VIDEO.id} title={ENTITY_AUDIT_VIDEO.title} lang="en" />
-          <ol className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 text-sm">
-            {ENTITY_AUDIT_VIDEO.chapters.map((chapter) => (
-              <li key={chapter.start}>
-                <a
-                  href={watchUrl(ENTITY_AUDIT_VIDEO.id, chapter.start)}
-                  target="_blank"
-                  rel="noopener"
-                  className="text-gray-700 hover:text-emerald-700"
-                >
-                  <span className="font-mono text-gray-500 mr-2">{clock(chapter.start)}</span>
-                  {chapter.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      {!isZh && <VideoWalkthrough video={ENTITY_AUDIT_VIDEO} headingId="entity-checker-video-heading" className="mt-14" />}
 
       <section
         aria-labelledby="entity-checker-faq-heading"
