@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-17T01:17:20.287Z",
- "statsCheckedAt": "2026-12-17T01:17:20.287Z",
+ "updatedAt": "2026-12-18T01:17:21.597Z",
+ "statsCheckedAt": "2026-12-18T01:17:21.597Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -1610,6 +1610,54 @@
     "width": 720,
     "height": 900,
     "durationSec": 17
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133031964299125133",
+   "url": "https://x.com/promptprxncess/status/2133031964299125133",
+   "author": {
+    "handle": "promptprxncess",
+    "name": "emily ʚଓ"
+   },
+   "postedAt": "2026-12-16T02:50:24.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "快速绘画延时动画",
+    "en": "Speed painting animation"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的速涂作品，基于原有画作作为参考图生成。",
+    "en": "A speed painting created with Claude Opus 5.5 using an app that started from an original drawing as a reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 1385827,
+    "likes": 405,
+    "replies": 284,
+    "reposts": 27,
+    "bookmarks": 181,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133030419666702336/img/JJIngB0lCwnd0LyB.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133030419666702336/vid/avc1/720x720/jTdtRAVCmfh_aOjZ.mp4?tag=29",
+    "width": 720,
+    "height": 720,
+    "durationSec": 47
    },
    "evidence": {
     "via": "daily",
@@ -9142,6 +9190,59 @@
     "width": 720,
     "height": 1022,
     "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133232180314669119",
+   "url": "https://x.com/redp314/status/2133232180314669119",
+   "author": {
+    "handle": "redp314",
+    "name": "Paolo Rosson"
+   },
+   "postedAt": "2026-12-16T16:05:59.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "本地语音控制手机智能体",
+    "en": "Local voice-controlled phone agent"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 构建的本地语音控制安卓自动化应用，复刻了 OpenAI 的 Skydive，底层结合了 llama.cpp 上的 Sico-GUI-4B 和 Fluid Pro。",
+    "en": "A local voice-controlled Android automation app recreating OpenAI's Skydive, built with Claude Opus 5.5 using Sico-GUI-4B on llama.cpp and Fluid Pro."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sico-GUI-4B",
+    "llama.cpp",
+    "FluidVoice",
+    "Fluid Pro"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 362524,
+    "likes": 3812,
+    "replies": 154,
+    "reposts": 316,
+    "bookmarks": 2904,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133232076316966913/img/Hx0yZpP-unk7wKaG.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133232076316966913/vid/avc1/1280x720/Y_Et5gq73ifZPwqz.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 91
    },
    "evidence": {
     "via": "daily",
@@ -19601,6 +19702,56 @@
    }
   },
   {
+   "id": "2133009819011334172",
+   "url": "https://x.com/toonnnyyyyl/status/2133009819011334172",
+   "author": {
+    "handle": "toonnnyyyyl",
+    "name": "Tony"
+   },
+   "postedAt": "2026-12-16T01:22:24.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "ro",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "AI测谎仪对决伊丽莎白·霍姆斯",
+    "en": "AI lie detector vs Elizabeth Holmes"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 和 Astra 6.3 制作的 AI 测谎仪演示，测试对象为 Elizabeth Holmes。",
+    "en": "An AI lie detector demonstration against Elizabeth Holmes, made with Claude Opus 5.5 and Astra 6.3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 164736,
+    "likes": 669,
+    "replies": 22,
+    "reposts": 60,
+    "bookmarks": 597,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133009775239606272/img/e14kTrpr-c8V3kxd.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133009775239606272/vid/avc1/720x1228/5GdDZSIkXSaC4EfL.mp4?tag=29",
+    "width": 720,
+    "height": 1228,
+    "durationSec": 51
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2130384145708720362",
    "url": "https://x.com/0xJeyx/status/2130384145708720362",
    "author": {
@@ -20374,6 +20525,63 @@
     "width": 1280,
     "height": 720,
     "durationSec": 62
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133273146861953312",
+   "url": "https://x.com/Wytsekoetse/status/2133273146861953312",
+   "author": {
+    "handle": "Wytsekoetse",
+    "name": "Wytse Koetse 🎬"
+   },
+   "postedAt": "2026-12-16T18:48:47.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "年末AI短片作品",
+    "en": "Year-end AI short film"
+   },
+   "summary": {
+    "zh": "通过 MCP 由 Claude Opus 5.5 驱动生成的短片，结合了 Seedream 5.5、Seedance 2.5、Suno、ElevenLabs 和 Adobe Creative Cloud。",
+    "en": "A short film generated through Claude Opus 5.5 via MCP, combining Seedream 5.5, Seedance 2.5, Suno, ElevenLabs, and Adobe Creative Cloud."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.2 Sol",
+    "Seedream 5.5",
+    "GPT Image 2.6",
+    "Seedance 2.5",
+    "Suno",
+    "ChatGPT",
+    "ElevenLabs",
+    "Adobe Creative Cloud"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 159643,
+    "likes": 1332,
+    "replies": 224,
+    "reposts": 157,
+    "bookmarks": 998,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133271629446647808/img/cwXFeR0b_42RvoBj.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133271629446647808/vid/avc1/1678x720/WwKKZBT7yiPmHfVK.mp4?tag=29",
+    "width": 1678,
+    "height": 720,
+    "durationSec": 326
    },
    "evidence": {
     "via": "daily",
@@ -63942,6 +64150,57 @@
    }
   },
   {
+   "id": "2133274127985258816",
+   "url": "https://x.com/low_perplexity/status/2133274127985258816",
+   "author": {
+    "handle": "low_perplexity",
+    "name": "Arthur"
+   },
+   "postedAt": "2026-12-16T18:52:41.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "五阶魔方求解模型对比",
+    "en": "5x5 Rubik's cube solving comparison"
+   },
+   "summary": {
+    "zh": "在不使用求解器的情况下，对比 Claude Opus 5.5、GPT-6.3 Astra 和 DeepSeek V4.1 Flash 还原五阶魔方的表现。",
+    "en": "A 5x5 Rubik's cube solving comparison between Claude Opus 5.5, GPT-6.3 Astra, and DeepSeek V4.1 Flash without a solver."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "DeepSeek V4.1 Flash"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 46306,
+    "likes": 291,
+    "replies": 21,
+    "reposts": 19,
+    "bookmarks": 55,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133274088286146560/img/FZLA-Vdv5FLgIJEK.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133274088286146560/vid/avc1/720x900/JSB0vbzFgTmeQht0.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103441866717073637",
    "url": "https://x.com/AIPlus_AISchool/status/2103441866717073637",
    "author": {
@@ -82743,6 +83002,58 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133314735604953096",
+   "url": "https://x.com/jony_palino/status/2133314735604953096",
+   "author": {
+    "handle": "jony_palino",
+    "name": "Jony Palino"
+   },
+   "postedAt": "2026-12-16T21:34:02.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "四款大模型效果对比测试",
+    "en": "Four-model output comparison"
+   },
+   "summary": {
+    "zh": "DeepSeek V4.1 Flash 1214、Claude Opus 5.5、DeepSeek V4.1 Flash 与 MiniMax M4 的生成效果对比。",
+    "en": "A comparison of outputs from DeepSeek V4.1 Flash 1214, Claude Opus 5.5, DeepSeek V4.1 Flash, and MiniMax M4."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash 1214",
+    "DeepSeek V4.1 Flash",
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 30993,
+    "likes": 220,
+    "replies": 23,
+    "reposts": 22,
+    "bookmarks": 40,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133312840656154624/img/OLYNuSLDo6YWeGWm.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133312840656154624/vid/avc1/720x720/WQJaNf5R_lrbOTOu.mp4?tag=29",
+    "width": 720,
+    "height": 720,
+    "durationSec": 14
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -114204,6 +114515,61 @@
    }
   },
   {
+   "id": "2133164968040440050",
+   "url": "https://x.com/vib3coded/status/2133164968040440050",
+   "author": {
+    "handle": "vib3coded",
+    "name": "Vib3Coded"
+   },
+   "postedAt": "2026-12-16T11:38:55.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "果冻岛上的东京模型对比",
+    "en": "Tokyo on a jelly island model comparison"
+   },
+   "summary": {
+    "zh": "一个将东京微缩景观置于半透明果冻块中的交互式 3D 立体场景，作者分别使用 Claude Opus 5.5 和 GPT-6.3 Astra 生成单文件 WebGPU 网页应用。",
+    "en": "An interactive 3D diorama of Tokyo inside a translucent jelly block, built as a single-file WebGPU app using Claude Opus 5.5 and GPT-6.3 Astra."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/vib3coded/status/2133165690072780813",
+    "text": "Create “Tokyo Jelly”, a premium interactive 3D diorama\nin the MATERIAL STUDIES series.\n\nDeliver a single self-contained HTML file using native\nWebGPU, WGSL shaders, JavaScript, HTML and CSS.\nEverything must be procedural and work offline.\n\nART DIRECTION\n\nImagine a miniature Tokyo trapped inside a glossy,\ntranslucent block of colorful jelly. A bustling Japanese\nscramble crossing sits on top, while illuminated subway\ntrains travel through the transparent underground layers.\n\nCreate a luxurious, playful architectural miniature with\ncinematic lighting, realistic refraction, soft shadows,\nsuspended bubbles and candy-like materials.\n\nTHE CITY\n\n- Detailed orange-and-white Tokyo Tower with latticework.\n- Twelve unique commercial buildings.\n- Japanese neon signs and illustrated billboards.\n- Animated cars, taxis and buses.\n- Working traffic lights and pedestrian crossings.\n- Pedestrians carrying colorful umbrellas.\n- Cherry blossom trees, vending machines and streetlights.\n- Two illuminated subway trains running continuously\nthrough underground tunnels.\n\nDAY AND NIGHT MODES\n\nAdd a beautiful segmented Day / Night toggle with\nsun and moon icons.\n\nNight mode:\n- Deep midnight background #0d0c17.\n- Vibrant pink, cyan and purple neon.\n- Glowing windows and illuminated Tokyo Tower.\n- Rain, puddles and realistic neon reflections.\n- Dark translucent interface panels.\n\nDay mode:\n- Bright pearl-white background #f3f3f7.\n- Warm natural sunlight and soft directional shadows.\n- Blue reflective glass and detailed building facades.\n- Bright pink cherry blossoms.\n- Light frosted-glass controls with dark typography.\n- Reduced neon intensity and illuminated subway tunnels.\n\nSmoothly transition the entire environment, background,\nmaterials, shadows and interface between both modes.\n\nINTERACTION AND PHYSICS\n\n- Drag the jelly sides to tilt and wobble the city.\n- Pull buildings and watch them spring back.\n- Tap the streets to create traveling ripples.\n- Tap traffic lights to stop traffic.\n- Tap trains to activate Express mode.\n- Orbit freely and zoom using mouse or touch.\n- Simulate realistic damped jelly deformation.\n\nINTERFACE\n\nUse a sophisticated minimalist editorial layout.\n\nTop left:\nMATERIAL STUDIES\nTokyo\nJelly.\n\nLarge italic serif typography with a pink period.\n\nRight-side floating glass control panel:\n- Shake\n- All red\n- Express\n- Live traffic statistics\n- Sakura, Glacier and Sunset color palettes\n- Rainfall slider\n- Traffic slider\n- Firmness slider\n- Reset, Pause and Reset view\n\nAdd procedural ambient rain, traffic and subway sounds\nwith a mute button. Support responsive mobile layouts.\n\nRENDERING QUALITY\n\nUse HDR lighting, physically inspired reflections,\nrefraction, Fresnel highlights, subtle bloom, antialiasing,\nsoft contact shadows and smooth real-time animation.\n\nThe final result should feel like an expensive collectible\nminiature, a cinematic interactive art installation and\na satisfying jelly physics playground.\n\nReturn the complete functional HTML file with all code\nembedded. No external dependencies, placeholder objects\nor unfinished interactions."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18441,
+    "likes": 120,
+    "replies": 41,
+    "reposts": 16,
+    "bookmarks": 46,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133163944390889472/img/SxtW2ZaCVjcbl-dJ.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133163944390889472/vid/avc1/720x810/5cyNaeJSgewdDHaL.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2112995029337936362",
    "url": "https://x.com/EnvolDev/status/2112995029337936362",
    "author": {
@@ -123802,6 +124168,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 100
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133025485601026403",
+   "url": "https://x.com/aura_uniiiii/status/2133025485601026403",
+   "author": {
+    "handle": "aura_uniiiii",
+    "name": "Mimo🍀"
+   },
+   "postedAt": "2026-12-16T02:24:40.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "zh",
+   "models": [
+    "fable-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "鹈鹕进化学说与宇宙本质动画",
+    "en": "Pelican evolution from single cell to cosmos"
+   },
+   "summary": {
+    "zh": "一个关于“鹈鹕进化学说”的作品，内容从单细胞生物延伸到宇宙本质，使用 Fable 5.5 制作。",
+    "en": "A work about pelican evolution theory, from single-celled organisms to the nature of the universe, created with Fable 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 15649,
+    "likes": 116,
+    "replies": 40,
+    "reposts": 4,
+    "bookmarks": 22,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133025253886746624/img/IlTge2-2kwOqfShl.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133025253886746624/vid/avc1/1280x720/gqdIHrdcj4-ZQeR4.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 30
    },
    "evidence": {
     "via": "daily",
@@ -149476,6 +149890,57 @@
    }
   },
   {
+   "id": "2133247103035982115",
+   "url": "https://x.com/Lumitri_x/status/2133247103035982115",
+   "author": {
+    "handle": "Lumitri_x",
+    "name": "Lumitrix"
+   },
+   "postedAt": "2026-12-16T17:05:17.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D狐娘模型拆分与绑定对比",
+    "en": "3D fox girl mesh splitting and rigging comparison"
+   },
+   "summary": {
+    "zh": "一个狐狸女孩 3D 角色的拆分、Blender 重建与绑定动画测试，作者对比了 Claude Opus 5.5 与 GPT-6.3 Astra 的处理效果。",
+    "en": "A 3D fox girl character split into parts and rebuilt, rigged, and animated in Blender, comparing results from Claude Opus 5.5 and GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9997,
+    "likes": 154,
+    "replies": 0,
+    "reposts": 23,
+    "bookmarks": 155,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133246896659415040/img/d-yaGw9PWFork65S.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133246896659415040/vid/avc1/720x810/tEDMEV23FVxuMZEm.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 33
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102781807179735211",
    "url": "https://x.com/higgsfield_ai/status/2102781807179735211",
    "author": {
@@ -153593,6 +154058,54 @@
     "width": 720,
     "height": 1564,
     "durationSec": 79
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133132892461203555",
+   "url": "https://x.com/nono_ai_archive/status/2133132892461203555",
+   "author": {
+    "handle": "nono_ai_archive",
+    "name": "노노아카이브"
+   },
+   "postedAt": "2026-12-16T09:31:27.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "ko",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "交互式孔版印刷字体海报",
+    "en": "Interactive risograph typography poster"
+   },
+   "summary": {
+    "zh": "一个响应式字体排印交互海报作品，支持拖拽留下轨迹与孔版印刷风格排版，使用 Claude Opus 5.5 制作。",
+    "en": "An interactive responsive typography poster with drag trails and risograph-style type, created with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9142,
+    "likes": 229,
+    "replies": 3,
+    "reposts": 27,
+    "bookmarks": 144,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133131222209724416/img/FXe5A-dKOD4uKm7-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133131222209724416/vid/avc1/1318x720/CZ9stwF6-XE2tVcd.mp4?tag=29",
+    "width": 1318,
+    "height": 720,
+    "durationSec": 95
    },
    "evidence": {
     "via": "daily",
@@ -158644,6 +159157,61 @@
     "width": 960,
     "height": 720,
     "durationSec": 19
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133277779592712656",
+   "url": "https://x.com/if1ndretard/status/2133277779592712656",
+   "author": {
+    "handle": "if1ndretard",
+    "name": "Bungki"
+   },
+   "postedAt": "2026-12-16T19:07:11.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "宿傩对战斑动画短片",
+    "en": "Sukuna vs Madara anime fight animation"
+   },
+   "summary": {
+    "zh": "一段 45 秒的宿傩对战斑的动画打斗视频，先生成关键帧，再由 Claude Opus 5.5 编写 32 个分镜提示词并在 Kling 4.5 中一次生成。",
+    "en": "A 45-second anime fight video between Sukuna and Madara generated on Kling 4.5 using a keyframe and a 32-shot prompt written by Claude Opus 5.5."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/if1ndretard/status/2133596987778117862",
+    "text": "STEP 1: make the key frame (image model, 16:9)\n\nScreenshot from Jujutsu Kaisen Season 2 (MAPPA Shibuya arc): thin clean linework, flat cel shading with hard two-tone shadows, desaturated palette, crimson and violet glow, light bloom, film grain. Night, a ruined city avenue split open, burning cars, rain. Frame zero of a clash: Ryomen Sukuna lower-left foreground, huge and close, pink spiky hair, four red eyes, black face tattoo lines, white kimono with dark scarf, arm swung forward in a slash, a crimson arc of cleaving energy leaving his fingers. Upper-right, diving down at him: Madara Uchiha drawn in the same JJK style, very long wild spiky black hair, red segmented samurai armor, red tomoe eyes, gunbai war fan raised, a translucent blue armored spirit ribcage forming around him. Between them only a few meters: air compressed into a transparent ripple ring, rain drops and rubble frozen midair, white speed lines. Extreme diagonal perspective. No text, no watermark.\n\nSTEP 2: Kling 4.5, that image as the first frame, 45 s\n\nStrictly use the provided image as frame one and the only reference for both characters, art style, linework, cel shading, palette and lighting; motion starts at 0.01s, no cut-in. 2D theatrical TV-anime fight, 45s, 32 shots ~1.4s each. KING (left): pink spiky hair, four red eyes, black face tattoos, white kimono. WARLORD (right): long wild black hair, red segmented armor, red tomoe eyes, war fan. King's power always crimson cuts; Warlord's always blue spirit armor and orange fire. Each shot one full action chain: wind-up, contact with body deformation and shock ring, 2-frame freeze plus 2 black-white impact frames, knockback through the city, inertia stop. Animate on 3s for wind-ups, on 1s for hits. Real-time speed, no slow motion.\nACT 1 (0-9s)\n1 The crimson arc meets the blue ribcage: armor bends, shock ring, freeze, King's sleeve tears.\n2 Warlord's fan swats the arc away; it slices a skyscraper diagonally, top half sliding.\n3 King grins, flicks two fingers: rain drops split in grids of tiny cuts toward the Warlord.\n4 Blue ribs absorb the cuts in sparks; Warlord lands, asphalt cracking in a ring.\n5 Close-up: Warlord's mouth; a wave of orange fire floods the avenue.\n6 King walks through the fire, cuts the flames into cubes that fall apart.\nACT 2 (9-18s)\n7 Warlord slams palms down: giant trees burst up through the street.\n8 Trunks lash at the King; he dices each one midair, wood chips raining.\n9 A root catches his ankle, hurls him through three buildings, walls exploding in sequence.\n10 King skids to a stop on a wall, licks blood from his lip, four eyes narrowing.\n11 He dashes, crimson afterimage; fist into the Warlord's cheek, face distorting, freeze.\n12 Warlord flies back, plows a trench through cars, flips upright with the fan.\n13 Fan strike reflects a cut back; it scars the King's chest.\n14 Both laugh; camera orbit 360 around them through falling rain.\nACT 3 (18-28s)\n15 Extreme close-up: Warlord's eyes ripple to purple rings.\n16 The blue spirit becomes a full giant armored samurai with twin blades, towering over the city.\n17 Twin blades slam down; the King crosses both arms, ground caving in a crater.\n18 King pushes the blades up, kimono shredding, cuts climbing the giant's arm.\n19 The giant's forearm splits; blue shards rain like glass.\n20 Warlord raises a hand: the clouds tear open, a colossal burning meteor descends.\n21 Low angle: King looks up, smiles, draws a bow of crimson flame.\n22 A flaming arrow pierces the meteor; it explodes, shockwave flattening blocks.\nACT 4 (28-38s)\n23 Silence. King forms a hand seal: the world drops into a black lake of blood.\n24 A towering shrine of mouths and skulls rises behind him, crimson sky.\n25 Invisible cuts fill the whole space: buildings shred into cubes.\n26 The giant spirit samurai is minced layer by layer, armor peeling.\n27 Warlord shields with the fan, cuts racing across his armor, hair flying.\n28 He bursts from the cloud of slices, bloodied, still smiling.\n29 Second meteor and the giant samurai rebuilt in purple flame charge together.\nACT 5 (38-45s)\n30 Both rush: crimson fist and purple blade collide, a sphere shockwave erases the street; 0.3s white negative frame.\n31 Smoke clears: two craters, both standing, breathing hard.\n32 King wipes blood, Warlord rests the fan on his shoulder; they grin and step forward again.\nAudio: native Japanese voices, taiko and distorted rock score, slicing whistles, fire roar, cracking wood, a vacuum silence before shot 30, then a huge bass explosion.\nNo text, subtitles, logos or watermarks."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Kling 4.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8122,
+    "likes": 215,
+    "replies": 2,
+    "reposts": 33,
+    "bookmarks": 123,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133277636545912832/img/MjPwgcNxK_SwnMb8.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133277636545912832/vid/avc1/1280x720/acdfNaRKdszETlp1.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 45
    },
    "evidence": {
     "via": "daily",

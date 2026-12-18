@@ -2,8 +2,8 @@
  "library": "claude-animation",
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-15T20:19:10.511Z",
- "statsCheckedAt": "2026-12-15T20:19:10.511Z",
+ "updatedAt": "2026-12-18T01:17:21.597Z",
+ "statsCheckedAt": "2026-12-18T01:17:21.597Z",
  "inclusionRule": "Selected from the Claude 5.5 library (original post by the creator, video attached, >= 5000 views, creator says a Claude 5.5 model made it): works whose output is an animation — motion graphics, animated explainers, cartoon and character stories, 3D animation, web/UI motion, code and math animation. Interactive apps, playable games, static images and live-action clips from video-generation models are left out. Rule in scripts/animation-prompts/assemble.mjs, manual overrides in data/curation.json.",
  "cases": [
   {
@@ -667,6 +667,57 @@
      "width": 720,
      "height": 900,
      "durationSec": 17
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133031964299125133",
+   "url": "https://x.com/promptprxncess/status/2133031964299125133",
+   "author": {
+    "handle": "promptprxncess",
+    "name": "emily ʚଓ"
+   },
+   "postedAt": "2026-12-16T02:50:24.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "motion",
+   "sourceCategory": "art3d",
+   "title": {
+    "zh": "快速绘画延时动画",
+    "en": "Speed painting animation"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的速涂作品，基于原有画作作为参考图生成。",
+    "en": "A speed painting created with Claude Opus 5.5 using an app that started from an original drawing as a reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 1385827,
+    "likes": 405,
+    "replies": 284,
+    "reposts": 27,
+    "bookmarks": 181,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133030419666702336/vid/avc1/720x720/jTdtRAVCmfh_aOjZ.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133030419666702336/img/JJIngB0lCwnd0LyB.jpg",
+     "width": 720,
+     "height": 720,
+     "durationSec": 47
     }
    ],
    "evidence": {
@@ -7269,6 +7320,66 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "selectedBy": "motion-category",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133273146861953312",
+   "url": "https://x.com/Wytsekoetse/status/2133273146861953312",
+   "author": {
+    "handle": "Wytsekoetse",
+    "name": "Wytse Koetse 🎬"
+   },
+   "postedAt": "2026-12-16T18:48:47.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "story",
+   "sourceCategory": "stories",
+   "title": {
+    "zh": "年末AI短片作品",
+    "en": "Year-end AI short film"
+   },
+   "summary": {
+    "zh": "通过 MCP 由 Claude Opus 5.5 驱动生成的短片，结合了 Seedream 5.5、Seedance 2.5、Suno、ElevenLabs 和 Adobe Creative Cloud。",
+    "en": "A short film generated through Claude Opus 5.5 via MCP, combining Seedream 5.5, Seedance 2.5, Suno, ElevenLabs, and Adobe Creative Cloud."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.2 Sol",
+    "Seedream 5.5",
+    "GPT Image 2.6",
+    "Seedance 2.5",
+    "Suno",
+    "ChatGPT",
+    "ElevenLabs",
+    "Adobe Creative Cloud"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 159643,
+    "likes": 1332,
+    "replies": 224,
+    "reposts": 157,
+    "bookmarks": 998,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133271629446647808/vid/avc1/1678x720/WwKKZBT7yiPmHfVK.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133271629446647808/img/cwXFeR0b_42RvoBj.jpg",
+     "width": 1678,
+     "height": 720,
+     "durationSec": 326
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -48374,6 +48485,59 @@
    }
   },
   {
+   "id": "2132961819249840145",
+   "url": "https://x.com/MatinSenPai/status/2132961819249840145",
+   "author": {
+    "handle": "MatinSenPai",
+    "name": "Matin SenPai"
+   },
+   "postedAt": "2026-12-15T22:11:40.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "fa",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "story",
+   "sourceCategory": "stories",
+   "title": {
+    "zh": "日漫风格名人格斗动画",
+    "en": "Anime-style celebrity fight animation"
+   },
+   "summary": {
+    "zh": "使用 Kling 4.5 和 Claude Opus 5.5 制作的马苏德·罗尚帕朱与穆罕默德·霍尔达迪安对决的日式动画风格视频。",
+    "en": "An anime-style fight video featuring Masoud Roshanpazhuh and Mohammad Khordadian, created with Kling 4.5 and Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Kling 4.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16026,
+    "likes": 356,
+    "replies": 19,
+    "reposts": 4,
+    "bookmarks": 74,
+    "checkedAt": "2026-12-17T01:17:20.287Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132956898135613440/vid/avc1/1268x720/TUorbhmuJMmXKn1l.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132956898135613440/img/oIRsiZfsgqKjmxRE.jpg",
+     "width": 1268,
+     "height": 720,
+     "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103599163804098708",
    "url": "https://x.com/chetaslua/status/2103599163804098708",
    "author": {
@@ -48880,6 +49044,57 @@
      "width": 1280,
      "height": 720,
      "durationSec": 100
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133025485601026403",
+   "url": "https://x.com/aura_uniiiii/status/2133025485601026403",
+   "author": {
+    "handle": "aura_uniiiii",
+    "name": "Mimo🍀"
+   },
+   "postedAt": "2026-12-16T02:24:40.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "zh",
+   "models": [
+    "fable-5.5"
+   ],
+   "category": "explainer",
+   "sourceCategory": "education",
+   "title": {
+    "zh": "鹈鹕进化学说与宇宙本质动画",
+    "en": "Pelican evolution from single cell to cosmos"
+   },
+   "summary": {
+    "zh": "一个关于“鹈鹕进化学说”的作品，内容从单细胞生物延伸到宇宙本质，使用 Fable 5.5 制作。",
+    "en": "A work about pelican evolution theory, from single-celled organisms to the nature of the universe, created with Fable 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 15649,
+    "likes": 116,
+    "replies": 40,
+    "reposts": 4,
+    "bookmarks": 22,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133025253886746624/vid/avc1/1280x720/gqdIHrdcj4-ZQeR4.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133025253886746624/img/IlTge2-2kwOqfShl.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 30
     }
    ],
    "evidence": {
@@ -58375,6 +58590,60 @@
    }
   },
   {
+   "id": "2133247103035982115",
+   "url": "https://x.com/Lumitri_x/status/2133247103035982115",
+   "author": {
+    "handle": "Lumitri_x",
+    "name": "Lumitrix"
+   },
+   "postedAt": "2026-12-16T17:05:17.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "anim3d",
+   "sourceCategory": "comparison",
+   "title": {
+    "zh": "3D狐娘模型拆分与绑定对比",
+    "en": "3D fox girl mesh splitting and rigging comparison"
+   },
+   "summary": {
+    "zh": "一个狐狸女孩 3D 角色的拆分、Blender 重建与绑定动画测试，作者对比了 Claude Opus 5.5 与 GPT-6.3 Astra 的处理效果。",
+    "en": "A 3D fox girl character split into parts and rebuilt, rigged, and animated in Blender, comparing results from Claude Opus 5.5 and GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9997,
+    "likes": 154,
+    "replies": 0,
+    "reposts": 23,
+    "bookmarks": 155,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133246896659415040/vid/avc1/720x810/tEDMEV23FVxuMZEm.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133246896659415040/img/d-yaGw9PWFork65S.jpg",
+     "width": 720,
+     "height": 810,
+     "durationSec": 33
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102781807179735211",
    "url": "https://x.com/higgsfield_ai/status/2102781807179735211",
    "author": {
@@ -58632,6 +58901,66 @@
      "width": 1280,
      "height": 720,
      "durationSec": 120
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132757758940209460",
+   "url": "https://x.com/Toshi_nyaruo_AI/status/2132757758940209460",
+   "author": {
+    "handle": "Toshi_nyaruo_AI",
+    "name": "Toshi🎬AI動画💫MV制作🎧"
+   },
+   "postedAt": "2026-12-15T08:40:49.000Z",
+   "addedAt": "2026-12-17",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "anim3d",
+   "sourceCategory": "stories",
+   "title": {
+    "zh": "《奶奶的线》AI动画短片",
+    "en": "Grandma's Line AI short film"
+   },
+   "summary": {
+    "zh": "参加 TapNow 竞赛的动画短片作品，使用 Claude Opus 5.5 编写剧本并配合 Blender 制作动态预览，结合 Atlas、Seedance 2.5、Suno、ElevenLabs 和 CapCut 完成。",
+    "en": "An animated short film for a TapNow contest, scripted and pre-visualized with Claude Opus 5.5 and Blender, using Seedance 2.5, Atlas, Suno, ElevenLabs, and CapCut."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance 2.5",
+    "Blender",
+    "Suno",
+    "ElevenLabs",
+    "CapCut",
+    "Atlas"
+   ],
+   "resources": [
+    "https://app.tapnow.ai/tapflow/view/f8472867?tap_referral=dmToshi"
+   ],
+   "stats": {
+    "views": 9751,
+    "likes": 103,
+    "replies": 4,
+    "reposts": 7,
+    "bookmarks": 16,
+    "checkedAt": "2026-12-17T01:17:20.287Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132756178157633536/vid/avc1/1280x720/YaGFJaJEPwwPU131.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132756178157633536/img/-uo7yXJqmKYjPwQd.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 0
     }
    ],
    "evidence": {
@@ -61599,6 +61928,64 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "selectedBy": "code-video",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133277779592712656",
+   "url": "https://x.com/if1ndretard/status/2133277779592712656",
+   "author": {
+    "handle": "if1ndretard",
+    "name": "Bungki"
+   },
+   "postedAt": "2026-12-16T19:07:11.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "story",
+   "sourceCategory": "stories",
+   "title": {
+    "zh": "宿傩对战斑动画短片",
+    "en": "Sukuna vs Madara anime fight animation"
+   },
+   "summary": {
+    "zh": "一段 45 秒的宿傩对战斑的动画打斗视频，先生成关键帧，再由 Claude Opus 5.5 编写 32 个分镜提示词并在 Kling 4.5 中一次生成。",
+    "en": "A 45-second anime fight video between Sukuna and Madara generated on Kling 4.5 using a keyframe and a 32-shot prompt written by Claude Opus 5.5."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/if1ndretard/status/2133596987778117862",
+    "text": "STEP 1: make the key frame (image model, 16:9)\n\nScreenshot from Jujutsu Kaisen Season 2 (MAPPA Shibuya arc): thin clean linework, flat cel shading with hard two-tone shadows, desaturated palette, crimson and violet glow, light bloom, film grain. Night, a ruined city avenue split open, burning cars, rain. Frame zero of a clash: Ryomen Sukuna lower-left foreground, huge and close, pink spiky hair, four red eyes, black face tattoo lines, white kimono with dark scarf, arm swung forward in a slash, a crimson arc of cleaving energy leaving his fingers. Upper-right, diving down at him: Madara Uchiha drawn in the same JJK style, very long wild spiky black hair, red segmented samurai armor, red tomoe eyes, gunbai war fan raised, a translucent blue armored spirit ribcage forming around him. Between them only a few meters: air compressed into a transparent ripple ring, rain drops and rubble frozen midair, white speed lines. Extreme diagonal perspective. No text, no watermark.\n\nSTEP 2: Kling 4.5, that image as the first frame, 45 s\n\nStrictly use the provided image as frame one and the only reference for both characters, art style, linework, cel shading, palette and lighting; motion starts at 0.01s, no cut-in. 2D theatrical TV-anime fight, 45s, 32 shots ~1.4s each. KING (left): pink spiky hair, four red eyes, black face tattoos, white kimono. WARLORD (right): long wild black hair, red segmented armor, red tomoe eyes, war fan. King's power always crimson cuts; Warlord's always blue spirit armor and orange fire. Each shot one full action chain: wind-up, contact with body deformation and shock ring, 2-frame freeze plus 2 black-white impact frames, knockback through the city, inertia stop. Animate on 3s for wind-ups, on 1s for hits. Real-time speed, no slow motion.\nACT 1 (0-9s)\n1 The crimson arc meets the blue ribcage: armor bends, shock ring, freeze, King's sleeve tears.\n2 Warlord's fan swats the arc away; it slices a skyscraper diagonally, top half sliding.\n3 King grins, flicks two fingers: rain drops split in grids of tiny cuts toward the Warlord.\n4 Blue ribs absorb the cuts in sparks; Warlord lands, asphalt cracking in a ring.\n5 Close-up: Warlord's mouth; a wave of orange fire floods the avenue.\n6 King walks through the fire, cuts the flames into cubes that fall apart.\nACT 2 (9-18s)\n7 Warlord slams palms down: giant trees burst up through the street.\n8 Trunks lash at the King; he dices each one midair, wood chips raining.\n9 A root catches his ankle, hurls him through three buildings, walls exploding in sequence.\n10 King skids to a stop on a wall, licks blood from his lip, four eyes narrowing.\n11 He dashes, crimson afterimage; fist into the Warlord's cheek, face distorting, freeze.\n12 Warlord flies back, plows a trench through cars, flips upright with the fan.\n13 Fan strike reflects a cut back; it scars the King's chest.\n14 Both laugh; camera orbit 360 around them through falling rain.\nACT 3 (18-28s)\n15 Extreme close-up: Warlord's eyes ripple to purple rings.\n16 The blue spirit becomes a full giant armored samurai with twin blades, towering over the city.\n17 Twin blades slam down; the King crosses both arms, ground caving in a crater.\n18 King pushes the blades up, kimono shredding, cuts climbing the giant's arm.\n19 The giant's forearm splits; blue shards rain like glass.\n20 Warlord raises a hand: the clouds tear open, a colossal burning meteor descends.\n21 Low angle: King looks up, smiles, draws a bow of crimson flame.\n22 A flaming arrow pierces the meteor; it explodes, shockwave flattening blocks.\nACT 4 (28-38s)\n23 Silence. King forms a hand seal: the world drops into a black lake of blood.\n24 A towering shrine of mouths and skulls rises behind him, crimson sky.\n25 Invisible cuts fill the whole space: buildings shred into cubes.\n26 The giant spirit samurai is minced layer by layer, armor peeling.\n27 Warlord shields with the fan, cuts racing across his armor, hair flying.\n28 He bursts from the cloud of slices, bloodied, still smiling.\n29 Second meteor and the giant samurai rebuilt in purple flame charge together.\nACT 5 (38-45s)\n30 Both rush: crimson fist and purple blade collide, a sphere shockwave erases the street; 0.3s white negative frame.\n31 Smoke clears: two craters, both standing, breathing hard.\n32 King wipes blood, Warlord rests the fan on his shoulder; they grin and step forward again.\nAudio: native Japanese voices, taiko and distorted rock score, slicing whistles, fire roar, cracking wood, a vacuum silence before shot 30, then a huge bass explosion.\nNo text, subtitles, logos or watermarks."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Kling 4.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8122,
+    "likes": 215,
+    "replies": 2,
+    "reposts": 33,
+    "bookmarks": 123,
+    "checkedAt": "2026-12-18T01:17:21.597Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133277636545912832/vid/avc1/1280x720/acdfNaRKdszETlp1.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133277636545912832/img/MjPwgcNxK_SwnMb8.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 45
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },

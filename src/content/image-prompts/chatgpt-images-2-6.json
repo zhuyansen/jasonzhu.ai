@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-17T01:19:08.007Z",
- "statsCheckedAt": "2026-12-17T01:19:08.007Z",
+ "updatedAt": "2026-12-18T01:19:56.887Z",
+ "statsCheckedAt": "2026-12-18T01:19:56.887Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -428,6 +428,63 @@
      "url": "https://pbs.twimg.com/media/HZVqABbacAEPaFe.jpg",
      "width": 1024,
      "height": 1536
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133273146861953312",
+   "url": "https://x.com/Wytsekoetse/status/2133273146861953312",
+   "author": {
+    "handle": "Wytsekoetse",
+    "name": "Wytse Koetse 🎬"
+   },
+   "postedAt": "2026-12-16T18:48:47.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "男孩在厨房写作业，短片画面",
+    "en": "Boy writing at kitchen counter, short film"
+   },
+   "summary": {
+    "zh": "创作者使用多种 AI 工具制作了一部短片，其中用 Seedream 5.5 和 GPT Image 2.6 生成图像，Seedance 2.5 生成视频，Suno 制作配乐，ElevenLabs 制作音效，并用 Adobe Creative Cloud 进行后期剪辑。",
+    "en": "A short film created using Seedream 5.5 and GPT Image 2.6 for images, Seedance 2.5 for video, Suno for music, ElevenLabs for sound effects, and Adobe Creative Cloud for post-production."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5",
+    "GPT-6.2 Sol",
+    "Claude",
+    "Seedream 5.5",
+    "Seedance 2.5",
+    "Suno",
+    "ElevenLabs",
+    "Adobe Creative Cloud"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 159819,
+    "likes": 1332,
+    "replies": 224,
+    "reposts": 158,
+    "bookmarks": 1001,
+    "checkedAt": "2026-12-18T01:19:56.887Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133271629446647808/vid/avc1/1678x720/WwKKZBT7yiPmHfVK.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133271629446647808/img/cwXFeR0b_42RvoBj.jpg",
+     "width": 3840,
+     "height": 1646,
+     "durationSec": 326
     }
    ],
    "evidence": {
@@ -1450,6 +1507,58 @@
    }
   },
   {
+   "id": "2133155704588632504",
+   "url": "https://x.com/mhdfaran/status/2133155704588632504",
+   "author": {
+    "handle": "mhdfaran",
+    "name": "Farhan"
+   },
+   "postedAt": "2026-12-16T11:02:06.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "Half Day 桃子汽水办公室广告",
+    "en": "Half Day peach soda office commercial"
+   },
+   "summary": {
+    "zh": "创作者在 Dreamina AI 平台制作了一则 15 秒虚构汽水品牌广告，使用 Nano Banana 3 生成产品图，GPT Image 2.6 制作分镜和结尾镜头，并用 HappyWan 生成视频。",
+    "en": "A 15-second commercial for a fictional soda brand made in Dreamina AI using Nano Banana 3 for the product, GPT Image 2.6 for the storyboard and closing shot, and HappyWan for video."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Nano Banana 3",
+    "HappyWan",
+    "Dreamina AI"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 82190,
+    "likes": 191,
+    "replies": 15,
+    "reposts": 11,
+    "bookmarks": 157,
+    "checkedAt": "2026-12-18T01:19:56.887Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133155671722094592/vid/avc1/1280x720/jWCFnluEI3G3JMbR.mp4?tag=16",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133155671722094592/img/ap4aeUPOHtH6gdAh.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 15
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2118263296520519786",
    "url": "https://x.com/tianmakibo/status/2118263296520519786",
    "author": {
@@ -2256,6 +2365,82 @@
      "url": "https://pbs.twimg.com/media/HXvOcWnboAAwE9y.jpg",
      "width": 419,
      "height": 555
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133179304234398081",
+   "url": "https://x.com/VibeEverything/status/2133179304234398081",
+   "author": {
+    "handle": "VibeEverything",
+    "name": "LOOPY"
+   },
+   "postedAt": "2026-12-16T12:35:53.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "ko",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "七款图像模型的角色设定图对比",
+    "en": "Character sheet prompt across seven image models"
+   },
+   "summary": {
+    "zh": "创作者使用相同的两张参考图和提示词，对比了七款 AI 图像模型生成三格角色设定图的效果。",
+    "en": "A comparison of seven AI image models generating a three-panel character reference sheet from the same two reference images and prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/VibeEverything/status/2133179308231549399",
+    "text": "Create one photorealistic 16:9 character reference sheet from two references.\nREFERENCES\nImage 1: identity only (face, gender, hair, skin tone, body proportions).\nImage 2: outfit only (all garments, shoes, accessories). If it shows several looks, use the dominant complete one. Keep construction, layers, silhouette, fabrics, colors, seams, and closures, fitted to the Image 1 body. Fill in hidden details conservatively. Replace any logos or lettering with plain fabric and keep decorative patterns.\nLAYOUT\nThree equal panels side by side on one seamless dark charcoal-grey (#454545) matte studio backdrop with subtle natural light falloff toward the edges. The two full-body figures share the same scale, floor line, and shoulder, hip, and heel heights. Show both shoes in full.\nLEFT: Tight close-up head-and-shoulders portrait cropped just below the shoulders, with very tight headroom (the top of the hair nearly touching the upper edge of the frame) so the face dominates the panel. Shoulders stay mostly facing forward (at most a subtle 10° angle) while the head turns clearly about 20° toward the viewer's left (the character's own right) into a natural subtle three-quarter angle—not straight-on symmetrical. The nose and chin angle gently toward the left side of the frame, showing more of the cheek and jawline on the right side of the frame, while keeping the hairstyle from Image 1 falling naturally. Calm, understated neutral expression, eyes looking directly into the lens, lips closed and relaxed.\nCENTER: Headless front view of the full outfit on the character's body. Show the natural neck, which ends just above the neckline in a smooth, rounded skin finish, with grey background where the head would be. Arms relaxed at the sides, fingers slightly curled, real skin wherever it shows.\nRIGHT: Full-body back view facing directly away from the camera. Show the back of the head, the hairstyle, and the full outfit, in the same pose as the center figure.\nPHOTOGRAPHY\nUnderstated cinematic editorial look, full-frame, 85mm. Slightly low-key, diffused directional studio lighting: a large soft key light positioned slightly high and to the viewer's right (about 45°), creating gentle, natural shadow falloff across the left side of the face and body, with minimal fill so the forms stay softly sculpted rather than flat. Subdued exposure, low-to-medium contrast, muted highlights with no glossy skin sheen or harsh specular glare, matte shadows, and neutral slightly cool-balanced color grading. Realistic, matte, unretouched skin with fine natural texture and subtle pores—clean and even with no blemishes, acne, redness, or artificial rosy glow, never airbrushed or shiny. True matte fabric texture, sharp focus in every panel.\nOutput exactly these three views as one clean photograph."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Nano Banana 3",
+    "Seedream 5.5",
+    "Seedream 5.0 Pro",
+    "HY Image 3.5 Preview",
+    "Minimax H3 Image",
+    "Kling Image 4.0"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 51713,
+    "likes": 529,
+    "replies": 45,
+    "reposts": 79,
+    "bookmarks": 700,
+    "checkedAt": "2026-12-18T01:19:56.887Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZqSHIXaoAAHFqd.jpg",
+     "width": 4096,
+     "height": 2304
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZqSIj-asAAqTCe.jpg",
+     "width": 2048,
+     "height": 1152
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZqSKsKboAADXjn.jpg",
+     "width": 3840,
+     "height": 2160
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZqSLtcbEAApXOv.jpg",
+     "width": 2720,
+     "height": 1536
     }
    ],
    "evidence": {

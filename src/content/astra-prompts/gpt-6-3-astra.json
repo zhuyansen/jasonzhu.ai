@@ -3,8 +3,8 @@
  "model": "GPT-6.3 Astra",
  "released": "2026-12-11T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-17T23:42:05.429Z",
- "statsCheckedAt": "2026-12-17T22:21:26.385Z",
+ "updatedAt": "2026-12-18T01:51:35.652Z",
+ "statsCheckedAt": "2026-12-18T01:24:40.878Z",
  "inclusionRule": "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded. A few posts outside these rules were added by hand (OpenAI's launch film, a platform account's shot, a post under the like threshold); they are listed under include in scripts/astra-prompts/data/curation.json.",
  "cases": [
   {
@@ -377,6 +377,56 @@
    }
   },
   {
+   "id": "2133246066917347497",
+   "url": "https://x.com/N1njaCodex/status/2133246066917347497",
+   "author": {
+    "handle": "N1njaCodex",
+    "name": "NinjaCodex"
+   },
+   "postedAt": "2026-12-16T17:01:10.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "GTA 风格沼泽汽船与鳄鱼游戏",
+    "en": "GTA-style swamp airboat and alligator game"
+   },
+   "summary": {
+    "zh": "创作者用 GPT-6.3 Astra 复刻了 GTA 6 风格的沼泽场景，包含气垫船和鳄鱼，此前还做过摩托艇玩法；未公布提示词。",
+    "en": "Creator shares a GTA 6-style swamp scene with airboats and alligators built with GPT-6.3 Astra, following an earlier jet ski recreation; no prompt is published."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 3515083,
+    "likes": 1002,
+    "replies": 1341,
+    "reposts": 38,
+    "bookmarks": 399,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133245910532452352/vid/avc1/1280x720/rfeqTg435bAwDBM0.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133245910532452352/img/8z_Xf36HBek3pMEN.jpg",
+     "width": 2560,
+     "height": 1440,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131471102853722370",
    "url": "https://x.com/TheMoustafa_/status/2131471102853722370",
    "author": {
@@ -683,6 +733,62 @@
      "width": 1080,
      "height": 1216,
      "durationSec": 145
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133280934900502541",
+   "url": "https://x.com/wcaianime/status/2133280934900502541",
+   "author": {
+    "handle": "wcaianime",
+    "name": "XI-ZIZ"
+   },
+   "postedAt": "2026-12-16T19:19:43.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "用 Blender 制作的 3D 动画场景",
+    "en": "Animated 3D scene built in Blender"
+   },
+   "summary": {
+    "zh": "创作者称 GPT-6.3 Astra 用 Blender 重建了一个场景，此前用 Opus 尝试效果很差，并在后续帖子中补充了渲染图和更难的新测试。",
+    "en": "Creator says GPT-6.3 Astra recreated a scene in Blender that Opus had failed at a month earlier, and posts follow-up renders and a harder test."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Fable",
+    "Opus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 2275460,
+    "likes": 5345,
+    "replies": 96,
+    "reposts": 204,
+    "bookmarks": 2417,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133280290038792193/vid/avc1/720x1280/t6JecLttUnCI6y47.mp4",
+     "poster": "https://pbs.twimg.com/media/HZrwcAib0AAVLCg.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 46
     }
    ],
    "evidence": {
@@ -1918,6 +2024,58 @@
    }
   },
   {
+   "id": "2133306912720486587",
+   "url": "https://x.com/benjedwards/status/2133306912720486587",
+   "author": {
+    "handle": "benjedwards",
+    "name": "Benj Edwards"
+   },
+   "postedAt": "2026-12-16T21:02:57.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "在 NES 硬件上运行的三维引擎原型",
+    "en": "NES 3D engine prototype running on MMC5 hardware"
+   },
+   "summary": {
+    "zh": "创作者用 Codex（GPT-6.3 Astra）编写代码，做出可在真实 NES（MMC5 芯片）上运行、无需 3D 加速的 3D 引擎原型 BX3D，属 Buildermas 系列第十天。",
+    "en": "Creator coded BX3D, a NES 3D engine prototype running on original MMC5 hardware without 3D acceleration, with Codex (GPT-6.3 Astra), as day 10 of Buildermas."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Codex"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 1101086,
+    "likes": 11594,
+    "replies": 444,
+    "reposts": 1033,
+    "bookmarks": 3832,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133305433817305088/vid/avc1/1280x720/i0JI3Hy2MSc9wPjv.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133305433817305088/img/DwAPt5BiQ3OiiNXX.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 104
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131535183144996911",
    "url": "https://x.com/Khazix0918/status/2131535183144996911",
    "author": {
@@ -2378,6 +2536,59 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 60
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133311334595154092",
+   "url": "https://x.com/jl19831113/status/2133311334595154092",
+   "author": {
+    "handle": "jl19831113",
+    "name": "仕林"
+   },
+   "postedAt": "2026-12-16T21:20:31.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "冰球游戏概念：真实滑行物理",
+    "en": "Hockey game concept with skating physics"
+   },
+   "summary": {
+    "zh": "创作者展示了用 GPT-6.3 Astra 与 OpenAI Skydive 在 Unreal Engine 5 中制作的冰球游戏概念，更新包括滑行物理、射门操作和点球大战模式。",
+    "en": "Creator shares an Unreal Engine 5 hockey game concept built with GPT-6.3 Astra and OpenAI Skydive, listing an update with skating physics, shooting and shootout mode."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "OpenAI Skydive",
+    "Unreal Engine 5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 861899,
+    "likes": 278,
+    "replies": 290,
+    "reposts": 11,
+    "bookmarks": 180,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133311293755142144/vid/avc1/854x480/uLu1w9dzJsyUmR8y.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133311293755142144/img/b-odXXcFogqH0NH1.jpg",
+     "width": 854,
+     "height": 480,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -4447,6 +4658,59 @@
    }
   },
   {
+   "id": "2133222828396724334",
+   "url": "https://x.com/azakhary/status/2133222828396724334",
+   "author": {
+    "handle": "azakhary",
+    "name": "Avetis"
+   },
+   "postedAt": "2026-12-16T15:28:50.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "开源 3D 人体解剖编辑器",
+    "en": "Open-source 3D human anatomy editor"
+   },
+   "summary": {
+    "zh": "创作者开源了 Humanoit，一个在浏览器中运行的人体解剖、布料与毛发模拟编辑器，用 GPT 6.3 Astra、Three.js 和 Nvidia NeDO 制作，MIT 协议。",
+    "en": "Creator open-sources Humanoit, a browser-based human anatomy, cloth and hair simulation editor built with GPT 6.3 Astra, Three.js and Nvidia NeDO under MIT."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Nvidia NeDO"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 485195,
+    "likes": 7113,
+    "replies": 202,
+    "reposts": 631,
+    "bookmarks": 10473,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133211746189922305/vid/avc1/1280x720/iu6EPpAoK9YodK-Q.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133211746189922305/img/maNRaIzjhCBg528f.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 76
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131537854820188383",
    "url": "https://x.com/Michaelskywal/status/2131537854820188383",
    "author": {
@@ -5343,6 +5607,61 @@
    }
   },
   {
+   "id": "2133333223279362356",
+   "url": "https://x.com/semichenkko/status/2133333223279362356",
+   "author": {
+    "handle": "semichenkko",
+    "name": "Semichenko"
+   },
+   "postedAt": "2026-12-16T22:47:30.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "physics",
+   "title": {
+    "zh": "提示词改进前后的可交互西瓜",
+    "en": "Interactive watermelon, rough vs refined prompt"
+   },
+   "summary": {
+    "zh": "创作者对比了用初版和最终版提示词让 Astra 6.3 做交互式西瓜的结果，认为糟糕的提示词拖累了模型；帖子只给出演示链接，未公开提示词原文。",
+    "en": "Creator compares Astra 6.3's first and final prompts for an interactive watermelon, saying a bad prompt nerfed the model; the thread only links a playable demo, not the prompt text."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/semichenkko/status/2133333223279362356",
+    "text": "create an interactive watermelon"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 407255,
+    "likes": 356,
+    "replies": 9,
+    "reposts": 8,
+    "bookmarks": 712,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133333131000254464/vid/avc1/720x900/TChALsiBvMq0f4UF.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133333131000254464/img/S_t0S4GnqFawIhny.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132110816250081477",
    "url": "https://x.com/Yokohara_h/status/2132110816250081477",
    "author": {
@@ -5551,6 +5870,56 @@
    }
   },
   {
+   "id": "2133258388536701074",
+   "url": "https://x.com/Split82/status/2133258388536701074",
+   "author": {
+    "handle": "Split82",
+    "name": "Jan “Split” Ilavsky"
+   },
+   "postedAt": "2026-12-16T17:50:08.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "城市速降自行车骑行游戏",
+    "en": "Urban downhill bike racing game"
+   },
+   "summary": {
+    "zh": "创作者称这是他第二次测试 ChatGPT Astra 6.3，参考 YouTube 视频把城市速降自行车赛还原成可玩模拟，耗时约两天、经过数百次提示；未公开提示词。",
+    "en": "Creator says his second test of ChatGPT Astra 6.3 recreated urban downhill bike racing from YouTube videos as a playable simulation, made in about two days over hundreds of prompts; no prompt published."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 385705,
+    "likes": 4322,
+    "replies": 225,
+    "reposts": 197,
+    "bookmarks": 1986,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133249061633318912/vid/avc1/1280x720/vBYy-ij4mUJX2Iy_.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133249061633318912/img/lMe5F4_EOSSx9X-U.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 34
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132277983658533140",
    "url": "https://x.com/jianggli/status/2132277983658533140",
    "author": {
@@ -5695,6 +6064,56 @@
      "width": 960,
      "height": 720,
      "durationSec": 46
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133325691408060876",
+   "url": "https://x.com/Flinzu/status/2133325691408060876",
+   "author": {
+    "handle": "Flinzu",
+    "name": "Flinzu"
+   },
+   "postedAt": "2026-12-16T22:17:34.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "用代码重制的动漫战斗场景",
+    "en": "Anime fight scene recreated as code animation"
+   },
+   "summary": {
+    "zh": "创作者称 GPT-6.3 Astra 用 18 分钟、2640 万 tokens 重绘了《一拳超人》的著名战斗场面，并与原版动画画面对比；未给出指令原文。",
+    "en": "Creator claims GPT-6.3 Astra redrew the famous One Punch Man fight in 18 minutes for 26.40M tokens, shown against the original anime frames; no instruction text given."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 367027,
+    "likes": 954,
+    "replies": 195,
+    "reposts": 32,
+    "bookmarks": 436,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133325613830213632/vid/avc1/720x810/ebeFCcSHOQrWRcYu.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133325613830213632/img/hEBRDg624ld8FtT2.jpg",
+     "width": 1080,
+     "height": 1216,
+     "durationSec": 22
     }
    ],
    "evidence": {
@@ -6469,6 +6888,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 150
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133274869592986035",
+   "url": "https://x.com/SimEdw/status/2133274869592986035",
+   "author": {
+    "handle": "SimEdw",
+    "name": "Simon Edwardsson"
+   },
+   "postedAt": "2026-12-16T18:55:37.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "video",
+   "title": {
+    "zh": "把儿子剪进《时之笛》游戏画面",
+    "en": "Son inserted into Ocarina of Time footage"
+   },
+   "summary": {
+    "zh": "创作者称 GPT-6.3 Astra 根据照片为他和儿子建模，写了把三角面转成 N64 显示列表的小编译器，并打进《时之笛》原版 ROM。",
+    "en": "Creator says GPT-6.3 Astra modelled him and his son from photos, wrote a compiler turning triangles into N64 display lists and patched them into the Ocarina of Time ROM."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 335919,
+    "likes": 240,
+    "replies": 66,
+    "reposts": 9,
+    "bookmarks": 88,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133274546073419776/vid/avc1/720x900/DOmtHQmnli9XAZIT.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133274546073419776/img/YRmSK-iwybixizJY.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 17
     }
    ],
    "evidence": {
@@ -7957,6 +8426,56 @@
    }
   },
   {
+   "id": "2133218084383277462",
+   "url": "https://x.com/johnnyhundreds/status/2133218084383277462",
+   "author": {
+    "handle": "johnnyhundreds",
+    "name": "John Remover"
+   },
+   "postedAt": "2026-12-16T15:09:59.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "歌曲采样重构可视化动画",
+    "en": "Song sample flip shown as animation"
+   },
+   "summary": {
+    "zh": "创作者把两首歌交给 6.3 Astra，让它还原采样切换并做成可视化，随后发布了生成的视频；提示词原文未公开。",
+    "en": "Creator gave Astra 6.3 both songs and asked it to recreate the sample flip and visualize it, posting the resulting video; the instruction text itself is not published."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 278593,
+    "likes": 710,
+    "replies": 95,
+    "reposts": 27,
+    "bookmarks": 442,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133217162714304513/vid/avc1/720x900/swC0y6Rzfo9c_eO1.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133217162714304513/img/ll9_D6W1Sj_jG0wa.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 27
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132115813608120541",
    "url": "https://x.com/yumu19/status/2132115813608120541",
    "author": {
@@ -8116,6 +8635,65 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 79
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133224714739069035",
+   "url": "https://x.com/Stefan_3D_AI/status/2133224714739069035",
+   "author": {
+    "handle": "Stefan_3D_AI",
+    "name": "Stefan 3D AI"
+   },
+   "postedAt": "2026-12-16T15:36:20.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "AI 智能体开发的多人在线游戏",
+    "en": "Online MMO built by AI agents"
+   },
+   "summary": {
+    "zh": "创作者称用 Claude Fable 与 GPT-6.3 Astra 的智能体连续三周开发一款 Unreal Engine 5.9 网游，花费超 2.1 万美元，素材由 Higgsfield 生成；未公开提示词。",
+    "en": "Creator reports three weeks of agent work by Claude Fable and GPT-6.3 Astra (9 x $200 subscriptions, over $21,000) on an Unreal Engine 5.9 MMO, with assets made on Higgsfield; no prompt given."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Fable",
+    "Unreal Engine 5.9",
+    "Higgsfield",
+    "Nano Banana Pro",
+    "Seedream 5.5",
+    "Tripo"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 272584,
+    "likes": 881,
+    "replies": 149,
+    "reposts": 54,
+    "bookmarks": 451,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133223002787680256/vid/avc1/1280x720/dgvi0Au_Xf0_0dFD.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133223002787680256/img/jw2FVeSx4y3W6taS.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
     }
    ],
    "evidence": {
@@ -10438,6 +11016,59 @@
    }
   },
   {
+   "id": "2133218342785720624",
+   "url": "https://x.com/konstipaulus/status/2133218342785720624",
+   "author": {
+    "handle": "konstipaulus",
+    "name": "konstantinpaulus"
+   },
+   "postedAt": "2026-12-16T15:11:00.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "瑞克和莫蒂开放世界同人游戏",
+    "en": "Rick and Morty open-world fan game"
+   },
+   "summary": {
+    "zh": "作者称花两天时间用 GPT-6.3 Astra、Blender 和 Three.js 做了个可在浏览器运行的《瑞克和莫蒂》开放世界同人游戏，模型、贴图和音效均为生成，并放出了开源代码。",
+    "en": "Creator says he spent two days with GPT-6.3 Astra, Blender and Three.js building an open-world Rick and Morty fan game in the browser, with all models, textures and sound generated; the source is linked as open source."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 211370,
+    "likes": 2808,
+    "replies": 116,
+    "reposts": 149,
+    "bookmarks": 1331,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133216723738185728/vid/avc1/1280x720/osMYtrLKQnhANIbA.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133216723738185728/img/8xnJFm0HzUS_76qS.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132541014644576368",
    "url": "https://x.com/gokayfem/status/2132541014644576368",
    "author": {
@@ -10848,6 +11479,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 173
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133341050500698177",
+   "url": "https://x.com/skirano/status/2133341050500698177",
+   "author": {
+    "handle": "skirano",
+    "name": "Pietro Schirano"
+   },
+   "postedAt": "2026-12-16T23:18:36.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "可探索的龙珠漫画 3D 场景",
+    "en": "Explorable 3D Dragon Ball panel"
+   },
+   "summary": {
+    "zh": "作者称用 Astra 6.3 把一张《龙珠》经典分镜做成了可探索的完整 3D 场景。",
+    "en": "Creator says he used Astra 6.3 to turn an iconic Dragon Ball panel into a full 3D explorable environment."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 200460,
+    "likes": 4672,
+    "replies": 122,
+    "reposts": 366,
+    "bookmarks": 1786,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133340858082594816/vid/avc1/1146x720/Rd2eNIXTey23qF3E.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133340858082594816/img/ScmN_fAo3PCRZAqK.jpg",
+     "width": 1720,
+     "height": 1080,
+     "durationSec": 20
     }
    ],
    "evidence": {
@@ -14559,6 +15240,56 @@
    }
   },
   {
+   "id": "2133180966571258316",
+   "url": "https://x.com/manaimovie/status/2133180966571258316",
+   "author": {
+    "handle": "manaimovie",
+    "name": "Mankyu | AI動画生成"
+   },
+   "postedAt": "2026-12-16T12:42:29.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "ja",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "Live2D 风格的可交互动漫角色",
+    "en": "Live2D-style interactive anime character"
+   },
+   "summary": {
+    "zh": "作者展示了用 GPT-6.3 Astra 做的 Live2D 风格角色，认为其交互性更适合游戏而非 AI 主播；回复中只以提问方式提到 kemomimi 提示词。",
+    "en": "Creator shows a Live2D-style character made with GPT-6.3 Astra, saying it suits games more than AI VTubing because of interaction; a reply mentions a kemomimi prompt only as a question."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 146653,
+    "likes": 1698,
+    "replies": 23,
+    "reposts": 123,
+    "bookmarks": 1430,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133179815897481216/vid/avc1/720x960/91iGRN39ZmquQJAn.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133179815897481216/img/51wKpXLSAA9IcRF4.jpg",
+     "width": 1080,
+     "height": 1440,
+     "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131537806073684464",
    "url": "https://x.com/dkundel/status/2131537806073684464",
    "author": {
@@ -15793,6 +16524,60 @@
      "width": 1280,
      "height": 720,
      "durationSec": 45
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133321947312541802",
+   "url": "https://x.com/FessonAntoine/status/2133321947312541802",
+   "author": {
+    "handle": "FessonAntoine",
+    "name": "Antoine Fesson"
+   },
+   "postedAt": "2026-12-16T22:02:42.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "飞越古罗马的飞行游戏",
+    "en": "Flight game over ancient Rome"
+   },
+   "summary": {
+    "zh": "作者展示 ROMA 320：一个可在 PC 上运行、支持 PS5 手柄的 3D 原型，可从斗兽场起飞俯瞰古罗马，是他用 Astra 6.2 和 6.3 做的第一个正式游戏。",
+    "en": "Creator presents ROMA 320, a playable 3D PC prototype with PS5 controller support that lets you fly over ancient Rome, his first real game built with Astra 6.2 and Astra 6.3."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.2 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 131187,
+    "likes": 427,
+    "replies": 0,
+    "reposts": 6,
+    "bookmarks": 51,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133321615618322432/vid/avc1/1280x720/sZqf82m_SoILq9ZD.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133321615618322432/img/y--4xB2DEKpM8PeM.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 118
     }
    ],
    "evidence": {
@@ -17096,6 +17881,126 @@
    }
   },
   {
+   "id": "2133330076624208063",
+   "url": "https://x.com/mireco_log/status/2133330076624208063",
+   "author": {
+    "handle": "mireco_log",
+    "name": "みれー"
+   },
+   "postedAt": "2026-12-16T22:35:00.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "ja",
+   "kind": "opinion",
+   "efforts": [
+    "xhigh"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "照参考图生成的恐怖谷 3D 模型",
+    "en": "Uncanny-valley 3D model from reference images"
+   },
+   "summary": {
+    "zh": "作者通过 ChatGPT 的 dot 让 6.3 Astra(xhigh）跑了约 24 小时，用 Python 和 Blender 对照参考图做 3D 建模，结果与目标 MV 角色差距很大。",
+    "en": "Creator let Astra 6.3 (xhigh) run about 24 hours via ChatGPT's Dot to build a 3D model from reference images in Python and Blender; the output falls far short of the MV character he wanted."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "ChatGPT",
+    "Dot",
+    "Python",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 122341,
+    "likes": 452,
+    "replies": 44,
+    "reposts": 21,
+    "bookmarks": 258,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133300971904389120/vid/avc1/720x1280/M8aYOZifVC2QGeTY.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133300971904389120/img/WqVxpi3Y9PyGN6vh.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 15
+    },
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133300971895918592/vid/avc1/720x1280/zZvohG1KftRt61dc.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133300971895918592/img/NT1yDseSJQ0_C2Zv.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133172289684254883",
+   "url": "https://x.com/hakimieiqbal/status/2133172289684254883",
+   "author": {
+    "handle": "hakimieiqbal",
+    "name": "Hakimi Eiqbal"
+   },
+   "postedAt": "2026-12-16T12:08:00.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "城堡拉文洛夫 3D 网页游戏实现",
+    "en": "Castle Ravenloft as playable 3D browser game"
+   },
+   "summary": {
+    "zh": "作者称 GPT-6.3 Astra 依据《斯特拉德诅咒》战役 PDF，把鸦阁堡复刻成可在浏览器游玩的 3D 游戏，含房间、怪物、陷阱与 NPC；帖中附演示链接和 QuadcodeAI 推广。",
+    "en": "Creator says GPT-6.3 Astra, given the Curse of Strahd campaign PDF, recreated Castle Ravenloft as a playable 3D browser game with rooms, monsters, traps and NPCs; a demo link and QuadcodeAI promo are in the thread."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.5",
+    "Fable 5.2",
+    "Gemini 4 Neon",
+    "QuadcodeAI"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 121898,
+    "likes": 1970,
+    "replies": 95,
+    "reposts": 187,
+    "bookmarks": 899,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/ext_tw_video/2133172242481639424/pu/vid/avc1/1440x720/EUd8CFjTEW9oUEWh.mp4?tag=12",
+     "poster": "https://pbs.twimg.com/ext_tw_video_thumb/2133172242481639424/pu/img/yvBaAdE4lQ_EZ4Mp.jpg",
+     "width": 1920,
+     "height": 960,
+     "durationSec": 156
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132349886591013282",
    "url": "https://x.com/kevin_t_ngo/status/2132349886591013282",
    "author": {
@@ -17958,6 +18863,56 @@
      "width": 3840,
      "height": 2088,
      "durationSec": 402
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133327994546434339",
+   "url": "https://x.com/Kuzoxbt/status/2133327994546434339",
+   "author": {
+    "handle": "Kuzoxbt",
+    "name": "Kuzo"
+   },
+   "postedAt": "2026-12-16T22:26:43.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "带连击条和小地图的战士近战游戏",
+    "en": "Warrior duel with combo meter and minimap"
+   },
+   "summary": {
+    "zh": "作者称 Astra 6.3 仅凭一条提示词就在 agent 模式下做出了完整战斗系统：战士与战团交战，带血条、连击评级、怒气条和小地图。",
+    "en": "Creator says Astra 6.3 built a full combat system from a single prompt in agent mode: a warrior fighting a warband with health bars, combos, a fury bar and a minimap."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 114617,
+    "likes": 257,
+    "replies": 108,
+    "reposts": 21,
+    "bookmarks": 165,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133327742603083776/vid/avc1/1280x720/vrUsC-f1_w3jhy1t.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133327742603083776/img/pB5ig3UWklR1hDBI.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
     }
    ],
    "evidence": {
@@ -18853,6 +19808,108 @@
      "width": 3840,
      "height": 2160,
      "durationSec": 91
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133185091732177314",
+   "url": "https://x.com/Sumus_Os/status/2133185091732177314",
+   "author": {
+    "handle": "Sumus_Os",
+    "name": "Sumus Os"
+   },
+   "postedAt": "2026-12-16T12:58:53.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "可互动换装的角色网页",
+    "en": "Interactive dress-up character website"
+   },
+   "summary": {
+    "zh": "创作者称用一条提示词在 Sumus 上做出互动式 Live2D 风格网页，包含《原神》的丝柯克与 Odette，可与之互动并更换服装，完整提示词称会发在评论区。",
+    "en": "Interactive Live2D-style site with Skirk (Genshin Impact) and Odette, letting users interact and change outfits; creator says it took one prompt via Sumus on GPT-Astra 6.3, promising the prompt in comments."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 107949,
+    "likes": 1171,
+    "replies": 4,
+    "reposts": 52,
+    "bookmarks": 571,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133184511563403264/vid/avc1/1280x720/5ly15o4h-MYEjJAR.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133184511563403264/img/mIevgkZsVlPvoNfh.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133189510657908961",
+   "url": "https://x.com/ko_to_ba_no_aya/status/2133189510657908961",
+   "author": {
+    "handle": "ko_to_ba_no_aya",
+    "name": "ことばのあや"
+   },
+   "postedAt": "2026-12-16T13:16:26.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "ja",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "机战风格战略游戏",
+    "en": "Super Robot Wars-style strategy game"
+   },
+   "summary": {
+    "zh": "创作者表示用 astra 6.3 做了一个类似《超级机器人大战》的东西，并附上成品视频。",
+    "en": "Creator says they built something Super Robot Wars-like with astra 6.3 and posts a video of the result."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 107687,
+    "likes": 557,
+    "replies": 22,
+    "reposts": 68,
+    "bookmarks": 165,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133189382597406720/vid/avc1/1280x720/yG3JKt7hhNm-KQ0I.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133189382597406720/img/eYPOE469Rw0o1TpW.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 36
     }
    ],
    "evidence": {
@@ -20300,6 +21357,58 @@
    }
   },
   {
+   "id": "2133345513713832013",
+   "url": "https://x.com/Leo_Elory/status/2133345513713832013",
+   "author": {
+    "handle": "Leo_Elory",
+    "name": "Leo"
+   },
+   "postedAt": "2026-12-16T23:36:20.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "疯狂的麦克斯风格赛车游戏",
+    "en": "Mad Max style racing game in Three.js"
+   },
+   "summary": {
+    "zh": "创作者称 Astra 6.3 用 4 小时一次做出一款《疯狂的麦克斯》风格的赛车游戏，没有使用游戏引擎，只用 Three.js。",
+    "en": "A Mad Max-style racing game that Astra 6.3 built in one shot in 4 hours, with no game engine, using only Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 96188,
+    "likes": 1439,
+    "replies": 97,
+    "reposts": 103,
+    "bookmarks": 603,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133345164424871936/vid/avc1/1280x720/1OCMXdimmVPFiCZs.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133345164424871936/img/LSWhI_qAPwRAZigk.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2133126949187060053",
    "url": "https://x.com/FormulaTurkiye/status/2133126949187060053",
    "author": {
@@ -20341,6 +21450,64 @@
      "width": 1206,
      "height": 666,
      "durationSec": 29
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133306712731836852",
+   "url": "https://x.com/shmopixbzn/status/2133306712731836852",
+   "author": {
+    "handle": "shmopixbzn",
+    "name": "shmopix"
+   },
+   "postedAt": "2026-12-16T21:02:09.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "comparison",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "双月牙虚空镰刀模型",
+    "en": "Twin-crescent void sickle weapon model"
+   },
+   "summary": {
+    "zh": "创作者让 Astra 6.3 用同一段武器描述分别在 Blender 和 Three.js 里建模：Blender 版 46 分钟、42.3 万三角面，Three.js 版 20 分钟、98.4 万三角面并带实时特效，结论是 Three.js 更胜一筹。",
+    "en": "Creator gave Astra 6.3 the same weapon prompt in Blender (46 min, 423K tris) and Three.js (20 min, 984K tris plus real-time FX), concluding Three.js wins."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/shmopixbzn/status/2133306712731836852",
+    "text": "twin-crescent void sickle, glowing crystal blade, hooked steel head, wrapped grip."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 93701,
+    "likes": 616,
+    "replies": 55,
+    "reposts": 25,
+    "bookmarks": 702,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133304048493146114/vid/avc1/1066x720/xc2tAFoAGb036N9Y.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133304048493146114/img/w5zjBzXsXEch7mKG.jpg",
+     "width": 1600,
+     "height": 1080,
+     "durationSec": 19
     }
    ],
    "evidence": {
@@ -20677,6 +21844,58 @@
    }
   },
   {
+   "id": "2133253634729157045",
+   "url": "https://x.com/zuvexxx/status/2133253634729157045",
+   "author": {
+    "handle": "zuvexxx",
+    "name": "Zuvex"
+   },
+   "postedAt": "2026-12-16T17:31:15.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "45 个智能体在 Blender 中打造的装甲战士",
+    "en": "Armored warrior built by 45 agents in Blender"
+   },
+   "summary": {
+    "zh": "创作者展示 45 个 Astra 6.3 子智能体在同一个 Blender 场景中并行作业，依次完成建模、雕刻、贴图、打光到最终渲染，做出一个装甲战士。",
+    "en": "Creator shows an armored warrior built in Blender by 45 Astra 6.3 sub-agents working at once in one shared scene, through modeling, sculpting, texturing, lighting and final render."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 92434,
+    "likes": 959,
+    "replies": 52,
+    "reposts": 82,
+    "bookmarks": 570,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133253544018870272/vid/avc1/720x1294/pLN7BDWSxdNZwhz_.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133253544018870272/img/I_X-Kt3mQIura1Qy.jpg",
+     "width": 1068,
+     "height": 1920,
+     "durationSec": 17
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131706713153892445",
    "url": "https://x.com/mariawilliamx/status/2131706713153892445",
    "author": {
@@ -21000,6 +22219,58 @@
    }
   },
   {
+   "id": "2133372006527914298",
+   "url": "https://x.com/LeeLinAI123/status/2133372006527914298",
+   "author": {
+    "handle": "LeeLinAI123",
+    "name": "Lee Lin | AI"
+   },
+   "postedAt": "2026-12-17T01:21:37.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "香港旅游宣传片",
+    "en": "Hong Kong tourism ad"
+   },
+   "summary": {
+    "zh": "创作者发布用 GPT-6.3 Astra 制作的又一支旅游广告，这次是香港；此前他曾以 Claude Opus 5.5 发布视频为参考让该模型做过北京旅游广告。",
+    "en": "Creator shares another tourism ad made with GPT-6.3 Astra, this time for Hong Kong, after an earlier Beijing ad made using the Claude Opus 5.5 launch video as reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 89801,
+    "likes": 1364,
+    "replies": 56,
+    "reposts": 131,
+    "bookmarks": 701,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133371587361402880/vid/avc1/1280x720/PoTdAJhJv8GXDPs4.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133371587361402880/img/VEkL7wxO9od823Tp.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132814057614778681",
    "url": "https://x.com/xulijian1994/status/2132814057614778681",
    "author": {
@@ -21255,6 +22526,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133245252785828194",
+   "url": "https://x.com/paz_al3x/status/2133245252785828194",
+   "author": {
+    "handle": "paz_al3x",
+    "name": "Alex Bouchard"
+   },
+   "postedAt": "2026-12-16T16:57:56.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "伏尼契手稿纪录片",
+    "en": "Voynich manuscript documentary"
+   },
+   "summary": {
+    "zh": "作者发布了 Astra 6.3 制作的 6 分 19 秒《伏尼契手稿》纪录片，称它是在同一段长期研究对话中生成的，自己只要求做成 Netflix 水准的纪录片并给予完全创作自由。",
+    "en": "Creator shares a 6m19s Voynich Manuscript documentary that Astra 6.3 made in the same long research conversation; he says he only asked for a Netflix-quality film with full creative freedom."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 88525,
+    "likes": 660,
+    "replies": 55,
+    "reposts": 48,
+    "bookmarks": 332,
+    "checkedAt": "2026-12-18T01:24:40.878Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133243857349312512/vid/avc1/1280x720/1fseAP9IJ2ZrY26J.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133243857349312512/img/QZ-y9kAXtVrCjMr5.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 379
     }
    ],
    "evidence": {

@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-17T01:25:14.151Z",
- "statsCheckedAt": "2026-12-17T01:20:44.484Z",
+ "updatedAt": "2026-12-18T01:51:35.335Z",
+ "statsCheckedAt": "2026-12-18T01:21:37.697Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -15737,6 +15737,75 @@
    }
   },
   {
+   "id": "2133027607193264194",
+   "url": "https://x.com/huang18825/status/2133027607193264194",
+   "author": {
+    "handle": "huang18825",
+    "name": "渣渣渣渣渣"
+   },
+   "postedAt": "2026-12-16T02:33:05.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "zh",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "基于原画与三视图的 3D 角色模型精修",
+    "en": "3D character model refinement from concept art"
+   },
+   "summary": {
+    "zh": "对比了 Gemini 4 Neon 与 GPT-6.3 Astra 根据原画和三视图精修 TripoAI MCP 初版 3D 模型并绑定骨骼的效果，并询问哪种精修效果更好。",
+    "en": "Compared Gemini 4 Neon and GPT-6.3 Astra refining a TripoAI MCP base 3D model using concept art and three-view images, then rigging it; asked readers which result was better."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT-6.3 Astra",
+    "TripoAI MCP"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20439,
+    "likes": 198,
+    "replies": 23,
+    "reposts": 10,
+    "bookmarks": 256,
+    "checkedAt": "2026-12-18T01:21:37.697Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133025237709303808/vid/avc1/1280x720/3qBaKXUHZP8zD91-.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133025237709303808/img/BidBDFZQaNtePvTr.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 10
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZoIyytagAAGmRo.jpg",
+     "width": 1080,
+     "height": 1920
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZoJN1cagAA1sX0.jpg",
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123811456525459754",
    "url": "https://x.com/Dav338876/status/2123811456525459754",
    "author": {
@@ -17145,6 +17214,68 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133233107809485207",
+   "url": "https://x.com/andreysuperior/status/2133233107809485207",
+   "author": {
+    "handle": "andreysuperior",
+    "name": "Superior"
+   },
+   "postedAt": "2026-12-16T16:09:41.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "基于自拍照的 3D 人脸角色重建",
+    "en": "3D character face recreation from a selfie"
+   },
+   "summary": {
+    "zh": "对比了 GPT-6.3 Astra、Gemini 4 Neon 和 Claude Fable 5.2 根据自拍在 Blender 中重建人脸的效果，认为 GPT-6.3 Astra 明显领先。",
+    "en": "Compared GPT-6.3 Astra, Gemini 4 Neon, and Claude Fable 5.2 recreating the creator's face in Blender from a selfie, concluding GPT-6.3 Astra was far ahead."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/andreysuperior/status/2133233107809485207",
+    "text": "Recreate my face as a fully detailed 3D character, matching everything from facial proportions and skin texture to individual hair strands, eyes and even the smallest imperfections."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "GPT-6.3 Astra",
+    "Claude Fable 5.2"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18401,
+    "likes": 217,
+    "replies": 36,
+    "reposts": 10,
+    "bookmarks": 190,
+    "checkedAt": "2026-12-18T01:21:37.697Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZrEHMFW4AA0y7S.jpg",
+     "width": 1826,
+     "height": 1824
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -24323,6 +24454,67 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2132692058850652521",
+   "url": "https://x.com/intheworldofai/status/2132692058850652521",
+   "author": {
+    "handle": "intheworldofai",
+    "name": "WorldofAI"
+   },
+   "postedAt": "2026-12-15T04:19:44.000Z",
+   "addedAt": "2026-12-18",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "deepseek"
+   ],
+   "category": "physics",
+   "title": {
+    "zh": "交互式黑洞模拟",
+    "en": "Interactive black hole simulation"
+   },
+   "summary": {
+    "zh": "对比了 DeepSeek V4.1 Flash 与 Gemini 4 Neon 制作的交互式黑洞模拟，指出 DeepSeek 速度快 1.6 倍且成本低 10 倍。",
+    "en": "Compares DeepSeek V4.1 Flash and Gemini 4 Neon on an interactive black hole simulation, noting DeepSeek was 1.6x faster and 10x cheaper."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/intheworldofai/status/2132692058850652521",
+    "text": "Create an interactive black hole simulation from scratch."
+   },
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek V4.1 Flash"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6763,
+    "likes": 154,
+    "replies": 16,
+    "reposts": 5,
+    "bookmarks": 12,
+    "checkedAt": "2026-12-17T01:20:44.484Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2132691774422372352/vid/avc1/1280x720/w8t2ZCqxKCfXm_aS.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2132691774422372352/img/FIYJTGuPBHYqMELo.jpg",
+     "width": 0,
+     "height": 0,
+     "durationSec": 0
     }
    ],
    "evidence": {
