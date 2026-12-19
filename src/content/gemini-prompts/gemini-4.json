@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-18T01:51:35.335Z",
- "statsCheckedAt": "2026-12-18T01:21:37.697Z",
+ "updatedAt": "2026-12-19T01:41:15.688Z",
+ "statsCheckedAt": "2026-12-19T01:18:00.714Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -3041,6 +3041,69 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133578382357168607",
+   "url": "https://x.com/rionaifantasy/status/2133578382357168607",
+   "author": {
+    "handle": "rionaifantasy",
+    "name": "Rion Wu"
+   },
+   "postedAt": "2026-12-17T15:01:40.000Z",
+   "addedAt": "2026-12-19",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "海底两万里 3D 网页游戏",
+    "en": "Twenty Thousand Leagues 3D browser game"
+   },
+   "summary": {
+    "zh": "作者历时 17 天，结合 Gemini 4 Neon、GPT 6.3 Astra、Opus 5.6、Tripo API、Nano Banana 3、GPT Image、Blender 和 Three.js，独立制作了《海底两万里》免费 3D 网页游戏。",
+    "en": "Built a free 3D browser game based on Twenty Thousand Leagues Under the Seas in 17 days using Gemini 4 Neon, GPT 6.3 Astra, Opus 5.6, Tripo API, Nano Banana 3, GPT Image, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT 6.3 Astra",
+    "Opus 5.6",
+    "Tripo API",
+    "Nano Banana 3",
+    "GPT Image",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 104990,
+    "likes": 103,
+    "replies": 43,
+    "reposts": 12,
+    "bookmarks": 39,
+    "checkedAt": "2026-12-19T01:18:00.714Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133561687924207616/vid/avc1/1280x720/yybhFPr2blLtTVhi.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133561687924207616/img/3DgIhzlpTQoxLCUJ.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 88
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -10677,6 +10740,58 @@
    }
   },
   {
+   "id": "2133476405463666993",
+   "url": "https://x.com/Yusui07579536/status/2133476405463666993",
+   "author": {
+    "handle": "Yusui07579536",
+    "name": "今井悠介 Yusuke Imai"
+   },
+   "postedAt": "2026-12-17T08:16:27.000Z",
+   "addedAt": "2026-12-19",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "高维分形可视化",
+    "en": "High-dimensional fractal visualization"
+   },
+   "summary": {
+    "zh": "展示了使用 Gemini 4 Carbon 制作的高维分形可视化作品。",
+    "en": "Showcases a high-dimensional fractal visualization created with Gemini 4 Carbon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 33317,
+    "likes": 485,
+    "replies": 11,
+    "reposts": 43,
+    "bookmarks": 168,
+    "checkedAt": "2026-12-19T01:18:00.714Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133476280616075265/vid/avc1/1280x720/9dwjrqfpVoHncDIT.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133476280616075265/img/OpWTTszMXT5yTxp1.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 40
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126704447086563461",
    "url": "https://x.com/PromptLLM/status/2126704447086563461",
    "author": {
@@ -11292,6 +11407,63 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 44
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133720129980821992",
+   "url": "https://x.com/HSVSphere/status/2133720129980821992",
+   "author": {
+    "handle": "HSVSphere",
+    "name": "HSVSphere"
+   },
+   "postedAt": "2026-12-18T00:24:56.000Z",
+   "addedAt": "2026-12-19",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "AI 智能体自动发推的模拟社交页面",
+    "en": "Simulated Twitter page populated by AI agent"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 和 Google Colab 搭建了一个类似 Twitter 的页面，并由 Hydrogen 驱动的智能体在其中生成拟人化推文。",
+    "en": "Used Gemini 4 Neon with Google Colab to build a Twitter-like page populated with tweets from a Hydrogen-powered agent."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/HSVSphere/status/2133720129980821992",
+    "text": "create a Twitter page with Google Collab, and fill it with human-like tweets made by a Hydrogen-powered agent that has to work to get likes"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Google Colab"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 30987,
+    "likes": 1127,
+    "replies": 12,
+    "reposts": 18,
+    "bookmarks": 284,
+    "checkedAt": "2026-12-19T01:18:00.714Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HZx-ynJXQAAPp6E.jpg",
+     "width": 1184,
+     "height": 974
     }
    ],
    "evidence": {
@@ -18317,6 +18489,62 @@
      "width": 1080,
      "height": 1920,
      "durationSec": 40
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133488567368491128",
+   "url": "https://x.com/SahilPanhotra/status/2133488567368491128",
+   "author": {
+    "handle": "SahilPanhotra",
+    "name": "Sahil Panhotra | Indie Builder"
+   },
+   "postedAt": "2026-12-17T09:04:47.000Z",
+   "addedAt": "2026-12-19",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "deepseek"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "带有河流、树木和自行车的 3D 风景",
+    "en": "3D landscape with river, trees, and bicycle"
+   },
+   "summary": {
+    "zh": "作者对比了 DeepSeek v4.1 Flash 1214 Max 与不同推理档位的 Gemini 4 Neon，认为 Neon xhigh 视觉效果更佳，而低档位价格超 DeepSeek 两倍却漏掉了地面和自行车。",
+    "en": "Compared DeepSeek v4.1 Flash 1214 Max against Gemini 4 Neon across reasoning levels; Neon xhigh won on visuals, while Neon low missed the ground and bicycle at over 2x DeepSeek's cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "DeepSeek v4.1 Flash 1214"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 17121,
+    "likes": 161,
+    "replies": 44,
+    "reposts": 8,
+    "bookmarks": 34,
+    "checkedAt": "2026-12-19T01:18:00.714Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133488182071275520/vid/avc1/720x720/erBJdyF4HaJmJXjx.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133488182071275520/img/IX-Vai75IlMO0UQx.jpg",
+     "width": 2160,
+     "height": 2160,
+     "durationSec": 30
     }
    ],
    "evidence": {
