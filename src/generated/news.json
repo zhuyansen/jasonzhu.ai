@@ -1,5 +1,114 @@
 [
   {
+    "slug": "2026-12-20",
+    "date": "2026-12-20",
+    "title": "AI 快讯 · 12月20日",
+    "items": [
+      {
+        "title": "Cinetic v3 开源：为编程智能体打造的动效设计 Skill",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/Leonxlnx/cinetic",
+        "summary": "Cinetic v3 是一个专为编程智能体设计的动效与视频制作 Skill。开发者只需提供产品发布或功能演示简报，智能体即可通过 Cinetic Studio 自动编写脚本、生成动画、卡点配乐并导出成片，同时保留完整代码供二次修改。",
+        "titleEn": "Cinetic v3: Motion Design Skill for Coding Agents",
+        "summaryEn": "Cinetic v3 is a motion design skill for coding agents. Given a brief for a launch or feature demo, the agent uses Cinetic Studio to write scripts, animate artwork, cut to music, and export the film while providing editable code."
+      },
+      {
+        "title": "Qodo 实测：GPT-5.6 代码审查提速 1.5 倍且省半数 Token",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/business/customer-stories/qodo",
+        "summary": "代码审查平台 Qodo 披露最新模型实测数据：相比 GPT-5.5，GPT-5.6 将代码审查速度提升 1.5 倍并减少 50% 的 Token 消耗；而 GPT-6 则使开发者实际采纳并修复的 Bug 发现比例提升了 20%。",
+        "titleEn": "Qodo Reports GPT-5.6 Cuts Code Review Tokens by 50%",
+        "summaryEn": "Code review platform Qodo shared production benchmarks showing GPT-5.6 speeds up code reviews by 1.5x with 50% fewer tokens than GPT-5.5, while GPT-6 increases the share of bug findings developers act on by 20%."
+      },
+      {
+        "title": "OpenAI 量化研究人类对 Codex 自主科研的监督能力",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "summary": "OpenAI 发布最新研究，追踪 Codex 在自主设计 AI 实验过程中做出的各项决策，并量化人类研究员识别这些决策的频率。该研究旨在评估随着智能体深度介入科研，人类保持有效监督的实际边界。",
+        "titleEn": "OpenAI Measures Human Oversight in Agent-Mediated Research",
+        "summaryEn": "OpenAI published a study measuring human oversight in agent-mediated AI research, tracking the decisions Codex makes when designing experiments and how often human researchers can accurately identify them."
+      },
+      {
+        "title": "Interconnects 发文批评 Anthropic 封闭科研护栏反增风险",
+        "source": "Interconnects",
+        "category": "AI 工具动态",
+        "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+        "summary": "AI 行业评论平台 Interconnects 撰文指出，Anthropic 限制前沿科研成果公开的做法不仅无法真正降低风险，反而会削弱社区共同解决安全难题的能力，呼吁在 AI 安全问题上保持开放协作。",
+        "titleEn": "Interconnects Critiques Anthropic's Guardrails Against Open Science",
+        "summaryEn": "Interconnects published a critique arguing that Anthropic's guardrails against open science will increase AI risk rather than reduce it, emphasizing that safety cannot be solved behind closed doors."
+      },
+      {
+        "title": "A 轮风投揭秘：如何判断 AI 创业公司的营收是否可持续",
+        "source": "Crunchbase News",
+        "category": "变现案例",
+        "url": "https://news.crunchbase.com/startups/permanent-capital-ventures-series-a-investing-strategy-jason-duboe-mike-gamson/",
+        "summary": "Permanent Capital Ventures 创始人在访谈中分享了评估 AI 创业公司商业化持久力的标准，包括大客户销售能力、工作流嵌入深度，以及为何有时即使面对飙升的短期销售额也会选择放弃投资。",
+        "titleEn": "How Series A VCs Judge If AI Startup Revenue Will Stick",
+        "summaryEn": "Permanent Capital Ventures founders shared how they evaluate AI startups' revenue durability, focusing on enterprise sales execution and workflow stickiness, and why they sometimes pass despite soaring short-term sales."
+      },
+      {
+        "title": "对抗式自我博弈：解决大模型多轮对话安全对齐痛点",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.23707",
+        "summary": "大模型常能拒绝单轮恶意请求，却容易在多轮诱导下失守。该论文提出在线多轮对抗自我博弈训练框架，让攻击者根据模型回复动态调整策略，帮助开发者低成本修复静态安全数据集失效的难题。",
+        "titleEn": "Adversarial Self-Play for Multi-Turn LLM Safety",
+        "summaryEn": "LLMs often refuse direct harmful prompts but fail under multi-turn adaptive attacks. This paper introduces online multi-turn adversarial self-play, helping developers eliminate distribution shift where static safety datasets go stale."
+      },
+      {
+        "title": "FEAL 基准发布：专门测试实验室智能体能否识别失败测量",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.25628",
+        "summary": "当 AI 智能体接管实验室设备时，最危险的是把无效数据当真（如对着空白显微镜报出零细胞）。FEAL 基准专门评测科研智能体识别实验异常与测量失败的能力，为构建高可靠自主智能体提供校验标准。",
+        "titleEn": "FEAL: First Exam for Agentic Laboratories",
+        "summaryEn": "When AI agents operate lab equipment, failing to recognize invalid measurements—like reporting zero cells from a blank slide—is critical. FEAL benchmarks how reliably autonomous agents detect experimental failures."
+      }
+    ],
+    "funding": [
+      {
+        "company": "Databricks",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/",
+        "round": "undisclosed",
+        "amount": "undisclosed",
+        "valuation": "",
+        "investors": "",
+        "pitch": "企业级数据与 AI 平台，本周领跑年末最大规模融资榜单。",
+        "en": {
+          "company": "Databricks",
+          "round": "undisclosed",
+          "amount": "undisclosed",
+          "pitch": "An enterprise data and AI platform that tops this week's list of the largest funding rounds of the year-end."
+        }
+      },
+      {
+        "company": "Physical Intelligence",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/",
+        "round": "undisclosed",
+        "amount": "undisclosed",
+        "valuation": "",
+        "investors": "",
+        "pitch": "专注具身智能通用基础模型研发，跻身本周头部 AI 融资阵营。",
+        "en": {
+          "company": "Physical Intelligence",
+          "round": "undisclosed",
+          "amount": "undisclosed",
+          "pitch": "Focuses on developing general-purpose foundation models for embodied intelligence, placing it among this week's leading AI fundraisers."
+        }
+      }
+    ],
+    "jasonSays": "编程智能体生态正从基础编码向动效设计等垂直场景延伸，同时大模型在代码审查中的成本与效率优化已进入量化落地阶段。",
+    "jasonSaysEn": "Coding agent ecosystems are expanding into specialized workflows like motion design, while LLM code review efficiency gains are now delivering measurable production ROI.",
+    "filename": "2026-12-20.md",
+    "coverImage": "/news/2026-12-20.png",
+    "coverImageEn": "/news/en/2026-12-20.png",
+    "coverWebp": "/news/2026-12-20.webp",
+    "coverWebpEn": "/news/en/2026-12-20.webp"
+  },
+  {
     "slug": "2026-12-19",
     "date": "2026-12-19",
     "title": "AI 快讯 · 12月19日",
