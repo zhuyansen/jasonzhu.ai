@@ -13,6 +13,7 @@ import { heardFromProps, isFrozenPath } from "@/lib/frozen-pages";
 import { personBio } from "@/lib/bio";
 import ArticleActions from "@/components/ArticleActions";
 import ArticleImage from "@/components/ArticleImage";
+import CoverImageZoom from "@/components/CoverImageZoom";
 import ViewCounter from "@/components/ViewCounter";
 import LikeButton from "@/components/LikeButton";
 import GiscusComments from "@/components/GiscusComments";
@@ -395,20 +396,33 @@ export default async function BlogPostPage({ params }: Props) {
 
       {isWeekly && <WeeklyNav issue={post.issue ?? 0} issues={issues} lang={lang} />}
 
-      {/* Cover image (hero) — next/image: 自动 AVIF/WebP + srcset，priority 保 LCP */}
-      {post.coverImage && (
-        <div className="mb-8 rounded-2xl overflow-hidden border border-gray-100 bg-gray-50">
-          <Image
-            src={post.coverImage}
-            alt={post.title}
-            width={1536}
-            height={1024}
-            priority
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="w-full h-auto block"
-          />
-        </div>
-      )}
+      {/* Cover image (hero) — next/image: 自动 AVIF/WebP + srcset，priority 保 LCP；非冻结页支持点击灯箱放大防 DeadClick */}
+      {post.coverImage &&
+        (frozen ? (
+          <div className="mb-8 rounded-2xl overflow-hidden border border-gray-100 bg-gray-50">
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              width={1536}
+              height={1024}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="w-full h-auto block"
+            />
+          </div>
+        ) : (
+          <CoverImageZoom src={post.coverImage} alt={post.title} lang={lang}>
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              width={1536}
+              height={1024}
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="w-full h-auto block"
+            />
+          </CoverImageZoom>
+        ))}
 
       {/* Content */}
       <div className="prose">
@@ -425,23 +439,35 @@ export default async function BlogPostPage({ params }: Props) {
             // （OpenSEO 2026-11-19 报 12 页多个 H1）
             h1: (props) => <h2 {...props} />,
             // 推广链接（带邀请码、有返佣）在 md 里写成 [文字](网址 "sponsored")：渲染成 rel="sponsored"，不显示这个 title。
-            // 非冻结页同时记 GA4 referral_click 转化事件（2026-11-26 起）
-            a: ({ title, ...props }) =>
-              title === "sponsored" ? (
-                !frozen && props.href ? (
+            // 非冻结页同时记 GA4 referral_click 转化事件（2026-11-26 起），外链默认新标签打开以免打断长文阅读
+            a: ({ title, ...props }) => {
+              if (title === "sponsored") {
+                return !frozen && props.href ? (
                   <TrackedLink
                     {...props}
                     href={props.href}
-                    rel="sponsored"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
                     event="referral_click"
                     params={{ partner: partnerOf(props.href), slug }}
                   />
                 ) : (
                   <a {...props} rel="sponsored" />
-                )
-              ) : (
-                <a title={title} {...props} />
-              ),
+                );
+              }
+              if (!frozen && props.href && /^https?:\/\//i.test(props.href)) {
+                return (
+                  <TrackedLink
+                    title={title}
+                    {...props}
+                    href={props.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                );
+              }
+              return <a title={title} {...props} />;
+            },
             img: (props) => {
               const src = props.src?.replace(/^public\//, "/") || "";
               const alt = props.alt || "";
