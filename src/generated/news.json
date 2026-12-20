@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2026-12-21",
+    "date": "2026-12-21",
+    "title": "AI 快讯 · 12月21日",
+    "items": [
+      {
+        "title": "Agentic Awesome Skills 开源：聚合近四千个编程智能体技能",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/sickn33/agentic-awesome-skills",
+        "summary": "开源项目 Agentic Awesome Skills 提供了超过 3823 个可复用的 AI 编程智能体技能（SKILL.md），兼容 Claude Code、Codex、Cursor 与 Gemini CLI。其核心组件 AAS Core 支持本地目录发现、智能体自主选择技能及计划预览，并提供 CLI 与 MCP 插件支持。",
+        "titleEn": "Agentic Awesome Skills Open-Sourced with 3,800+ Reusable Agent Skills",
+        "summaryEn": "Agentic Awesome Skills offers over 3,823 reusable AI coding agent skills compatible with Claude Code, Codex, Cursor, and Gemini CLI. Its AAS Core enables local catalog discovery, agent-owned skill selection, and plan previews via CLI, MCP, and plugins."
+      },
+      {
+        "title": "Knolo-Core 发布：基于 MCP 的无向量库智能体知识共享框架",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/HiveForensics-AI/knolo-core",
+        "summary": "Knolo-Core 提出了一种本地优先、确定性的智能体知识共享开源框架。开发者可将知识打包为便携且可验证的 Knowledge Image，通过摘要固定版本并直接经由 MCP 协议挂载到本地，无需依赖向量数据库即可实现知识溯源与跨智能体复用。",
+        "titleEn": "Knolo-Core Launches Local-First Agent Knowledge Sharing Over MCP",
+        "summaryEn": "Knolo-Core introduces an open, local-first framework for AI agents to share knowledge. It packs data into portable, verifiable Knowledge Images pinned by digest and mounted locally over MCP, enabling deterministic provenance without requiring a vector database."
+      },
+      {
+        "title": "Matt Pocock 开源工程级 Agent Skills，拒绝“氛围编程”",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/mattpocock/skills",
+        "summary": "知名开发者 Matt Pocock 开源了其日常使用的 `.agents` 技能库，专注于解决真实软件工程问题而非简单的“氛围编程”。这些技能设计得小巧且易于调整，旨在避免大型流程框架接管开发控制权，让开发者在出现 Bug 时仍能精准排查与掌控全局。",
+        "titleEn": "Matt Pocock Open-Sources Engineering-Focused Agent Skills",
+        "summaryEn": "Developer Matt Pocock open-sourced his daily `.agents` skills directory designed for real software engineering rather than vibe coding. Built to be small and adaptable, these skills help engineers retain control and debug issues easily without rigid process frameworks."
+      },
+      {
+        "title": "实时全双工 AI 爆发：OpenAI、Google 与 Thinking Machines 三天连发",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-gpt-live-1-2/",
+        "summary": "Latent Space 盘点了近期实时交互模型的密集发布潮：OpenAI、Google 与 Thinking Machines 在短短三天内相继推出三款实时全双工交互模型，且运行成本已压低至低于人类最低工资水平，标志着低延迟多模态实时交互正式迈入实用阶段。",
+        "titleEn": "Live Duplex AI Wave: OpenAI, Google, and Thinking Machines Release in 3 Days",
+        "summaryEn": "Latent Space highlights a rapid wave of live interaction models as OpenAI, Google, and Thinking Machines released three live duplex AI systems within three days, all operating at costs below minimum wage."
+      },
+      {
+        "title": "Google 开源 GNM：高精度 3D 参数化人体模型与感知生态",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/google/GNM",
+        "summary": "Google 正式开源了 GNM（Generative aNthropometric Model）生态库，首发包含 GNM Head 模块。该项目旨在构建最精准、完整的 3D 参数化人体模型与感知技术栈，为计算机视觉、图形学及生成式 AI 应用提供高质量的底层人体表征支持。",
+        "titleEn": "Google Open-Sources GNM Ecosystem for 3D Parametric Human Models",
+        "summaryEn": "Google open-sourced the GNM (Generative aNthropometric Model) ecosystem, starting with GNM Head. It aims to provide an accurate, comprehensive 3D parametric human model and perception stack for computer vision, graphics, and generative AI."
+      },
+      {
+        "title": "Surround：仅凭稀疏视角图像生成相机可控的 360° 全景视频",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.22924",
+        "summary": "传统新视角合成受限于窄视场，而全景生成模型往往需要全景图作为输入。Surround 提出了一种持久化 3D 条件控制方法，使开发者仅需输入几张无序的普通透视图像，即可生成相机轨迹可控的 360° 沉浸式视频，大幅降低了空间内容创作的门槛。",
+        "titleEn": "Surround: Camera-Controllable 360° Video Generation from Sparse Views",
+        "summaryEn": "Surround introduces persistent 3D conditioning to generate camera-controllable 360° videos from just a few unordered perspective images, overcoming narrow field-of-view limits and lowering the barrier for immersive 3D scene creation."
+      },
+      {
+        "title": "Flint 基准发布：评估具身智能体在 3D 陌生环境中的流体智力",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.29393",
+        "summary": "研究团队推出包含 283 个物理谜题的沉浸式 3D 基准测试 Flint，专门评估智能体的“具身流体智力”。智能体需仅凭第一人称视觉在无特权信息的陌生环境中推断任务目标并利用物理结构解题，为具身 AI 与机器人通用推理能力提供了标准化标尺。",
+        "titleEn": "Flint Benchmark Evaluates Embodied Fluid Intelligence in 3D Environments",
+        "summaryEn": "Researchers introduce Flint, a benchmark of 283 physical puzzles in 3D environments testing embodied fluid intelligence. Agents must infer objectives and manipulate unfamiliar structures using only first-person vision, offering a new standard for embodied reasoning."
+      },
+      {
+        "title": "DangerWorld：专攻高危场景的自动驾驶安全世界模型",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.29367",
+        "summary": "现有自动驾驶世界模型多基于安全驾驶数据训练，导致在面对危险驾驶历史时仍倾向于生成“名义上安全”的未来推演。DangerWorld 提出了一种可控的安全关键型世界模型，能够根据条件生成安全与危险的未来场景，帮助开发者训练出更鲁棒的避险策略。",
+        "titleEn": "DangerWorld: Safety-Critical World Models for Autonomous Driving Policies",
+        "summaryEn": "DangerWorld addresses the safety bias in existing autonomous driving world models by enabling controllable generation of both safe and unsafe future rollouts, helping developers train and evaluate more robust safety-critical driving policies."
+      }
+    ],
+    "jasonSays": "今日 GitHub 开源生态聚焦智能体 Skills 标准化与本地化知识共享，同时实时全双工 AI 成本降至最低工资以下，具身智能与世界模型研究持续向高危和复杂推理场景纵深推进。",
+    "jasonSaysEn": "Today's open-source ecosystem highlights standardized agent skills and local-first knowledge sharing, while live duplex AI costs drop below minimum wage and research pushes deeper into embodied reasoning and safety-critical world models.",
+    "filename": "2026-12-21.md",
+    "coverImage": "/news/2026-12-21.png",
+    "coverImageEn": "/news/en/2026-12-21.png",
+    "coverWebp": "/news/2026-12-21.webp",
+    "coverWebpEn": "/news/en/2026-12-21.webp"
+  },
+  {
     "slug": "2026-12-20",
     "date": "2026-12-20",
     "title": "AI 快讯 · 12月20日",
