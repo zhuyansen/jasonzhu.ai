@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-21",
+ "until": "2026-12-21",
+ "panel_spans_known": true,
+ "windows": {
+  "7": {
+   "all": 2863,
+   "removed": {
+    "home_fixed": 262,
+    "llms_test": 0,
+    "panel": 24
+   },
+   "not_page": 108,
+   "entity": 67,
+   "content": 2402,
+   "entity_bots": {
+    "ChatGPT-User": 26,
+    "Claude-User": 19,
+    "ExaUser": 13,
+    "Meta-ExternalFetcher": 3,
+    "MistralAI-User": 3,
+    "Perplexity-User": 3
+   },
+   "content_bots": {
+    "ChatGPT-User": 1106,
+    "ExaUser": 842,
+    "Claude-User": 452,
+    "MistralAI-User": 2
+   },
+   "entity_pages": {
+    "/": 40,
+    "/about": 22,
+    "/research": 3,
+    "/contact": 2
+   },
+   "content_pages": {
+    "/go-global/ads-affiliate": 188,
+    "/go-global/open-account": 188,
+    "/prompts/claude-opus-5-5": 122,
+    "/go-global/payments": 77,
+    "/blog/nvidia-dli-free-courses": 56,
+    "/prompts/gpt-6-3-astra": 45,
+    "/blog/us-llc-developer-accounts": 37,
+    "/blog/chuhai-weekly-10": 37
+   }
+  },
+  "30": {
+   "all": 9854,
+   "removed": {
+    "home_fixed": 1042,
+    "llms_test": 5,
+    "panel": 127
+   },
+   "not_page": 513,
+   "entity": 259,
+   "content": 7908,
+   "entity_bots": {
+    "Claude-User": 101,
+    "ChatGPT-User": 95,
+    "ExaUser": 40,
+    "Perplexity-User": 17,
+    "Meta-ExternalFetcher": 3,
+    "MistralAI-User": 3
+   },
+   "content_bots": {
+    "ChatGPT-User": 3194,
+    "Claude-User": 2391,
+    "ExaUser": 2295,
+    "MistralAI-User": 18,
+    "Perplexity-User": 6,
+    "Amzn-User": 4
+   },
+   "entity_pages": {
+    "/": 184,
+    "/about": 46,
+    "/research": 16,
+    "/contact": 13
+   },
+   "content_pages": {
+    "/prompts/claude-opus-5-5": 564,
+    "/go-global/open-account": 354,
+    "/go-global/ads-affiliate": 302,
+    "/go-global/payments": 190,
+    "/blog/nvidia-dli-free-courses": 169,
+    "/blog/us-llc-developer-accounts": 149,
+    "/prompts/claude-opus-5-5/motion-graphics": 134,
+    "/prompts/claude-opus-5-5/2126041304421323256": 134
+   }
+  }
+ }
+}
