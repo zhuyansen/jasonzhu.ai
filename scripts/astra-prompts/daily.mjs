@@ -11,7 +11,7 @@
  *
  * 用法：node scripts/astra-prompts/daily.mjs [--dry]
  * 补跑：WINDOW_FROM=2026-11-10T00:00Z WINDOW_TO=2026-11-11T00:00Z node …
- * 环境变量同图片库：AISA_API_KEY / TWITTERAPI_IO_KEY（至少一个）· FLATROUTER_API_KEY / APIMART_CLAUDE_KEY / ANTHROPIC_API_KEY · JEV_API_KEY
+ * 环境变量同图片库：XDATAAPI_IO_KEY（X 数据）· FLATROUTER_API_KEY / APIMART_CLAUDE_KEY / ANTHROPIC_API_KEY · JEV_API_KEY
  *          CAP=80 · MIN_FAVES=100 · DELAY_HOURS=24 · MAX_SEARCH_TWEETS=5000 · OPUS_TRANSPORT=curl（本机）
  *          搜索不设 400 条上限（Jason 2026-12-16「不要设置限制 400」）：默认 5000、翻页跟着放开，等于全拿；工作流里 CAP 也放大了。
  */

@@ -3,8 +3,8 @@
 起因：CI 里的 apimart key 4 月起就调不了 Claude，2026-10-04 主代理一限流，备用全挂，11 个作品卡进待审——
 平时没人发现，因为主代理一直在顶着。生图（gpt-image-2.5-flare）用空 prompt 探测：返回 400 = 有权限，403 = 没权限，不花钱。
 
-X 数据：提示词库优先直连 twitterapi.io，出错自动切换 xdataapi.io（备用 #1），再回落 AIsa（scripts/opus-prompts/lib/x.mjs）。
-两边查余额，任一边不到阈值就告警。11-06 twitterapi.io 余额用完，两个库停了一天，第二天下午才在日报里看到失败。
+X 数据：2026-12-21 起使用 xdataapi.io；twitterapi.io 已停服，其 AIsa 代理也不再启用。
+这里只检查实际使用的通道余额；搜索可用性以收录任务结果为准，余额正常不代表搜索正常。
 """
 import os
 
@@ -15,16 +15,14 @@ from common import run, save, secret
 APIMART = "https://api.apimart.ai"
 FLATROUTER = (os.environ.get("FLATROUTER_BASE_URL") or "https://api.apimart.ai/v1").removesuffix("/v1").rstrip("/")
 IMAGE_MODEL = os.environ.get("APIMART_IMAGE_MODEL") or "gpt-image-2.5-flare"   # 和封面脚本用同一个模型
-AISA_BALANCE = "https://api.aisa.one/v1/credits/balance"
 GLASSER_BALANCE = "https://api.glasser.ai/v1/balance"
-TWITTERAPI_INFO = "https://api.twitterapi.io/oapi/my/info"
 XDATAAPI_ME = "https://api.xdataapi.io/v1/me"
 MIN_USD = 1.0   # 主通道一天约 0.1 美元，低于 1 美元时还够用一周多，留出充值的时间
 # DataForSEO 另算：GEO 周面板（含 12-15、01-01 的 GIGALinks 实验复测）和 AI 推荐月榜都直连它，
 # 周面板一次约 $5.5（12-01 那次 657 个回答 $5.47），不到 $1 才报就晚了。低于这个数还够跑大约两次周面板
 DATAFORSEO_MIN_USD = 12.0
 DATAFORSEO_BALANCE = "https://api.dataforseo.com/v3/appendix/user_data"
-MIN_XDATA_CREDITS = 5000   # xdataapi.io 备用通道：1 credit/条，低于 5,000 条时提前告警
+MIN_XDATA_CREDITS = 5000   # xdataapi.io 主通道：1 credit/条，低于 5,000 条时提前告警
 
 
 def anthropic_ping(base, key, model):
@@ -38,12 +36,6 @@ def openai_ping(base, key, model):
     r = requests.post(f"{base}/v1/chat/completions", timeout=60, headers={"Authorization": f"Bearer {key}"},
                       json={"model": model, "max_tokens": 8, "stream": False, "messages": [{"role": "user", "content": "hi"}]})
     return r.status_code, r.text[:160]
-
-
-def aisa_balance(key):
-    r = requests.get(AISA_BALANCE, timeout=30, headers={"Authorization": f"Bearer {key}"})
-    micros = r.json().get("available_balance_micros_usd") if r.status_code == 200 else None
-    return r.status_code, (micros / 1e6 if isinstance(micros, (int, float)) else None), r.text[:160]
 
 
 def dataforseo_balance(b64):
@@ -76,12 +68,6 @@ def glasser_balance(key):
     except (TypeError, ValueError):
         usd = None
     return r.status_code, usd, r.text[:160]
-
-
-def twitterapi_balance(key):
-    r = requests.get(TWITTERAPI_INFO, timeout=30, headers={"X-API-Key": key})
-    credits = r.json().get("recharge_credits") if r.status_code == 200 else None
-    return r.status_code, (credits / 100000 if isinstance(credits, (int, float)) else None), r.text[:160]   # 100,000 credits = $1
 
 
 def xdataapi_balance(key):
@@ -137,18 +123,17 @@ def main():
         checks.append({"channel": channel, "used_by": used_by, "model": f"余额 ${usd:,.2f}" if usd is not None else "余额",
                        "ok": ok, "status": code, "detail": detail})
 
-    def add_xdata_balance(required=False):
+    def add_xdata_balance():
         key = secret("XDATAAPI_IO_KEY", "xdataapi_io_key")
         if not key:
-            if required:
-                checks.append({
-                    "channel": "xdataapi.io · X 数据（备）",
-                    "used_by": "提示词库收录（twitterapi.io 异常时）",
-                    "model": "余额",
-                    "ok": False,
-                    "status": 0,
-                    "detail": "XDATAAPI_IO_KEY 没配或为空",
-                })
+            checks.append({
+                "channel": "xdataapi.io · X 数据（主）",
+                "used_by": "提示词库收录",
+                "model": "余额",
+                "ok": False,
+                "status": 0,
+                "detail": "XDATAAPI_IO_KEY 没配或为空",
+            })
             return
         try:
             code, bal, body = xdataapi_balance(key)
@@ -160,8 +145,8 @@ def main():
             if code == 200 and bal is not None else body
         )
         checks.append({
-            "channel": "xdataapi.io · X 数据（备）",
-            "used_by": "提示词库收录（twitterapi.io 异常时）",
+            "channel": "xdataapi.io · X 数据（主）",
+            "used_by": "提示词库收录",
             "model": f"余额 {bal:,} credits" if bal is not None else "余额",
             "ok": ok,
             "status": code,
@@ -213,17 +198,10 @@ def main():
     # DataForSEO 直连：GEO 周面板（12-01 起）和 AI 推荐月榜（12-05 起）都花它的钱，实体检查器 $1 高级版、OpenSEO 也用它。
     # 以前这里不查它：AIsa 11-30 前后见底时，周面板改了直连，月榜没改，12-03 月榜 360 次请求全 402，日报一句没报（12-05 修）
     add_balance("DataForSEO 直连", "GEO 周面板、AI 推荐月榜、实体检查器高级版", "DATAFORSEO_B64", dataforseo_balance, DATAFORSEO_MIN_USD)
-    # 数据网关与 X 数据通道查余额：配了 GLASSER_API_KEY 后以 Glasser（DataForSEO / 选品周报）+ twitterapi.io（X 数据主通道）+ xdataapi.io（X 数据备用）为准
+    # Glasser 负责 DataForSEO 网关；X 数据不依赖是否配置 Glasser。
     if secret("GLASSER_API_KEY"):
         add_balance("Glasser · DataForSEO 网关", "出海选品周报（seller-weekly）", "GLASSER_API_KEY", glasser_balance)
-        add_balance("twitterapi.io · X 数据（主）", "提示词库收录", "TWITTERAPI_IO_KEY", twitterapi_balance)
-        add_xdata_balance(required=True)
-        # AIsa 只剩 X 数据的末级兜底（twitterapi.io / xdataapi.io 都出错时），只列余额、不告警：余额是 0 时日报不用天天报一条用不上的通道
-        add_balance("AIsa · X 数据（备）", "提示词库收录（twitterapi.io / xdataapi.io 出错时）", "AISA_API_KEY", aisa_balance, 0)
-    else:
-        add_balance("AIsa · X 数据（主）", "提示词库收录", "AISA_API_KEY", aisa_balance)
-        add_balance("twitterapi.io · X 数据（备）", "提示词库收录（AIsa 出错时）", "TWITTERAPI_IO_KEY", twitterapi_balance)
-        add_xdata_balance(required=False)
+    add_xdata_balance()
     if not checks:
         return save("channels", {"ok": False, "skipped": True, "reason": "没配任何模型通道的 key"})
     save("channels", {"ok": True, "checks": checks})

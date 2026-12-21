@@ -9,7 +9,7 @@
  *
  * 用法：node scripts/image-prompts/daily.mjs [--dry]
  * 补跑：WINDOW_FROM=2026-11-04T23:00Z WINDOW_TO=2026-11-05T16:00Z node …
- * 环境变量：AISA_API_KEY（X 数据主通道）/ TWITTERAPI_IO_KEY（备用直连），至少一个，见 ../opus-prompts/lib/x.mjs
+ * 环境变量：XDATAAPI_IO_KEY（X 数据），见 ../opus-prompts/lib/x.mjs
  *          FLATROUTER_API_KEY / APIMART_CLAUDE_KEY / ANTHROPIC_API_KEY（至少一个）· JEV_API_KEY
  *          CAP=80 · MIN_FAVES=100 · DELAY_HOURS=24 · MAX_SEARCH_TWEETS=400 · OPUS_TRANSPORT=curl（本机）
  */

@@ -1,8 +1,7 @@
 // 阶段 2：对保留的案例抓「作者本人在该会话里的推文」，找提示词（文字 / 外链 / 截图）
 // 用法：node threads.mjs keep-ids.txt   预算靠 MAX_CASES 控制；结果增量写 raw-threads.json，可断点续跑
-import { execFileSync } from "node:child_process";
+import { searchPage, cost } from "./lib/x.mjs";
 import fs from "node:fs";
-const KEY = process.env.TWITTERAPI_IO_KEY;
 const ids = fs.readFileSync(process.argv[2], "utf8").split("\n").filter(Boolean);
 const C = Object.fromEntries(JSON.parse(fs.readFileSync("candidates.json", "utf8")).map(c => [c.id, c]));
 const OUT = "raw-threads.json";
@@ -20,20 +19,17 @@ for (const id of ids) {
   const all = []; let cursor = "", pages = 0;
   try {
     while (pages < 3) { // 作者自己的串很少超过 60 条
-      const args = ["-sS", "-m", "45", "--retry", "2", "-G", "https://api.twitterapi.io/twitter/tweet/advanced_search", "-K", "-",
-        "--data-urlencode", `query=conversation_id:${c.conversationId} from:${c.handle}`, "--data-urlencode", "queryType=Latest"];
-      if (cursor) args.push("--data-urlencode", `cursor=${cursor}`);
-      const j = JSON.parse(execFileSync("curl", args, { encoding: "utf8", maxBuffer: 64e6, input: `header = "X-API-Key: ${KEY}"\n`, stdio: ["pipe", "pipe", "pipe"] }));
+      const j = await searchPage(`conversation_id:${c.conversationId} from:${c.handle}`, "Latest", cursor);
       const ts = j.tweets || []; pages++; tweets += ts.length;
       const before = all.length; for (const t of ts) if (t.id !== id && !all.some(a => a.id === t.id)) all.push(slim(t));
       if (!j.has_next_page || !j.next_cursor || ts.length === 0 || all.length === before) break;
       cursor = j.next_cursor;
     }
     store[id] = { fetchedAt: new Date().toISOString(), authorTweets: all.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)) };
-  } catch (e) { store[id] = { error: String(e.stderr || e.code || "").slice(0, 160) }; }
+  } catch (e) { store[id] = { error: String(e.message || e.code || "").slice(0, 160) }; }
   done++;
-  if (done % 20 === 0) { fs.writeFileSync(OUT, JSON.stringify(store)); console.log(`  ${done} cases, ${tweets} tweets ≈ ${tweets * 15} credits`); }
+  if (done % 20 === 0) { fs.writeFileSync(OUT, JSON.stringify(store)); console.log(`  ${done} cases, ${tweets} tweets ≈ ${cost.xdata.credits} credits`); }
 }
 fs.writeFileSync(OUT, JSON.stringify(store));
 const v = Object.values(store);
-console.log(`done ${done} | tweets fetched ${tweets} ≈ credits ${tweets * 15} | stored ${v.length} | with author replies ${v.filter(x => x.authorTweets?.length).length} | errors ${v.filter(x => x.error).length}`);
+console.log(`done ${done} | tweets fetched ${tweets} credits ${cost.xdata.credits} | stored ${v.length} | with author replies ${v.filter(x => x.authorTweets?.length).length} | errors ${v.filter(x => x.error).length}`);
