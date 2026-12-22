@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2026-12-23",
+    "date": "2026-12-23",
+    "title": "AI 快讯 · 12月23日",
+    "items": [
+      {
+        "title": "Claude 5.6 双模型发布：性能登顶且成本骤降十倍",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+        "summary": "Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，在登顶模型智能榜单的同时将推理成本压低十倍；但其预训练安全护栏策略在开发者社区引发 #DeClaude 抵制讨论，折射出大模型商业化与限制间的张力。",
+        "titleEn": "Claude Opus 5.6 and Sonnet 5.6 Cut Intelligence Costs 10x",
+        "summaryEn": "Anthropic released Claude Opus 5.6 and Sonnet 5.6, achieving state-of-the-art performance while cutting the cost of intelligence by 10x. However, stricter pretraining safeguards sparked developer pushback under the #DeClaude hashtag, highlighting growing tension between model capability, pricing efficiency, and usage restrictions."
+      },
+      {
+        "title": "OpenAI 升级金融版 ChatGPT，引入 GPT-6.3 Astra",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "summary": "OpenAI 为金融服务版 ChatGPT 接入全新 GPT-6.3 Astra 模型，强化金融推理与检索能力，并新增公司筛选工具与扩展数据源。这标志着通用大模型正加速向高合规、高精度垂直行业工作流深耕。",
+        "titleEn": "OpenAI Upgrades ChatGPT for Financial Services With GPT-6.3 Astra",
+        "summaryEn": "OpenAI updated ChatGPT for Financial Services with its new GPT-6.3 Astra model, delivering stronger financial reasoning, enhanced search, company screening tools, and expanded financial datasets. The release signals accelerating competition in high-stakes vertical AI workflows where domain accuracy and structured data integration are critical."
+      },
+      {
+        "title": "GPT-Ada 助力物理学家推进宇宙学与粒子模拟突破",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/gpt-ada-physics",
+        "summary": "两篇最新预印本论文展示了 OpenAI 的 GPT-Ada 在前沿物理研究中的突破：辅助科学家对加速膨胀宇宙建模，并逼近标准模型的实时模拟。这意味着 AI 正从代码辅助迈向实质性的基础科学发现阶段。",
+        "titleEn": "GPT-Ada Helps Physicists Advance Cosmology and Standard Model Simulations",
+        "summaryEn": "Two new preprints detail how physicists used OpenAI's GPT-Ada to model an accelerating universe and move closer to real-time Standard Model simulations. For researchers and builders, this demonstrates AI systems transitioning from basic coding assistants into practical collaborators for complex scientific computation."
+      },
+      {
+        "title": "开源 AI 渗透测试工具 OpenHack 走红 GitHub",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/openhackai/OpenHack",
+        "summary": "OpenHack 是一款可本地部署的开源 AI 安全扫描工具，接入任意大模型后即可自动测绘代码库、分派代码审计任务并验证漏洞证据，还能对授权 Web 应用进行渗透测试，极大降低日常安全左移的门槛。",
+        "titleEn": "Open-Source AI Pentest Harness OpenHack Trends on GitHub",
+        "summaryEn": "OpenHack is an open-source, locally run AI security scanner that connects to your chosen AI provider to audit source code and pentest authorized web apps. It maps codebases, challenges candidate findings, and verifies evidence, helping engineering teams automate vulnerability discovery directly in terminal or browser workflows."
+      },
+      {
+        "title": "VoiceStudio 开源：全本地多语种 AI 语音工作站",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "summary": "VoiceStudio 作为开源全本地运行的 ElevenLabs 替代品走红，支持 646 种语言的语音克隆、声音设计、视频配音、听写及有声书制作，可在个人电脑和手机端离线部署，为开发者省去高昂云端语音 API 成本。",
+        "titleEn": "VoiceStudio Open-Sources Local ElevenLabs Alternative Across 646 Languages",
+        "summaryEn": "VoiceStudio offers an open-source, fully local alternative to ElevenLabs supporting voice cloning, voice design, video dubbing, transcription, and audiobook creation across 646 languages. Running directly on laptops, servers, and mobile devices, it lets developers build privacy-preserving audio workflows without recurring cloud API fees."
+      },
+      {
+        "title": "OmegaLoop：不增参数实现大模型循环推理扩展",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.35519",
+        "summary": "循环 Transformer 可在不增加模型参数的前提下加深有效计算深度，但以往随循环次数增多收益骤减且延迟线性上升。OmegaLoop 旨在解决这一瓶颈，让开发者能通过调节推理循环次数稳定换取更高精度，利好端侧部署。",
+        "titleEn": "OmegaLoop Makes Deep Looping a Scalable Axis for LLMs",
+        "summaryEn": "Looped Transformers increase an LLM's effective depth without adding parameters, yet extra loops usually yield diminishing accuracy gains alongside linear latency growth. OmegaLoop tackles this scaling bottleneck so each additional loop reliably improves performance, giving developers a more practical way to trade inference compute for accuracy on resource-constrained hardware."
+      },
+      {
+        "title": "新研究：跨步保留隐藏状态，打破扩散语言模型速度瓶颈",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.24815",
+        "summary": "传统循环扩散语言模型在每一步去噪后都会丢弃内部状态，仅传递部分解码文本，导致速度与生成质量难以兼得。该论文提出跨去噪步保留循环状态，大幅减少重复计算，对探索非自回归高速文本生成的开发者具有重要参考价值。",
+        "titleEn": "Carrying Hidden State Boosts Looped Diffusion Language Models",
+        "summaryEn": "Standard looped diffusion language models discard intermediate representations between denoising steps, passing only partially unmasked text forward and bottlenecking speed versus quality. By carrying hidden states across denoising steps, this paper eliminates redundant recomputation, offering developers a clearer path toward faster non-autoregressive text generation."
+      },
+      {
+        "title": "ITDRBench 基准发布：评测安全智能体实战应急权衡",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.18871",
+        "summary": "真实身份安全事件中，AI 防御智能体面临两难：快速封堵可能中断核心生产服务，而排查依赖又会给攻击者留出窃密窗口。ITDRBench 专门量化这一权衡能力，帮助构建企业级 SecOps 智能体的团队避免“误伤生产”事故。",
+        "titleEn": "ITDRBench Evaluates AI Security Agents During Live Incident Response",
+        "summaryEn": "During live identity breaches, defensive AI agents must balance containing attackers quickly against keeping production services online, as checking dependencies buys intruders time while hasty blocks cause outages. ITDRBench benchmarks this exact trade-off, helping teams building SecOps agents prevent costly false-positive disruptions in production."
+      }
+    ],
+    "jasonSays": "Claude 5.6 降本十倍与 GPT-6.3 Astra 垂直深耕并进，开源安全与本地语音工具则加速技术平权。",
+    "jasonSaysEn": "Claude 5.6's 10x cost drop and OpenAI's domain-specific GPT-6.3 Astra highlight rapid commercial model specialization, while open-source security and local voice tools accelerate developer self-hosting.",
+    "filename": "2026-12-23.md",
+    "coverImage": "/news/2026-12-23.png",
+    "coverImageEn": "/news/en/2026-12-23.png",
+    "coverWebp": "/news/2026-12-23.webp",
+    "coverWebpEn": "/news/en/2026-12-23.webp"
+  },
+  {
     "slug": "2026-12-22",
     "date": "2026-12-22",
     "title": "AI 快讯 · 12月22日",
