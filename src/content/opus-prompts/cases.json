@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-21T10:10:40.914Z",
- "statsCheckedAt": "2026-12-21T10:10:40.914Z",
+ "updatedAt": "2026-12-22T07:38:45.163Z",
+ "statsCheckedAt": "2026-12-22T07:38:45.163Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -22400,6 +22400,61 @@
    }
   },
   {
+   "id": "2134643403908432040",
+   "url": "https://x.com/Alex_Vainshtein/status/2134643403908432040",
+   "author": {
+    "handle": "Alex_Vainshtein",
+    "name": "Alex Vainshtein"
+   },
+   "postedAt": "2026-12-20T13:33:41.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "零重力太空打捞科幻场景演示",
+    "en": "Zero-gravity space salvage vertical slice"
+   },
+   "summary": {
+    "zh": "使用虚幻引擎 5.9 和 Blender 5.2 制作的第一人称零重力太空打捞游戏片段。先由 GPT 6.3 Astra 根据提示词和 8 张参考图搭建核心部分，再由 Opus 5.5 完成最终打磨、清理和视频录制。",
+    "en": "A first-person zero-gravity space salvage game slice in Unreal Engine 5.9 and Blender 5.2. GPT 6.3 Astra built the core slice from a prompt and 8 reference images, then Opus 5.5 did final polish."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "GPT 6.3 Astra",
+    "Unreal Engine 5.9",
+    "Blender",
+    "Claude Code"
+   ],
+   "resources": [
+    "https://github.com/Freesoul1982/deep-orbit-ghost-fleet-prompt"
+   ],
+   "stats": {
+    "views": 148531,
+    "likes": 3251,
+    "replies": 215,
+    "reposts": 238,
+    "bookmarks": 1767,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134642895944605696/img/tecxqLsZgt8tLHKI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134642895944605696/vid/avc1/1920x1080/rV9ahpwYcWx8ItiT.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 78
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2121701704139956250",
    "url": "https://x.com/EnvolDev/status/2121701704139956250",
    "author": {
@@ -26753,6 +26808,57 @@
     "width": 1280,
     "height": 720,
     "durationSec": 19
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134621614993969473",
+   "url": "https://x.com/hakimieiqbal/status/2134621614993969473",
+   "author": {
+    "handle": "hakimieiqbal",
+    "name": "Hakimi Eiqbal"
+   },
+   "postedAt": "2026-12-20T12:07:07.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "末日题材多人街机赛车游戏",
+    "en": "Multiplayer post-apocalyptic racing game"
+   },
+   "summary": {
+    "zh": "一款支持浏览器游玩的卡通渲染风格多人街机赛车游戏，包含 4 张地图和 12 名车手。作者在一周内使用 Claude Opus 5.5 编写全部代码，配合 Meshy 生成 3D 资产并由 Tesana 托管。",
+    "en": "A browser-based multiplayer arcade racing game with cel-shaded graphics, four maps, and twelve riders. Built in one week using Claude Opus 5.5 for coding, Meshy for 3D assets, and Tesana for hosting."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Meshy",
+    "Tesana"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 124555,
+    "likes": 731,
+    "replies": 17,
+    "reposts": 47,
+    "bookmarks": 253,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/ext_tw_video_thumb/2134621589119303680/pu/img/O22UumIh7-WVvmwc.jpg",
+    "mp4": "https://video.twimg.com/ext_tw_video/2134621589119303680/pu/vid/avc1/1280x720/8mhcTvjt9Fo-BCVb.mp4?tag=12",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 35
    },
    "evidence": {
     "via": "daily",
@@ -54138,6 +54244,54 @@
    }
   },
   {
+   "id": "2134692990761254967",
+   "url": "https://x.com/maindrovex/status/2134692990761254967",
+   "author": {
+    "handle": "maindrovex",
+    "name": "Drovex"
+   },
+   "postedAt": "2026-12-20T16:50:44.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "多智能体住宅机电管线工程模拟",
+    "en": "Multi-agent house MEP engineering simulation"
+   },
+   "summary": {
+    "zh": "四个 Claude Opus 5.5 智能体在不到 40 分钟的模拟中为一套 2,784 平方英尺的住宅设计了暖通、给排水、燃气和电气系统，并解决了 8 处冲突。",
+    "en": "Four Claude Opus 5.5 agents designed the HVAC, plumbing, gas, and electrical systems for a 2,784 sq ft house in a simulation taking under 40 minutes and resolving eight clashes."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 57474,
+    "likes": 801,
+    "replies": 48,
+    "reposts": 73,
+    "bookmarks": 884,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134692860188303360/img/wJ6SPb7WZ_sRe1v5.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134692860188303360/vid/avc1/2560x1440/Nda4cBeIV0SdJ6w4.mp4",
+    "width": 2560,
+    "height": 1440,
+    "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2116390960259379560",
    "url": "https://x.com/RoundtableSpace/status/2116390960259379560",
    "author": {
@@ -58303,6 +58457,54 @@
     "width": 1282,
     "height": 720,
     "durationSec": 20
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134790832452747549",
+   "url": "https://x.com/treyscalez/status/2134790832452747549",
+   "author": {
+    "handle": "treyscalez",
+    "name": "trey"
+   },
+   "postedAt": "2026-12-20T23:19:31.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "暗黑卡通风格动画展示",
+    "en": "Dark cartoon animation style"
+   },
+   "summary": {
+    "zh": "创作者分享了一套可在 Claude Opus 5.5 中生成暗黑卡通风格动画的技能，并附上了免费获取链接。",
+    "en": "A dark-toon animation style created inside Claude Opus 5.5 using a custom skill shared on the creator's site."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 52683,
+    "likes": 329,
+    "replies": 12,
+    "reposts": 33,
+    "bookmarks": 605,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134790737686351874/img/DWuB6HwzZQRd12Dt.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134790737686351874/vid/avc1/960x540/5ueKFNtEzQ2U3A32.mp4",
+    "width": 960,
+    "height": 540,
+    "durationSec": 79
    },
    "evidence": {
     "via": "daily",
@@ -63140,6 +63342,56 @@
     "width": 720,
     "height": 1280,
     "durationSec": 19
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134368328294834447",
+   "url": "https://x.com/ogabezim/status/2134368328294834447",
+   "author": {
+    "handle": "ogabezim",
+    "name": "Gabriel Zim → DougBot.app"
+   },
+   "postedAt": "2026-12-19T19:20:38.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "pt",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "HappyWan：14小时完成的Blender项目",
+    "en": "HappyWan 3D project built in 14 hours"
+   },
+   "summary": {
+    "zh": "作者耗时14小时，通过与 Claude Opus 5.5 MAX 进行多轮技术对话并结合 Blender 分层制作的 HappyWan 项目。",
+    "en": "A project named HappyWan created over 14 hours with Claude Opus 5.5 MAX and Blender through layered technical discussions rather than a single prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 47060,
+    "likes": 650,
+    "replies": 49,
+    "reposts": 15,
+    "bookmarks": 443,
+    "checkedAt": "2026-12-22T07:35:01.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134368041655808000/img/2EPgR2XqNJZfW7hK.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134368041655808000/vid/avc1/1920x1080/KaNOwA3oReUA21LF.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 62
    },
    "evidence": {
     "via": "daily",
@@ -77580,6 +77832,54 @@
    }
   },
   {
+   "id": "2134115417610506403",
+   "url": "https://x.com/stackedlol/status/2134115417610506403",
+   "author": {
+    "handle": "stackedlol",
+    "name": "stacked"
+   },
+   "postedAt": "2026-12-19T02:35:40.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "现实层级可视化",
+    "en": "Layers of reality visualization"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的现实层级可视化作品。",
+    "en": "A visualization of layers of reality created with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 35127,
+    "likes": 1330,
+    "replies": 34,
+    "reposts": 194,
+    "bookmarks": 723,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134115182939119616/img/XPgW_qCVT-6KIpDl.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134115182939119616/vid/avc1/3192x2160/SXaU1jGwW7EZzkzz.mp4?tag=29",
+    "width": 3192,
+    "height": 2160,
+    "durationSec": 39
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2117674341533913591",
    "url": "https://x.com/SamgreyAi/status/2117674341533913591",
    "author": {
@@ -77739,6 +78039,54 @@
     "width": 720,
     "height": 1080,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134657037829304583",
+   "url": "https://x.com/0xtobiet_/status/2134657037829304583",
+   "author": {
+    "handle": "0xtobiet_",
+    "name": "𝗧𝗼𝗯𝗶"
+   },
+   "postedAt": "2026-12-20T14:27:52.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "3D 个人作品集网站",
+    "en": "3D personal portfolio website"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的 3D 个人作品集网站。",
+    "en": "A 3D personal portfolio website built with Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 35011,
+    "likes": 322,
+    "replies": 152,
+    "reposts": 44,
+    "bookmarks": 86,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134656386139058177/img/Yr-gzNaVWVn1UphX.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134656386139058177/vid/avc1/1920x1080/0gq1CWrcaYPof5Si.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 19
    },
    "evidence": {
     "via": "daily",
@@ -81089,6 +81437,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134749875040575945",
+   "url": "https://x.com/Rubzem/status/2134749875040575945",
+   "author": {
+    "handle": "Rubzem",
+    "name": "S"
+   },
+   "postedAt": "2026-12-20T20:36:46.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "开放宇宙科幻探索游戏",
+    "en": "Open-universe sci-fi exploration game"
+   },
+   "summary": {
+    "zh": "创作者在一天内借助 Opus 5.5、Astra 6.3、Tripo 和 Blender 开发的太空探索网游，包含 100 多颗星球、50 艘飞船及 500 多条配音对话。",
+    "en": "An online space exploration game featuring over 100 planets, 50 ships, and 500 voiced dialogue options, built in one day using Opus 5.5, Astra 6.3, Tripo, and Blender."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.3",
+    "Tripo",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32344,
+    "likes": 291,
+    "replies": 58,
+    "reposts": 27,
+    "bookmarks": 169,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134749734191640576/img/srnvFAbeKVnqeYp4.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134749734191640576/vid/avc1/1920x1080/EVDw_KWS-6VG9S4e.mp4?tag=16",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 166
    },
    "evidence": {
     "via": "daily",
@@ -86864,6 +87264,58 @@
    }
   },
   {
+   "id": "2134104888011579674",
+   "url": "https://x.com/motion_so/status/2134104888011579674",
+   "author": {
+    "handle": "motion_so",
+    "name": "Motion"
+   },
+   "postedAt": "2026-12-19T01:53:49.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "视频剪辑模型效果对比",
+    "en": "Video editing model comparison"
+   },
+   "summary": {
+    "zh": "使用相同的原视频、提示词和 Motion 框架，对 Gemini Helium、Gemini Neon 与 Claude Opus 5.5 进行的视频剪辑对比。",
+    "en": "A video editing comparison across Gemini Helium, Gemini Neon, and Claude Opus 5.5 using the same source video, prompt, and Motion harness."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini Helium",
+    "Gemini Neon",
+    "Motion"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 28904,
+    "likes": 338,
+    "replies": 14,
+    "reposts": 15,
+    "bookmarks": 218,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134104579113623552/img/_RAEontikQUwf0rz.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134104579113623552/vid/avc1/1920x1080/bMFSFrh1--29rmvr.mp4?tag=29",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 79
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102628619952804168",
    "url": "https://x.com/AIPlus_AISchool/status/2102628619952804168",
    "author": {
@@ -89852,6 +90304,61 @@
     "width": 720,
     "height": 1064,
     "durationSec": 48
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133985586083963153",
+   "url": "https://x.com/petec_19/status/2133985586083963153",
+   "author": {
+    "handle": "petec_19",
+    "name": "Pete Carter"
+   },
+   "postedAt": "2026-12-18T17:59:45.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "双模型同提示词输出对比",
+    "en": "Side-by-side model output comparison"
+   },
+   "summary": {
+    "zh": "用同一提示词对比 Helium 与 Claude Opus 5.5 生成单文件 HTML B2B SaaS 分析仪表盘的测试。",
+    "en": "A side-by-side comparison of Helium and Claude Opus 5.5 generating a single-file HTML B2B SaaS analytics dashboard from the same prompt."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/petec_19/status/2134320708867981460",
+    "text": "create a single-file, zero-library HTML prompt for a B2B SaaS analytics dashboard featuring custom SVG/Canvas charts, true cross-filtering across KPIs and tables, light/dark mode, and working CSV export"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Helium"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 27543,
+    "likes": 355,
+    "replies": 15,
+    "reposts": 12,
+    "bookmarks": 84,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133985188908584960/img/cGk1FwSfEy6gGAFb.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133985188908584960/vid/avc1/2552x1268/8Vh4Tx8FrQsfWDVP.mp4?tag=29",
+    "width": 2552,
+    "height": 1268,
+    "durationSec": 56
    },
    "evidence": {
     "via": "daily",
@@ -94968,6 +95475,60 @@
     "width": 1072,
     "height": 720,
     "durationSec": 15
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134643591746113703",
+   "url": "https://x.com/jrgarciadev/status/2134643591746113703",
+   "author": {
+    "handle": "jrgarciadev",
+    "name": "Junior García"
+   },
+   "postedAt": "2026-12-20T13:34:26.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "五款设计工具同提示词对比测试",
+    "en": "Five design tools side-by-side test"
+   },
+   "summary": {
+    "zh": "使用同一提示词在 Cape、Paper、Figma、Pen.dev 和 Elyx 五款设计工具中测试 Claude Opus 5.5 的耗时与 token 消耗对比。",
+    "en": "A speed and token-usage benchmark running Claude Opus 5.5 with the same prompt across five design tools: Cape, Paper, Figma, Pen.dev, and Elyx."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Cape",
+    "Paper",
+    "Figma",
+    "Pen.dev",
+    "Elyx"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 25465,
+    "likes": 172,
+    "replies": 38,
+    "reposts": 10,
+    "bookmarks": 295,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134643241039298560/img/UyNxfXI3sqX_u6A1.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134643241039298560/vid/avc1/1440x1800/Vwc6IRBlbzy6P4sa.mp4",
+    "width": 1440,
+    "height": 1800,
+    "durationSec": 18
    },
    "evidence": {
     "via": "daily",
@@ -110087,6 +110648,56 @@
    }
   },
   {
+   "id": "2134279245442449530",
+   "url": "https://x.com/MrTacticalX/status/2134279245442449530",
+   "author": {
+    "handle": "MrTacticalX",
+    "name": "Mr Tactical"
+   },
+   "postedAt": "2026-12-19T13:26:39.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "军舰生成耗时与成本模型对比",
+    "en": "Military warship generation time and cost comparison"
+   },
+   "summary": {
+    "zh": "对比军舰项目的制作结果：7个 Gemini Helium 智能体集群耗时29分钟、花费13.90美元，而 Claude Opus 5.5 耗时1小时35分钟、花费21.21美元。",
+    "en": "A military warship generation comparison between a 7-agent Gemini Helium swarm (29 minutes, $13.90) and Claude Opus 5.5 (1 hour 35 minutes, $21.21)."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Helium"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 19842,
+    "likes": 209,
+    "replies": 26,
+    "reposts": 3,
+    "bookmarks": 52,
+    "checkedAt": "2026-12-22T07:35:01.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134278825127161856/img/Nv2_Z42tKO2Cy7L-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134278825127161856/vid/avc1/1080x1350/Tf-KFAMrBjFGxQcn.mp4",
+    "width": 1080,
+    "height": 1350,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120973310959784394",
    "url": "https://x.com/Model_Culture/status/2120973310959784394",
    "author": {
@@ -116037,6 +116648,59 @@
    }
   },
   {
+   "id": "2133922724364124357",
+   "url": "https://x.com/ombrageplays/status/2133922724364124357",
+   "author": {
+    "handle": "ombrageplays",
+    "name": "Ombrage"
+   },
+   "postedAt": "2026-12-18T13:49:58.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "浏览器第一人称跑酷竞速游戏",
+    "en": "Farline browser parkour racer game"
+   },
+   "summary": {
+    "zh": "使用 Three.js、Astra 6.3、Fable 5.2、Claude Opus 5.5 和 Neon 开发的网页端第一人称跑酷竞速游戏 Farline，包含 7 条赛道与 1v1 对战模式。",
+    "en": "Farline, a browser-based first-person parkour racing game with seven courses and 1v1 duels, built with Three.js, Astra 6.3, Fable 5.2, Claude Opus 5.5, and Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "Astra 6.3",
+    "Fable 5.2",
+    "Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 18041,
+    "likes": 160,
+    "replies": 14,
+    "reposts": 12,
+    "bookmarks": 120,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133920991277420545/img/yiLURAbvXkleqlwO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133920991277420545/vid/avc1/1920x1080/ZKsILY9hPEn0rd9W.mp4?tag=29",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103532155481833538",
    "url": "https://x.com/matthewmillerai/status/2103532155481833538",
    "author": {
@@ -116943,6 +117607,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134323614589517981",
+   "url": "https://x.com/RezAIT00/status/2134323614589517981",
+   "author": {
+    "handle": "RezAIT00",
+    "name": "Rez"
+   },
+   "postedAt": "2026-12-19T16:22:58.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "纯代码生成的电影级场景",
+    "en": "Pure-code cinematic scene"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Sonnet 5.5 纯代码生成了一个场景，并称其后台实际被路由到了尚未发布的 Sonnet 5.6 模型。",
+    "en": "A scene created in pure code using Claude Sonnet 5.5, which the creator states was routed to an unreleased Sonnet 5.6 model."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 17786,
+    "likes": 149,
+    "replies": 30,
+    "reposts": 7,
+    "bookmarks": 33,
+    "checkedAt": "2026-12-22T07:35:01.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134323522306457600/img/_Psg8dZr8oHRu9zU.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134323522306457600/vid/avc1/1080x1350/SwbV9kVdtm2xfhoa.mp4",
+    "width": 1080,
+    "height": 1350,
+    "durationSec": 120
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -119817,6 +120529,56 @@
     "width": 1294,
     "height": 720,
     "durationSec": 75
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134310268230676675",
+   "url": "https://x.com/racingda1/status/2134310268230676675",
+   "author": {
+    "handle": "racingda1",
+    "name": "Daichi OKAMOTO / 岡本大地"
+   },
+   "postedAt": "2026-12-19T15:29:56.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "基于物理引擎的自制赛车模拟器",
+    "en": "Physics-based driving simulator"
+   },
+   "summary": {
+    "zh": "作者用 Opus 5.5 基于 Project Chrono 物理引擎制作的500Hz自研驾驶模拟器，结合了真实赛车的数据记录仪、音频与 AC 模组数据。",
+    "en": "A custom 500Hz driving simulator built with Opus 5.5 on Project Chrono, incorporating real car data logger telemetry, audio, and AC MOD data."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Project Chrono"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16995,
+    "likes": 175,
+    "replies": 3,
+    "reposts": 13,
+    "bookmarks": 56,
+    "checkedAt": "2026-12-22T07:35:01.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134308061896712192/img/gQ48Muln1RtCan1m.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134308061896712192/vid/avc1/1920x1080/gp435HkmHcuA0H6L.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 115
    },
    "evidence": {
     "via": "daily",
@@ -125348,6 +126110,57 @@
    }
   },
   {
+   "id": "2134693994093330687",
+   "url": "https://x.com/filicroval/status/2134693994093330687",
+   "author": {
+    "handle": "filicroval",
+    "name": "filipe"
+   },
+   "postedAt": "2026-12-20T16:54:43.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "sonnet-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "骑车体素鹈鹕 3D 效果对比",
+    "en": "3D voxel pelican on a bike comparison"
+   },
+   "summary": {
+    "zh": "将 Sonnet 5.5 与本地 DGX Spark 上运行的 1.90bpw 量化版 Mistral 5 Flash 进行 3D 体素鹈鹕骑车测试对比，包含岛屿环线、村庄、风车、灯塔以及黄昏和夜间循环。",
+    "en": "A 3D voxel pelican on a bike test comparing Sonnet 5.5 with a local 1.90bpw Mistral 5 Flash on a DGX Spark, featuring an island loop, village, windmill, lighthouse, and golden hour/night cycle."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Mistral 5 Flash",
+    "Hyperflare"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15347,
+    "likes": 176,
+    "replies": 17,
+    "reposts": 13,
+    "bookmarks": 76,
+    "checkedAt": "2026-12-22T07:38:45.163Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134693881904074752/img/HnsjAqx1gZ8U7Of7.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134693881904074752/vid/avc1/1280x1444/6_aPLrYMK_dujZ0B.mp4",
+    "width": 1280,
+    "height": 1444,
+    "durationSec": 34
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2102689172955783211",
    "url": "https://x.com/superalesha/status/2102689172955783211",
    "author": {
@@ -126264,6 +127077,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 60
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133977614973108705",
+   "url": "https://x.com/amorriscode/status/2133977614973108705",
+   "author": {
+    "handle": "amorriscode",
+    "name": "Anthony Morris ツ"
+   },
+   "postedAt": "2026-12-18T17:28:05.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "机械表结构交互式拆解演示",
+    "en": "Interactive mechanical watch teardown"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 制作的交互式机械表拆解 Claude Artifact，用于理解机械表各部件如何协同运作。",
+    "en": "An interactive mechanical watch teardown published as a Claude Artifact and built using Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 15039,
+    "likes": 159,
+    "replies": 20,
+    "reposts": 5,
+    "bookmarks": 46,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133975903843872768/img/ofHmuAduTmG_wJq8.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133975903843872768/vid/avc1/3546x1818/c2HQWPinPGHvW6Dk.mp4?tag=29",
+    "width": 3546,
+    "height": 1818,
+    "durationSec": 15
    },
    "evidence": {
     "via": "daily",
@@ -127958,6 +128819,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 47
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133993273811206202",
+   "url": "https://x.com/ridark_eth/status/2133993273811206202",
+   "author": {
+    "handle": "ridark_eth",
+    "name": "Ridark"
+   },
+   "postedAt": "2026-12-18T18:30:18.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "3D体育场渲染多模型对比",
+    "en": "3D stadium render model comparison"
+   },
+   "summary": {
+    "zh": "使用同一提示词对比 Claude Opus 5.5 与 Gemini 4 Neon 渲染 3D 体育场的效果。",
+    "en": "A comparison of Claude Opus 5.5 and Gemini 4 Neon rendering a 3D stadium from the same prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Neon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14580,
+    "likes": 104,
+    "replies": 15,
+    "reposts": 5,
+    "bookmarks": 43,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2133992649786818560/img/D_CZqtmDxjqfb_yu.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133992649786818560/vid/avc1/720x1280/UYKz2o85SKz3B6ne.mp4?tag=29",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 20
    },
    "evidence": {
     "via": "daily",
@@ -135811,6 +136722,56 @@
     "width": 1236,
     "height": 720,
     "durationSec": 118
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134048286549967015",
+   "url": "https://x.com/petec_19/status/2134048286549967015",
+   "author": {
+    "handle": "petec_19",
+    "name": "Pete Carter"
+   },
+   "postedAt": "2026-12-18T22:08:54.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "双模型耗时与输出质量对比",
+    "en": "Model task speed and quality comparison"
+   },
+   "summary": {
+    "zh": "展示使用相同提示词分别让 Claude Opus 5.5 和 Gemini Helium 单次运行完成同一任务的对比结果，重点比较了耗时与成本。",
+    "en": "A side-by-side comparison of a one-shot task executed with Claude Opus 5.5 and Gemini Helium using the same prompt, comparing time and cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Helium"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12845,
+    "likes": 103,
+    "replies": 5,
+    "reposts": 4,
+    "bookmarks": 32,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134048234762825728/img/JjzXXoo3UePtTlIX.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134048234762825728/vid/avc1/2556x1276/cTHAfpPKifE7lZks.mp4?tag=29",
+    "width": 2556,
+    "height": 1276,
+    "durationSec": 78
    },
    "evidence": {
     "via": "daily",
@@ -152593,6 +153554,54 @@
    }
   },
   {
+   "id": "2133974062661791769",
+   "url": "https://x.com/Aygramm_/status/2133974062661791769",
+   "author": {
+    "handle": "Aygramm_",
+    "name": "Ayomide Adeji"
+   },
+   "postedAt": "2026-12-18T17:13:58.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "纯代码生成的恐怖动画短片",
+    "en": "Code-generated horror animation short"
+   },
+   "summary": {
+    "zh": "使用 Claude Opus 5.5 纯代码制作的一部恐怖动画短片，作者在回复中分享了制作流程的 Google Drive 链接。",
+    "en": "A code-generated horror animation short created with Claude Opus 5.5, with a Google Drive workflow link shared in the replies."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9394,
+    "likes": 163,
+    "replies": 29,
+    "reposts": 18,
+    "bookmarks": 236,
+    "checkedAt": "2026-12-22T07:31:40.528Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/media/HZ1l9EAW4AEeql-.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2133973898232201216/vid/avc1/1080x1920/m-oTOSFcjGRJTk0f.mp4?tag=29",
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 47
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2129516699527340273",
    "url": "https://x.com/alexroyhe/status/2129516699527340273",
    "author": {
@@ -155326,6 +156335,56 @@
     "width": 1280,
     "height": 720,
     "durationSec": 50
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134266848669786131",
+   "url": "https://x.com/eback_4u/status/2134266848669786131",
+   "author": {
+    "handle": "eback_4u",
+    "name": "E20life☆ | Video Editor"
+   },
+   "postedAt": "2026-12-19T12:37:24.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "es",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "production",
+   "title": {
+    "zh": "通过 MCP 驱动的视频剪辑工作流",
+    "en": "Video editing workflow via MCP"
+   },
+   "summary": {
+    "zh": "通过 MCP 让 Claude Opus 5.5 操控 DaVinci Resolve 完成的视频制作作品。",
+    "en": "A work made by driving DaVinci Resolve with Claude Opus 5.5 via MCP."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "DaVinci Resolve"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8883,
+    "likes": 130,
+    "replies": 18,
+    "reposts": 4,
+    "bookmarks": 126,
+    "checkedAt": "2026-12-22T07:35:01.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134266496276733952/img/05b9nbBIZGbAC5Ev.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134266496276733952/vid/avc1/3840x2160/-ozfs6rpUAqmhYmx.mp4",
+    "width": 3840,
+    "height": 2160,
+    "durationSec": 29
    },
    "evidence": {
     "via": "daily",
@@ -164380,6 +165439,54 @@
     "width": 1280,
     "height": 720,
     "durationSec": 17
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134369510182256712",
+   "url": "https://x.com/LarryPanozzo/status/2134369510182256712",
+   "author": {
+    "handle": "LarryPanozzo",
+    "name": "Larry Panozzo"
+   },
+   "postedAt": "2026-12-19T19:25:20.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "product",
+   "title": {
+    "zh": "移动端单次生成作品演示",
+    "en": "Mobile one-shot creation demo"
+   },
+   "summary": {
+    "zh": "作者在手机上使用 Claude Opus 5.5 一次性生成的作品，未透露更多制作细节。",
+    "en": "A work generated in a single shot from the creator's phone using Claude Opus 5.5, with no further details provided."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7091,
+    "likes": 107,
+    "replies": 2,
+    "reposts": 5,
+    "bookmarks": 25,
+    "checkedAt": "2026-12-22T07:35:01.525Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2134369465030578176/img/7h33h8dbeKB5mmN3.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2134369465030578176/vid/avc1/1920x1080/jEauOb9b0eHTCPik.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 92
    },
    "evidence": {
     "via": "daily",
