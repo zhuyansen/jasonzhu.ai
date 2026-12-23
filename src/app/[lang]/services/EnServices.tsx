@@ -90,7 +90,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What do you deliver?",
-    a: `The ${DIAGNOSTIC_PRICE_TEXT} GEO diagnostic is a PDF report plus a prioritized 14-day fix list, written by hand. The 30-day GEO sprint delivers a pre-test of 10 to 20 buyer questions (each asked 3 times in 4 AI assistants), technical fixes against the clinic's 28 checks, entity work on Google Knowledge Graph, Wikidata and on-site structured data, and a day-30 re-test with the same questions.`,
+    a: `The ${DIAGNOSTIC_PRICE_TEXT} GEO diagnostic is a PDF report plus a prioritized 14-day fix list, written by hand. The 30-day GEO sprint delivers a pre-test of 10 to 20 buyer questions (each asked 3 times in 4 AI assistants), technical fixes against the clinic's 28 checks, entity work covering consistent brand and founder records, on-site structured data and Google Knowledge Graph disambiguation (Wikidata is only included when a brand already has at least three independent third-party sources), and a day-30 re-test with the same questions.`,
   },
   {
     q: "How much does GEO with JasonZhu.AI cost?",
@@ -202,7 +202,7 @@ function jsonLd() {
         name: "30-day GEO sprint",
         serviceType: "Generative engine optimization (GEO)",
         description:
-          "A fixed-scope 30-day project: a pre-test of 10 to 20 buyer questions asked 3 times each in ChatGPT, Perplexity, Gemini and Google AI Mode; technical fixes against 28 checks; entity work on Google Knowledge Graph, Wikidata and on-site structured data; and a day-30 re-test with the same questions.",
+          "A fixed-scope 30-day project: a pre-test of 10 to 20 buyer questions asked 3 times each in ChatGPT, Perplexity, Gemini and Google AI Mode; technical fixes against 28 checks; entity work on on-site structured data, consistent brand and founder records, and Google Knowledge Graph disambiguation (Wikidata only when the client already has at least three independent third-party sources); and a day-30 re-test with the same questions.",
         url: `${PAGE_URL}#sprint`,
         provider: PERSON_REF,
         audience,

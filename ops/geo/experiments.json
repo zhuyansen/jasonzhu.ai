@@ -252,6 +252,10 @@
     {
       "date": "2026-12-23",
       "note": "不是实验，只更新了数据页（冻结页 0 变更）：重跑 ops/geo/crawler_stats.py（截到昨天 2026-12-22 UTC），更新 /research/ai-crawlers（中英）及 /data/ai-crawlers/ 下载文件（新增 ai-crawlers-2026-12.csv 涵盖 12-01 至 12-22，更新 ai-crawlers-latest.json）。爬虫日志截至 2026-12-22（UTC，共 58 天，总请求 524,955、AI 爬虫 120,325、IP 段核验通过 45.2%；其中 12 月截至 22 日 AI 爬虫 41,698、核验通过 70.5%），引用面板截至 2026-12-21。同期修正 ops/geo/read_vs_cited.py 的 holds() 与 soft_holds() 跳过带 ended 的已结束实验并认顶层 unfrozen 名单，重跑更新 ops/geo/panel/read-cited-2026-12-21.json。"
+    },
+    {
+      "date": "2026-12-23",
+      "note": "第一阶段实体与合规止血（不是实验，其余 26 个冻结页 0 变更；上线日以 PR 合并为准）：(1) 提前解冻 /en/about（记在顶层 unfrozen，不在任何实验的处理组或对照组里），所有英文新文案写在 src/app/[lang]/about/page.tsx 本文件内（不改共享字典 en.json/zh.json），替换 JZ 色块为本人方形头像 /avatar.jpg，正文展示 Jason Zhu / Yansen Zhu / 祝彦森、创始人打头简介、ORCID、yansenzhu.cv、Google 搜索资料页，并新增 6 件已授权中国发明专利（标明 named inventor 与 2 件 first inventor 及 Google Patents 链接）。(2) /en/services（EnServices.tsx、GeoSprintOffer.tsx）移除 30 天冲刺中对 Wikidata 条目的交付承诺，改为可控实体工作（仅在客户已有 ≥3 个独立第三方来源时才纳入 Wikidata）。(3) /research（src/app/[lang]/research/page.tsx、src/lib/research.ts）移除「CERN Zenodo」里的 CERN 前缀与「SSRN (Elsevier)」里的 (Elsevier) 括号背书。(4) 公开仓库 HEAD 移除 scripts/course-transcripts/ 与 scripts/sessions-transcripts/ 原始转录文本并加入 .gitignore（src/generated/sessions-transcripts/*.json 因 /api/sessions-transcript 运行时依赖暂留，待迁 Supabase 后一并清理）。"
     }
   ],
   "experiments": [
@@ -387,6 +391,11 @@
       "path": "/en/services",
       "date": "2026-12-16",
       "why": "Jason 12-05 同意 12-15 面板跑完后提前改，12-16 定；对应题 brand-ai-consulting 在冻结组，不在任何实验的处理组或对照组里。"
+    },
+    {
+      "path": "/en/about",
+      "date": "2026-12-23",
+      "why": "Jason 12-23 同意第一阶段提前解冻 /en/about（对照 Dennis 审计 A4）：不在任何实验的处理组或对照组里，只补齐英文关于页的三名合一、本人照片、ORCID/CV/Google 搜索资料页与 6 件已授权发明专利，其余 26 个冻结页零变更。"
     }
   ]
 }
