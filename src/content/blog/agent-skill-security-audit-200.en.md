@@ -1,12 +1,14 @@
 ---
-title: "I Audited 200+ Open-Source AI Agent Skills: In June 2026, 97.8% Had Never Had a Security Review"
-updated: "2026-11-21"
-excerpt: "Who actually reviewed those open-source skills your AI agent installed last week? I put 200+ open-source agent skills through a 5-dimension audit framework and did deep security reviews on a subset. The scariest finding isn't a single number — it's this: in a June 2026 snapshot of 105,000+ skills, 97.8% had never been security-audited by anyone."
+title: "I Audited 200+ Open-Source AI Agent Skills: In June 2026, 97.8% Had No Security Grade"
+updated: "2026-12-23"
+excerpt: "Who actually reviewed those open-source skills your AI agent installed last week? I put 200+ open-source agent skills through a 5-dimension audit framework and did deep security reviews on a subset. The scariest finding isn't a single number — it's this: in a June 2026 snapshot of 105,000+ skills in our directory, 97.8% had no security grade."
 coverImage: "/blog/agent-skill-security-audit-200/cover-en.png"
 doi: "10.5281/zenodo.24387073"
 ---
 
-**Across the 105,000+ open-source AI agent skills, MCP servers, and Codex skills in the Agent Skills Hub catalog in June 2026, Jason Zhu (jasonzhu.ai) found that 97.8% had never had any security review, and among the 2,300+ that had a security grade, 94% were safe while about 5.6% triggered warnings or rejections (summary archived on Zenodo, DOI: [10.5281/zenodo.24387073](https://doi.org/10.5281/zenodo.24387073)). By November 21, 2026 the catalog had grown to 281,000+ entries, 142,000+ of them with a rule-based security grade.**
+**Across the 105,000+ open-source AI agent skills, MCP servers, and Codex skills in the Agent Skills Hub catalog in June 2026, Jason Zhu (jasonzhu.ai) found that 97.8% had no security grade from the directory, and among the 2,300+ that had a security grade, 94% were safe while about 5.6% triggered warnings or rejections (summary archived on Zenodo, DOI: [10.5281/zenodo.24387073](https://doi.org/10.5281/zenodo.24387073)). By November 21, 2026 the catalog had grown to 281,000+ entries, 142,000+ of them with a rule-based security grade.**
+
+> **Correction (December 23, 2026):** this post used to say that 97.8% "had never had a security review". The data only shows that these entries had no Agent Skills Hub security grade at the time. We do not know whether anyone else had reviewed them. The title, cover and text are now corrected.
 
 Your AI agent installed a few open-source skills last week—who reviewed them? I treated open-source AI agent skills as **supply chain dependencies** and audited 200+ repositories for credential handling, hidden payloads, maintainer accountability, and execution boundaries. Here is what the data shows.
 
@@ -14,19 +16,19 @@ Your AI agent installed a few open-source skills last week—who reviewed them? 
 
 ## The Most Counterintuitive Finding First
 
-Our directory currently indexes **105,000+** open-source agent skills, MCP servers, and Codex skills. When I pulled their security rating distribution, this is what it looked like:
+In June 2026 our directory listed **105,000+** open-source agent skills, MCP servers, and Codex skills. When I pulled their security rating distribution, this is what it looked like:
 
 | Security Rating | Share |
 | --- | --- |
-| **unknown (never reviewed)** | **97.8%** |
-| safe (reviewed, no issues) | 2.1% |
+| **unknown (not graded by us yet)** | **97.8%** |
+| safe (graded, nothing flagged) | 2.1% |
 | caution / unsafe / reject (flagged) | 0.1% |
 
 Let that sink in.
 
-**The real risk isn't "lots of skills are malicious" — it's "the vast majority of skills are black boxes."** Out of 100,000 skills, 98,000 of them have never had a single security check by anyone, including the people using them. You install them, hand over your API keys, let them run commands in your environment — all based on how nice the README looks.
+**The real risk isn't "lots of skills are malicious" — it's "the vast majority of skills have no grade you can look up."** Authors or users may have run their own checks, but nothing showed up in our directory. You install them, hand over your API keys, let them run commands in your environment — all based on how nice the README looks.
 
-Among the **2,300+ we've actually rated**, 94% are clean and about 5.6% triggered warnings or rejections. That ratio sounds manageable — but remember, those 2,300 are just the tip of the iceberg. Nobody knows what's in the other 100,000.
+Among the **2,300+ we've actually rated**, 94% are clean and about 5.6% triggered warnings or rejections. That ratio sounds manageable — but remember, those 2,300 are just the tip of the iceberg. For the rest, we did not yet know what was inside.
 
 ---
 
@@ -104,7 +106,7 @@ It's not "yet another open-source directory." Directories solve "what exists" �
 - 🟢 **Quality**: 6-dimension quality scoring, no star dependence
 - 🟢 **Maintenance activity**: Still being iterated on, or effectively abandoned
 
-Red flags get flagged. Verified skills get certified. The goal is to slowly turn that 97.8% black box into something checkable, trustworthy, and production-ready.
+Red flags get flagged. Verified skills get certified. The goal is to slowly turn the 97.8% that had no grade into something checkable, trustworthy, and production-ready.
 
 ---
 
