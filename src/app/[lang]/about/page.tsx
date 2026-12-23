@@ -1,9 +1,17 @@
 import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
 import { ORCID_ID, ORCID_URL, PERSON_ID, SITE_URL } from "@/lib/profiles";
+import { GRANTED_PATENTS } from "@/lib/research";
+
+// 2026-12-23（A4）：英文关于页提前解冻，新开场白与元数据写在本文件内，不改共享字典 en.json（改字典会动到其余 26 个冻结页的 RSC 数据）。
+// 2027-01-02 全站解冻合并时，若字典统一更新，可移除此处英文覆盖。
+const EN_ABOUT_TITLE = "About Jason Zhu (Yansen Zhu, 祝彦森)";
+const EN_ABOUT_INTRO =
+  "Jason Zhu, also known as Yansen Zhu (祝彦森), is the founder of Agent Skills Hub and GoSailGlobal LLC, and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs. He is a named inventor on six granted Chinese invention patents—including first-named inventor on a named-entity recognition patent (CN110826335B) and a session-based recommendation patent (CN113239276B).";
 
 export async function generateMetadata({
   params,
@@ -14,8 +22,8 @@ export async function generateMetadata({
   const lang = (rawLang === "en" ? "en" : "zh") as Locale;
   const dict = await getDictionary(lang);
   return withSocialCards({
-    title: dict.about.title,
-    description: dict.about.intro,
+    title: lang === "en" ? EN_ABOUT_TITLE : dict.about.title,
+    description: lang === "en" ? EN_ABOUT_INTRO : dict.about.intro,
     alternates: {
       canonical: `https://jasonzhu.ai/${lang}/about`,
       languages: { zh: "https://jasonzhu.ai/zh/about", en: "https://jasonzhu.ai/en/about", "x-default": "https://jasonzhu.ai/zh/about" },
@@ -146,13 +154,56 @@ export default async function AboutPage({
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
       {/* Intro */}
       <div className="mb-12">
-        <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
-          JZ
-        </div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">Jason Zhu</h1>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          {dict.about.intro}
+        <Image
+          src="/avatar.jpg"
+          alt="Jason Zhu (Yansen Zhu, 祝彦森)"
+          width={80}
+          height={80}
+          priority
+          className="w-20 h-20 rounded-2xl object-cover border border-gray-200 mb-6"
+        />
+        <h1 className="text-3xl font-bold text-gray-900 mb-1">Jason Zhu</h1>
+        <p className="text-sm font-medium text-gray-500 mb-3">
+          {lang === "en" ? "Also known as Yansen Zhu · 祝彦森" : "祝彦森 · Yansen Zhu"}
         </p>
+        <p className="text-lg text-gray-600 leading-relaxed">
+          {lang === "en" ? EN_ABOUT_INTRO : dict.about.intro}
+        </p>
+        {!aboutFrozen && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            <a
+              href={ORCID_URL}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            >
+              <span>ORCID:</span>
+              <span className="font-mono">{ORCID_ID}</span>
+            </a>
+            <a
+              href="https://yansenzhu.cv"
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            >
+              CV · yansenzhu.cv
+            </a>
+            <a
+              href="https://profile.google.com/@gosailglobal"
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            >
+              Google Search Profile
+            </a>
+            <Link
+              href={`/${lang}/research`}
+              className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            >
+              {lang === "en" ? "Research & 6 Granted Patents →" : "研究与 6 件已授权发明专利 →"}
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* What I Do (+ Services & Collaboration on non-frozen About pages) */}
@@ -319,7 +370,7 @@ export default async function AboutPage({
                   "@type": "ProfilePage",
                   "@id": `${SITE_URL}/${lang}/about#profilepage`,
                   url: `${SITE_URL}/${lang}/about`,
-                  name: lang === "zh" ? "关于 Jason Zhu（祝彦森 / Yansen Zhu）" : "About Jason Zhu (Yansen Zhu)",
+                  name: lang === "zh" ? "关于 Jason Zhu（祝彦森 / Yansen Zhu）" : "About Jason Zhu (Yansen Zhu, 祝彦森)",
                   mainEntity: { "@id": PERSON_ID },
                 }),
               }}
@@ -361,6 +412,60 @@ export default async function AboutPage({
           ))}
         </div>
       </section>
+
+      {/* Granted Invention Patents */}
+      {!aboutFrozen && (
+        <section id="patents" className="mb-12">
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <h2 className="text-xl font-bold text-gray-900">
+              {lang === "zh" ? "已授权发明专利（中国）" : "Granted Invention Patents (China)"}
+            </h2>
+            <Link
+              href={`/${lang}/research`}
+              className="text-sm font-medium text-[var(--primary)] hover:underline shrink-0"
+            >
+              {lang === "zh" ? "全部研究与论文 →" : "Papers & datasets →"}
+            </Link>
+          </div>
+          <p className="text-sm text-gray-500 mb-4 leading-relaxed">
+            {lang === "zh"
+              ? "祝彦森（Yansen Zhu）署名发明人的 6 件有效已授权中国发明专利（其中 2 件为第一发明人），来自此前做搜索、推荐与知识图谱算法工程师时的研发工作；专利权人为当时任职公司所属集团。"
+              : "Named inventor (祝彦森 / Yansen Zhu) on six active granted Chinese invention patents (two as first-named inventor) from earlier work in search, recommendation and knowledge graphs. All six are assigned to the former employer's group."}
+          </p>
+          <div className="space-y-2.5">
+            {GRANTED_PATENTS.map((patent) => (
+              <a
+                key={patent.number}
+                href={`https://patents.google.com/patent/${patent.number}/${lang === "en" ? "en" : "zh"}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block p-4 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-sm font-medium text-gray-900 leading-snug">
+                    {lang === "en" ? patent.titleEn : patent.titleZh}
+                  </p>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {patent.firstInventor && (
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">
+                        {lang === "en" ? "First inventor" : "第一发明人"}
+                      </span>
+                    )}
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100">
+                      {patent.number}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs text-gray-400 mt-1">
+                  {lang === "en"
+                    ? `Granted ${patent.granted} · Assignee: ${patent.assigneeEn}`
+                    : `授权日 ${patent.granted} · 专利权人：${patent.assigneeZh}`}
+                </p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Skills */}
       <section className="mb-12">

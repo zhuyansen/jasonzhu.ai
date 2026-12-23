@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { withSocialCards } from "@/lib/social";
 import {
+  GRANTED_PATENTS,
   OPEN_DATASETS,
   RESEARCH_AUTHOR,
   RESEARCH_IDENTIFIERS,
@@ -12,59 +13,6 @@ import { fmt, fmtDay, stats as crawlerStats } from "@/lib/ai-crawler-stats";
 import { READINESS_LATEST } from "@/lib/check-counts";
 
 const SITE_URL = "https://jasonzhu.ai";
-
-// 已授权的中国发明专利（发明人署名：祝彦森）。来源：Google Patents；只列授权的发明专利，不含实用新型和仅公开的申请。
-const GRANTED_PATENTS = [
-  {
-    number: "CN110826335B",
-    titleEn: "Named entity identification method and device",
-    titleZh: "一种命名实体识别的方法和装置",
-    granted: "2023-06-02",
-    assigneeEn: "Beijing Mininglamp Software System Co., Ltd.",
-    assigneeZh: "北京明略软件系统有限公司",
-  },
-  {
-    number: "CN112611563B",
-    titleEn: "Method and device for determining target fault information",
-    titleZh: "一种目标故障信息的确定方法和装置",
-    granted: "2023-07-14",
-    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
-    assigneeZh: "上海明略人工智能（集团）有限公司",
-  },
-  {
-    number: "CN112817333B",
-    titleEn:
-      "Inspection planning method, inspection planning device, inspection planning equipment and computer readable medium",
-    titleZh: "巡检规划方法、装置、设备及计算机可读介质",
-    granted: "2023-12-29",
-    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
-    assigneeZh: "上海明略人工智能（集团）有限公司",
-  },
-    {
-    number: "CN113364702B",
-    titleEn: "Advertisement traffic abnormality detection method, system, storage medium and electronic equipment",
-    titleZh: "广告流量异常检测方法、系统、存储介质及电子设备",
-    granted: "2024-04-12",
-    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
-    assigneeZh: "上海明略人工智能（集团）有限公司",
-  },
-  {
-    number: "CN112084648B",
-    titleEn: "Method, device and electronic equipment for predicting remaining service life of equipment",
-    titleZh: "设备剩余使用寿命的预测方法、装置及电子设备",
-    granted: "2024-05-24",
-    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
-    assigneeZh: "上海明略人工智能（集团）有限公司",
-  },
-{
-    number: "CN113239276B",
-    titleEn: "Method and device for determining recommended materials based on session information",
-    titleZh: "一种基于会话信息确定推荐物料的方法和装置",
-    granted: "2024-07-05",
-    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
-    assigneeZh: "上海明略人工智能（集团）有限公司",
-  },
-];
 
 export async function generateStaticParams() {
   return [{ lang: "zh" }, { lang: "en" }];
@@ -84,8 +32,8 @@ export async function generateMetadata({
         ? "Research, Working Papers & Open Datasets — Jason Zhu"
         : "学术工作论文与开源数据集 — Jason Zhu",
       description: isEn
-        ? "Empirical working papers (PDF, SSRN & CERN Zenodo DOIs) and CC-BY-4.0 open datasets on indie SaaS payment infrastructure (200k checkout links), $20 MoR fees, AI agent skills security (105k–130k), and backlink spam detection."
-        : "Jason Zhu（祝彦森）公开发表的英文实证工作论文（PDF、SSRN 与 CERN Zenodo DOI）及 CC-BY-4.0 开源数据集：20 万独立开发者支付普查、$20 MoR 费率审计、105K–130K AI Agent Skills 安全审计与垃圾外链数据库。",
+        ? "Empirical working papers (PDF, SSRN & Zenodo DOIs) and CC-BY-4.0 open datasets on indie SaaS payment infrastructure (200k checkout links), $20 MoR fees, AI agent skills security (105k–130k), and backlink spam detection."
+        : "Jason Zhu（祝彦森）公开发表的英文实证工作论文（PDF、SSRN 与 Zenodo DOI）及 CC-BY-4.0 开源数据集：20 万独立开发者支付普查、$20 MoR 费率审计、105K–130K AI Agent Skills 安全审计与垃圾外链数据库。",
       alternates: {
         canonical: `${SITE_URL}/${lang}/research`,
         languages: {
@@ -161,8 +109,8 @@ export default async function ResearchPage({
         </h1>
         <p className="text-gray-600 leading-relaxed">
           {isEn
-            ? `Empirical research by ${RESEARCH_AUTHOR.name} (${RESEARCH_AUTHOR.altName}), ${RESEARCH_AUTHOR.affiliation}. Every working paper and underlying CSV dataset is openly archived under CC-BY-4.0 across CERN Zenodo, SSRN (Elsevier), Hugging Face, Kaggle, and GitHub.`
-            : `由 ${RESEARCH_AUTHOR.name}（${RESEARCH_AUTHOR.altName}，${RESEARCH_AUTHOR.affiliation}）发布的一手实证工作论文与可复现数据集。所有论文 PDF 与原始 CSV 均按 CC-BY-4.0 协议同步归档至 CERN Zenodo、SSRN（Elsevier）、Hugging Face、Kaggle 与 GitHub。`}
+            ? `Empirical research by ${RESEARCH_AUTHOR.name} (${RESEARCH_AUTHOR.altName}), ${RESEARCH_AUTHOR.affiliation}. Every working paper and underlying CSV dataset is openly archived under CC-BY-4.0 across Zenodo, SSRN, Hugging Face, Kaggle, and GitHub.`
+            : `由 ${RESEARCH_AUTHOR.name}（${RESEARCH_AUTHOR.altName}，${RESEARCH_AUTHOR.affiliation}）发布的一手实证工作论文与可复现数据集。所有论文 PDF 与原始 CSV 均按 CC-BY-4.0 协议同步归档至 Zenodo、SSRN、Hugging Face、Kaggle 与 GitHub。`}
         </p>
 
         {/* Persistent Identifier Badges */}
@@ -304,7 +252,7 @@ export default async function ResearchPage({
       {/* Working Papers */}
       <section className="mb-14">
         <h2 className="text-xl font-bold text-gray-900 mb-5 pb-2 border-b border-gray-200">
-          {isEn ? "Working Papers (PDF · SSRN & CERN Zenodo)" : "学术工作论文（PDF · SSRN 与 CERN Zenodo）"}
+          {isEn ? "Working Papers (PDF · SSRN & Zenodo)" : "学术工作论文（PDF · SSRN 与 Zenodo）"}
         </h2>
         <div className="space-y-6">
           {WORKING_PAPERS.map((paper) => (
@@ -351,7 +299,7 @@ export default async function ResearchPage({
                   href={paper.ssrnUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
+                  className="inline-flex items-center px-3.5 py-1.5 text-xs font-medium rounded-lg bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
                 >
                   SSRN #{paper.ssrnId}
                 </a>
@@ -359,19 +307,19 @@ export default async function ResearchPage({
                   href={paper.zenodoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
+                  className="inline-flex items-center px-3.5 py-1.5 text-xs font-medium rounded-lg bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
                 >
-                  CERN Zenodo DOI
+                  Zenodo DOI
                 </a>
                 <Link
                   href={`/${lang}/research/${paper.slug}`}
-                  className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="inline-flex items-center px-3.5 py-1.5 text-xs font-medium rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
                 >
                   {isEn ? "Citation & BibTeX →" : "引用详情与 BibTeX →"}
                 </Link>
                 <Link
                   href={`/${lang}/blog/${paper.companionBlogSlug}`}
-                  className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+                  className="inline-flex items-center px-3.5 py-1.5 text-xs font-medium rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
                 >
                   {isEn ? "Web Companion Article" : "网页精读版"}
                 </Link>
@@ -416,7 +364,7 @@ export default async function ResearchPage({
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 rounded bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700"
                 >
-                  CERN Zenodo DOI
+                  Zenodo DOI
                 </a>
                 <a
                   href={ds.huggingface}
@@ -468,9 +416,16 @@ export default async function ResearchPage({
                 <h3 className="text-sm font-semibold text-gray-900">
                   {isEn ? patent.titleEn : patent.titleZh}
                 </h3>
-                <span className="shrink-0 text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  {patent.number}
-                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {patent.firstInventor && (
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                      {isEn ? "First inventor" : "第一发明人"}
+                    </span>
+                  )}
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    {patent.number}
+                  </span>
+                </div>
               </div>
               <p className="text-xs text-gray-500 leading-relaxed">
                 {isEn

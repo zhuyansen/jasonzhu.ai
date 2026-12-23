@@ -180,10 +180,75 @@ export const OPEN_DATASETS = [
 export const RESEARCH_IDENTIFIERS = [
   { label: "ORCID", id: ORCID_ID, url: ORCID_URL },
   { label: "Google Scholar", id: "AlP5JacAAAAJ", url: "https://scholar.google.com/citations?user=AlP5JacAAAAJ" },
-  { label: "SSRN (Elsevier)", id: "14044888", url: "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=14044888" },
+  { label: "SSRN", id: "14044888", url: "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=14044888" },
   { label: "Hugging Face", id: "jasonzhuyansen", url: "https://huggingface.co/jasonzhuyansen" },
   { label: "Kaggle", id: "yansenzhu", url: "https://www.kaggle.com/yansenzhu" },
   { label: "GitHub", id: "zhuyansen", url: "https://github.com/zhuyansen" },
+];
+
+export interface GrantedPatent {
+  number: string;
+  titleEn: string;
+  titleZh: string;
+  granted: string;
+  firstInventor?: boolean;
+  assigneeEn: string;
+  assigneeZh: string;
+}
+
+// 已授权且有效的中国发明专利（发明人署名：祝彦森）。来源：Google Patents / CNIPA；只列授权有效发明专利，不含实用新型、已撤回或驳回申请。
+export const GRANTED_PATENTS: GrantedPatent[] = [
+  {
+    number: "CN110826335B",
+    titleEn: "Named entity identification method and device",
+    titleZh: "一种命名实体识别的方法和装置",
+    granted: "2023-06-02",
+    firstInventor: true,
+    assigneeEn: "Beijing Mininglamp Software System Co., Ltd.",
+    assigneeZh: "北京明略软件系统有限公司",
+  },
+  {
+    number: "CN112611563B",
+    titleEn: "Method and device for determining target fault information",
+    titleZh: "一种目标故障信息的确定方法和装置",
+    granted: "2023-07-14",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+  {
+    number: "CN112817333B",
+    titleEn:
+      "Inspection planning method, inspection planning device, inspection planning equipment and computer readable medium",
+    titleZh: "巡检规划方法、装置、设备及计算机可读介质",
+    granted: "2023-12-29",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+  {
+    number: "CN113364702B",
+    titleEn: "Advertisement traffic abnormality detection method, system, storage medium and electronic equipment",
+    titleZh: "广告流量异常检测方法、系统、存储介质及电子设备",
+    granted: "2024-04-12",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+  {
+    number: "CN112084648B",
+    titleEn: "Method, device and electronic equipment for predicting remaining service life of equipment",
+    titleZh: "设备剩余使用寿命的预测方法、装置及电子设备",
+    granted: "2024-05-24",
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
+  {
+    number: "CN113239276B",
+    titleEn: "Method and device for determining recommended materials based on session information",
+    titleZh: "一种基于会话信息确定推荐物料的方法和装置",
+    granted: "2024-07-05",
+    firstInventor: true,
+    assigneeEn: "Shanghai Mininglamp Artificial Intelligence (Group) Co., Ltd.",
+    assigneeZh: "上海明略人工智能（集团）有限公司",
+  },
 ];
 
 export const RESEARCH_AUTHOR = {

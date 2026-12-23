@@ -39,7 +39,7 @@ const MEASURED = {
     items: [
       "Pre-test: 10 to 20 buyer questions × 4 AI assistants × 3 runs each",
       "Technical fixes against the clinic's 28 checks",
-      "Entity work: Google Knowledge Graph, Wikidata, on-site structured data",
+      "Entity work: consistent brand & founder records, on-site JSON-LD, Google Knowledge Graph disambiguation",
       "Re-test on day 30 with the same questions",
     ],
     cta: "Apply for the 30-Day Sprint →",
@@ -64,7 +64,7 @@ const MEASURED = {
       },
       {
         title: "3. Entity work",
-        body: "Google Knowledge Graph, Wikidata and the structured data on your own pages, so assistants can tell your brand apart from similar names.",
+        body: "Consistent brand and founder pages, on-site JSON-LD, matching public profiles, and Google Knowledge Graph disambiguation or merge requests when duplicates exist. Wikidata is only included if you already have at least three independent third-party sources.",
       },
       {
         title: "4. Re-test (day 30)",

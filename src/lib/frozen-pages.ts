@@ -12,7 +12,6 @@
  */
 const FROZEN_PATHS: ReadonlySet<string> = new Set([
   "/en",
-  "/en/about",
   "/en/backlink-spam-list",
   "/en/blog/ai-agent-complete-picture",
   "/en/blog/ai-free-learning-hub",
