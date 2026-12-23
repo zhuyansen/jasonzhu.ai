@@ -1,11 +1,12 @@
 /**
- * Live Founder & Brand GEO Entity Health Auditor
+ * Live Founder & CEO GEO Entity Health Auditor（查的是人；品牌名不支持：Wikidata 只认 human）
  * - Free Tier: Zero-JS HTML/Schema + sameAs + Wikidata/Wikipedia + AI Crawler Probes + DeepSeek Parametric Recall (deepseek-chat)
- * - Pro Tier ($1 USD): Live Google SERP Top-10 & Knowledge Panel (DataForSEO) + ChatGPT Live Web Search Recall
+ * - Pro Tier ($1 USD): Live Google SERP Top-10 & Knowledge Panel (DataForSEO) + OpenAI models (API) Live Web Search Recall
  *   vs No-Web Parametric Memory Delta (OpenAI) + Google KG API Top-5 Lookup.
  */
 
 import { normalizeAndValidateDomain } from "@/lib/ai-readiness-scanner";
+import { crawlerFindings, scoreCrawlerAccess, toBotProbe, type BotProbe } from "@/lib/bot-probe";
 
 export interface EntityAuditInput {
   entityName: string;
@@ -78,12 +79,7 @@ export interface EntityAuditReport {
     llmsTxt: boolean;
     robotsFound: boolean;
     robotsSearchBotsAllowed: number;
-    botProbes: {
-      bot: string;
-      status: number;
-      blocked: boolean;
-      cfMitigated: boolean;
-    }[];
+    botProbes: BotProbe[];
   };
   actionPlan: {
     priority: "P0" | "P1" | "P2";
@@ -197,6 +193,12 @@ async function safeFetch(url: string, ua = BROWSER_UA, timeoutMs = 5500, maxChar
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** 超时或连不上时再试一次，时间放宽一半；有回应（包括 403）就不重试 */
+async function fetchWithRetry(url: string, ua: string, timeoutMs: number, maxChars?: number): Promise<FetchRes> {
+  const first = await safeFetch(url, ua, timeoutMs, maxChars);
+  return first.status === 0 ? safeFetch(url, ua, Math.round(timeoutMs * 1.5), maxChars) : first;
 }
 
 function isChallenge(res: FetchRes): boolean {
@@ -737,18 +739,18 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
           llmsTxt: false,
           robotsFound: false,
           robotsSearchBotsAllowed: 0,
-          botProbes: [] as { bot: string; status: number; blocked: boolean; cfMitigated: boolean }[],
+          botProbes: [] as BotProbe[],
         };
       }
 
       const base = `https://${domain}`;
       const [home, about, company, robots, llms, ...botResults] = await Promise.all([
-        safeFetch(base, BROWSER_UA, 6000),
+        fetchWithRetry(base, BROWSER_UA, 6000),
         safeFetch(`${base}/about`, BROWSER_UA, 5000),
         safeFetch(`${base}/company`, BROWSER_UA, 5000),
         safeFetch(`${base}/robots.txt`, BROWSER_UA, 5000, 80000),
         safeFetch(`${base}/llms.txt`, BROWSER_UA, 5000, 60000),
-        ...BOT_UAS.map((b) => safeFetch(base, b.ua, 5500, 40000)),
+        ...BOT_UAS.map((b) => fetchWithRetry(base, b.ua, 5500, 40000)),
       ]);
 
       const pages: { path: string; html: string }[] = [];
@@ -828,13 +830,11 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
 
       const botProbes = BOT_UAS.map((b, idx) => {
         const br = botResults[idx];
-        const blocked = !br || br.status !== 200 || isChallenge(br);
-        return {
-          bot: b.name,
-          status: br?.status || 0,
-          blocked,
-          cfMitigated: Boolean(br?.headers?.["cf-mitigated"]),
-        };
+        return toBotProbe(b.name, {
+          status: br.status,
+          challenge: isChallenge(br),
+          cfMitigated: Boolean(br.headers["cf-mitigated"]),
+        });
       });
 
       return {
@@ -863,7 +863,14 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
   // D1: Entity Home & Schema
   let d1 = 0;
   const d1Findings: { zh: string; en: string }[] = [];
-  if (!domain) {
+  // 首页重试后仍连不上、一页都没抓到：没测出来，不能说「没有 JSON-LD」
+  const siteUnreachable = Boolean(domain) && site.homeStatus === 0 && site.pagesChecked.length === 0;
+  if (siteUnreachable) {
+    d1Findings.push({
+      zh: "首页重试后仍超时或连不上，页面内容和 JSON-LD 没测出来，这一项暂无得分；请检查域名，或过一会儿再测",
+      en: "The homepage did not respond after a retry, so page content and JSON-LD could not be checked and this part has no points. Check the domain or try again later",
+    });
+  } else if (!domain) {
     d1Findings.push({
       zh: "未提供 Entity Home 域名，跳过零 JS HTML 与 JSON-LD 检测（建议填入官网或个人站域名）。",
       en: "No Entity Home domain provided — skipped zero-JS HTML & JSON-LD checks.",
@@ -992,32 +999,8 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
       en: "No domain provided — skipped robots.txt, /llms.txt, and live AI bot probes",
     });
   } else {
-    if (site.robotsSearchBotsAllowed === 4) d4 += 6;
-    else if (site.robotsSearchBotsAllowed >= 2) d4 += 3;
-    else if (site.robotsSearchBotsAllowed >= 1) d4 += 1;
-
-    const oai = site.botProbes.find((b) => b.bot === "OAI-SearchBot");
-    const pplx = site.botProbes.find((b) => b.bot === "PerplexityBot");
-    const claude = site.botProbes.find((b) => b.bot === "Claude-SearchBot");
-    if (oai && !oai.blocked) d4 += 4;
-    if (pplx && !pplx.blocked) d4 += 4;
-    if (claude && !claude.blocked) d4 += 3;
-    if (site.llmsTxt) d4 += 3;
-
-    const blockedNames = site.botProbes
-      .filter((b) => b.blocked)
-      .map((b) => `${b.bot} (${b.status || "err"}${b.cfMitigated ? " CF-WAF" : ""})`);
-    if (blockedNames.length === 0) {
-      d4Findings.push({
-        zh: `OAI-SearchBot、PerplexityBot、Claude-SearchBot 全部 HTTP 200 放行；robots.txt 允许 ${site.robotsSearchBotsAllowed}/4 个搜索爬虫`,
-        en: `OAI-SearchBot, PerplexityBot & Claude-SearchBot all returned HTTP 200; robots.txt allows ${site.robotsSearchBotsAllowed}/4 search bots`,
-      });
-    } else {
-      d4Findings.push({
-        zh: `实时探针拦截：${blockedNames.join("、")}（WAF 拦截会覆盖 robots.txt 的 Allow 放行）`,
-        en: `Live probe blocked: ${blockedNames.join(", ")} (WAF blocks override robots.txt Allow)`,
-      });
-    }
+    d4 = scoreCrawlerAccess({ robotsAllowed: site.robotsSearchBotsAllowed, llmsTxt: site.llmsTxt, probes: site.botProbes });
+    d4Findings.push(...crawlerFindings(site.botProbes, site.robotsSearchBotsAllowed));
     d4Findings.push({
       zh: site.llmsTxt ? "已上线标准 /llms.txt 入口" : "未检测到 /llms.txt",
       en: site.llmsTxt ? "Valid /llms.txt detected" : "No /llms.txt detected",
@@ -1034,12 +1017,16 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
     if (deepseekRecall.ceoToCompanyOk) d5 += 8;
     if (deepseekRecall.companyToCeoOk) d5 += 6;
     d5Findings.push({
-      zh: deepseekRecall.ceoToCompanyOk
+      zh: !deepseekRecall.entitySnippet
+        ? "DeepSeek 这次没有返回（超时或接口出错），这一项没测出来，不代表它不认识你；请再测一次"
+        : deepseekRecall.ceoToCompanyOk
         ? `DeepSeek 无联网盲测命中实体：「${deepseekRecall.entitySnippet.slice(0, 120)}…」`
-        : `DeepSeek 无联网盲测未准确命中实体（可能缺失参数记忆或发生同名幻觉）：「${(deepseekRecall.entitySnippet || "无返回").slice(0, 120)}」`,
-      en: deepseekRecall.ceoToCompanyOk
+        : `DeepSeek 无联网盲测未准确命中实体（可能缺失参数记忆或发生同名幻觉）：「${deepseekRecall.entitySnippet.slice(0, 120)}」`,
+      en: !deepseekRecall.entitySnippet
+        ? "DeepSeek did not answer this time (timeout or API error), so this check has no result. It does not mean the model doesn't know you; please run it again"
+        : deepseekRecall.ceoToCompanyOk
         ? `DeepSeek blind parametric probe matched: "${deepseekRecall.entitySnippet.slice(0, 120)}…"`
-        : `DeepSeek blind parametric probe missed/hallucinated: "${(deepseekRecall.entitySnippet || "no response").slice(0, 120)}"`,
+        : `DeepSeek blind parametric probe missed/hallucinated: "${deepseekRecall.entitySnippet.slice(0, 120)}"`,
     });
   }
 
@@ -1084,7 +1071,7 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
   ];
 
   const actionPlan: EntityAuditReport["actionPlan"] = [];
-  if (domain && !site.hasPersonSchema) {
+  if (domain && !siteUnreachable && !site.hasPersonSchema) {
     actionPlan.push({
       priority: "P0",
       title: { zh: "部署 Person + Organization 分离式 @graph JSON-LD", en: "Ship Split Person + Organization @graph JSON-LD" },
@@ -1097,10 +1084,10 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
   if (domain && site.botProbes.some((b) => b.blocked)) {
     actionPlan.push({
       priority: "P0",
-      title: { zh: "解除 WAF 对 AI 搜索爬虫的误杀", en: "Unblock AI Search Bots at WAF / CDN Layer" },
+      title: { zh: "核对防火墙有没有误拦 AI 搜索爬虫", en: "Check Whether Your Firewall Turns Away AI Search Bots" },
       detail: {
-        zh: "在 Cloudflare / WAF 放行 OAI-SearchBot、PerplexityBot 和 Claude-SearchBot，确保 Entity Home 零 JS 返回 HTTP 200。",
-        en: "Allowlist OAI-SearchBot, PerplexityBot, and Claude-SearchBot in Cloudflare/WAF so AI search engines get HTTP 200 on your Entity Home.",
+        zh: "网站拒绝了我们带爬虫 UA 的测试请求。到 Cloudflare / 防火墙日志里看真的 OAI-SearchBot、PerplexityBot、Claude-SearchBot 有没有被拒；有就放行，没有就不用改。",
+        en: "Your site refused our test requests sent with AI bot user agents. Check your Cloudflare or firewall logs for the real OAI-SearchBot, PerplexityBot and Claude-SearchBot: allowlist them if they are refused too, otherwise leave it.",
       },
     });
   }
@@ -1187,8 +1174,8 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// PRO TIER ($1 USD): Live Google SERP (DataForSEO) + ChatGPT Web Search vs
-// No-Web Parametric Memory Delta (OpenAI) + Google KG Candidates
+// PRO TIER ($1 USD): Live Google SERP (DataForSEO) + OpenAI models with vs
+// without web search (API: gpt-4o-mini / gpt-4.1-mini) + Google KG Candidates
 // ═══════════════════════════════════════════════════════════════════════════════
 
 async function queryDataForSeoSerp(
@@ -1324,7 +1311,7 @@ async function queryOpenAiWebVsParametric(
     }
   };
 
-  // Call B: Live Web-Grounded ChatGPT Recall (OpenAI Responses API with web_search_preview)
+  // Call B: Live Web-Grounded Recall (OpenAI Responses API with web_search_preview)
   const runWebGrounded = async (): Promise<{ text: string; citations: { title: string; url: string }[] }> => {
     try {
       const res = await fetch("https://api.openai.com/v1/responses", {
@@ -1384,15 +1371,22 @@ async function queryOpenAiWebVsParametric(
   const webSearchMatched = matches(webRes.text);
 
   let recallGapDiagnosis: { zh: string; en: string };
-  if (parametricMatched && webSearchMatched) {
+  if (!parametricAnswer || !webRes.text) {
+    const zhWhich = !parametricAnswer && !webRes.text ? "两次提问都" : !parametricAnswer ? "不联网的那次" : "联网的那次";
+    const enWhich = !parametricAnswer && !webRes.text ? "Neither question" : !parametricAnswer ? "The no-web question" : "The web-search question";
     recallGapDiagnosis = {
-      zh: "双通道稳定命中：ChatGPT 在「无联网参数记忆」与「实时联网检索」下均准确识别该实体，实体权威度处于第一梯队。",
-      en: "Dual-Channel Canonical: ChatGPT accurately recognizes this entity in BOTH parametric weights and live web search.",
+      zh: `${zhWhich}没有返回（超时或接口出错），所以这里不下结论，不代表模型不认识你。`,
+      en: `${enWhich} ${!parametricAnswer && !webRes.text ? "got an answer" : "got no answer"} (timeout or API error), so there is no conclusion here. It does not mean the model doesn't know you.`,
+    };
+  } else if (parametricMatched && webSearchMatched) {
+    recallGapDiagnosis = {
+      zh: "双通道稳定命中：OpenAI 模型在「无联网参数记忆」与「实时联网检索」下均准确识别该实体，实体权威度处于第一梯队。",
+      en: "Dual-Channel Canonical: OpenAI models accurately recognize this entity in BOTH parametric weights and live web search.",
     };
   } else if (!parametricMatched && webSearchMatched) {
     recallGapDiagnosis = {
-      zh: "典型「参数记忆断层」：ChatGPT 靠实时联网能查到你（引用见右侧来源），但纯参数记忆不认识或发生混淆——急需通过 Wikipedia/Wikidata + 高权威第三方共现把实体写入下一代基座权重。",
-      en: "Classic Parametric Gap: ChatGPT finds you via live web search (see cited URLs), but misses or confuses you in pure parametric weights — prioritize Wikidata/Wikipedia & high-authority co-citations.",
+      zh: "典型「参数记忆断层」：OpenAI 模型靠实时联网能查到你（引用见右侧来源），但纯参数记忆不认识或发生混淆——急需通过 Wikipedia/Wikidata + 高权威第三方共现把实体写入下一代基座权重。",
+      en: "Classic Parametric Gap: the OpenAI model finds you with live web search (see cited URLs), but misses or confuses you in pure parametric weights — prioritize Wikidata/Wikipedia & high-authority co-citations.",
     };
   } else if (parametricMatched && !webSearchMatched) {
     recallGapDiagnosis = {

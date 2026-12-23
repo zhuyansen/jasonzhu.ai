@@ -164,8 +164,8 @@ export async function POST(request: NextRequest) {
         {
           error:
             lang === "en"
-              ? "Please enter a valid founder or brand entity name (2–80 characters)."
-              : "请输入有效的创始人或品牌实体名称（2–80 字）",
+              ? "Please enter a valid founder or CEO name (2–80 characters)."
+              : "请输入有效的创始人或 CEO 姓名（2–80 字）",
         },
         { status: 400 }
       );
@@ -202,12 +202,12 @@ export async function POST(request: NextRequest) {
           error:
             identity.via === "login"
               ? lang === "en"
-                ? "You've used all 3 free DeepSeek entity audits. Upgrade for $1 to unlock Live Google SERP + ChatGPT Web vs Parametric Memory probes."
-                : "你的 3 次免费 DeepSeek 实体体检额度已用完。升级 $1 高级版即可解锁实时 Google SERP + ChatGPT 联网 vs 参数记忆实测。"
+                ? "You've used all 3 free DeepSeek entity audits. Upgrade for $1 to unlock Live Google SERP + OpenAI models with vs without web search."
+                : "你的 3 次免费 DeepSeek 实体体检额度已用完。升级 $1 高级版即可解锁实时 Google SERP + OpenAI 模型联网 vs 不联网实测。"
               : identity.via === "email"
               ? lang === "en"
-                ? "This email has used its 3 free audits. Sign in free for 3 more, or upgrade for $1 to unlock Live Google SERP + ChatGPT."
-                : "留邮箱解锁的 3 次免费体检已用完：免费登录可以再查 3 次，或者 $1 解锁高级版（含实时 Google SERP + ChatGPT 联网实测）。"
+                ? "This email has used its 3 free audits. Sign in free for 3 more, or upgrade for $1 to unlock Live Google SERP + OpenAI models."
+                : "留邮箱解锁的 3 次免费体检已用完：免费登录可以再查 3 次，或者 $1 解锁高级版（含实时 Google SERP + OpenAI 模型联网实测）。"
               : lang === "en"
               ? "Your free guest audit has been used. Enter your email for 3 more free audits (no sign-up), sign in free, or unlock $1 Pro."
               : "游客的 1 次免费体检已用完：留个邮箱就能再查 3 次，不用注册；也可以免费登录，或 $1 直接解锁高级版。",

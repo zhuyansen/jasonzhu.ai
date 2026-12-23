@@ -73,10 +73,10 @@ const LIVE_WEB_TOOLS: LiveWebTool[] = [
     id: "geo-entity-checker",
     href: "/geo/top50-ai-ceos",
     badge: { zh: "免费 + $1 深度版", en: "Free + $1 Pro" },
-    name: { zh: "CEO 与品牌 GEO 实体体检 + Top 50 榜", en: "GEO Entity Checker + Top 50 AI CEOs" },
+    name: { zh: "创始人 / CEO GEO 实体体检 + Top 50 榜", en: "GEO Entity Checker + Top 50 AI CEOs" },
     summary: {
-      zh: "游客 1 次 / 登录 3 次免费 DeepSeek 实体体检，$1 解锁实时 Google SERP 与 ChatGPT 联网对照，附 a16z Top 50 AI CEO 实体得分榜。",
-      en: "Free DeepSeek entity audit (1x guest / 3x signed-in) + $1 Pro live Google SERP & ChatGPT Web vs Parametric delta, plus the a16z Top 50 AI CEOs Index.",
+      zh: "游客 1 次 / 登录 3 次免费 DeepSeek 实体体检，$1 解锁实时 Google SERP 与 OpenAI 模型联网对照，附 a16z Top 50 AI CEO 实体得分榜。",
+      en: "Free DeepSeek entity audit (1x guest / 3x signed-in) + $1 Pro live Google SERP & OpenAI models with vs without web search, plus the a16z Top 50 AI CEOs Index.",
     },
     cta: { zh: "测实体 / 看榜单 →", en: "Audit Entity →" },
   },
