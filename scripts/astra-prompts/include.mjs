@@ -8,13 +8,14 @@
  * 提示词只能是帖子正文里的原文：逐字核对，对不上就报错（同 curation.json 的 promptText）。
  * 重跑会刷新播放量。帖子删了或取不到就报错停住，不写任何文件。
  *
- * 用法：TWITTERAPI_IO_KEY=… node scripts/astra-prompts/include.mjs
+ * 用法：设置 XDATAAPI_IO_KEY 后 node scripts/astra-prompts/include.mjs
  *       然后 node scripts/astra-prompts/assemble.mjs --write && node scripts/generate-astra-prompts.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
 import { normalize, fillMediaFromFx } from "./lib/media.mjs";
 import { CATEGORIES, hasVideo } from "./lib/profile.mjs";
+import { tweetsByIds } from "../opus-prompts/lib/x.mjs";
 
 const D = path.join(import.meta.dirname, "data");
 const rd = (f, fb) => (fs.existsSync(path.join(D, f)) ? JSON.parse(fs.readFileSync(path.join(D, f), "utf8")) : fb);
@@ -28,11 +29,7 @@ for (const [id, x] of Object.entries(INC)) {
   if (!x.reason) throw new Error(`include ${id}: 要写为什么破例（reason）`);
 }
 
-const key = process.env.TWITTERAPI_IO_KEY;
-if (!key) { console.error("需要 TWITTERAPI_IO_KEY"); process.exit(1); }
-const res = await fetch(`https://api.twitterapi.io/twitter/tweets?tweet_ids=${ids.join(",")}`, { headers: { "X-API-Key": key } });
-if (!res.ok) throw new Error(`twitterapi.io 返回 ${res.status}`);
-const byId = new Map(((await res.json()).tweets || []).map((t) => [String(t.id), t]));
+const byId = new Map((await tweetsByIds(ids)).map((t) => [String(t.id), t]));
 
 const now = new Date().toISOString();
 // 按 ID 取回来的帖子常缺视频地址（搜索接口才带），和每日收录一样用 FXTwitter 补

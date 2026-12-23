@@ -11,7 +11,7 @@
 
 | 步骤 | 脚本 | 说明 |
 |---|---|---|
-| 1 搜索发现 | `discover.mjs` | twitterapi.io `advanced_search`，约 15 credits/条。X 搜索不能按播放量筛，先用 `min_faves` 粗筛 |
+| 1 搜索发现 | `discover.mjs` | xdataapi.io `/v1/tweets/search`，1 credit/条。X 搜索不能按播放量筛，先用 `min_faves` 粗筛 |
 | 2 种子补全 | `seeds-fetch.mjs` | `data/seeds.txt` 里没被搜到的推文 ID，用 FXTwitter 免登录核验 |
 | 3 归一 | `normalize.mjs` | 两路数据合成统一候选，视频取 ≤720p 里码率最高的 mp4 |
 | 4 相关性分类 | `prompts/classify.md` | LLM 逐条判断是不是 Opus 5.5 的作品、分类、有无提示词线索 |
@@ -34,7 +34,7 @@ node scripts/opus-prompts/assemble.mjs --write && node scripts/generate-opus-pro
 
 | 什么 | 在哪 | 频率 | 需要密钥 |
 |---|---|---|---|
-| **每日收录新作品** | `.github/workflows/opus-prompts-daily.yml` → `daily.mjs` | 每天一次，9:17（北京）。2026-11-09 起由 Vercel Cron 按点触发（`vercel.json` → `/api/cron/prompts`），GitHub 自己的定时只当备用，今天跑过就跳过 | `AISA_API_KEY`（X 数据主通道）+ `TWITTERAPI_IO_KEY`（备用），`JEV_API_KEY`（Jev 官方）、`FLATROUTER_API_KEY`（备用审核）、Claude 那几个 |
+| **每日收录新作品** | `.github/workflows/opus-prompts-daily.yml` → `daily.mjs` | 每天一次，9:17（北京）。2026-11-09 起由 Vercel Cron 按点触发（`vercel.json` → `/api/cron/prompts`），GitHub 自己的定时只当备用，今天跑过就跳过 | `XDATAAPI_IO_KEY`（X 数据），`JEV_API_KEY`（Jev 官方）、`FLATROUTER_API_KEY`（备用审核）、Claude 那几个 |
 | 数据核验：刷新播放量、修复过期视频地址、下架已删帖 | `.github/workflows/opus-prompts-refresh.yml` → `refresh.mjs` | 每周一 11:00（北京） | 不需要 |
 | GitHub 合集同步 | `zhuyansen/awesome-opus-5.5-video` 的 `.github/workflows/sync.yml` | 每天 13:00（北京） | 不需要 |
 
@@ -58,9 +58,13 @@ node scripts/opus-prompts/assemble.mjs --write && node scripts/generate-opus-pro
 
 干活模型容灾：flatrouter（gpt-6-astra → gpt-5.6-sol）→ apimart Claude（opus-5-5 → sonnet-5-5 → opus-4-6）→ 官方。2026-10-24 起不用 aigocode（余额用完）。2026-10-03 评测 GPT 比 Claude 更容易漏掉夹在正文里的一句话指令，有抽检发现漏收可以考虑把 apimart 调到前面。终审只用 Opus：apimart Opus 5.5。
 
-X 数据通道（2026-11-07 起，`lib/x.mjs`）：先走 AIsa 的 tool router（工具 `get_twitter_tweet_advanced_search`），出错就在这次运行里改走 twitterapi.io 直连。余额不足（402）、key 不对（401/403）不重试，直接切；限流、5xx、超时先重试两次再切。AIsa 的 X 工具底层就是 twitterapi.io，参数、返回格式、价格都一样（每条 $0.00015），只是从 AIsa 余额里扣。两个钱包互为备用：11-06 twitterapi.io 余额用完，两个库停了一天。数据日报每天查两边余额，不到 $1 就告警。`threads.mjs`、`discover.mjs` 这两个手动脚本还是直连 twitterapi.io。
+X 数据通道（2026-12-21 起，`lib/x.mjs`）：使用 Jason 指定的 xdataapi.io（`XDATAAPI_IO_KEY`）。twitterapi.io 于 12-19 停服，AIsa 的 X 工具依赖同一上游，两者均已从采集和健康检查中移除。自动采集、手动 `discover.mjs` 和 `threads.mjs` 共用搜索及归一化适配。
 
-每次运行的摘要（Actions 页面）会列出 X 数据两个通道各用了多少（AIsa 按美元，直连按 credits；AIsa 没用上会写原因），以及两家模型的 token 用量。
+搜索按 7 秒间隔节流（不超过 9 次/分钟），429/503 按响应头 `Retry-After` 等待，网络和服务端错误最多尝试 6 次。参数、认证、余额等 4xx（408/429 除外）不重试；要求等待超过 60 秒的账户限制直接报错，留待后续任务。持续失败必须抛出，不能当 0 条结果推进窗口。视频、图片、作者、原文、回复关系和分页 cursor 保持原来的下游字段格式。
+
+Actions 摘要列 xdataapi 的返回条数、实际 `credits_charged` 和剩余余额，不再按旧服务的 15 credits/条估算。日报和巡检只查正在使用的 X 数据通道，低于 5,000 credits 告警。**余额检查正常不代表搜索可用**，恢复收录必须看实际搜索和采集任务结果。
+
+验证：`node --test tests/xdataapi.test.mjs`；`python3 -m unittest discover -s tests -p test_xdata_channels.py`。
 
 ### 其他
 

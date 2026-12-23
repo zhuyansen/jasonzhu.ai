@@ -55,7 +55,7 @@ node scripts/astra-prompts/assemble.mjs --write && node scripts/generate-astra-p
 
 - 种子：`data/seed-curation.json` 的 `dropSeed` 加 ID 和原因。
 - 每日收录的：`data/curation.json`（`dropCase` / `dropPrompt` / `title` / `category`，同 Gemini 库；2026-12-17 上线前建。当时改了 32 个空泛标题和 10 个题材，下架 2 条转帖。剪电视转播、演出录像的作品没有下架：库里已经有梅西进球分析、Hendrix 吉他教学这类，审核时判法不一，先都留着；要不要只收作者自己素材的，等 Jason 定）。
-- 破例收录（收录规则拦下、但 Jason 点名要收的）：写进 `data/curation.json` 的 `include`（`{ID: {category, title: [中文, 英文], summary: [中文, 英文], prompt?, reason}}`），跑 `node scripts/astra-prompts/include.mjs`（要 `TWITTERAPI_IO_KEY`）。它按 ID 取帖子，写进 candidates / classified / extracted（`via: "manual"`），每日收录就不会再把它们筛掉。`prompt` 只能填帖子正文里的原文，脚本会逐字核对。2026-12-17 收了 4 条，Jason「都收」：
+- 破例收录（收录规则拦下、但 Jason 点名要收的）：写进 `data/curation.json` 的 `include`（`{ID: {category, title: [中文, 英文], summary: [中文, 英文], prompt?, reason}}`），跑 `node scripts/astra-prompts/include.mjs`（要 `XDATAAPI_IO_KEY`）。它按 ID 取帖子，写进 candidates / classified / extracted（`via: "manual"`），每日收录就不会再把它们筛掉。`prompt` 只能填帖子正文里的原文，脚本会逐字核对。2026-12-17 收了 4 条，Jason「都收」：
   - OpenAI 官方发布片；
   - Higgsfield 的镜头；
   - nayuengin 的雨夜都市，66 个赞；
