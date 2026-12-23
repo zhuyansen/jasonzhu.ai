@@ -3,7 +3,7 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-23T09:42:19.324Z",
+ "updatedAt": "2026-12-23T09:47:37.095Z",
  "statsCheckedAt": "2026-12-23T09:38:00.372Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
@@ -5975,6 +5975,58 @@
    }
   },
   {
+   "id": "2133943349426176353",
+   "url": "https://x.com/xiangning0/status/2133943349426176353",
+   "author": {
+    "handle": "xiangning0",
+    "name": "相宁"
+   },
+   "postedAt": "2026-12-18T15:11:55.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "前端页面设计测试",
+    "en": "Frontend page design tests"
+   },
+   "summary": {
+    "zh": "测试了 Gemini 4 Helium API 的前端生成效果，速度约 250 T/s。作者认为它比 Hydrogen 略有提升，但不如 Neon，整体对得起价格但略低于预期。",
+    "en": "Tested the Gemini 4 Helium API on frontend tasks at ~250 T/s. Concluded it slightly improves on Hydrogen, trails Neon, and is acceptable for the price though mildly underwhelming."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 60552,
+    "likes": 139,
+    "replies": 46,
+    "reposts": 4,
+    "bookmarks": 17,
+    "checkedAt": "2026-12-23T09:12:24.662Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133943267356270592/vid/avc1/1152x720/g7ricbbTqtsXX1SI.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133943267356270592/img/er9VSiqNTf8DZSN9.jpg",
+     "width": 1920,
+     "height": 1200,
+     "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123229845274653112",
    "url": "https://x.com/seveibar/status/2123229845274653112",
    "author": {
@@ -10839,6 +10891,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 60
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133957785897308353",
+   "url": "https://x.com/LuminaBench/status/2133957785897308353",
+   "author": {
+    "handle": "LuminaBench",
+    "name": "Lumina"
+   },
+   "postedAt": "2026-12-18T16:09:17.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 水上飞机模型",
+    "en": "3D seaplane model"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Helium（Xhigh 推理模式）制作了一个 3D 水上飞机，并表示其体验介于 Neon 与 Hydrogen 之间。",
+    "en": "A 3D seaplane built with Gemini 4 Helium at Xhigh reasoning; the creator described it as feeling in-between Neon and Hydrogen."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 36004,
+    "likes": 400,
+    "replies": 17,
+    "reposts": 13,
+    "bookmarks": 34,
+    "checkedAt": "2026-12-23T09:38:00.372Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133957325744394240/vid/avc1/1018x720/6fvKD6rKoxZkuXd9.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133957325744394240/img/U46Xvyhigl1mf0gC.jpg",
+     "width": 1804,
+     "height": 1274,
+     "durationSec": 26
     }
    ],
    "evidence": {
@@ -19304,6 +19408,61 @@
    }
   },
   {
+   "id": "2133939160121749925",
+   "url": "https://x.com/Cayden970207/status/2133939160121749925",
+   "author": {
+    "handle": "Cayden970207",
+    "name": "Cayden 凯登"
+   },
+   "postedAt": "2026-12-18T14:55:17.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "zh",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "支持换色的八向像素精灵查看器",
+    "en": "8-direction pixel sprite viewer with color switching"
+   },
+   "summary": {
+    "zh": "作者结合 Gemini 4 Neon、Nano Banana 3 和 Antigravity，仅调用一次图像生成便做出支持代码换色的八向像素物件 Sprite，并完成了房间编辑逻辑。",
+    "en": "Built 8-directional pixel object sprites with code-based color switching and room editing logic using Gemini 4 Neon, Nano Banana 3, and Antigravity."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16928,
+    "likes": 376,
+    "replies": 12,
+    "reposts": 28,
+    "bookmarks": 300,
+    "checkedAt": "2026-12-23T09:12:24.662Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133938239019102208/vid/avc1/1260x720/Mi-Tc5wFvYhaEdJj.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133938239019102208/img/kkt2SLMvUXAEPv-M.jpg",
+     "width": 1556,
+     "height": 888,
+     "durationSec": 22
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2129804659716243940",
    "url": "https://x.com/chetaslua/status/2129804659716243940",
    "author": {
@@ -19634,6 +19793,62 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 16
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134007730323276242",
+   "url": "https://x.com/astropol0/status/2134007730323276242",
+   "author": {
+    "handle": "astropol0",
+    "name": "Astro Polo"
+   },
+   "postedAt": "2026-12-18T19:27:45.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "草原斑马骑手动画",
+    "en": "Animated zebra riders in a savanna"
+   },
+   "summary": {
+    "zh": "将 Gemini 4 Helium 与 Hydrogen、GPT-6.1 Terra 进行同场速度对比，生成草原上骑斑马的动画视频，结论是 Helium 速度最快。",
+    "en": "Compared Gemini 4 Helium, Hydrogen, and GPT-6.1 Terra in a side-by-side speed test generating an animated video of riders on zebras in a savanna, finding Helium fastest."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.1 Terra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16451,
+    "likes": 112,
+    "replies": 7,
+    "reposts": 4,
+    "bookmarks": 14,
+    "checkedAt": "2026-12-23T09:12:24.662Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133990025536983040/vid/avc1/720x1086/HaMWHdUCJ6ochPZQ.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133990025536983040/img/4ZvcIxdwiX0M74Bk.jpg",
+     "width": 2160,
+     "height": 3262,
+     "durationSec": 17
     }
    ],
    "evidence": {
@@ -20517,6 +20732,62 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 60
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133993273811206202",
+   "url": "https://x.com/ridark_eth/status/2133993273811206202",
+   "author": {
+    "handle": "ridark_eth",
+    "name": "Ridark"
+   },
+   "postedAt": "2026-12-18T18:30:18.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 体育场与城市天际线航拍场景",
+    "en": "3D stadium and skyline aerial flyover"
+   },
+   "summary": {
+    "zh": "作者用同一提示词对比了三款 AI 模型的 3D 体育场生成效果：Gemini 4 Neon 耗时 14 分 42 秒、花费 2.83 美元生成了含跑道、展馆与城市天际线的航拍场景，Claude Opus 5.5 耗时 42 分 20 秒、花费 8.51 美元。",
+    "en": "Comparison of three AI models on a 3D stadium prompt. Gemini 4 Neon built an aerial flyover with tracks, pavilions, and a skyline in 14m 42s ($2.83), while Claude Opus 5.5 took 42m 20s ($8.51)."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14787,
+    "likes": 104,
+    "replies": 15,
+    "reposts": 5,
+    "bookmarks": 43,
+    "checkedAt": "2026-12-23T09:38:00.372Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133992649786818560/vid/avc1/720x1280/UYKz2o85SKz3B6ne.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133992649786818560/img/D_CZqtmDxjqfb_yu.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 20
     }
    ],
    "evidence": {
@@ -21833,6 +22104,59 @@
      "width": 1080,
      "height": 1440,
      "durationSec": 34
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133970865666830355",
+   "url": "https://x.com/StatsWire/status/2133970865666830355",
+   "author": {
+    "handle": "StatsWire",
+    "name": "Stats Wire"
+   },
+   "postedAt": "2026-12-18T17:01:16.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon",
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "svg",
+   "title": {
+    "zh": "骑自行车的鹈鹕动画",
+    "en": "Animated pelican riding a bicycle"
+   },
+   "summary": {
+    "zh": "作者用同一提示词让 Gemini 4 Hydrogen、Helium、Neon 和 Carbon 在零修改下生成鹈鹕骑自行车单文件 HTML 8 秒循环动画并对比耗时，未给出胜出结论。",
+    "en": "Compares Gemini 4 Hydrogen, Helium, Neon, and Carbon on a pelican riding a bicycle single-file HTML 8s loop with zero edits, listing runtimes without naming a winner."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13026,
+    "likes": 124,
+    "replies": 7,
+    "reposts": 4,
+    "bookmarks": 26,
+    "checkedAt": "2026-12-23T09:38:00.372Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133965753518796800/vid/avc1/1280x720/X5Ignk-ljaKFQa_z.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133965753518796800/img/x3RPg2mXe5tYrBko.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 16
     }
    ],
    "evidence": {
