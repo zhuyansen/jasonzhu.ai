@@ -72,6 +72,8 @@ const dead = new Set();
 const httpError = (ep, model, status, text) => {
   const err = new Error(`${ep.label}/${model} HTTP ${status}: ${redact(text.slice(0, 200))}`);
   err.noFunds = status === 402 || /pre-consume quota|insufficient[_ ]?(quota|balance)/i.test(text);
+  // 12-23 充值后 apimart 的 Claude key 改报 401：key 失效和没钱一样，本次运行作废（不然主通道偶尔连错两次切过去，后面每批都卡在 401）
+  err.badKey = status === 401;
   err.contentBlocked = /sensitive_words_detected/i.test(text);
   return err;
 };
@@ -120,11 +122,11 @@ async function withFailover(label, fn, validate) {
       last = e;
       if (e.tooBig || e.contentBlocked) throw e; // 这批太大 / 被内容过滤拦了：换谁都一样，让调用方拆批
       const ep = endpoints[epIdx];
-      if (e.noFunds) {
+      if (e.noFunds || e.badKey) {
         dead.add(ep.label);
         const live = endpoints.findIndex((x) => !dead.has(x.label));
-        console.log(`  💸 ${label}: ${ep.label} 余额不足，本次运行不再用${live >= 0 ? `，切回 ${endpoints[live].label}` : "，没有别的通道了"}`);
-        if (live < 0) throw new Error(`${label}: 所有模型通道都没钱了（${String(e.message).slice(0, 120)}）`);
+        console.log(`  💸 ${label}: ${ep.label} ${e.badKey ? "key 失效（401）" : "余额不足"}，本次运行不再用${live >= 0 ? `，切回 ${endpoints[live].label}` : "，没有别的通道了"}`);
+        if (live < 0) throw new Error(`${label}: 所有模型通道都没钱或 key 失效了（${String(e.message).slice(0, 120)}）`);
         epIdx = live; bad = 0; attempt--; continue;
       }
       if (e.modelProblem) { modelIdx.set(ep.label, (modelIdx.get(ep.label) || 0) + 1); attempt--; console.log(`  ↪ ${label}: ${ep.label} 不支持该模型，换 ${ep.models[modelIdx.get(ep.label)]}`); continue; }
@@ -195,7 +197,7 @@ export async function arbiterJSON(prompt, { label = "arbiter", maxTokens = 8000,
         const { status, text } = await post(`${ep.baseURL}/v1/messages`, { "x-api-key": ep.key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
           { model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }, timeoutMs);
         if (status >= 400 && status < 500 && /not available|not_found|does not have access|model/i.test(text)) { unavailable.add(tag); continue; }
-        if (status === 401) { unavailable.add(tag); throw new Error(`${tag} HTTP 401（key 失效，本次不再尝试这个通道）`); }
+        if (status === 401) { unavailable.add(tag); throw new Error(`${tag} HTTP 401（key 失效，本次不再尝试这个通道）: ${redact(text.slice(0, 120))}`); }
         if (status >= 400 && (status === 402 || /pre-consume quota|insufficient[_ ]?(quota|balance)/i.test(text))) { unavailable.add(tag); throw new Error(`${tag} HTTP ${status}（余额不足，本次不再尝试这个通道）`); }
         if (status === 429 || status >= 500) throttled = true;
         if (status >= 400 || !text) throw new Error(`${tag} HTTP ${status}: ${redact(text.slice(0, 160))}`);
