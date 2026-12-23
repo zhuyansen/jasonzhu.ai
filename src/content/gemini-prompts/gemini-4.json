@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-22T08:06:08.587Z",
- "statsCheckedAt": "2026-12-22T07:59:59.056Z",
+ "updatedAt": "2026-12-23T01:34:41.424Z",
+ "statsCheckedAt": "2026-12-23T01:26:11.137Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -6481,6 +6481,63 @@
      "width": 3840,
      "height": 2160,
      "durationSec": 56
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135102563020415126",
+   "url": "https://x.com/AI_Screening/status/2135102563020415126",
+   "author": {
+    "handle": "AI_Screening",
+    "name": "Pranav Reddy"
+   },
+   "postedAt": "2026-12-21T19:58:13.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "多模型输出对比测试",
+    "en": "Multi-model output comparison test"
+   },
+   "summary": {
+    "zh": "对比了 Claude Sonnet 5.6、Sonnet 5.5 与 Gemini 4 Helium、Hydrogen；作者认为 Gemini 4 Helium 优于 Sonnet 5.5，而 Sonnet 5.6 较 5.5 略有提升。",
+    "en": "Comparison of Claude Sonnet 5.6, Claude Sonnet 5.5, Gemini 4 Helium, and Hydrogen; the creator concluded Gemini 4 Helium outperforms Sonnet 5.5 and Sonnet 5.6 slightly improves on Sonnet 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Sonnet 5.6",
+    "Claude Sonnet 5.5"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 55349,
+    "likes": 109,
+    "replies": 4,
+    "reposts": 2,
+    "bookmarks": 30,
+    "checkedAt": "2026-12-23T01:26:11.137Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135102478979153920/vid/avc1/2160x3840/ef9e6ejkWUM0Y68p.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135102478979153920/img/3VPbcFoedKYukQyn.jpg",
+     "width": 2160,
+     "height": 3840,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -23811,6 +23868,69 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135035073749790824",
+   "url": "https://x.com/ridark_eth/status/2135035073749790824",
+   "author": {
+    "handle": "ridark_eth",
+    "name": "Ridark"
+   },
+   "postedAt": "2026-12-21T15:30:03.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 雅加达欢迎碑场景",
+    "en": "Bundaran HI landmark in 3D"
+   },
+   "summary": {
+    "zh": "对比了 Opus 5.5、Gemini 4 Carbon 与 Astra 6.3 构建全 3D 印尼酒店环岛（Bundaran HI）的效果，并列出了各自的费用与耗时，未给出胜负结论。",
+    "en": "Comparison of Opus 5.5, Gemini 4 Carbon, and Astra 6.3 building Bundaran HI in full 3D, reporting costs and runtimes for each model without declaring a winner."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/ridark_eth/status/2135035073749790824",
+    "text": "Build Bundaran HI in full 3D"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.5",
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9479,
+    "likes": 203,
+    "replies": 22,
+    "reposts": 3,
+    "bookmarks": 57,
+    "checkedAt": "2026-12-23T01:26:11.137Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135033408224968704/vid/avc1/1168x1270/qzxCnLwFdJbkkf71.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135033408224968704/img/NcrGlAOuz_AArXSQ.jpg",
+     "width": 1168,
+     "height": 1270,
+     "durationSec": 15
     }
    ],
    "evidence": {
