@@ -1,7 +1,7 @@
 ---
-title: "I Audited 200+ Open-Source AI Agent Skills: In June 2026, 97.8% Had No Security Grade"
+title: "I Reviewed 200+ Open-Source AI Agent Skills: In June 2026, 97.8% Had No Security Grade"
 updated: "2026-12-23"
-excerpt: "Who actually reviewed those open-source skills your AI agent installed last week? I put 200+ open-source agent skills through a 5-dimension audit framework and did deep security reviews on a subset. The scariest finding isn't a single number — it's this: in a June 2026 snapshot of 105,000+ skills in our directory, 97.8% had no security grade."
+excerpt: "Who actually reviewed those open-source skills your AI agent installed last week? I put 200+ open-source agent skills through a 5-dimension review checklist and looked closely at a subset. The scariest finding isn't a single number — it's this: in a June 2026 snapshot of 105,000+ skills in our directory, 97.8% had no security grade."
 coverImage: "/blog/agent-skill-security-audit-200/cover-en.png"
 doi: "10.5281/zenodo.24387073"
 ---
@@ -10,7 +10,7 @@ doi: "10.5281/zenodo.24387073"
 
 > **Correction (December 23, 2026):** this post used to say that 97.8% "had never had a security review". The data only shows that these entries had no Agent Skills Hub security grade at the time. We do not know whether anyone else had reviewed them. The title, cover and text are now corrected.
 
-Your AI agent installed a few open-source skills last week—who reviewed them? I treated open-source AI agent skills as **supply chain dependencies** and audited 200+ repositories for credential handling, hidden payloads, maintainer accountability, and execution boundaries. Here is what the data shows.
+Your AI agent installed a few open-source skills last week—who reviewed them? I treated open-source AI agent skills as **supply chain dependencies** and reviewed 200+ repositories for credential handling, hidden payloads, maintainer accountability, and execution boundaries. Here is what the data shows.
 
 ---
 

@@ -5,7 +5,7 @@ updated: "2026-12-23"
 category: "AI 安全"
 tags: ["AI Agent", "MCP", "开源安全", "Skill 审计", "Trust Layer"]
 coverImage: "/blog/agent-skill-security-audit-200/cover.png"
-excerpt: "你的 AI agent 上周装的那几个开源 skill，谁审过它们？我用 5 个维度翻了 200+ 个开源 agent skill，并对其中一批做了深度安全审计。最吓人的不是某个数字，而是：2026 年 6 月的快照里，我们目录里 10.5 万+ 个 skill 中，97.8% 没有安全评级。"
+excerpt: "你的 AI agent 上周装的那几个开源 skill，谁审过它们？我用 5 个维度翻了 200+ 个开源 agent skill，并细看了其中一批。最吓人的不是某个数字，而是：2026 年 6 月的快照里，我们目录里 10.5 万+ 个 skill 中，97.8% 没有安全评级。"
 doi: "10.5281/zenodo.24387073"
 ---
 

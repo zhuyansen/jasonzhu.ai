@@ -113,7 +113,7 @@ This playbook is intentionally practical and hands-on, built from real engineeri
 If you want to bring this workflow into your team or project:
 
 - **Custom Enterprise Training & Hands-On AI Consulting**: Explore [JasonZhu.AI Services](/en/services) for tailored corporate AI training (Prompt Engineering, AI Coding Toolchains like Claude Code/Cursor, and custom business workflows) as well as end-to-end AI website and MVP consulting.
-- **Ongoing Playbooks, Skills & Community**: Join [GoSail Club](/en/club) for AgentSkillsHub Pro search and curated rankings, workflow skills, the 105-page AIP going-global handbook, and bi-weekly closed-door practitioner sessions.
+- **Ongoing Playbooks, Skills & Community**: Join [GoSail Club](/en/club) for AgentSkillsHub Pro search and curated rankings, workflow skills, the 94-page AIP going-global handbook, and bi-weekly closed-door practitioner sessions.
 
 ## FAQ
 

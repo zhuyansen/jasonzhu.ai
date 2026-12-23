@@ -1,6 +1,7 @@
 import { isFrozenPath } from "@/lib/frozen-pages";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { serviceHighlight } from "@/lib/service-highlight";
 import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { withSocialCards } from "@/lib/social";
@@ -325,7 +326,7 @@ export default async function AboutPage({
                         {service.description}
                       </p>
                       <p className="text-xs font-medium text-[var(--primary)] mt-2">
-                        {service.highlight}
+                        {serviceHighlight(service.highlight)}
                       </p>
                     </div>
                   </div>
