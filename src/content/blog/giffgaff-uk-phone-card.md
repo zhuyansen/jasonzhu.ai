@@ -134,7 +134,7 @@ coverImage: "/blog/giffgaff-uk-phone-card/cover.png"
 - [英国公司开 Wise 企业账户攻略：0 月费收款与 Stripe 绑定](/zh/blog/uk-company-wise-business-account)
 - [英国公司 Wise 地址验证怎么过？接受的对账单清单与被拒排查指南（2026）](/zh/blog/uk-company-wise-address-verification)
 - [出海收款开户指南：国内个人与海外公司各平台支持度对比](/zh/go-global/open-account)
-- [加入 GoSail 会员俱乐部：获取 105 页 AIP 出海手册、实用 Skills 与闭门实操会](/zh/club)
+- [加入 GoSail 会员俱乐部：获取 94 页 AIP 出海手册、实用 Skills 与闭门实操会](/zh/club)
 
 ---
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { serviceHighlight } from "@/lib/service-highlight";
 import Link from "@/components/Link";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import CopyWechatButton from "@/components/CopyWechatButton";
@@ -146,7 +147,7 @@ export default async function ServicesPage({
                     {service.highlight.split("gosaillab.com")[1]}
                   </>
                 ) : (
-                  service.highlight
+                  serviceHighlight(service.highlight)
                 )}
               </p>
             </div>
