@@ -708,7 +708,7 @@ export default function AnswerIndexView({
             >
               {isZh
                 ? "关联工作论文：20 万条独立开发收款链接与 MoR 迁移"
-                : "Working Paper: 200k Indie Payments & MoR Shift (DOI 10.5281/zenodo.24420870)"}
+                : "Working Paper: 200k Checkout Links & MoR Shift (DOI 10.5281/zenodo.24420870)"}
             </Link>
             <Link
               href={`/${lang}/go-global/weekly`}

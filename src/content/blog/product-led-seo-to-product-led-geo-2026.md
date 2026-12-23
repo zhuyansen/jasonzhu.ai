@@ -57,7 +57,7 @@ coverImage: "/blog/product-led-seo-to-product-led-geo-2026/cover.png"
 
 3. **「Product-Led SEO」进化为「Product-Led MCP」**
    - 把解决问题的工具本身做成入口，并同时交付给人类与 Agent：
-     - 给人用：[AI 网站急诊室（26 项 + L6 探针 + 14 天复测）](/zh/go-global/ai-readiness)、[出海收款平台选择器](/zh/go-global/payments)；
+     - 给人用：[AI 网站急诊室（28 项 + L6 探针 + 14 天复测）](/zh/go-global/ai-readiness)、[出海收款平台选择器](/zh/go-global/payments)；
      - 给浏览器 Agent 用：Chrome WebMCP 免 Flag `Origin-Trial` 表单与工具；
      - 给 Coding Agent 用：[jasonzhu.ai 远程 MCP Server Card](https://jasonzhu.ai/.well-known/mcp/server-card.json) 与 [Agent Skills Hub 远程 MCP / CLI / `skill.md`](https://agentskillshub.top/skill.md)，每个返回值自带 `canonical_url` 把信任和点击导回主站。
 
@@ -73,7 +73,7 @@ coverImage: "/blog/product-led-seo-to-product-led-geo-2026/cover.png"
 
 | 书里核心原则 | 我们现在已经做到位的地方 ✅ | 下一步最值得补强的动作 🎯 |
 | --- | --- | --- |
-| **用独家数据集造蓝海，不按字买文章** | [Agent Skills Hub](https://agentskillshub.top)（28.8 万+ Skill/MCP 安全审计库 + [130K Zenodo 数据集](https://zenodo.org/records/21292798)）与 [jasonzhu.ai](https://jasonzhu.ai)（[AI 急诊室](/zh/go-global/ai-readiness) + [收款费率选择器](/zh/go-global/payments) + [16 项植错沙盒](/zh/go-global)）**本身就是教科书级的 Product-Led SEO / GEO** | 把「数据科学深挖」再推进一步：在 ASH 页面里自动聚合**按类别/框架的安全通过率、高危漏洞 Top 特征统计**（别人抄不走的派生统计） |
+| **用独家数据集造蓝海，不按字买文章** | [Agent Skills Hub](https://agentskillshub.top)（28.8 万+ Skill/MCP 收录库 + [130K Zenodo 数据集](https://zenodo.org/records/21292798)）与 [jasonzhu.ai](https://jasonzhu.ai)（[AI 急诊室](/zh/go-global/ai-readiness) + [收款费率选择器](/zh/go-global/payments) + [16 项植错沙盒](/zh/go-global)）**本身就是教科书级的 Product-Led SEO / GEO** | 把「数据科学深挖」再推进一步：在 ASH 页面里自动聚合**按类别/框架的安全通过率、高危漏洞 Top 特征统计**（别人抄不走的派生统计） |
 | **英语美国仅占 6% 全球网民** | 目前两站主打中英双语（完整 `hreflang` + 双语 `.md` 孪生） | 在 ASH 最高转化的 Top 20 `/best/` 场景页（如 [`/best/code-review/`](https://agentskillshub.top/best/code-review/)）或 `jasonzhu.ai` 工具页里，挑 **日语（ja）/ 西班牙语（es）/ 德语（de）** 做小规模蓝海试水 |
 | **品牌 vs 非品牌流量比监控** | ASH `analytics-daily.yml` 已接入 GSC 90 天品牌词查询与每日邮件汇报 | 在每日简报里显式算一行 **Brand / Non-Brand 点击占比趋势**，直观跟踪 SEO / GEO 净资产复利 |
 | **永远保持至少 1 个运行中实验** | 已锁定 32 页 GIGALinks 冻结组对照实验（跑至 `2027-01-01`），且急诊室已上线 [14 天复测闭环](/zh/go-global/ai-readiness) | 保持「每周单实验队列」，对非冻结页的标题、首段 50 词 BLUF、对比表点击转化持续轮动实测 |

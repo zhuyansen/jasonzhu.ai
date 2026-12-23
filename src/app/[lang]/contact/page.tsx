@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
+import { CLINIC_CHECKS } from "@/lib/check-counts";
 import TrackedLink from "@/components/TrackedLink";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
 import { type Locale } from "@/lib/dictionaries";
@@ -155,7 +156,7 @@ export default async function ContactPage({
             className="p-3.5 rounded-lg bg-white border border-blue-100 hover:border-blue-300 transition-colors"
           >
             <p className="font-semibold text-gray-900">
-              {isZh ? "20 万独立开发者收款与 $20 MoR 费率论文" : "Indie SaaS Payments & $20 MoR Benchmark (200k Links)"}
+              {isZh ? "20 万条收款链接与 $20 MoR 费用拆分论文" : "Indie SaaS Payments & $20 MoR Benchmark (200k Links)"}
             </p>
             <p className="font-mono text-blue-700 mt-1">DOI: 10.5281/zenodo.24420870</p>
             <p className="text-gray-500 mt-0.5">
@@ -189,7 +190,7 @@ export default async function ContactPage({
             href={`/${lang}/go-global/ai-readiness`}
             className="px-3 py-1.5 rounded-md bg-white border border-gray-200 text-gray-800 hover:border-blue-300 font-medium"
           >
-            {isZh ? "交互工具：AI 就绪度 26 项体检 →" : "Live Tool: AI Readiness 26-Check Clinic →"}
+            {isZh ? `交互工具：AI 就绪度 ${CLINIC_CHECKS} 项体检 →` : `Live Tool: AI Readiness ${CLINIC_CHECKS}-Check Clinic →`}
           </Link>
           <Link
             href={`/${lang}/research/ai-crawlers`}

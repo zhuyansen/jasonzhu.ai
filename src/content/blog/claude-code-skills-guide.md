@@ -12,7 +12,7 @@ excerpt: "深入解析Claude Code的Skills系统，包括Design Skills评测、S
 | 核心维度（2026-11 动态口径） | 实测结论 | 适用边界（什么时候别乱装） |
 | --- | --- | --- |
 | 开源 Skills 生态规模 | AgentSkillsHub 已收录 285,000+，其中 144,000+ 完成安全分级 | **不适合**在生产环境未经审计直接安装低 Star 第三方 Skill |
-| SEO / GEO 审计类 Skill | 结合免费 [AI 就绪度 26 项体检工具](/zh/go-global/ai-readiness) 可一键查技术债 | 仅靠纯 Prompt 体检容易产生假 PASS，必须配合规则脚本核验 |
+| SEO / GEO 审计类 Skill | 结合免费 [AI 就绪度 28 项体检工具](/zh/go-global/ai-readiness) 可一键查技术债 | 仅靠纯 Prompt 体检容易产生假 PASS，必须配合规则脚本核验 |
 | 企业团队引入方式 | 先在仓库落地 `CLAUDE.md` 红线 + 精选 3–5 个白名单 Skill | 团队超过 5 人需统一权限与审查流程，可参考 [企业工作坊与联系入口](/zh/contact) |
 
 ## 什么是 Claude Code Skills？

@@ -196,7 +196,7 @@ const BASE_TOOLS: ModelContextTool[] = [
     name: "get_going_global_guides",
     title: "Get Going-Global Playbooks & Jason Zhu GEO Monthly Indices",
     description:
-      "Return key entry points for JasonZhu.AI's Going-Global Hub (company registration, cross-border payment selector, 26-check AI Readiness Clinic, Jason Zhu GEO monthly indices, Open Research, and GoSail Club).",
+      "Return key entry points for JasonZhu.AI's Going-Global Hub (company registration, cross-border payment selector, 28-check AI Readiness Clinic, Jason Zhu GEO monthly indices, Open Research, and GoSail Club).",
     inputSchema: {
       type: "object",
       properties: {
@@ -276,9 +276,9 @@ const GEO_CLASSIFIER_TOOL: ModelContextTool = {
 
 const IMPERATIVE_SCAN_TOOL: ModelContextTool = {
   name: "scan_ai_readiness",
-  title: "Run 26-Check AI Readiness & GEO Audit",
+  title: "Run 28-Check AI Readiness & GEO Audit",
   description:
-    "Run a live 26-check, 100-point AI Readiness and GEO visibility diagnosis on any public website domain via POST /api/ai-readiness (records the scanned domain in the public clinic directory).",
+    "Run a live 28-check, 100-point AI Readiness and GEO visibility diagnosis on any public website domain via POST /api/ai-readiness (records the scanned domain in the public clinic directory).",
   inputSchema: {
     type: "object",
     properties: {

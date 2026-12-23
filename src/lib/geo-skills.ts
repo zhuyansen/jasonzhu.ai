@@ -60,7 +60,7 @@ export const GEO_SKILLS: GeoSkill[] = [
       },
       {
         href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
-        label: { en: "Run 26-Check Live AI Readiness Scanner", zh: "跑一次 26 项实时 AI 可读性扫描" },
+        label: { en: "Run 28-Check Live AI Readiness Scanner", zh: "跑一次 28 项实时 AI 可读性扫描" },
       },
       {
         href: { en: "/en/geo/ai-readiness-100", zh: "/zh/geo/ai-readiness-100" },
@@ -826,7 +826,7 @@ Track monthly across 20 fixed buyer prompts:
       },
       {
         href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
-        label: { en: "Run 26-Check Live Technical & AI Scan", zh: "跑一次 26 项技术与 AI 可读性扫描" },
+        label: { en: "Run 28-Check Live Technical & AI Scan", zh: "跑一次 28 项技术与 AI 可读性扫描" },
       },
     ],
     skillMd: `---
@@ -907,7 +907,7 @@ After every production deploy:
       },
       {
         href: { en: "/en/go-global/ai-readiness", zh: "/zh/go-global/ai-readiness" },
-        label: { en: "Run 26-Check Live AI Readiness Scanner", zh: "跑一次 26 项实时 AI 可读性扫描" },
+        label: { en: "Run 28-Check Live AI Readiness Scanner", zh: "跑一次 28 项实时 AI 可读性扫描" },
       },
       {
         href: { en: "/en/geo/payments-mor", zh: "/zh/geo/payments-mor" },

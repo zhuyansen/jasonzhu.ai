@@ -56,7 +56,7 @@ The evolution in one formula (with live production links):
 
 | Principle | Already Live ✅ | Next High-ROI Upgrade 🎯 |
 | --- | --- | --- |
-| **Proprietary dataset moat** | [Agent Skills Hub](https://agentskillshub.top) (288K+ audited skills/MCPs + [Zenodo 130K dataset](https://zenodo.org/records/21292798)) & [jasonzhu.ai](https://jasonzhu.ai) ([AI Readiness Clinic](/en/go-global/ai-readiness), [Payment Selector](/en/go-global/payments)) | Auto-publish **derived statistics** (pass rates and top vulnerability patterns by category/framework) that competitors cannot copy |
+| **Proprietary dataset moat** | [Agent Skills Hub](https://agentskillshub.top) (288K+ indexed skills/MCPs + [Zenodo 130K dataset](https://zenodo.org/records/21292798)) & [jasonzhu.ai](https://jasonzhu.ai) ([AI Readiness Clinic](/en/go-global/ai-readiness), [Payment Selector](/en/go-global/payments)) | Auto-publish **derived statistics** (pass rates and top vulnerability patterns by category/framework) that competitors cannot copy |
 | **Non-US / non-English blue ocean** | Full EN + ZH bilingual architecture with `hreflang` and `.md` twins | Pilot **ja / es / de** on the top 20 converting `/best/` pages (e.g., [`/best/code-review/`](https://agentskillshub.top/best/code-review/)) |
 | **Brand vs. Non-Brand ratio** | Daily GSC brand query tracking in `analytics-daily.yml` | Add an explicit **Brand / Non-Brand click-share trend line** to the daily email digest |
 | **Always-on experimentation** | 32-page GIGALinks frozen control experiment (through `2027-01-01`) + [14-day re-check loop](/en/go-global/ai-readiness) | Maintain a weekly single-variable test queue across non-frozen titles, lead-50-word BLUF intros, and comparison tables |
@@ -110,7 +110,7 @@ Eli Schwartz closes his SEO fundamentals with a no-fluff, hypothesis-driven loop
 - Primary Specs: [Official SEO & GEO Primary Docs Hub (27 Verified Google / Bing / OpenAI / Anthropic / Perplexity Docs)](/en/go-global/official-docs)
 - Architecture: [The Six-Layer Agent-Friendly Protocol Stack (L1–L6)](/en/go-global/agent-protocol-stack)
 - Landscape: [Six Schools of SEO and GEO (featuring Eli Schwartz in School 1)](/en/go-global/seo-geo-schools)
-- Free Audit: [AI Readiness Clinic (26 Checks + L6 Probes + 14-Day Re-Check)](/en/go-global/ai-readiness)
+- Free Audit: [AI Readiness Clinic (28 Checks + L6 Probes + 14-Day Re-Check)](/en/go-global/ai-readiness)
 - Research & DOIs: [Working Papers & Open Datasets](/en/research)
 - Open-source skills: [GEO & Knowledge Graph Entity Gap Audit](/en/skills/geo-entity-gap-audit), [AEO Answer Index & Multi-Engine Citation Benchmark](/en/skills/aeo-answer-index)
 - Original Book: [Eli Schwartz — Product-Led SEO Playbooks](https://www.productledseo.com/t/playbooks)

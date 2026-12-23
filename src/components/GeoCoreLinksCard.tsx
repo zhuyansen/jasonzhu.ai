@@ -32,7 +32,7 @@ export default function GeoCoreLinksCard({ lang, compact = false }: Props) {
     {
       href: `/${lang}/geo/ai-readiness-100`,
       title: isZh ? "Top 100 AI 可读性实测榜" : "Top 100 AI Readiness Index",
-      desc: isZh ? "100 家 AI SaaS 的 26 项爬虫与 Schema 实测" : "26-check crawler & Schema audit of 100 AI SaaS",
+      desc: isZh ? "100 家 AI SaaS 的 28 项爬虫与 Schema 实测" : "28-check crawler & Schema audit of 100 AI SaaS",
     },
   ];
 
