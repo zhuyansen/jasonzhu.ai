@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-24",
+    "date": "2026-12-24",
+    "title": "AI 快讯 · 12月24日",
+    "items": [
+      {
+        "title": "Google 开源官方 Agent Skills 库，一键扩展编程智能体",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/google/skills",
+        "summary": "Google 在 GitHub 开源了面向旗下产品与 Google Cloud 的 Agent Skills 仓库，开发者可通过 npx skills add google/skills 按项目或全局一键安装。官方技能规范落地，让编码智能体能直接稳定调用 Google 云服务工作流。",
+        "titleEn": "Google Open-Sources Official Agent Skills Repository for Coding Agents",
+        "summaryEn": "Google open-sourced its official Agent Skills repository for Google products and Google Cloud. Developers can install specific or all skills globally or per project via a single npx command, enabling coding agents to reliably execute Google Cloud workflows without manual prompting."
+      },
+      {
+        "title": "代码库卖出 2.5 万美元：AI 训练数据收购潮兴起",
+        "source": "Latent Space",
+        "category": "变现案例",
+        "url": "https://latent.space/p/ainews-openhands-micro1/",
+        "summary": "报道指出企业数据与代码库正催生亿元级 AI 收购市场：有创始人仅售出代码库即获 2.5 万美元，更有 OpenHands 大客户意图整家收购。这为中小团队和独立开发者开辟了订阅之外的数据变现新路径。",
+        "titleEn": "Codebases Fetch $25K as $100M AI Data Market Emerges",
+        "summaryEn": "A new report highlights a booming $100M market for proprietary company data and codebases used in AI training. One founder earned $25K just by selling a codebase, while a major OpenHands customer sought to acquire an entire company, signaling a new monetization path for developers."
+      },
+      {
+        "title": "OpenAI 揭秘编码智能体三种新交互模式及最佳实践",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/openai-agentic-modes/",
+        "summary": "OpenAI 开发者体验负责人 Vaibhav Srivastav 在访谈中详解了编码智能体的三种新交互模式——Persistent Mode、Skydive 与 Dots。该实践为开发者设计长程自治任务与人机协作节奏提供了官方范式参考。",
+        "titleEn": "OpenAI Shares Best Practices for Three New Agentic Coding Modes",
+        "summaryEn": "OpenAI developer experience lead Vaibhav Srivastav detailed three new interaction modes for agentic coding: Persistent Mode, Skydive, and Dots. These official best practices help developers structure long-running autonomous coding workflows and calibrate human-in-the-loop oversight effectively."
+      },
+      {
+        "title": "NVIDIA 开源 NOCA：单终端操控多台隔离桌面与浏览器",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/NVIDIA/NOCA",
+        "summary": "NVIDIA 开源实验性计算机使用智能体及 CLI 工具 NOCA，支持从单个终端在隔离目标机上协同操控桌面应用、浏览器和命令行。它为研究人员和开发者构建安全可控的跨系统自动化测试与 GUI 智能体提供了实用工具链。",
+        "titleEn": "NVIDIA Open-Sources NOCA for Isolated Multi-Desktop Computer Use",
+        "summaryEn": "NVIDIA released NOCA, an open-source computer-use agent and CLI toolkit that operates desktop applications, browsers, and terminals across isolated target machines from one terminal. It gives developers and researchers a security-focused foundation for building multi-environment automation agents."
+      },
+      {
+        "title": "DeepSeek 3FS 重大更新：新增 KVCache 专用客户端",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/deepseek-ai/3FS",
+        "summary": "DeepSeek 开源分布式文件系统 3FS 在 vnext 分支新增纠删码支持与专用 KVCache 客户端，让推理节点通过 chunk API 直连存储服务取代普通文件读写，显著降低大模型长上下文推理时的存储开销与延迟。",
+        "titleEn": "DeepSeek 3FS Adds Erasure Coding and Dedicated KVCache Client",
+        "summaryEn": "DeepSeek's distributed file system 3FS introduced erasure coding and a dedicated KVCache client in its vnext branch. Instead of treating KVCache as regular files, the client accesses storage directly via chunk APIs, cutting infrastructure cost and latency for large-scale LLM inference."
+      },
+      {
+        "title": "ZipSRAdamW 优化器发布：去掉主权重副本大幅降显存",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.32866",
+        "summary": "传统 4-bit AdamW 虽压缩了状态，仍需保留 FP32 主权重导致显存居高不下。该研究用纯 Python 和融合 Triton 内核删除了稠密层主权重副本，同时保住关键层精度，让开发者免 C++ 编译即可在更小显存下微调大模型。",
+        "titleEn": "ZipSRAdamW Cuts 4-Bit Optimizer Memory by Removing FP32 Master Weights",
+        "summaryEn": "Existing 4-bit AdamW optimizers still retain a heavy FP32 master copy, bottlenecking memory usage. ZipSRAdamW removes the master copy on dense layers using fused Triton kernels and pure Python without C++ extensions, letting developers fine-tune larger models on tighter GPU memory."
+      },
+      {
+        "title": "WAMology 大规模评测发布：揭秘世界动作模型设计关键",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.29375",
+        "summary": "世界动作模型（WAM）训练昂贵，过往常盲目沿用旧配置。研究团队训练超 200 个策略并完成 300 万次闭环测试，系统验证了视频预测与动作联合建模的核心设计要素，为具身智能开发者省去大量试错算力。",
+        "titleEn": "WAMology Benchmark Reveals Key Design Choices for World Action Models",
+        "summaryEn": "World action models are costly to train, leaving key architectural choices poorly understood. Researchers trained over 200 policies across 3 million closed-loop trials on four robotics benchmarks, giving embodied AI developers empirical guidelines instead of relying on inherited guesswork."
+      }
+    ],
+    "jasonSays": "Google 开源官方 Agent Skills、NVIDIA 发布 NOCA，编码智能体正加速走向标准化工具链与跨环境实操。",
+    "jasonSaysEn": "With Google open-sourcing official Agent Skills and NVIDIA launching NOCA, coding agents are rapidly advancing toward standardized toolchains and cross-environment execution.",
+    "filename": "2026-12-24.md",
+    "coverImage": "/news/2026-12-24.png",
+    "coverImageEn": "/news/en/2026-12-24.png",
+    "coverWebp": "/news/2026-12-24.webp",
+    "coverWebpEn": "/news/en/2026-12-24.webp"
+  },
+  {
     "slug": "2026-12-23",
     "date": "2026-12-23",
     "title": "AI 快讯 · 12月23日",
