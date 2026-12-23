@@ -26,7 +26,7 @@
 GitHub 公开合集 `zhuyansen/awesome-gemini-4-prompts`（2026-11-17 建）的 `.github/workflows/sync.yml` 每天北京 13:30 拉 `src/content/gemini-prompts/gemini-4.json` 和 `build-repo.mjs` 重新生成，同图片库：新结果少于上一次的八成就不覆盖。本机看生成结果：`node scripts/gemini-prompts/build-repo.mjs /tmp/gemini-repo`。分类、版本、对比对象的名字在 `build-repo.mjs` 里也有一份，新版本名没加也不会出错（按原样首字母大写）。
 
 ```bash
-# 本机跑需要的 key 同图片库（本机没有 Opus 终审通道，拿不准的进 pending.json）
+# 本机跑需要的 key 同图片库（拿不准的进 pending.json；加 ARBITER_TRANSPORT=claude-cli 用本机 Claude Code 终审，见 ../opus-prompts/README.md 第 7 条）
 OPUS_TRANSPORT=curl WINDOW_FROM=2026-11-14T00:00Z WINDOW_TO=2026-11-15T00:00Z node scripts/gemini-prompts/daily.mjs --dry
 node scripts/gemini-prompts/assemble.mjs --write && node scripts/generate-gemini-prompts.mjs
 ```

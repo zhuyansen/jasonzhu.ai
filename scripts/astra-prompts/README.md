@@ -43,7 +43,7 @@
 GitHub 公开合集 `zhuyansen/awesome-astra6-3-videos`（2026-12-16 建，名字 Jason 定）的 `.github/workflows/sync.yml` 每天北京 13:30 拉 `src/content/astra-prompts/gpt-6-3-astra.json` 和 `build-repo.mjs` 重新生成，同 Gemini 库：新结果少于上一次的八成就不覆盖。本机看生成结果：`node scripts/astra-prompts/build-repo.mjs /tmp/astra-repo`。
 
 ```bash
-# 本机跑需要的 key 同图片库（本机没有 Opus 终审通道，拿不准的进 pending.json）
+# 本机跑需要的 key 同图片库（拿不准的进 pending.json；加 ARBITER_TRANSPORT=claude-cli 用本机 Claude Code 终审，见 ../opus-prompts/README.md 第 7 条）
 OPUS_TRANSPORT=curl WINDOW_FROM=2026-12-12T00:00Z WINDOW_TO=2026-12-13T00:00Z node scripts/astra-prompts/daily.mjs --dry
 node scripts/astra-prompts/assemble.mjs --write && node scripts/generate-astra-prompts.mjs
 ```
