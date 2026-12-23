@@ -138,27 +138,31 @@ def questions_by_page(qs: list[dict], ids: set[str]) -> dict[str, list[str]]:
 
 
 def holds(qs: list[dict], exp_path: Path = pr.EXPERIMENTS) -> dict[str, str]:
-    """{题 id: 为什么这题对应的页现在不能改}。冻结组（questions.json）的页 2027-01-01 前不改；
-    在跑的对照实验（experiments.json 的 treated、control）的页也先不动，不然读数就不干净。"""
-    out = {q["id"]: "冻结到 2027-01-01" for q in qs if q.get("set") == "frozen"}
+    """{题 id: 为什么这题对应的页现在不能改}。冻结组（questions.json）的页 2027-01-01 前不改（提前解冻的除外）；
+    在跑的对照实验（experiments.json 里没标 ended 的 treated、control）的页也先不动，不然读数就不干净。"""
     try:
-        exps = json.loads(exp_path.read_text(encoding="utf-8")).get("experiments") or []
+        exp_doc = json.loads(exp_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        exps = []
-    for e in exps:
+        exp_doc = {}
+    unfrozen = {page_key(u["path"]) for u in exp_doc.get("unfrozen") or [] if u.get("path")}
+    out = {q["id"]: "冻结到 2027-01-01" for q in qs
+           if q.get("set") == "frozen" and (not q.get("target_url") or page_key(q["target_url"]) not in unfrozen)}
+    for e in exp_doc.get("experiments") or []:
+        if e.get("ended"):
+            continue
         for qid in list(e.get("treated") or []) + list(e.get("control") or []):
             out.setdefault(qid, f"实验 {e.get('id', '')} 在跑，先不动")
     return out
 
 
 def soft_holds(rows: list[dict], exp_path: Path = pr.EXPERIMENTS) -> dict[str, str]:
-    """{页: 提醒}：不在冻结组、但这期面板里实验处理组的题引用了它的页。改它会动到处理组题目的「引用本站」，
+    """{页: 提醒}：不在冻结组、但这期面板里在跑实验处理组的题引用了它的页。改它会动到处理组题目的「引用本站」，
     改之前先在 experiments.json 记一笔（PANEL.md「收款格子组」一节有同样的提醒）。"""
     try:
         exps = json.loads(exp_path.read_text(encoding="utf-8")).get("experiments") or []
     except (OSError, ValueError):
         exps = []
-    treated = {q: e.get("id", "") for e in exps for q in e.get("treated") or []}
+    treated = {q: e.get("id", "") for e in exps if not e.get("ended") for q in e.get("treated") or []}
     out: dict[str, str] = {}
     for r in pr.valid(rows):
         if r["question_id"] in treated:
@@ -314,6 +318,24 @@ def selftest() -> int:
     h = holds([{"id": "f1", "set": "frozen"}, {"id": "r1", "set": "real"}, {"id": "r2", "set": "real"}],
               Path("/nonexistent/experiments.json"))
     assert h == {"f1": "冻结到 2027-01-01"}, h
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        ep = Path(td) / "experiments.json"
+        ep.write_text(json.dumps({
+            "experiments": [
+                {"id": "old-exp", "ended": "2026-12-16", "treated": ["r1"], "control": ["r2"]},
+                {"id": "live-exp", "treated": ["r3"], "control": ["r4"]},
+            ],
+            "unfrozen": [{"path": "/en/u", "date": "2026-12-16"}],
+        }), encoding="utf-8")
+        h2 = holds([{"id": "f1", "set": "frozen", "target_url": "https://jasonzhu.ai/en/f"},
+                    {"id": "f2", "set": "frozen", "target_url": "https://jasonzhu.ai/en/u"},
+                    {"id": "r1", "set": "real"}, {"id": "r2", "set": "real"},
+                    {"id": "r3", "set": "real"}, {"id": "r4", "set": "real"}], ep)
+        assert h2 == {"f1": "冻结到 2027-01-01", "r3": "实验 live-exp 在跑，先不动", "r4": "实验 live-exp 在跑，先不动"}, h2
+        sh = soft_holds([{"engine": "chatgpt", "question_id": "r1", "status": "answered", "our_urls": ["jasonzhu.ai/en/a"]},
+                         {"engine": "chatgpt", "question_id": "r3", "status": "answered", "our_urls": ["jasonzhu.ai/en/b"]}], ep)
+        assert sh == {"/b": "实验 live-exp 处理组的题也引用这页，改前先在 experiments.json 记一笔"}, sh
     t2 = table(got, by_page, one, every, per_q, Counter(), {}, {"/b": "实验 x 处理组的题也引用这页，改前先在 experiments.json 记一笔"})
     assert t2[0]["page"] == "/b" and t2[0]["hold"].startswith("实验 x 处理组"), t2
     assert "11-17 到 11-23" in text and "- /hot：ChatGPT 现场读 9 次" in text, text

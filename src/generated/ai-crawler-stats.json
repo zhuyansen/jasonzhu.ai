@@ -1,6 +1,6 @@
 {
  "name": "AI crawler traffic and AI answer citations on jasonzhu.ai",
- "version": "2026-12-01",
+ "version": "2026-12-23",
  "site": "jasonzhu.ai",
  "landing_page": "https://jasonzhu.ai/en/research/ai-crawlers",
  "creator": "Jason Zhu (jasonzhu.ai)",
@@ -10,51 +10,51 @@
  "coverage": {
   "timezone": "UTC",
   "first_day": "2026-10-26",
-  "last_day": "2026-11-30",
-  "days": 36,
+  "last_day": "2026-12-22",
+  "days": 58,
   "first_request_utc": "2026-10-26 12:58",
   "partial_days": [
    "2026-10-26"
   ]
  },
  "totals": {
-  "requests": 301737,
-  "ai_requests": 78627,
+  "requests": 524955,
+  "ai_requests": 120325,
   "by_type": {
-   "ai_search": 45309,
-   "training": 23176,
-   "user_triggered": 10142,
-   "search_engine": 62692,
-   "common_crawl": 390,
-   "other": 160028
+   "ai_search": 57740,
+   "training": 43961,
+   "user_triggered": 18624,
+   "search_engine": 111665,
+   "common_crawl": 979,
+   "other": 291986
   },
   "status": {
-   "status_2xx": 285865,
-   "status_3xx": 4085,
-   "status_4xx": 11787,
+   "status_2xx": 489758,
+   "status_3xx": 20738,
+   "status_4xx": 14459,
    "status_5xx": 0,
    "status_other": 0
   },
   "ai_status": {
-   "status_2xx": 76546,
-   "status_3xx": 186,
-   "status_4xx": 1895,
+   "status_2xx": 117702,
+   "status_3xx": 623,
+   "status_4xx": 2000,
    "status_5xx": 0,
    "status_other": 0
   },
   "verification": {
-   "verified_in_published_ranges": 81802,
-   "outside_published_ranges": 1478,
+   "verified_in_published_ranges": 159831,
+   "outside_published_ranges": 8583,
    "unverified_stale_range_list": 18016,
-   "unverified_no_published_ranges": 58076,
-   "unverified_unmapped_bot": 142365,
+   "unverified_no_published_ranges": 73746,
+   "unverified_unmapped_bot": 264779,
    "unverified_other": 0
   },
   "ai_verification": {
-   "verified_in_published_ranges": 25040,
-   "outside_published_ranges": 540,
+   "verified_in_published_ranges": 54444,
+   "outside_published_ranges": 2589,
    "unverified_stale_range_list": 18016,
-   "unverified_no_published_ranges": 35031,
+   "unverified_no_published_ranges": 45276,
    "unverified_unmapped_bot": 0,
    "unverified_other": 0
   }
@@ -153,6 +153,53 @@
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    }
+  },
+  {
+   "month": "2026-12",
+   "partial": true,
+   "first_day": "2026-12-01",
+   "last_day": "2026-12-22",
+   "days": 22,
+   "requests": 223218,
+   "ai_requests": 41698,
+   "by_type": {
+    "ai_search": 12431,
+    "training": 20785,
+    "user_triggered": 8482,
+    "search_engine": 48973,
+    "common_crawl": 589,
+    "other": 131958
+   },
+   "status": {
+    "status_2xx": 203893,
+    "status_3xx": 16653,
+    "status_4xx": 2672,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "ai_status": {
+    "status_2xx": 41156,
+    "status_3xx": 437,
+    "status_4xx": 105,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "verification": {
+    "verified_in_published_ranges": 78029,
+    "outside_published_ranges": 7105,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 15670,
+    "unverified_unmapped_bot": 122414,
+    "unverified_other": 0
+   },
+   "ai_verification": {
+    "verified_in_published_ranges": 29404,
+    "outside_published_ranges": 2049,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 10245,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   }
   }
  ],
  "bots": [
@@ -160,149 +207,125 @@
    "vendor": "Unknown",
    "bot": "Unmapped",
    "bot_type": "other",
-   "requests": 142365,
+   "requests": 264779,
    "verification": {
     "verified_in_published_ranges": 0,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
-    "unverified_unmapped_bot": 142365,
+    "unverified_unmapped_bot": 264779,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 132297,
-    "status_3xx": 2413,
-    "status_4xx": 7655,
+    "status_2xx": 241716,
+    "status_3xx": 12917,
+    "status_4xx": 10146,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 17674,
-    "2026-11": 124691
+    "2026-11": 124691,
+    "2026-12": 122414
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
-   "vendor": "Exa",
-   "bot": "ExaSearchBot",
-   "bot_type": "ai_search",
-   "requests": 24687,
-   "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 24687,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 24520,
-    "status_3xx": 41,
-    "status_4xx": 126,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 4332,
-    "2026-11": 20355
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "Microsoft",
    "bot": "bingbot",
    "bot_type": "search_engine",
-   "requests": 22661,
+   "requests": 40562,
    "verification": {
-    "verified_in_published_ranges": 22661,
-    "outside_published_ranges": 0,
+    "verified_in_published_ranges": 40542,
+    "outside_published_ranges": 20,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 21209,
-    "status_3xx": 701,
-    "status_4xx": 751,
+    "status_2xx": 36895,
+    "status_3xx": 2861,
+    "status_4xx": 806,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 2882,
-    "2026-11": 19779
+    "2026-11": 19779,
+    "2026-12": 17901
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "Google",
    "bot": "Googlebot",
    "bot_type": "search_engine",
-   "requests": 21288,
+   "requests": 36758,
    "verification": {
-    "verified_in_published_ranges": 21212,
-    "outside_published_ranges": 76,
+    "verified_in_published_ranges": 36580,
+    "outside_published_ranges": 178,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 21110,
-    "status_3xx": 103,
-    "status_4xx": 75,
+    "status_2xx": 36472,
+    "status_3xx": 195,
+    "status_4xx": 91,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 4245,
-    "2026-11": 17043
+    "2026-11": 17043,
+    "2026-12": 15470
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
-   "vendor": "Perplexity",
-   "bot": "PerplexityBot",
+   "vendor": "Exa",
+   "bot": "ExaSearchBot",
    "bot_type": "ai_search",
-   "requests": 11971,
+   "requests": 29677,
    "verification": {
-    "verified_in_published_ranges": 3078,
-    "outside_published_ranges": 5,
-    "unverified_stale_range_list": 8888,
-    "unverified_no_published_ranges": 0,
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 0,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 29677,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 11814,
-    "status_3xx": 37,
-    "status_4xx": 120,
+    "status_2xx": 29383,
+    "status_3xx": 164,
+    "status_4xx": 130,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
-    "2026-10": 1063,
-    "2026-11": 10908
+    "2026-10": 4332,
+    "2026-11": 20355,
+    "2026-12": 4990
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "Yandex",
    "bot": "YandexBot",
    "bot_type": "search_engine",
-   "requests": 10713,
+   "requests": 17994,
    "verification": {
-    "verified_in_published_ranges": 1325,
+    "verified_in_published_ranges": 8606,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 9388,
@@ -310,195 +333,231 @@
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 8786,
-    "status_3xx": 617,
+    "status_2xx": 14487,
+    "status_3xx": 2197,
     "status_4xx": 1310,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 531,
-    "2026-11": 10182
+    "2026-11": 10182,
+    "2026-12": 7281
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 32
+   "last_seen": "2026-12-22",
+   "days_seen": 54
   },
   {
-   "vendor": "Ahrefs",
-   "bot": "AhrefsSiteAudit",
-   "bot_type": "other",
-   "requests": 7266,
+   "vendor": "Perplexity",
+   "bot": "PerplexityBot",
+   "bot_type": "ai_search",
+   "requests": 15245,
    "verification": {
-    "verified_in_published_ranges": 3512,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 3754,
+    "verified_in_published_ranges": 6333,
+    "outside_published_ranges": 24,
+    "unverified_stale_range_list": 8888,
+    "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 7250,
-    "status_3xx": 6,
-    "status_4xx": 10,
+    "status_2xx": 15030,
+    "status_3xx": 95,
+    "status_4xx": 120,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
-    "2026-10": 914,
-    "2026-11": 6352
+    "2026-10": 1063,
+    "2026-11": 10908,
+    "2026-12": 3274
    },
-   "first_seen": "2026-10-29",
-   "last_seen": "2026-11-27",
-   "days_seen": 4
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "Meta",
+   "bot": "Meta-ExternalAgent",
+   "bot_type": "training",
+   "requests": 14478,
+   "verification": {
+    "verified_in_published_ranges": 11380,
+    "outside_published_ranges": 3,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 3095,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 14339,
+    "status_3xx": 18,
+    "status_4xx": 121,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 220,
+    "2026-11": 2964,
+    "2026-12": 11294
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 52
+  },
+  {
+   "vendor": "Sogou",
+   "bot": "Sogou web spider",
+   "bot_type": "search_engine",
+   "requests": 10138,
+   "verification": {
+    "verified_in_published_ranges": 999,
+    "outside_published_ranges": 5528,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 3611,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 9870,
+    "status_3xx": 253,
+    "status_4xx": 15,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 537,
+    "2026-11": 3878,
+    "2026-12": 5723
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "OpenAI",
+   "bot": "OAI-SearchBot",
+   "bot_type": "ai_search",
+   "requests": 9255,
+   "verification": {
+    "verified_in_published_ranges": 9207,
+    "outside_published_ranges": 48,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 9241,
+    "status_3xx": 5,
+    "status_4xx": 9,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 689,
+    "2026-11": 4532,
+    "2026-12": 4034
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "ByteDance",
    "bot": "Bytespider",
    "bot_type": "training",
-   "requests": 5819,
+   "requests": 8570,
    "verification": {
     "verified_in_published_ranges": 0,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 5819,
+    "unverified_no_published_ranges": 8570,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 5760,
-    "status_3xx": 9,
+    "status_2xx": 8499,
+    "status_3xx": 21,
     "status_4xx": 50,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 985,
-    "2026-11": 4834
+    "2026-11": 4834,
+    "2026-12": 2751
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
-   "vendor": "OpenAI",
-   "bot": "OAI-SearchBot",
-   "bot_type": "ai_search",
-   "requests": 5221,
-   "verification": {
-    "verified_in_published_ranges": 5194,
-    "outside_published_ranges": 27,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 0,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 5213,
-    "status_3xx": 0,
-    "status_4xx": 8,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 689,
-    "2026-11": 4532
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
-   "vendor": "Anthropic",
-   "bot": "ClaudeBot",
-   "bot_type": "training",
-   "requests": 5154,
-   "verification": {
-    "verified_in_published_ranges": 570,
-    "outside_published_ranges": 5,
-    "unverified_stale_range_list": 4579,
-    "unverified_no_published_ranges": 0,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 4654,
-    "status_3xx": 0,
-    "status_4xx": 500,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 543,
-    "2026-11": 4611
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 27
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "OpenAI",
    "bot": "GPTBot",
    "bot_type": "training",
-   "requests": 4911,
+   "requests": 8546,
    "verification": {
-    "verified_in_published_ranges": 4874,
-    "outside_published_ranges": 37,
+    "verified_in_published_ranges": 8492,
+    "outside_published_ranges": 54,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 4887,
-    "status_3xx": 0,
-    "status_4xx": 24,
+    "status_2xx": 8444,
+    "status_3xx": 76,
+    "status_4xx": 26,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 22,
-    "2026-11": 4889
+    "2026-11": 4889,
+    "2026-12": 3635
    },
    "first_seen": "2026-10-27",
-   "last_seen": "2026-11-30",
-   "days_seen": 35
+   "last_seen": "2026-12-22",
+   "days_seen": 57
   },
   {
-   "vendor": "Anthropic",
-   "bot": "Claude-User",
-   "bot_type": "user_triggered",
-   "requests": 4906,
+   "vendor": "Ahrefs",
+   "bot": "AhrefsSiteAudit",
+   "bot_type": "other",
+   "requests": 8173,
    "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 366,
-    "unverified_stale_range_list": 4540,
-    "unverified_no_published_ranges": 0,
+    "verified_in_published_ranges": 4418,
+    "outside_published_ranges": 1,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 3754,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 4790,
-    "status_3xx": 44,
-    "status_4xx": 72,
+    "status_2xx": 8153,
+    "status_3xx": 8,
+    "status_4xx": 12,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
-    "2026-10": 1171,
-    "2026-11": 3735
+    "2026-10": 914,
+    "2026-11": 6352,
+    "2026-12": 907
    },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "first_seen": "2026-10-29",
+   "last_seen": "2026-12-18",
+   "days_seen": 6
   },
   {
    "vendor": "Ahrefs",
    "bot": "AhrefsBot",
    "bot_type": "other",
-   "requests": 4762,
+   "requests": 8044,
    "verification": {
-    "verified_in_published_ranges": 4743,
+    "verified_in_published_ranges": 8025,
     "outside_published_ranges": 19,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
@@ -506,103 +565,223 @@
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 4740,
-    "status_3xx": 4,
+    "status_2xx": 8020,
+    "status_3xx": 6,
     "status_4xx": 18,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 511,
-    "2026-11": 4251
+    "2026-11": 4251,
+    "2026-12": 3282
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
-   "vendor": "Sogou",
-   "bot": "Sogou web spider",
-   "bot_type": "search_engine",
-   "requests": 4415,
-   "verification": {
-    "verified_in_published_ranges": 31,
-    "outside_published_ranges": 773,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 3611,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 4388,
-    "status_3xx": 12,
-    "status_4xx": 15,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 537,
-    "2026-11": 3878
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
-   "vendor": "Amazon",
-   "bot": "Amazonbot",
+   "vendor": "Anthropic",
+   "bot": "ClaudeBot",
    "bot_type": "training",
-   "requests": 4108,
+   "requests": 7519,
    "verification": {
-    "verified_in_published_ranges": 4108,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
+    "verified_in_published_ranges": 2917,
+    "outside_published_ranges": 23,
+    "unverified_stale_range_list": 4579,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 3473,
-    "status_3xx": 2,
-    "status_4xx": 633,
+    "status_2xx": 6978,
+    "status_3xx": 3,
+    "status_4xx": 538,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
-    "2026-10": 417,
-    "2026-11": 3691
+    "2026-10": 543,
+    "2026-11": 4611,
+    "2026-12": 2365
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 45
   },
   {
    "vendor": "OpenAI",
    "bot": "ChatGPT-User",
    "bot_type": "user_triggered",
-   "requests": 3719,
+   "requests": 7422,
    "verification": {
-    "verified_in_published_ranges": 3629,
-    "outside_published_ranges": 90,
+    "verified_in_published_ranges": 7129,
+    "outside_published_ranges": 293,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 3687,
-    "status_3xx": 8,
-    "status_4xx": 24,
+    "status_2xx": 7311,
+    "status_3xx": 74,
+    "status_4xx": 37,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 526,
-    "2026-11": 3193
+    "2026-11": 3193,
+    "2026-12": 3703
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "Majestic",
+   "bot": "MJ12bot",
+   "bot_type": "other",
+   "requests": 7071,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 0,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 7071,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 5529,
+    "status_3xx": 1541,
+    "status_4xx": 1,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 1772,
+    "2026-11": 1144,
+    "2026-12": 4155
+   },
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-12-22",
+   "days_seen": 42
+  },
+  {
+   "vendor": "Anthropic",
+   "bot": "Claude-User",
+   "bot_type": "user_triggered",
+   "requests": 7040,
+   "verification": {
+    "verified_in_published_ranges": 411,
+    "outside_published_ranges": 2089,
+    "unverified_stale_range_list": 4540,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 6842,
+    "status_3xx": 119,
+    "status_4xx": 79,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 1171,
+    "2026-11": 3735,
+    "2026-12": 2134
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "Amazon",
+   "bot": "Amazonbot",
+   "bot_type": "training",
+   "requests": 4842,
+   "verification": {
+    "verified_in_published_ranges": 4839,
+    "outside_published_ranges": 3,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 4201,
+    "status_3xx": 3,
+    "status_4xx": 638,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 417,
+    "2026-11": 3691,
+    "2026-12": 734
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "Exa",
+   "bot": "ExaUser",
+   "bot_type": "user_triggered",
+   "requests": 3931,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 0,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 3931,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 3840,
+    "status_3xx": 45,
+    "status_4xx": 46,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 253,
+    "2026-11": 1177,
+    "2026-12": 2501
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "Semrush",
+   "bot": "SemrushBot",
+   "bot_type": "other",
+   "requests": 3918,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 0,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 3918,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 3860,
+    "status_3xx": 24,
+    "status_4xx": 34,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 520,
+    "2026-11": 2198,
+    "2026-12": 1200
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "Amazon",
@@ -633,180 +812,41 @@
    "days_seen": 24
   },
   {
-   "vendor": "Meta",
-   "bot": "Meta-ExternalAgent",
-   "bot_type": "training",
-   "requests": 3184,
-   "verification": {
-    "verified_in_published_ranges": 89,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 3095,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 3057,
-    "status_3xx": 15,
-    "status_4xx": 112,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 220,
-    "2026-11": 2964
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 30
-  },
-  {
-   "vendor": "Majestic",
-   "bot": "MJ12bot",
-   "bot_type": "other",
-   "requests": 2916,
-   "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 2916,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 2907,
-    "status_3xx": 8,
-    "status_4xx": 1,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 1772,
-    "2026-11": 1144
-   },
-   "first_seen": "2026-10-30",
-   "last_seen": "2026-11-30",
-   "days_seen": 24
-  },
-  {
-   "vendor": "Semrush",
-   "bot": "SemrushBot",
-   "bot_type": "other",
-   "requests": 2718,
-   "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 2718,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 2669,
-    "status_3xx": 15,
-    "status_4xx": 34,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 520,
-    "2026-11": 2198
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
-   "vendor": "Exa",
-   "bot": "ExaUser",
-   "bot_type": "user_triggered",
-   "requests": 1430,
-   "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 1430,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 1375,
-    "status_3xx": 30,
-    "status_4xx": 25,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 253,
-    "2026-11": 1177
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
-   "vendor": "Google",
-   "bot": "Googlebot-Image",
-   "bot_type": "search_engine",
-   "requests": 1098,
-   "verification": {
-    "verified_in_published_ranges": 1098,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 0,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 1098,
-    "status_3xx": 0,
-    "status_4xx": 0,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-10": 224,
-    "2026-11": 874
-   },
-   "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
-  },
-  {
    "vendor": "Apple",
    "bot": "Applebot",
    "bot_type": "search_engine",
-   "requests": 1077,
+   "requests": 1958,
    "verification": {
-    "verified_in_published_ranges": 1077,
-    "outside_published_ranges": 0,
+    "verified_in_published_ranges": 1955,
+    "outside_published_ranges": 3,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 1041,
-    "status_3xx": 13,
+    "status_2xx": 1887,
+    "status_3xx": 48,
     "status_4xx": 23,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
     "2026-10": 57,
-    "2026-11": 1020
+    "2026-11": 1020,
+    "2026-12": 881
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
-   "vendor": "DuckDuckGo",
-   "bot": "DuckDuckBot",
+   "vendor": "Google",
+   "bot": "Googlebot-Image",
    "bot_type": "search_engine",
-   "requests": 712,
+   "requests": 1749,
    "verification": {
-    "verified_in_published_ranges": 712,
+    "verified_in_published_ranges": 1749,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
@@ -814,7 +854,36 @@
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 712,
+    "status_2xx": 1748,
+    "status_3xx": 0,
+    "status_4xx": 1,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-10": 224,
+    "2026-11": 874,
+    "2026-12": 651
+   },
+   "first_seen": "2026-10-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 58
+  },
+  {
+   "vendor": "DuckDuckGo",
+   "bot": "DuckDuckBot",
+   "bot_type": "search_engine",
+   "requests": 1109,
+   "verification": {
+    "verified_in_published_ranges": 1109,
+    "outside_published_ranges": 0,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 1109,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -822,46 +891,48 @@
    },
    "by_month": {
     "2026-10": 145,
-    "2026-11": 567
+    "2026-11": 567,
+    "2026-12": 397
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 36
+   "last_seen": "2026-12-22",
+   "days_seen": 58
   },
   {
    "vendor": "Common Crawl",
    "bot": "CCBot",
    "bot_type": "common_crawl",
-   "requests": 390,
+   "requests": 979,
    "verification": {
-    "verified_in_published_ranges": 374,
-    "outside_published_ranges": 16,
+    "verified_in_published_ranges": 954,
+    "outside_published_ranges": 25,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 388,
-    "status_3xx": 2,
+    "status_2xx": 919,
+    "status_3xx": 60,
     "status_4xx": 0,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
-    "2026-11": 390
+    "2026-11": 390,
+    "2026-12": 589
    },
    "first_seen": "2026-11-05",
-   "last_seen": "2026-11-30",
-   "days_seen": 7
+   "last_seen": "2026-12-17",
+   "days_seen": 14
   },
   {
    "vendor": "Baidu",
    "bot": "Baiduspider-render",
    "bot_type": "search_engine",
-   "requests": 337,
+   "requests": 583,
    "verification": {
-    "verified_in_published_ranges": 0,
+    "verified_in_published_ranges": 246,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 337,
@@ -869,7 +940,7 @@
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 337,
+    "status_2xx": 583,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -877,19 +948,20 @@
    },
    "by_month": {
     "2026-10": 56,
-    "2026-11": 281
+    "2026-11": 281,
+    "2026-12": 246
    },
    "first_seen": "2026-10-27",
-   "last_seen": "2026-11-24",
-   "days_seen": 16
+   "last_seen": "2026-12-22",
+   "days_seen": 28
   },
   {
    "vendor": "Seznam",
    "bot": "SeznamBot",
    "bot_type": "search_engine",
-   "requests": 202,
+   "requests": 349,
    "verification": {
-    "verified_in_published_ranges": 17,
+    "verified_in_published_ranges": 164,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 185,
@@ -897,7 +969,7 @@
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 202,
+    "status_2xx": 349,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -905,27 +977,28 @@
    },
    "by_month": {
     "2026-10": 33,
-    "2026-11": 169
+    "2026-11": 169,
+    "2026-12": 147
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 31
+   "last_seen": "2026-12-22",
+   "days_seen": 51
   },
   {
    "vendor": "DuckDuckGo",
    "bot": "DuckAssistBot",
    "bot_type": "ai_search",
-   "requests": 134,
+   "requests": 255,
    "verification": {
-    "verified_in_published_ranges": 134,
-    "outside_published_ranges": 0,
+    "verified_in_published_ranges": 252,
+    "outside_published_ranges": 3,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 134,
+    "status_2xx": 255,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -933,27 +1006,84 @@
    },
    "by_month": {
     "2026-10": 21,
-    "2026-11": 113
+    "2026-11": 113,
+    "2026-12": 121
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-30",
-   "days_seen": 34
+   "last_seen": "2026-12-22",
+   "days_seen": 54
+  },
+  {
+   "vendor": "Mistral AI",
+   "bot": "MistralAI-User",
+   "bot_type": "user_triggered",
+   "requests": 200,
+   "verification": {
+    "verified_in_published_ranges": 197,
+    "outside_published_ranges": 3,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 192,
+    "status_3xx": 0,
+    "status_4xx": 8,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-11": 79,
+    "2026-12": 121
+   },
+   "first_seen": "2026-11-08",
+   "last_seen": "2026-12-22",
+   "days_seen": 12
+  },
+  {
+   "vendor": "Google",
+   "bot": "Storebot-Google",
+   "bot_type": "search_engine",
+   "requests": 182,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 182,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 180,
+    "status_3xx": 0,
+    "status_4xx": 2,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-11": 18,
+    "2026-12": 164
+   },
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-12-21",
+   "days_seen": 8
   },
   {
    "vendor": "Qwant",
    "bot": "Qwantbot",
    "bot_type": "search_engine",
-   "requests": 90,
+   "requests": 159,
    "verification": {
     "verified_in_published_ranges": 0,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 90,
+    "unverified_no_published_ranges": 159,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 90,
+    "status_2xx": 159,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -961,54 +1091,28 @@
    },
    "by_month": {
     "2026-10": 9,
-    "2026-11": 81
+    "2026-11": 81,
+    "2026-12": 69
    },
    "first_seen": "2026-10-26",
-   "last_seen": "2026-11-29",
-   "days_seen": 29
-  },
-  {
-   "vendor": "Mistral AI",
-   "bot": "MistralAI-User",
-   "bot_type": "user_triggered",
-   "requests": 79,
-   "verification": {
-    "verified_in_published_ranges": 79,
-    "outside_published_ranges": 0,
-    "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 0,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 76,
-    "status_3xx": 0,
-    "status_4xx": 3,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-11": 79
-   },
-   "first_seen": "2026-11-08",
-   "last_seen": "2026-11-28",
-   "days_seen": 5
+   "last_seen": "2026-12-22",
+   "days_seen": 46
   },
   {
    "vendor": "Baidu",
    "bot": "Baiduspider",
    "bot_type": "search_engine",
-   "requests": 67,
+   "requests": 109,
    "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 35,
+    "verified_in_published_ranges": 40,
+    "outside_published_ranges": 37,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 32,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 67,
+    "status_2xx": 109,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -1016,54 +1120,84 @@
    },
    "by_month": {
     "2026-10": 4,
-    "2026-11": 63
+    "2026-11": 63,
+    "2026-12": 42
    },
    "first_seen": "2026-10-27",
-   "last_seen": "2026-11-27",
-   "days_seen": 17
+   "last_seen": "2026-12-22",
+   "days_seen": 30
   },
   {
-   "vendor": "Google",
-   "bot": "Storebot-Google",
-   "bot_type": "search_engine",
-   "requests": 18,
+   "vendor": "Anthropic",
+   "bot": "Claude-SearchBot",
+   "bot_type": "ai_search",
+   "requests": 26,
    "verification": {
     "verified_in_published_ranges": 0,
-    "outside_published_ranges": 18,
-    "unverified_stale_range_list": 0,
+    "outside_published_ranges": 17,
+    "unverified_stale_range_list": 9,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 18,
+    "status_2xx": 26,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
     "status_other": 0
    },
    "by_month": {
-    "2026-11": 18
+    "2026-11": 14,
+    "2026-12": 12
    },
-   "first_seen": "2026-11-16",
-   "last_seen": "2026-11-16",
-   "days_seen": 1
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-12-17",
+   "days_seen": 6
+  },
+  {
+   "vendor": "Perplexity",
+   "bot": "Perplexity-User",
+   "bot_type": "user_triggered",
+   "requests": 23,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 23,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 23,
+    "status_3xx": 0,
+    "status_4xx": 0,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-11": 5,
+    "2026-12": 18
+   },
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-12-17",
+   "days_seen": 5
   },
   {
    "vendor": "Qihoo 360",
    "bot": "360Spider",
    "bot_type": "search_engine",
-   "requests": 14,
+   "requests": 15,
    "verification": {
     "verified_in_published_ranges": 0,
     "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
-    "unverified_no_published_ranges": 14,
+    "unverified_no_published_ranges": 15,
     "unverified_unmapped_bot": 0,
     "unverified_other": 0
    },
    "status": {
-    "status_2xx": 9,
+    "status_2xx": 10,
     "status_3xx": 5,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -1071,47 +1205,21 @@
    },
    "by_month": {
     "2026-10": 2,
-    "2026-11": 12
+    "2026-11": 12,
+    "2026-12": 1
    },
    "first_seen": "2026-10-29",
-   "last_seen": "2026-11-12",
-   "days_seen": 5
+   "last_seen": "2026-12-07",
+   "days_seen": 6
   },
   {
-   "vendor": "Anthropic",
-   "bot": "Claude-SearchBot",
-   "bot_type": "ai_search",
-   "requests": 14,
-   "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 5,
-    "unverified_stale_range_list": 9,
-    "unverified_no_published_ranges": 0,
-    "unverified_unmapped_bot": 0,
-    "unverified_other": 0
-   },
-   "status": {
-    "status_2xx": 14,
-    "status_3xx": 0,
-    "status_4xx": 0,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "by_month": {
-    "2026-11": 14
-   },
-   "first_seen": "2026-11-17",
-   "last_seen": "2026-11-30",
-   "days_seen": 2
-  },
-  {
-   "vendor": "Perplexity",
-   "bot": "Perplexity-User",
+   "vendor": "Amazon",
+   "bot": "Amzn-User",
    "bot_type": "user_triggered",
    "requests": 5,
    "verification": {
-    "verified_in_published_ranges": 0,
-    "outside_published_ranges": 5,
+    "verified_in_published_ranges": 5,
+    "outside_published_ranges": 0,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
@@ -1125,20 +1233,48 @@
     "status_other": 0
    },
    "by_month": {
-    "2026-11": 5
+    "2026-11": 3,
+    "2026-12": 2
    },
-   "first_seen": "2026-11-30",
-   "last_seen": "2026-11-30",
+   "first_seen": "2026-11-26",
+   "last_seen": "2026-12-22",
+   "days_seen": 3
+  },
+  {
+   "vendor": "Ai2",
+   "bot": "AI2Bot",
+   "bot_type": "training",
+   "requests": 3,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 0,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 3,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 3,
+    "status_3xx": 0,
+    "status_4xx": 0,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-12": 3
+   },
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
    "days_seen": 1
   },
   {
-   "vendor": "Amazon",
-   "bot": "Amzn-User",
-   "bot_type": "user_triggered",
+   "vendor": "Meta",
+   "bot": "FacebookBot",
+   "bot_type": "training",
    "requests": 3,
    "verification": {
-    "verified_in_published_ranges": 3,
-    "outside_published_ranges": 0,
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 3,
     "unverified_stale_range_list": 0,
     "unverified_no_published_ranges": 0,
     "unverified_unmapped_bot": 0,
@@ -1152,10 +1288,37 @@
     "status_other": 0
    },
    "by_month": {
-    "2026-11": 3
+    "2026-12": 3
    },
-   "first_seen": "2026-11-26",
-   "last_seen": "2026-11-26",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "days_seen": 1
+  },
+  {
+   "vendor": "Meta",
+   "bot": "Meta-ExternalFetcher",
+   "bot_type": "user_triggered",
+   "requests": 3,
+   "verification": {
+    "verified_in_published_ranges": 0,
+    "outside_published_ranges": 3,
+    "unverified_stale_range_list": 0,
+    "unverified_no_published_ranges": 0,
+    "unverified_unmapped_bot": 0,
+    "unverified_other": 0
+   },
+   "status": {
+    "status_2xx": 3,
+    "status_3xx": 0,
+    "status_4xx": 0,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "by_month": {
+    "2026-12": 3
+   },
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
    "days_seen": 1
   },
   {
@@ -1546,166 +1709,359 @@
    "search_engine": 2614,
    "common_crawl": 7,
    "other": 3308
+  },
+  {
+   "date": "2026-12-01",
+   "coverage": "full",
+   "ai_search": 1096,
+   "training": 686,
+   "user_triggered": 277,
+   "search_engine": 2976,
+   "common_crawl": 5,
+   "other": 4749
+  },
+  {
+   "date": "2026-12-02",
+   "coverage": "full",
+   "ai_search": 802,
+   "training": 822,
+   "user_triggered": 444,
+   "search_engine": 2966,
+   "common_crawl": 0,
+   "other": 5793
+  },
+  {
+   "date": "2026-12-03",
+   "coverage": "full",
+   "ai_search": 979,
+   "training": 848,
+   "user_triggered": 362,
+   "search_engine": 1893,
+   "common_crawl": 0,
+   "other": 7532
+  },
+  {
+   "date": "2026-12-04",
+   "coverage": "full",
+   "ai_search": 773,
+   "training": 536,
+   "user_triggered": 385,
+   "search_engine": 2218,
+   "common_crawl": 193,
+   "other": 5977
+  },
+  {
+   "date": "2026-12-05",
+   "coverage": "full",
+   "ai_search": 590,
+   "training": 1428,
+   "user_triggered": 355,
+   "search_engine": 2987,
+   "common_crawl": 191,
+   "other": 7225
+  },
+  {
+   "date": "2026-12-06",
+   "coverage": "full",
+   "ai_search": 702,
+   "training": 898,
+   "user_triggered": 337,
+   "search_engine": 2139,
+   "common_crawl": 192,
+   "other": 3039
+  },
+  {
+   "date": "2026-12-07",
+   "coverage": "full",
+   "ai_search": 518,
+   "training": 976,
+   "user_triggered": 332,
+   "search_engine": 2606,
+   "common_crawl": 0,
+   "other": 8821
+  },
+  {
+   "date": "2026-12-08",
+   "coverage": "full",
+   "ai_search": 500,
+   "training": 1107,
+   "user_triggered": 313,
+   "search_engine": 2031,
+   "common_crawl": 0,
+   "other": 4163
+  },
+  {
+   "date": "2026-12-09",
+   "coverage": "full",
+   "ai_search": 441,
+   "training": 623,
+   "user_triggered": 300,
+   "search_engine": 1673,
+   "common_crawl": 0,
+   "other": 3517
+  },
+  {
+   "date": "2026-12-10",
+   "coverage": "full",
+   "ai_search": 451,
+   "training": 876,
+   "user_triggered": 332,
+   "search_engine": 1884,
+   "common_crawl": 0,
+   "other": 3922
+  },
+  {
+   "date": "2026-12-11",
+   "coverage": "full",
+   "ai_search": 362,
+   "training": 1407,
+   "user_triggered": 264,
+   "search_engine": 2527,
+   "common_crawl": 0,
+   "other": 9498
+  },
+  {
+   "date": "2026-12-12",
+   "coverage": "full",
+   "ai_search": 498,
+   "training": 896,
+   "user_triggered": 321,
+   "search_engine": 2226,
+   "common_crawl": 0,
+   "other": 4205
+  },
+  {
+   "date": "2026-12-13",
+   "coverage": "full",
+   "ai_search": 284,
+   "training": 789,
+   "user_triggered": 395,
+   "search_engine": 1803,
+   "common_crawl": 0,
+   "other": 5790
+  },
+  {
+   "date": "2026-12-14",
+   "coverage": "full",
+   "ai_search": 551,
+   "training": 1014,
+   "user_triggered": 367,
+   "search_engine": 2247,
+   "common_crawl": 4,
+   "other": 4243
+  },
+  {
+   "date": "2026-12-15",
+   "coverage": "full",
+   "ai_search": 584,
+   "training": 1228,
+   "user_triggered": 446,
+   "search_engine": 1892,
+   "common_crawl": 1,
+   "other": 5466
+  },
+  {
+   "date": "2026-12-16",
+   "coverage": "full",
+   "ai_search": 420,
+   "training": 1019,
+   "user_triggered": 320,
+   "search_engine": 1918,
+   "common_crawl": 0,
+   "other": 4778
+  },
+  {
+   "date": "2026-12-17",
+   "coverage": "full",
+   "ai_search": 514,
+   "training": 1608,
+   "user_triggered": 339,
+   "search_engine": 3235,
+   "common_crawl": 3,
+   "other": 5380
+  },
+  {
+   "date": "2026-12-18",
+   "coverage": "full",
+   "ai_search": 429,
+   "training": 925,
+   "user_triggered": 392,
+   "search_engine": 1998,
+   "common_crawl": 0,
+   "other": 4287
+  },
+  {
+   "date": "2026-12-19",
+   "coverage": "full",
+   "ai_search": 495,
+   "training": 872,
+   "user_triggered": 554,
+   "search_engine": 1949,
+   "common_crawl": 0,
+   "other": 6603
+  },
+  {
+   "date": "2026-12-20",
+   "coverage": "full",
+   "ai_search": 536,
+   "training": 587,
+   "user_triggered": 466,
+   "search_engine": 1607,
+   "common_crawl": 0,
+   "other": 11786
+  },
+  {
+   "date": "2026-12-21",
+   "coverage": "full",
+   "ai_search": 536,
+   "training": 957,
+   "user_triggered": 539,
+   "search_engine": 2289,
+   "common_crawl": 0,
+   "other": 8863
+  },
+  {
+   "date": "2026-12-22",
+   "coverage": "full",
+   "ai_search": 370,
+   "training": 683,
+   "user_triggered": 642,
+   "search_engine": 1909,
+   "common_crawl": 0,
+   "other": 6321
   }
  ],
  "sections": [
   {
    "section": "/prompts",
-   "requests": 172454,
-   "ai_requests": 47242,
+   "requests": 274268,
+   "ai_requests": 58528,
    "by_type": {
-    "ai_search": 32794,
-    "training": 8528,
-    "user_triggered": 5920,
-    "search_engine": 26979,
-    "common_crawl": 288,
-    "other": 97945
+    "ai_search": 37384,
+    "training": 11247,
+    "user_triggered": 9897,
+    "search_engine": 46752,
+    "common_crawl": 740,
+    "other": 168248
    },
    "status": {
-    "status_2xx": 158640,
-    "status_3xx": 3719,
-    "status_4xx": 10095,
+    "status_2xx": 243876,
+    "status_3xx": 19917,
+    "status_4xx": 10475,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 45461,
-    "status_3xx": 126,
-    "status_4xx": 1655,
+    "status_2xx": 56404,
+    "status_3xx": 445,
+    "status_4xx": 1679,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "/_next",
-   "requests": 58018,
-   "ai_requests": 10050,
+   "requests": 113398,
+   "ai_requests": 25577,
    "by_type": {
-    "ai_search": 2578,
-    "training": 7418,
-    "user_triggered": 54,
-    "search_engine": 25861,
+    "ai_search": 3701,
+    "training": 21712,
+    "user_triggered": 164,
+    "search_engine": 46277,
     "common_crawl": 0,
-    "other": 22107
+    "other": 41544
    },
    "status": {
-    "status_2xx": 57916,
-    "status_3xx": 13,
-    "status_4xx": 89,
+    "status_2xx": 113184,
+    "status_3xx": 24,
+    "status_4xx": 190,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 10020,
+    "status_2xx": 25508,
     "status_3xx": 0,
-    "status_4xx": 30,
+    "status_4xx": 69,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "/blog",
-   "requests": 26376,
-   "ai_requests": 8994,
+   "requests": 46470,
+   "ai_requests": 13924,
    "by_type": {
-    "ai_search": 5452,
-    "training": 2488,
-    "user_triggered": 1054,
-    "search_engine": 2786,
-    "common_crawl": 62,
-    "other": 14534
+    "ai_search": 8000,
+    "training": 3658,
+    "user_triggered": 2266,
+    "search_engine": 5156,
+    "common_crawl": 146,
+    "other": 27244
    },
    "status": {
-    "status_2xx": 26027,
-    "status_3xx": 42,
-    "status_4xx": 307,
+    "status_2xx": 46008,
+    "status_3xx": 47,
+    "status_4xx": 415,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 8816,
-    "status_3xx": 23,
-    "status_4xx": 155,
-    "status_5xx": 0,
-    "status_other": 0
-   }
-  },
-  {
-   "section": "/news",
-   "requests": 15947,
-   "ai_requests": 3467,
-   "by_type": {
-    "ai_search": 586,
-    "training": 2860,
-    "user_triggered": 21,
-    "search_engine": 1239,
-    "common_crawl": 7,
-    "other": 11234
-   },
-   "status": {
-    "status_2xx": 15936,
-    "status_3xx": 1,
-    "status_4xx": 10,
-    "status_5xx": 0,
-    "status_other": 0
-   },
-   "ai_status": {
-    "status_2xx": 3467,
-    "status_3xx": 0,
-    "status_4xx": 0,
+    "status_2xx": 13735,
+    "status_3xx": 26,
+    "status_4xx": 163,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "/go-global",
-   "requests": 7553,
-   "ai_requests": 2906,
+   "requests": 17197,
+   "ai_requests": 5767,
    "by_type": {
-    "ai_search": 1608,
-    "training": 806,
-    "user_triggered": 492,
-    "search_engine": 692,
-    "common_crawl": 7,
-    "other": 3948
+    "ai_search": 2674,
+    "training": 1385,
+    "user_triggered": 1708,
+    "search_engine": 1257,
+    "common_crawl": 25,
+    "other": 10148
    },
    "status": {
-    "status_2xx": 7478,
+    "status_2xx": 17006,
     "status_3xx": 5,
-    "status_4xx": 70,
+    "status_4xx": 186,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 2882,
+    "status_2xx": 5736,
     "status_3xx": 1,
-    "status_4xx": 23,
+    "status_4xx": 30,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
-   "section": "/robots.txt",
-   "requests": 7020,
-   "ai_requests": 1744,
+   "section": "/news",
+   "requests": 28252,
+   "ai_requests": 5052,
    "by_type": {
-    "ai_search": 561,
-    "training": 305,
-    "user_triggered": 878,
-    "search_engine": 1834,
-    "common_crawl": 5,
-    "other": 3437
+    "ai_search": 1085,
+    "training": 3941,
+    "user_triggered": 26,
+    "search_engine": 1930,
+    "common_crawl": 14,
+    "other": 21256
    },
    "status": {
-    "status_2xx": 6964,
-    "status_3xx": 56,
-    "status_4xx": 0,
+    "status_2xx": 28215,
+    "status_3xx": 2,
+    "status_4xx": 35,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 1742,
-    "status_3xx": 2,
+    "status_2xx": 5052,
+    "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
     "status_other": 0
@@ -1713,26 +2069,53 @@
   },
   {
    "section": "/",
-   "requests": 3571,
-   "ai_requests": 1735,
+   "requests": 6479,
+   "ai_requests": 3034,
    "by_type": {
-    "ai_search": 259,
-    "training": 79,
-    "user_triggered": 1397,
-    "search_engine": 1024,
-    "common_crawl": 10,
-    "other": 802
+    "ai_search": 470,
+    "training": 227,
+    "user_triggered": 2337,
+    "search_engine": 1682,
+    "common_crawl": 17,
+    "other": 1746
    },
    "status": {
-    "status_2xx": 3474,
-    "status_3xx": 97,
+    "status_2xx": 6346,
+    "status_3xx": 133,
     "status_4xx": 0,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 1732,
-    "status_3xx": 3,
+    "status_2xx": 3028,
+    "status_3xx": 6,
+    "status_4xx": 0,
+    "status_5xx": 0,
+    "status_other": 0
+   }
+  },
+  {
+   "section": "/robots.txt",
+   "requests": 11220,
+   "ai_requests": 2536,
+   "by_type": {
+    "ai_search": 972,
+    "training": 467,
+    "user_triggered": 1097,
+    "search_engine": 3434,
+    "common_crawl": 9,
+    "other": 5241
+   },
+   "status": {
+    "status_2xx": 11138,
+    "status_3xx": 82,
+    "status_4xx": 0,
+    "status_5xx": 0,
+    "status_other": 0
+   },
+   "ai_status": {
+    "status_2xx": 2530,
+    "status_3xx": 6,
     "status_4xx": 0,
     "status_5xx": 0,
     "status_other": 0
@@ -1740,133 +2123,133 @@
   },
   {
    "section": "/favicon.ico",
-   "requests": 3572,
-   "ai_requests": 708,
+   "requests": 6374,
+   "ai_requests": 1496,
    "by_type": {
-    "ai_search": 594,
-    "training": 110,
-    "user_triggered": 4,
-    "search_engine": 1177,
+    "ai_search": 1238,
+    "training": 246,
+    "user_triggered": 12,
+    "search_engine": 2064,
     "common_crawl": 0,
-    "other": 1687
+    "other": 2814
    },
    "status": {
-    "status_2xx": 3570,
-    "status_3xx": 2,
-    "status_4xx": 0,
+    "status_2xx": 6367,
+    "status_3xx": 6,
+    "status_4xx": 1,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 707,
+    "status_2xx": 1494,
     "status_3xx": 1,
-    "status_4xx": 0,
+    "status_4xx": 1,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
-   "section": "/sitemap.xml",
-   "requests": 557,
-   "ai_requests": 271,
+   "section": "/skills",
+   "requests": 2290,
+   "ai_requests": 679,
    "by_type": {
-    "ai_search": 1,
-    "training": 259,
-    "user_triggered": 11,
-    "search_engine": 162,
-    "common_crawl": 2,
-    "other": 122
+    "ai_search": 244,
+    "training": 214,
+    "user_triggered": 221,
+    "search_engine": 490,
+    "common_crawl": 0,
+    "other": 1121
    },
    "status": {
-    "status_2xx": 555,
-    "status_3xx": 2,
-    "status_4xx": 0,
+    "status_2xx": 2271,
+    "status_3xx": 0,
+    "status_4xx": 19,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 271,
+    "status_2xx": 676,
     "status_3xx": 0,
-    "status_4xx": 0,
+    "status_4xx": 3,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "/data",
-   "requests": 456,
-   "ai_requests": 208,
+   "requests": 1085,
+   "ai_requests": 520,
    "by_type": {
-    "ai_search": 159,
-    "training": 44,
-    "user_triggered": 5,
-    "search_engine": 129,
+    "ai_search": 439,
+    "training": 54,
+    "user_triggered": 27,
+    "search_engine": 309,
     "common_crawl": 0,
-    "other": 119
+    "other": 256
    },
    "status": {
-    "status_2xx": 455,
+    "status_2xx": 1081,
     "status_3xx": 0,
-    "status_4xx": 1,
+    "status_4xx": 4,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 207,
+    "status_2xx": 517,
     "status_3xx": 0,
-    "status_4xx": 1,
+    "status_4xx": 3,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "/research",
-   "requests": 469,
-   "ai_requests": 160,
+   "requests": 1351,
+   "ai_requests": 412,
    "by_type": {
-    "ai_search": 97,
-    "training": 43,
-    "user_triggered": 20,
-    "search_engine": 110,
-    "common_crawl": 0,
-    "other": 199
+    "ai_search": 253,
+    "training": 55,
+    "user_triggered": 104,
+    "search_engine": 328,
+    "common_crawl": 3,
+    "other": 608
    },
    "status": {
-    "status_2xx": 437,
-    "status_3xx": 23,
-    "status_4xx": 9,
+    "status_2xx": 1216,
+    "status_3xx": 98,
+    "status_4xx": 37,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 155,
-    "status_3xx": 3,
+    "status_2xx": 400,
+    "status_3xx": 10,
     "status_4xx": 2,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
-   "section": "/club",
-   "requests": 407,
-   "ai_requests": 153,
+   "section": "/sitemap.xml",
+   "requests": 1561,
+   "ai_requests": 403,
    "by_type": {
-    "ai_search": 101,
-    "training": 20,
-    "user_triggered": 32,
-    "search_engine": 43,
-    "common_crawl": 1,
-    "other": 210
+    "ai_search": 7,
+    "training": 381,
+    "user_triggered": 15,
+    "search_engine": 246,
+    "common_crawl": 2,
+    "other": 910
    },
    "status": {
-    "status_2xx": 368,
-    "status_3xx": 1,
-    "status_4xx": 38,
+    "status_2xx": 1559,
+    "status_3xx": 2,
+    "status_4xx": 0,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 153,
+    "status_2xx": 403,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -1874,53 +2257,53 @@
    }
   },
   {
-   "section": "/about",
-   "requests": 359,
-   "ai_requests": 135,
+   "section": "/geo",
+   "requests": 1354,
+   "ai_requests": 295,
    "by_type": {
-    "ai_search": 84,
-    "training": 17,
-    "user_triggered": 34,
-    "search_engine": 42,
-    "common_crawl": 1,
-    "other": 181
+    "ai_search": 161,
+    "training": 62,
+    "user_triggered": 72,
+    "search_engine": 417,
+    "common_crawl": 4,
+    "other": 638
    },
    "status": {
-    "status_2xx": 353,
+    "status_2xx": 1326,
     "status_3xx": 1,
-    "status_4xx": 5,
+    "status_4xx": 27,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 135,
+    "status_2xx": 294,
     "status_3xx": 0,
-    "status_4xx": 0,
+    "status_4xx": 1,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "/api",
-   "requests": 1032,
-   "ai_requests": 99,
+   "requests": 2559,
+   "ai_requests": 278,
    "by_type": {
-    "ai_search": 0,
-    "training": 14,
-    "user_triggered": 85,
-    "search_engine": 232,
+    "ai_search": 2,
+    "training": 22,
+    "user_triggered": 254,
+    "search_engine": 496,
     "common_crawl": 0,
-    "other": 701
+    "other": 1785
    },
    "status": {
-    "status_2xx": 1017,
+    "status_2xx": 2432,
     "status_3xx": 5,
-    "status_4xx": 10,
+    "status_4xx": 122,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 99,
+    "status_2xx": 278,
     "status_3xx": 0,
     "status_4xx": 0,
     "status_5xx": 0,
@@ -1929,54 +2312,54 @@
   },
   {
    "section": "(other site sections)",
-   "requests": 3485,
-   "ai_requests": 706,
+   "requests": 10035,
+   "ai_requests": 1697,
    "by_type": {
-    "ai_search": 430,
-    "training": 174,
-    "user_triggered": 102,
-    "search_engine": 358,
-    "common_crawl": 5,
-    "other": 2416
+    "ai_search": 1089,
+    "training": 271,
+    "user_triggered": 337,
+    "search_engine": 778,
+    "common_crawl": 17,
+    "other": 7543
    },
    "status": {
-    "status_2xx": 2672,
-    "status_3xx": 32,
-    "status_4xx": 781,
+    "status_2xx": 7730,
+    "status_3xx": 219,
+    "status_4xx": 2086,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
-    "status_2xx": 699,
-    "status_3xx": 1,
-    "status_4xx": 6,
+    "status_2xx": 1647,
+    "status_3xx": 38,
+    "status_4xx": 12,
     "status_5xx": 0,
     "status_other": 0
    }
   },
   {
    "section": "(not a site path)",
-   "requests": 461,
-   "ai_requests": 49,
+   "requests": 1062,
+   "ai_requests": 127,
    "by_type": {
-    "ai_search": 5,
-    "training": 11,
-    "user_triggered": 33,
-    "search_engine": 24,
+    "ai_search": 21,
+    "training": 19,
+    "user_triggered": 87,
+    "search_engine": 49,
     "common_crawl": 2,
-    "other": 386
+    "other": 884
    },
    "status": {
     "status_2xx": 3,
-    "status_3xx": 86,
-    "status_4xx": 372,
+    "status_3xx": 197,
+    "status_4xx": 862,
     "status_5xx": 0,
     "status_other": 0
    },
    "ai_status": {
     "status_2xx": 0,
-    "status_3xx": 26,
-    "status_4xx": 23,
+    "status_3xx": 90,
+    "status_4xx": 37,
     "status_5xx": 0,
     "status_other": 0
    }
@@ -1985,163 +2368,183 @@
  "machine_files": [
   {
    "file": "/robots.txt",
-   "requests": 7020,
-   "ai_requests": 1744,
-   "status_2xx": 6964,
+   "requests": 11220,
+   "ai_requests": 2536,
+   "status_2xx": 11138,
    "status_4xx": 0,
    "by_bot": [
     [
      "Unmapped",
-     2589
+     3819
     ],
     [
      "Googlebot",
-     1069
+     1956
     ],
     [
      "Claude-User",
-     821
+     1009
     ],
     [
      "SemrushBot",
-     532
+     833
     ],
     [
      "YandexBot",
-     357
+     800
     ],
     [
      "OAI-SearchBot",
-     228
-    ],
-    [
-     "ClaudeBot",
-     223
+     425
     ],
     [
      "PerplexityBot",
-     211
+     341
     ],
     [
-     "bingbot",
-     207
+     "ClaudeBot",
+     327
     ],
     [
      "MJ12bot",
-     159
+     325
+    ],
+    [
+     "bingbot",
+     316
     ],
     [
      "AhrefsBot",
-     151
+     256
     ],
     [
      "Applebot",
-     123
-    ],
-    [
-     "Bytespider",
-     75
+     190
     ],
     [
      "DuckAssistBot",
-     75
+     131
     ],
     [
-     "ExaSearchBot",
-     47
-    ],
-    [
-     "ExaUser",
-     44
-    ],
-    [
-     "SeznamBot",
-     26
+     "Bytespider",
+     118
     ],
     [
      "DuckDuckBot",
-     21
+     77
+    ],
+    [
+     "ExaSearchBot",
+     75
+    ],
+    [
+     "ExaUser",
+     69
+    ],
+    [
+     "SeznamBot",
+     42
     ],
     [
      "Qwantbot",
-     19
+     35
+    ],
+    [
+     "Amazonbot",
+     20
     ],
     [
      "Sogou web spider",
-     12
+     17
+    ],
+    [
+     "MistralAI-User",
+     11
+    ],
+    [
+     "CCBot",
+     9
+    ],
+    [
+     "AhrefsSiteAudit",
+     8
     ],
     [
      "ChatGPT-User",
      8
     ],
     [
-     "AhrefsSiteAudit",
-     6
-    ],
-    [
-     "Amazonbot",
-     6
-    ],
-    [
-     "CCBot",
-     5
-    ],
-    [
-     "MistralAI-User",
-     5
+     "Baiduspider",
+     1
     ],
     [
      "GPTBot",
+     1
+    ],
+    [
+     "Meta-ExternalAgent",
      1
     ]
    ]
   },
   {
    "file": "/sitemap.xml",
-   "requests": 557,
-   "ai_requests": 271,
-   "status_2xx": 555,
+   "requests": 1561,
+   "ai_requests": 403,
+   "status_2xx": 1559,
    "status_4xx": 0,
    "by_bot": [
     [
+     "Unmapped",
+     839
+    ],
+    [
      "ClaudeBot",
-     224
+     326
     ],
     [
      "bingbot",
-     108
-    ],
-    [
-     "Unmapped",
-     76
+     155
     ],
     [
      "AhrefsBot",
-     36
+     57
     ],
     [
      "GPTBot",
-     35
+     55
     ],
     [
      "Googlebot",
-     21
+     39
     ],
     [
      "SeznamBot",
-     20
+     32
     ],
     [
      "YandexBot",
-     10
+     17
     ],
     [
      "AhrefsSiteAudit",
-     9
+     12
     ],
     [
      "ChatGPT-User",
      8
+    ],
+    [
+     "PerplexityBot",
+     6
+    ],
+    [
+     "Claude-User",
+     4
+    ],
+    [
+     "ExaUser",
+     3
     ],
     [
      "Sogou web spider",
@@ -2152,73 +2555,69 @@
      2
     ],
     [
-     "ExaUser",
+     "SemrushBot",
      2
     ],
     [
-     "Claude-User",
-     1
-    ],
-    [
      "ExaSearchBot",
-     1
-    ],
-    [
-     "SemrushBot",
      1
     ]
    ]
   },
   {
    "file": "/llms.txt",
-   "requests": 126,
-   "ai_requests": 35,
-   "status_2xx": 125,
+   "requests": 227,
+   "ai_requests": 44,
+   "status_2xx": 226,
    "status_4xx": 0,
    "by_bot": [
     [
      "Unmapped",
-     73
+     156
     ],
     [
      "ExaSearchBot",
-     12
+     18
     ],
     [
      "Googlebot",
-     9
+     12
     ],
     [
      "ChatGPT-User",
      8
     ],
     [
+     "ExaUser",
+     6
+    ],
+    [
+     "YandexBot",
+     5
+    ],
+    [
+     "AhrefsBot",
+     4
+    ],
+    [
      "Amazonbot",
      4
     ],
     [
-     "ExaUser",
-     4
-    ],
-    [
-     "AhrefsBot",
-     3
-    ],
-    [
-     "YandexBot",
-     3
-    ],
-    [
      "GPTBot",
+     3
+    ],
+    [
+     "bingbot",
+     3
+    ],
+    [
+     "Baiduspider",
      2
     ],
     [
      "OAI-SearchBot",
      2
-    ],
-    [
-     "Baiduspider",
-     1
     ],
     [
      "Claude-User",
@@ -2235,89 +2634,129 @@
     [
      "PerplexityBot",
      1
-    ],
-    [
-     "bingbot",
-     1
     ]
    ]
   },
   {
    "file": "/llms-full.txt",
-   "requests": 10,
-   "ai_requests": 1,
-   "status_2xx": 6,
+   "requests": 46,
+   "ai_requests": 9,
+   "status_2xx": 42,
    "status_4xx": 4,
    "by_bot": [
     [
      "Unmapped",
-     6
+     27
     ],
     [
      "bingbot",
-     2
+     8
+    ],
+    [
+     "Claude-User",
+     4
     ],
     [
      "AhrefsBot",
-     1
+     2
     ],
     [
      "ExaSearchBot",
+     2
+    ],
+    [
+     "Meta-ExternalAgent",
+     1
+    ],
+    [
+     "OAI-SearchBot",
+     1
+    ],
+    [
+     "PerplexityBot",
      1
     ]
    ]
   },
   {
    "file": "/ai.txt",
-   "requests": 24,
+   "requests": 32,
    "ai_requests": 0,
    "status_2xx": 0,
-   "status_4xx": 24,
+   "status_4xx": 32,
    "by_bot": [
     [
      "Unmapped",
-     24
+     32
     ]
    ]
   },
   {
    "file": "/agents.md",
-   "requests": 4,
-   "ai_requests": 2,
-   "status_2xx": 4,
+   "requests": 21,
+   "ai_requests": 5,
+   "status_2xx": 21,
    "status_4xx": 0,
    "by_bot": [
     [
      "Unmapped",
-     2
+     14
+    ],
+    [
+     "Baiduspider",
+     1
     ],
     [
      "ExaSearchBot",
      1
     ],
     [
+     "ExaUser",
+     1
+    ],
+    [
+     "GPTBot",
+     1
+    ],
+    [
      "Meta-ExternalAgent",
+     1
+    ],
+    [
+     "PerplexityBot",
+     1
+    ],
+    [
+     "SemrushBot",
      1
     ]
    ]
   },
   {
    "file": "/.well-known/mcp/server-card.json",
-   "requests": 16,
-   "ai_requests": 11,
-   "status_2xx": 13,
+   "requests": 99,
+   "ai_requests": 12,
+   "status_2xx": 95,
    "status_4xx": 3,
    "by_bot": [
+    [
+     "Unmapped",
+     81
+    ],
     [
      "ChatGPT-User",
      8
     ],
     [
-     "Unmapped",
-     3
+     "Googlebot",
+     2
     ],
     [
      "AhrefsBot",
+     1
+    ],
+    [
+     "Baiduspider",
      1
     ],
     [
@@ -2333,218 +2772,244 @@
      1
     ],
     [
+     "Meta-ExternalAgent",
+     1
+    ],
+    [
      "PerplexityBot",
+     1
+    ],
+    [
+     "bingbot",
      1
     ]
    ]
   }
  ],
  "last_7_days": {
-  "first_day": "2026-11-24",
-  "last_day": "2026-11-30",
+  "first_day": "2026-12-16",
+  "last_day": "2026-12-22",
   "bots": [
    {
     "vendor": "Unknown",
     "bot": "Unmapped",
     "bot_type": "other",
-    "requests": 32247
+    "requests": 42464
    },
    {
     "vendor": "Microsoft",
     "bot": "bingbot",
     "bot_type": "search_engine",
-    "requests": 6435
-   },
-   {
-    "vendor": "Ahrefs",
-    "bot": "AhrefsSiteAudit",
-    "bot_type": "other",
-    "requests": 3512
+    "requests": 6193
    },
    {
     "vendor": "Google",
     "bot": "Googlebot",
     "bot_type": "search_engine",
-    "requests": 3491
-   },
-   {
-    "vendor": "Exa",
-    "bot": "ExaSearchBot",
-    "bot_type": "ai_search",
-    "requests": 3422
-   },
-   {
-    "vendor": "Yandex",
-    "bot": "YandexBot",
-    "bot_type": "search_engine",
-    "requests": 2790
-   },
-   {
-    "vendor": "Perplexity",
-    "bot": "PerplexityBot",
-    "bot_type": "ai_search",
-    "requests": 2289
-   },
-   {
-    "vendor": "Anthropic",
-    "bot": "ClaudeBot",
-    "bot_type": "training",
-    "requests": 2274
-   },
-   {
-    "vendor": "OpenAI",
-    "bot": "OAI-SearchBot",
-    "bot_type": "ai_search",
-    "requests": 1601
-   },
-   {
-    "vendor": "OpenAI",
-    "bot": "GPTBot",
-    "bot_type": "training",
-    "requests": 1470
-   },
-   {
-    "vendor": "Sogou",
-    "bot": "Sogou web spider",
-    "bot_type": "search_engine",
-    "requests": 1138
-   },
-   {
-    "vendor": "Ahrefs",
-    "bot": "AhrefsBot",
-    "bot_type": "other",
-    "requests": 1025
-   },
-   {
-    "vendor": "ByteDance",
-    "bot": "Bytespider",
-    "bot_type": "training",
-    "requests": 952
-   },
-   {
-    "vendor": "OpenAI",
-    "bot": "ChatGPT-User",
-    "bot_type": "user_triggered",
-    "requests": 764
-   },
-   {
-    "vendor": "Meta",
-    "bot": "Meta-ExternalAgent",
-    "bot_type": "training",
-    "requests": 727
-   },
-   {
-    "vendor": "Anthropic",
-    "bot": "Claude-User",
-    "bot_type": "user_triggered",
-    "requests": 703
-   },
-   {
-    "vendor": "Semrush",
-    "bot": "SemrushBot",
-    "bot_type": "other",
-    "requests": 677
-   },
-   {
-    "vendor": "Amazon",
-    "bot": "Amazonbot",
-    "bot_type": "training",
-    "requests": 657
+    "requests": 4548
    },
    {
     "vendor": "Majestic",
     "bot": "MJ12bot",
     "bot_type": "other",
-    "requests": 483
+    "requests": 3825
+   },
+   {
+    "vendor": "Meta",
+    "bot": "Meta-ExternalAgent",
+    "bot_type": "training",
+    "requests": 3558
+   },
+   {
+    "vendor": "Yandex",
+    "bot": "YandexBot",
+    "bot_type": "search_engine",
+    "requests": 1944
+   },
+   {
+    "vendor": "OpenAI",
+    "bot": "ChatGPT-User",
+    "bot_type": "user_triggered",
+    "requests": 1595
+   },
+   {
+    "vendor": "Exa",
+    "bot": "ExaSearchBot",
+    "bot_type": "ai_search",
+    "requests": 1548
+   },
+   {
+    "vendor": "Anthropic",
+    "bot": "ClaudeBot",
+    "bot_type": "training",
+    "requests": 1438
+   },
+   {
+    "vendor": "Sogou",
+    "bot": "Sogou web spider",
+    "bot_type": "search_engine",
+    "requests": 1438
+   },
+   {
+    "vendor": "Ahrefs",
+    "bot": "AhrefsBot",
+    "bot_type": "other",
+    "requests": 1372
    },
    {
     "vendor": "Exa",
     "bot": "ExaUser",
     "bot_type": "user_triggered",
-    "requests": 254
+    "requests": 1020
+   },
+   {
+    "vendor": "OpenAI",
+    "bot": "OAI-SearchBot",
+    "bot_type": "ai_search",
+    "requests": 874
+   },
+   {
+    "vendor": "Perplexity",
+    "bot": "PerplexityBot",
+    "bot_type": "ai_search",
+    "requests": 815
+   },
+   {
+    "vendor": "OpenAI",
+    "bot": "GPTBot",
+    "bot_type": "training",
+    "requests": 763
+   },
+   {
+    "vendor": "ByteDance",
+    "bot": "Bytespider",
+    "bot_type": "training",
+    "requests": 715
+   },
+   {
+    "vendor": "Anthropic",
+    "bot": "Claude-User",
+    "bot_type": "user_triggered",
+    "requests": 588
+   },
+   {
+    "vendor": "Semrush",
+    "bot": "SemrushBot",
+    "bot_type": "other",
+    "requests": 356
    },
    {
     "vendor": "Apple",
     "bot": "Applebot",
     "bot_type": "search_engine",
-    "requests": 241
+    "requests": 263
    },
    {
     "vendor": "Google",
     "bot": "Googlebot-Image",
     "bot_type": "search_engine",
-    "requests": 224
+    "requests": 186
+   },
+   {
+    "vendor": "Amazon",
+    "bot": "Amazonbot",
+    "bot_type": "training",
+    "requests": 171
    },
    {
     "vendor": "DuckDuckGo",
     "bot": "DuckDuckBot",
     "bot_type": "search_engine",
-    "requests": 108
+    "requests": 132
    },
    {
-    "vendor": "Baidu",
-    "bot": "Baiduspider",
+    "vendor": "Google",
+    "bot": "Storebot-Google",
     "bot_type": "search_engine",
-    "requests": 36
+    "requests": 94
    },
    {
     "vendor": "DuckDuckGo",
     "bot": "DuckAssistBot",
     "bot_type": "ai_search",
-    "requests": 33
-   },
-   {
-    "vendor": "Qwant",
-    "bot": "Qwantbot",
-    "bot_type": "search_engine",
-    "requests": 23
+    "requests": 60
    },
    {
     "vendor": "Seznam",
     "bot": "SeznamBot",
     "bot_type": "search_engine",
-    "requests": 21
+    "requests": 44
    },
    {
     "vendor": "Mistral AI",
     "bot": "MistralAI-User",
     "bot_type": "user_triggered",
-    "requests": 20
+    "requests": 42
    },
    {
     "vendor": "Baidu",
     "bot": "Baiduspider-render",
     "bot_type": "search_engine",
-    "requests": 15
+    "requests": 36
+   },
+   {
+    "vendor": "Qwant",
+    "bot": "Qwantbot",
+    "bot_type": "search_engine",
+    "requests": 19
+   },
+   {
+    "vendor": "Baidu",
+    "bot": "Baiduspider",
+    "bot_type": "search_engine",
+    "requests": 8
+   },
+   {
+    "vendor": "Ai2",
+    "bot": "AI2Bot",
+    "bot_type": "training",
+    "requests": 3
    },
    {
     "vendor": "Common Crawl",
     "bot": "CCBot",
     "bot_type": "common_crawl",
-    "requests": 9
+    "requests": 3
    },
    {
     "vendor": "Anthropic",
     "bot": "Claude-SearchBot",
     "bot_type": "ai_search",
-    "requests": 5
+    "requests": 3
+   },
+   {
+    "vendor": "Meta",
+    "bot": "FacebookBot",
+    "bot_type": "training",
+    "requests": 3
+   },
+   {
+    "vendor": "Meta",
+    "bot": "Meta-ExternalFetcher",
+    "bot_type": "user_triggered",
+    "requests": 3
    },
    {
     "vendor": "Perplexity",
     "bot": "Perplexity-User",
     "bot_type": "user_triggered",
-    "requests": 5
+    "requests": 3
+   },
+   {
+    "vendor": "Ahrefs",
+    "bot": "AhrefsSiteAudit",
+    "bot_type": "other",
+    "requests": 1
    },
    {
     "vendor": "Amazon",
     "bot": "Amzn-User",
     "bot_type": "user_triggered",
-    "requests": 3
-   },
-   {
-    "vendor": "Google",
-    "bot": "Google-CloudVertexBot",
-    "bot_type": "other",
     "requests": 1
    }
   ]
@@ -4684,7 +5149,14 @@
        2
       ]
      ],
-     "user_triggered_fetches": null
+     "user_triggered_fetches": {
+      "Amazon": 1,
+      "Anthropic": 715,
+      "Exa": 656,
+      "Mistral AI": 19,
+      "OpenAI": 1005,
+      "Perplexity": 20
+     }
     }
    },
    {
@@ -5298,7 +5770,14 @@
        2
       ]
      ],
-     "user_triggered_fetches": null
+     "user_triggered_fetches": {
+      "Amazon": 1,
+      "Anthropic": 675,
+      "Exa": 732,
+      "Mistral AI": 19,
+      "OpenAI": 1050,
+      "Perplexity": 15
+     }
     }
    },
    {
@@ -5904,7 +6383,13 @@
        3
       ]
      ],
-     "user_triggered_fetches": null
+     "user_triggered_fetches": {
+      "Anthropic": 699,
+      "Exa": 629,
+      "Mistral AI": 60,
+      "OpenAI": 869,
+      "Perplexity": 0
+     }
     }
    },
    {
@@ -6510,7 +6995,626 @@
        4
       ]
      ],
-     "user_triggered_fetches": null
+     "user_triggered_fetches": {
+      "Anthropic": 728,
+      "Exa": 610,
+      "Mistral AI": 60,
+      "OpenAI": 894,
+      "Perplexity": 0
+     }
+    }
+   },
+   {
+    "date": "2026-12-21",
+    "baseline": false,
+    "questions": {
+     "frozen": 21,
+     "real": 30,
+     "gsc": 17,
+     "grid": 36
+    },
+    "brand_questions": 4,
+    "unbranded_questions": 100,
+    "engines": [
+     {
+      "engine": "chatgpt",
+      "label": "ChatGPT",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          14,
+          53
+         ]
+        },
+        "page_cited": {
+         "hits": 15,
+         "answers": 63,
+         "pct": 23,
+         "ci_pct": [
+          9,
+          43
+         ]
+        },
+        "named": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          14,
+          53
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 87,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 87,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 87,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 46,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 46,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 46,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          21
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 4,
+         "answers": 108,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          8
+         ]
+        },
+        "page_cited": {
+         "hits": 1,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          3
+         ]
+        },
+        "named": {
+         "hits": 4,
+         "answers": 108,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          8
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 13,
+       "answers": 292,
+       "pct": 4,
+       "ci_pct": [
+        1,
+        9
+       ]
+      }
+     },
+     {
+      "engine": "gemini_app",
+      "label": "Gemini App",
+      "surface": "web interface (logged out, US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 21,
+         "answers": 63,
+         "pct": 33,
+         "ci_pct": [
+          14,
+          53
+         ]
+        },
+        "page_cited": {
+         "hits": 15,
+         "answers": 63,
+         "pct": 23,
+         "ci_pct": [
+          7,
+          42
+         ]
+        },
+        "named": {
+         "hits": 24,
+         "answers": 63,
+         "pct": 38,
+         "ci_pct": [
+          19,
+          59
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 3,
+         "answers": 90,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          7
+         ]
+        },
+        "page_cited": {
+         "hits": 2,
+         "answers": 90,
+         "pct": 2,
+         "ci_pct": [
+          0,
+          6
+         ]
+        },
+        "named": {
+         "hits": 3,
+         "answers": 90,
+         "pct": 3,
+         "ci_pct": [
+          0,
+          7
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 7,
+         "answers": 51,
+         "pct": 13,
+         "ci_pct": [
+          0,
+          32
+         ]
+        },
+        "page_cited": {
+         "hits": 6,
+         "answers": 51,
+         "pct": 11,
+         "ci_pct": [
+          0,
+          26
+         ]
+        },
+        "named": {
+         "hits": 7,
+         "answers": 51,
+         "pct": 13,
+         "ci_pct": [
+          0,
+          32
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 2,
+         "answers": 108,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        },
+        "page_cited": {
+         "hits": 1,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          3
+         ]
+        },
+        "named": {
+         "hits": 2,
+         "answers": 108,
+         "pct": 1,
+         "ci_pct": [
+          0,
+          5
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 11,
+       "answers": 12,
+       "pct": 91,
+       "ci_pct": [
+        75,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 22,
+       "answers": 300,
+       "pct": 7,
+       "ci_pct": [
+        3,
+        12
+       ]
+      }
+     },
+     {
+      "engine": "ai_mode",
+      "label": "Google AI Mode",
+      "surface": "Google search results page (US English)",
+      "model": "",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 23,
+         "answers": 63,
+         "pct": 36,
+         "ci_pct": [
+          17,
+          56
+         ]
+        },
+        "page_cited": {
+         "hits": 9,
+         "answers": 63,
+         "pct": 14,
+         "ci_pct": [
+          1,
+          31
+         ]
+        },
+        "named": {
+         "hits": 23,
+         "answers": 63,
+         "pct": 36,
+         "ci_pct": [
+          17,
+          56
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 4,
+         "answers": 90,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          13
+         ]
+        },
+        "page_cited": {
+         "hits": 4,
+         "answers": 90,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          13
+         ]
+        },
+        "named": {
+         "hits": 4,
+         "answers": 90,
+         "pct": 4,
+         "ci_pct": [
+          0,
+          13
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 10,
+         "answers": 51,
+         "pct": 19,
+         "ci_pct": [
+          3,
+          38
+         ]
+        },
+        "page_cited": {
+         "hits": 7,
+         "answers": 51,
+         "pct": 13,
+         "ci_pct": [
+          0,
+          30
+         ]
+        },
+        "named": {
+         "hits": 12,
+         "answers": 51,
+         "pct": 23,
+         "ci_pct": [
+          5,
+          44
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 12,
+       "answers": 12,
+       "pct": 100,
+       "ci_pct": [
+        39,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 25,
+       "answers": 300,
+       "pct": 8,
+       "ci_pct": [
+        3,
+        14
+       ]
+      }
+     },
+     {
+      "engine": "perplexity",
+      "label": "Perplexity",
+      "surface": "API with web search",
+      "model": "sonar",
+      "samples": 3,
+      "sets": {
+       "frozen": {
+        "site_cited": {
+         "hits": 14,
+         "answers": 63,
+         "pct": 22,
+         "ci_pct": [
+          6,
+          42
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 63,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          17
+         ]
+        },
+        "named": {
+         "hits": 9,
+         "answers": 63,
+         "pct": 14,
+         "ci_pct": [
+          0,
+          34
+         ]
+        }
+       },
+       "real": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 90,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 90,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 90,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          12
+         ]
+        }
+       },
+       "gsc": {
+        "site_cited": {
+         "hits": 3,
+         "answers": 51,
+         "pct": 5,
+         "ci_pct": [
+          0,
+          18
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 51,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 51,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          20
+         ]
+        }
+       },
+       "grid": {
+        "site_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "page_cited": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        },
+        "named": {
+         "hits": 0,
+         "answers": 108,
+         "pct": 0,
+         "ci_pct": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "branded": {
+       "hits": 9,
+       "answers": 12,
+       "pct": 75,
+       "ci_pct": [
+        25,
+        100
+       ]
+      },
+      "unbranded": {
+       "hits": 8,
+       "answers": 300,
+       "pct": 2,
+       "ci_pct": [
+        0,
+        6
+       ]
+      }
+     }
+    ],
+    "ai_referrals": {
+     "window_first_day": "2026-12-14",
+     "window_last_day": "2026-12-20",
+     "sessions": 77,
+     "by_assistant": [
+      [
+       "ChatGPT",
+       63
+      ],
+      [
+       "Doubao",
+       7
+      ],
+      [
+       "Gemini",
+       7
+      ]
+     ],
+     "user_triggered_fetches": {
+      "Anthropic": 551,
+      "Exa": 876,
+      "Meta": 3,
+      "Mistral AI": 23,
+      "OpenAI": 1428,
+      "Perplexity": 3
+     }
     }
    }
   ],
@@ -6548,11 +7652,41 @@
      "date": "2026-11-23",
      "ChatGPT-User": 77,
      "Claude-User": 93
+    },
+    {
+     "date": "2026-12-01",
+     "ChatGPT-User": 102,
+     "Claude-User": 93
+    },
+    {
+     "date": "2026-12-07",
+     "ChatGPT-User": 129,
+     "Claude-User": 70
+    },
+    {
+     "date": "2026-12-08",
+     "ChatGPT-User": 107,
+     "Claude-User": 127
+    },
+    {
+     "date": "2026-12-14",
+     "ChatGPT-User": 154,
+     "Claude-User": 99
+    },
+    {
+     "date": "2026-12-15",
+     "ChatGPT-User": 164,
+     "Claude-User": 143
+    },
+    {
+     "date": "2026-12-21",
+     "ChatGPT-User": 243,
+     "Claude-User": 106
     }
    ],
    "median_other_days": {
-    "ChatGPT-User": 94,
-    "Claude-User": 126
+    "ChatGPT-User": 100,
+    "Claude-User": 106
    }
   }
  },
@@ -6576,6 +7710,15 @@
    "bytes": 59026
   },
   {
+   "file": "ai-crawlers-2026-12.csv",
+   "url": "/data/ai-crawlers/ai-crawlers-2026-12.csv",
+   "format": "text/csv",
+   "month": "2026-12",
+   "partial": true,
+   "rows": 595,
+   "bytes": 45076
+  },
+  {
    "file": "ai-crawlers-latest.json",
    "url": "/data/ai-crawlers/ai-crawlers-latest.json",
    "format": "application/json",
@@ -6586,6 +7729,11 @@
   }
  ],
  "changelog": [
+  {
+   "date": "2026-12-23",
+   "en": "Monthly update: crawler logs through 2026-12-22 (UTC); answer panel through 2026-12-21.",
+   "zh": "每月更新：爬虫日志截至 2026-12-22（UTC），引用面板截至 2026-12-21。"
+  },
   {
    "date": "2026-12-16",
    "en": "Common Crawl's CCBot now has its own crawler type, common_crawl (it was counted in other). Totals are unchanged and it is still not counted as an AI crawler.",

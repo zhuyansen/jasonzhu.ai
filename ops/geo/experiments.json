@@ -248,6 +248,10 @@
     {
       "date": "2026-12-16",
       "note": "提示词库总览页加第五张卡片（不是实验）：/zh/prompts、/en/prompts 最前面加「GPT-6.3 Astra」合集的卡片（新库 /prompts/gpt-6-3-astra，种子 25 个作品来自 Claude 库和 Gemini 库，之后每天收录），标题、描述和别的卡片不变。同一天起 Claude 动画库每天跟着 Claude 库重新组装（建库后一直没重组），总览页上它的作品数从 1,104 变成 1,232。/en/prompts 对应 real-prompts-gallery、real-prompts-three-models 两题，同一天 bluf 解冻也改了这页，读这两题时把上线日一起算作变量。冻结页的输出没有变化（合并前后各构建一次逐页比过）。Jason 12-16 要的（「上一个提示词页面 Astra 6.3 视频」「Claude 动画最新发布是 11.20 不对」）；上线日以 PR 合并为准。"
+    },
+    {
+      "date": "2026-12-23",
+      "note": "不是实验，只更新了数据页（冻结页 0 变更）：重跑 ops/geo/crawler_stats.py（截到昨天 2026-12-22 UTC），更新 /research/ai-crawlers（中英）及 /data/ai-crawlers/ 下载文件（新增 ai-crawlers-2026-12.csv 涵盖 12-01 至 12-22，更新 ai-crawlers-latest.json）。爬虫日志截至 2026-12-22（UTC，共 58 天，总请求 524,955、AI 爬虫 120,325、IP 段核验通过 45.2%；其中 12 月截至 22 日 AI 爬虫 41,698、核验通过 70.5%），引用面板截至 2026-12-21。同期修正 ops/geo/read_vs_cited.py 的 holds() 与 soft_holds() 跳过带 ended 的已结束实验并认顶层 unfrozen 名单，重跑更新 ops/geo/panel/read-cited-2026-12-21.json。"
     }
   ],
   "experiments": [
