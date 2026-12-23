@@ -3,7 +3,7 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-23T08:46:03.844Z",
+ "updatedAt": "2026-12-23T01:34:41.424Z",
  "statsCheckedAt": "2026-12-23T01:26:11.137Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
@@ -10791,6 +10791,58 @@
    }
   },
   {
+   "id": "2133957785897308353",
+   "url": "https://x.com/LuminaBench/status/2133957785897308353",
+   "author": {
+    "handle": "LuminaBench",
+    "name": "Lumina"
+   },
+   "postedAt": "2026-12-18T16:09:17.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 水上飞机模型",
+    "en": "3D seaplane model"
+   },
+   "summary": {
+    "zh": "展示了用 Gemini 4 Helium Xhigh 生成的 3D 水上飞机，并评价该模型定位介于 Neon 与 Hydrogen 之间。",
+    "en": "Showcased a 3D seaplane built with Gemini 4 Helium Xhigh, describing the model as sitting between Neon and Hydrogen."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 35957,
+    "likes": 402,
+    "replies": 17,
+    "reposts": 13,
+    "bookmarks": 34,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133957325744394240/vid/avc1/1804x1274/DXp06zcCDch5ywOr.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133957325744394240/img/U46Xvyhigl1mf0gC.jpg",
+     "width": 1804,
+     "height": 1274,
+     "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124148150525128836",
    "url": "https://x.com/DeepBlueX0/status/2124148150525128836",
    "author": {
@@ -11423,6 +11475,61 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2134000924624646489",
+   "url": "https://x.com/Intelligence_ai/status/2134000924624646489",
+   "author": {
+    "handle": "Intelligence_ai",
+    "name": "Intelligence (DesignArena)"
+   },
+   "postedAt": "2026-12-18T19:00:42.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "news",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "维多利亚风格海滨码头场景",
+    "en": "Victorian seaside pier scene"
+   },
+   "summary": {
+    "zh": "作者用同一维多利亚风格海滨码头提示词对比了 Gemini Helium 和 Gemini 4 Hydrogen。两者细节相近，但 Helium 的旋转木马、吊篮和条纹售货亭更完整，Hydrogen 的旋转木马则移动方向有误。",
+    "en": "Compared Gemini Helium and Gemini 4 Hydrogen on a Victorian seaside pier prompt. Both showed similar detail; Helium added fuller elements, while Hydrogen moved carousel horses in the wrong direction."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Helium",
+    "Intelligence"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32762,
+    "likes": 108,
+    "replies": 4,
+    "reposts": 11,
+    "bookmarks": 27,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2134000896531218432/vid/avc1/1080x1080/d8dllspcPnS3Q2pp.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2134000896531218432/img/2_KxWb8U3IWrf3CQ.jpg",
+     "width": 1080,
+     "height": 1080,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -12987,6 +13094,58 @@
      "width": 3060,
      "height": 1830,
      "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133959560297955703",
+   "url": "https://x.com/bebuu_ai/status/2133959560297955703",
+   "author": {
+    "handle": "bebuu_ai",
+    "name": "bebu"
+   },
+   "postedAt": "2026-12-18T16:16:20.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "视觉输出景深与色彩对比",
+    "en": "Visual output depth and color comparison"
+   },
+   "summary": {
+    "zh": "在相同提示词和 xhigh 推理深度下对比 Gemini 4 Neon 与 Helium，Neon 耗时约 4 分钟、Helium 约 6 分钟，作者认为 Helium 在景深和色彩上表现更好。",
+    "en": "Compared Gemini 4 Neon and Gemini 4 Helium on the same prompt at xhigh effort; Neon took ~4 minutes and Helium ~6 minutes, with the creator preferring Helium's depth and colors."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 28126,
+    "likes": 249,
+    "replies": 14,
+    "reposts": 12,
+    "bookmarks": 45,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133958697894473728/vid/avc1/1914x904/nphAP8q7fIAMa5mG.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133958697894473728/img/ubE9ODb831BEZYai.jpg",
+     "width": 1914,
+     "height": 904,
+     "durationSec": 20
     }
    ],
    "evidence": {
@@ -15363,6 +15522,66 @@
    }
   },
   {
+   "id": "2133976973949165741",
+   "url": "https://x.com/studio_yebisu/status/2133976973949165741",
+   "author": {
+    "handle": "studio_yebisu",
+    "name": "StudioYebisu"
+   },
+   "postedAt": "2026-12-18T17:25:32.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "ja",
+   "kind": "work",
+   "models": [
+    "carbon",
+    "hydrogen"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "C++无人机短片演示",
+    "en": "C++ drone movie demo"
+   },
+   "summary": {
+    "zh": "用 Gemini work 调用 Gemini 4 Helium 在 3 分半内生成 C++无人机视频演示代码并本地渲染，作者称其具备一定 3D 与影像理解能力，但仍不及 GPT-6.3-Astra。",
+    "en": "Built a C++ drone movie demo using Gemini 4 Helium via Gemini work to generate code in 3.5 minutes and rendered it locally, noting 3D understanding below GPT-6.3-Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "C++",
+    "Antigravity",
+    "Gemini work",
+    "GPT-6.3-Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 22922,
+    "likes": 137,
+    "replies": 5,
+    "reposts": 15,
+    "bookmarks": 48,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133975893894901760/vid/avc1/1920x1080/U26VIiiKW9Hwlv9r.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133975893894901760/img/5NTyrvjkrPWYkK_M.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 18
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125330110806888928",
    "url": "https://x.com/blueemi99/status/2125330110806888928",
    "author": {
@@ -16097,6 +16316,62 @@
      "width": 1280,
      "height": 1440,
      "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133963721550557608",
+   "url": "https://x.com/marcthecreatorr/status/2133963721550557608",
+   "author": {
+    "handle": "marcthecreatorr",
+    "name": "Marcel"
+   },
+   "postedAt": "2026-12-18T16:32:53.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 场景生成对比",
+    "en": "3D scene generation comparison"
+   },
+   "summary": {
+    "zh": "在 xhigh 推理下用同一 3D 场景提示词对比 Gemini 4 Helium 与 GPT-6.3 Astra，Helium 耗时 6 分钟约 0.5 美元，Astra 耗时 13 分钟花费 5 美元且画质更优。",
+    "en": "Compared Gemini 4 Helium and GPT-6.3 Astra on the same 3D scene prompt with xhigh reasoning; Helium took 6 minutes (~$0.50) vs Astra's 13 minutes ($5), with Astra winning on quality."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 21402,
+    "likes": 121,
+    "replies": 13,
+    "reposts": 9,
+    "bookmarks": 23,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133963558786351104/vid/avc1/1286x1560/CNViwmOwM0EFI8HA.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133963558786351104/img/ag1WLrEKUFz1F-h5.jpg",
+     "width": 1286,
+     "height": 1560,
+     "durationSec": 35
     }
    ],
    "evidence": {
@@ -19900,6 +20175,63 @@
    }
   },
   {
+   "id": "2133977558504862017",
+   "url": "https://x.com/devteamdrew/status/2133977558504862017",
+   "author": {
+    "handle": "devteamdrew",
+    "name": "DreW"
+   },
+   "postedAt": "2026-12-18T17:27:51.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "纯代码气球主题动画短片",
+    "en": "Animated short film about balloons"
+   },
+   "summary": {
+    "zh": "作者让 Gemini 4 Helium 纯用代码制作气球主题动画短片，耗时 25 分钟完成全部音画生成。",
+    "en": "Asked Gemini 4 Helium to animate a short film about balloons in pure code, taking 25 minutes to generate both audio and visuals."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/devteamdrew/status/2133977558504862017",
+    "text": "animate a short film about balloons in pure code"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 15544,
+    "likes": 359,
+    "replies": 21,
+    "reposts": 15,
+    "bookmarks": 160,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133977388430073858/vid/avc1/1920x1080/bo9LmGuNLPYhkduJ.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133977388430073858/img/PuWTls4zjowqOg2U.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 14
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2110329593441796383",
    "url": "https://x.com/vib3coded/status/2110329593441796383",
    "author": {
@@ -20424,6 +20756,64 @@
    }
   },
   {
+   "id": "2133993273811206202",
+   "url": "https://x.com/ridark_eth/status/2133993273811206202",
+   "author": {
+    "handle": "ridark_eth",
+    "name": "Ridark"
+   },
+   "postedAt": "2026-12-18T18:30:18.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "GBK 体育场 3D 航拍场景",
+    "en": "GBK stadium 3D flyover"
+   },
+   "summary": {
+    "zh": "用同一 3D GBK 体育场提示词零修改对比 Gemini 4 Neon、GPT-6.3 Astra 和 Claude Opus 5.5，Neon 耗时 14 分 42 秒花费 2.83 美元排第一，Astra 第二，Opus 5.5 耗时 42 分 20 秒花费 8.51 美元垫底。",
+    "en": "Compared Gemini 4 Neon, GPT-6.3 Astra, and Claude Opus 5.5 on a 3D GBK stadium prompt; Neon ($2.83, 14m42s) placed first, Astra ($3.57, 14m38s) second, and Opus 5.5 ($8.51, 42m20s) last."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.5",
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14583,
+    "likes": 104,
+    "replies": 15,
+    "reposts": 5,
+    "bookmarks": 43,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133992649786818560/vid/avc1/720x1280/UYKz2o85SKz3B6ne.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133992649786818560/img/D_CZqtmDxjqfb_yu.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2130074843793985717",
    "url": "https://x.com/0xCarnagee/status/2130074843793985717",
    "author": {
@@ -20580,6 +20970,58 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133929758798889097",
+   "url": "https://x.com/Mr_Salio/status/2133929758798889097",
+   "author": {
+    "handle": "Mr_Salio",
+    "name": "Salio"
+   },
+   "postedAt": "2026-12-18T14:17:55.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "3D 汽车模型",
+    "en": "3D car model"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Helium 通过单条提示词生成 3D 汽车模型，耗时 3 分钟，花费 0.28 美元。",
+    "en": "Generated a 3D car with Gemini 4 Helium from a single prompt in 3 minutes at a cost of $0.28."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 14413,
+    "likes": 232,
+    "replies": 16,
+    "reposts": 8,
+    "bookmarks": 17,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133929711352836096/vid/avc1/1280x720/8NLNKF2GGN-PRb_g.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133929711352836096/img/eWI5s2QnF0aSAApG.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -21556,6 +21998,66 @@
      "width": 1080,
      "height": 1440,
      "durationSec": 34
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2133970865666830355",
+   "url": "https://x.com/StatsWire/status/2133970865666830355",
+   "author": {
+    "handle": "StatsWire",
+    "name": "Stats Wire"
+   },
+   "postedAt": "2026-12-18T17:01:16.000Z",
+   "addedAt": "2026-12-22",
+   "lang": "en",
+   "kind": "comparison",
+   "models": [
+    "carbon",
+    "hydrogen"
+   ],
+   "rivals": [],
+   "category": "svg",
+   "title": {
+    "zh": "鹈鹕骑自行车动画",
+    "en": "Pelican riding a bicycle animation"
+   },
+   "summary": {
+    "zh": "作者用同一“鹈鹕骑自行车”提示词对比了 Gemini 4 Hydrogen、Gemini Helium、Gemini 4 Neon 和 Gemini 4 Carbon，四款模型均在未修改的情况下生成了单文件 HTML 8 秒循环动画。",
+    "en": "Gemini 4 Hydrogen, Gemini Helium, Gemini 4 Neon, and Gemini 4 Carbon each built an 8-second single-file HTML loop of a pelican riding a bicycle from the same prompt without edits."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/StatsWire/status/2133970865666830355",
+    "text": "Pelican riding a bicycle"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Helium"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12994,
+    "likes": 124,
+    "replies": 7,
+    "reposts": 4,
+    "bookmarks": 26,
+    "checkedAt": "2026-12-22T07:49:41.141Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133965753518796800/vid/avc1/1920x1080/J5Rkc2AQ5s2LfHuc.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133965753518796800/img/x3RPg2mXe5tYrBko.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 16
     }
    ],
    "evidence": {
