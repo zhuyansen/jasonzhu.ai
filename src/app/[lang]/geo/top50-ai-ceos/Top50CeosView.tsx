@@ -54,6 +54,8 @@ export interface Top50CeoRow {
     oai_bot_blocked: boolean;
     perplexity_bot_blocked: boolean;
     claude_bot_blocked: boolean;
+    /** 首测超时、后来重测过的站：重测日期 */
+    retested?: string;
     oai_status: number;
     perplexity_status: number;
     claude_status: number;
@@ -71,6 +73,8 @@ export interface Top50CeosIndexData {
   id: string;
   issue: string;
   date: string;
+  /** 数据更正日期（有更正才有） */
+  modified?: string;
   source_list: string;
   title: { zh: string; en: string };
   subtitle: { zh: string; en: string };
@@ -212,13 +216,13 @@ export default function Top50CeosView({
 
           <div>
             <p className="text-xs font-medium text-gray-500 mb-1">
-              {isZh ? "WAF 拦截 AI 爬虫" : "AI Search Bots Blocked"}
+              {isZh ? "拒绝 AI 爬虫测试请求" : "Refused AI-Bot Test Requests"}
             </p>
             <p className="text-3xl sm:text-4xl font-bold tracking-tight text-amber-600 tabular-nums">
               {s.ai_bots_blocked_pct}%
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              {isZh ? `${s.ai_bots_blocked_products}/50 拦截 · /llms.txt ${s.llms_txt_pct}%` : `${s.ai_bots_blocked_products}/50 blocked · /llms.txt ${s.llms_txt_pct}%`}
+              {isZh ? `${s.ai_bots_blocked_products}/50 个站拒绝 · /llms.txt ${s.llms_txt_pct}%` : `${s.ai_bots_blocked_products}/50 refused · /llms.txt ${s.llms_txt_pct}%`}
             </p>
           </div>
         </div>
@@ -309,7 +313,7 @@ export default function Top50CeosView({
               ["grade_a", isZh ? `A 级标杆 (${s.grade_counts_50.A || 0})` : `Grade A (${s.grade_counts_50.A || 0})`],
               ["grade_f", isZh ? `F 级实体盲区 (${s.grade_counts_50.F || 0})` : `Grade F Ghosts (${s.grade_counts_50.F || 0})`],
               ["high_collision", isZh ? "高同名冲突风险" : "High Collision Risk"],
-              ["bots_blocked", isZh ? `拦截 AI 爬虫 (${s.ai_bots_blocked_products})` : `AI Bots Blocked (${s.ai_bots_blocked_products})`],
+              ["bots_blocked", isZh ? `拒绝爬虫测试 (${s.ai_bots_blocked_products})` : `Refused Bot Test (${s.ai_bots_blocked_products})`],
               ["no_kg", isZh ? "缺 Google KG MID" : "No Google KG MID"],
               ["has_llms", isZh ? `已有 /llms.txt (${s.llms_txt_products})` : `Has /llms.txt (${s.llms_txt_products})`],
             ] as const
@@ -420,7 +424,7 @@ export default function Top50CeosView({
                                 : "bg-emerald-50 text-emerald-700 border-emerald-200"
                             }`}
                           >
-                            {botsBlocked ? (isZh ? "爬虫拦截" : "Blocked") : "Bots 200"}
+                            {botsBlocked ? (isZh ? "拒绝测试" : "Refused") : "Bots 200"}
                           </span>
                           {r.site.llms_txt && (
                             <span className="px-1.5 py-0.5 rounded text-[10px] bg-sky-50 text-sky-700 border border-sky-200 font-mono">
@@ -491,7 +495,7 @@ export default function Top50CeosView({
                                   ) : null}
                                 </p>
                                 <p className="text-gray-600 font-mono text-[11px]">
-                                  <strong>Bots ({r.site.audited_domain}):</strong> OAI={r.site.oai_status || "err"} · PPLX={r.site.perplexity_status || "err"} · Claude={r.site.claude_status || "err"} · llms.txt={r.site.llms_txt ? "Yes" : "No"}
+                                  <strong>Bots ({r.site.audited_domain}):</strong> OAI={r.site.oai_status || "err"} · PPLX={r.site.perplexity_status || "err"} · Claude={r.site.claude_status || "err"} · llms.txt={r.site.llms_txt ? "Yes" : "No"}{r.site.retested ? (isZh ? ` · ${r.site.retested} 重测` : ` · re-tested ${r.site.retested}`) : ""}
                                 </p>
                                 {r.note && <p className="text-gray-500 italic">{r.note}</p>}
                               </div>
@@ -548,6 +552,17 @@ export default function Top50CeosView({
           {isZh
             ? "榜单基于 a16z 第 7 期《Top 50 Gen AI Web Products》（Similarweb 2026 年 8 月独立月访问量）核验 2026 年底最新 CEO（含并购与更名：Superhuman=Grammarly、Magnific=Freepik、Character.AI=Colin Adams、Arena=LMArena、KlingAI=盖坤等），按开源技能 geo-entity-gap-audit & robots-ai-crawler-audit 实测 5 大维度（各 20 分，总分 100）：Entity Home 零 JS HTML/Schema（20）+ sameAs 与 Wikidata 权威标识（20）+ Google KG/Wikidata/Wikipedia 佐证（20）+ AI 搜索爬虫放行与 /llms.txt（20）+ DeepSeek 无联网参数召回与撞名安全度（20）。"
             : "Built on a16z's 7th Edition Top 50 Gen AI Web Products (Similarweb, Aug 2026) with verified late-2026 CEOs (accounting for M&A and rebrands: Superhuman/Grammarly, Magnific/Freepik, Character.AI/Colin Adams, Arena/LMArena, KlingAI/Gai Kun). Scored 0–100 across 5 live-measured 20-pt dimensions from our MIT-licensed geo-entity-gap-audit & robots-ai-crawler-audit skills: Entity Home & Schema (20), sameAs & Authority Graph (20), Google KG/Wikidata/Wikipedia (20), Live AI Crawler Access & /llms.txt (20), and DeepSeek Parametric Recall & Disambiguation Safety (20)."}
+        </p>
+        <p>
+          {isZh
+            ? "爬虫测试怎么看：我们从自己的网络，用 OAI-SearchBot、PerplexityBot、Claude-SearchBot 的标识去请求每个站。「拒绝」指对方拒绝了这次测试请求；真爬虫来自官方公布的 IP，有的站可能照样放行。"
+            : "How to read the crawler test: we request each site from our own network, using the user agents of OAI-SearchBot, PerplexityBot and Claude-SearchBot. “Refused” means the site turned away that test request. The real bots come from published IP addresses, so some of these sites may still let them in."}
+        </p>
+        <p id="correction-2026-12-23">
+          <strong className="text-gray-900">{isZh ? "更正（2026-12-23）：" : "Correction (Dec 23, 2026): "}</strong>
+          {isZh
+            ? "之前写的是 50 个站里 22 个（44%）拦截 AI 爬虫。其中 9 个只是请求超时，被误算成拦截。重测后这 9 个都正常返回，所以改为 13 个（26%）。相应有 9 个产品的得分上调 4 到 11 分，总均分从 54.2 变为 55.3。"
+            : "an earlier version said 22 of 50 sites (44%) blocked AI bots. Nine of those had only timed out and were counted as blocks by mistake. All nine answered normally when we re-tested them, so the count is now 13 (26%). Nine product scores rose by 4 to 11 points, and the average moved from 54.2 to 55.3."}
         </p>
         <div className="flex flex-wrap gap-3 pt-1 text-xs font-medium">
           <a

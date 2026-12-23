@@ -256,6 +256,10 @@
     {
       "date": "2026-12-23",
       "note": "第一阶段实体与合规止血（不是实验，其余 26 个冻结页 0 变更；上线日以 PR 合并为准）：(1) 提前解冻 /en/about（记在顶层 unfrozen，不在任何实验的处理组或对照组里），所有英文新文案写在 src/app/[lang]/about/page.tsx 本文件内（不改共享字典 en.json/zh.json），替换 JZ 色块为本人方形头像 /avatar.jpg，正文展示 Jason Zhu / Yansen Zhu / 祝彦森、创始人打头简介、ORCID、yansenzhu.cv、Google 搜索资料页，并新增 6 件已授权中国发明专利（标明 named inventor 与 2 件 first inventor 及 Google Patents 链接）。(2) /en/services（EnServices.tsx、GeoSprintOffer.tsx）移除 30 天冲刺中对 Wikidata 条目的交付承诺，改为可控实体工作（仅在客户已有 ≥3 个独立第三方来源时才纳入 Wikidata）。(3) /research（src/app/[lang]/research/page.tsx、src/lib/research.ts）移除「CERN Zenodo」里的 CERN 前缀与「SSRN (Elsevier)」里的 (Elsevier) 括号背书。(4) 公开仓库 HEAD 移除 scripts/course-transcripts/ 与 scripts/sessions-transcripts/ 原始转录文本并加入 .gitignore（src/generated/sessions-transcripts/*.json 因 /api/sessions-transcript 运行时依赖暂留，待迁 Supabase 后一并清理）。"
+    },
+    {
+      "date": "2026-12-23",
+      "note": "数据更正（不是实验，不碰冻结页；上线日以 PR 合并为准）：/geo/top50-ai-ceos（中英）的「22/50（44%）拦截 AI 爬虫」改为「13/50（26%）拒绝 AI 爬虫测试请求」。原因：12-04 审计把请求超时（状态 0）算成拦截，9 个产品（Doubao、Google AI Studio、Quark、Kimi、CapCut、Meta AI、Z.ai、OpenRouter、Adot）12-23 用同样的 UA 各测 3 次，都正常返回。这 9 个的得分重算（+4 到 +11），总均分 54.2 → 55.3；CapCut 首页当时也是超时，D1 按同域名 Doubao 的 12-04 实测补 4 分。JSON、CSV、meta 描述、方法说明同步改，页面写明更正。/geo 总页和实体检查器里的均分读同一份数据，会跟着变。"
     }
   ],
   "experiments": [
