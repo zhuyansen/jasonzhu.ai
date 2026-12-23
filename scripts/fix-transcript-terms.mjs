@@ -5,9 +5,13 @@
  * 用法：node scripts/fix-transcript-terms.mjs [目录名，默认 course-transcripts]
  */
 import fs from "fs";
+import os from "os";
 import path from "path";
 
-const DIR = path.join(import.meta.dirname, process.argv[2] || "course-transcripts");
+const DIR = path.join(
+  process.env.MEMBERS_CONTENT_DIR || path.join(os.homedir(), "content/jasonzhu-members"),
+  process.argv[2] || "course-transcripts"
+);
 
 // 顺序重要：先替换长词，避免短词替换污染长词（比如先修 superglock 再修 glock）
 const FIXES = [

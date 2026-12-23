@@ -119,7 +119,9 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
 
 **会员 / 支付（2026-11-10 修过一轮，起因是全站隐式状态机排查）**
 - `profiles` 只能由服务端 service key 写（redeem、link-github、会员中心按邮箱认领）；登录用户对自己那行只读。以前用户能把自己的 `role` 改成 member（`supabase/lock-profiles-update.sql`）。新加会写 profiles 的功能也走 `getSupabase()`，不要用登录 session 的客户端写。
-- 会员内容不能只靠页面不显示来挡：课程、讨论会页面在服务端按 `isPaidRole` 决定给不给数据（非会员拿到的是空列表）。以前整份 course.json / sessions.json（12 个视频地址 + 逐字稿）对未登录访客也下发。Cloudflare Stream 上的视频本身还是知道地址就能看（没开 requireSignedURLs）。
+- 会员内容不能只靠页面不显示来挡：课程、讨论会页面在服务端按 `isPaidRole` 决定给不给数据（非会员拿到的是空列表）。
+- 会员内容不进仓库（仓库是公开的）：原始文件在本机 `~/content/jasonzhu-members/`，`node scripts/publish-members-content.mjs` 发到 Supabase 私有桶 `members-content`，5 分钟内生效、不用部署。页面和 `/api/sessions-transcript` 经 `src/lib/members-content.ts` 用 service key 读。
+- 会员视频在 Cloudflare Stream 上开了 `requireSignedURLs`，只有服务端签的 12 小时链接能播（Vercel 的 `CLOUDFLARE_STREAM_KEY_ID` / `CLOUDFLARE_STREAM_KEY_JWK`）。上传脚本会自动上锁；加了新视频跑一次 `publish-members-content.mjs --check`，没锁住或桶对外读得到会报错。
 - `/api/dashboard/link-github` 要求会员身份（以前只查登录，任何注册账号都能把任意 GitHub 账号拉进付费 team）。
 - 虎皮椒回调（`checkout/xunhupay/notify`）：KV 读不到订单返回 500 让它重试，不当成「订单不存在」；发 Key 失败、「已发过码」、找不到订单的付款、订单状态写不进，都给 Jason 发告警邮件（`sendOpsAlert`）；同一订单用 KV 锁串行处理；收过钱的订单留 30 天。
 - 周报群发走发信账本（KV `weekly-email:<slug>`，和快讯同一套代码：`scripts/lib/ledger-send.mjs` + `resend-batch.mjs`）：一期只发一次，没发完再跑只补没发出的批次，KV 不通就不发。查看：`node --env-file=.env.local scripts/lib/digest-email-ledger.mjs show weekly:<slug>`。

@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase-server";
 import { isPaidRole } from "@/lib/membership";
-import fs from "fs";
-import path from "path";
+import { getSessionTranscript } from "@/lib/members-content";
 
 /**
  * GET /api/sessions-transcript?slug=xxx
@@ -35,17 +34,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "members only" }, { status: 403, headers });
   }
 
-  // Read transcript file
-  const filePath = path.join(
-    process.cwd(),
-    "src/generated/sessions-transcripts",
-    `${slug}.json`
-  );
-
-  if (!fs.existsSync(filePath)) {
-    return NextResponse.json({ transcript: [], summary: "" }, { headers });
-  }
-
-  const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-  return NextResponse.json(data, { headers });
+  const data = await getSessionTranscript(slug);
+  return NextResponse.json(data ?? { transcript: [], summary: "" }, { headers });
 }
