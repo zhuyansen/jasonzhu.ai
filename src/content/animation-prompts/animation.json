@@ -27096,6 +27096,57 @@
    }
   },
   {
+   "id": "2134995501288477148",
+   "url": "https://x.com/Kaiven_official/status/2134995501288477148",
+   "author": {
+    "handle": "Kaiven_official",
+    "name": "Kaiven"
+   },
+   "postedAt": "2026-12-21T12:52:48.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "anim3d",
+   "sourceCategory": "art3d",
+   "title": {
+    "zh": "洛杉矶三维城市建筑群漫游动画",
+    "en": "Los Angeles 3D city flythrough animation"
+   },
+   "summary": {
+    "zh": "创作者向 Claude Opus 5.5 提供了一张洛杉矶图表，并借助自制技能 MANIFEST 生成包含全市建筑的 38 秒 3D 城市动画。",
+    "en": "A 38-second 3D animation of Los Angeles buildings built by Claude Opus 5.5 from a single chart using the creator's MANIFEST skill."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 43688,
+    "likes": 530,
+    "replies": 13,
+    "reposts": 29,
+    "bookmarks": 541,
+    "checkedAt": "2026-12-23T01:17:24.163Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2134993798619086848/vid/avc1/1080x1350/ZcqYgkHTIKo72NlS.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2134993798619086848/img/1wiasMT_VKy2hk-W.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 38
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2130421783606296865",
    "url": "https://x.com/HassamAbdulGani/status/2130421783606296865",
    "author": {
@@ -31189,6 +31240,71 @@
      "width": 720,
      "height": 960,
      "durationSec": 9
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135173872207204415",
+   "url": "https://x.com/studio_yebisu/status/2135173872207204415",
+   "author": {
+    "handle": "studio_yebisu",
+    "name": "StudioYebisu"
+   },
+   "postedAt": "2026-12-22T00:41:35.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "story",
+   "sourceCategory": "stories",
+   "title": {
+    "zh": "重生主题动画音乐短片",
+    "en": "Animated music video about rebirth"
+   },
+   "summary": {
+    "zh": "由 Claude Opus 5.5 通过 Claude Code 连接 Nereo MCP 一次性编排生成的 1 分 49 秒“再生”主题 MV，结合了 Seedance 2.6 Flash、OmniHuman 2.0、Suno v6.1、GPT Image 2.6 及本地后处理模型。",
+    "en": "A 1m49s music video on rebirth, orchestrated in one shot by Claude Opus 5.5 via Claude Code and Nereo MCP with Seedance 2.6 Flash, OmniHuman 2.0, Suno v6.1, GPT Image 2.6, and local models."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/studio_yebisu/status/2135173872207204415",
+    "text": "それでは、あなたの持てる全ての力と このパソコンが接続しているすべての機能を自由に使って。完全な認証なしであなたのセンス全任せで最高のミュージックビデオを作ってください。テーマは再生でお願いします。\n再生を擬人化した存在が、動画が流れていくにつれて消えていくというテーマでいきましょう。\nありとあらゆるAPI、MCP、ローカルのツール、Comfy-UI、Blenderのような3D機能を使って構いません。\n人間に刺さるキャラクターデザイン。本当に最高の仕上がりにしてもらいたいので予算に糸目はつけません。時間は2分以内でお願いします。世界をビビらせましょう。"
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Nereo",
+    "Seedance 2.6 Flash",
+    "OmniHuman 2.0",
+    "AnimeSharp V4",
+    "Real-ESRGAN",
+    "OmniSAM",
+    "HDemucs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 34397,
+    "likes": 319,
+    "replies": 7,
+    "reposts": 36,
+    "bookmarks": 323,
+    "checkedAt": "2026-12-23T01:17:24.163Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135169858384113664/vid/avc1/1920x1080/6eee7CfIUFVECcL7.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135169858384113664/img/VbDA8BRqYIleFANW.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 110
     }
    ],
    "evidence": {
@@ -42646,6 +42762,59 @@
      "width": 1280,
      "height": 720,
      "durationSec": 117
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135100538488607174",
+   "url": "https://x.com/alexmichael/status/2135100538488607174",
+   "author": {
+    "handle": "alexmichael",
+    "name": "Alex"
+   },
+   "postedAt": "2026-12-21T19:50:11.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "anim3d",
+   "sourceCategory": "comparison",
+   "title": {
+    "zh": "Blender 金门大桥动画制作对比",
+    "en": "Golden Gate Bridge animation in Blender comparison"
+   },
+   "summary": {
+    "zh": "Claude Opus 5.6 与 Opus 5.5 仅通过鼠标和键盘操作、不编写代码在 Blender 中制作的金门大桥动画对比。",
+    "en": "A Golden Gate Bridge animation built in Blender by Claude Opus 5.6 and Opus 5.5 using only mouse and keyboard control without writing code."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20699,
+    "likes": 177,
+    "replies": 10,
+    "reposts": 6,
+    "bookmarks": 45,
+    "checkedAt": "2026-12-23T01:17:24.163Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135100506099830784/vid/avc1/1440x792/LmE39ZtlI_xuLDzJ.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135100506099830784/img/tJeul8a5hRhRNGn9.jpg",
+     "width": 1440,
+     "height": 792,
+     "durationSec": 55
     }
    ],
    "evidence": {
