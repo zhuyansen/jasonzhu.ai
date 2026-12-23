@@ -54,7 +54,7 @@ export default function GeoCoreLinksCard({ lang, compact = false }: Props) {
     },
     {
       href: `/${lang}/research/ai-agent-skills-mcp-supply-chain-security-2026`,
-      title: isZh ? "13 万 Agent Skills 安全审计论文" : "130K Agent Skills & MCP Security Paper",
+      title: isZh ? "13 万 Agent Skills 安全评级论文" : "130K Agent Skills & MCP Security Paper",
       desc: isZh ? "MCP / Agent Skills 供应链安全实证数据" : "Empirical supply-chain audit of MCP & Agent Skills",
     },
   ];
