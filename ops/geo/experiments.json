@@ -264,6 +264,10 @@
     {
       "date": "2026-12-23",
       "note": "实体检查器更正（不是实验，不碰冻结页；上线日以 PR 合并为准）：(1) AI 爬虫测试把超时当成拦截的毛病修掉：超时重试一次，仍没回应写「没测出来」，不算拦截也不计入得分；拒绝写成「拒绝了测试请求」。首页连不上、DeepSeek 或 OpenAI 接口没返回时，也不再写成「没有 JSON-LD」「不认识你」。(2) /geo/entity-checker 和 /geo/top50-ai-ceos、/geo、/tools、llms.txt 里的说法改成实际情况：只查人，不支持直接查品牌名；付费版用的是 OpenAI 模型（API），不是 ChatGPT 应用。标题从 Founder & Brand 改成 Founder & CEO。"
+    },
+    {
+      "date": "2026-12-23",
+      "note": "实体检查器更正（不是实验，不碰冻结页；上线日以 PR 合并为准）：Google Knowledge Graph 和 Wikidata 的词条点名了别的公司时，不再算成要查的人。线上实测发现，查 Genspark 的 Eric Jing 会命中蚂蚁金服那位的词条并加分。现在写「没法确认是不是同一个人，不计分」。Top 50 榜单是单独存的数据，不受影响。"
     }
   ],
   "experiments": [

@@ -7,6 +7,7 @@
 
 import { normalizeAndValidateDomain } from "@/lib/ai-readiness-scanner";
 import { crawlerFindings, scoreCrawlerAccess, toBotProbe, type BotProbe } from "@/lib/bot-probe";
+import { companyTerms, matchEntry, unconfirmedFinding, type UnconfirmedEntry } from "@/lib/namesake";
 
 export interface EntityAuditInput {
   entityName: string;
@@ -304,19 +305,12 @@ function parseRobotsRules(robotsTxt: string): Record<string, "allowed" | "disall
 
 async function queryWikidata(entityName: string, altName: string, companyKeywords: string[]) {
   const terms = [entityName, ...(altName ? [altName] : [])];
-  const compLows = companyKeywords.map((k) => k.toLowerCase()).filter((k) => k.length >= 2);
-  // Strict executive/founder keywords (excludes generic "researcher" to prevent ORCID namesake collisions)
-  const techWords = [
-    "ceo", "founder", "co-founder", "entrepreneur", "executive",
-    "software", "tech", "chief executive", "billionaire", "investor",
-    "businessman", "businessperson", "businesswoman", "industrialist",
-    "business magnate", "ai researcher", "computer scientist", "data scientist",
-    "企业家", "创始人", "首席执行官", "商人",
-  ];
+  const companies = companyTerms(...companyKeywords);
 
   let qid = "";
   let wdDesc = "";
   const collisionCandidates: { label: string; description: string; id: string }[] = [];
+  let unconfirmed: UnconfirmedEntry | null = null;
 
   for (const term of terms.slice(0, 2)) {
     const langCode = /[\u4e00-\u9fff]/.test(term) ? "zh" : "en";
@@ -329,15 +323,16 @@ async function queryWikidata(entityName: string, altName: string, companyKeyword
       const parsed = JSON.parse(res.text);
       const hits: { id?: string; label?: string; description?: string }[] = parsed?.search || [];
       for (const h of hits) {
-        const desc = (h.description || "").toLowerCase();
-        const lbl = (h.label || "").toLowerCase();
-        const comb = `${lbl} ${desc}`;
-        const matchesContext =
-          compLows.some((ck) => comb.includes(ck)) || techWords.some((tw) => comb.includes(tw));
+        const matchesContext = matchEntry(h.description || "", "", companies) !== "unconfirmed";
         if (!qid && matchesContext && h.id) {
           qid = h.id;
           wdDesc = h.description || "";
-        } else if (h.id && h.label && collisionCandidates.length < 5) {
+          continue;
+        }
+        if (!matchesContext && !unconfirmed && h.description && terms.some((x) => x.toLowerCase() === (h.label || "").toLowerCase())) {
+          unconfirmed = { source: "Wikidata", name: h.label || "", description: h.description };
+        }
+        if (h.id && h.label && collisionCandidates.length < 5) {
           collisionCandidates.push({
             id: h.id,
             label: h.label,
@@ -426,6 +421,7 @@ async function queryWikidata(entityName: string, altName: string, companyKeyword
     authorityIds,
     linkedToOrg,
     collisionCandidates,
+    unconfirmed,
   };
 }
 
@@ -440,6 +436,7 @@ async function queryGoogleKg(entityName: string, altName: string, companyKeyword
       score: 0,
       bareRank: null as number | null,
       candidates: [] as ProEntityAuditExtras["googleKgCandidates"],
+      unconfirmed: null as UnconfirmedEntry | null,
     };
   }
 
@@ -457,8 +454,9 @@ async function queryGoogleKg(entityName: string, altName: string, companyKeyword
   };
 
   const names = [entityName, ...(altName ? [altName] : [])].map((n) => n.toLowerCase());
-  const compLows = companyKeywords.map((k) => k.toLowerCase()).filter((k) => k.length >= 2);
-  const techWords = ["ceo", "founder", "co-founder", "entrepreneur", "executive", "software", "tech", "business", "investor"];
+  const companies = companyTerms(...companyKeywords);
+  /** Google 给这个名字排在最前、但确认不了是本人的词条 */
+  let unconfirmed: UnconfirmedEntry | null = null;
 
   const parseCandidates = (items: { result?: Record<string, unknown>; resultScore?: number }[]) =>
     items.map((el, i) => {
@@ -483,17 +481,19 @@ async function queryGoogleKg(entityName: string, altName: string, companyKeyword
       );
       if (!types.includes("person") && !types.includes("organization")) continue;
       const name = String(r.name || "").toLowerCase();
-      const desc = String(r.description || "").toLowerCase();
-      const detail = String((r.detailedDescription as Record<string, unknown> | undefined)?.articleBody || "").toLowerCase();
-      const comb = `${name} ${desc} ${detail}`;
+      const description = String(r.description || "");
+      const detail = String((r.detailedDescription as Record<string, unknown> | undefined)?.articleBody || "");
       const nameOk = names.some((n) => name.includes(n) || n.includes(name));
-      const ctxOk = compLows.some((ck) => comb.includes(ck)) || techWords.some((tw) => comb.includes(tw));
+      const ctxOk = matchEntry(description, detail, companies) !== "unconfirmed";
+      if (nameOk && !ctxOk && !unconfirmed && description && types.includes("person") && names.includes(name)) {
+        unconfirmed = { source: "Google Knowledge Graph", name: String(r.name || ""), description };
+      }
       if (nameOk && ctxOk) {
         return {
           found: true,
           rank: i + 1,
           mid: String(r["@id"] || "").replace(/^kg:/, ""),
-          description: String(r.description || ""),
+          description,
           score: Math.round(Number(items[i]?.resultScore || 0) * 10) / 10,
         };
       }
@@ -513,6 +513,7 @@ async function queryGoogleKg(entityName: string, altName: string, companyKeyword
       score: bareHit.score,
       bareRank: bareHit.rank,
       candidates,
+      unconfirmed,
     };
   }
 
@@ -528,6 +529,7 @@ async function queryGoogleKg(entityName: string, altName: string, companyKeyword
         score: ctxHit.score,
         bareRank: null,
         candidates,
+        unconfirmed,
       };
     }
   }
@@ -540,6 +542,7 @@ async function queryGoogleKg(entityName: string, altName: string, companyKeyword
     score: 0,
     bareRank: null as number | null,
     candidates,
+    unconfirmed,
   };
 }
 
@@ -966,8 +969,8 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
       });
     } else {
       d3Findings.push({
-        zh: "Google Knowledge Graph 未查到该人物的独立 MID 实体节点",
-        en: "No dedicated Google Knowledge Graph MID found for this person",
+        zh: kg.unconfirmed ? "Google Knowledge Graph 没有能确认是本人的词条（见第 5 项）" : "Google Knowledge Graph 未查到该人物的独立 MID 实体节点",
+        en: kg.unconfirmed ? "No Google Knowledge Graph entry we can confirm as this person (see part 5)" : "No dedicated Google Knowledge Graph MID found for this person",
       });
     }
     if (wd.qid) d3 += 4 + (wd.sitelinks >= 5 ? 2 : 0);
@@ -1043,12 +1046,16 @@ export async function runLiveEntityAudit(input: EntityAuditInput): Promise<Entit
     collisionRisk = "high";
   }
 
+  // 有确认不了的同名词条：不能说「命名辨识度较好」。已经确认到本人的那一边不再提
+  const unconfirmed = [kg.found ? null : kg.unconfirmed, wd.qid ? null : wd.unconfirmed].filter((x): x is UnconfirmedEntry => Boolean(x));
+  if (unconfirmed.length > 0 && collisionRisk === "low") collisionRisk = "medium";
+  for (const u of unconfirmed) d5Findings.push(unconfirmedFinding(u, companyName || domain || ""));
   if (wd.collisionCandidates.length >= 2) {
     d5Findings.push({
       zh: `Wikidata 检测到 ${wd.collisionCandidates.length} 个同名实体冲突候选（如 ${wd.collisionCandidates[0].label}：${wd.collisionCandidates[0].description}）`,
       en: `Detected ${wd.collisionCandidates.length} Wikidata namesake collision(s) (e.g. ${wd.collisionCandidates[0].label}: ${wd.collisionCandidates[0].description})`,
     });
-  } else {
+  } else if (unconfirmed.length === 0) {
     d5Findings.push({
       zh: "Wikidata 同名冲突较低，实体命名辨识度较好",
       en: "Low Wikidata namesake collision count — distinctive entity name",
