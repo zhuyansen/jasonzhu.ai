@@ -45,7 +45,15 @@ const SITE_URL = "https://jasonzhu.ai";
 const EN_SEO_TITLES: Record<string, string> = {
   "indie-payments-report-2026": "2026 Indie Payments Report: 200,000 Checkout Links Analyzed",
   "choose-payment-platform-2026": "Best Indie Payment Platforms (2026): 8 Compared + 200K Data",
-  "agent-skill-security-audit-200": "AI Agent Skills Security Audit: 97.8% Never Reviewed (2026)",
+  "agent-skill-security-audit-200": "AI Agent Skills Security Audit: 97.8% Had No Grade (2026)",
+};
+
+/**
+ * 冻结页的「相关文章」里照旧显示改名前的标题，页面 HTML 才不会变（冻结期到 2027-01-01，规则见 lib/frozen-pages.ts）。
+ * 解冻时连同这个表一起删：旧标题说过头了（97.8% 是没有我们的评级，不是没人审过），2026-12-23 已更正。
+ */
+const FROZEN_RELATED_TITLES_EN: Record<string, string> = {
+  "agent-skill-security-audit-200": "I Audited 200+ Open-Source AI Agent Skills: In June 2026, 97.8% Had Never Had a Security Review",
 };
 
 /** 撰稿人主页是 X 账号时取出 @handle，给 twitter:creator 用 */
@@ -495,7 +503,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {catLabel(rp.category)}
                 </span>
                 <p className="text-sm font-medium text-gray-900 line-clamp-2 leading-snug">
-                  {lang === "en" && rp.titleEn ? rp.titleEn : rp.title}
+                  {lang === "en" && rp.titleEn ? (frozen && FROZEN_RELATED_TITLES_EN[rp.slug]) || rp.titleEn : rp.title}
                 </p>
                 <p className="text-xs text-gray-400 mt-2">{rp.date}</p>
               </Link>
