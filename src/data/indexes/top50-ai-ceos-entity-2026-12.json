@@ -2,6 +2,7 @@
   "id": "top50-ai-ceos-entity",
   "issue": "2026-12",
   "date": "2026-12-04",
+  "modified": "2026-12-23",
   "source_list": "a16z Top 50 Gen AI Web Products (7th Edition, Similarweb August 2026)",
   "title": {
     "zh": "a16z Top 50 Gen AI 产品 CEO 实体健康度榜（2026-12）",
@@ -14,8 +15,8 @@
   "summary": {
     "total_products": 50,
     "unique_ceos": 44,
-    "avg_score_50_products": 54.2,
-    "avg_score_44_ceos": 51.8,
+    "avg_score_50_products": 55.3,
+    "avg_score_44_ceos": 52.8,
     "kg_mid_ceos": 27,
     "kg_mid_pct": 61.4,
     "wikidata_ceos": 27,
@@ -25,18 +26,18 @@
     "ceo_in_ssr_products": 8,
     "llms_txt_products": 18,
     "llms_txt_pct": 36.0,
-    "ai_bots_blocked_products": 22,
-    "ai_bots_blocked_pct": 44.0,
+    "ai_bots_blocked_products": 13,
+    "ai_bots_blocked_pct": 26.0,
     "high_collision_ceos": 16,
     "llm_missed_ceo_products": 22,
-    "cn_origin_avg": 40.0,
-    "us_origin_avg": 58.7,
-    "eu_other_avg": 56.3,
+    "cn_origin_avg": 43.1,
+    "us_origin_avg": 59.4,
+    "eu_other_avg": 56.8,
     "grade_counts_50": {
-      "A": 8,
-      "B": 10,
-      "C": 12,
-      "D": 8,
+      "A": 9,
+      "B": 11,
+      "C": 11,
+      "D": 7,
       "F": 12
     }
   },
@@ -325,7 +326,7 @@
       "gaps": [
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt"
       ]
     },
@@ -473,7 +474,7 @@
       "gaps": [
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt"
       ]
     },
@@ -615,7 +616,7 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "High Name Collision",
         "LLM Missed Current CEO"
@@ -704,13 +705,13 @@
       "origin": "CN",
       "category": "General Assistant",
       "note": "ByteDance flagship AI assistant",
-      "total_score": 55,
+      "total_score": 59,
       "grade": "C",
       "scores": {
         "entity_home": 4,
         "same_as_graph": 6,
         "knowledge_graph": 12,
-        "ai_crawler_access": 13,
+        "ai_crawler_access": 17,
         "ai_recall_disambig": 20
       },
       "collision_risk": "low",
@@ -743,12 +744,13 @@
         "same_as_self_domain_count": 0,
         "llms_txt": false,
         "robots_search_bots_allowed": 4,
-        "oai_bot_blocked": true,
+        "oai_bot_blocked": false,
         "perplexity_bot_blocked": false,
         "claude_bot_blocked": false,
-        "oai_status": 0,
+        "oai_status": 200,
         "perplexity_status": 200,
-        "claude_status": 200
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -760,7 +762,6 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "No /llms.txt"
       ]
     },
@@ -775,13 +776,13 @@
       "origin": "US",
       "category": "Developer Platform",
       "note": "Google developer platform",
-      "total_score": 79,
-      "grade": "B",
+      "total_score": 83,
+      "grade": "A",
       "scores": {
         "entity_home": 9,
         "same_as_graph": 14,
         "knowledge_graph": 20,
-        "ai_crawler_access": 16,
+        "ai_crawler_access": 20,
         "ai_recall_disambig": 20
       },
       "collision_risk": "low",
@@ -818,11 +819,12 @@
         "llms_txt": true,
         "robots_search_bots_allowed": 4,
         "oai_bot_blocked": false,
-        "perplexity_bot_blocked": true,
+        "perplexity_bot_blocked": false,
         "claude_bot_blocked": false,
         "oai_status": 200,
-        "perplexity_status": 0,
-        "claude_status": 200
+        "perplexity_status": 200,
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -832,8 +834,7 @@
       },
       "gaps": [
         "No CEO Person JSON-LD",
-        "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked"
+        "CEO absent in SSR HTML"
       ]
     },
     {
@@ -959,8 +960,9 @@
         "perplexity_bot_blocked": true,
         "claude_bot_blocked": true,
         "oai_status": 403,
-        "perplexity_status": 0,
-        "claude_status": 403
+        "perplexity_status": 403,
+        "claude_status": 403,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -972,7 +974,7 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "LLM Missed Current CEO"
       ]
@@ -1039,7 +1041,7 @@
         "product_snippet": "I'm not certain who the current CEO of Lovable is. Lovable is a Swedish AI app-building startup, and as of my knowledge its CEO has been Anton Osika, but I'd recommend verifying this against a current source since leader"
       },
       "gaps": [
-        "AI Bots WAF/HTTP Blocked"
+        "Refused AI-Bot Test Request"
       ]
     },
     {
@@ -1197,13 +1199,13 @@
       "origin": "CN",
       "category": "AI Search",
       "note": "CEO of Quark & Head of Alibaba Qwen C-end Group",
-      "total_score": 13,
+      "total_score": 21,
       "grade": "F",
       "scores": {
         "entity_home": 4,
         "same_as_graph": 0,
         "knowledge_graph": 0,
-        "ai_crawler_access": 9,
+        "ai_crawler_access": 17,
         "ai_recall_disambig": 0
       },
       "collision_risk": "high",
@@ -1234,12 +1236,13 @@
         "same_as_self_domain_count": 0,
         "llms_txt": false,
         "robots_search_bots_allowed": 4,
-        "oai_bot_blocked": true,
-        "perplexity_bot_blocked": true,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
         "claude_bot_blocked": false,
-        "oai_status": 0,
-        "perplexity_status": 0,
-        "claude_status": 200
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": false,
@@ -1253,7 +1256,6 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "No /llms.txt",
         "High Name Collision",
         "LLM Missed Current CEO"
@@ -1469,7 +1471,7 @@
       "gaps": [
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "LLM Missed Current CEO"
       ]
@@ -1485,13 +1487,13 @@
       "origin": "CN",
       "category": "General Assistant",
       "note": "",
-      "total_score": 59,
-      "grade": "C",
+      "total_score": 66,
+      "grade": "B",
       "scores": {
         "entity_home": 9,
         "same_as_graph": 0,
         "knowledge_graph": 20,
-        "ai_crawler_access": 10,
+        "ai_crawler_access": 17,
         "ai_recall_disambig": 20
       },
       "collision_risk": "low",
@@ -1525,12 +1527,13 @@
         "same_as_self_domain_count": 0,
         "llms_txt": false,
         "robots_search_bots_allowed": 4,
-        "oai_bot_blocked": true,
+        "oai_bot_blocked": false,
         "perplexity_bot_blocked": false,
-        "claude_bot_blocked": true,
-        "oai_status": 0,
+        "claude_bot_blocked": false,
+        "oai_status": 200,
         "perplexity_status": 200,
-        "claude_status": 0
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -1540,7 +1543,6 @@
       },
       "gaps": [
         "No CEO Person JSON-LD",
-        "AI Bots WAF/HTTP Blocked",
         "No /llms.txt"
       ]
     },
@@ -1555,13 +1557,13 @@
       "origin": "CN",
       "category": "Image & Video",
       "note": "ByteDance video editor",
-      "total_score": 45,
-      "grade": "D",
+      "total_score": 56,
+      "grade": "C",
       "scores": {
-        "entity_home": 0,
+        "entity_home": 4,
         "same_as_graph": 6,
         "knowledge_graph": 12,
-        "ai_crawler_access": 13,
+        "ai_crawler_access": 20,
         "ai_recall_disambig": 14
       },
       "collision_risk": "low",
@@ -1585,8 +1587,8 @@
       },
       "site": {
         "audited_domain": "bytedance.com",
-        "home_status": 0,
-        "home_readable": false,
+        "home_status": 200,
+        "home_readable": true,
         "ceo_in_ssr_html": false,
         "has_org_schema": false,
         "has_person_ceo_schema": false,
@@ -1595,11 +1597,12 @@
         "llms_txt": true,
         "robots_search_bots_allowed": 4,
         "oai_bot_blocked": false,
-        "perplexity_bot_blocked": true,
-        "claude_bot_blocked": true,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
         "oai_status": 200,
-        "perplexity_status": 0,
-        "claude_status": 0
+        "perplexity_status": 200,
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -1611,7 +1614,6 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "LLM Missed Current CEO"
       ]
     },
@@ -1881,7 +1883,7 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "High Name Collision",
         "LLM Missed Current CEO"
@@ -1954,7 +1956,7 @@
       "gaps": [
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "LLM Missed Current CEO"
       ]
@@ -2164,7 +2166,7 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "High Name Collision",
         "LLM Missed Current CEO"
@@ -2181,13 +2183,13 @@
       "origin": "US",
       "category": "General Assistant",
       "note": "",
-      "total_score": 61,
-      "grade": "C",
+      "total_score": 68,
+      "grade": "B",
       "scores": {
         "entity_home": 0,
         "same_as_graph": 14,
         "knowledge_graph": 20,
-        "ai_crawler_access": 10,
+        "ai_crawler_access": 17,
         "ai_recall_disambig": 17
       },
       "collision_risk": "medium",
@@ -2224,11 +2226,12 @@
         "llms_txt": false,
         "robots_search_bots_allowed": 4,
         "oai_bot_blocked": false,
-        "perplexity_bot_blocked": true,
-        "claude_bot_blocked": true,
+        "perplexity_bot_blocked": false,
+        "claude_bot_blocked": false,
         "oai_status": 200,
-        "perplexity_status": 0,
-        "claude_status": 0
+        "perplexity_status": 200,
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -2239,7 +2242,6 @@
       "gaps": [
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "No /llms.txt"
       ]
     },
@@ -2326,13 +2328,13 @@
       "origin": "CN",
       "category": "General Assistant",
       "note": "Zhipu AI global brand (HKEX IPO Jan 2026)",
-      "total_score": 35,
+      "total_score": 39,
       "grade": "D",
       "scores": {
         "entity_home": 8,
         "same_as_graph": 0,
         "knowledge_graph": 0,
-        "ai_crawler_access": 13,
+        "ai_crawler_access": 17,
         "ai_recall_disambig": 14
       },
       "collision_risk": "high",
@@ -2363,12 +2365,13 @@
         "same_as_self_domain_count": 0,
         "llms_txt": false,
         "robots_search_bots_allowed": 4,
-        "oai_bot_blocked": true,
+        "oai_bot_blocked": false,
         "perplexity_bot_blocked": false,
         "claude_bot_blocked": false,
-        "oai_status": 0,
+        "oai_status": 200,
         "perplexity_status": 200,
-        "claude_status": 200
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": true,
@@ -2382,7 +2385,6 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "No /llms.txt",
         "High Name Collision"
       ]
@@ -2453,7 +2455,7 @@
         "No Wikidata Q-ID",
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "High Name Collision"
       ]
@@ -2828,13 +2830,13 @@
       "origin": "US",
       "category": "Developer Platform",
       "note": "Stripe acquisition announced Aug 2026; brand intact",
-      "total_score": 41,
+      "total_score": 49,
       "grade": "D",
       "scores": {
         "entity_home": 11,
         "same_as_graph": 4,
         "knowledge_graph": 8,
-        "ai_crawler_access": 12,
+        "ai_crawler_access": 20,
         "ai_recall_disambig": 6
       },
       "collision_risk": "low",
@@ -2865,12 +2867,13 @@
         "same_as_self_domain_count": 0,
         "llms_txt": true,
         "robots_search_bots_allowed": 4,
-        "oai_bot_blocked": true,
-        "perplexity_bot_blocked": true,
+        "oai_bot_blocked": false,
+        "perplexity_bot_blocked": false,
         "claude_bot_blocked": false,
-        "oai_status": 0,
-        "perplexity_status": 0,
-        "claude_status": 200
+        "oai_status": 200,
+        "perplexity_status": 200,
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": false,
@@ -2883,7 +2886,6 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "LLM Missed Current CEO"
       ]
     },
@@ -3175,13 +3177,13 @@
       "origin": "KR",
       "category": "General Assistant",
       "note": "SK Telecom A. (Adot) AI assistant; CEO since Oct 2025",
-      "total_score": 17,
+      "total_score": 21,
       "grade": "F",
       "scores": {
         "entity_home": 4,
         "same_as_graph": 0,
         "knowledge_graph": 0,
-        "ai_crawler_access": 13,
+        "ai_crawler_access": 17,
         "ai_recall_disambig": 0
       },
       "collision_risk": "high",
@@ -3212,12 +3214,13 @@
         "same_as_self_domain_count": 0,
         "llms_txt": false,
         "robots_search_bots_allowed": 4,
-        "oai_bot_blocked": true,
+        "oai_bot_blocked": false,
         "perplexity_bot_blocked": false,
         "claude_bot_blocked": false,
-        "oai_status": 0,
+        "oai_status": 200,
         "perplexity_status": 200,
-        "claude_status": 200
+        "claude_status": 200,
+        "retested": "2026-12-23"
       },
       "llm": {
         "ceo_to_company_ok": false,
@@ -3231,7 +3234,6 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
         "No /llms.txt",
         "High Name Collision",
         "LLM Missed Current CEO"
@@ -3369,7 +3371,7 @@
       "gaps": [
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "No /llms.txt",
         "LLM Missed Current CEO"
       ]
@@ -3510,7 +3512,7 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "High Name Collision",
         "LLM Missed Current CEO"
       ]
@@ -3582,7 +3584,7 @@
         "No EN Wikipedia",
         "No CEO Person JSON-LD",
         "CEO absent in SSR HTML",
-        "AI Bots WAF/HTTP Blocked",
+        "Refused AI-Bot Test Request",
         "High Name Collision"
       ]
     }
