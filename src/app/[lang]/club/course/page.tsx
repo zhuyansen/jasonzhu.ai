@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import CourseClient from "./CourseClient";
 import { createClient } from "@/lib/supabase-server";
 import { isPaidRole } from "@/lib/membership";
-import courseData from "@/generated/course.json";
+import { getCourseEpisodes } from "@/lib/members-content";
 import { withSocialCards } from "@/lib/social";
 
 const SITE_URL = "https://jasonzhu.ai";
+const COURSE_TITLE = "GoSail Club 增长视频课";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const isZh = lang !== "en";
   return withSocialCards({
-    title: `${courseData.title} — GoSail Club`,
+    title: `${COURSE_TITLE} — GoSail Club`,
     description: isZh
       ? "GoSail Club 会员专属：X/Twitter 增长实战视频课，配中文逐字稿。"
       : "GoSail Club members-only growth video course.",
@@ -55,8 +56,8 @@ export default async function CoursePage({
       lang={lang === "en" ? "en" : "zh"}
       isLoggedIn={Boolean(user)}
       isMember={isMember}
-      // 视频地址和逐字稿只发给会员。以前整份 course.json 都进了页面数据，页面上只是不显示
-      course={isMember ? courseData : { title: courseData.title, episodes: [] }}
+      // 逐字稿和限时播放链接只发给会员
+      course={{ title: COURSE_TITLE, episodes: isMember ? await getCourseEpisodes() : [] }}
     />
   );
 }

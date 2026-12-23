@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import SessionsClient from "./SessionsClient";
 import { createClient } from "@/lib/supabase-server";
 import { isPaidRole } from "@/lib/membership";
-import sessionsData from "@/generated/sessions.json";
+import { getSessions } from "@/lib/members-content";
 import { withSocialCards } from "@/lib/social";
 
 const SITE_URL = "https://jasonzhu.ai";
+const SESSIONS_TITLE = "GoSail Club 闭门讨论会";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const isZh = lang !== "en";
   return withSocialCards({
-    title: `${sessionsData.title} — GoSail Club`,
+    title: `${SESSIONS_TITLE} — GoSail Club`,
     description: isZh
       ? "GoSail Club 会员专属：半月度闭门讨论会回放，配中文逐字稿。"
       : "GoSail Club members-only closed-door session recordings.",
@@ -55,8 +56,8 @@ export default async function SessionsPage({
       lang={lang === "en" ? "en" : "zh"}
       isLoggedIn={Boolean(user)}
       isMember={isMember}
-      // 视频地址只发给会员。以前整份 sessions.json 都进了页面数据，页面上只是不显示
-      data={isMember ? sessionsData : { title: sessionsData.title, sessions: [] }}
+      // 场次信息和限时播放链接只发给会员
+      data={{ title: SESSIONS_TITLE, sessions: isMember ? await getSessions() : [] }}
     />
   );
 }

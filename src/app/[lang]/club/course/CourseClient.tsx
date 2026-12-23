@@ -12,8 +12,6 @@ interface Episode {
   order: number;
   slug: string;
   title: string;
-  uid: string | null;
-  hlsUrl: string | null;
   iframeUrl: string | null;
   thumbnailUrl: string | null;
   durationSeconds: number | null;

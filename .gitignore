@@ -86,6 +86,13 @@ ops/geo/papers/*.md
 ops/growth/*.md
 ops/seo-growth/
 
-# 课程与闭门会原始转录文本（不进公开仓库）
+# 会员内容（视频课、闭门讨论会）不进公开仓库：原始文件在本机 ~/content/jasonzhu-members/，线上在 Supabase 私有桶
 scripts/course-transcripts/
 scripts/sessions-transcripts/
+scripts/sessions-summaries/
+scripts/course-videos-*
+scripts/sessions-final.txt
+scripts/sessions-manifest.jsonl*
+src/generated/course.json
+src/generated/sessions.json
+src/generated/sessions-transcripts/
