@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-23T09:24:23.430Z",
- "statsCheckedAt": "2026-12-23T09:24:23.430Z",
+ "updatedAt": "2026-12-23T17:50:11.522Z",
+ "statsCheckedAt": "2026-12-23T17:50:11.522Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -42664,6 +42664,59 @@
    }
   },
   {
+   "id": "2135356369926504842",
+   "url": "https://x.com/low_perplexity/status/2135356369926504842",
+   "author": {
+    "handle": "low_perplexity",
+    "name": "Arthur"
+   },
+   "postedAt": "2026-12-22T12:46:46.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "7x7魔方求解竞速对比",
+    "en": "7x7 cube solving race comparison"
+   },
+   "summary": {
+    "zh": "作者让 Claude Opus 5.5、Opus 5.6、GPT-6.3 Astra 和 DeepSeek V4.1 在无代码、无求解器的条件下，仅通过旋转指令工具竞赛还原同一个打乱的7阶魔方。",
+    "en": "A 7x7 Rubik's cube solving race comparing Claude Opus 5.5, Opus 5.6, GPT-6.3 Astra, and DeepSeek V4.1 using only a turn command tool with no code or solver."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra",
+    "DeepSeek V4.1",
+    "DeepSeek Flash"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 75928,
+    "likes": 128,
+    "replies": 12,
+    "reposts": 7,
+    "bookmarks": 54,
+    "checkedAt": "2026-12-23T17:50:11.522Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135356153651421184/img/bG2eyRQo5booTZcn.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135356153651421184/vid/avc1/720x900/zCsNvRPG32woHgkf.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 24
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131791562455785732",
    "url": "https://x.com/Bhavani_00007/status/2131791562455785732",
    "author": {
@@ -51854,6 +51907,58 @@
     "width": 1280,
     "height": 720,
     "durationSec": 195
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135220609164697600",
+   "url": "https://x.com/AI_masaou/status/2135220609164697600",
+   "author": {
+    "handle": "AI_masaou",
+    "name": "まさお@AI駆動開発"
+   },
+   "postedAt": "2026-12-22T03:47:18.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "四款模型同提示词演示对比",
+    "en": "Four-way model demo comparison"
+   },
+   "summary": {
+    "zh": "作者使用相同提示词测试 Claude Sonnet 5.6、Opus 5.6、Opus 5.5 与 GPT 6.3 Astra，并对比了四者生成的多种演示效果。",
+    "en": "A side-by-side comparison of demos generated from the same prompt by Claude Sonnet 5.6, Opus 5.6, Opus 5.5, and GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Sonnet 5.6",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 60999,
+    "likes": 148,
+    "replies": 6,
+    "reposts": 8,
+    "bookmarks": 79,
+    "checkedAt": "2026-12-23T17:50:11.522Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135220564080070656/img/u6XeE_OYBz8ufBxs.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135220564080070656/vid/avc1/1280x720/0MyJsvIKNiKuEopV.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 129
    },
    "evidence": {
     "via": "daily",
@@ -79569,6 +79674,56 @@
    }
   },
   {
+   "id": "2135274767217209712",
+   "url": "https://x.com/OmedVibeCodes/status/2135274767217209712",
+   "author": {
+    "handle": "OmedVibeCodes",
+    "name": "OmedTheVibeCoder"
+   },
+   "postedAt": "2026-12-22T07:22:30.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "MMORPG弓箭手职业原型",
+    "en": "MMORPG archer class prototype"
+   },
+   "summary": {
+    "zh": "作者展示了使用 Astra 6.3 和 Claude Opus 5.5 为其 AI 开发的 MMORPG 游戏制作的新弓箭手职业。",
+    "en": "A new archer class created for an AI-built MMORPG using Astra 6.3 and Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 34067,
+    "likes": 324,
+    "replies": 31,
+    "reposts": 14,
+    "bookmarks": 126,
+    "checkedAt": "2026-12-23T17:50:11.522Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135274039979442176/img/RNvUMgCibPz3QVSI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135274039979442176/vid/avc1/1280x720/YAfHV4BI8r-kaNvx.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132923586759557486",
    "url": "https://x.com/Solvaix/status/2132923586759557486",
    "author": {
@@ -97500,6 +97655,63 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135257125807177826",
+   "url": "https://x.com/kgsi/status/2135257125807177826",
+   "author": {
+    "handle": "kgsi",
+    "name": "こぎそ / Kogiso"
+   },
+   "postedAt": "2026-12-22T06:12:24.000Z",
+   "addedAt": "2026-12-23",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "新宿黄昏航拍3D场景对比",
+    "en": "Shinjuku dusk aerial 3D comparison"
+   },
+   "summary": {
+    "zh": "作者用相同提示词让 Claude Opus 5.5 和 Opus 5.6 基于日本国土交通省 PLATEAU 3D 城市数据搭建 Blender 场景，并渲染合成新宿黄昏航拍视频以作对比。",
+    "en": "An aerial dusk flyover of Shinjuku rendered in Blender using MLIT PLATEAU 3D city data, comparing outputs from Claude Opus 5.5 and Opus 5.6 given the same prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/kgsi/status/2135261687028887750",
+    "text": "国土交通省PLATEAUの実データを使い、新宿を夕暮れに飛ぶ20秒の空撮風映像を、Blenderで作ってください。最終描画は私のMac（M4、GPU使用）で行います。あなたの担当は、シーンと描画スクリプトの完成までです。\n\nこれはモデルの性能比較です。過去のチャットやメモリは参照せず、サブエージェントや他のAIモデルも使わないでください。途中で質問せず、判断した内容は記録に残してください。\n\n■ データ\n\n範囲: 経度139.680〜139.718、緯度35.680〜35.700（西新宿〜新宿御苑）\n建物の一覧と3D Tiles: https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets\nCityGMLの検索: https://api.plateauview.mlit.go.jp/datacatalog/citygml/r:139.680,35.680,139.718,35.700\n新宿区の自治体コードは13104。範囲にかかる隣接区も含める\n建物はLOD2とテクスチャを優先し、ない建物はLOD1で補う\n地面にはPLATEAUの航空写真（オルソ）と地形を使う\n建物の位置、外形、高さは変えない。推測で足した要素はすべて記録する\n実データを取得できなければ、架空の街で代用せず、そこで止めて報告する\n■ 映像\n\n20秒、30fps、600フレーム、1920×1080、ワンカット、音なし、文字なし\n11月下旬の晴れた日、日没直後。西の空に残照があり、窓と街灯がつき始める時間帯\nカメラは次の順に、なめらかに飛ぶ（高さは地面から）\n0秒: 新宿中央公園の上空（35.6900, 139.6895）、高さ260m\n5秒: 都庁の近く。高層ビルの谷間に入る、高さ150m前後\n12秒: 新宿駅の上空（35.6896, 139.7006）、高さ180m\n20秒: 新宿御苑の上空（35.6852, 139.7101）、高さ220m\n建物に衝突しないよう、水平100m、高さ50mまで経路をずらしてよい\n目標は、実際のドローン空撮と見間違える写実性\n窓明かり、ガラスの反射、屋上設備、道路、車の光、樹木、かすみ、レンズの表現は任せる\n動画生成AI、画像生成AI、実写映像は使わない\n■ 進め方\n\n最終描画の前に、0・5・10・15・20秒の静止画を低い画質で描画し、自分の目で確認して直す\nこの「確認して直す」作業は最大5回まで\nカメラの衝突、ちらつき、建物の欠け、浮いた物体がないか確認する\nこの環境では600枚すべてを描画しない\n■ 納品物（1つのzip）\n\nscene.blend: Blender 5.3で開けるもの。テクスチャは内部に埋め込む\nhttp://render.py: MacのMetal GPUを使ってCyclesで描画し、連番PNGを書き出す。途中で止まっても続きから再開できること。1枚あたり60秒以内を目標にする\n確認用の静止画5枚: 1920×1080\nlog.md: 使ったデータの名前と年度、LOD別の建物数、推測で足した要素、直した回数と内容、できなかったこと、データの出典表記\nMacのターミナルで実行するコマンドと、PNGを動画にするffmpegのコマンド"
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Blender",
+    "ffmpeg"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 24433,
+    "likes": 205,
+    "replies": 10,
+    "reposts": 21,
+    "bookmarks": 130,
+    "checkedAt": "2026-12-23T17:50:11.522Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135256594485325824/img/Cg1mhjNI35sh3_UI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135256594485325824/vid/avc1/720x900/3_UK5VHB_jQBflE-.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
