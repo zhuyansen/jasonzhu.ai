@@ -64,6 +64,17 @@ export function parseJSON(text) {
 
 let epIdx = 0;
 const modelIdx = new Map();
+// 2026-12-23：apimart 的 Claude key 余额用光（HTTP 402「failed to pre-consume quota」），旧逻辑照样每批重试 6 次、再对半拆到单条，
+// Astra 补跑在这上面空耗两个半小时，超时什么都没写进去。没钱 = 这个通道本次运行作废，退回还能用的通道。
+const dead = new Set();
+// 中转站的内容过滤（sensitive_words_detected）对同一批内容是确定的，几个通道又都走 apimart，换谁都一样：
+// 不重试、不换通道（以前会因此整次运行改走贵的 Claude），直接让调用方对半拆，把那一条隔出来。
+const httpError = (ep, model, status, text) => {
+  const err = new Error(`${ep.label}/${model} HTTP ${status}: ${redact(text.slice(0, 200))}`);
+  err.noFunds = status === 402 || /pre-consume quota|insufficient[_ ]?(quota|balance)/i.test(text);
+  err.contentBlocked = /sensitive_words_detected/i.test(text);
+  return err;
+};
 
 // images：可选的图片（图片库看图起标题用），每项是地址或 { url, label }，label 是放在那张图前面的一行字（标明属于哪个作品）。
 // 不传就是纯文字，和原来完全一样。
@@ -75,7 +86,7 @@ async function claudeText(prompt, { maxTokens, timeoutMs, images = [] }) {
   if (ep.type === "openai") {
     const { status, text } = await post(`${ep.baseURL}/v1/chat/completions`, { Authorization: `Bearer ${ep.key}`, "Content-Type": "application/json" },
       { model, temperature: 0, stream: false, max_tokens: maxTokens, messages: [{ role: "user", content: withImages(prompt, images, (url) => ({ type: "image_url", image_url: { url, detail: "low" } })) }] }, timeoutMs);
-    if (status >= 400 || !text) { const err = new Error(`${ep.label}/${model} HTTP ${status}: ${redact(text.slice(0, 200))}`); err.modelProblem = status < 500 && /model/i.test(text) && (modelIdx.get(ep.label) || 0) < ep.models.length - 1; throw err; }
+    if (status >= 400 || !text) { const err = httpError(ep, model, status, text); err.modelProblem = !err.noFunds && status < 500 && /model/i.test(text) && (modelIdx.get(ep.label) || 0) < ep.models.length - 1; throw err; }
     const j = JSON.parse(text);
     usage.worker.calls++; usage.worker.in += j.usage?.prompt_tokens || 0; usage.worker.out += j.usage?.completion_tokens || 0;
     if (j.choices?.[0]?.finish_reason === "length") { const e = new Error(`${ep.label}/${model} output truncated`); e.tooBig = true; throw e; }
@@ -84,9 +95,9 @@ async function claudeText(prompt, { maxTokens, timeoutMs, images = [] }) {
   const { status, text } = await post(`${ep.baseURL}/v1/messages`, { "x-api-key": ep.key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     { model, max_tokens: maxTokens, messages: [{ role: "user", content: withImages(prompt, images, (url) => ({ type: "image", source: { type: "url", url } })) }] }, timeoutMs);
   if (status >= 400 || !text) {
-    const err = new Error(`${ep.label}/${model} HTTP ${status}: ${redact(text.slice(0, 200))}`);
+    const err = httpError(ep, model, status, text);
     // 代理对模型名敏感：4xx 且报模型问题 → 换下一个模型，不算一次失败
-    err.modelProblem = status >= 400 && status < 500 && /model/i.test(text) && (modelIdx.get(ep.label) || 0) < ep.models.length - 1;
+    err.modelProblem = !err.noFunds && status >= 400 && status < 500 && /model/i.test(text) && (modelIdx.get(ep.label) || 0) < ep.models.length - 1;
     throw err;
   }
   const j = JSON.parse(text);
@@ -107,12 +118,20 @@ async function withFailover(label, fn, validate) {
       return { json, via };
     } catch (e) {
       last = e;
-      if (e.tooBig) throw e; // 这批太大，换谁都一样，让调用方拆批
+      if (e.tooBig || e.contentBlocked) throw e; // 这批太大 / 被内容过滤拦了：换谁都一样，让调用方拆批
       const ep = endpoints[epIdx];
+      if (e.noFunds) {
+        dead.add(ep.label);
+        const live = endpoints.findIndex((x) => !dead.has(x.label));
+        console.log(`  💸 ${label}: ${ep.label} 余额不足，本次运行不再用${live >= 0 ? `，切回 ${endpoints[live].label}` : "，没有别的通道了"}`);
+        if (live < 0) throw new Error(`${label}: 所有模型通道都没钱了（${String(e.message).slice(0, 120)}）`);
+        epIdx = live; bad = 0; attempt--; continue;
+      }
       if (e.modelProblem) { modelIdx.set(ep.label, (modelIdx.get(ep.label) || 0) + 1); attempt--; console.log(`  ↪ ${label}: ${ep.label} 不支持该模型，换 ${ep.models[modelIdx.get(ep.label)]}`); continue; }
       console.log(`  ⚠️ ${label} attempt ${attempt}: ${String(e.message).slice(0, 160)}`);
-      // 同一家连续两次失败就换后端（7/14 教训：坏输出靠重试同一家没用）
-      if (++bad >= 2 && epIdx < endpoints.length - 1) { epIdx++; bad = 0; console.log(`  🔀 ${label}: 切到 ${endpoints[epIdx].label}`); }
+      // 同一家连续两次失败就换后端（7/14 教训：坏输出靠重试同一家没用）；没钱作废的通道跳过
+      const next = endpoints.findIndex((x, i) => i > epIdx && !dead.has(x.label));
+      if (++bad >= 2 && next >= 0) { epIdx = next; bad = 0; console.log(`  🔀 ${label}: 切到 ${endpoints[epIdx].label}`); }
       await sleep(3000 * attempt);
     }
   }
@@ -177,6 +196,7 @@ export async function arbiterJSON(prompt, { label = "arbiter", maxTokens = 8000,
           { model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }, timeoutMs);
         if (status >= 400 && status < 500 && /not available|not_found|does not have access|model/i.test(text)) { unavailable.add(tag); continue; }
         if (status === 401) { unavailable.add(tag); throw new Error(`${tag} HTTP 401（key 失效，本次不再尝试这个通道）`); }
+        if (status >= 400 && (status === 402 || /pre-consume quota|insufficient[_ ]?(quota|balance)/i.test(text))) { unavailable.add(tag); throw new Error(`${tag} HTTP ${status}（余额不足，本次不再尝试这个通道）`); }
         if (status === 429 || status >= 500) throttled = true;
         if (status >= 400 || !text) throw new Error(`${tag} HTTP ${status}: ${redact(text.slice(0, 160))}`);
         const j = JSON.parse(text);
@@ -189,6 +209,8 @@ export async function arbiterJSON(prompt, { label = "arbiter", maxTokens = 8000,
         return { json, via: tag };
       } catch (e) { if (e.tooBig) throw e; last = e; console.log(`  ⚠️ ${label}: ${String(e.message).slice(0, 140)}`); }
     }
+    // 通道全作废了（没开通 / key 失效 / 没钱）：再等也没用
+    if (arbiterEndpoints.every((ep) => ep.models.every((m) => unavailable.has(`${ep.label}/${m}`)))) break;
     // 上游限流（429/5xx）几秒内不会恢复：等 30s、60s 再整轮重试；其他错误照旧短等
     await sleep(throttled ? 30000 * attempt : 4000 * attempt);
   }

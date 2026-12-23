@@ -27,8 +27,9 @@ on:
   workflow_dispatch:
     inputs:
       cap:
-        description: "本次最多处理多少个作品"
-        default: "80"
+        description: "本次最多处理多少个作品；留空 = 各库默认（Claude / Images / Gemini 80，Astra 300）"
+        # 不设默认值：Vercel 按点派发不带参数，以前默认 80 盖掉了 Astra 的 300（2026-12-18、19 两天 Astra 各只判了 80 个）
+        default: ""
       window_from:
         description: "补跑：发布时间起点（ISO，如 2026-10-07T00:00Z）；留空 = 正常增量"
         default: ""
@@ -101,7 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     # 2026-12-16 起放宽（公开仓库，Actions 分钟不计费）：Astra 库不设条数上限，一天可能几百个作品要判断；
     # 只跑 Astra 的手动补跑给 340 分钟（GitHub 上限 360），其余 180 分钟
-    timeout-minutes: ${{ inputs.only == 'astra' && 340 || 180 }}
+    timeout-minutes: ${{ inputs.only == 'astra' && 340 || 210 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -192,15 +193,15 @@ jobs:
       - name: GPT-6.3 Astra 合集：采集、判断、审核
         if: ${{ !inputs.only || inputs.only == 'astra' }}
         continue-on-error: true  # 新库出问题不挡别的库上线
-        # 每日定时里最多 90 分钟，超时只丢这一个库这一天（窗口不推进，下次重跑），别的库照常提交；只跑 Astra 的补跑不限
-        timeout-minutes: ${{ inputs.only == 'astra' && 330 || 90 }}
+        # 每日定时里最多 150 分钟（判 300 个、按 xdataapi 每分钟 12 次搜索抓作者回复，约 70–100 分钟），超时只丢这一个库这一轮（窗口不推进，下次重跑），别的库照常提交；只跑 Astra 的补跑不限
+        timeout-minutes: ${{ inputs.only == 'astra' && 330 || 150 }}
         env:
           XDATAAPI_IO_KEY: ${{ secrets.XDATAAPI_IO_KEY }}
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
-          # Astra 库不设 400 条搜索上限（daily.mjs 默认 5000、接着往前搜）；每天最多判断 300 个，约 70 分钟，补跑时手动传更大的 cap
+          # Astra 库不设 400 条搜索上限（daily.mjs 默认 5000、接着往前搜）；每次最多判断 300 个，超出的存进 data/backlog.json 下次先判，不丢；补跑时可以手动传更大的 cap
           CAP: ${{ inputs.cap || '300' }}
           # 补跑参数只在 only=astra 时给 Astra 库
           WINDOW_FROM: ${{ inputs.only == 'astra' && inputs.window_from || '' }}

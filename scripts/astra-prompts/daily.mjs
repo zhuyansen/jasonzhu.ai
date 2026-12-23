@@ -5,7 +5,8 @@
  *   搜索  按发布时间窗口搜（since_time/until_time），带媒体的原创帖，点赞 ≥100，延迟 24 小时；每条帖子只付一次钱。
  *   筛选  作者自己写的正文提到 GPT-6.3 Astra（引用的别人帖子里提到的不算），带视频或 GIF（只有图片的不收），官方 / 平台账号不收，
  *         已经在种子里的（Claude 库、Gemini 库收过的）跳过。
- *   限量  浏览 ≥5000 的按浏览量取前 CAP 个（默认 80）。
+ *   限量  浏览 ≥5000 的按浏览量取前 CAP 个（本机默认 80，工作流里 300）。超出上限的、分类失败的存进 data/backlog.json，
+ *         下次运行和新候选一起按浏览量排、先判，不记成「看过了」就扔（2026-12-18、19 两天各只判了 80 个，剩下 357 个就这么丢了）。
  *   判断  分类（按题材，同题对比照收）→ 抓作者回复 → 定位提示词 → 代码逐字对账
  *   审核  Jev；拿不准的交 Opus 终审，终审不可用才留在 data/pending.json（下次运行先补终审）
  *
@@ -53,6 +54,12 @@ const known = new Set(candidates.map((c) => c.id));
 // 种子里已经有的帖子（Claude 库、Gemini 库收过的）不再花钱判断一遍；组装时同一条帖子也是用种子
 const seedIds = new Set(buildSeeds().seeds.map((s) => s.id));
 const now = Date.now(), nowISO = new Date(now).toISOString();
+// 留待队列：上限外、分类失败、这次没判成的候选，下次先判。已收的、待终审的、下架的、种子里有的、放了 14 天还没判的移出
+const BACKLOG_DAYS = 14;
+const backlogAll = rd("backlog.json", []); // [{ candidate, queuedAt }]
+const backlog = backlogAll.filter((b) => !known.has(b.candidate.id) && !pending.some((p) => p.candidate.id === b.candidate.id)
+  && !curation.dropCase?.[b.candidate.id] && !seedIds.has(b.candidate.id) && now - Date.parse(b.queuedAt) < BACKLOG_DAYS * 864e5);
+const writeBacklog = (items) => wr("backlog.json", "[\n" + items.map((b) => JSON.stringify(b)).join(",\n") + (items.length ? "\n" : "") + "]\n");
 const stat = { published: [], publishedNoPrompt: [], held: [], rejected: [], arbPublished: [], arbRejected: [], rescued: [], notWork: 0, reposts: 0, otherModel: 0, noVideo: 0, inSeeds: 0, platform: 0, pendingResolved: 0 };
 const notes = [];
 const lineOf = (c, k) => `${c.id} @${c.handle} ${c.views.toLocaleString("en-US")} 浏览 · ${k.title_zh}`;
@@ -81,22 +88,28 @@ if (pending.length) {
 const MANUAL = Boolean(process.env.WINDOW_FROM && process.env.WINDOW_TO);
 const released = Date.parse(LIBRARY.released) - 3600e3; // 发布前没有作品
 let from = MANUAL ? Date.parse(process.env.WINDOW_FROM) : state.windowEnd ? Date.parse(state.windowEnd) : Math.max(released, now - DELAY - 864e5);
-if (!MANUAL && now - DELAY - from > 3 * 864e5) { log(`⚠️ 落后超过 3 天，只补最近 3 天`); from = now - DELAY - 3 * 864e5; }
+// 落后多天时逐天追（每次运行最多 3 轮、每轮 1 天）。以前「落后超过 3 天只补最近 3 天」会把更早的日子整段跳过、一条都不搜
+if (!MANUAL && now - DELAY - from > 3 * 864e5) log(`⚠️ 落后 ${((now - DELAY - from) / 864e5).toFixed(1)} 天，逐天追（每次运行最多 3 天，剩下的下次接着追）`);
 const to = MANUAL ? Date.parse(process.env.WINDOW_TO) : Math.min(now - DELAY, from + 864e5);
-if (to - from < 3600e3) {
-  log("CAUGHT_UP 窗口不足 1 小时，已追上进度");
+const caughtUp = to - from < 3600e3;
+// 追上进度后只判放了 2 小时以上的队列：同一次运行上一轮刚放进去的留给下次，免得一次运行判两轮上限、拖到超时
+const backlogDue = backlog.filter((b) => now - Date.parse(b.queuedAt) >= 2 * 3600e3);
+if (caughtUp && backlogDue.length) log(`CAUGHT_UP 窗口不足 1 小时，已追上进度；留待队列里有 ${backlogDue.length} 条到期，这次只判队列`);
+if (caughtUp && !backlogDue.length) {
+  log(`CAUGHT_UP 窗口不足 1 小时，已追上进度${backlog.length ? `（留待队列 ${backlog.length} 条下次再判）` : ""}`);
+  if (backlog.length !== backlogAll.length && !DRY) writeBacklog(backlog);
   if (stat.pendingResolved && !DRY) { wr("candidates.json", "[\n" + candidates.map((c) => JSON.stringify(c)).join(",\n") + "\n]\n"); wr("classified.json", "{\n" + Object.entries(classified).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n") + "\n}\n"); wr("extracted.json", "[\n" + extracted.map((e) => JSON.stringify(e)).join(",\n") + "\n]\n"); wr("pending.json", pending); log(`待审队列终审 ${stat.pendingResolved} 条，已写入`); }
   process.exit(0);
 }
-log(`窗口（按发布时间）：${new Date(from).toISOString()} → ${new Date(to).toISOString()} · 点赞 ≥${MIN_FAVES} · 上限 ${CAP} 个`);
+if (!caughtUp) log(`窗口（按发布时间）：${new Date(from).toISOString()} → ${new Date(to).toISOString()} · 点赞 ≥${MIN_FAVES} · 上限 ${CAP} 个`);
 
 // 断点文件：搜索结果和作者回复是花钱买的，拿到就落盘，同一窗口重跑直接复用
 const WORK = path.join(D, ".work"); fs.mkdirSync(WORK, { recursive: true });
-const ckFile = path.join(WORK, `${new Date(to).toISOString().slice(0, 13)}.json`);
+const ckFile = path.join(WORK, caughtUp ? `backlog-${nowISO.slice(0, 13)}.json` : `${new Date(to).toISOString().slice(0, 13)}.json`);
 const ck = fs.existsSync(ckFile) ? JSON.parse(fs.readFileSync(ckFile, "utf8")) : { from, to, threads: {} };
 const saveCk = () => fs.writeFileSync(ckFile, JSON.stringify(ck));
 if (ck.raw) { from = ck.from; log(`♻️ 复用断点 ${path.basename(ckFile)}：搜索结果 ${ck.raw.length} 条、作者回复 ${Object.keys(ck.threads).length} 个，不重复扣费`); }
-else { ck.raw = await searchWindow({ from, to, minFaves: MIN_FAVES, maxTweets: MAX_SEARCH }); saveCk(); }
+else { ck.raw = caughtUp ? [] : await searchWindow({ from, to, minFaves: MIN_FAVES, maxTweets: MAX_SEARCH }); saveCk(); }
 const raw = ck.raw;
 const truncated = raw.length >= MAX_SEARCH;
 // 搜索结果缺媒体字段时用 FXTwitter 补；补不回来判接口异常，报错停住，不推进窗口
@@ -121,9 +134,16 @@ const qualified = normalized.filter((c) => mentionsModel(c.text) || (c.quoted?.h
   .filter((c) => hasVideo(c.media) || (stat.noVideo++, false)) // 这是视频库：只有图片的不收
   .filter((c) => !isPlatformAccount(c.handle) || (stat.platform++, false)).sort((a, b) => b.views - a.views); // 官方演示、平台推广不收
 const SKIP_TOP = MANUAL ? Number(process.env.SKIP_TOP || 0) : 0;
-const picked = qualified.slice(SKIP_TOP, SKIP_TOP + CAP);
-log(`搜索返回 ${raw.length} 条${truncated ? "（触及单次上限）" : ""} · 没见过的 ${fresh.length} · 浏览≥${THRESHOLD} 且带媒体 ${normalized.length} · 种子里已有 ${stat.inSeeds} · 作者没提 Astra 6.3 ${stat.otherModel} · 只有图片 ${stat.noVideo} · 官方 / 平台账号 ${stat.platform} · 本次处理 ${picked.length}`);
+// 只判队列时（已追上进度）只取到期的；没轮到的原样留在队列里
+const queued = (caughtUp ? backlogDue : backlog).map((b) => b.candidate).filter((c) => !known.has(c.id) && !qualified.some((q) => q.id === c.id));
+const pool = [...qualified, ...queued].sort((a, b) => b.views - a.views);
+const picked = pool.slice(SKIP_TOP, SKIP_TOP + CAP);
+const overflow = pool.slice(SKIP_TOP + CAP);
+stat.fromBacklog = picked.filter((c) => queued.includes(c)).length;
+log(`搜索返回 ${raw.length} 条${truncated ? "（触及单次上限）" : ""} · 没见过的 ${fresh.length} · 浏览≥${THRESHOLD} 且带媒体 ${normalized.length} · 种子里已有 ${stat.inSeeds} · 作者没提 Astra 6.3 ${stat.otherModel} · 只有图片 ${stat.noVideo} · 官方 / 平台账号 ${stat.platform} · 留待队列 ${queued.length} · 本次处理 ${picked.length}`);
+if (overflow.length) log(`⚠️ 超出上限 ${CAP}：${overflow.length} 条存进 data/backlog.json，下次先判（不记成已判）`);
 const held = [];
+const retryLater = []; // 分类失败、抓不到作者回复的：下次重判
 
 if (picked.length) {
   // 一批失败就对半拆开再试，拆到单条还不行才放弃那一条；任何一步放弃都不让整次运行崩掉
@@ -154,7 +174,7 @@ if (picked.length) {
   const { done: cls, gaveUp: clsFail } = await batched(picked, { label: "分类", size: 15, bytes: 60000, maxTokens: 8000, call: workerJSON,
     build: (part) => `${clsPrompt}\n\n## Input\n\n${JSON.stringify(part.map(slim), null, 1)}`,
     validate: (j) => (j.some((x) => typeof x.keep !== "boolean" || !x.title_zh || !x.title_en) ? "missing fields" : null) });
-  for (const [id, why] of Object.entries(clsFail)) notes.push(`${id} 分类失败，本次跳过：${why}`);
+  for (const [id, why] of Object.entries(clsFail)) { notes.push(`${id} 分类失败，留到下次重判：${why}`); retryLater.push(picked.find((c) => c.id === id)); }
   const works = picked.filter((c) => { const k = cls[c.id]; if (!k) return false; if (!k.keep || !CATS.has(k.category)) { stat.notWork++; return false; } if (k.original === "repost") { stat.reposts++; return false; } return true; });
   log(`分类结果：作品 ${works.length} · 非作品 ${stat.notWork} · 转帖 ${stat.reposts}`);
 
@@ -176,12 +196,16 @@ if (picked.length) {
 
   // ── 3. 作者回复 ──
   const bundles = {};
-  for (const c of works) {
+  for (const c of [...works]) {
     try {
       if (!ck.threads[c.id]) { ck.threads[c.id] = c.replies > 0 ? await authorThread(c) : []; saveCk(); }
       bundles[c.id] = bundle(c, ck.threads[c.id]);
     }
-    catch (e) { bundles[c.id] = bundle(c, []); notes.push(`${c.id} 作者回复抓取失败：${String(e.message).slice(0, 80)}`); }
+    catch (e) {
+      // 抓不到作者回复就先不判：提示词常在回复里，硬判会上线成「无提示词」（12-23 Claude 库有 9 条就是这样），留到下次重判
+      notes.push(`${c.id} 作者回复抓取失败，留到下次重判：${String(e.message).slice(0, 80)}`);
+      retryLater.push(c); works.splice(works.indexOf(c), 1);
+    }
   }
 
   // ── 4. 定位提示词 + 对账（对不上的带着报错重试一次） ──
@@ -262,7 +286,7 @@ const summary = [
   `## GPT-6.3 Astra 合集每日收录 ${nowISO.slice(0, 10)}`, "",
   `窗口 ${new Date(from).toISOString().slice(0, 16)}Z → ${new Date(to).toISOString().slice(0, 16)}Z（发布时间）`, "",
   "| 项 | 数量 |", "|---|---|",
-  `| 搜索返回 | ${raw.length}${truncated ? "（触及上限）" : ""} |`, `| 没见过的 | ${fresh.length} |`, `| 浏览 ≥${THRESHOLD} 且带媒体 | ${normalized.length} |`, `| 种子里已有 | ${stat.inSeeds} |`, `| 作者没提 Astra 6.3 | ${stat.otherModel} |`, `| 只有图片、没有视频 | ${stat.noVideo} |`, `| 官方 / 平台账号 | ${stat.platform} |`, `| 本次处理（上限 ${CAP}） | ${picked.length} |`,
+  `| 搜索返回 | ${raw.length}${truncated ? "（触及上限）" : ""} |`, `| 没见过的 | ${fresh.length} |`, `| 浏览 ≥${THRESHOLD} 且带媒体 | ${normalized.length} |`, `| 种子里已有 | ${stat.inSeeds} |`, `| 作者没提 Astra 6.3 | ${stat.otherModel} |`, `| 只有图片、没有视频 | ${stat.noVideo} |`, `| 官方 / 平台账号 | ${stat.platform} |`, `| 本次处理（上限 ${CAP}） | ${picked.length}${stat.fromBacklog ? `（其中上次留下的 ${stat.fromBacklog}）` : ""} |`, `| 留到下次：超出上限 / 分类或抓回复失败 | ${overflow.length} / ${retryLater.length} |`,
   `| **上线：带提示词** | ${stat.published.length} |`, `| **上线：仅作品** | ${stat.publishedNoPrompt.length} |`, `| 终审（Opus）通过 / 否决 | ${stat.arbPublished.length} / ${stat.arbRejected.length} |`, `| 进待审队列（共 ${pending.length}） | ${stat.held.length} |`, `| 审核否决 | ${stat.rejected.length} |`, `| 非作品 / 转帖 | ${stat.notWork} / ${stat.reposts} |`, `| 其中被 Jev 捞回 | ${stat.rescued.length} |`,
   "", "| 消耗 | |", "|---|---|",
   ...costRows(),
@@ -280,7 +304,13 @@ wr("candidates.json", "[\n" + candidates.map((c) => JSON.stringify(c)).join(",\n
 wr("classified.json", "{\n" + Object.entries(classified).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n") + "\n}\n");
 wr("extracted.json", "[\n" + extracted.map((e) => JSON.stringify(e)).join(",\n") + "\n]\n");
 wr("pending.json", pending);
+// 留待队列 = 这次没轮到的 + 超出上限的 + 分类失败的；判过的（收了、否了、进了待终审）都不再留
+const queuedAtOf = new Map(backlogAll.map((b) => [b.candidate.id, b.queuedAt]));
+const inPool = new Set(pool.map((c) => c.id));
+const carried = backlog.filter((b) => !inPool.has(b.candidate.id)).map((b) => b.candidate);
+const heldIds = new Set(pending.map((p) => p.candidate.id));
+writeBacklog([...carried, ...overflow, ...retryLater.filter(Boolean)].filter((c) => !known.has(c.id) && !heldIds.has(c.id)).map((c) => ({ candidate: c, queuedAt: queuedAtOf.get(c.id) || nowISO })));
 wr("seen.json", "[" + [...seen].sort().map((s) => JSON.stringify(s)).join(",") + "]\n");
-if (!MANUAL) wr("state.json", { windowEnd: new Date(to).toISOString(), lastRunAt: nowISO, lastRun: { searched: raw.length, processed: picked.length, published: stat.published.length + stat.publishedNoPrompt.length, held: stat.held.length, credits: (cost.aisa.tweets + cost.direct.tweets) * 15, xdataCredits: cost.xdata.credits, xData: { direct: cost.direct.tweets, xdata: cost.xdata.tweets, aisa: cost.aisa.tweets, ...(cost.directDown ? { directDown: cost.directDown } : {}), ...(cost.xdataDown ? { xdataDown: cost.xdataDown } : {}), ...(cost.aisaDown ? { aisaDown: cost.aisaDown } : {}) } } });
+if (!MANUAL && !caughtUp) wr("state.json", { windowEnd: new Date(to).toISOString(), lastRunAt: nowISO, lastRun: { searched: raw.length, processed: picked.length, published: stat.published.length + stat.publishedNoPrompt.length, held: stat.held.length, credits: (cost.aisa.tweets + cost.direct.tweets) * 15, xdataCredits: cost.xdata.credits, xData: { direct: cost.direct.tweets, xdata: cost.xdata.tweets, aisa: cost.aisa.tweets, ...(cost.directDown ? { directDown: cost.directDown } : {}), ...(cost.xdataDown ? { xdataDown: cost.xdataDown } : {}), ...(cost.aisaDown ? { aisaDown: cost.aisaDown } : {}) } } });
 fs.rmSync(WORK, { recursive: true, force: true });
 log("\n✅ 已写入 data/");
