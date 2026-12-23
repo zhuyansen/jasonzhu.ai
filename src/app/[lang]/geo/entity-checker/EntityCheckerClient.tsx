@@ -143,7 +143,7 @@ export default function EntityCheckerClient({
   const runFreeAudit = useCallback(
     async (params: { entityName: string; companyName: string; domain: string; altName: string }) => {
       if (!params.entityName.trim()) {
-        setError(isZh ? "请先输入创始人、CEO 或品牌名称" : "Please enter a founder, CEO, or brand name.");
+        setError(isZh ? "请先输入创始人或 CEO 的姓名" : "Please enter a founder or CEO name.");
         return;
       }
       setLoading(true);
@@ -397,8 +397,8 @@ export default function EntityCheckerClient({
             </div>
             <p className="text-xs text-gray-600 leading-relaxed">
               {isZh
-                ? "含免费版全部 + 实时 Google SERP 前 10 & 知识面板 + ChatGPT 联网召回 vs 无联网参数记忆对照 + Google KG API。"
-                : "Everything in Free + live Google SERP Top-10 & Knowledge Panel + ChatGPT Web vs No-Web Parametric Memory + Google KG."}
+                ? "含免费版全部 + 实时 Google SERP 前 10 & 知识面板 + OpenAI 模型（API）联网 vs 不联网对照 + Google KG API。"
+                : "Everything in Free + live Google SERP Top-10 & Knowledge Panel + OpenAI models (API) with vs without web search + Google KG."}
             </p>
           </div>
         </div>
@@ -409,12 +409,12 @@ export default function EntityCheckerClient({
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-lg font-bold text-gray-900">
-              {isZh ? "免费测一测你的创始人 / 品牌 GEO 实体得分" : "Audit Your Founder or Brand GEO Entity Score"}
+              {isZh ? "免费测一测创始人 / CEO 的 GEO 实体得分" : "Check a Founder or CEO: GEO Entity Score"}
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
               {isZh
-                ? "约 6–10 秒出分｜先点下方 4 个预设 Demo 0 秒预览完整报告，或直接输入你的姓名与域名开始实时探测。"
-                : "~6–10s live audit · Preview any of the 4 instant demos below with 0 quota used, or enter your own details."}
+                ? "约 6–10 秒出分｜先点下方 4 个预设 Demo 0 秒预览完整报告，或直接输入你的姓名与域名开始实时探测。查的是人，品牌名请填在「公司 / 产品名」。"
+                : "~6–10s live audit · Preview any of the 4 instant demos below with 0 quota used, or enter your own details. It checks people: put a brand name in the Company field."}
             </p>
           </div>
         </div>
@@ -543,8 +543,8 @@ export default function EntityCheckerClient({
                     ? "正在跳转 Stripe…"
                     : "Opening Stripe…"
                   : isZh
-                    ? "$1 解锁高级版（SERP + ChatGPT）"
-                    : "Unlock $1 Pro (SERP + ChatGPT)"}
+                    ? "$1 解锁高级版（SERP + OpenAI 模型）"
+                    : "Unlock $1 Pro (SERP + OpenAI)"}
               </button>
           </div>
         </form>
@@ -559,8 +559,8 @@ export default function EntityCheckerClient({
         {proLoading && (
           <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800 font-medium">
             {isZh
-              ? "已确认 Stripe $1 付款！正在实时并发跑 Google SERP 前10 + ChatGPT 联网召回 vs 无联网参数记忆 + Google KG…"
-              : "Stripe $1 payment verified! Running live Google SERP Top-10 + ChatGPT Web Search vs Parametric Memory + Google KG…"}
+              ? "已确认 Stripe $1 付款！正在实时并发跑 Google SERP 前10 + OpenAI 模型联网 vs 不联网 + Google KG…"
+              : "Stripe $1 payment verified! Running live Google SERP Top-10 + OpenAI models with vs without web search + Google KG…"}
           </div>
         )}
 
@@ -585,7 +585,7 @@ export default function EntityCheckerClient({
                   onClick={startProCheckout}
                   className="inline-flex items-center rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 cursor-pointer"
                 >
-                  {isZh ? "$1 解锁高级版（含实时 SERP + ChatGPT 联网对照）→" : "Unlock $1 Pro (Live SERP + ChatGPT) →"}
+                  {isZh ? "$1 解锁高级版（含实时 SERP + OpenAI 模型联网对照）→" : "Unlock $1 Pro (Live SERP + OpenAI) →"}
                 </button>
                 <Link
                   href={`/${lang}/skills/geo-entity-gap-audit`}
@@ -713,6 +713,8 @@ export default function EntityCheckerClient({
                 <p className={`font-semibold ${report.deepseekRecall.ceoToCompanyOk ? "text-emerald-700" : "text-rose-600"}`}>
                   {!report.deepseekRecall.enabled
                     ? "—"
+                    : !report.deepseekRecall.entitySnippet
+                    ? isZh ? "没测出来" : "No answer"
                     : report.deepseekRecall.ceoToCompanyOk
                       ? isZh ? "命中实体" : "Matched"
                       : isZh ? "未命中 / 混淆" : "Missed / Drift"}
@@ -735,7 +737,7 @@ export default function EntityCheckerClient({
                 <p className="font-mono font-semibold text-gray-800">
                   {!report.domain
                     ? "—"
-                    : `${report.siteSignals.botProbes.filter((b) => !b.blocked).length} / ${report.siteSignals.botProbes.length} HTTP 200`}
+                    : `${report.siteSignals.botProbes.filter((b) => !b.blocked && !b.untested).length} / ${report.siteSignals.botProbes.length} HTTP 200${report.siteSignals.botProbes.some((b) => b.untested) ? (isZh ? "（有超时）" : " (timeouts)") : ""}`}
                 </p>
               </div>
             </div>
@@ -759,8 +761,8 @@ export default function EntityCheckerClient({
                   className="rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 cursor-pointer"
                 >
                   {isZh
-                    ? "升级 $1：加测实时 Google SERP + ChatGPT 联网 vs 参数记忆 →"
-                    : "Upgrade $1: Add Live Google SERP + ChatGPT Web vs Parametric →"}
+                    ? "升级 $1：加测实时 Google SERP + OpenAI 模型联网 vs 不联网 →"
+                    : "Upgrade $1: Add Live Google SERP + OpenAI Web vs No-Web →"}
                 </button>
               )}
               <button
@@ -773,7 +775,7 @@ export default function EntityCheckerClient({
             </div>
           </section>
 
-          {/* PRO TIER UNLOCKED SECTION: Live Google SERP + ChatGPT Web vs Parametric Delta */}
+          {/* PRO TIER UNLOCKED SECTION: Live Google SERP + OpenAI models with vs without web search */}
           {proData ? (
             <section className="rounded-2xl border-2 border-emerald-300 bg-gradient-to-br from-emerald-50/40 via-white to-white p-6 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
@@ -783,8 +785,8 @@ export default function EntityCheckerClient({
                   </span>
                   <h3 className="text-lg font-bold text-gray-900 mt-0.5">
                     {isZh
-                      ? "实时 Google SERP + ChatGPT 联网召回 vs 无联网参数记忆实测"
-                      : "Live Google SERP + ChatGPT Web Search vs Parametric Memory Delta"}
+                      ? "实时 Google SERP + OpenAI 模型联网 vs 不联网实测"
+                      : "Live Google SERP + OpenAI Models With vs Without Web Search"}
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-gray-500">
@@ -792,10 +794,10 @@ export default function EntityCheckerClient({
                 </span>
               </div>
 
-              {/* 1. ChatGPT Web Search vs No-Web Parametric Memory */}
+              {/* 1. OpenAI models (API), with vs without web search */}
               <div className="space-y-3">
                 <h4 className="text-sm font-bold text-gray-900">
-                  {isZh ? "A. ChatGPT 联网召回 vs 纯参数记忆（无联网）双通道对照" : "A. ChatGPT Live Web Search vs No-Web Parametric Memory"}
+                  {isZh ? "A. OpenAI 模型（API）联网 vs 不联网双通道对照" : "A. OpenAI Models (API): Live Web Search vs No Web"}
                 </h4>
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-900 font-medium">
                   {proData.chatgpt.recallGapDiagnosis[lang]}
@@ -811,7 +813,7 @@ export default function EntityCheckerClient({
                             : "bg-rose-50 text-rose-700"
                         }`}
                       >
-                        {proData.chatgpt.parametricMatched ? (isZh ? "参数命中" : "Matched") : isZh ? "缺失 / 漂移" : "Missed / Drift"}
+                        {!proData.chatgpt.parametricAnswer ? (isZh ? "没测出来" : "No answer") : proData.chatgpt.parametricMatched ? (isZh ? "参数命中" : "Matched") : isZh ? "缺失 / 漂移" : "Missed / Drift"}
                       </span>
                     </div>
                     <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-wrap">
@@ -829,7 +831,7 @@ export default function EntityCheckerClient({
                             : "bg-rose-50 text-rose-700"
                         }`}
                       >
-                        {proData.chatgpt.webSearchMatched ? (isZh ? "联网命中" : "Grounded") : isZh ? "未命中" : "Missed"}
+                        {!proData.chatgpt.webSearchAnswer ? (isZh ? "没测出来" : "No answer") : proData.chatgpt.webSearchMatched ? (isZh ? "联网命中" : "Grounded") : isZh ? "未命中" : "Missed"}
                       </span>
                     </div>
                     <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-wrap">
@@ -838,7 +840,7 @@ export default function EntityCheckerClient({
                     {proData.chatgpt.webCitations.length > 0 && (
                       <div className="pt-2 border-t border-gray-100">
                         <p className="text-[11px] font-semibold text-gray-500 mb-1">
-                          {isZh ? "ChatGPT 实时引用来源：" : "Live Cited URLs:"}
+                          {isZh ? "联网时引用的来源：" : "Live Cited URLs:"}
                         </p>
                         <ul className="space-y-1">
                           {proData.chatgpt.webCitations.map((c, idx) => (
@@ -966,13 +968,13 @@ export default function EntityCheckerClient({
                 </p>
                 <h4 className="text-sm font-bold text-gray-900">
                   {isZh
-                    ? "想看实时 Google SERP 前 10 占位 + ChatGPT 联网召回 vs 无联网参数记忆对比？"
-                    : "See Live Google SERP Top-10 + ChatGPT Web Search vs No-Web Parametric Memory Delta"}
+                    ? "想看实时 Google SERP 前 10 占位 + OpenAI 模型联网 vs 不联网对比？"
+                    : "See Live Google SERP Top-10 + OpenAI Models With vs Without Web Search"}
                 </h4>
                 <p className="text-xs text-gray-600">
                   {isZh
-                    ? "一次性 $1 通过 Stripe 即刻解锁 DataForSEO 实时 Google SERP、ChatGPT 双通道对照（含真实引用 URL）与 Google KG API 前 5 候选。"
-                    : "One-time $1 Stripe unlock runs live DataForSEO Google SERP, side-by-side ChatGPT Web vs Parametric probes (with cited URLs), and Google KG Top-5."}
+                    ? "一次性 $1 通过 Stripe 即刻解锁 DataForSEO 实时 Google SERP、OpenAI 模型双通道对照（含真实引用 URL）与 Google KG API 前 5 候选。"
+                    : "One-time $1 Stripe unlock runs live DataForSEO Google SERP, side-by-side OpenAI model probes with and without web search (with cited URLs), and Google KG Top-5."}
                 </p>
               </div>
               <button

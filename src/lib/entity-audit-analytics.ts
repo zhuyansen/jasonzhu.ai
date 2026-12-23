@@ -99,7 +99,7 @@ function deriveGaps(report: EntityAuditReport | null | undefined): string[] {
   if (report.siteSignals.auditedDomain) {
     if (!report.siteSignals.hasPersonSchema) gaps.push("No CEO Person JSON-LD");
     if (!report.siteSignals.entityInSsrHtml) gaps.push("Entity absent in SSR HTML");
-    if (report.siteSignals.botProbes.some((b) => b.blocked)) gaps.push("AI Bots WAF/HTTP Blocked");
+    if (report.siteSignals.botProbes.some((b) => b.blocked)) gaps.push("Refused AI-Bot Test Request");
     if (!report.siteSignals.llmsTxt) gaps.push("No /llms.txt");
   }
   if (report.deepseekRecall.enabled && !report.deepseekRecall.ceoToCompanyOk) {

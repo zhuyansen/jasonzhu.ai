@@ -84,8 +84,8 @@ export async function POST(request: NextRequest) {
     form.set(
       "line_items[0][price_data][product_data][description]",
       lang === "en"
-        ? "Live Google SERP Top-10 & Knowledge Panel + ChatGPT Live Web Search vs Parametric-Only Memory Delta + Google KG API"
-        : "含实时 Google SERP 前10与知识面板 + ChatGPT 联网召回 vs 无联网参数记忆实测 + Google 知识图谱 API"
+        ? "Live Google SERP Top-10 & Knowledge Panel + OpenAI models (API) with vs without web search + Google KG API"
+        : "含实时 Google SERP 前10与知识面板 + OpenAI 模型（API）联网 vs 不联网实测 + Google 知识图谱 API"
     );
     form.set("line_items[0][quantity]", "1");
     form.set("metadata[product]", "geo_entity_audit_pro_1usd");

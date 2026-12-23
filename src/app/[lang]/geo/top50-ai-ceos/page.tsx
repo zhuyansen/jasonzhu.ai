@@ -26,8 +26,8 @@ export async function generateMetadata({
         ? `a16z Top 50 AI 公司 CEO 实体得分榜（${data.issue}）+ 免费 GEO 实体体检 — Jason Zhu GEO`
         : `a16z Top 50 Gen AI CEOs Entity Health Index (${data.issue}) + Free GEO Entity Checker — Jason Zhu GEO`,
       description: isZh
-        ? `实测 a16z 全球前 50 生成式 AI 产品的 44 位 CEO 实体健康度：平均 ${data.summary.avg_score_50_products}/100，仅 ${data.summary.person_schema_pct}% 官网有 CEO Person JSON-LD，中国出海 AI CEO 均分比美国低 ${(data.summary.us_origin_avg - data.summary.cn_origin_avg).toFixed(1)} 分。内嵌 DeepSeek 免费实体体检（游客 1 次 / 登录 3 次）与 $1 实时 SERP + ChatGPT 高级版。`
-        : `Empirical GEO Entity Health Audit of all 50 a16z Top 50 Gen AI Web Products (44 unique CEOs): ${data.summary.avg_score_50_products}/100 avg, only ${data.summary.person_schema_pct}% ship CEO Person JSON-LD, ${data.summary.ai_bots_blocked_pct}% refused our AI-bot test requests. Includes live free DeepSeek Entity Checker + $1 Pro Google SERP & ChatGPT audit.`,
+        ? `实测 a16z 全球前 50 生成式 AI 产品的 44 位 CEO 实体健康度：平均 ${data.summary.avg_score_50_products}/100，仅 ${data.summary.person_schema_pct}% 官网有 CEO Person JSON-LD，中国出海 AI CEO 均分比美国低 ${(data.summary.us_origin_avg - data.summary.cn_origin_avg).toFixed(1)} 分。内嵌 DeepSeek 免费实体体检（游客 1 次 / 登录 3 次）与 $1 实时 SERP + OpenAI 模型高级版。`
+        : `Empirical GEO Entity Health Audit of all 50 a16z Top 50 Gen AI Web Products (44 unique CEOs): ${data.summary.avg_score_50_products}/100 avg, only ${data.summary.person_schema_pct}% ship CEO Person JSON-LD, ${data.summary.ai_bots_blocked_pct}% refused our AI-bot test requests. Includes live free DeepSeek Entity Checker + $1 Pro Google SERP & OpenAI model audit.`,
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {

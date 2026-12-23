@@ -21,11 +21,11 @@ export async function generateMetadata({
   return withSocialCards(
     {
       title: isZh
-        ? "免费创始人与品牌 GEO 实体体检工具（DeepSeek 免费版 + $1 实时 SERP / ChatGPT 深度版）— Jason Zhu GEO"
-        : "Free Founder & Brand GEO Entity Checker (DeepSeek Free + $1 Live SERP & ChatGPT Pro) — Jason Zhu GEO",
+        ? "免费创始人 / CEO GEO 实体体检工具（DeepSeek 免费版 + $1 实时 SERP / OpenAI 模型深度版）— Jason Zhu GEO"
+        : "Free Founder & CEO GEO Entity Checker (DeepSeek Free + $1 Live SERP & OpenAI Pro) — Jason Zhu GEO",
       description: isZh
-        ? "未登录免费体验 1 次，留邮箱或登录再享 3 次免费 DeepSeek 实体体检（含零 JS JSON-LD、Wikidata、AI 爬虫与一键补丁）；$1 升级高级版解锁实时 Google SERP 前10、知识面板与 ChatGPT 联网 vs 无联网参数记忆实测。"
-        : "1 free guest run, then 3 more with just an email or a free sign-in, powered by DeepSeek + live Wikidata, zero-JS JSON-LD & AI bot probes. Upgrade for $1 to unlock live Google SERP Top-10, Knowledge Panel, and ChatGPT Web Search vs Parametric Memory delta.",
+        ? "未登录免费体验 1 次，留邮箱或登录再享 3 次免费 DeepSeek 实体体检（含零 JS JSON-LD、Wikidata、AI 爬虫与一键补丁）；$1 升级高级版解锁实时 Google SERP 前10、知识面板与 OpenAI 模型联网 vs 不联网实测。"
+        : "1 free guest run, then 3 more with just an email or a free sign-in, powered by DeepSeek + live Wikidata, zero-JS JSON-LD & AI bot probes. Upgrade for $1 to unlock live Google SERP Top-10, Knowledge Panel, and OpenAI models with vs without web search.",
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {
@@ -60,15 +60,15 @@ export default async function GeoEntityCheckerPage({
     ? [
         {
           q: "GEO 实体体检工具是免费的吗？免费版与 $1 高级版有什么区别？",
-          a: "免费版无需订阅：未登录访客可免费体验 1 次实时体检，之后留个邮箱（不用注册）或登录账号，再免费体验 3 次；页面首屏还提供 4 个不扣额度的预设 Demo（Dario Amodei、Mati Staniszewski、Liang Wenfeng、Red Xiao）。免费版由 DeepSeek 驱动无联网参数盲测，并实时核验 Wikidata、官网零 JS JSON-LD、AI 爬虫放行情况与一键修复补丁。$1 为单次付费解锁（非自动续费订阅），额外解锁实时 Google SERP 前 10 名、Google 知识面板核验，以及 ChatGPT 联网搜索召回 vs 无联网参数记忆的双通道对比实测。",
+          a: "免费版无需订阅：未登录访客可免费体验 1 次实时体检，之后留个邮箱（不用注册）或登录账号，再免费体验 3 次；页面首屏还提供 4 个不扣额度的预设 Demo（Dario Amodei、Mati Staniszewski、Liang Wenfeng、Red Xiao）。免费版由 DeepSeek 驱动无联网参数盲测，并实时核验 Wikidata、官网零 JS JSON-LD、AI 爬虫放行情况与一键修复补丁。$1 为单次付费解锁（非自动续费订阅），额外解锁实时 Google SERP 前 10 名、Google 知识面板核验，以及 OpenAI 模型（API，联网用 gpt-4o-mini，不联网用 gpt-4.1-mini；不是 ChatGPT 应用本身）的双通道对比实测。",
         },
         {
           q: "评分和底层实测数据来自哪里？什么时候发布的？",
-          a: "本工具与 a16z Top 50 Gen AI 产品 CEO 实体健康度榜于 2026 年 12 月发布，基于开源技能 geo-entity-gap-audit。所有得分均由实时 HTTP/API 探针计算，不编造数据：包括官方域名零 JS HTML 解析（Person/Organization/sameAs JSON-LD）、Wikidata 实体 QID 与 Wikipedia 词条核验、robots.txt AI 爬虫策略探测、DeepSeek 无联网盲测，以及（Pro 版）实时 Google SERP 与 OpenAI ChatGPT 联网/无联网对照实测。",
+          a: "本工具与 a16z Top 50 Gen AI 产品 CEO 实体健康度榜于 2026 年 12 月发布，基于开源技能 geo-entity-gap-audit。所有得分均由实时 HTTP/API 探针计算，不编造数据：包括官方域名零 JS HTML 解析（Person/Organization/sameAs JSON-LD）、Wikidata 实体 QID 与 Wikipedia 词条核验、robots.txt AI 爬虫策略探测、DeepSeek 无联网盲测，以及（Pro 版）实时 Google SERP 与 OpenAI 模型（API）联网/不联网对照实测。",
         },
         {
           q: "这个工具适合谁？有哪些明确不做的边界？",
-          a: "适合独立开发者、SaaS 创始人、出海 AI 产品团队与需要排查「AI 认错创始人/品牌撞名」的 B2B 团队。本工具明确不做黑帽外链群发、不保证立即修改第三方模型权重、也不会在未经授权时替你注册账号或提交 Wikidata 词条；它提供可验证的差距诊断与可复制的 JSON-LD / 同义消歧修复代码。",
+          a: "适合独立开发者、SaaS 创始人、出海 AI 产品团队，以及想知道「AI 会不会把创始人认错」的 B2B 团队。它查的是人，不支持直接查品牌名：请填创始人或 CEO 的姓名，公司名填在单独一栏。AI 爬虫这一项是从我们的服务器带爬虫 UA 发的测试请求，超时会写「没测出来」，被拒也不等于真爬虫进不去。本工具明确不做黑帽外链群发、不保证立即修改第三方模型权重、也不会在未经授权时替你注册账号或提交 Wikidata 词条；它提供可验证的差距诊断与可复制的 JSON-LD / 同义消歧修复代码。",
         },
         {
           q: "为什么我的品牌在 Google 能搜到，但 ChatGPT / DeepSeek 仍然答错或张冠李戴？",
@@ -78,15 +78,15 @@ export default async function GeoEntityCheckerPage({
     : [
         {
           q: "Is the GEO Entity Checker free? What is the exact boundary between Free and $1 Pro?",
-          a: "Yes — no subscription is required. Guests get 1 free live audit, then 3 more with just an email (no sign-up) or a free sign-in, and anyone can click 4 instant zero-quota demo snapshots (Dario Amodei, Mati Staniszewski, Liang Wenfeng, Red Xiao) right above the fold. The Free tier runs DeepSeek blind parametric recall plus live Wikidata, zero-JS JSON-LD, and AI crawler probes with copy-paste fix patches. The $1 Pro upgrade is a one-time payment (not recurring) that unlocks live Google SERP Top-10, Knowledge Panel checks, and ChatGPT Web Search vs No-Web Parametric Memory delta testing.",
+          a: "Yes — no subscription is required. Guests get 1 free live audit, then 3 more with just an email (no sign-up) or a free sign-in, and anyone can click 4 instant zero-quota demo snapshots (Dario Amodei, Mati Staniszewski, Liang Wenfeng, Red Xiao) right above the fold. The Free tier runs DeepSeek blind parametric recall plus live Wikidata, zero-JS JSON-LD, and AI crawler probes with copy-paste fix patches. The $1 Pro upgrade is a one-time payment (not recurring) that unlocks live Google SERP Top-10, Knowledge Panel checks, and a side-by-side test of OpenAI models through the API, with web search (gpt-4o-mini) and without it (gpt-4.1-mini). It does not query the ChatGPT app itself.",
         },
         {
           q: "What live data sources power the score, and when was this benchmark published?",
-          a: "Released in December 2026 alongside the a16z Top 50 Gen AI Web Product CEOs Entity Health Index and powered by the open-source geo-entity-gap-audit skill. Every score is computed from live checks: zero-JS HTML inspection of Person/Organization/sameAs JSON-LD, live Wikidata QID and Wikipedia lookup, robots.txt AI crawler access checks, DeepSeek no-web recall, and (in Pro) live Google SERP plus dual-channel ChatGPT web-enabled vs no-web memory probes.",
+          a: "Released in December 2026 alongside the a16z Top 50 Gen AI Web Product CEOs Entity Health Index and powered by the open-source geo-entity-gap-audit skill. Every score is computed from live checks: zero-JS HTML inspection of Person/Organization/sameAs JSON-LD, live Wikidata QID and Wikipedia lookup, robots.txt AI crawler access checks, DeepSeek no-web recall, and (in Pro) live Google SERP plus OpenAI model probes (API) with and without web search.",
         },
         {
           q: "Who is this tool built for, and what does it explicitly NOT do?",
-          a: "It is built for indie founders, SaaS CEOs, global AI product teams, and marketers diagnosing brand or founder entity collisions in AI answers. It explicitly does NOT sell backlink spam, does NOT promise instant changes to frozen LLM weights, and does NOT auto-submit Wikipedia/Wikidata edits on your behalf; it outputs verifiable gap evidence and copy-ready JSON-LD and disambiguation patches.",
+          a: "It is built for indie founders, SaaS CEOs, global AI product teams, and marketers who want to know whether AI answers mix up a founder with someone else. It checks people, not brand names: enter a founder or CEO, and put the company in its own field. The crawler check sends test requests with AI bot user agents from our server; a timeout is reported as untested, and a refusal does not prove the real bots are shut out. It explicitly does NOT sell backlink spam, does NOT promise instant changes to frozen LLM weights, and does NOT auto-submit Wikipedia/Wikidata edits on your behalf; it outputs verifiable gap evidence and copy-ready JSON-LD and disambiguation patches.",
         },
         {
           q: "Why does Google rank my site while ChatGPT or DeepSeek still misidentifies my brand or founder?",
@@ -108,7 +108,7 @@ export default async function GeoEntityCheckerPage({
         author: { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME },
         offers: [
           { "@type": "Offer", price: "0", priceCurrency: "USD", name: "Free Tier (1 guest run, then 3 with email or sign-in; DeepSeek + Live HTTP/Wikidata)" },
-          { "@type": "Offer", price: "1.00", priceCurrency: "USD", name: "Pro One-Time Audit (Live Google SERP + ChatGPT Web vs Parametric)" },
+          { "@type": "Offer", price: "1.00", priceCurrency: "USD", name: "Pro One-Time Audit (Live Google SERP + OpenAI models with vs without web search)" },
         ],
       },
       {
@@ -166,15 +166,15 @@ export default async function GeoEntityCheckerPage({
 
       <header className="mb-8 space-y-3">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-          {isZh ? "FREE DEEPSEEK TIER · $1 PRO LIVE SERP + CHATGPT" : "FREE DEEPSEEK TIER · $1 PRO LIVE SERP + CHATGPT"}
+          {isZh ? "FREE DEEPSEEK TIER · $1 PRO LIVE SERP + OPENAI MODELS" : "FREE DEEPSEEK TIER · $1 PRO LIVE SERP + OPENAI MODELS"}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">
-          {isZh ? "创始人与品牌 GEO 实体健康度体检" : "Founder & Brand GEO Entity Health Checker"}
+          {isZh ? "创始人 / CEO GEO 实体健康度体检" : "Founder & CEO GEO Entity Health Checker"}
         </h1>
         <p className="text-base text-gray-600 leading-relaxed max-w-3xl">
           {isZh
-            ? "基于开源 geo-entity-gap-audit 技能：未登录可免费体验 1 次，留邮箱或登录再体验 3 次（DeepSeek 无联网盲测 + Wikidata + 零 JS JSON-LD + AI 爬虫实测 + 一键 JSON-LD 补丁）；升级 $1 解锁实时 Google SERP 前10、知识面板与 ChatGPT 联网召回 vs 无联网参数记忆双通道实测。"
-            : "Powered by our open-source geo-entity-gap-audit skill: 1 free guest audit, then 3 more with an email or a free sign-in (DeepSeek blind recall + Wikidata + zero-JS JSON-LD + AI bot probes + copy-paste patch). Unlock $1 Pro for live Google SERP Top-10, Knowledge Panel, and ChatGPT Web Search vs No-Web Parametric Memory."}
+            ? "基于开源 geo-entity-gap-audit 技能：未登录可免费体验 1 次，留邮箱或登录再体验 3 次（DeepSeek 无联网盲测 + Wikidata + 零 JS JSON-LD + AI 爬虫实测 + 一键 JSON-LD 补丁）；升级 $1 解锁实时 Google SERP 前10、知识面板与 OpenAI 模型（API）联网 vs 不联网双通道实测。"
+            : "Powered by our open-source geo-entity-gap-audit skill: 1 free guest audit, then 3 more with an email or a free sign-in (DeepSeek blind recall + Wikidata + zero-JS JSON-LD + AI bot probes + copy-paste patch). Unlock $1 Pro for live Google SERP Top-10, Knowledge Panel, and OpenAI models (API) with vs without web search."}
         </p>
       </header>
 

@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 3. Run Base (Zero-JS + Wikidata + AI Bots + DeepSeek) + Pro (DataForSEO SERP + ChatGPT Web vs Parametric + Google KG) in parallel
+    // 3. Run Base (Zero-JS + Wikidata + AI Bots + DeepSeek) + Pro (DataForSEO SERP + OpenAI models web vs no-web + Google KG) in parallel
     const [base, pro] = await Promise.all([
       runLiveEntityAudit({ entityName, companyName, domain, altName }),
       runProEntityAudit({ entityName, companyName, domain, altName }),

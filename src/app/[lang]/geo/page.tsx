@@ -177,7 +177,7 @@ export default async function JasonZhuGeoHubPage({
             href={`/${lang}/geo/top50-ai-ceos#entity-checker`}
             className="rounded-lg bg-emerald-700 text-white px-3.5 py-2 hover:bg-emerald-800 transition-colors"
           >
-            {isEn ? "Free GEO Entity Checker (DeepSeek + $1 Pro) →" : "免费测 CEO / 品牌 GEO 实体得分 →"}
+            {isEn ? "Free GEO Entity Checker (DeepSeek + $1 Pro) →" : "免费测创始人 / CEO GEO 实体得分 →"}
           </Link>
           <Link
             href={`/${lang}/go-global/ai-readiness`}
