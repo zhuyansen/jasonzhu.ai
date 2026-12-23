@@ -260,7 +260,7 @@ export default function AnswerIndexView({
                 </p>
                 <p className="mt-0.5 text-xs text-gray-500">
                   {isZh
-                    ? `但在当前 AI 回答里的出现率仅为 ${highestAiShareBrand.presence_pct}%（\$20 跨国订阅实测扣费 ${highestAiShareBrand.real_world?.fee_20usd_taken || "—"}）`
+                    ? `但在当前 AI 回答里的出现率仅为 ${highestAiShareBrand.presence_pct}%（\$20 跨国订阅扣费 ${highestAiShareBrand.real_world?.fee_20usd_taken || "—"}）`
                     : `Yet appears in ${highestAiShareBrand.presence_pct}% of AI answers ($20 cross-border sub fee: ${highestAiShareBrand.real_world?.fee_20usd_taken || "—"})`}
                 </p>
               </div>
@@ -424,7 +424,7 @@ export default function AnswerIndexView({
 
         <p className="text-xs text-gray-400 leading-relaxed">
           {isZh
-            ? "口径说明：「AI 出现率」指回答正文提到该平台或引用其官网的比例；「核心推荐率」指被列为加粗要点/首要候选选项的比例；「真实新增卖家」与「AI 产品占比」来自本站 20 万条托管结账链接数据集（DOI: 10.5281/zenodo.24386242），「$20 订阅实扣」来自跨国 AI SaaS 实测费率数据集（DOI: 10.5281/zenodo.24387071）。"
+            ? "口径说明：「AI 出现率」指回答正文提到该平台或引用其官网的比例；「核心推荐率」指被列为加粗要点/首要候选选项的比例；「真实新增卖家」与「AI 产品占比」来自本站 20 万条托管结账链接数据集（DOI: 10.5281/zenodo.24386242），「$20 订阅实扣」来自跨国 AI SaaS 费用拆分数据集（DOI: 10.5281/zenodo.24387071）。"
             : "Definitions: AI Presence counts answers naming the platform or citing its domain; Shortlisted counts answers presenting it as a primary bolded option. Real-world adoption comes from our 200k hosted checkout links dataset (DOI: 10.5281/zenodo.24386242); $20 fees come from our itemized cross-border benchmark (DOI: 10.5281/zenodo.24387071)."}
         </p>
       </section>
@@ -708,7 +708,7 @@ export default function AnswerIndexView({
             >
               {isZh
                 ? "关联工作论文：20 万条独立开发收款链接与 MoR 迁移"
-                : "Working Paper: 200k Indie Payments & MoR Shift (DOI 10.5281/zenodo.24420870)"}
+                : "Working Paper: 200k Checkout Links & MoR Shift (DOI 10.5281/zenodo.24420870)"}
             </Link>
             <Link
               href={`/${lang}/go-global/weekly`}

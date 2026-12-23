@@ -32,7 +32,7 @@ export default function GeoCoreLinksCard({ lang, compact = false }: Props) {
     {
       href: `/${lang}/geo/ai-readiness-100`,
       title: isZh ? "Top 100 AI 可读性实测榜" : "Top 100 AI Readiness Index",
-      desc: isZh ? "100 家 AI SaaS 的 26 项爬虫与 Schema 实测" : "26-check crawler & Schema audit of 100 AI SaaS",
+      desc: isZh ? "100 家 AI SaaS 的 28 项爬虫与 Schema 实测" : "28-check crawler & Schema audit of 100 AI SaaS",
     },
   ];
 
@@ -54,7 +54,7 @@ export default function GeoCoreLinksCard({ lang, compact = false }: Props) {
     },
     {
       href: `/${lang}/research/ai-agent-skills-mcp-supply-chain-security-2026`,
-      title: isZh ? "13 万 Agent Skills 安全审计论文" : "130K Agent Skills & MCP Security Paper",
+      title: isZh ? "13 万 Agent Skills 安全评级论文" : "130K Agent Skills & MCP Security Paper",
       desc: isZh ? "MCP / Agent Skills 供应链安全实证数据" : "Empirical supply-chain audit of MCP & Agent Skills",
     },
   ];

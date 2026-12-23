@@ -33,7 +33,7 @@ export async function generateMetadata({
         : "学术工作论文与开源数据集 — Jason Zhu",
       description: isEn
         ? "Empirical working papers (PDF, SSRN & Zenodo DOIs) and CC-BY-4.0 open datasets on indie SaaS payment infrastructure (200k checkout links), $20 MoR fees, AI agent skills security (105k–130k), and backlink spam detection."
-        : "Jason Zhu（祝彦森）公开发表的英文实证工作论文（PDF、SSRN 与 Zenodo DOI）及 CC-BY-4.0 开源数据集：20 万独立开发者支付普查、$20 MoR 费率审计、105K–130K AI Agent Skills 安全审计与垃圾外链数据库。",
+        : "Jason Zhu（祝彦森）公开发表的英文实证工作论文（PDF、SSRN 与 Zenodo DOI）及 CC-BY-4.0 开源数据集：20 万条收款链接普查、$20 MoR 费用拆分、105K–130K AI Agent Skills 安全评级数据与垃圾外链数据库。",
       alternates: {
         canonical: `${SITE_URL}/${lang}/research`,
         languages: {
@@ -183,7 +183,7 @@ export default async function ResearchPage({
             <p className="text-sm text-gray-600 leading-relaxed">
               {isEn
                 ? "Live ChatGPT, Perplexity, Gemini, and Google AI Mode recommendations across Paddle, Stripe, Lemon Squeezy, Polar, Creem, and Dodo Payments — overlaid with 200k real checkout links and $20 fee data."
-                : "基于 20 道海外英文收款采购题四引擎多轮采样，量化 Paddle、Stripe、Lemon Squeezy、Polar、Creem、Dodo Payments 的真实推荐率，叠加 20 万条收款链接与 $20 实测费率对照。"}
+                : "基于 20 道海外英文收款采购题四引擎多轮采样，量化 Paddle、Stripe、Lemon Squeezy、Polar、Creem、Dodo Payments 的真实推荐率，叠加 20 万条收款链接与 $20 费用拆分对照。"}
             </p>
             <span className="inline-block mt-3 text-sm font-medium text-blue-700">
               {isEn ? "Open payments index →" : "查看收款平台月榜 →"}

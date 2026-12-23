@@ -168,7 +168,7 @@ const TIERS: Array<{
     itemsEn: [
       { icon: "radar", title: "X Trend Radar Skill", desc: "Track breaking AI topics and draft on-voice tweets daily", tag: "X Growth" },
       { icon: "share", title: "Multi-Platform Distribution Skill", desc: "Write once and ship to X, WeChat, and RedNote", tag: "X Growth" },
-      { icon: "search", title: "AgentSkillsHub Pro Search", desc: "Deep-search 288K audited skills & MCP servers without reinventing the wheel", tag: "Tools" },
+      { icon: "search", title: "AgentSkillsHub Pro Search", desc: "Deep-search 288K+ indexed skills & MCP servers without reinventing the wheel", tag: "Tools" },
       { icon: "book", title: "AIP Go-Global Playbook (Member Ed.)", desc: "94 continuously updated pages on X growth, payments, and GEO", tag: "GEO" },
       { icon: "mic", title: "Bi-Weekly Closed-Door Teardowns", desc: "Real traffic, AI citation, and conversion numbers — no theory fluff", tag: null },
       { icon: "briefcase", title: "GoSail Lab Sponsorship Fast-Track", desc: "500+ X followers unlocks paid AI product campaigns (15+ executed)", tag: "Monetize" },
@@ -243,7 +243,7 @@ const DELIVERABLE_PILLARS_EN = [
     icon: "search" as IconKey,
     eyebrow: "02 · Go-Global & GEO",
     title: "First-hand benchmarks instead of recycled advice",
-    desc: "Cross-border payment/MoR data, company setup logs, GEO playbooks, and AgentSkillsHub Pro deep search across 288K audited repos.",
+    desc: "Cross-border payment/MoR data, company setup logs, GEO playbooks, and AgentSkillsHub Pro deep search across 288K+ indexed repos.",
     tags: ["GEO Audits", "Payments & MoR", "288K Skills Search"],
   },
   {
@@ -364,7 +364,7 @@ export default function ClubClient({
               ["4,500+", isZh ? "邮件订阅者" : "Subscribers"],
               ["15+", isZh ? "GoSail Lab 已落地商单" : "Campaigns shipped"],
               ["68.7%", isZh ? "X 训练营完课打卡率" : "X bootcamp completion"],
-              ["288K+", isZh ? "安全审计开源 Skills" : "Audited AI skills"],
+              ["288K+", isZh ? "可深搜的开源 Skills" : "Searchable AI skills"],
             ].map(([n, l]) => (
               <div key={l} className="text-center">
                 <div className="text-2xl font-bold text-gray-900 tabular-nums">{n}</div>

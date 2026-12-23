@@ -34,7 +34,7 @@ export async function generateMetadata({
         ? `独立开发 / AI SaaS 收款与 MoR 平台英文 AI 推荐月榜（${data.issue}）— Jason Zhu GEO`
         : `AI SaaS Payments & MoR Answer Index (${data.issue}) — Jason Zhu GEO`,
       description: isZh
-        ? `${data.methodology.total_valid_answers} 份实时英文 AI 回答实测：Stripe、Paddle、Lemon Squeezy、Polar、Creem、Dodo Payments 在四大 AI 中的推荐率，叠加 20 万条真实收款链接与 $20 实测费率对比。`
+        ? `${data.methodology.total_valid_answers} 份实时英文 AI 回答实测：Stripe、Paddle、Lemon Squeezy、Polar、Creem、Dodo Payments 在四大 AI 中的推荐率，叠加 20 万条真实收款链接与 $20 费用拆分对比。`
         : `${data.methodology.total_valid_answers} live AI answers across ChatGPT, Perplexity, Gemini, and Google AI Mode ranking Stripe, Paddle, Lemon Squeezy, Polar, Creem, and Dodo Payments — compared with 200k real checkout links and $20 subscription fees.`,
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,

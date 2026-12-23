@@ -45,7 +45,7 @@ const SITE_URL = "https://jasonzhu.ai";
 const EN_SEO_TITLES: Record<string, string> = {
   "indie-payments-report-2026": "2026 Indie Payments Report: 200,000 Checkout Links Analyzed",
   "choose-payment-platform-2026": "Best Indie Payment Platforms (2026): 8 Compared + 200K Data",
-  "agent-skill-security-audit-200": "AI Agent Skills Security Audit: 97.8% Had No Grade (2026)",
+  "agent-skill-security-audit-200": "AI Agent Skills Security: 97.8% Had No Grade (June 2026)",
 };
 
 /**

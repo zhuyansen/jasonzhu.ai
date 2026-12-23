@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
+import { CLINIC_CHECKS } from "@/lib/check-counts";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import {
@@ -227,8 +228,8 @@ export default async function GeoSkillsIndexPage({
             </p>
             <h2 className="text-xl font-bold text-gray-900 mb-1.5">
               {isZh
-                ? "免费跑一次 26 项 AI 可读性扫描，或预约 30 天 GEO / 实体建设 Sprint"
-                : "Run a Free 26-Check AI Readiness Scan or Book a 30-Day GEO / Entity Sprint"}
+                ? `免费跑一次 ${CLINIC_CHECKS} 项 AI 可读性扫描，或预约 30 天 GEO / 实体建设 Sprint`
+                : `Run a Free ${CLINIC_CHECKS}-Check AI Readiness Scan or Book a 30-Day GEO / Entity Sprint`}
             </h2>
             <p className="text-sm text-gray-600 max-w-2xl">
               {isZh

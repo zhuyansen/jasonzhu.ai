@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
+import { CLINIC_CHECKS } from "@/lib/check-counts";
 import { withSocialCards } from "@/lib/social";
 import { AUTHOR_NAME, PERSON_ID, SITE_URL } from "@/lib/profiles";
 import {
@@ -225,7 +226,7 @@ export default async function GeoSkillDetailPage({
         <p className="text-sm text-gray-600 mb-4">
           {isZh
             ? "如果你的 SaaS / AI 产品团队正在推进 GEO、知识图谱实体消歧或 AI 搜索获客，可以先用免费扫描器测一下域名得分，或直接发域名预约 Jason Zhu (Yansen Zhu) 出具 1 页实体缺口诊断书。"
-            : "If your SaaS or AI product team is investing in GEO, Knowledge Graph disambiguation, or AI search acquisition, run our live 26-check scanner first or send your domain for a 1-page Entity Gap Audit from Jason Zhu (Yansen Zhu)."}
+            : `If your SaaS or AI product team is investing in GEO, Knowledge Graph disambiguation, or AI search acquisition, run our live ${CLINIC_CHECKS}-check scanner first or send your domain for a 1-page Entity Gap Audit from Jason Zhu (Yansen Zhu).`}
         </p>
         <div className="flex flex-wrap gap-2.5">
           {skill.relatedLinks.map((lnk) => (

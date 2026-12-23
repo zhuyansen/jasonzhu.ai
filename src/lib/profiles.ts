@@ -130,7 +130,7 @@ export const WORKS: Work[] = [
   {
     id: "https://doi.org/10.5281/zenodo.24387073",
     type: "Dataset",
-    label: "Dataset: AI agent skills security audit, summary table",
+    label: "Dataset: AI agent skills security-grade coverage, summary table",
     name: "Security-Grade Coverage in the Agent Skills Hub Catalog: June 2026 Snapshot (105,000+ Entries) and November 2026 Count",
     description: "Share of the Agent Skills Hub catalog with a security grade in a June 2026 snapshot (105,000+ entries), with the catalog count of November 2026.",
     url: "https://zenodo.org/records/24387073",

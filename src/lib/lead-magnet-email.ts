@@ -128,7 +128,7 @@ export async function sendPromptsEnWelcomeEmail(
 <p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#111827;text-transform:uppercase;letter-spacing:0.04em">If you're building with AI agents or shipping an AI SaaS</p>
 <ul style="margin:0 0 22px;padding-left:18px;font-size:14px;line-height:1.75;color:#374151">
   <li style="margin-bottom:8px"><a href="${skillsHubUrl}" style="color:#2563eb;font-weight:600;text-decoration:none">Agent Skills Hub</a> — 130,000+ open-source Claude Code skills &amp; MCP servers graded with an open 44-rule security rubric (so you don't install unsafe skills).</li>
-  <li style="margin-bottom:8px"><a href="${paymentsPaperUrl}" style="color:#2563eb;font-weight:600;text-decoration:none">200,000 Indie Checkout Links &amp; $20 MoR Fee Audit (PDF + CSV)</a> — real net take-home comparison across Stripe, Polar, Dodo Payments, Creem, Paddle, and Waffo.</li>
+  <li style="margin-bottom:8px"><a href="${paymentsPaperUrl}" style="color:#2563eb;font-weight:600;text-decoration:none">200,000 Checkout Links &amp; $20 MoR Fee Breakdown (PDF + CSV)</a> — real net take-home comparison across Stripe, Polar, Dodo Payments, Creem, Paddle, and Waffo.</li>
   <li><a href="${githubUrl}" style="color:#2563eb;font-weight:600;text-decoration:none">GitHub: awesome-opus-5.5-video</a> — open dataset of 2,900+ prompt works updated daily.</li>
 </ul>
 <p style="margin:0 0 20px;font-size:14px;line-height:1.7;color:#4b5563">I'll only email you when there's a standout new prompt or benchmark worth trying. Building something with Claude or launching an AI product globally? Hit reply — I read every message.</p>
@@ -141,7 +141,7 @@ export async function sendPromptsEnWelcomeEmail(
     top50Url,
     "Two other open resources I maintain if you're building with AI:",
     `- Agent Skills Hub (130,000+ audited Claude Code skills & MCP servers): ${skillsHubUrl}`,
-    `- 200,000 Indie Checkout Links & $20 MoR Fee Audit (Working Paper PDF + CC-BY CSV): ${paymentsPaperUrl}`,
+    `- 200,000 Checkout Links & $20 MoR Fee Breakdown (Working Paper PDF + CC-BY CSV): ${paymentsPaperUrl}`,
     `- GitHub open prompt dataset: ${githubUrl}`,
     "I'll only email when there's a standout new prompt or benchmark worth trying. Hit reply anytime — I read every email.",
     unsub ? `Jason Zhu · JasonZhu.AI\nUnsubscribe: ${unsub.page}` : "Jason Zhu · JasonZhu.AI",

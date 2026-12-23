@@ -23,13 +23,13 @@ const CORE_TOOLS: {
   passageEn: string;
 }[] = [
   {
-    titleZh: "AI 网站急诊室（26 项 AI 就绪度 + L6 前沿探针 + 14 天复测）",
-    titleEn: "AI Readiness Clinic (26-Check GEO Audit + L6 Watchlist + 14-Day Re-Check)",
+    titleZh: "AI 网站急诊室（28 项 AI 就绪度 + L6 前沿探针 + 14 天复测）",
+    titleEn: "AI Readiness Clinic (28-Check GEO Audit + L6 Watchlist + 14-Day Re-Check)",
     urlZh: `${SITE_URL}/zh/go-global/ai-readiness`,
     urlEn: `${SITE_URL}/en/go-global/ai-readiness`,
     keywords: "ai readiness clinic geo audit mcp webmcp llms.txt schema robots.txt a2a x402 well-known search 急诊室 体检 就绪度",
     passageZh:
-      "免费免登录 30 秒实测网站对 AI 爬虫与自主 Agent 的友好度：22 项核心基础分 + 4 项实验标准 + L6 前沿生态观察位（A2A / x402 / Web Bot Auth / /.well-known/search）0 分实时探针，支持 14 天复测对照。",
+      "免费免登录 30 秒实测网站对 AI 爬虫与自主 Agent 的友好度：24 项核心基础分 + 4 项实验标准 + L6 前沿生态观察位（A2A / x402 / Web Bot Auth / /.well-known/search）0 分实时探针，支持 14 天复测对照。",
     passageEn:
       "Free 30-second live audit scoring 22 core checks + 4 experimental checks + L6 Watchlist probes (A2A, x402, Web Bot Auth, /.well-known/search) with 14-day before/after re-checks.",
   },
@@ -97,7 +97,7 @@ const CORE_TOOLS: {
     passageZh:
       "收录 130K AI Agent Skills 安全评级开放数据集（Zenodo DOI: 10.5281/zenodo.21292798）与 20 万条出海独立开发者收款链接实证研究（Zenodo DOI: 10.5281/zenodo.24420870）。",
     passageEn:
-      "Primary working papers and open datasets including the 130K AI Agent Skills Security Audit dataset (DOI: 10.5281/zenodo.21292798) and 200K Indie Hacker Payment Links study (DOI: 10.5281/zenodo.24420870).",
+      "Primary working papers and open datasets including the 130K AI Agent Skills Security Grades dataset (DOI: 10.5281/zenodo.21292798) and 200K Checkout Links study (DOI: 10.5281/zenodo.24420870).",
   },
 ];
 

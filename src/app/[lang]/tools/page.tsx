@@ -531,7 +531,7 @@ export default async function ToolsPage({
               {isZh ? "实证研究论文与数据集" : "Working Papers & Datasets"}
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              {isZh ? "20 万结账链接支付研究、10 万+ Agent Skill 安全报告" : "200k-link MoR payments study & 105k+ agent skill security audit"}
+              {isZh ? "20 万结账链接支付研究、10 万+ Agent Skill 安全报告" : "200k-link MoR payments study & 105k+ agent skill security-grade data"}
             </p>
           </Link>
           <Link

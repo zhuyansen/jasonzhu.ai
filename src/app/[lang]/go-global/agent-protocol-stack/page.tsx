@@ -255,7 +255,7 @@ export default async function AgentProtocolStackPage({
         <p className="text-sm text-gray-600 mb-4">
           {isZh
             ? "下表记录 JasonZhu.AI（内容研究 + 工具站）与 Agent Skills Hub（28.8 万+ 开源 Skill/MCP 安全目录站）在每一层的真实生产部署状态（核实于 2026-11-29；L6 一行 2026-12-05 复核）："
-            : "Live production status across JasonZhu.AI (research & tools) and Agent Skills Hub (288K+ security-graded skills & MCP directory), verified 2026-11-29 (L6 row re-checked 2026-12-05):"}
+            : "Live production status across JasonZhu.AI (research & tools) and Agent Skills Hub (directory of 288K+ skills & MCP servers), verified 2026-11-29 (L6 row re-checked 2026-12-05):"}
         </p>
 
         <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
