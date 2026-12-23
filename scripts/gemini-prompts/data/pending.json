@@ -234,5 +234,240 @@
   ],
   "thread": [],
   "heldAt": "2026-12-23T09:12:24.662Z"
+ },
+ {
+  "candidate": {
+   "id": "2133957785897308353",
+   "url": "https://x.com/LuminaBench/status/2133957785897308353",
+   "handle": "LuminaBench",
+   "name": "Lumina",
+   "followers": 24243,
+   "verified": true,
+   "createdAt": "2026-12-18T16:09:17.000Z",
+   "lang": "en",
+   "text": "Gemini 4 Helium Xhigh 3D seaplane\n\nIt feels like an in-between of Neon and Hydrogen, very capable though and nice to talk to again https://t.co/OZuYVAxTBU",
+   "links": [],
+   "views": 36004,
+   "likes": 400,
+   "replies": 17,
+   "reposts": 13,
+   "quotes": 0,
+   "bookmarks": 34,
+   "conversationId": "2133957785897308353",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133957325744394240/vid/avc1/1018x720/6fvKD6rKoxZkuXd9.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133957325744394240/img/U46Xvyhigl1mf0gC.jpg",
+     "width": 1804,
+     "height": 1274,
+     "durationSec": 26
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-23T09:38:00.372Z"
+  },
+  "classified": {
+   "id": "2133957785897308353",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "3D seaplane model",
+   "title_zh": "3D 水上飞机模型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2133957785897308353",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A 3D seaplane built with Gemini 4 Helium at Xhigh reasoning; the creator described it as feeling in-between Neon and Hydrogen.",
+   "summary_zh": "作者使用 Gemini 4 Helium（Xhigh 推理模式）制作了一个 3D 水上飞机，并表示其体验介于 Neon 与 Hydrogen 之间。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.77)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.77,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.77)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-23T09:38:00.372Z"
+ },
+ {
+  "candidate": {
+   "id": "2133993273811206202",
+   "url": "https://x.com/ridark_eth/status/2133993273811206202",
+   "handle": "ridark_eth",
+   "name": "Ridark",
+   "followers": 16395,
+   "verified": true,
+   "createdAt": "2026-12-18T18:30:18.000Z",
+   "lang": "en",
+   "text": "Opus 5.5 really dropped $8.51 and 42m 20s rendering a 3D stadium that looks like a parking garage tour filmed on a flip phone \n\nMeanwhile Gemini 4 Neon built a full aerial flyover with red tracks, clean pavilions and a city skyline for $2.83 in 14m 42s\n\nSame prompt, 3 AI models, https://t.co/A3Xue5FJcu",
+   "links": [],
+   "views": 14787,
+   "likes": 104,
+   "replies": 15,
+   "reposts": 5,
+   "quotes": 0,
+   "bookmarks": 43,
+   "conversationId": "2133993273811206202",
+   "quoted": {
+    "id": "2086077414753362224",
+    "handle": "ridark_eth",
+    "text": "https://t.co/nbKGZnMx2m"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133992649786818560/vid/avc1/720x1280/UYKz2o85SKz3B6ne.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133992649786818560/img/D_CZqtmDxjqfb_yu.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 20
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-23T09:38:00.372Z"
+  },
+  "classified": {
+   "id": "2133993273811206202",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "title_en": "3D stadium and skyline aerial flyover",
+   "title_zh": "3D 体育场与城市天际线航拍场景",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2133993273811206202",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.5"
+   ],
+   "summary_en": "Comparison of three AI models on a 3D stadium prompt. Gemini 4 Neon built an aerial flyover with tracks, pavilions, and a skyline in 14m 42s ($2.83), while Claude Opus 5.5 took 42m 20s ($8.51).",
+   "summary_zh": "作者用同一提示词对比了三款 AI 模型的 3D 体育场生成效果：Gemini 4 Neon 耗时 14 分 42 秒、花费 2.83 美元生成了含跑道、展馆与城市天际线的航拍场景，Claude Opus 5.5 耗时 42 分 20 秒、花费 8.51 美元。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.89)",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.89,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.89)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-23T09:38:00.372Z"
+ },
+ {
+  "candidate": {
+   "id": "2133970865666830355",
+   "url": "https://x.com/StatsWire/status/2133970865666830355",
+   "handle": "StatsWire",
+   "name": "Stats Wire",
+   "followers": 6092,
+   "verified": true,
+   "createdAt": "2026-12-18T17:01:16.000Z",
+   "lang": "en",
+   "text": "Pelican riding a bicycle same prompt, 4 models in one frame:\n\n• Gemini 4 Hydrogen (XHigh): 4m33s\n• Gemini Helium (XHigh): 4m12s\n• Gemini 4 Neon (Medium): 4m05s\n• Gemini 4 Carbon (Medium): 8m32s\n\nSingle-file HTML, 8s loop, zero edits. \nWhich one nailed it? https://t.co/VARcKExZT7",
+   "links": [],
+   "views": 13026,
+   "likes": 124,
+   "replies": 7,
+   "reposts": 4,
+   "quotes": 0,
+   "bookmarks": 26,
+   "conversationId": "2133970865666830355",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2133965753518796800/vid/avc1/1280x720/X5Ignk-ljaKFQa_z.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2133965753518796800/img/x3RPg2mXe5tYrBko.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 16
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-23T09:38:00.372Z"
+  },
+  "classified": {
+   "id": "2133970865666830355",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "svg",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Pelican riding a bicycle",
+   "title_zh": "骑自行车的鹈鹕",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2133970865666830355",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/StatsWire/status/2133970865666830355",
+    "text": "Pelican riding a bicycle"
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Compares Gemini 4 Hydrogen, Helium, Neon, and Carbon on a pelican riding a bicycle single-file HTML 8s loop with zero edits, listing runtimes without naming a winner.",
+   "summary_zh": "作者用同一提示词让 Gemini 4 Hydrogen、Helium、Neon 和 Carbon 在零修改下生成鹈鹕骑自行车单文件 HTML 8 秒循环动画并对比耗时，未给出胜出结论。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.95)；提示词可用性 0.81（usable）拿不准",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.95,
+    "usable": 0.81
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.95)；提示词可用性 0.81（usable）拿不准"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-23T09:38:00.372Z"
  }
 ]
