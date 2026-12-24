@@ -32,7 +32,6 @@ jobs:
       FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
       FLATROUTER_BASE_URL: ${{ secrets.FLATROUTER_BASE_URL }}
       APIMART_API_KEY: ${{ secrets.APIMART_API_KEY }}
-      APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
       JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
       GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}
       # fetch_channels.py 的「DataForSEO 直连」余额检查要它（2026-12-05 #27 加检查时只接了日报，这里漏了，巡检一直报「没配或为空」）

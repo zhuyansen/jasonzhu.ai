@@ -6,7 +6,7 @@ name: 出海选品周报（每周一）
 #         密钥是 secret SELLER_STATE_KEY（Jason 的 Mac 钥匙串里也有一份：服务名 seller-state-key）。草稿 release 不对外公开，
 #         千万别点发布。每次：下载解密 → new-term-radar history update / read（AIsa，约 $1.5–2，上限 $3）→ Jev 分类 →
 #         本周汇总 → 立刻加密传回（写稿失败也不丢数据）。
-#   写稿  Claude Code（claude -p，走 apimart 的 Opus 5.5）按 ops/seller-weekly/WRITE.md：打开 5 个产品首页、查收款平台博客、
+#   写稿  Claude Code（claude -p，Opus 5.5，走 Jason 的 Claude Code 订阅，见写稿那步）按 ops/seller-weekly/WRITE.md：打开 5 个产品首页、查收款平台博客、
 #         写中英文两版、出封面、generate-posts。
 #   发布  完整构建通过才提交（只提交这一期的文件）→ 博客上线 → Typefully 建一条 X 草稿（不定时、不自动发）→ 邮件告诉 Jason。
 #         邮件群发、公众号、付费社群仍要 Jason 另外点头（weekly-email.yml 等）。
@@ -133,11 +133,11 @@ jobs:
         id: write
         if: steps.day.outputs.skip != 'true'
         env:
-          ANTHROPIC_BASE_URL: https://api.apimart.ai
-          ANTHROPIC_API_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
+          # 2026-12-24 起走 Jason 的 Claude Code 订阅（Jason 选的），不再走 apimart（那个 Claude key 停用了）。
+          # token 是 `claude setup-token` 生成的，一年有效；过期后这步报认证错误、下面的失败告警会发邮件，重新生成后 gh secret set CLAUDE_CODE_OAUTH_TOKEN。
+          # 别再给这步加 ANTHROPIC_API_KEY / ANTHROPIC_BASE_URL：设了就会改走 API key 或别的地址，不走订阅。
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_MODEL: claude-opus-5-5
-          ANTHROPIC_DEFAULT_HAIKU_MODEL: claude-opus-5-5
-          ANTHROPIC_SMALL_FAST_MODEL: claude-opus-5-5
           DISABLE_TELEMETRY: "1"
           DISABLE_ERROR_REPORTING: "1"
           TODAY: ${{ steps.day.outputs.today }}
@@ -146,6 +146,7 @@ jobs:
           SELLER_EXPORTS: ${{ env.STATE }}/exports/weekly
         run: |
           set -o pipefail
+          test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "::error::没配 CLAUDE_CODE_OAUTH_TOKEN（Claude Code 订阅 token）"; exit 1; }
           test -f "$SELLER_EXPORTS/$WEEK_END.md" || { echo "::error::没有本周汇总 $SELLER_EXPORTS/$WEEK_END.md"; exit 1; }
           npm ci --no-audit --no-fund > /dev/null
           npm install -g @anthropic-ai/claude-code > /dev/null

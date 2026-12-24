@@ -25,13 +25,6 @@ DATAFORSEO_BALANCE = "https://api.dataforseo.com/v3/appendix/user_data"
 MIN_XDATA_CREDITS = 5000   # xdataapi.io 主通道：1 credit/条，低于 5,000 条时提前告警
 
 
-def anthropic_ping(base, key, model):
-    r = requests.post(f"{base}/v1/messages", timeout=60,
-                      headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                      json={"model": model, "max_tokens": 8, "stream": False, "messages": [{"role": "user", "content": "hi"}]})
-    return r.status_code, r.text[:160]
-
-
 def openai_ping(base, key, model):
     r = requests.post(f"{base}/v1/chat/completions", timeout=60, headers={"Authorization": f"Bearer {key}"},
                       json={"model": model, "max_tokens": 8, "stream": False, "messages": [{"role": "user", "content": "hi"}]})
@@ -156,10 +149,7 @@ def main():
     fr = secret("FLATROUTER_API_KEY")
     if fr:
         add("apimart（主力）", "快讯 + 提示词库", "gemini-4-hydrogen", lambda: openai_ping(FLATROUTER, fr, "gemini-4-hydrogen"))
-    ac = secret("APIMART_CLAUDE_KEY") or secret("APIMART_API_KEY")
-    if ac:
-        # 2026-12-24 起提示词库不用这个 key（终审在本机做），只剩卖家周报写稿、补英文（translate-content）和快讯备用
-        add("apimart Claude（周报 + 快讯备用）", "卖家周报 + 补英文 + 快讯备用", "claude-opus-5-5", lambda: anthropic_ping(APIMART, ac, "claude-opus-5-5"))
+    # apimart 的 Claude key（APIMART_CLAUDE_KEY）2026-12-24 起停用，不再体检：提示词库终审在本机做，卖家周报写稿走 Claude Code 订阅。
     ai = secret("APIMART_API_KEY")
     if not ai:
         # 生图 key 为空也要报：2026-10-05 一次 `grep … | gh secret set` 没读到值，存进去空串，体检却静默跳过了
