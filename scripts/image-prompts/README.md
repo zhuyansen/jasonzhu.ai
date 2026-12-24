@@ -16,7 +16,7 @@
 
 - **Jev 的「写给别的模型」**：Claude 库里「AI 写给图像模型的提示词」是不可用；这里提示词本来就是给图像模型的，所以 `profile.mjs` 换了说明（ChatGPT 自己的回复、写给视频模型或只有 Midjourney 参数的才算）。不换的话好提示词会被成批判掉。
 - **没有提示词的作品没有站内详情页**：卡片直接链到 X 原帖，不产生 noindex 页面，robots.txt 不用逐条列（Claude 库的 robots.txt 因为逐条列，11 月中旬会超 500 KiB）。
-- **待审队列不开滚动 PR**：拿不准的作品留在 `data/pending.json`（带着作者回复），下次运行开头先交 Opus 终审；本机没有 Opus 通道时就一直留着，等工作流里补。
+- **待审队列不开滚动 PR**：拿不准的作品留在 `data/pending.json`（带着作者回复），下次运行开头先交 Opus 终审；工作流里没有终审通道（2026-12-24 起），本机每天用 Claude Code 清掉（见 `../opus-prompts/README.md` 第 7 条）。
 - **分类**：portrait / illustration / product / design / gif / edit / sticker / comparison。
 - **看图起标题（2026-11-06 加）**：分类、审核、终审的模型都看不到图，标题常写成「动图生成测试」「生成图片示例」。分类之后多一步：每个作品的全部图（最多 4 张，GIF / 视频用封面帧，`name=small`）连同帖子文字交给能看图的模型（flatrouter 的 GPT，`llm.mjs` 的 `workerJSON` 加了可选的 `images`），重写中英文标题；纯视觉分类（人像 / 插画 / 产品 / 海报 / 表情包）以图为准，GIF / 改图 / 对比仍按帖子文字。看图写的标题标 `titleFrom: "image"`，后面的 GPT 备用审核和 Opus 终审不能改它。这一步也是唯一一道看像素的安全检查：色情、未成年人、血腥直接否决，列在运行摘要「看图安全否决」里；「可能是真人以假乱真」常被假截图里编的用户名误触发，所以只标出来交 Opus 终审按描述判（无名的写实人像不算）。看图失败就保留原标题，不挡收录。
 - **官方 / 平台账号不收**：`profile.mjs` 的 `PLATFORM_HANDLES`（OpenAI、Higgsfield、Freepik、Krea 等）在搜索后直接剔掉。分类提示词也写了，但 11-05 补跑时 Higgsfield 自己的 4 条推广被当成作品。
