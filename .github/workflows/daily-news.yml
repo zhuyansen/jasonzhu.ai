@@ -116,7 +116,8 @@ jobs:
         if: steps.done.outputs.skip != 'true'
         continue-on-error: true
         env:
-          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
+          # 2026-12-24 起走 Jason 的 Claude Code 订阅（scripts/lib/claude-cli.mjs，工具全关）；apimart 的 Claude key 停用。没东西要翻时不调用、也不装 Claude Code
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: node scripts/translate-content.mjs news && node scripts/generate-news.mjs
 
       # 英文封面：按英文标题排版（scripts/fonts 里的开源字体，不走 AI 生图、不花钱，同样的输入出同一张图），英文页 /en/news 用。
