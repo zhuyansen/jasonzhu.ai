@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-22T07:45:35.367Z",
- "statsCheckedAt": "2026-12-22T07:45:35.367Z",
+ "updatedAt": "2026-12-23T17:54:07.419Z",
+ "statsCheckedAt": "2026-12-23T17:54:07.419Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -10826,6 +10826,57 @@
      "width": 1280,
      "height": 896,
      "durationSec": 101
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135291346781184096",
+   "url": "https://x.com/Goodmanprotocol/status/2135291346781184096",
+   "author": {
+    "handle": "Goodmanprotocol",
+    "name": "Saul Goodman"
+   },
+   "postedAt": "2026-12-22T08:28:23.000Z",
+   "addedAt": "2026-12-24",
+   "lang": "en",
+   "kind": "work",
+   "category": "portrait",
+   "title": {
+    "zh": "日式拉面馆阳光窗边的女子抓拍人像",
+    "en": "Woman eating ramen by a sunlit window, candid portrait"
+   },
+   "summary": {
+    "zh": "作者使用 GPT Image 2.6 配合详细的英文提示词，生成了一张年轻东亚女性在日式拉面馆用餐的生活感写实照片。",
+    "en": "A candid lifestyle portrait of a young East Asian woman eating ramen in a Japanese café, generated with GPT Image 2.6 using a detailed text prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/Goodmanprotocol/status/2135291346781184096",
+    "text": "Create an ultra-photorealistic, candid lifestyle photograph of a beautiful young East Asian woman sitting at a wooden table inside a cozy Japanese ramen café.\n\nSubject & Appearance:\nA naturally beautiful young woman with long, thick, dark brown-black hair, soft wispy bangs falling across her forehead, delicate facial features, natural lips, and realistic skin texture. She is wearing an oversized black sweater. Her expression is calm, slightly dreamy and effortlessly attractive. She rests her left cheek gently against her left hand while holding wooden chopsticks in her right hand.\n\nPose & Action:\nShe is casually sitting at the table, looking directly into the camera with a relaxed, slightly sleepy expression. A freshly served bowl of hot ramen sits in front of her, with visible noodles, broth and delicate steam rising naturally. Her chopsticks are held loosely above the bowl, as if she has paused midway through eating.\n\nEnvironment:\nA warm, intimate Japanese-style restaurant with wooden furniture, framed artwork on cream-coloured walls, large windows and a few customers sitting in the softly blurred background. A transparent water bottle sits on the front-left side of the table.\n\nLighting & Photography:\nBeautiful late-afternoon golden sunlight streaming through the windows from the left, creating warm highlights on her hair and face. Soft natural shadows, subtle atmospheric haze, authentic film grain, slightly faded warm colour grading, muted golden-brown tones and shallow depth of field.\n\nCamera & Composition:\nVertical 9:16 portrait photograph, medium shot, eye-level camera angle, subject positioned centrally, with the ramen bowl and water bottle visible in the foreground. Natural handheld photography aesthetic, 50mm lens, f/1.8, soft background bokeh, realistic photographic imperfections.\n\nOverall Aesthetic:\nAuthentic candid Instagram lifestyle photography, nostalgic Japanese café atmosphere, warm analogue film aesthetic, effortlessly beautiful subject, intimate everyday moment, natural human proportions, exceptional photorealism.\n\nIMPORTANT: Avoid artificial beauty filters, excessive skin smoothing, exaggerated facial features, studio lighting, over-saturated colours, CGI appearance, artificial poses, watermarks and text overlays. The final image should look like a genuine photograph captured spontaneously on a premium camera."
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9422,
+    "likes": 101,
+    "replies": 10,
+    "reposts": 15,
+    "bookmarks": 20,
+    "checkedAt": "2026-12-23T17:54:07.419Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaIUKH6bQAAQjNO.jpg",
+     "width": 941,
+     "height": 1672
     }
    ],
    "evidence": {

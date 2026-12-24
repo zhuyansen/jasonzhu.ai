@@ -139587,6 +139587,56 @@
    }
   },
   {
+   "id": "2135402841799815623",
+   "url": "https://x.com/blueemi99/status/2135402841799815623",
+   "author": {
+    "handle": "blueemi99",
+    "name": "bluedev"
+   },
+   "postedAt": "2026-12-22T15:51:26.000Z",
+   "addedAt": "2026-12-24",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "同一提示词下两代模型的设计输出对比",
+    "en": "Same-prompt design output from two model versions"
+   },
+   "summary": {
+    "zh": "作者向 Claude Opus 5.5 和 Opus 5.6 提供相同的提示词与参考素材，对比两者在设计生成上的效果差异。",
+    "en": "A design comparison between Claude Opus 5.5 and Opus 5.6 generated from the same prompt and reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12384,
+    "likes": 232,
+    "replies": 16,
+    "reposts": 10,
+    "bookmarks": 153,
+    "checkedAt": "2026-12-23T17:50:11.522Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135381739795095552/img/7mv8wwgtgkEyiiIy.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135381739795095552/vid/avc1/1280x720/zbsszPCGT8EuUZ1-.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 53
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103923805098070477",
    "url": "https://x.com/techhalla/status/2103923805098070477",
    "author": {
@@ -160242,6 +160292,54 @@
     "width": 1146,
     "height": 720,
     "durationSec": 84
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135326272154956076",
+   "url": "https://x.com/BreejeAnadkat/status/2135326272154956076",
+   "author": {
+    "handle": "BreejeAnadkat",
+    "name": "Breeje Anadkat"
+   },
+   "postedAt": "2026-12-22T10:47:10.000Z",
+   "addedAt": "2026-12-24",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "motion",
+   "title": {
+    "zh": "应用引导页界面设计展示",
+    "en": "Mobile app onboarding flow UI"
+   },
+   "summary": {
+    "zh": "这是使用 Opus 5.5 为客户打造的应用引导流程。作者表示制作过程并非直接采用首次生成结果，但未公开具体提示词。",
+    "en": "An app onboarding flow built for a client using Opus 5.5. The creator notes that the process involved iterating beyond the first prompted output, without sharing a prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 8248,
+    "likes": 171,
+    "replies": 40,
+    "reposts": 6,
+    "bookmarks": 167,
+    "checkedAt": "2026-12-23T17:50:11.522Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135325073347379200/img/kceunDqjrXQATSyn.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135325073347379200/vid/avc1/720x1380/fbW2QlNlc6exyCUg.mp4",
+    "width": 720,
+    "height": 1380,
+    "durationSec": 14
    },
    "evidence": {
     "via": "daily",
