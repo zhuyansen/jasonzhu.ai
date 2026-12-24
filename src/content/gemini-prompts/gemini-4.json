@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-23T18:05:15.797Z",
- "statsCheckedAt": "2026-12-23T09:38:00.372Z",
+ "updatedAt": "2026-12-24T02:19:42.705Z",
+ "statsCheckedAt": "2026-12-24T01:18:16.935Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -20149,6 +20149,60 @@
      "width": 3840,
      "height": 2092,
      "durationSec": 19
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135498363810267403",
+   "url": "https://x.com/Ali_F_Dev/status/2135498363810267403",
+   "author": {
+    "handle": "Ali_F_Dev",
+    "name": "Ali F"
+   },
+   "postedAt": "2026-12-22T22:11:00.000Z",
+   "addedAt": "2026-12-24",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "星球大战前线 2 游戏重制版",
+    "en": "Star Wars Battlefront II game remaster"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 重制了 2005 年原版《星球大战：前线 II》，展示了与原版的分屏对比，并提到在开发过程中使用了降低 GPT-6.3 Astra 成本的工作流。",
+    "en": "The creator built a remaster of Star Wars Battlefront II (2005) with Gemini 4 Neon, showing a split-screen comparison with the original, and noted using a cost-saving GPT-6.3 Astra workflow."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15771,
+    "likes": 149,
+    "replies": 15,
+    "reposts": 11,
+    "bookmarks": 61,
+    "checkedAt": "2026-12-24T01:18:16.935Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135491434820378624/vid/avc1/1280x720/p3ovCwbrLCHSCURc.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135491434820378624/img/2FwbB4VBfY8UQiVb.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 28
     }
    ],
    "evidence": {

@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-23T17:50:11.522Z",
- "statsCheckedAt": "2026-12-23T17:50:11.522Z",
+ "updatedAt": "2026-12-24T01:17:31.000Z",
+ "statsCheckedAt": "2026-12-24T01:17:31.000Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -141143,6 +141143,57 @@
     "width": 720,
     "height": 800,
     "durationSec": 30
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135539170278027660",
+   "url": "https://x.com/OSHBuilt/status/2135539170278027660",
+   "author": {
+    "handle": "OSHBuilt",
+    "name": "Caleb (OSH Cut)"
+   },
+   "postedAt": "2026-12-23T00:53:09.000Z",
+   "addedAt": "2026-12-24",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "钣金零件套件设计对比",
+    "en": "Sheet metal parts kit design comparison"
+   },
+   "summary": {
+    "zh": "一套包含OSH Cut定制加工件、外购标准件清单及供应商链接的硬件零件套件设计，由作者通过OSH Cut MCP分别使用Opus 5.5和Opus 5.6生成。",
+    "en": "A kit-of-parts hardware design with itemized OSH Cut fabricated parts, off-the-shelf components, and vendor links, generated using Opus 5.5 and Opus 5.6 via the OSH Cut MCP."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Opus 5.6",
+    "OSH Cut MCP"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12085,
+    "likes": 269,
+    "replies": 23,
+    "reposts": 4,
+    "bookmarks": 73,
+    "checkedAt": "2026-12-24T01:17:31.000Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135539017710219264/img/lbg7yXu--EesIb3A.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135539017710219264/vid/avc1/1290x720/gJFzW3NnKg2vCiFf.mp4?tag=29",
+    "width": 1290,
+    "height": 720,
+    "durationSec": 47
    },
    "evidence": {
     "via": "daily",
