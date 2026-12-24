@@ -55,7 +55,7 @@ node scripts/opus-prompts/assemble.mjs --write && node scripts/generate-opus-pro
    - 审核 `reject` 且把握 `high` → 丢弃，写进运行摘要
    - 其余（把握不足、分类把握低、提示词在截图里）→ **Opus 终审**（`lib/arbitrate.mjs` + `prompts/arbitrate.md`）拍板通过或否决，并决定提示词留不留。模型优先 `claude-opus-5-5`，通道没开通就用 `claude-opus-5`（`OPUS_ARBITER_MODELS` 可覆盖）
 6. **待审队列 / 滚动 PR**（分支 `opus-prompts/pending`）：只有 Opus 终审也不可用时才进这里。合并 = 批准全部；否决某条 = 把 ID 加进 `curation.json` 的 `dropCase`；不管它 = 14 天后自动丢弃。已有队列可用 `node scripts/opus-prompts/arbitrate-pending.mjs --lib opus|gemini|astra|image` 补跑终审。
-7. **本机终审**（2026-12-23 起，Jason 选「A 省钱」）：apimart 的 Claude key 12-23 起报 401、不再续，GitHub 上的工作流里终审不可用，拿不准的都进各库的 `pending.json`（重新启用这个 key 的话，工作流会照旧用它终审、按次花钱）。本机每天用 Claude Code 清一次：
+7. **本机终审**（2026-12-23 起，Jason 选「A 省钱」）：GitHub 上的工作流里没有终审，拿不准的都进各库的 `pending.json`。2026-12-24 起（Jason 选 A）`opus-prompts-daily.yml` 不再传 apimart 的 Claude key，也不传会被 `lib/llm.mjs` 拿来顶替它的 `APIMART_API_KEY`：这个 key 重新启用后只给卖家周报、补英文和快讯备用，提示词库照样不按次花钱。本机每天用 Claude Code 清一次：
    - `scripts/opus-prompts/arbitrate-local.sh`：四个库一起判（`ARBITER_TRANSPORT=claude-cli`，走 `claude -p`、订阅额度，不花 API 钱）→ 组装 → 提交 → 推到 main。`--dry` 只判不写。
    - 只在专用 worktree `~/出海/.worktrees/jasonzhu-arbiter-local`（分支 `arbiter-local`）里跑，每次先 reset 到 origin/main；每日收录在跑就等，最多 3 小时。
    - T3 定时任务每天 04:00 UTC（曼谷 11:00）跑一次，那时 Mac 要开着。
@@ -64,9 +64,9 @@ node scripts/opus-prompts/assemble.mjs --write && node scripts/generate-opus-pro
      - 只是记录，不影响收录，也不防重判。觉得哪条判错了要收下：Astra 库用 `curation.json` 的 `include`（12-17「都收」那样，见 `scripts/astra-prompts/README.md`），别的库目前要手动补。
      - 仓库是公开的，`reason` 谁都看得到（`curation.json` 的 `dropCase` 也一样）。
      - 12-24 那次（`a60c19ef`）的 95 个否决（Claude 1、Astra 94）是事后从运行日志补进来的，`id` 按待终审队列里的作者 + 标题 + 浏览量逐条对上。
-     - 工作流里的终审（apimart key 重新启用的话）不写这个文件，它的否决照旧只列在那次运行的 Summary 里。
+     - 只有本机终审写这个文件。工作流 12-24 起没有终审通道；以后要是接回去，它的否决只会列在那次运行的 Summary 里。
 
-干活模型容灾：flatrouter（gpt-6-astra → gpt-5.6-sol）→ apimart Claude（opus-5-5 → sonnet-5-5 → opus-4-6）→ 官方。2026-10-24 起不用 aigocode（余额用完）。2026-10-03 评测 GPT 比 Claude 更容易漏掉夹在正文里的一句话指令，有抽检发现漏收可以考虑把 apimart 调到前面。终审只用 Opus：工作流里是 apimart Opus 5.5（2026-12-23 起 key 失效、不再用），本机是 Claude Code 的 Opus 5.5（第 7 条）。
+干活模型容灾：flatrouter（gpt-6-astra → gpt-5.6-sol）→ apimart Claude（opus-5-5 → sonnet-5-5 → opus-4-6）→ 官方。工作流 2026-12-24 起不传 apimart 的 Claude key，云端只剩 flatrouter（官方只在配了 `ANTHROPIC_API_KEY` 时启用）。2026-10-24 起不用 aigocode（余额用完）。2026-10-03 评测 GPT 比 Claude 更容易漏掉夹在正文里的一句话指令，有抽检发现漏收可以考虑把 apimart 调到前面。终审只用 Opus：本机 Claude Code 的 Opus 5.5（第 7 条）；工作流里原来的 apimart Opus 5.5 从 12-24 起不再传 key。
 
 X 数据通道（2026-12-21 起，`lib/x.mjs`）：使用 Jason 指定的 xdataapi.io（`XDATAAPI_IO_KEY`）。twitterapi.io 于 12-19 停服，AIsa 的 X 工具依赖同一上游，两者均已从采集和健康检查中移除。自动采集、手动 `discover.mjs` 和 `threads.mjs` 共用搜索及归一化适配。
 

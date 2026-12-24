@@ -117,8 +117,8 @@ jobs:
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}  # Jev 官方（优先）
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          APIMART_API_KEY: ${{ secrets.APIMART_API_KEY }}
-          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}  # 调 Claude 专用（只开通 opus-5-5），APIMART_API_KEY 留给生图
+          # 四个库都不传 apimart 的 Claude key（2026-12-24 Jason 选 A）：终审在本机做（scripts/opus-prompts/arbitrate-local.sh），
+          # 云端拿不准的进 pending.json；干活只走 flatrouter。APIMART_API_KEY 也不传：llm.mjs 没有 Claude key 时会拿它顶 Claude 通道。
           CAP: ${{ inputs.cap || '80' }}
           WINDOW_FROM: ${{ inputs.window_from }}
           WINDOW_TO: ${{ inputs.window_to }}
@@ -150,7 +150,6 @@ jobs:
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
           CAP: ${{ inputs.cap || '80' }}
           # 补跑参数只在 only=images 时给图片库（否则会拿 Claude 的搜索词去搜图片）
           WINDOW_FROM: ${{ inputs.only == 'images' && inputs.window_from || '' }}
@@ -174,7 +173,6 @@ jobs:
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
           CAP: ${{ inputs.cap || '80' }}
           # 补跑参数只在 only=gemini 时给 Gemini 库
           WINDOW_FROM: ${{ inputs.only == 'gemini' && inputs.window_from || '' }}
@@ -200,7 +198,6 @@ jobs:
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
           # Astra 库不设 400 条搜索上限（daily.mjs 默认 5000、接着往前搜）；每次最多判断 300 个，超出的存进 data/backlog.json 下次先判，不丢；补跑时可以手动传更大的 cap
           CAP: ${{ inputs.cap || '300' }}
           # 补跑参数只在 only=astra 时给 Astra 库
