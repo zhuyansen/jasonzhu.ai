@@ -16,6 +16,7 @@ import { libraryByline } from "@/lib/bio";
 import { PERSON_ID } from "@/lib/profiles";
 import CopyPrompt, { PromptTextBox, TryInClaude } from "../CopyPrompt";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
+import PromptLibraryLinks from "@/components/PromptLibraryLinks";
 
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = "prompts/claude-opus-5-5";
@@ -336,6 +337,7 @@ export default async function OpusCasePage({ params }: Props) {
           </ul>
         </section>
       )}
+      <PromptLibraryLinks lang={lang} current="claude" />
       <GeoCoreLinksCard lang={lang} compact />
       <PostCopySubscribeToast lang={lang} library="claude" where="opus-detail" />
     </div>

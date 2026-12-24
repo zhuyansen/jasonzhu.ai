@@ -14,6 +14,7 @@ import { PERSON_ID } from "@/lib/profiles";
 import CaseMedia from "../CaseMedia";
 import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/prompt-indexing";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
+import PromptLibraryLinks from "@/components/PromptLibraryLinks";
 
 const SITE_URL = "https://jasonzhu.ai";
 const PATH = IMAGE_LIBRARY_PATH.slice(1);
@@ -187,6 +188,7 @@ export default async function ImageCasePage({ params }: { params: Promise<{ lang
         <Link href={`/${lang}/${PATH}`} className="text-[var(--primary)] hover:underline">← {isZh ? "回到 ChatGPT Images 2.6 提示词合集" : "Back to the ChatGPT Images 2.6 library"}</Link>
       </p>
 
+      <PromptLibraryLinks lang={lang} current="images" />
       <GeoCoreLinksCard lang={lang} compact />
       <PostCopySubscribeToast lang={lang} library="images" where="images-detail" />
     </div>

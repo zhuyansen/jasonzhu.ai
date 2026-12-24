@@ -14,6 +14,7 @@ import { heardFromProps } from "@/lib/frozen-pages";
 import CaseMedia from "../../chatgpt-images-2-6/CaseMedia";
 import { isPromptNoindexed, NOINDEX_ROBOTS } from "@/lib/prompt-indexing";
 import GeoCoreLinksCard from "@/components/GeoCoreLinksCard";
+import PromptLibraryLinks from "@/components/PromptLibraryLinks";
 
 const SITE_URL = "https://jasonzhu.ai";
 // 照抄 ../../gemini-4/[id]/page.tsx。英文订阅框用 Claude 库那份（理由见列表页 page.tsx 顶部）
@@ -183,6 +184,7 @@ export default async function AstraCasePage({ params }: { params: Promise<{ lang
       <p className="mt-10 text-sm">
         <Link href={`/${lang}/${PATH}`} className="text-[var(--primary)] hover:underline">← {isZh ? "回到 GPT-6.3 Astra 提示词合集" : "Back to the GPT-6.3 Astra library"}</Link>
       </p>
+      <PromptLibraryLinks lang={lang} current="astra" />
       <GeoCoreLinksCard lang={lang} compact />
       <PostCopySubscribeToast lang={lang} library="claude" where="astra-detail" />
     </div>

@@ -272,6 +272,10 @@
     {
       "date": "2026-12-24",
       "note": "解冻（不是实验，文章正文没改；上线日以 PR 合并为准）：cegad-critic-2026-11-27 已下结论（测不出，不推广），Jason 12-24 同意先放开只属于它的 3 篇博客：/en/blog/ai-agent-complete-picture（处理组，题 gsc-agent-three-pillars）、/en/blog/ai-proxy-services-recommendation（对照组，题 gsc-yunwu-api）、/zh/blog/video-to-live-photo（对照组，题 gsc-video-to-live-photo-zh）。记在顶层 unfrozen。解冻后这 3 页自动换成非冻结版：导航换新、多出「添加到 Google 收藏夹」和「用 AI 总结」、GEO 核心链接卡、作者简介换成标准简介、JSON-LD 加 inLanguage 和 articleSection、正文图改走图片优化、订阅框加「从哪知道这里」（两篇英文页的订阅框换成提示词订阅）。以后读这 3 题时把上线日算作变量。另外 4 页（/en/go-global、/en/go-global/payments、/en/go-global/open-account、/en/go-global/payment-risk）继续冻结：GIGALinks 处理组的回答引用过它们，等 2027-01-01 最终读数做完再放开。合并前后各构建一次逐页比过（4,190 个 HTML）：只有这 3 页变了，剩下 23 个冻结页的 HTML 和 RSC 都没变。"
+    },
+    {
+      "date": "2026-12-24",
+      "note": "内链（不是实验，不碰冻结页；上线日以 PR 合并为准）：五个提示词库（Claude 5.5、GPT-6.3 Astra、Claude 动画、ChatGPT Images 2.6、Gemini 4）的详情页底部加一块「其他提示词库」，链到别的库的列表页。起因：Astra 库 12-16 上线后全站只有 /prompts 总览页链到它，到 12-24 Google 一次都没抓、0 次展示。冻结中的列表页不出现在链接里（/en/prompts/claude-opus-5-5、/en/prompts/chatgpt-images-2-6、/en/prompts/gemini-4，其中 Claude 库列表页是 GIGALinks 对照页），所以英文详情页现在只链到 Astra 库和 Claude 动画库，中文详情页链到另外四个库；01-01 解冻、从 frozen-pages.ts 删掉那三条后，英文页会自动多出这三个链接，读那之后的数据时把它算作变量。冻结页自己的 HTML 没变（改的是五个详情页文件和新组件，提交守卫通过）。"
     }
   ],
   "experiments": [
