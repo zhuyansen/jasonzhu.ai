@@ -15,7 +15,17 @@ SCOPES = ["https://www.googleapis.com/auth/analytics.readonly"]
 # 机房无头浏览器的屏幕（Agent Skills Hub 实测 87% 会话来自这几种），真实设备没有这种分辨率
 AUTOMATION_SCREENS = ["1366x1366", "1280x1200", "1280x1280"]
 _HOST = {"filter": {"fieldName": "hostName", "stringFilter": {"matchType": "ENDS_WITH", "value": HOST}}}
-_BOTS = {"filter": {"fieldName": "screenResolution", "inListFilter": {"values": AUTOMATION_SCREENS}}}
+# 另一类机器会话（2026-12-24 查出来的）：Linux 桌面 + 1536x960，参与率 2–8%、平均停 3 秒，几乎全在美国和英国，
+# 11-26 那周 1,705 次、占当周会话近三成，12-17 那周 313 次。只按分辨率筛不行：真的 Windows 笔记本 125% 缩放
+# 也是 1536x960，所以系统和分辨率两条都中才算。
+_LINUX_1536 = {"andGroup": {"expressions": [
+    {"filter": {"fieldName": "operatingSystem", "stringFilter": {"matchType": "EXACT", "value": "Linux"}}},
+    {"filter": {"fieldName": "screenResolution", "stringFilter": {"matchType": "EXACT", "value": "1536x960"}}},
+]}}
+_BOTS = {"orGroup": {"expressions": [
+    {"filter": {"fieldName": "screenResolution", "inListFilter": {"values": AUTOMATION_SCREENS}}},
+    _LINUX_1536,
+]}}
 _AI_SOURCE_RE = (
     r"(?:.*\.)?(?:" + "|".join(re.escape(d) for d in AI_REFERRERS) + r")"
     r"|(?:" + "|".join(re.escape(s) for s in AI_REFERRER_SHORT_NAMES) + r")"

@@ -62,13 +62,13 @@ export async function sendWithLedger(job) {
   } catch (err) {
     return recordFailure(job, prev, err.message);
   }
-  // 名单是空的不正常（平时 1000 个）：多半是 key 配错、读到的是 anon 视角，别当成「发完了」
+  // 名单是空的不正常（全表五千多行）：多半是 key 配错、读到的是 anon 视角，别当成「发完了」
   if (subscribers.length === 0) return recordFailure(job, prev, "Supabase returned 0 subscribers (wrong SUPABASE_SERVICE_KEY?)");
 
   const { recipients, skipped } = pickRecipients(subscribers);
   console.log(
     `📬 Found ${subscribers.length} subscribers, skipped ${skipped.unsubscribed} unsubscribed, ` +
-      `${skipped.test} test addresses and ${skipped.english} English prompt-library subscribers`
+      `${skipped.test} test addresses, ${skipped.english} English prompt-library subscribers and ${skipped.flood} flood signups (2026-04-29..05-03)`
   );
 
   let batches;
@@ -76,7 +76,7 @@ export async function sendWithLedger(job) {
   let sent;
   let dropped = prev?.dropped || 0;
   if (prev?.pending?.length) {
-    // 补发：只发上次没发出去的批次，名单和 key 都用上次固定下来的。中间退订的、被新订阅挤出最新 1000 个的不补
+    // 补发：只发上次没发出去的批次，名单和 key 都用上次固定下来的。中间退订的不补
     const eligible = new Map(recipients.map((r) => [r.id, r]));
     batches = prev.pending.map(({ key, ids }) => {
       const rows = ids.map((id) => eligible.get(id)).filter(Boolean);
@@ -125,7 +125,7 @@ export async function sendWithLedger(job) {
       continue;
     }
     if (batch.rows.length === 0) {
-      console.log(`  ⏭️  ${label}: everyone in it unsubscribed or left the newest 1000`);
+      console.log(`  ⏭️  ${label}: everyone in it has unsubscribed since`);
       continue;
     }
     let result;
@@ -169,7 +169,7 @@ export async function sendWithLedger(job) {
     return 1;
   }
 
-  const droppedNote = dropped ? `, ${dropped} unsubscribed or left the newest 1000 before their retry` : "";
+  const droppedNote = dropped ? `, ${dropped} unsubscribed before their retry` : "";
   if (done) {
     console.log(`\n✅ Email push complete: ${sent}/${total} sent${droppedNote}`);
     return 0;

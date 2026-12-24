@@ -43,6 +43,18 @@ def supa():
     return lambda path, **kw: requests.get(f"{url}/rest/v1/{path}", headers={**h, **kw.pop("headers", {})}, timeout=60, **kw)
 
 
+def flood_count(get):
+    """2026-04-29..05-03 灌水那批有多少行：规则和发信共用 scripts/lib/subscriber-flood.json（那几天 + 六个博客订阅框）。"""
+    with open(os.path.join(REPO_ROOT, "scripts", "lib", "subscriber-flood.json"), encoding="utf-8") as f:
+        flood = json.load(f)
+    end = (datetime.fromisoformat(flood["to"]) + timedelta(days=1)).date()
+    r = get("subscribers", params={"select": "id", "limit": 0, "source": f"in.({','.join(flood['sources'])})",
+                                   "and": f"(subscribed_at.gte.{flood['from']}T00:00:00Z,subscribed_at.lt.{end}T00:00:00Z)"},
+            headers={"Prefer": "count=exact"})
+    r.raise_for_status()
+    return int(r.headers.get("content-range", "*/0").split("/")[-1])
+
+
 def subscribers(get):
     since = (datetime.now(CST) - timedelta(days=29)).replace(hour=0, minute=0, second=0, microsecond=0)
     rows, off = [], 0
@@ -63,7 +75,11 @@ def subscribers(get):
         by_day[str(d)] += 1
         if cut7 <= d < today_cst():
             by_src7[r.get("source") or "website"] += 1
-    return {"total": total, "by_day": dict(by_day), "by_source7": by_src7.most_common(), "unsub": unsubscribes(get, since)}
+    try:
+        flood = flood_count(get)
+    except Exception:  # noqa: BLE001 — 查不到就照全表行数报，不挡整段
+        flood = None
+    return {"total": total, "flood": flood, "by_day": dict(by_day), "by_source7": by_src7.most_common(), "unsub": unsubscribes(get, since)}
 
 
 def unsubscribes(get, since):
