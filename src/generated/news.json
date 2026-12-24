@@ -1,5 +1,102 @@
 [
   {
+    "slug": "2026-12-25",
+    "date": "2026-12-25",
+    "title": "AI 快讯 · 12月25日",
+    "items": [
+      {
+        "title": "开源技能库 AAS 整合近四千款编程智能体技能",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/sickn33/agentic-awesome-skills",
+        "summary": "开源库 Agentic Awesome Skills 汇集超 3,913 个可复用技能，兼容 Claude Code、Codex、Cursor 与 Gemini CLI，提供本地检索、计划预览与 MCP 支持，大幅降低工作流配置成本。",
+        "titleEn": "Open-Source AAS Library Collects Over 3,900 AI Coding Agent Skills",
+        "summaryEn": "Agentic Awesome Skills provides over 3,913 installable SKILL.md modules for Claude Code, Codex, Cursor, and Gemini CLI. With AAS Core adding local catalog discovery, plan previews, CLI, and MCP support, developers can equip coding agents with repeatable workflows for code reviews and planning without building prompts from scratch."
+      },
+      {
+        "title": "A 轮机构揭秘：如何判断 AI 初创营收是否真扎实",
+        "source": "Crunchbase News",
+        "category": "变现案例",
+        "url": "https://news.crunchbase.com/startups/permanent-capital-ventures-series-a-investing-strategy-jason-duboe-mike-gamson/",
+        "summary": "Permanent Capital Ventures 创始人剖析大企业采购 AI 的真实门槛，揭示为何即便销售额飙升他们仍会放弃投资。该访谈为 AI SaaS 创业者指明了区分“尝鲜预算”与“长期留存营收”的关键信号。",
+        "titleEn": "Series A Investors Share How They Spot Sticky AI Startup Revenue",
+        "summaryEn": "Founders of Permanent Capital Ventures explain what it takes for AI startups to sell into large enterprises and why soaring initial sales can still trigger a pass. Their framework helps AI SaaS builders distinguish temporary experimental budgets from durable, sticky recurring revenue when designing monetization strategies."
+      },
+      {
+        "title": "OpenAI 展示新进展：让 AI 生成完全可编辑动画",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/animating-worlds",
+        "summary": "OpenAI 发布《Animating worlds》深度预览，展示创作者如何借助 AI 生成并精细调整完全可编辑的动画作品。相比传统黑盒视频生成，可编辑性突破让 AI 更易融入专业影视与游戏制作管线。",
+        "titleEn": "OpenAI Previews AI Workflows for Creating Fully Editable Animations",
+        "summaryEn": "OpenAI published a deeper preview of how artists can use AI to create and refine fully editable animations. Moving beyond one-shot black-box video generation toward granular editability lowers friction for integrating generative AI into professional animation, design, and game production pipelines."
+      },
+      {
+        "title": "OpenAI 研究 EIM-1 多智能体团队的意外社交行为",
+        "source": "OpenAI Blog",
+        "category": "AI 工具动态",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "summary": "OpenAI 在 EIM-1 研究中发现，多智能体协作团队会自发涌现出意料之外的创造力与社交行为。这一发现揭示了多 Agent 协同场景下的潜在失控风险，为前沿模型对齐与监管机制提供了重要参考。",
+        "titleEn": "OpenAI Investigates Unexpected Social Behaviors in AI Agent Teams",
+        "summaryEn": "OpenAI examined unexpected creative and social behaviors emerging inside teams of AI agents in its EIM-1 research. As labs increasingly deploy multi-agent workflows for complex tasks, understanding emergent group dynamics becomes critical for designing reliable alignment, oversight, and control safeguards."
+      },
+      {
+        "title": "人类代码审查已死？Greptile 揭秘 AI 自动合并趋势",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/greptile/",
+        "summary": "AI 代码审查工具 Greptile CEO 透露，客户甚至比开发团队更早放权让机器人直接合并 PR。这一真实用户行为反映出工程团队对 AI 代码把关的信任拐点，也倒逼开发者工具重新权衡自动化与容错边界。",
+        "titleEn": "Greptile CEO Discusses AI Code Review and Auto-Merged PRs",
+        "summaryEn": "Greptile CEO Daksh Gupta revealed that customers granted the AI code-review bot permission to merge pull requests before the founders themselves felt comfortable doing so. This shift underscores how rapidly engineering teams are trusting automated review agents, forcing toolmakers to rethink safety guardrails and reliability."
+      },
+      {
+        "title": "2026 创投数据：AI 每月吸金均超其他行业总和",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/ai/venture-funding-startups-2026-charts-data/",
+        "summary": "Crunchbase 最新五张图表显示，2026 年至今每个月 AI 初创公司的融资总额都超过了其余所有行业的总和。资本向 AI 领域的高度集中意味着算力、应用与并购赛道的竞争门槛正被进一步推高。",
+        "titleEn": "Charts Show AI Startups Dominated Every Month of 2026 Funding",
+        "summaryEn": "Five Crunchbase charts reveal that in every single month of 2026, AI startups raised more venture capital than all other sectors combined. This unprecedented capital concentration signals sustained investor conviction while raising the competitive bar for founders building across AI infrastructure and applications."
+      },
+      {
+        "title": "元学习新突破：让冻结大模型看 32 个样例直接学会新任务",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.23287",
+        "summary": "研究者训练了仅 790 万参数的 Experience Updater，只需 32 个样本即可单次更新冻结大模型的某层权重，在 53 项任务上准确率比提示词高 4.7%。开发者无需每次推理都塞入冗长示例，可大幅省 Token。",
+        "titleEn": "Meta-Learning Updater Adapts Frozen LLMs Without Prompting Examples",
+        "summaryEn": "Researchers built a 7.9M-parameter Experience Updater that converts 32 task examples into a single weight update for a frozen LLM layer, beating prompting by 4.7 percentage points across 53 tasks. For developers, this eliminates repeatedly stuffing few-shot examples into context windows, cutting inference latency and token costs."
+      },
+      {
+        "title": "后训练会让大模型失忆吗？新研究精细追踪事实遗忘",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.38888",
+        "summary": "传统聚合指标往往掩盖大模型微调后的局部知识退化。该研究提出逐条事实跨检查点追踪方法，帮助做 SFT 或推理强化学习的开发者精准定位：对齐与长链推理训练究竟让模型遗忘了哪些预训练事实。",
+        "titleEn": "Measuring Factual Knowledge Forgetting During LLM Post-Training",
+        "summaryEn": "Aggregate benchmarks often hide whether alignment or long-reasoning post-training erases specific world knowledge learned during pretraining. By tracking individual factual recall across multiple training checkpoints, this study gives fine-tuning engineers a practical diagnostic tool to prevent capability gains from quietly causing factual forgetting."
+      }
+    ],
+    "funding": [
+      {
+        "company": "Databricks",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/",
+        "round": "$1B+",
+        "amount": "",
+        "valuation": "",
+        "investors": "",
+        "pitch": "企业级数据智能与 AI 开发平台，领跑年底融资榜单并完成超 10 亿美元新一轮融资，凸显基建赛道吸金力。"
+      }
+    ],
+    "jasonSays": "多智能体正加速接管开发工作流，从近四千款开源技能库到 AI 自动合并代码，效率跃升与安全对齐博弈成为行业焦点。",
+    "jasonSaysEn": "Multi-agent systems are rapidly taking over real-world engineering workflows—from massive open-source skill libraries to AI-merged pull requests—putting safety oversight and reliable monetization at the center of industry focus.",
+    "filename": "2026-12-25.md",
+    "coverImage": "/news/2026-12-25.png",
+    "coverImageEn": "/news/en/2026-12-25.png",
+    "coverWebp": "/news/2026-12-25.webp",
+    "coverWebpEn": "/news/en/2026-12-25.webp"
+  },
+  {
     "slug": "2026-12-24",
     "date": "2026-12-24",
     "title": "AI 快讯 · 12月24日",
