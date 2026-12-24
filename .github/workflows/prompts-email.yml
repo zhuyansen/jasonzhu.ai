@@ -1,0 +1,71 @@
+name: Prompts Email (English prompt-library subscribers)
+
+# 英文提示词邮件：只发给英文提示词库的订阅者（来源 prompts-en 开头）。
+# 手动触发，没有定时：订阅框答应的是「有值得一试的新提示词才发」，每一期发不发都要人来定。
+# 先用 mode=test 发给 ALERT_EMAIL 看效果，确认后再 mode=all + confirm=SEND 群发。说明在 scripts/send-prompts-email.mjs 开头。
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 只发 ALERT_EMAIL；all = 全部英文订阅者"
+        type: choice
+        options: [test, all]
+        default: test
+      confirm:
+        description: "mode=all 时填 SEND，否则留空"
+        required: false
+        default: ""
+      issue:
+        description: "期号 = 截止日期 YYYY-MM-DD；留空 = 今天（UTC）"
+        required: false
+        default: ""
+      days:
+        description: "往前看几天入库的作品"
+        required: false
+        default: "14"
+      note:
+        description: "开头多写一段话（可选，英文纯文本）"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# 一次只跑一个：两次同时点了 Run，第二次排队，等第一次发完后看账本（已发完就不再发）
+concurrency:
+  group: prompts-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Send prompts email
+        env:
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+          ISSUE: ${{ inputs.issue }}
+          DAYS: ${{ inputs.days }}
+          NOTE: ${{ inputs.note }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          UNSUBSCRIBE_SECRET: ${{ secrets.UNSUBSCRIBE_SECRET }}  # 每封邮件的退订链接签名，和 Vercel 上的同一个值；缺了脚本报错、不发
+          KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}  # 发信账本（weekly-email:prompts-en-<期号>）：一期只发一次；不通就不发
+          KV_REST_API_TOKEN: ${{ secrets.KV_REST_API_TOKEN }}
+          GH_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/send-prompts-email.mjs
