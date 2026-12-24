@@ -60,6 +60,11 @@ node scripts/opus-prompts/assemble.mjs --write && node scripts/generate-opus-pro
    - 只在专用 worktree `~/出海/.worktrees/jasonzhu-arbiter-local`（分支 `arbiter-local`）里跑，每次先 reset 到 origin/main；每日收录在跑就等，最多 3 小时。
    - T3 定时任务每天 04:00 UTC（曼谷 11:00）跑一次，那时 Mac 要开着。
    - 输入里有推文原文：`claude -p` 关掉全部工具、MCP、用户设置和斜杠命令，在空的临时目录里跑。
+   - **否决记录**（2026-12-24 起，Jason「可以加上，并说明」）：否决的作品不进正式数据（`candidates` / `classified` / `extracted`），记在各库的 `data/rejected.json` 备查，跟着同一个提交上 main。一行一条：`id`、`url`、`handle`、`views`、`title_zh`、`category`（分类时定的题材）、`reason`（终审原话，英文）、`via`（哪个模型判的）、`date`（UTC 日期）。同一个作品再被否决只留最近一次；后来收进库的（重判通过、人工收录）下次终审写文件时删掉。通过的理由本来就写在 `extracted.json` 那条的 `note` 里。
+     - 只是记录，不影响收录，也不防重判。觉得哪条判错了要收下：Astra 库用 `curation.json` 的 `include`（12-17「都收」那样，见 `scripts/astra-prompts/README.md`），别的库目前要手动补。
+     - 仓库是公开的，`reason` 谁都看得到（`curation.json` 的 `dropCase` 也一样）。
+     - 12-24 那次（`a60c19ef`）的 95 个否决（Claude 1、Astra 94）是事后从运行日志补进来的，`id` 按待终审队列里的作者 + 标题 + 浏览量逐条对上。
+     - 工作流里的终审（apimart key 重新启用的话）不写这个文件，它的否决照旧只列在那次运行的 Summary 里。
 
 干活模型容灾：flatrouter（gpt-6-astra → gpt-5.6-sol）→ apimart Claude（opus-5-5 → sonnet-5-5 → opus-4-6）→ 官方。2026-10-24 起不用 aigocode（余额用完）。2026-10-03 评测 GPT 比 Claude 更容易漏掉夹在正文里的一句话指令，有抽检发现漏收可以考虑把 apimart 调到前面。终审只用 Opus：工作流里是 apimart Opus 5.5（2026-12-23 起 key 失效、不再用），本机是 Claude Code 的 Opus 5.5（第 7 条）。
 
