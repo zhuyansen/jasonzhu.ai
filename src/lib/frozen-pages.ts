@@ -13,10 +13,8 @@
 const FROZEN_PATHS: ReadonlySet<string> = new Set([
   "/en",
   "/en/backlink-spam-list",
-  "/en/blog/ai-agent-complete-picture",
   "/en/blog/ai-free-learning-hub",
   "/en/blog/ai-money-map-2026",
-  "/en/blog/ai-proxy-services-recommendation",
   "/en/blog/choose-payment-platform-2026",
   "/en/blog/chuhai-weekly-06",
   "/en/blog/dodo-payments-waffo-ai-saas-fee-comparison",
@@ -36,7 +34,6 @@ const FROZEN_PATHS: ReadonlySet<string> = new Set([
   "/en/prompts/chatgpt-images-2-6",
   "/en/prompts/claude-opus-5-5",
   "/en/prompts/gemini-4",
-  "/zh/blog/video-to-live-photo",
 ]);
 
 /** path 是不带域名的站内路径，比如 /en/blog/xxx（结尾的 / 不影响） */
