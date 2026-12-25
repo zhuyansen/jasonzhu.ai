@@ -3,8 +3,18 @@
  * 快讯 send-digest-email.mjs 和周报 send-weekly-email.mjs 都从这里取人；以后新加的群发（包括英文邮件）也走这里，
  * 别再各写一份过滤规则。退订链接的签名见 src/lib/unsubscribe-token.ts（Node 22.18+ 能直接 import .ts）。
  */
+import fs from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { unsubscribeUrls } from "../../src/lib/unsubscribe-token.ts";
+
+// 2026-04-29 到 05-03 灌进来的假订阅（3,957 行，经过和数字见 subscriber-flood.json）：不发信，日报也不算。
+// 规则 = 这几天 + 那六个博客订阅框；同一时间段从别的入口来的、这六个订阅框在别的日子收到的都是真订阅。
+const FLOOD = JSON.parse(fs.readFileSync(new URL("./subscriber-flood.json", import.meta.url), "utf8"));
+const FLOOD_SOURCES = new Set(FLOOD.sources);
+export function isFlood(row) {
+  const day = String(row.subscribed_at || "").slice(0, 10); // UTC 日期
+  return day >= FLOOD.from && day <= FLOOD.to && FLOOD_SOURCES.has(row.source);
+}
 
 // 测试订阅留下的保留域名地址（example.com 之类）。Resend 会把含它们的整批 50 封一起拒掉（422），
 // 以前每天第 4、5 批共 100 个真订阅者因此收不到。
@@ -20,35 +30,48 @@ export const UNSUBSCRIBE_PLACEHOLDER = "%%UNSUBSCRIBE_URL%%";
 /** MODE=preview 用的假收件人：链接格式和真的一样，但库里没有这个 id，点开是「链接无效」 */
 export const PREVIEW_RECIPIENT = { id: "00000000-0000-4000-8000-000000000000", email: "preview@example.com" };
 
+/** 一页一页读到底：fetchPage(from, to) 返回这一段的行，读到不满一页为止（Supabase 一次最多给 1000 行） */
+export async function fetchAllPages(fetchPage, pageSize = 1000) {
+  const rows = [];
+  for (let from = 0; ; from += pageSize) {
+    const page = await fetchPage(from, from + pageSize - 1);
+    rows.push(...page);
+    if (page.length < pageSize) return rows;
+  }
+}
+
 /**
- * 读订阅者（id、邮箱、来源、退订时间），按订阅时间从新到旧。
- * 只读得到最新的 1000 个（Supabase max-rows，这里没分页）。2026-10-27 Jason 决定先不扩到全部订阅者
- * （全表约 4,700 个），要改先问他。
+ * 读全部订阅者（id、邮箱、来源、订阅时间、退订时间），按订阅时间从新到旧，分页读到底。
+ * 2026-12-24 以前这里没分页，只读得到最新的 1000 个（Supabase max-rows）；那 1000 个里有 163 个是 4 月底灌水的假邮箱，
+ * 而 4 月 13–28 日的 317 个真订阅者排在 1000 个之外、一直收不到。Jason 12-24 同意改成：读全表，灌水那批不发。
  * 还没跑 supabase/add-unsubscribed-at.sql 时这里报错：宁可不发，也不给退订的人发。
  */
 export async function fetchSubscribers() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) throw new Error("Supabase not configured");
-  const { data, error } = await createClient(url, key, { auth: { persistSession: false } })
-    .from("subscribers")
-    .select("id, email, source, unsubscribed_at")
-    .order("subscribed_at", { ascending: false });
-  if (error) throw new Error(`failed to fetch subscribers: ${error.message}`);
-  return data || [];
+  const client = createClient(url, key, { auth: { persistSession: false } });
+  return fetchAllPages(async (from, to) => {
+    const { data, error } = await client
+      .from("subscribers")
+      .select("id, email, source, subscribed_at, unsubscribed_at")
+      .order("subscribed_at", { ascending: false })
+      .order("id", { ascending: true }) // 同一时刻订阅的行要有固定顺序，不然翻页会重或漏
+      .range(from, to);
+    if (error) throw new Error(`failed to fetch subscribers: ${error.message}`);
+    return data || [];
+  });
 }
 
-/**
- * 从读到的那批里挑收件人：跳过已退订、测试地址、英文库订阅者。
- * 先取最新 1000 个再剔，名单范围不变：有人退订不会把第 1001 个人补进来，不会多发给谁。
- */
+/** 从读到的订阅者里挑收件人：跳过已退订、测试地址、英文库订阅者、4 月底灌水那批 */
 export function pickRecipients(rows) {
-  const skipped = { unsubscribed: 0, test: 0, english: 0 };
+  const skipped = { unsubscribed: 0, test: 0, english: 0, flood: 0 };
   const recipients = [];
   for (const row of rows) {
     if (row.unsubscribed_at) skipped.unsubscribed++;
     else if (TEST_ADDRESS.test(row.email || "")) skipped.test++;
     else if (ENGLISH_LIST.test(row.source || "")) skipped.english++;
+    else if (isFlood(row)) skipped.flood++;
     else recipients.push(row);
   }
   return { recipients, skipped };

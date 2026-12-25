@@ -46,6 +46,15 @@ for _k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY"
     os.environ.pop(_k, None)
 
 
+def subscriber_total_text(sub):
+    """日报里「累计订阅」那半句。flood = 2026-04-29..05-03 灌水的假邮箱（scripts/lib/subscriber-flood.json），不算进累计；
+    没查到这个数（查询失败、旧数据）就照原样报全表行数。"""
+    flood = sub.get("flood") or 0
+    if not flood:
+        return f"累计 {sub['total']:,}"
+    return f"累计 {sub['total'] - flood:,}，不含 4 月底灌水的 {flood:,} 个假邮箱"  # 外面已经有一层括号，这里不再套
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 

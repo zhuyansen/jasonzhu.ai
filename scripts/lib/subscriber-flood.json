@@ -1,0 +1,13 @@
+{
+  "note": "2026-04-29 到 05-03（UTC）灌进来的假订阅：六个博客订阅框三天进了 3,957 行，每小时约 80 个，18 个邮箱域名平均分布。2026-12-24 核对：快讯发给它们的信 68% 被 Resend 拦下（地址以前退过信）。发信（scripts/lib/newsletter.mjs）和日报（ops/analytics/fetch_site.py）都读这个文件，不算这批。同一时间段从别的入口来的 13 行、这六个订阅框在别的日子收到的 213 行是真订阅，不在内。",
+  "from": "2026-04-29",
+  "to": "2026-05-03",
+  "sources": [
+    "blog-x-growth-handbook",
+    "blog-uk-company-annual-review-diy-guide",
+    "blog-ai-proxy-services-recommendation",
+    "blog-jasonzhu-ai-site-building-journey",
+    "blog-openai-startup-credits-application-guide",
+    "blog-openai-agents-sdk-evolution"
+  ]
+}

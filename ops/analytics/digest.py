@@ -1,7 +1,7 @@
 """out/*.json → Markdown 日报（stdout）。第一屏回答：昨天怎么样、哪里坏了、该做什么。"""
 from datetime import datetime, timedelta
 
-from common import AI_REFERRERS, CST, is_ai_referrer, load, today_cst
+from common import AI_REFERRERS, CST, is_ai_referrer, load, subscriber_total_text, today_cst
 CONVERSIONS = {"newsletter_subscribe": "邮件订阅", "club_apply_submit": "GoSail Club 申请", "checkout_order_created": "创建支付订单",
                "prompt_copy": "复制提示词", "prompt_try_claude": "在 Claude 里试试",
                "github_click": "去 GitHub", "referral_click": "点推荐或合作链接", "payment_picker_result": "收款选择器出结果",
@@ -297,8 +297,8 @@ if sub:
     y_n = bd.get(str(y), 0)
     w7 = sum(bd.get(str(today - timedelta(days=i)), 0) for i in range(1, 8))
     p7 = sum(bd.get(str(today - timedelta(days=i)), 0) for i in range(8, 15))
-    kpi.append(f"新订阅 **{y_n}**（7 天 {w7}，环比 {pct(w7, p7)}，累计 {sub['total']:,}）")
-    un = sub.get("unsub")  # 2026-11-06 起有退订；累计订阅数含已退订的
+    kpi.append(f"新订阅 **{y_n}**（7 天 {w7}，环比 {pct(w7, p7)}，{subscriber_total_text(sub)}）")
+    un = sub.get("unsub")  # 2026-11-06 起有退订；累计订阅数含已退订的，不含 4 月底灌水那批
     if un:
         u7 = sum(un["by_day"].get(str(today - timedelta(days=i)), 0) for i in range(1, 8))
         kpi.append(f"退订 {un['by_day'].get(str(y), 0)}（7 天 {u7}，累计 {un['total']:,}）")
