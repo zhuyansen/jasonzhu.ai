@@ -142644,6 +142644,56 @@
    }
   },
   {
+   "id": "2135787040977621416",
+   "url": "https://x.com/pr0mptcat/status/2135787040977621416",
+   "author": {
+    "handle": "pr0mptcat",
+    "name": "PromptCat"
+   },
+   "postedAt": "2026-12-23T17:18:06.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "赛车物理任务并排对比",
+    "en": "Car racing physics task side by side"
+   },
+   "summary": {
+    "zh": "对比 MiniMax M4 与 Claude Opus 5.5 在同一后端赛车任务中的表现，双方均通过 15 项测试并处理 1.2 万次请求，作者公布了预估成本和比赛耗时。",
+    "en": "Benchmark comparing MiniMax M4 and Claude Opus 5.5 on a backend racing task with 12K requests and 15 tests, reporting cost and race time."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "MiniMax M4"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11887,
+    "likes": 137,
+    "replies": 17,
+    "reposts": 17,
+    "bookmarks": 15,
+    "checkedAt": "2026-12-25T01:17:22.575Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135785049521795072/img/jGlij4pRCIGal-4d.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135785049521795072/vid/avc1/720x810/3CBz2daIamhmMzrJ.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 75
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2103879008261931055",
    "url": "https://x.com/belltyler/status/2103879008261931055",
    "author": {

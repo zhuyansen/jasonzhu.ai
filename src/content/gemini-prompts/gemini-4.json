@@ -3,7 +3,7 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-25T02:09:12.964Z",
+ "updatedAt": "2026-12-25T04:11:02.620Z",
  "statsCheckedAt": "2026-12-25T01:20:28.303Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
@@ -9086,6 +9086,61 @@
      "width": 1080,
      "height": 1204,
      "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135631512007750132",
+   "url": "https://x.com/Saboo_Shubham_/status/2135631512007750132",
+   "author": {
+    "handle": "Saboo_Shubham_",
+    "name": "Shubham Saboo"
+   },
+   "postedAt": "2026-12-23T07:00:05.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "语音控制绘图与视频生成应用",
+    "en": "Voice-controlled diagram and video generator app"
+   },
+   "summary": {
+    "zh": "开源项目 Excaliflow 支持全语音控制，可通过 Gemini Live 绘制图表、讲解并转为视频，使用 Antigravity 中的 Gemini 4 Neon 构建。",
+    "en": "An open-source voice-controlled Excaliflow app that uses Gemini Live to draw diagrams, explain them, and turn them into videos, built with Gemini 4 Neon in Antigravity."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini Live",
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 43128,
+    "likes": 712,
+    "replies": 81,
+    "reposts": 70,
+    "bookmarks": 674,
+    "checkedAt": "2026-12-25T01:20:28.303Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135630350433030145/vid/avc1/1194x720/PKxLSTjuum2thz4f.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135630350433030145/img/MLMwyEupwMJao6wL.jpg",
+     "width": 1792,
+     "height": 1080,
+     "durationSec": 87
     }
    ],
    "evidence": {
@@ -26487,6 +26542,63 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 50
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135788903709733143",
+   "url": "https://x.com/ivanainai/status/2135788903709733143",
+   "author": {
+    "handle": "ivanainai",
+    "name": "Ivana"
+   },
+   "postedAt": "2026-12-23T17:25:30.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "单文件 Three.js 游戏演示",
+    "en": "Single-file Three.js game demo"
+   },
+   "summary": {
+    "zh": "作者提及并对比 Claude，展示 Gemini 4 Neon 一次性生成的单文件 HTML 项目，基于 Three.js 实现且未使用游戏引擎。",
+    "en": "A single-HTML-file project built in one run by Gemini 4 Neon using Three.js without a game engine, contrasted with Claude."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5797,
+    "likes": 100,
+    "replies": 11,
+    "reposts": 4,
+    "bookmarks": 19,
+    "checkedAt": "2026-12-25T01:20:28.303Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135785238122909696/vid/avc1/1280x720/KArmqKp9lIzWryF0.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135785238122909696/img/EcC8g5QZw1vg82cf.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 27
     }
    ],
    "evidence": {

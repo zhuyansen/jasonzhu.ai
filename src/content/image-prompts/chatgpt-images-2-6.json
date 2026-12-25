@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-23T17:54:07.419Z",
- "statsCheckedAt": "2026-12-23T17:54:07.419Z",
+ "updatedAt": "2026-12-25T01:19:50.873Z",
+ "statsCheckedAt": "2026-12-25T01:19:50.873Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -6733,6 +6733,54 @@
      "width": 308,
      "height": 304,
      "durationSec": 0
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135629985696428212",
+   "url": "https://x.com/voidGPT/status/2135629985696428212",
+   "author": {
+    "handle": "voidGPT",
+    "name": "Void ■"
+   },
+   "postedAt": "2026-12-23T06:54:01.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Atlas 浏览器图标：Nano Banana 3 对比 ChatGPT Images 2.6",
+    "en": "Atlas browser logo: Nano Banana 3 vs. ChatGPT Images 2.6"
+   },
+   "summary": {
+    "zh": "一条将 Nano Banana 3 与 ChatGPT Images 2.6 进行对比展示的帖子。",
+    "en": "A comparison post between Nano Banana 3 and ChatGPT Images 2.6."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20541,
+    "likes": 208,
+    "replies": 7,
+    "reposts": 4,
+    "bookmarks": 37,
+    "checkedAt": "2026-12-25T01:19:50.873Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaNHdKEbMAAG6_i.jpg",
+     "width": 2916,
+     "height": 1598
     }
    ],
    "evidence": {
