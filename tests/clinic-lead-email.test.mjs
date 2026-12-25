@@ -141,3 +141,31 @@ test("发信前过 emailSafeReport：对方网站写的外站链接连文字都�
   const n = renderClinicLeadNotification(lead(), safeZh, failedByPriority(safeZh), { kv: true, supabase: true }, true);
   assert.ok(!n.html.includes("evil.example"));
 });
+
+test("报告邮件：没测出来的项不算通过，也不说「全部通过」，单独列出来让对方自己核对", () => {
+  const r = report(0);
+  r.categories[0].checks.push({
+    key: "cat.u0",
+    categoryKey: "cat",
+    title: { zh: "AI 聊天助手实时抓取放行", en: "Live AI Assistants fetch allowed" },
+    whyItMatters: { zh: "原因", en: "why" },
+    status: "untested",
+    score: 0,
+    maxScore: 4,
+    detail: "拒绝了测试请求：ChatGPT-User（HTTP 403）。这一项不计分。",
+    prompt: { zh: "这是一条线索，先去日志里核对。", en: "This is a lead. Check your logs first." },
+  });
+  r.untestedKeys = ["cat.u0"];
+  const safe = emailSafeReport(r, "zh");
+  const zh = renderClinicReportEmail(lead({ lang: "zh" }), safe, failedByPriority(safe));
+  // 2 项里 1 项通过、0 项待修、1 项没测出来
+  assert.match(zh.text, /2 项检查通过 1 项 · 待修 0 项 · 没测出来 1 项/);
+  assert.doesNotMatch(zh.text, /全部检查都通过了/);
+  assert.match(zh.text, /没测出来、需要你自己核对/);
+  assert.match(zh.text, /拒绝了测试请求：ChatGPT-User/);
+  assert.match(zh.html, /AI 聊天助手实时抓取放行/);
+  const en = renderClinicReportEmail(lead({ lang: "en" }), emailSafeReport(r, "en"), []);
+  assert.match(en.text, /1 of 2 checks passed · 0 to fix · 1 not tested/);
+  assert.doesNotMatch(en.text, /Every check passed/);
+  assert.match(en.text, /Check your logs first/);
+});

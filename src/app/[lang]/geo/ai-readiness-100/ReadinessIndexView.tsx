@@ -7,7 +7,8 @@ import ReadinessHistoryTable, { type ReadinessHistory } from "./ReadinessHistory
 export type SignalState = "passed" | "partial" | "failed";
 
 export interface SiteRankingRow {
-  rank: number;
+  /** 没出分的站（拒绝跑榜机器的、超时的）没有名次 */
+  rank: number | null;
   name: string;
   domain: string;
   category: string;
@@ -84,6 +85,8 @@ export interface ReadinessIndexData {
     llm_cost_usd: number;
     /** 在哪跑的：github = GitHub 的云服务器（2027-01 起），local = 本地电脑（2026-11、12） */
     vantage?: "github" | "local";
+    /** 2 = 体检的新算法（2027-01 那期起）：读不到页面的站不给分、不排名。没有这个字段的是旧算法 */
+    scoring_version?: number;
   };
   summary: {
     avg_score: number;
@@ -165,6 +168,16 @@ export default function ReadinessIndexView({
     ? unreadableList.filter((d) => !prevIssue.unreadable_domains!.includes(d))
     : [];
   const movedToCloud = (data.methodology.vantage ?? "local") === "github" && (prevIssue?.vantage ?? "local") !== "github";
+  // 新算法的那几期（scoring_version 2）：这两个数量的是 robots.txt 有没有挡 AI 搜索爬虫、首页对普通请求是不是 200，
+  // 不再叫「封禁」「WAF 拦截」；拒绝跑榜机器的站不在这两个数里，单列在「读不到页面」。
+  const newScoring = data.methodology.scoring_version === 2;
+  const blockedLabel = newScoring
+    ? isZh
+      ? "robots.txt 挡了 AI 搜索爬虫"
+      : "robots.txt keeps AI search crawlers out"
+    : isZh
+    ? "封禁 AI 爬虫 / WAF"
+    : "AI Bots / WAF Blocked";
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [quickFilter, setQuickFilter] = useState<
     "all" | "grade_a" | "bots_blocked" | "has_llms" | "nojs_fail" | "has_webmcp"
@@ -272,13 +285,17 @@ export default function ReadinessIndexView({
 
           <div>
             <p className="text-xs font-medium text-gray-500 mb-1.5">
-              {isZh ? "封禁 AI 爬虫 / WAF" : "AI Bots / WAF Blocked"}
+              {blockedLabel}
             </p>
             <p className="text-4xl font-bold tracking-tight text-rose-600">
               {data.summary.ai_crawlers_blocked_pct}%
             </p>
             <p className="text-xs text-gray-500 mt-1.5">
-              {isZh
+              {newScoring
+                ? isZh
+                  ? `首页对普通请求不是 200：${data.summary.waf_blocked_pct}% · 无 JS 失败 ${data.summary.no_js_failed_pct}%`
+                  : `Homepage not 200 for an ordinary request ${data.summary.waf_blocked_pct}% · No-JS fail ${data.summary.no_js_failed_pct}%`
+                : isZh
                 ? `WAF 拦截 ${data.summary.waf_blocked_pct}% · 无 JS 失败 ${data.summary.no_js_failed_pct}%`
                 : `WAF block ${data.summary.waf_blocked_pct}% · No-JS fail ${data.summary.no_js_failed_pct}%`}
             </p>
@@ -396,7 +413,16 @@ export default function ReadinessIndexView({
             [
               ["all", isZh ? `全部 (${data.rankings.length})` : `All (${data.rankings.length})`],
               ["grade_a", isZh ? `A 级 ≥85 (${data.summary.grade_a_count})` : `Grade A ≥85 (${data.summary.grade_a_count})`],
-              ["bots_blocked", isZh ? "封禁 AI 爬虫 / WAF" : "Blocks AI Bots / WAF"],
+              [
+                "bots_blocked",
+                newScoring
+                  ? isZh
+                    ? "挡了 AI 搜索爬虫 / 首页不是 200"
+                    : "Keeps AI search crawlers out / homepage not 200"
+                  : isZh
+                  ? "封禁 AI 爬虫 / WAF"
+                  : "Blocks AI Bots / WAF",
+              ],
               ["has_llms", isZh ? `有 /llms.txt (${data.summary.counts.llms_txt_passed_count})` : `Has /llms.txt (${data.summary.counts.llms_txt_passed_count})`],
               ["nojs_fail", isZh ? `无 JS 正文缺失 (${data.summary.counts.no_js_failed_count})` : `No-JS Broken (${data.summary.counts.no_js_failed_count})`],
               ["has_webmcp", isZh ? "支持 WebMCP / MCP Card" : "Has WebMCP / MCP Card"],
@@ -452,7 +478,7 @@ export default function ReadinessIndexView({
                 return (
                   <tr key={row.domain} className="hover:bg-gray-50/70 transition-colors">
                     <td className="py-3 pl-4 pr-2 text-xs font-mono text-gray-400">
-                      {idx + 1}
+                      {row.status === "error" ? "—" : idx + 1}
                     </td>
                     <td className="py-3 px-2">
                       <div className="font-semibold text-gray-900 leading-tight">{row.name}</div>
@@ -465,7 +491,15 @@ export default function ReadinessIndexView({
                         {unreadable.has(row.domain) && (
                           <span
                             className="ml-1.5 inline-block rounded border border-amber-200 bg-amber-50 px-1.5 py-px font-sans text-[10px] font-medium text-amber-800"
-                            title={isZh ? "整站拦截了跑榜的机器，读不到页面，分数只反映「被拦」" : "The site blocked the scanner entirely, so the score only reflects the block"}
+                            title={
+                              data.methodology.scoring_version === 2
+                                ? isZh
+                                  ? "拒绝了跑榜机器的请求，读不到页面，所以不给分、不排名。这说明不了 AI 爬虫进不进得去"
+                                  : "The site refused the scanner's request, so no score or rank is given. That says nothing about AI crawlers"
+                                : isZh
+                                  ? "整站拦截了跑榜的机器，读不到页面，分数只反映「被拦」"
+                                  : "The site blocked the scanner entirely, so the score only reflects the block"
+                            }
                           >
                             {isZh ? "读不到页面" : "Unreadable"}
                           </span>
@@ -474,7 +508,13 @@ export default function ReadinessIndexView({
                     </td>
                     {row.status === "error" ? (
                       <td colSpan={7} className="py-3 px-2 text-xs text-gray-400 italic">
-                        {isZh ? "本次探测超时或拒绝连接" : "Timed out or connection refused"}
+                        {unreadable.has(row.domain)
+                          ? isZh
+                            ? "拒绝了跑榜机器的请求：没测出来，不给分、不排名"
+                            : "Refused the scanner's request: not tested, so no score or rank"
+                          : isZh
+                            ? "本次探测超时或连不上：没测出来"
+                            : "Timed out or could not connect: not tested"}
                       </td>
                     ) : (
                       <>
@@ -532,7 +572,11 @@ export default function ReadinessIndexView({
         </div>
         {unreadableList.length > 0 && (
           <p className="mt-3 text-xs text-gray-500 leading-relaxed">
-            {isZh
+            {data.methodology.scoring_version === 2
+              ? isZh
+                ? `「读不到页面」：这 ${unreadableList.length} 个站拒绝了跑榜机器的请求（返回验证页或 403），拿不到页面内容，所以不给分、不排名。这只说明跑榜的机器进不去，说明不了 AI 爬虫进不进得去：${unreadableList.join("、")}。`
+                : `"Unreadable": these ${unreadableList.length} sites refused the request of the machine that ran the index (a challenge page or 403), so their pages could not be read and they get no score or rank. That only shows our machine could not get in; it says nothing about AI crawlers: ${unreadableList.join(", ")}.`
+              : isZh
               ? `「读不到页面」：这 ${unreadableList.length} 个站整站拦截了跑榜的机器（返回验证页或 403），拿不到页面内容，分数只说明「被拦」，不说明页面本身做得怎么样：${unreadableList.join("、")}。`
               : `"Unreadable": these ${unreadableList.length} sites blocked the machine that ran the index entirely (a challenge page or 403), so their pages could not be read. Their scores only reflect the block, not the pages themselves: ${unreadableList.join(", ")}.`}
             {newlyUnreadable.length > 0 &&
@@ -541,7 +585,11 @@ export default function ReadinessIndexView({
                 : ` ${newlyUnreadable.join(", ")} could still be read last issue.`)}
             {newlyUnreadable.length > 0 &&
               movedToCloud &&
-              (isZh
+              (newScoring
+                ? isZh
+                  ? "这一期起改在 GitHub 的云服务器上跑（之前在本地电脑上），它们可能只拒绝云服务器的 IP。"
+                  : " From this issue the index runs on GitHub's cloud servers (before: a local computer), so they may refuse cloud IPs only."
+                : isZh
                 ? "这一期起改在 GitHub 的云服务器上跑（之前在本地电脑上），它们可能只拦云服务器 IP；ChatGPT、Perplexity 这些 AI 助手抓网页也是从云服务器发出的，同样可能被拦。"
                 : " From this issue the index runs on GitHub's cloud servers (before: a local computer), so they may block cloud IPs only. AI assistants such as ChatGPT and Perplexity also fetch pages from cloud servers and may be blocked the same way.")}
           </p>

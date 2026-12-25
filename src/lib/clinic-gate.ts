@@ -40,16 +40,29 @@ export interface GateInfo {
 
 const gain = (c: CheckResult) => c.maxScore - c.score;
 
+/** 没通过 = 缺失或部分通过。「没测出来」不算：那不是要修的东西，是要站长自己去日志里核对的线索 */
+const notPassed = (c: CheckResult) => c.status === "failed" || c.status === "partial";
+
 /**
  * 没通过的检查项（缺失和部分通过都算），按该先修的顺序：核心检查在前、实验标准在后，
  * 同一类里按能补回的分数从高到低，分数一样的保持报告里的顺序。
+ * 没测出来的项不在里面：它们不占免费的名额，也不上锁，报告里照常给全。
  */
 export function failedByPriority(report: ScanReport): CheckResult[] {
+  // 卡在第 1 关时，第 1 关没过的项排最前面：不先修它，后面各关都不计分。
+  // 不这样排的话，那条 robots.txt 的修法可能因为「能补回的分数少」被锁住，而免费给的全是不计分的关卡。
+  const gateOneFirst = (c: CheckResult) => (report.stoppedAt === 1 && c.categoryKey === "crawl_permission" ? 0 : 1);
   return report.categories
     .flatMap((cat) => cat.checks)
-    .filter((c) => c.status !== "passed")
+    .filter(notPassed)
     .map((c, i) => ({ c, i }))
-    .sort((a, b) => Number(Boolean(a.c.experimental)) - Number(Boolean(b.c.experimental)) || gain(b.c) - gain(a.c) || a.i - b.i)
+    .sort(
+      (a, b) =>
+        gateOneFirst(a.c) - gateOneFirst(b.c) ||
+        Number(Boolean(a.c.experimental)) - Number(Boolean(b.c.experimental)) ||
+        gain(b.c) - gain(a.c) ||
+        a.i - b.i
+    )
     .map((x) => x.c);
 }
 
@@ -58,31 +71,58 @@ export function gateFor(report: ScanReport, freeCount = FREE_FIX_COUNT): GateInf
   const failed = failedByPriority(report);
   const free = failed.slice(0, freeCount);
   const locked = failed.slice(freeCount);
+  // 「能补回的分数」和总分一个口径：新算法只算核心检查，折算成 100（实验标准补上也不涨总分）。旧报告照旧按原始分相加。
+  const coreTestedMax = report.categories
+    .flatMap((cat) => cat.checks)
+    .filter((c) => !c.experimental && c.status !== "untested")
+    .reduce((s, c) => s + c.maxScore, 0);
+  const lockedPoints =
+    report.scoringVersion === 2 && coreTestedMax > 0
+      ? Math.round((locked.filter((c) => !c.experimental).reduce((s, c) => s + gain(c), 0) / coreTestedMax) * 100)
+      : locked.reduce((s, c) => s + gain(c), 0);
   return {
     locked: locked.length > 0,
     freeKeys: free.map((c) => c.key),
     lockedKeys: locked.map((c) => c.key),
-    lockedPoints: locked.reduce((s, c) => s + gain(c), 0),
+    lockedPoints,
   };
 }
 
 /**
- * 把若干失败项拼成一份修复 Prompt。格式和 ai-readiness-scanner.ts 里的 combinedPrompt 一样
- *（tests/clinic-gate.test.mjs 拿整份报告对过），改那边的格式时这里一起改。
+ * 把若干失败项拼成一份修复 Prompt。体检程序（ai-readiness-scanner.ts）的 combinedPrompt 也是调这个函数拼的，写法只有这一处。
+ * checks 为空 = 没有待修项：说清通过了几项。没测出来的项（线索）总是附在最后，它们从报告里取，不用传。
  */
 export function combinedPromptFor(report: ScanReport, checks: CheckResult[]): { zh: string; en: string } {
   const url = `https://${report.domain}`;
+  const untested = report.categories.flatMap((cat) => cat.checks).filter((c) => c.status === "untested");
+  const leadsZh =
+    untested.length > 0
+      ? `\n\n### 没测出来、需要你自己核对的（不计分）\n` + untested.map((c) => `- [${c.title.zh}] ${c.detail}\n${c.prompt?.zh || ""}`).join("\n")
+      : "";
+  const leadsEn =
+    untested.length > 0
+      ? `\n\n### Not tested: only you can check these (not scored)\n` + untested.map((c) => `- [${c.title.en}]\n${c.prompt?.en || ""}`).join("\n")
+      : "";
+  if (checks.length === 0) {
+    const tested = report.categories.reduce((n, cat) => n + cat.checks.length, 0) - untested.length;
+    return {
+      zh: `${url} 的 ${tested} 项检查都通过了（核心分 ${report.score}/100，等级 ${report.grade}）。${leadsZh}`,
+      en: `${url} passed all ${tested} checks that could be tested (core score ${report.score}/100, Grade ${report.grade}).${leadsEn}`,
+    };
+  }
   return {
     zh:
-      `请帮我修复 ${url} 的 AI 搜索可见度与 Agent 就绪度问题（当前得分 ${report.score}/100，等级 ${report.grade}）。请按以下 ${checks.length} 项具体处方逐条修改代码：\n\n` +
+      `请帮我修复 ${url} 的 AI 搜索可见度问题（当前核心分 ${report.score}/100，等级 ${report.grade}）。${report.stopReason ? `${report.stopReason.zh}先修第 1 项。` : ""}请按以下 ${checks.length} 项具体处方逐条修改代码：\n\n` +
       checks
         .map((c, idx) => `### ${idx + 1}. [${c.title.zh}]（当前 ${c.score}/${c.maxScore} 分 · 诊断：${c.detail}）\n${c.prompt?.zh || ""}`)
-        .join("\n\n"),
+        .join("\n\n") +
+      leadsZh,
     en:
-      `Please fix the following ${checks.length} AI Readiness & GEO issues on ${url} (Current Score: ${report.score}/100, Grade ${report.grade}):\n\n` +
+      `Please fix the following ${checks.length} AI search visibility issues on ${url} (core score: ${report.score}/100, Grade ${report.grade}).${report.stopReason ? ` ${report.stopReason.en} Fix item 1 first.` : ""}\n\n` +
       checks
         .map((c, idx) => `### ${idx + 1}. [${c.title.en}] (${c.score}/${c.maxScore} pts — ${c.detail})\n${c.prompt?.en || ""}`)
-        .join("\n\n"),
+        .join("\n\n") +
+      leadsEn,
   };
 }
 
@@ -326,6 +366,7 @@ export function emailSafeReport(report: ScanReport, lang: "zh" | "en"): ScanRepo
     })),
   }));
   const safe = { ...report, categories };
-  const failedInReportOrder = categories.flatMap((cat) => cat.checks).filter((c) => c.status !== "passed");
-  return failedInReportOrder.length ? { ...safe, combinedPrompt: combinedPromptFor(safe, failedInReportOrder) } : safe;
+  const failedInReportOrder = categories.flatMap((cat) => cat.checks).filter(notPassed);
+  // 总是用处理过的内容重拼：没有待修项时，Prompt 末尾也可能带着没测出来的线索（里面有对方网站的文字）
+  return { ...safe, combinedPrompt: combinedPromptFor(safe, failedInReportOrder) };
 }

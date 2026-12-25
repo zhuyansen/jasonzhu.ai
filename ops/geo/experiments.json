@@ -276,6 +276,10 @@
     {
       "date": "2026-12-24",
       "note": "内链（不是实验，不碰冻结页；上线日以 PR 合并为准）：五个提示词库（Claude 5.5、GPT-6.3 Astra、Claude 动画、ChatGPT Images 2.6、Gemini 4）的详情页底部加一块「其他提示词库」，链到别的库的列表页。起因：Astra 库 12-16 上线后全站只有 /prompts 总览页链到它，到 12-24 Google 一次都没抓、0 次展示。冻结中的列表页不出现在链接里（/en/prompts/claude-opus-5-5、/en/prompts/chatgpt-images-2-6、/en/prompts/gemini-4，其中 Claude 库列表页是 GIGALinks 对照页），所以英文详情页现在只链到 Astra 库和 Claude 动画库，中文详情页链到另外四个库；01-01 解冻、从 frozen-pages.ts 删掉那三条后，英文页会自动多出这三个链接，读那之后的数据时把它算作变量。冻结页自己的 HTML 没变（改的是五个详情页文件和新组件，提交守卫通过）。"
+    },
+    {
+      "date": "2026-12-25",
+      "note": "急诊室改算法（不是实验，不碰冻结页；上线日以 PR 合并为准）：/zh/go-global/ai-readiness 和 /en/go-global/ai-readiness。改了三处：① 我们带爬虫名发的测试请求被拒或超时，不再记成「被拦」、不再扣分：被拒写成线索（让站长去日志核对），超时重试一次后写「没测出来」，这一项不计分也不进分母；首页拒绝我们普通请求的站不再出分数，直接提示没测出来（以前拿拒绝页去打分）。② 总分只算 24 项核心检查、折算成 100，4 项实验标准（llms.txt、WebMCP、MCP Server Card）单列、不决定等级；robots.txt 把 OAI-SearchBot、Claude-SearchBot、PerplexityBot 全挡住时卡在第 1 关，后面各关不计分；FAQ 里「真正决定能否被引用的是前 24 项」改掉。③ 训练类爬虫（GPTBot、ClaudeBot、CCBot 等）和 Google-Extended 挡不挡不扣分，第 1.2、1.6 项只看检索类和用户触发类的六个名字；修复指令不再写 ai-train=yes。爬虫的三类归属来自钉住版本的 ai-robots-txt/ai.robots.txt（提交 d63d4aa3，210 个爬虫），核心八个回 OpenAI、Anthropic、Perplexity 官方页核过。报告里带 scoringVersion 2；库里旧记录的分数是旧算法（7 关直接相加），接口比较前先换成当时的核心分。页面上 6 个标杆站的静态分数按新算法重测（jasonzhu.ai 100、agentskillshub.top 98、hostinger.com 96、glama.ai 82→90、skills.sh 58→71、smithery.ai 47→58）。连带：Top 100 AI 可读性月榜从 2027-01 那期起用新算法，总分和 2026-11、12 两期不能直接比（核心均分一列口径接近）；拒绝跑榜机器的站（12 月那期 9 个）不再给分和排名，仍列进「读不到页面」，并算进「测到的站」，免得那期因不足九成而不出。故意不改：冻结页上提到急诊室的文字、src/lib/go-global.ts 里的指南正文、本站自己 robots.txt 的 ai-train=yes（那是本站的选择）。合并前后各构建一次逐页比过（4,210 个 HTML）：只有急诊室中英文两页变了，23 个冻结页的 HTML 和 RSC 都没变。复审后同一个 PR 里又改：两页的 meta description、FAQ 第 1 和第 4 问、结构化数据里的工具说明换了说法（不再写「83 分 + 17 分」「403 陷阱」「WAF 拦截警告」）；库里按旧算法存下来的报告不再通过 ?domain= 直接给出，打开旧链接会重新体检；「较上次」的涨跌只在两次都是新算法时显示；页面上三组百分比和对手对比不把没测出来的项算成失分或差距；月榜页的「封禁 AI 爬虫 / WAF」「WAF 拦截」两个标签从新算法那期起改叫「robots.txt 挡了 AI 搜索爬虫」「首页对普通请求不是 200」。读这之后的急诊室使用量、留邮箱数和月榜时把这一天算作变量。"
     }
   ],
   "experiments": [

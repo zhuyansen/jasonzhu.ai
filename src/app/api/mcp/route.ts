@@ -154,17 +154,29 @@ async function executeTool(
             coreScore: report.coreScore,
             grade: report.grade,
             label: report.label[lang],
+            // 2026-12-25 起：总分只算 24 项核心检查；没测出来的不计分；训练类爬虫挡不挡不扣分
+            scoring:
+              lang === "zh"
+                ? "总分只算 24 项核心检查，折算成 100。没测出来的项不计分。4 项实验标准单列，不计入总分。训练类爬虫挡不挡不扣分。"
+                : "The score counts the 24 core checks only, scaled to 100. Untested checks are left out. The 4 experimental standards are reported apart. Keeping training crawlers out costs nothing.",
+            experimental: { earned: report.experimentalEarned ?? 0, max: report.experimentalMax ?? 17 },
+            stoppedAtGate: report.stoppedAt ?? null,
+            stopReason: report.stopReason ? report.stopReason[lang] : null,
             passedCount: report.passedKeys.length,
             failedCount: report.failedKeys.length,
             failedKeys: report.failedKeys,
+            // 我们的测试请求被拒或没回应：只是线索，不是结论
+            untestedKeys: report.untestedKeys ?? [],
             scannedAt: report.scannedAt,
             reportUrl: `${SITE_URL}/${lang}/go-global/ai-readiness`,
           },
         };
       } catch (err) {
+        // 「没测出来」这类消息是「中文 ｜ English」，按调用方要的语言只回一半
+        const [zh, en] = (err instanceof Error ? err.message : "Failed to scan domain.").split(" ｜ ");
         return {
           ok: false,
-          error: err instanceof Error ? err.message : "Failed to scan domain.",
+          error: lang === "zh" || !en ? zh : en,
         };
       }
     }

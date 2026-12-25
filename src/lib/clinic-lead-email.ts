@@ -62,6 +62,9 @@ export function renderClinicReportEmail(
 ): { subject: string; html: string; text: string } {
   const zh = lead.lang === "zh";
   const total = report.categories.reduce((n, c) => n + c.checks.length, 0);
+  // 没测出来的项（我们的测试请求被拒或没回应）：不算通过，也不算待修，单独列出来让对方自己去日志里核对
+  const untested = report.categories.flatMap((c) => c.checks).filter((c) => c.status === "untested");
+  const passedCount = total - failed.length - untested.length;
   const url = reportUrl(lead);
   const invite = SEED_CASE_INVITE?.[lead.lang].replace("{domain}", lead.domain) ?? null;
   const s = zh
@@ -69,14 +72,16 @@ export function renderClinicReportEmail(
         subject: `${lead.domain} 的 AI 可读性体检：${report.score} 分，完整整改清单在这里`,
         hi: "你好，",
         intro: `这是你在 JasonZhu.AI 解锁的 ${lead.domain} 完整体检报告。`,
-        summary: `得分 ${report.score}/100（${report.grade} 级）· ${total} 项检查通过 ${total - failed.length} 项 · 待修 ${failed.length} 项`,
+        summary: `得分 ${report.score}/100（${report.grade} 级）· ${total} 项检查通过 ${passedCount} 项 · 待修 ${failed.length} 项${untested.length ? ` · 没测出来 ${untested.length} 项` : ""}`,
         open: "打开在线报告",
         fixTitle: "先修哪几项（核心检查在前，按能补回的分数排）",
         cols: ["#", "检查项", "能补回", "实测结果"],
         optional: "实验标准 · 选做",
         promptTitle: "把整份清单交给 Cursor 或 Claude Code",
         promptHint: "下面这段是按本次实测结果生成的完整修复指令，整段复制给你的 AI 编程助手即可。",
-        allPassed: "全部检查都通过了，没有待修项。",
+        allPassed: untested.length ? "能测的检查都通过了，没有待修项。" : "全部检查都通过了，没有待修项。",
+        leadsTitle: "没测出来、需要你自己核对的（不计分）",
+        leadsHint: "这几项是我们从自己的服务器发测试请求时被拒或没回应。它说明不了真实爬虫的情况，要看你自己的 CDN / 防火墙日志。",
         why: `你收到这封邮件，是因为有人在 jasonzhu.ai 用这个邮箱解锁了 ${lead.domain} 的报告。如果不是你，忽略即可：我们不会因此给你发任何别的邮件，也没有把你加进任何邮件列表。`,
         sign: "Jason Zhu（祝彦森）",
       }
@@ -84,14 +89,16 @@ export function renderClinicReportEmail(
         subject: `${lead.domain}: ${report.score}/100 on AI readiness, with your full fix list`,
         hi: "Hi,",
         intro: `Here is the full AI readiness report you unlocked for ${lead.domain} on JasonZhu.AI.`,
-        summary: `Score ${report.score}/100 (Grade ${report.grade}) · ${total - failed.length} of ${total} checks passed · ${failed.length} to fix`,
+        summary: `Score ${report.score}/100 (Grade ${report.grade}) · ${passedCount} of ${total} checks passed · ${failed.length} to fix${untested.length ? ` · ${untested.length} not tested` : ""}`,
         open: "Open the live report",
         fixTitle: "What to fix first (core checks first, then by points you get back)",
         cols: ["#", "Check", "Points back", "What we found"],
         optional: "Experimental · optional",
         promptTitle: "Hand the whole list to Cursor or Claude Code",
         promptHint: "This prompt was generated from your audit results. Paste it into your AI coding assistant as is.",
-        allPassed: "Every check passed. Nothing to fix.",
+        allPassed: untested.length ? "Every check we could test passed. Nothing to fix." : "Every check passed. Nothing to fix.",
+        leadsTitle: "Not tested: only you can check these (not scored)",
+        leadsHint: "Our test requests for these were refused or got no answer. That says nothing certain about the real crawlers; your own CDN or firewall logs do.",
         why: `You are receiving this because someone used this address at jasonzhu.ai to unlock the report for ${lead.domain}. If that was not you, ignore it: you will not receive anything else from us and you have not been added to any mailing list.`,
         sign: "Jason Zhu",
       };
@@ -104,6 +111,14 @@ export function renderClinicReportEmail(
         `<tr><td style="${td};color:#9ca3af">${i + 1}</td><td style="${td}"><b>${esc(c.title[lead.lang])}</b>${
           c.experimental ? `<br><span style="font-size:11px;color:#9ca3af">${s.optional}</span>` : ""
         }</td><td style="${td};white-space:nowrap">+${c.maxScore - c.score}</td><td style="${td};color:#4b5563;word-break:break-word">${esc(c.detail)}</td></tr>`
+    )
+    .join("");
+  const leadRows = untested
+    .map(
+      (c) =>
+        `<tr><td style="${td}"><b>${esc(c.title[lead.lang])}</b></td><td style="${td};color:#4b5563;word-break:break-word">${esc(c.detail)}${
+          c.prompt ? `<br><span style="color:#374151">${esc(c.prompt[lead.lang]).replace(/\n/g, "<br>")}</span>` : ""
+        }</td></tr>`
     )
     .join("");
   const p = "margin:0 0 16px;font-size:15px;line-height:1.7";
@@ -123,6 +138,13 @@ ${
 <pre style="margin:0;background:#111827;color:#f3f4f6;border-radius:10px;padding:14px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${esc(report.combinedPrompt[lead.lang])}</pre>`
     : `<p style="${p}">${s.allPassed}</p>`
 }
+${
+  untested.length
+    ? `<p style="${h}">${s.leadsTitle}</p>
+<p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#6b7280">${s.leadsHint}</p>
+<table style="width:100%;border-collapse:collapse">${leadRows}</table>`
+    : ""
+}
 ${invite ? `<p style="margin:28px 0 16px;font-size:14px;line-height:1.7;color:#374151;border-top:1px solid #e5e7eb;padding-top:20px">${esc(invite)}</p>` : ""}
 <p style="margin:20px 0 0;font-size:14px;color:#374151">${s.sign} · <a href="${SITE_URL}/${lead.lang}" style="color:#2563eb;text-decoration:none">jasonzhu.ai</a></p>
 <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#9ca3af">${esc(s.why)}</p>
@@ -141,6 +163,13 @@ ${invite ? `<p style="margin:28px 0 16px;font-size:14px;line-height:1.7;color:#3
           report.combinedPrompt[lead.lang],
         ]
       : [s.allPassed]),
+    ...(untested.length
+      ? [
+          s.leadsTitle,
+          s.leadsHint,
+          untested.map((c) => `- ${c.title[lead.lang]}: ${c.detail}${c.prompt ? `\n  ${c.prompt[lead.lang]}` : ""}`).join("\n"),
+        ]
+      : []),
     ...(invite ? [invite] : []),
     `${s.sign} · jasonzhu.ai`,
     s.why,

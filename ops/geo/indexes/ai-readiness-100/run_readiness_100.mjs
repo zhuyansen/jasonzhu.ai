@@ -18,6 +18,11 @@
  *   node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs --latest-json src/data/indexes/ai-readiness-100-latest.json \
  *     --history-json src/data/indexes/ai-readiness-100-history.json --public-csv public/data/ai-visibility/ai-readiness-100.csv
  * 检查项数从体检程序的 CHECK_CATALOG 里数（2026-12 起 28 项 = 24 核心 + 4 实验；11 月那期是 26 = 22 + 4，分数不能直接比）。
+ *
+ * 2027-01 那期起体检程序换了算法（scoringVersion 2，2026-12-25 改）：总分只算 24 项核心检查；没测出来的项不计分；
+ * 训练类爬虫挡不挡不扣分；robots.txt 把 AI 搜索的检索爬虫全挡住时后面各关不计分。所以 2027-01 起的总分和之前两期不能直接比，
+ * 「核心均分」一列口径接近。拒绝跑榜机器请求的站（以前给一个只反映被拒的低分）现在体检直接报「没测出来」：
+ * 这里记成 status "error" + unreadable: true，不给分、不排名，照样列进「读不到页面」，并算进「测到的站」。
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -158,13 +163,16 @@ async function scanOneWithRetry(site, idx, total) {
       }
     }
   }
-  console.error(`[${String(idx + 1).padStart(3)}/${total}] ${site.domain.padEnd(24)} FAILED: ${lastErr}`);
+  // 「没测出来」= 网站回了话，但拒绝了跑榜机器的请求（验证页或 403）。和超时、连不上分开记
+  const unreadable = String(lastErr || "").includes("没测出来");
+  console.error(`[${String(idx + 1).padStart(3)}/${total}] ${site.domain.padEnd(24)} ${unreadable ? "UNREADABLE" : "FAILED"}: ${lastErr}`);
   return {
     name: site.name,
     domain: site.domain,
     category: site.category,
     x: site.x || "",
     status: "error",
+    ...(unreadable ? { unreadable: true } : {}),
     error: lastErr || "Scan failed",
     score: 0,
     core_score: 0,
@@ -228,13 +236,59 @@ export function unreadableDomains(rows) {
   return rows
     .filter(
       (r) =>
-        r.status === "ok" &&
-        r.signals?.bot_detection === "failed" &&
-        r.signals?.no_js === "failed" &&
-        ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k))
+        // 新算法：体检直接报「没测出来」，这里标了 unreadable
+        r.unreadable === true ||
+        // 旧算法（2026-12 及之前）：照样出了一个低分，靠这几个信号认出来
+        (r.status === "ok" &&
+          r.signals?.bot_detection === "failed" &&
+          r.signals?.no_js === "failed" &&
+          ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k)))
     )
     .map((r) => r.domain)
     .sort();
+}
+
+/** 测到的站 = 出了分的 + 回了话但拒绝我们的（读不到页面）。超时、连不上的不算 */
+export function reachedCount(rows) {
+  return rows.filter((r) => r.status === "ok" || r.unreadable === true).length;
+}
+
+/**
+ * 这一期能不能发布。两道线都要过：
+ * - 测到的站（出分的 + 拒绝跑榜机器的）不少于九成：不到说明跑的机器网络有问题；
+ * - 出了分的站不少于七成：再少就是跑榜的机器被大面积挡在外面，剩下几个站排不成榜。
+ * 12 月那期：本地 91 个出分、9 个被拒；GitHub 云服务器上 89 个出分、11 个被拒，都能发。
+ */
+export function publishable(rows, total, minReached = Math.ceil(total * 0.9), minScored = Math.ceil(total * 0.7)) {
+  const scored = rows.filter((r) => r.status === "ok").length;
+  const reached = reachedCount(rows);
+  if (reached < minReached) {
+    return { ok: false, scored, reached, reason: `只测到 ${reached}/${total} 个站（其中 ${scored} 个出了分），至少要测到 ${minReached} 个才发布` };
+  }
+  if (scored < minScored) {
+    return { ok: false, scored, reached, reason: `${total} 个站里只有 ${scored} 个出了分（${reached - scored} 个拒绝了跑榜的机器），至少要 ${minScored} 个出分才发布` };
+  }
+  return { ok: true, scored, reached, reason: "" };
+}
+
+/**
+ * 排名：只给出了分的站排，按总分、核心分、通过项数、域名排。
+ * 没出分的站（拒绝跑榜机器的、超时的）排在后面，rank 是 null：不给名次。
+ * unreadable 从全部行里找，不只在出了分的行里找（新算法下被拒的站本来就没有分）。
+ */
+export function finalizeRows(rows) {
+  const sorted = [...rows].sort((a, b) => {
+    if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
+    return (
+      b.score - a.score ||
+      b.core_score - a.core_score ||
+      b.passed_checks - a.passed_checks ||
+      a.domain.localeCompare(b.domain)
+    );
+  });
+  let next = 0;
+  const ranked = sorted.map((r) => ({ rank: r.status === "ok" ? ++next : null, ...r }));
+  return { ranked, okRows: sorted.filter((r) => r.status === "ok"), unreadable: unreadableDomains(sorted) };
 }
 
 /** 在哪跑的：GitHub Actions 上是 github（云服务器 IP），否则 local（2026-11、12 两期是 Jason 的电脑，住宅网络） */
@@ -249,6 +303,8 @@ export function historyEntry(report) {
     checks_total: m.checks_total,
     core_checks: m.core_checks,
     experimental_checks: m.experimental_checks,
+    /** 1 = 7 关 28 项直接相加（2026-12 及之前）；2 = 只算核心检查的新算法 */
+    scoring_version: m.scoring_version ?? 1,
     sites_ok: m.total_sites_ok,
     avg_score: s.avg_score,
     avg_core_score: s.avg_core_score,
@@ -280,26 +336,14 @@ async function main() {
   console.error(`Scanning ${sites.length} sites with concurrency=${args.concurrency} (0 LLM cost)...`);
   const rows = await runPool(sites, args.concurrency, scanOneWithRetry);
 
-  const okRows = rows.filter((r) => r.status === "ok");
-  // 测到的站不到九成（跑的机器网络出问题、被大面积拦）就不发布：以 2 退出、一个文件都不写，线上保留上一期。
+  // 测到的站不到九成、或出了分的站不到七成，就不发布：以 2 退出、一个文件都不写，线上保留上一期。
   // 和 AI 推荐月榜（leaderboard_build.py）同一个约定，月榜工作流按退出码 2 记成「没发布」并发告警
-  const minOk = args.minOk || Math.ceil(sites.length * 0.9);
-  if (okRows.length < minOk) {
-    console.error(`只测到 ${okRows.length}/${sites.length} 个站，至少要 ${minOk} 个才发布；这一期不写文件`);
+  const verdict = publishable(rows, sites.length, args.minOk || undefined);
+  if (!verdict.ok) {
+    console.error(`${verdict.reason}；这一期不写文件`);
     process.exit(2);
   }
-  // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
-  rows.sort((a, b) => {
-    if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
-    return (
-      b.score - a.score ||
-      b.core_score - a.core_score ||
-      b.passed_checks - a.passed_checks ||
-      a.domain.localeCompare(b.domain)
-    );
-  });
-
-  const ranked = rows.map((r, i) => ({ rank: i + 1, ...r }));
+  const { ranked, okRows, unreadable } = finalizeRows(rows);
   const n = okRows.length || 1;
 
   const avgTotal = Number((okRows.reduce((s, r) => s + r.score, 0) / n).toFixed(1));
@@ -377,6 +421,7 @@ async function main() {
       checks_total: CHECK_TOTAL,
       core_checks: CHECK_TOTAL - CHECK_EXPERIMENTAL,
       experimental_checks: CHECK_EXPERIMENTAL,
+      scoring_version: 2,
       elapsed_sec: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
       llm_cost_usd: 0,
       vantage: VANTAGE,
@@ -395,7 +440,7 @@ async function main() {
       markdown_neg_passed_pct: pct(signalStats.markdown_neg_passed_count),
       webmcp_passed_pct: pct(signalStats.webmcp_passed_count),
       mcp_card_passed_pct: pct(signalStats.mcp_card_passed_count),
-      unreadable_domains: unreadableDomains(okRows),
+      unreadable_domains: unreadable,
       counts: signalStats,
     },
     categories: categorySummary,
@@ -425,6 +470,13 @@ async function main() {
   ];
   const csvLines = [headers.join(",")];
   for (const r of ranked) {
+    // 没出分的站（拒绝跑榜机器的、超时的）：名次、分数、等级、各项结果都留空，status 写 unreadable 或 error
+    if (r.status !== "ok") {
+      csvLines.push(
+        ["", r.name, r.domain, r.category, r.unreadable ? "unreadable" : "error", ...Array(headers.length - 5).fill("")].map(csvEscape).join(",")
+      );
+      continue;
+    }
     csvLines.push([
       r.rank, r.name, r.domain, r.category, r.status, r.score, r.core_score,
       r.experimental_earned, r.grade, r.passed_checks, r.partial_checks, r.failed_checks,
