@@ -77,6 +77,22 @@ export function pickRecipients(rows) {
   return { recipients, skipped };
 }
 
+/**
+ * 英文提示词邮件（scripts/send-prompts-email.mjs）的收件人：只要英文库订阅者（来源 prompts-en 开头），
+ * 跳过已退订和测试地址。别的来源一律不发：他们订的是中文快讯。
+ */
+export function pickEnglishRecipients(rows) {
+  const skipped = { unsubscribed: 0, test: 0, other: 0 };
+  const recipients = [];
+  for (const row of rows) {
+    if (!ENGLISH_LIST.test(row.source || "")) skipped.other++;
+    else if (row.unsubscribed_at) skipped.unsubscribed++;
+    else if (TEST_ADDRESS.test(row.email || "")) skipped.test++;
+    else recipients.push(row);
+  }
+  return { recipients, skipped };
+}
+
 /** 没有 UNSUBSCRIBE_SECRET 就不发：发出去的邮件里不会有能用的退订链接 */
 export function requireUnsubscribeSecret() {
   if (!process.env.UNSUBSCRIBE_SECRET) {

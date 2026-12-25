@@ -7,6 +7,10 @@
  *   id         账本 id：快讯是北京日期（2026-11-10），周报是 weekly:<slug>
  *   keyPrefix  Idempotency-Key 前缀：digest-email/<日期> 或 weekly-email/<slug>
  *   html / subject / from / resendKey / run（这次运行的链接或主机名，记进账本）
+ *   pick       可选，从订阅者里挑收件人的函数（默认 pickRecipients = 中文快讯 / 周报的名单；英文提示词邮件传 pickEnglishRecipients）
+ *   lang       可选，退订确认页的语言（默认 zh）
+ *   replyTo    可选，回信地址
+ * 第二个参数 deps 只给测试用：顶替读写账本、读订阅者、发信这四个对外的调用。
  * 返回进程退出码：0 = 发完（或本来就发完 / 按要求不发），1 = 没发完。
  * 调用方负责先拿发信锁（acquireLock），这里不管锁。
  */
@@ -17,11 +21,11 @@ import { sendBatch } from "./resend-batch.mjs";
 const BATCH_SIZE = 50; // Resend 一次最多 100 封
 
 /** 还没开始发就失败了（比如读不到订阅者）：记进账本（保留上次没发完的批次），交给下一档 */
-async function recordFailure(job, prev, message) {
+async function recordFailure(job, prev, message, io) {
   const { id, run } = job;
   console.error(`❌ ${message}`);
   try {
-    await writeLedger(id, {
+    await io.writeLedger(id, {
       ...(prev || {}),
       status: "failed",
       run,
@@ -34,9 +38,11 @@ async function recordFailure(job, prev, message) {
   return 1;
 }
 
-export async function sendWithLedger(job) {
-  const { id, html, subject, from, resendKey, run, keyPrefix } = job;
-  const prev = await readLedger(id);
+export async function sendWithLedger(job, deps = {}) {
+  const { id, html, subject, from, resendKey, run, keyPrefix, lang = "zh", replyTo } = job;
+  const pick = job.pick || pickRecipients;
+  const io = { readLedger, writeLedger, fetchSubscribers, sendBatch, ...deps };
+  const prev = await io.readLedger(id);
   if (prev?.status === "sent") {
     console.log(`✅ ${id} 这期已经发过：${describe(prev, id)}。不再发。`);
     return 0;
@@ -58,18 +64,20 @@ export async function sendWithLedger(job) {
 
   let subscribers;
   try {
-    subscribers = await fetchSubscribers();
+    subscribers = await io.fetchSubscribers();
   } catch (err) {
-    return recordFailure(job, prev, err.message);
+    return recordFailure(job, prev, err.message, io);
   }
   // 名单是空的不正常（全表五千多行）：多半是 key 配错、读到的是 anon 视角，别当成「发完了」
-  if (subscribers.length === 0) return recordFailure(job, prev, "Supabase returned 0 subscribers (wrong SUPABASE_SERVICE_KEY?)");
+  if (subscribers.length === 0) return recordFailure(job, prev, "Supabase returned 0 subscribers (wrong SUPABASE_SERVICE_KEY?)", io);
 
-  const { recipients, skipped } = pickRecipients(subscribers);
+  const { recipients, skipped } = pick(subscribers);
   console.log(
-    `📬 Found ${subscribers.length} subscribers, skipped ${skipped.unsubscribed} unsubscribed, ` +
-      `${skipped.test} test addresses, ${skipped.english} English prompt-library subscribers and ${skipped.flood} flood signups (2026-04-29..05-03)`
+    `📬 Found ${subscribers.length} subscribers, ${recipients.length} to send to; skipped: ` +
+      Object.entries(skipped).map(([why, n]) => `${why} ${n}`).join(", ")
   );
+  // 一个收件人都没有不正常（名单规则写错、来源字段变了）：别把这一期记成「发完了」
+  if (recipients.length === 0 && !prev?.pending?.length) return recordFailure(job, prev, "no recipients left after the list rules", io);
 
   let batches;
   let total;
@@ -108,7 +116,7 @@ export async function sendWithLedger(job) {
     pending: batches.map(({ key, rows }) => ({ key, ids: rows.map((r) => r.id) })),
   };
   try {
-    await writeLedger(id, record);
+    await io.writeLedger(id, record);
   } catch (err) {
     console.error(`❌ Couldn't write the send ledger, not sending: ${err.message}`);
     return 1;
@@ -133,11 +141,11 @@ export async function sendWithLedger(job) {
       // 每封的页脚和邮件头带收件人自己的退订链接
       const emails = await Promise.all(
         batch.rows.map(async (s) => {
-          const own = await personalize(html, s);
-          return { from, to: s.email, subject, html: own.html, headers: own.headers };
+          const own = await personalize(html, s, { lang });
+          return { from, to: s.email, subject, html: own.html, headers: own.headers, ...(replyTo ? { reply_to: replyTo } : {}) };
         })
       );
-      result = await sendBatch(emails, batch.key, label, resendKey);
+      result = await io.sendBatch(emails, batch.key, label, resendKey);
     } catch (err) {
       result = { ok: false, error: `couldn't build the emails: ${err.message}`, stop: false };
     }
@@ -160,7 +168,7 @@ export async function sendWithLedger(job) {
   if (done) delete final.pending;
   else Object.assign(final, { pending: stillPending, error });
   try {
-    await writeLedger(id, final);
+    await io.writeLedger(id, final);
   } catch (err) {
     console.error(`❌ ${done ? "Every email went out" : `${sent}/${total} went out`}, but the send ledger couldn't be updated: ${err.message}`);
     console.error(

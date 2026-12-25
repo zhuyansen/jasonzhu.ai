@@ -60,3 +60,24 @@ test("fetchAllPages stops after an exactly full last page followed by an empty o
   assert.equal(rows.length, 2000);
   assert.deepEqual(asked, [0, 1000, 2000]);
 });
+
+const pickEnglishRecipients = (...a) => newsletter.pickEnglishRecipients(...a);
+
+test("pickEnglishRecipients keeps only English prompt-library subscribers", () => {
+  const en = row({ source: "prompts-en" });
+  const images = row({ source: "prompts-en-images" });
+  const { recipients, skipped } = pickEnglishRecipients([row(), en, row({ source: "handbook-gate" }), images, row({ source: null })]);
+  assert.deepEqual(recipients, [en, images]);
+  assert.equal(skipped.other, 3);
+});
+
+test("pickEnglishRecipients skips English subscribers who unsubscribed or used a test address", () => {
+  const en = row({ source: "prompts-en" });
+  const { recipients, skipped } = pickEnglishRecipients([
+    en,
+    row({ source: "prompts-en", unsubscribed_at: "2026-12-20T00:00:00+00:00" }),
+    row({ source: "prompts-en", email: "qa@example.com" }),
+  ]);
+  assert.deepEqual(recipients, [en]);
+  assert.deepEqual({ unsubscribed: skipped.unsubscribed, test: skipped.test }, { unsubscribed: 1, test: 1 });
+});
