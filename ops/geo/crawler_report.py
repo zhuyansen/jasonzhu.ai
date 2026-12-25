@@ -150,6 +150,57 @@ def fetch_live_a1_summary() -> dict:
     }
 
 
+# ── 自称 Grok 的请求 ──
+# xAI 没有公布给站长看的爬虫名单和 IP 段（2026-12-25 读它的接口文档：只有 web_search 工具，没有爬虫说明）。
+# UA 里自称 Grok 的请求核实不了身份，UA 目录也不收它（收了就得给它定成训练、搜索或用户触发，没有依据）。
+# 周报里单列一节，只当线索，不进 AI 爬虫的数。只有新表 ai_crawler_hits 存了「其他」的 UA 词（agent 列），
+# 所以这一节只有 2026-11-26 之后、jasonzhu.ai 的数。
+SELF_REPORTED_PATTERN = "grok"
+
+
+def self_reported_sql(end_day: date) -> str:
+    """近 30 天（含 end_day）「其他」里 UA 词带 grok 的请求，按那个词分；d7 是其中近 7 天的。"""
+    def midnight(day: date) -> str:
+        return f"timestamptz {db.lit(day.isoformat() + ' 00:00:00+00')}"
+
+    start30, start7, after = end_day - timedelta(days=29), end_day - timedelta(days=6), end_day + timedelta(days=1)
+    return (
+        "SELECT agent, "
+        f"count(*) FILTER (WHERE ts >= {midnight(start7)}) AS d7, "
+        "count(*) AS d30, count(*) FILTER (WHERE status BETWEEN 200 AND 299) AS ok30, "
+        "to_char(min(ts) AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS first_day, "
+        "to_char(max(ts) AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS last_day "
+        "FROM public.ai_crawler_hits "
+        f"WHERE bot = '其他' AND agent ~* {db.lit(SELF_REPORTED_PATTERN)} "
+        f"AND ts >= {midnight(start30)} AND ts < {midnight(after)} "
+        "GROUP BY 1 ORDER BY d30 DESC, agent"
+    )
+
+
+def summarize_self_reported(rows: list[dict]) -> dict:
+    agents = [
+        {
+            "agent": str(r.get("agent") or "（空）"),
+            "d7": int(r.get("d7") or 0),
+            "d30": int(r.get("d30") or 0),
+            "ok30": int(r.get("ok30") or 0),
+            "first_day": str(r.get("first_day") or ""),
+            "last_day": str(r.get("last_day") or ""),
+        }
+        for r in rows
+    ]
+    return {
+        "agents": agents,
+        "d7": sum(a["d7"] for a in agents),
+        "d30": sum(a["d30"] for a in agents),
+        "ok30": sum(a["ok30"] for a in agents),
+    }
+
+
+def fetch_self_reported(end_day: date) -> dict:
+    return summarize_self_reported(db.query(self_reported_sql(end_day)))
+
+
 def fetch_range_freshness() -> list[dict]:
     return db.query(
         "SELECT vendor, count(distinct bot) AS bots, count(*) AS total_rows, "
@@ -397,7 +448,33 @@ def render_freshness_rows(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
-def build_report(s7: dict, s30: dict, live: dict, freshness: list[dict], rc: dict | None, generated_utc: str) -> tuple[str, str]:
+def render_self_reported(sr: dict | None) -> str:
+    if sr is None:
+        return "<p class=\"muted\">这次没有取这项数。</p>"
+    if not sr["agents"]:
+        return "<p class=\"muted\">近 30 天没有自称 Grok 的请求。</p>"
+    rows = "".join(
+        "<tr>"
+        f"<td><span class=\"mono\">{e(a['agent'])}</span></td>"
+        f"<td class=\"num\">{a['d7']:,}</td><td class=\"num\">{a['d30']:,}</td>"
+        f"<td class=\"num\">{pct(a['ok30'], a['d30'])}</td>"
+        f"<td class=\"num\">{e(a['first_day'])}</td><td class=\"num\">{e(a['last_day'])}</td>"
+        "</tr>"
+        for a in sr["agents"][:12]
+    )
+    return (
+        f"<p>近 7 天 <strong>{sr['d7']:,}</strong> 次，近 30 天 <strong>{sr['d30']:,}</strong> 次（2xx {pct(sr['ok30'], sr['d30'])}）。"
+        "名字是对方在 UA 里自己写的：xAI 没有公布爬虫名单和 IP 段，身份核实不了，谁都能写这个名字。只当线索，不算进上面的 AI 爬虫。</p>"
+        "<table><thead><tr><th>UA 里自称的名字</th><th class=\"num\">近 7 天</th><th class=\"num\">近 30 天</th>"
+        "<th class=\"num\">2xx 占比</th><th class=\"num\">首次</th><th class=\"num\">最近</th></tr></thead>"
+        f"<tbody>{rows}<tr><td><strong>合计</strong></td><td class=\"num\">{sr['d7']:,}</td><td class=\"num\">{sr['d30']:,}</td>"
+        f"<td class=\"num\">{pct(sr['ok30'], sr['d30'])}</td><td></td><td></td></tr></tbody></table>"
+        "<p class=\"muted\">只含 jasonzhu.ai、2026-11-26 之后的请求（新表才记 UA 里的这个词）。只带图片抓取名 XaiImageApiFetch 的请求不在内。</p>"
+    )
+
+
+def build_report(s7: dict, s30: dict, live: dict, freshness: list[dict], rc: dict | None, generated_utc: str,
+                 self_reported: dict | None = None) -> tuple[str, str]:
     ai_ver_30 = pct(s30["ai_verify"]["verified"], s30["ai_total"])
     ai_ver_7 = pct(s7["ai_verify"]["verified"], s7["ai_total"])
     ai_ver_live = pct(live["ai_verified"], live["ai_total"]) if live["ai_total"] else "待积累"
@@ -421,6 +498,11 @@ def build_report(s7: dict, s30: dict, live: dict, freshness: list[dict], rc: dic
         f"AI 核实率 {ai_ver_30}（含 GEOInflow 历史期 stale_snapshot {s30['ai_verify']['stale']:,} 条）。\n"
         f"- 官方 IP 段表 `bot_ip_ranges`：覆盖 {len(freshness)} 家运营方，共 {sum(int(r['distinct_cidrs']) for r in freshness):,} 个去重网段，最新刷新 {freshness[0]['fetched_utc'] if freshness else '—'} UTC。"
     )
+    if self_reported is not None:
+        summary += (
+            f"\n- 自称 Grok 的请求（身份核实不了，不算进 AI 爬虫）：近 7 天 {self_reported['d7']:,} 次，"
+            f"近 30 天 {self_reported['d30']:,} 次。"
+        )
     summary = summary.replace("`", "")[:MAX_SUMMARY_CHARS]
 
     vbar_30 = svg_bar(
@@ -572,7 +654,12 @@ ul.compact {{ margin:6px 0 0 18px; padding:0; font-size:13px; }}
 </section>
 
 <section class="panel">
-  <h2>7. 口径与方法说明</h2>
+  <h2>7. 自称 Grok 的来访（身份核实不了，只当线索）</h2>
+  {render_self_reported(self_reported)}
+</section>
+
+<section class="panel">
+  <h2>8. 口径与方法说明</h2>
   <div class="note">
     <p><strong>数据链路（方案 A1 并行期）</strong>：Vercel Log Drain 推送至 Supabase Edge Function（vercel-drain），继续写中转表 vercel_drain 供本机 GEOInflow 并行运行，同时实时分类、核实并写入长期表 ai_crawler_hits。2026-11-26 13:35 UTC 之前的历史来自 GEOInflow 导出表 ai_crawler_daily（保留原标签），视图 ai_crawler_all 将两段无缝合并。</p>
     <p><strong>核实方式</strong>：有官方 IP 段的运营方按 bot_ip_ranges（GitHub Actions 每日刷新，空表或失败直接标红不覆盖）即时比对；Yandex、百度、搜狗、Seznam、Naver 使用正向确认反向 DNS（rDNS）；Exa、Bytespider 等未公布官方列表的运营方记为 no_published_ranges（不再混作 unverified）。Anthropic 官方 bots.json 覆盖其主抓取网段，但部分 Claude-User 现场抓取会经 Anthropic 自有出站段（AS399358），该现象已记录。</p>
@@ -676,6 +763,29 @@ def selftest() -> int:
             raise AssertionError(f"应该拒绝：{bad}")
         except ValueError:
             pass
+    # 自称 Grok 的请求：单列一节，名字来自对方的 UA（要转义），不进 AI 爬虫的数
+    sql = self_reported_sql(date(2026, 12, 25))
+    assert "bot = '其他'" in sql and "agent ~* 'grok'" in sql and "ai_crawler_hits" in sql
+    # 30 天窗口从 11-26 零点起，7 天窗口从 12-19 零点起，到 12-25 当天结束（12-26 零点之前）
+    assert "'2026-11-26 00:00:00+00'" in sql and "'2026-12-19 00:00:00+00'" in sql and "'2026-12-26 00:00:00+00'" in sql
+    grok_rows = [
+        {"agent": "Cursor-GrokBot-HTTP", "d7": 109, "d30": 287, "ok30": 246, "first_day": "2026-12-03", "last_day": "2026-12-25"},
+        {"agent": "GrokBot-LinkPreview", "d7": 10, "d30": 95, "ok30": 95, "first_day": "2026-11-26", "last_day": "2026-12-23"},
+        {"agent": "<b>grok</b>", "d7": 0, "d30": 1, "ok30": 0, "first_day": "2026-12-01", "last_day": "2026-12-01"},
+    ]
+    sr = summarize_self_reported(grok_rows)
+    assert (sr["d7"], sr["d30"], sr["ok30"], len(sr["agents"])) == (119, 383, 341, 3)
+    summary2, doc2 = build_report(s7, s30, live, freshness, None, "2026-11-26 13:45", sr)
+    validate_html(doc2)
+    assert "自称 Grok" in doc2 and "Cursor-GrokBot-HTTP" in doc2 and ">383<" in doc2 and ">119<" in doc2
+    assert "<b>grok</b>" not in doc2 and "&lt;b&gt;grok&lt;/b&gt;" in doc2
+    assert "核实不了" in doc2 and "自称 Grok 的请求" in summary2 and "近 30 天 383 次" in summary2
+    ai_line = f"AI 爬虫 {s7['ai_total']:,}"
+    assert ai_line in summary and ai_line in summary2                      # 带不带这一节，AI 爬虫的数一样
+    assert len(summary2) <= MAX_SUMMARY_CHARS and len(doc2.encode("utf-8")) < MAX_HTML_BYTES
+    _, doc3 = build_report(s7, s30, live, freshness, None, "2026-11-26 13:45", summarize_self_reported([]))
+    assert "近 30 天没有自称 Grok 的请求" in doc3
+    assert "这次没有取这项数" in doc and "自称 Grok 的请求" not in summary      # 不传就写明没取，不写成 0
     print("crawler_report selftest ok")
     return 0
 
@@ -696,7 +806,8 @@ def main() -> int:
     live = fetch_live_a1_summary()
     freshness = fetch_range_freshness()
     rc = load_latest_read_cited()
-    summary, doc = build_report(s7, s30, live, freshness, rc, now.strftime("%Y-%m-%d %H:%M"))
+    self_reported = fetch_self_reported(end_day)
+    summary, doc = build_report(s7, s30, live, freshness, rc, now.strftime("%Y-%m-%d %H:%M"), self_reported)
     size = len(doc.encode("utf-8"))
     if a.out:
         Path(a.out).write_text(doc, encoding="utf-8")
