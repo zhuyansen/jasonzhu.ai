@@ -108,8 +108,8 @@ const CLINIC_FAQ = [
       en: "Why are the 28 checks split into 24 Core checks (83 pts) and 4 Experimental standards (17 pts)?",
     },
     a: {
-      zh: "实测数据和主流搜索引擎文档一致表明：真正决定网站能否被 Google、ChatGPT、Perplexity 抓到并引用的，是前 24 项核心 HTTP/AI Assistants 放行/渲染/Sitemap/JSON-LD 指标；而 /llms.txt、WebMCP 和 MCP Server Card 目前仍处于早期实验阶段，尚未成为搜索引擎引用门槛。保留 100 分总分方便与旧病历和标杆榜横向对比，同时单独给出「核心基础分 /100」和「实验标准」徽章，避免站长被总分误导去盲目堆实验文件。",
-      en: "Empirical crawler data shows that crawl & AI Assistants access, no-JS HTML, sitemap/404 hygiene, and JSON-LD (the 24 Core checks) directly determine whether Google, ChatGPT, and Perplexity index and cite your site, whereas /llms.txt, WebMCP, and MCP Server Card remain early experimental specs. We keep the 100-point total for backward compatibility with existing benchmarks while surfacing a standalone 0–100 Core Score and explicit Experimental badges so you fix real blockers first.",
+      zh: "24 项核心检查查的是被抓到、被读懂的前提：爬虫进得来、不执行 JS 也读得到正文、Sitemap 和状态码干净、JSON-LD 说清你是谁。它们过了不等于会被引用，那还要看内容本身和站外有没有人提到你；但这些没过，后面都谈不上。/llms.txt、WebMCP 和 MCP Server Card 还是早期的实验标准，我们没见到它们影响引用的证据。所以从 2026-12-25 起，总分只算这 24 项（折算成 100），4 项实验标准单列、不计入总分，也不决定等级；之前的旧报告是 28 项直接相加，页面上会标明。",
+      en: "The 24 core checks cover the preconditions for being crawled and understood: crawlers can get in, the text is readable without JavaScript, the sitemap and status codes are clean, and JSON-LD says who you are. Passing them does not mean you will be cited, which also depends on the content itself and on who else mentions you; failing them means the rest does not matter yet. /llms.txt, WebMCP and MCP Server Card are still early experimental specs, and we have seen no evidence that they affect citations. So from 2026-12-25 the score counts these 24 checks only (scaled to 100); the 4 experimental standards are shown apart, are not in the score and do not decide the grade. Older reports added up all 28 checks, and the page says so on them.",
     },
   },
   {
@@ -118,8 +118,8 @@ const CLINIC_FAQ = [
       en: "Will skipping /llms.txt or WebMCP hurt my citations in ChatGPT or Perplexity?",
     },
     a: {
-      zh: "目前不会。只要你的「核心基础分」达到 90+/100（AI 爬虫放行、无 JS 可读正文、干净 Sitemap、完整 JSON-LD 与首段明确回答问题），即使 /llms.txt 和 WebMCP 为 0 分，也完全不影响在 Google AI Overviews、ChatGPT Search 和 Perplexity 中被引用。",
-      en: "No. As long as your Core Score is strong (AI bots allowed, clean SSR HTML, accurate sitemap, solid JSON-LD, and concise answer passages), scoring 0/17 on experimental protocols will not block citations in Google AI Overviews, ChatGPT Search, or Perplexity.",
+      zh: "我们没见到会影响的证据：Google 说它不用 llms.txt，我们自己网站的爬虫日志里，AI 爬虫也很少来取它；WebMCP 和 MCP Server Card 更新。所以这 4 项单列、不计入总分。先把核心检查过了（AI 搜索爬虫放行、无 JS 可读正文、干净 Sitemap、完整 JSON-LD），再考虑要不要做它们。",
+      en: "We have seen no evidence that it does: Google says it does not use llms.txt, and in our own sites' crawler logs AI crawlers rarely fetch it; WebMCP and MCP Server Card are newer still. That is why these 4 checks are shown apart and are not in the score. Get the core checks to pass first (AI search crawlers allowed, text readable without JavaScript, a clean sitemap, complete JSON-LD), then decide whether to add them.",
     },
   },
   {

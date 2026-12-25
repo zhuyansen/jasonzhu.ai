@@ -15,6 +15,8 @@ export interface ReadinessHistoryIssue {
   ai_crawlers_blocked_pct: number;
   /** 在哪跑的：github = GitHub 的云服务器（2027-01 起），local = 本地电脑 */
   vantage?: "github" | "local";
+  /** 1 或没有 = 7 关直接相加的旧算法；2 = 只算核心检查的新算法（2027-01 那期起） */
+  scoring_version?: number;
   /** 跑榜的机器整站读不到的站 */
   unreadable_domains?: string[];
   /** 这一期 CSV 在公开仓库里的存档地址 */
@@ -34,6 +36,8 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
   const isZh = lang === "zh";
   const issues = history.issues;
   if (issues.length < 2) return null;
+  // 第一期用新算法的（之前各期的总分和它不能直接比）
+  const firstNewScoring = issues.find((i, idx) => i.scoring_version === 2 && idx > 0 && issues[idx - 1].scoring_version !== 2);
   const checkCounts = Array.from(new Set(issues.map((i) => i.checks_total)));
   // 第一期在 GitHub 云服务器上跑的（之前在本地电脑上）：只拦云服务器 IP 的站会变成读不到，均分跟着低一点
   const firstCloud = issues.find((i, idx) => idx > 0 && i.vantage === "github" && issues[idx - 1].vantage !== "github");
@@ -56,6 +60,10 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
             : isZh
               ? "每期同一套检查、同一批 100 个网站。"
               : "Same checks and the same 100 sites every issue."}
+          {firstNewScoring &&
+            (isZh
+              ? `${firstNewScoring.issue} 起体检换了算法：总分只算核心检查，没测出来的项不计分，训练类爬虫挡不挡不扣分，读不到页面的站不给分。总分和之前各期不能直接比，「核心均分」一列口径接近。`
+              : ` From ${firstNewScoring.issue} the scan scores differently: core checks only, untested checks left out, no penalty for keeping training crawlers out, and no score for sites that could not be read. Totals are not comparable with earlier issues; the core average is close.`)}
           {firstCloud &&
             (isZh
               ? `${firstCloud.issue} 起在 GitHub 的云服务器上跑（之前在本地电脑上）：只拦云服务器 IP 的站会变成读不到，均分会因此低一点。`

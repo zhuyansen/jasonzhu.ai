@@ -57,7 +57,10 @@ interface CompetitorEntry {
 interface SandboxUpgradeItem {
   id: string;
   level: number;
+  /** 核心检查的分数（满分 83），总分按它折算；实验标准的分数不计入总分 */
   pts: number;
+  /** 这一项里属于实验标准的分数：只显示，不计入总分 */
+  experimentalPts?: number;
   title: { zh: string; en: string };
   symptom: { zh: string; en: string };
   fixCode: string;
@@ -69,14 +72,14 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
     level: 1,
     pts: 10,
     title: {
-      zh: "放行 GPTBot / ClaudeBot + 声明 Content-Signal",
-      en: "Allow AI bots + declare Content-Signal in robots.txt",
+      zh: "放行 AI 搜索爬虫 + 声明 Content-Signal",
+      en: "Allow AI search crawlers + declare Content-Signal in robots.txt",
     },
     symptom: {
-      zh: "robots.txt 拦住了主流 AI 爬虫，且缺少 Content-Signal（-10 分）",
-      en: "robots.txt blocked AI crawlers and lacked Content-Signal (-10 pts)",
+      zh: "robots.txt 挡了 AI 搜索的检索爬虫（OAI-SearchBot、Claude-SearchBot、PerplexityBot），且没有 Content-Signal（-10 分）。训练类爬虫挡不挡不扣分",
+      en: "robots.txt kept out the AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and had no Content-Signal (-10 pts). Training crawlers are not counted",
     },
-    fixCode: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nSitemap: https://example.com/sitemap.xml`,
+    fixCode: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n# ai-train=yes 还是 no 由你决定，不影响得分\nSitemap: https://example.com/sitemap.xml`,
   },
   {
     id: "ssr_no_js",
@@ -137,28 +140,30 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
   {
     id: "llms_markdown",
     level: 6,
-    pts: 10,
+    pts: 3,
+    experimentalPts: 7,
     title: {
       zh: "提供 /llms.txt + Markdown 内容协商 + Link 头",
       en: "Serve /llms.txt + Markdown content negotiation + Link header",
     },
     symptom: {
-      zh: "缺少 AI 专属索引文件，大模型只能解析嘈杂 HTML（-10 分）",
-      en: "No /llms.txt or Markdown content negotiation (-10 pts)",
+      zh: "没有 Markdown 内容协商和 Link 头（-3 分）；/llms.txt 是实验标准（7 分，不计入总分）",
+      en: "No Markdown content negotiation or Link header (-3 pts); /llms.txt is experimental (7 pts, not in the score)",
     },
     fixCode: `# Brand\n> One-line summary for AI assistants\n\n## Core Pages\n- [Home](https://example.com/): Product overview`,
   },
   {
     id: "webmcp_card",
     level: 7,
-    pts: 10,
+    pts: 0,
+    experimentalPts: 10,
     title: {
       zh: "暴露 WebMCP 工具 + /.well-known/mcp/server-card.json",
       en: "Expose WebMCP tools + publish MCP Server Card",
     },
     symptom: {
-      zh: "未把页面功能暴露为 Agent 可调用接口（-10 分）",
-      en: "No WebMCP tools or MCP Server Card exposed (-10 pts)",
+      zh: "没有把页面功能暴露成 Agent 能调用的接口。两项都是实验标准（10 分，不计入总分）",
+      en: "No WebMCP tools or MCP Server Card. Both are experimental (10 pts, not in the score)",
     },
     fixCode: `<form toolname="search_docs" tooldescription="Search documentation" toolautosubmit="true">\n  <input name="q" />\n</form>\n// + /.well-known/mcp/server-card.json`,
   },
@@ -168,15 +173,16 @@ function extractBreakdown(report: ScanReport): Record<string, number> {
   return Object.fromEntries(report.categories.map((c) => [c.key, c.earned]));
 }
 
-function pillarPercentages(breakdown: Record<string, number>) {
-  const reachRead = (breakdown.crawl_permission ?? 0) + (breakdown.readability ?? 0); // max 38
+/** reachReadMax：第 1、2 关的满分 38，减去这次没测出来、没计分的项 */
+function pillarPercentages(breakdown: Record<string, number>, reachReadMax = 38) {
+  const reachRead = (breakdown.crawl_permission ?? 0) + (breakdown.readability ?? 0);
   const searchSchema = (breakdown.findability ?? 0) + (breakdown.structured_meaning ?? 0); // max 30
   const trustAgent =
     (breakdown.commercial_legibility ?? 0) +
     (breakdown.agent_native ?? 0) +
     (breakdown.agent_interaction ?? 0); // max 32
   return {
-    reachReadPct: Math.round((reachRead / 38) * 100),
+    reachReadPct: Math.round((reachRead / reachReadMax) * 100),
     searchSchemaPct: Math.round((searchSchema / 30) * 100),
     trustAgentPct: Math.round((trustAgent / 32) * 100),
   };
@@ -188,6 +194,9 @@ function statusPillClasses(status: CheckResult["status"]) {
   }
   if (status === "partial") {
     return "border-amber-200 bg-amber-50 text-amber-700";
+  }
+  if (status === "untested") {
+    return "border-sky-200 bg-sky-50 text-sky-700";
   }
   return "border-gray-200 bg-gray-50 text-gray-500";
 }
@@ -250,7 +259,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   const [customCompetitors, setCustomCompetitors] = useState<CompetitorEntry[]>([]);
 
   // 26 项明细筛选与折叠状态
-  const [statusFilter, setStatusFilter] = useState<"all" | "failed" | "passed">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "failed" | "passed" | "untested">("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [expandedChecks, setExpandedChecks] = useState<Record<string, boolean>>({});
   const [showFullPrompt, setShowFullPrompt] = useState(false);
@@ -299,10 +308,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     webmcp_card: false,
   });
 
+  // 和体检同一个算法：只算核心检查（满分 83），折算成 100。示例站起步拿到 25 分核心分
   const sandboxBaseScore = 25;
-  const sandboxEarned = SANDBOX_UPGRADES.reduce(
-    (sum, item) => sum + (sandboxChecked[item.id] ? item.pts : 0),
-    sandboxBaseScore
+  const sandboxCoreMax = 83;
+  const sandboxEarned = Math.round(
+    (SANDBOX_UPGRADES.reduce((sum, item) => sum + (sandboxChecked[item.id] ? item.pts : 0), sandboxBaseScore) / sandboxCoreMax) * 100
   );
   const sandboxGradeInfo = scoreToGrade(sandboxEarned);
   const sandboxClearedCount = Object.values(sandboxChecked).filter(Boolean).length;
@@ -749,15 +759,26 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
         categoryName: cleanCategoryTitle(cat.name[lang]),
       }))
     );
+    // 没测出来的项不是要修的东西，不排进待修复
     const failedChecks = allChecks
-      .filter((c) => c.status !== "passed")
+      .filter((c) => c.status === "failed" || c.status === "partial")
       .sort((a, b) => b.maxScore - b.score - (a.maxScore - a.score));
-    const top3Gain = failedChecks
+    const untestedChecks = allChecks.filter((c) => c.status === "untested");
+    // 补齐失分最多的 3 项核心检查能把总分提多少：和总分同一个口径（只算核心检查，折算成 100）。
+    // 旧报告（没有 scoringVersion）照旧按原始分相加。
+    const coreChecksTested = allChecks.filter((c) => !c.experimental && c.status !== "untested");
+    const countedMax = coreChecksTested.reduce((sum, c) => sum + c.maxScore, 0);
+    const top3Raw = failedChecks
+      .filter((c) => report.scoringVersion !== 2 || !c.experimental)
       .slice(0, 3)
       .reduce((sum, c) => sum + (c.maxScore - c.score), 0);
+    const top3Gain = report.scoringVersion === 2 && countedMax > 0 ? Math.round((top3Raw / countedMax) * 100) : top3Raw;
 
     const breakdown = extractBreakdown(report);
-    const pillars = pillarPercentages(breakdown);
+    const untestedReachReadMax = untestedChecks
+      .filter((c) => c.categoryKey === "crawl_permission" || c.categoryKey === "readability")
+      .reduce((sum, c) => sum + c.maxScore, 0);
+    const pillars = pillarPercentages(breakdown, 38 - untestedReachReadMax);
 
     // 百分位计算
     const sample =
@@ -802,7 +823,8 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
       allChecks,
       failedChecks,
       passedCount: report.passedKeys.length,
-      failedCount: report.failedKeys.length,
+      failedCount: failedChecks.length,
+      untestedCount: untestedChecks.length,
       top3Gain,
       breakdown,
       pillars,
@@ -828,8 +850,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
   const filteredChecks = useMemo(() => {
     if (!reportStats) return [];
     return reportStats.allChecks.filter((chk) => {
-      if (statusFilter === "failed" && chk.status === "passed") return false;
+      if (statusFilter === "failed" && chk.status !== "failed" && chk.status !== "partial") return false;
       if (statusFilter === "passed" && chk.status !== "passed") return false;
+      if (statusFilter === "untested" && chk.status !== "untested") return false;
       if (categoryFilter !== "all" && chk.categoryKey !== categoryFilter) return false;
       return true;
     });
@@ -1182,6 +1205,30 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 )}
               </p>
 
+              {report.stopReason && (
+                <p
+                  data-clinic-stop
+                  className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm leading-relaxed text-amber-900"
+                >
+                  {report.stopReason[lang]}
+                </p>
+              )}
+              <p data-clinic-method className="mt-3 text-xs leading-relaxed text-gray-500">
+                {report.scoringVersion === 2
+                  ? isZh
+                    ? `总分怎么算：只算 24 项核心检查，折算成 100。${
+                        reportStats.untestedCount > 0 ? `这次有 ${reportStats.untestedCount} 项没测出来，不计分也不扣分。` : "没测出来的项不计分也不扣分。"
+                      }4 项实验标准单列（这次 ${report.experimentalEarned ?? 0}/${report.experimentalMax ?? 17} 分），不计入总分。训练类爬虫挡不挡不扣分。`
+                    : `How the score is counted: the 24 core checks only, scaled to 100. ${
+                        reportStats.untestedCount > 0
+                          ? `${reportStats.untestedCount} ${reportStats.untestedCount === 1 ? "check" : "checks"} could not be tested this time and ${reportStats.untestedCount === 1 ? "is" : "are"} neither counted nor deducted. `
+                          : "A check that cannot be tested is neither counted nor deducted. "
+                      }The 4 experimental standards are shown apart (${report.experimentalEarned ?? 0}/${report.experimentalMax ?? 17} this time) and are not in the score. Keeping training crawlers out costs nothing.`
+                  : isZh
+                  ? "这份是 2026-12-25 之前的旧报告，按旧算法计分（7 关 28 项直接相加，含实验标准）。重新体检会按新算法出分。"
+                  : "This report predates 2026-12-25 and uses the old scoring (all 28 checks added up, experimental ones included). Run the scan again for the current scoring."}
+              </p>
+
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                 {reportStats.failedCount > 0 && (
                   <button
@@ -1311,7 +1358,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   <p className="mt-0.5 text-xs text-gray-500">
                     {reportStats.failedCount > 0
                       ? isZh
-                        ? `优先补齐失分最多的 3 项，预计可直接提分 +${reportStats.top3Gain} 分`
+                        ? report.stoppedAt
+                          ? "先修第 1 关：robots.txt 放行 AI 搜索的检索爬虫之后，后面各关才计分"
+                          : `优先补齐失分最多的 3 项，预计可直接提分 +${reportStats.top3Gain} 分`
+                        : report.stoppedAt
+                        ? "Fix gate 1 first: once robots.txt lets the AI search crawlers in, the later gates count"
                         : `Fixing your top 3 gaps alone recovers +${reportStats.top3Gain} pts`
                       : isZh
                       ? `${reportStats.allChecks.length} 项指标全部通过，无待修复缺口`
@@ -1615,6 +1666,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       { id: "all", label: isZh ? `全部 (${reportStats.allChecks.length})` : `All (${reportStats.allChecks.length})` },
                       { id: "failed", label: isZh ? `待修复 (${reportStats.failedCount})` : `Missed (${reportStats.failedCount})` },
                       { id: "passed", label: isZh ? `已通过 (${reportStats.passedCount})` : `Passed (${reportStats.passedCount})` },
+                      ...(reportStats.untestedCount > 0
+                        ? [{ id: "untested", label: isZh ? `没测出来 (${reportStats.untestedCount})` : `Not tested (${reportStats.untestedCount})` } as const]
+                        : []),
                     ] as const
                   ).map((tab) => (
                     <button
@@ -1665,6 +1719,10 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       ? isZh
                         ? "部分通过"
                         : "Partial"
+                      : chk.status === "untested"
+                      ? isZh
+                        ? "没测出来"
+                        : "Not tested"
                       : isZh
                       ? "缺失"
                       : "Missing";
@@ -1699,7 +1757,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                             </span>
                           )}
                           <span className="hidden sm:inline font-mono text-xs text-gray-400">
-                            {chk.score}/{chk.maxScore}
+                            {chk.status === "untested" ? (isZh ? "不计分" : "not scored") : `${chk.score}/${chk.maxScore}`}
                           </span>
                           <span
                             className={`inline-flex items-center justify-center min-w-[76px] rounded-full border px-3 py-1 text-xs font-medium ${statusPillClasses(
@@ -1744,7 +1802,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-medium text-gray-600">
-                                  {isZh ? "修复指令（可直接发给 Cursor / Claude Code）" : "Fix prompt"}
+                                  {chk.status === "untested"
+                                    ? isZh
+                                      ? "核对步骤（这一项要你自己去日志里查）"
+                                      : "What to check (only your own logs can settle this)"
+                                    : isZh
+                                    ? "修复指令（可直接发给 Cursor / Claude Code）"
+                                    : "Fix prompt"}
                                 </span>
                                 <button
                                   type="button"
@@ -2506,13 +2570,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
               </p>
               <h2 className="text-xl md:text-2xl font-bold text-gray-900">
                 {isZh
-                  ? "把一个 25 分的纯前端网站改造到 100 分"
-                  : "Upgrade a 25% SPA site to 100% AI-ready"}
+                  ? "把一个 30 分的纯前端网站改造到 100 分"
+                  : "Upgrade a 30% SPA site to 100%"}
               </h2>
               <p className="text-sm text-gray-500 mt-1">
                 {isZh
-                  ? "勾选下方 7 项改造动作，直观感受每补齐一层协议对分值的影响。"
-                  : "Toggle each fix below to see how individual improvements move your readiness score."}
+                  ? "勾选下方 7 项改造动作，看每一项对分值的影响。总分只算核心检查（满分 83，折算成 100），最后两张卡里的实验标准不计入总分。"
+                  : "Toggle each fix to see how it moves the score. The score counts core checks only (83 points, scaled to 100); the experimental standards in the last two cards are not counted."}
               </p>
             </div>
 
@@ -2599,7 +2663,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                           : "bg-gray-100 text-gray-600"
                       }`}
                     >
-                      +{item.pts}
+                      {item.pts > 0 ? `+${item.pts}` : isZh ? "实验项" : "Experimental"}
                     </span>
                   </div>
                   <p className="text-xs text-gray-500 mb-2.5 pl-7">{item.symptom[lang]}</p>

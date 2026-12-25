@@ -11,9 +11,20 @@
  * - 第 5 关：商业信任 Commercial Legibility（12 分 · 3 项）
  * - 第 6 关：AI 专属菜单 Agent-Native Content（10 分 · 4 项）
  * - 第 7 关：工具接口 Agent Interaction（10 分 · 2 项）
+ *
+ * 总分怎么算（2026-12-25 起，scoringVersion 2）：
+ * - 只算 24 项核心检查，折算成 100；4 项实验标准单列，不进总分也不决定等级。
+ * - 没测出来的项（status "untested"）不计分，也不算进分母：我们从自己的服务器带爬虫名去请求，
+ *   被拒只是一条线索，超时更说明不了什么。
+ * - robots.txt 把 AI 搜索的检索爬虫全挡在门外时，卡在第 1 关：后面各关照常列出，但不计分。
+ * - 训练类爬虫（GPTBot、ClaudeBot、CCBot 等）和 Google-Extended 挡不挡是站长的选择，不扣分。
+ *   爬虫的三类归属来自 ./ai-crawler-catalog.ts（钉住版本的 ai-robots-txt/ai.robots.txt）。
  */
 
-export type CheckStatus = "passed" | "partial" | "failed";
+import { AI_CRAWLER_CATALOG, AI_ROBOTS_TOKENS, crawlerClassOf } from "./ai-crawler-catalog.ts";
+
+/** untested = 没测出来，不计分（我们的测试请求被拒或没回应，说明不了真实爬虫的情况） */
+export type CheckStatus = "passed" | "partial" | "failed" | "untested";
 
 export const EXPERIMENTAL_CHECK_KEYS: ReadonlySet<string> = new Set([
   "agent_native.llms_txt",
@@ -96,8 +107,18 @@ export interface ScanReport {
   domain: string;
   finalUrl: string;
   scannedAt: string;
+  /** 总分（0–100）。scoringVersion 2 起 = 核心检查折算分，规则见文件开头；之前 = 7 关直接相加 */
   score: number;
-  /** 24 项核心必做检查（83 分）折算的 0–100 核心分，与 4 项实验标准解耦 */
+  /** 2 = 2026-12-25 起的算法；没有这个字段的是旧报告 */
+  scoringVersion?: number;
+  /** 旧算法的总分（7 关 28 项直接相加，含 4 项实验标准），留着和 2026-12-25 之前的记录对照 */
+  legacyScore?: number;
+  /** 没测出来、没计分的检查 */
+  untestedKeys?: string[];
+  /** 卡在第几关：目前只有第 1 关（robots.txt 把 AI 搜索的检索爬虫全挡住）会卡 */
+  stoppedAt?: 1 | null;
+  stopReason?: { zh: string; en: string } | null;
+  /** 24 项核心必做检查（83 分）折算的 0–100 核心分（没测出来的不计），不套「卡在第 1 关」的规则 */
   coreScore?: number;
   coreEarned?: number;
   coreMax?: number;
@@ -228,33 +249,37 @@ export function scoreToGrade(score: number): {
   grade: "A" | "B" | "C" | "D" | "F";
   label: { zh: string; en: string };
 } {
+  // 等级只说检查的结果，不说 AI 会怎么对待这个站：那不是这 24 项能决定的
   if (score >= 85) {
     return {
       grade: "A",
-      label: { zh: "Agent 就绪（第 1 课满分毕业，AI 可无障碍抓取与调用）", en: "Agent-ready (Course 1 Graduated)" },
+      label: {
+        zh: "核心检查基本全过（爬虫进得来、读得到正文、认得出是谁）",
+        en: "Core checks nearly all pass (crawlers can get in, read the text and tell who you are)",
+      },
     };
   }
   if (score >= 70) {
     return {
       grade: "B",
-      label: { zh: "基本健康（传统 SEO 扎实，但缺 AI 原生协议与 MCP 接口）", en: "Mostly ready (Solid SEO, missing Agent-native protocols)" },
+      label: { zh: "基本健康（核心检查大多通过，还有几处要补）", en: "Mostly healthy (most core checks pass, a few gaps left)" },
     };
   }
   if (score >= 55) {
     return {
       grade: "C",
-      label: { zh: "亚健康（存在明显短板，AI 容易漏抓或读不懂实体）", en: "Needs work (Notable gaps in AI readability or schema)" },
+      label: { zh: "有明显短板（容易漏抓，或读不出这是谁）", en: "Notable gaps (pages are easy to miss, or it is unclear who you are)" },
     };
   }
   if (score >= 40) {
     return {
       grade: "D",
-      label: { zh: "重度遮挡（AI 很难读懂或推荐你的网站，急需手术）", en: "Poor AI visibility (Major rendering or discovery blockers)" },
+      label: { zh: "缺口较多（多数核心检查没过）", en: "Many gaps (most core checks do not pass)" },
     };
   }
   return {
     grade: "F",
-    label: { zh: "对 AI 隐形（被门卫拦截或纯空白 JS，AI 完全看不见）", en: "Invisible to AI (Blocked or blank without JS)" },
+    label: { zh: "卡在门口或基本读不到（先修第 1、2 关）", en: "Stuck at the door or barely readable (fix gates 1 and 2 first)" },
   };
 }
 
@@ -380,23 +405,118 @@ function extractJsonLdObjects(html: string): Record<string, unknown>[] {
   return out;
 }
 
-const AI_BOTS = [
-  "gptbot",
-  "chatgpt-user",
-  "oai-searchbot",
-  "claudebot",
-  "claude-user",
-  "claude-searchbot",
-  "anthropic-ai",
-  "perplexitybot",
-  "perplexity-user",
-  "google-extended",
-  "applebot-extended",
-  "ccbot",
-  "bytespider",
-  "amazonbot",
-  "meta-externalagent",
-];
+/** AI 搜索要读到一个站，靠这六个：三个给索引抓页面的检索爬虫，三个在用户提问时现场打开页面的抓取器 */
+const SEARCH_CRAWLERS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"] as const;
+const USER_FETCHERS = ["ChatGPT-User", "Claude-User", "Perplexity-User"] as const;
+const RETRIEVAL_CRAWLERS: readonly string[] = [...SEARCH_CRAWLERS, ...USER_FETCHERS];
+/** 名单里的名字，robots.txt 不分大小写 */
+const KNOWN_NAME_BY_LOWER = new Map<string, string>(
+  [...AI_CRAWLER_CATALOG.map((c) => c.token), ...AI_ROBOTS_TOKENS.map((t) => t.token)].map((name) => [name.toLowerCase(), name])
+);
+const ROBOTS_TOKEN_NAMES = new Set(AI_ROBOTS_TOKENS.map((t) => t.token));
+
+interface RobotsGroup {
+  agents: string[];
+  allows: string[];
+  disallows: string[];
+}
+
+function parseRobotsGroups(robotsTxt: string): RobotsGroup[] {
+  const groups: RobotsGroup[] = [];
+  let current: RobotsGroup | null = null;
+  let seenRule = false;
+  for (const rawLine of robotsTxt.split(/\r?\n/)) {
+    const line = rawLine.split("#")[0].trim();
+    const colon = line.indexOf(":");
+    if (!line || colon === -1) continue;
+    const key = line.slice(0, colon).trim().toLowerCase();
+    const value = line.slice(colon + 1).trim();
+    if (key === "user-agent") {
+      if (!current || seenRule) {
+        current = { agents: [], allows: [], disallows: [] };
+        groups.push(current);
+        seenRule = false;
+      }
+      current.agents.push(value.toLowerCase());
+    } else if (current && (key === "allow" || key === "disallow")) {
+      seenRule = true;
+      if (value) (key === "allow" ? current.allows : current.disallows).push(value);
+    } else if (current) {
+      seenRule = true;
+    }
+  }
+  return groups;
+}
+
+/** 这个名字能不能抓首页：有自己的规则组就只看它，没有才看 *；最长匹配优先，打平算允许（RFC 9309） */
+function robotsDisallowsRoot(groups: RobotsGroup[], name: string): boolean {
+  const lower = name.toLowerCase();
+  const own = groups.filter((g) => g.agents.includes(lower));
+  const applicable = own.length > 0 ? own : groups.filter((g) => g.agents.includes("*"));
+  let allow = -1;
+  let disallow = -1;
+  for (const group of applicable) {
+    for (const rule of group.allows) if ("/".startsWith(rule) && rule.length > allow) allow = rule.length;
+    for (const rule of group.disallows) {
+      const path = rule === "/*" ? "/" : rule;
+      if ("/".startsWith(path) && path.length > disallow) disallow = path.length;
+    }
+  }
+  return disallow > allow;
+}
+
+export interface RobotsAccessByClass {
+  /** 六个检索类 / 用户触发类名字里，robots.txt 没挡的 */
+  retrievalAllowed: string[];
+  retrievalDisallowed: string[];
+  /** 三个检索爬虫全被挡：AI 搜索没法给这个站建索引 */
+  allSearchDisallowed: boolean;
+  /** 被挡的训练类爬虫：站长的选择，不扣分 */
+  trainingDisallowed: string[];
+  /** 被挡的 robots.txt 开关（Google-Extended、Applebot-Extended）：不是爬虫，同样不扣分 */
+  tokensDisallowed: string[];
+  /** 名单上有、归不了类、被点名挡掉的 */
+  otherDisallowed: string[];
+}
+
+/** 把 robots.txt 对 AI 爬虫的规则按类分开：检索和用户触发两类决定 AI 搜索读不读得到，训练类不决定 */
+export function robotsAccessByClass(robotsTxt: string): RobotsAccessByClass {
+  const groups = parseRobotsGroups(robotsTxt || "");
+  const retrievalDisallowed = RETRIEVAL_CRAWLERS.filter((name) => robotsDisallowsRoot(groups, name));
+  const retrievalAllowed = RETRIEVAL_CRAWLERS.filter((name) => !retrievalDisallowed.includes(name));
+
+  // 文件里点了名的，按出现顺序；再补上没点名、但落在 * 规则下的两个主要训练爬虫
+  const named: string[] = [];
+  for (const group of groups) {
+    for (const agent of group.agents) {
+      const known = KNOWN_NAME_BY_LOWER.get(agent);
+      if (known && !named.includes(known)) named.push(known);
+    }
+  }
+  for (const name of ["GPTBot", "ClaudeBot"]) if (!named.includes(name)) named.push(name);
+
+  const trainingDisallowed: string[] = [];
+  const tokensDisallowed: string[] = [];
+  const otherDisallowed: string[] = [];
+  for (const name of named) {
+    if (RETRIEVAL_CRAWLERS.includes(name) || !robotsDisallowsRoot(groups, name)) continue;
+    if (ROBOTS_TOKEN_NAMES.has(name)) tokensDisallowed.push(name);
+    else if (crawlerClassOf(name) === "training") trainingDisallowed.push(name);
+    else if (crawlerClassOf(name) === "unclassified") otherDisallowed.push(name);
+  }
+  return {
+    retrievalAllowed,
+    retrievalDisallowed,
+    allSearchDisallowed: SEARCH_CRAWLERS.every((name) => retrievalDisallowed.includes(name)),
+    trainingDisallowed,
+    tokensDisallowed,
+    otherDisallowed,
+  };
+}
+
+function listNames(names: string[], max = 6): string {
+  return names.length <= max ? names.join("、") : `${names.slice(0, max).join("、")} 等 ${names.length} 个`;
+}
 
 export const AI_ASSISTANT_PROBE_UAS = {
   chatgptUser:
@@ -414,6 +534,7 @@ export interface BotProbeSnapshot {
   text: string;
 }
 
+/** 对方回了话，但拒绝了这次测试请求（403 / 429 / 503 或人机验证页）。说的是我们的请求，不是真实爬虫 */
 export function isAiBotResponseBlocked(res: BotProbeSnapshot): { blocked: boolean; reason: string } {
   const cfMitigated = res.headers["cf-mitigated"] || "";
   if (cfMitigated) {
@@ -433,17 +554,23 @@ export function isAiBotResponseBlocked(res: BotProbeSnapshot): { blocked: boolea
 }
 
 export interface AiAssistantsFetchEvaluation {
+  /** passed = 三个都正常返回；其余一律 untested（不计分） */
   status: CheckStatus;
   score: number;
+  /** OAI-SearchBot 的测试请求正常返回，助手类的被拒（Cloudflare 把两类分开设置时常见）。是线索，不是结论 */
   cfAssistantTrap: boolean;
-  blockedAgents: Array<{ name: string; reason: string }>;
+  /** 拒绝了我们的测试请求 */
+  refusedAgents: Array<{ name: string; reason: string }>;
+  /** 重试后仍超时或连不上：没测出来 */
+  unansweredAgents: string[];
   allowedAgents: string[];
   detail: string;
 }
 
 /**
- * 评估实时 AI 聊天助手（ChatGPT-User / Claude-User / Perplexity-User）抓取结果，
- * 重点捕获「OAI-SearchBot 200 但 ChatGPT-User 403/429/cf-mitigated」的 Cloudflare 隐形陷阱。
+ * 助手类 UA（ChatGPT-User / Claude-User / Perplexity-User）的测试请求结果。
+ * 请求是从我们的服务器带着这些名字发的，真正的抓取器来自官方公布的 IP：
+ * 被拒只能当线索，让站长去日志里核对；超时写「没测出来」。两种都不计分。
  */
 export function evaluateAiAssistantsFetch(probes: {
   chatgptUser: BotProbeSnapshot;
@@ -458,101 +585,64 @@ export function evaluateAiAssistantsFetch(probes: {
   ];
 
   const allowedAgents: string[] = [];
-  const blockedAgents: Array<{ name: string; reason: string }> = [];
-  const summaryParts: string[] = [];
-
+  const refusedAgents: Array<{ name: string; reason: string }> = [];
+  const unansweredAgents: string[] = [];
   for (const item of assistantList) {
     const check = isAiBotResponseBlocked(item.res);
-    if (check.blocked) {
-      blockedAgents.push({ name: item.name, reason: check.reason });
-      summaryParts.push(`${item.name}=${check.reason}`);
-    } else if (item.res.status >= 200 && item.res.status < 400) {
-      allowedAgents.push(item.name);
-      summaryParts.push(`${item.name}=HTTP ${item.res.status}`);
-    } else {
-      blockedAgents.push({
-        name: item.name,
-        reason: item.res.status === 0 ? "timeout/network error" : `HTTP ${item.res.status}`,
-      });
-      summaryParts.push(`${item.name}=${item.res.status === 0 ? "timeout" : `HTTP ${item.res.status}`}`);
-    }
+    if (item.res.status === 0) unansweredAgents.push(item.name);
+    else if (check.blocked || item.res.status < 200 || item.res.status >= 400) refusedAgents.push({ name: item.name, reason: check.reason });
+    else allowedAgents.push(item.name);
   }
 
-  const oaiSearchCheck = isAiBotResponseBlocked(probes.oaiSearchBot);
-  const oaiSearchAllowed = probes.oaiSearchBot.status >= 200 && probes.oaiSearchBot.status < 400 && !oaiSearchCheck.blocked;
-  const chatgptUserCheck = isAiBotResponseBlocked(probes.chatgptUser);
-  const cfAssistantTrap = oaiSearchAllowed && chatgptUserCheck.blocked;
+  const oaiSearchOk =
+    probes.oaiSearchBot.status >= 200 && probes.oaiSearchBot.status < 400 && !isAiBotResponseBlocked(probes.oaiSearchBot).blocked;
+  const cfAssistantTrap = oaiSearchOk && refusedAgents.length > 0;
 
-  if (blockedAgents.length === 0) {
+  if (refusedAgents.length === 0 && unansweredAgents.length === 0) {
     return {
       status: "passed",
       score: 4,
       cfAssistantTrap: false,
-      blockedAgents,
+      refusedAgents,
+      unansweredAgents,
       allowedAgents,
-      detail: `${summaryParts.join(" · ")}（OAI-SearchBot=HTTP ${probes.oaiSearchBot.status}，实时聊天抓取全放行）`,
+      detail: `ChatGPT-User、Claude-User、Perplexity-User 的测试请求都正常返回（OAI-SearchBot=HTTP ${probes.oaiSearchBot.status}）`,
     };
   }
 
-  if (cfAssistantTrap) {
-    return {
-      status: "failed",
-      score: 0,
-      cfAssistantTrap: true,
-      blockedAgents,
-      allowedAgents,
-      detail: `⚠️ 命中 Cloudflare AI Assistants 隐形拦截陷阱：OAI-SearchBot 返回 HTTP ${probes.oaiSearchBot.status}，但实时聊天抓取 ChatGPT-User 被拦（${chatgptUserCheck.reason}）！实测：${summaryParts.join(" · ")}`,
-    };
+  const parts: string[] = [];
+  if (refusedAgents.length > 0) {
+    parts.push(
+      `${cfAssistantTrap ? `OAI-SearchBot 的测试请求正常返回（HTTP ${probes.oaiSearchBot.status}），助手类的没有。` : ""}拒绝了测试请求：${refusedAgents
+        .map((a) => `${a.name}（${a.reason}）`)
+        .join("、")}。我们是从自己的服务器带着这些名字发的请求，真正的抓取器来自官方公布的 IP，可能照样放行，请到 CDN / 防火墙日志里核对。`
+    );
   }
-
-  if (allowedAgents.length > 0) {
-    return {
-      status: "partial",
-      score: 2,
-      cfAssistantTrap: false,
-      blockedAgents,
-      allowedAgents,
-      detail: `部分 AI 助手被拦：${summaryParts.join(" · ")}（OAI-SearchBot=HTTP ${probes.oaiSearchBot.status}）`,
-    };
+  if (unansweredAgents.length > 0) {
+    parts.push(`没测出来（重试后仍超时或连不上）：${unansweredAgents.join("、")}。没有回应不等于不放行。`);
   }
-
+  if (allowedAgents.length > 0) parts.push(`正常返回：${allowedAgents.join("、")}。`);
+  parts.push("这一项不计分。");
   return {
-    status: "failed",
+    status: "untested",
     score: 0,
-    cfAssistantTrap: false,
-    blockedAgents,
+    cfAssistantTrap,
+    refusedAgents,
+    unansweredAgents,
     allowedAgents,
-    detail: `全部 AI 助手实时抓取均被拦截：${summaryParts.join(" · ")}（OAI-SearchBot=${oaiSearchCheck.reason}）`,
+    detail: parts.join(""),
   };
 }
 
+/** robots.txt 里被整站 Disallow 的 AI 名字（名单上的爬虫、开关，以及 *），按文件里的写法分组 */
 export function parseRobotsBlockedAi(robotsTxt: string): string[] {
   const blocked = new Set<string>();
-  let currentAgents: string[] = [];
-  let seenRule = false;
-  for (const rawLine of robotsTxt.split(/\r?\n/)) {
-    const line = rawLine.split("#")[0].trim();
-    if (!line || !line.includes(":")) continue;
-    const [kRaw, vRaw] = line.split(":", 2);
-    const k = kRaw.trim().toLowerCase();
-    const v = vRaw.trim();
-    if (k === "user-agent") {
-      if (seenRule) {
-        currentAgents = [];
-        seenRule = false;
-      }
-      currentAgents.push(v.toLowerCase());
-    } else if (k === "disallow") {
-      seenRule = true;
-      if (v === "/" || v === "/*") {
-        for (const ag of currentAgents) {
-          if (AI_BOTS.includes(ag) || ag === "*") {
-            blocked.add(ag);
-          }
-        }
-      }
-    } else {
-      seenRule = true;
+  for (const group of parseRobotsGroups(robotsTxt || "")) {
+    if (!group.disallows.some((d) => d === "/" || d === "/*")) continue;
+    for (const agent of group.agents) {
+      const known = KNOWN_NAME_BY_LOWER.get(agent);
+      if (known) blocked.add(known);
+      if (agent === "*") blocked.add("*");
     }
   }
   return Array.from(blocked);
@@ -561,16 +651,20 @@ export function parseRobotsBlockedAi(robotsTxt: string): string[] {
 export interface CloudflareRobotsAnalysis {
   safe: boolean;
   hasCfManagedBlock: boolean;
+  /** 托管区块里被挡的检索类 / 用户触发类爬虫（训练类不算，那是默认设置也是站长的选择） */
   blockedAiBotsInManaged: string[];
+  /** 托管区块里被挡的训练类爬虫和开关：只报告，不扣分 */
+  trainingBlockedInManaged: string[];
   hostileSignals: string[];
   safeSignals: string[];
   detail: string;
 }
 
 /**
- * 检测 Cloudflare 隐藏注入的 Managed robots.txt（# BEGIN Cloudflare Managed Content）
- * 或屏蔽检索/实时引用的 Content-Signal（search=no / ai-input=no）。
- * 明确区分安全的 `Content-Signal: search=yes, ai-input=yes`（通过）与恶意屏蔽注入（不通过）。
+ * 看 Cloudflare 托管的 robots.txt 区块（# BEGIN Cloudflare Managed Content）有没有挡住 AI 搜索，
+ * 以及 Content-Signal 有没有写 search=no / ai-input=no。
+ * 托管区块默认只挡训练类爬虫（GPTBot、ClaudeBot、CCBot、Google-Extended 等）并声明 ai-train=no：这不算问题。
+ * 只有挡了检索类 / 用户触发类爬虫，或把 search、ai-input 关掉，才不通过。
  */
 export function analyzeCloudflareRobotsInjection(robotsTxt: string): CloudflareRobotsAnalysis {
   const text = robotsTxt || "";
@@ -586,7 +680,9 @@ export function analyzeCloudflareRobotsInjection(robotsTxt: string): CloudflareR
     managedSection = endMatch ? afterBegin.slice(0, endMatch.index) : afterBegin;
   }
 
-  const blockedAiBotsInManaged = hasCfManagedBlock ? parseRobotsBlockedAi(managedSection) : [];
+  const managedAccess = robotsAccessByClass(hasCfManagedBlock ? managedSection : "");
+  const blockedAiBotsInManaged = managedAccess.retrievalDisallowed;
+  const trainingBlockedInManaged = [...managedAccess.trainingDisallowed, ...managedAccess.tokensDisallowed];
 
   const hostileSet = new Set<string>();
   const safeSet = new Set<string>();
@@ -610,42 +706,43 @@ export function analyzeCloudflareRobotsInjection(robotsTxt: string): CloudflareR
 
   if (safe) {
     if (hasCfManagedBlock) {
+      const trainingNote =
+        trainingBlockedInManaged.length > 0
+          ? `只挡了训练类爬虫（${listNames(trainingBlockedInManaged)}），这是站长的选择，不扣分；`
+          : "";
       return {
         safe: true,
         hasCfManagedBlock: true,
         blockedAiBotsInManaged,
+        trainingBlockedInManaged,
         hostileSignals,
         safeSignals,
-        detail:
-          safeSignals.length > 0
-            ? `检测到 Cloudflare Managed Content 区块，但未封禁 AI 爬虫且声明安全信号（${safeSignals.join(", ")}）`
-            : "检测到 Cloudflare Managed Content 区块，但未包含 AI Disallow: / 或 search=no / ai-input=no 拦截",
+        detail: `有 Cloudflare 托管区块：${trainingNote}没有挡 AI 搜索的检索爬虫，也没有 search=no / ai-input=no${
+          safeSignals.length > 0 ? `（已声明 ${safeSignals.join(", ")}）` : ""
+        }`,
       };
     }
     return {
       safe: true,
       hasCfManagedBlock: false,
       blockedAiBotsInManaged,
+      trainingBlockedInManaged,
       hostileSignals,
       safeSignals,
       detail:
         safeSignals.length > 0
-          ? `无 Cloudflare 恶意托管注入，且 Content-Signal 安全放行（${safeSignals.join(", ")}）`
-          : "未检测到 Cloudflare Managed robots.txt 拦截注入或 search=no / ai-input=no 指令",
+          ? `没有 Cloudflare 托管区块，Content-Signal 没有关掉搜索或引用（${safeSignals.join(", ")}）`
+          : "没有 Cloudflare 托管区块，也没有 search=no / ai-input=no",
     };
   }
 
   const reasons: string[] = [];
   if (blockedAiBotsInManaged.length > 0) {
-    reasons.push(
-      `Cloudflare Managed Content 自动注入了 Disallow: /（封禁：${blockedAiBotsInManaged.slice(0, 6).join(", ")}${
-        blockedAiBotsInManaged.length > 6 ? ` 等 ${blockedAiBotsInManaged.length} 个` : ""
-      }）`
-    );
+    reasons.push(`Cloudflare 托管区块对 AI 搜索的爬虫写了 Disallow: /（${listNames(blockedAiBotsInManaged)}）`);
   }
   if (hostileSignals.length > 0) {
     reasons.push(
-      `${hasCfManagedBlock ? "Cloudflare Managed 注入含" : "robots.txt 含"}屏蔽 AI 引用的 Content-Signal：${hostileSignals.join(", ")}`
+      `${hasCfManagedBlock ? "Cloudflare 托管区块" : "robots.txt"}的 Content-Signal 关掉了搜索或引用：${hostileSignals.join(", ")}`
     );
   }
 
@@ -653,10 +750,17 @@ export function analyzeCloudflareRobotsInjection(robotsTxt: string): CloudflareR
     safe: false,
     hasCfManagedBlock,
     blockedAiBotsInManaged,
+    trainingBlockedInManaged,
     hostileSignals,
     safeSignals,
     detail: `⚠️ ${reasons.join("；")}`,
   };
+}
+
+/** 带爬虫名的测试请求。没回应（超时、连不上）就再试一次，两次都没回应才写「没测出来」 */
+async function probeFetch(url: string, userAgent: string): Promise<HttpResp> {
+  const first = await safeFetch(url, { "User-Agent": userAgent }, 5500, 16_384);
+  return first.status === 0 ? safeFetch(url, { "User-Agent": userAgent }, 4000, 16_384) : first;
 }
 
 /** 对目标域名执行全部 28 项实时体检并生成通关报告 */
@@ -690,14 +794,24 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     safeFetch(`${baseUrl}/.well-known/agent-card.json`),
     safeFetch(`${baseUrl}/.well-known/http-message-signatures-directory`),
     safeFetch(`${baseUrl}/.well-known/search?q=about`, { Accept: "text/markdown, application/json;q=0.9" }),
-    safeFetch(`${baseUrl}/`, { "User-Agent": AI_ASSISTANT_PROBE_UAS.chatgptUser }, 5500, 16_384),
-    safeFetch(`${baseUrl}/`, { "User-Agent": AI_ASSISTANT_PROBE_UAS.claudeUser }, 5500, 16_384),
-    safeFetch(`${baseUrl}/`, { "User-Agent": AI_ASSISTANT_PROBE_UAS.perplexityUser }, 5500, 16_384),
-    safeFetch(`${baseUrl}/`, { "User-Agent": AI_ASSISTANT_PROBE_UAS.oaiSearchBot }, 5500, 16_384),
+    probeFetch(`${baseUrl}/`, AI_ASSISTANT_PROBE_UAS.chatgptUser),
+    probeFetch(`${baseUrl}/`, AI_ASSISTANT_PROBE_UAS.claudeUser),
+    probeFetch(`${baseUrl}/`, AI_ASSISTANT_PROBE_UAS.perplexityUser),
+    probeFetch(`${baseUrl}/`, AI_ASSISTANT_PROBE_UAS.oaiSearchBot),
   ]);
 
   if (homeRes.status === 0) {
     throw new Error(`无法连接 https://${domain}（${homeRes.error || "连接超时"}），请检查域名是否可访问。`);
+  }
+  // 首页拒绝了我们的普通浏览器请求：读不到页面，后面每一项都没法测。
+  // 这只说明我们的服务器进不去，说明不了 AI 爬虫，所以不出分数（以前会拿拒绝页的 HTML 去打分）。
+  const homeRefusal = isAiBotResponseBlocked(homeRes);
+  if (homeRefusal.blocked || homeRes.status === 401 || homeRes.status === 451) {
+    throw new Error(
+      `这次没测出来：${domain} 拒绝了我们服务器发出的普通浏览器请求（${homeRefusal.blocked ? homeRefusal.reason : `HTTP ${homeRes.status}`}）。` +
+        `这只说明我们的服务器进不去，说明不了 AI 爬虫进不进得去，所以不出分数。可以过一会儿再试；想确认真实情况，看你自己 CDN / 防火墙日志里 AI 爬虫的请求有没有被拒。 ｜ ` +
+        `Not tested: ${domain} refused an ordinary browser request from our server. That says nothing about AI crawlers, so no score is given. Try again later; to know for sure, look in your own CDN or firewall logs for requests from AI crawlers.`
+    );
   }
 
   // 解析 robots.txt 里的 Sitemap 地址，并发拉取 sitemap.xml
@@ -749,31 +863,39 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     prompt: robotsValid
       ? null
       : {
-          zh: `在网站根目录创建或修复 /robots.txt（返回 Content-Type: text/plain），放行主流搜索与 AI 爬虫，并声明 Sitemap：\n\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\nSitemap: https://${domain}/sitemap.xml`,
-          en: `Create a valid /robots.txt returning text/plain with User-agent: *, Allow: /, Content-Signal: search=yes, ai-input=yes, ai-train=yes, and Sitemap: https://${domain}/sitemap.xml.`,
+          zh: `在网站根目录创建或修复 /robots.txt（返回 Content-Type: text/plain），放行搜索引擎和 AI 搜索的爬虫，并声明 Sitemap：\n\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n\nSitemap: https://${domain}/sitemap.xml\n\n（要不要让模型拿去训练由你决定：想明确拒绝就在 Content-Signal 后面加 ai-train=no，不影响这一项。）`,
+          en: `Create a valid /robots.txt returning text/plain with User-agent: *, Allow: /, Content-Signal: search=yes, ai-input=yes, and Sitemap: https://${domain}/sitemap.xml. Whether to allow model training is your call: add ai-train=no to refuse it, which does not affect this check.`,
         },
   });
 
-  // 1.2 AI crawlers not blocked (5 pts)
-  const blockedBots = robotsValid ? parseRobotsBlockedAi(robotsText) : [];
-  const aiAllowed = blockedBots.length === 0;
+  // 1.2 AI search crawlers not blocked (5 pts)
+  // 只看 AI 搜索用得上的六个名字：三个检索爬虫 + 三个用户触发的抓取器。训练类爬虫挡不挡不扣分。
+  const robotsAccess = robotsAccessByClass(robotsValid ? robotsText : "");
+  const retrievalBlocked = robotsAccess.retrievalDisallowed;
+  const aiAllowed = retrievalBlocked.length === 0;
+  const crawlerPts = aiAllowed ? 5 : Math.floor((5 * robotsAccess.retrievalAllowed.length) / 6);
+  const ownerChoice = [...robotsAccess.trainingDisallowed, ...robotsAccess.tokensDisallowed];
+  const ownerChoiceNote =
+    ownerChoice.length > 0 ? `；挡了训练类爬虫和开关（${listNames(ownerChoice)}），这是站长的选择，不影响 AI 搜索收录，不扣分` : "";
   checks.push({
     key: "crawl_permission.ai_crawlers",
     categoryKey: "crawl_permission",
-    title: { zh: "未封禁主流 AI 搜索爬虫", en: "AI crawlers not blocked" },
+    title: { zh: "未封禁主流 AI 搜索爬虫", en: "AI search crawlers not blocked" },
     whyItMatters: {
-      zh: "如果封禁了 GPTBot、OAI-SearchBot、ClaudeBot 或 PerplexityBot，ChatGPT 和 Claude 联网搜索时将直接跳过你的网站。",
-      en: "Blocking GPTBot, OAI-SearchBot, ClaudeBot, or PerplexityBot prevents AI search engines from citing your pages.",
+      zh: "OAI-SearchBot、Claude-SearchBot、PerplexityBot 给 AI 搜索建索引，ChatGPT-User、Claude-User、Perplexity-User 在用户提问时现场打开页面。robots.txt 挡了它们，对应的 AI 搜索就读不到你。训练类爬虫（GPTBot、ClaudeBot、CCBot 等）和 Google-Extended 挡不挡是站长自己的选择，这一项不看。",
+      en: "OAI-SearchBot, Claude-SearchBot and PerplexityBot build the indexes AI search cites from; ChatGPT-User, Claude-User and Perplexity-User open a page when someone asks about it. If robots.txt keeps them out, that AI search cannot read you. Training crawlers (GPTBot, ClaudeBot, CCBot) and Google-Extended are the owner's choice and are not counted here.",
     },
-    status: aiAllowed ? "passed" : "failed",
-    score: aiAllowed ? 5 : 0,
+    status: aiAllowed ? "passed" : robotsAccess.retrievalAllowed.length === 0 ? "failed" : "partial",
+    score: crawlerPts,
     maxScore: 5,
-    detail: aiAllowed ? "GPTBot / ClaudeBot / PerplexityBot 均已放行" : `被封禁的爬虫：${blockedBots.join(", ")}`,
+    detail: aiAllowed
+      ? `检索类和用户触发类的 6 个爬虫都没被 robots.txt 挡${ownerChoiceNote}`
+      : `robots.txt 挡了 ${retrievalBlocked.join("、")}（6 个里放行 ${robotsAccess.retrievalAllowed.length} 个）${ownerChoiceNote}`,
     prompt: aiAllowed
       ? null
       : {
-          zh: `修改 /robots.txt，移除对 ${blockedBots.join(", ")} 的 Disallow: / 限制，确保 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 均可抓取公开页面。`,
-          en: `Update /robots.txt to remove Disallow: / for ${blockedBots.join(", ")} so AI search bots can crawl public pages.`,
+          zh: `修改 /robots.txt，去掉对 ${retrievalBlocked.join("、")} 的 Disallow: /。它们是 AI 搜索的检索爬虫和用户提问时的抓取器，挡了就读不到你的页面。训练类爬虫（GPTBot、ClaudeBot、CCBot、Google-Extended 等）要不要放行由你决定，这一项不看它们。`,
+          en: `Update /robots.txt to remove Disallow: / for ${retrievalBlocked.join(", ")}. These are the crawlers AI search indexes with and the fetchers that open a page when a user asks. Whether to allow training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended) is your call and is not counted here.`,
         },
   });
 
@@ -821,8 +943,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     categoryKey: "crawl_permission",
     title: { zh: "声明 Content-Signal 机器授权信号", en: "Content Signals declared" },
     whyItMatters: {
-      zh: "IETF / Cloudflare 新标准：在 robots.txt 里明确声明 `Content-Signal: search=yes, ai-input=yes, ai-train=yes`，向 AI 引擎发放正式引用许可。",
-      en: "Explicitly declares search, ai-input, and ai-train permissions in robots.txt.",
+      zh: "Content-Signal 是 Cloudflare 提出的写法（不是正式标准，遵不遵守看对方），在 robots.txt 里分三项声明：search（搜索收录）、ai-input（AI 回答时引用）、ai-train（模型训练）。前两项写 yes，表明欢迎被搜索和引用；ai-train 写 yes 还是 no 由你决定，不影响这一项。",
+      en: "Content-Signal is Cloudflare's syntax (not a formal standard; honouring it is voluntary) for stating three uses in robots.txt: search, ai-input (use in AI answers) and ai-train (model training). Saying yes to the first two shows search and citation are welcome; ai-train is your call and does not affect this check.",
     },
     status: hasContentSignal ? "passed" : "failed",
     score: hasContentSignal ? 2 : 0,
@@ -831,18 +953,19 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     prompt: hasContentSignal
       ? null
       : {
-          zh: `在 /robots.txt 的 User-agent: * 规则块下添加一行：\nContent-Signal: search=yes, ai-input=yes, ai-train=yes`,
-          en: `Add 'Content-Signal: search=yes, ai-input=yes, ai-train=yes' under 'User-agent: *' in /robots.txt.`,
+          zh: `在 /robots.txt 的 User-agent: * 规则块下添加一行：\nContent-Signal: search=yes, ai-input=yes\n（ai-train 写不写、写 yes 还是 no 由你决定。）`,
+          en: `Add 'Content-Signal: search=yes, ai-input=yes' under 'User-agent: *' in /robots.txt. Whether to add ai-train, and with which value, is your call.`,
         },
   });
 
-  // 1.5 Live AI Assistants Fetch Check (4 pts)
+  // 1.5 Live AI Assistants Fetch Check (4 pts；测不出来就不计分)
   const assistantsFetch = evaluateAiAssistantsFetch({
     chatgptUser: chatgptUserRes,
     claudeUser: claudeUserRes,
     perplexityUser: perplexityUserRes,
     oaiSearchBot: oaiSearchBotRes,
   });
+  const refusedNames = assistantsFetch.refusedAgents.map((a) => a.name);
   checks.push({
     key: "crawl_permission.ai_assistants_fetch",
     categoryKey: "crawl_permission",
@@ -851,8 +974,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
       en: "Live AI Assistants fetch allowed (ChatGPT-User / Claude-User / Perplexity-User)",
     },
     whyItMatters: {
-      zh: "Cloudflare 把 ChatGPT-User / Claude-User / Perplexity-User 归类为「AI Assistants」而非「AI Search」：很多网站放行了 OAI-SearchBot（HTTP 200），却在用户真在 ChatGPT 聊天里联网读你网页时返回 403 / 429 / cf-mitigated: challenge，导致彻底丢失实时引用。",
-      en: "Cloudflare classifies ChatGPT-User, Claude-User, and Perplexity-User under 'AI Assistants' rather than 'AI Search'. Sites often allow OAI-SearchBot (200) while silently returning 403/429 or cf-mitigated: challenge to live chat browsing.",
+      zh: "用户在 ChatGPT、Claude、Perplexity 里提问时，助手会用 ChatGPT-User / Claude-User / Perplexity-User 现场打开网页。Cloudflare 把它们归在「AI Assistants」而不是「AI Search」，两类可以分开设置。我们带着这三个名字从自己的服务器各请求一次首页：都正常返回才算通过；被拒或没回应说明不了真实抓取器的情况，只当线索，不计分。",
+      en: "When a user asks ChatGPT, Claude or Perplexity, the assistant opens pages as ChatGPT-User, Claude-User or Perplexity-User. Cloudflare files these under 'AI Assistants', not 'AI Search', and the two can be set apart. We request the homepage once under each name from our own server: all three answering is a pass; a refusal or no answer says nothing certain about the real fetchers, so it is a lead and is left out of the score.",
     },
     status: assistantsFetch.status,
     score: assistantsFetch.score,
@@ -861,14 +984,15 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     prompt:
       assistantsFetch.status === "passed"
         ? null
-        : {
-            zh: assistantsFetch.cfAssistantTrap
-              ? `【紧急修复 Cloudflare AI Assistants 隐形 403 陷阱】实测 OAI-SearchBot 返回 HTTP ${oaiSearchBotRes.status}，但 ChatGPT-User 被拦（${assistantsFetch.blockedAgents.map((b) => `${b.name}: ${b.reason}`).join(", ")}）：\n1. 登录 Cloudflare Dashboard → Security > AI Crawler and Agent access policies（或 Security > Bots）；\n2. Cloudflare 把 ChatGPT-User / Claude-User / Perplexity-User 归在「AI Assistants」而非「AI Search」，将「AI Assistants」类别策略设为 Allow；\n3. 检查 WAF Custom Rules / Bot Fight Mode，对 Verified AI Assistants（ChatGPT-User、Claude-User、Perplexity-User）关闭 Managed Challenge / 403 拦截；\n4. 部署后用 curl -I -A "ChatGPT-User/1.0" https://${domain}/ 复测确认返回 HTTP 200。`
-              : `修复 AI 聊天助手实时抓取被拦截问题（被拦：${assistantsFetch.blockedAgents.map((b) => `${b.name}: ${b.reason}`).join(", ")}）：\n1. 检查 Cloudflare Dashboard → Security > AI Crawler and Agent access policies（或 CDN/WAF 规则），将「AI Assistants」（ChatGPT-User、Claude-User、Perplexity-User）设为 Allow；\n2. 避免对公开页面向上述 User-Agent 返回 HTTP 403 / 429 或 cf-mitigated: challenge；\n3. 用 curl -I -A "ChatGPT-User/1.0" / "Claude-User/1.0" / "Perplexity-User/1.0" https://${domain}/ 逐一确认均返回 HTTP 200。`,
-            en: assistantsFetch.cfAssistantTrap
-              ? `[URGENT: Cloudflare AI Assistants 403 Trap] OAI-SearchBot returned HTTP ${oaiSearchBotRes.status}, but live chat fetcher ChatGPT-User was blocked (${assistantsFetch.blockedAgents.map((b) => `${b.name}: ${b.reason}`).join(", ")}):\n1. Open Cloudflare Dashboard → Security > AI Crawler and Agent access policies (and Security > Bots).\n2. Cloudflare classifies ChatGPT-User, Claude-User, and Perplexity-User under 'AI Assistants' (NOT 'AI Search') — switch 'AI Assistants' to Allow.\n3. Ensure WAF Custom Rules / Bot Fight Mode do not issue 403, 429, or cf-mitigated: challenge to verified ChatGPT-User, Claude-User, or Perplexity-User requests.\n4. Verify HTTP 200 with: curl -I -A "ChatGPT-User/1.0" https://${domain}/`
-              : `Unblock live AI assistant fetches (${assistantsFetch.blockedAgents.map((b) => `${b.name}: ${b.reason}`).join(", ")}):\n1. In Cloudflare Dashboard → Security > AI Crawler and Agent access policies (or your CDN/WAF), explicitly Allow 'AI Assistants' (ChatGPT-User, Claude-User, Perplexity-User).\n2. Ensure public pages do not return 403/429 or JS challenges to these User-Agents.\n3. Verify HTTP 200 for ChatGPT-User/1.0, Claude-User/1.0, and Perplexity-User/1.0 on https://${domain}/.`,
-          },
+        : refusedNames.length > 0
+          ? {
+              zh: `这是一条线索，不是结论，先核对再动手（被拒的测试请求：${assistantsFetch.refusedAgents.map((b) => `${b.name}: ${b.reason}`).join(", ")}）：\n1. 到 CDN / 防火墙日志里查真实的 ${refusedNames.join("、")} 请求有没有被拒，按官方公布的 IP 段认。Cloudflare 在 Security → Events，或 AI Crawl Control；\n2. 真实请求也被拒，再把「AI Assistants」这一类（或对应的 WAF 规则）改成放行；真实请求没被拒，就不用改；\n3. curl -I -A "ChatGPT-User/1.0" https://${domain}/ 只能说明你这台电脑带这个名字时的结果，同样不是结论。`,
+              en: `This is a lead, not a conclusion. Check before changing anything (refused test requests: ${assistantsFetch.refusedAgents.map((b) => `${b.name}: ${b.reason}`).join(", ")}):\n1. In your CDN or firewall logs, look for real requests from ${refusedNames.join(", ")}, matched to their published IP ranges. In Cloudflare: Security → Events, or AI Crawl Control.\n2. If the real requests are refused too, allow the 'AI Assistants' category (or the WAF rule behind it). If they are not, change nothing.\n3. curl -I -A "ChatGPT-User/1.0" https://${domain}/ only shows what your own machine gets under that name; it is not a conclusion either.`,
+            }
+          : {
+              zh: `这次没测出来（${assistantsFetch.unansweredAgents.join("、")} 的测试请求重试后仍没有回应）。过一会儿再测一次；想确认真实情况，看 CDN / 防火墙日志里这几个抓取器的请求。`,
+              en: `Not tested this time (no answer to the test requests as ${assistantsFetch.unansweredAgents.join(", ")}, even after a retry). Run the check again later; to be sure, look for these fetchers in your CDN or firewall logs.`,
+            },
   });
 
   // 1.6 Cloudflare Hidden Managed robots.txt Injection Check (2 pts)
@@ -881,8 +1005,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
       en: "No hostile Cloudflare Managed robots.txt injection",
     },
     whyItMatters: {
-      zh: "Cloudflare 默认的「AI Crawl Control / Managed robots.txt」会在边缘自动往你的 /robots.txt 顶部注入 `# BEGIN Cloudflare Managed Content` 并插入 AI 爬虫 `Disallow: /` 或 `Content-Signal: ai-input=no / search=no`——即使你源站代码里明明放行了，AI 依然看不到。",
-      en: "Cloudflare's Managed robots.txt can silently prepend '# BEGIN Cloudflare Managed Content' with AI 'Disallow: /' or 'Content-Signal: ai-input=no / search=no' at the edge, overriding your origin robots.txt. Safe 'Content-Signal: search=yes, ai-input=yes' passes cleanly.",
+      zh: "Cloudflare 的托管 robots.txt 会在边缘往你的 /robots.txt 顶部加一段 `# BEGIN Cloudflare Managed Content`，源站代码里看不到。它默认只挡训练类爬虫并声明 ai-train=no，那不算问题。这一项查的是这段有没有把 AI 搜索的检索爬虫也挡了，或者把 search、ai-input 写成 no。",
+      en: "Cloudflare's managed robots.txt prepends a '# BEGIN Cloudflare Managed Content' block at the edge, which your origin code never shows. By default it keeps out training crawlers only and states ai-train=no, which is not a problem. This check looks for a block that also keeps out AI search crawlers, or sets search or ai-input to no.",
     },
     status: cfRobotsAnalysis.safe ? "passed" : "failed",
     score: cfRobotsAnalysis.safe ? 2 : 0,
@@ -891,8 +1015,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     prompt: cfRobotsAnalysis.safe
       ? null
       : {
-          zh: `移除 Cloudflare 边缘隐藏注入的拦截规则（${cfRobotsAnalysis.detail}）：\n1. 打开 Cloudflare Dashboard → Security > AI Crawler and Agent access policies（旧入口在 Security > Bots > AI Crawl Control / Managed robots.txt）；\n2. 关闭自动往 /robots.txt 注入 AI Disallow 规则（或将 AI Search 与 AI Assistants 设为 Allow）；\n3. 将 Content-Signal 改为安全放行实时检索与引用的写法：Content-Signal: search=yes, ai-input=yes（若仅拒绝训练可写 ai-train=no，切勿设 search=no 或 ai-input=no）；\n4. 用 curl -s https://${domain}/robots.txt 核对线上输出已无拦截注入。`,
-          en: `Remove hostile Cloudflare Managed robots.txt injection (${cfRobotsAnalysis.detail}):\n1. Go to Cloudflare Dashboard → Security > AI Crawler and Agent access policies (or Security > Bots > Managed robots.txt).\n2. Disable automatic AI Disallow injection or set AI Search & AI Assistants policies to Allow.\n3. Replace hostile directives with safe search/citation permissions: 'Content-Signal: search=yes, ai-input=yes' (you may keep 'ai-train=no' if blocking model training only, but never set search=no or ai-input=no).\n4. Verify live output with: curl -s https://${domain}/robots.txt`,
+          zh: `改掉 Cloudflare 托管区块里挡 AI 搜索的规则（${cfRobotsAnalysis.detail}）：\n1. 打开 Cloudflare Dashboard → Security > AI Crawler and Agent access policies（旧入口在 Security > Bots > AI Crawl Control / Managed robots.txt）；\n2. 把 AI Search 和 AI Assistants 两类设为 Allow。训练那一类保持 Block 也可以，不影响这一项；\n3. Content-Signal 写成 search=yes, ai-input=yes（只拒绝训练可以加 ai-train=no，不要写 search=no 或 ai-input=no）；\n4. 用 curl -s https://${domain}/robots.txt 核对线上的输出。`,
+          en: `Change the rules in Cloudflare's managed block that keep AI search out (${cfRobotsAnalysis.detail}):\n1. Go to Cloudflare Dashboard → Security > AI Crawler and Agent access policies (or Security > Bots > Managed robots.txt).\n2. Set the AI Search and AI Assistants categories to Allow. The training category can stay on Block; it does not affect this check.\n3. Write 'Content-Signal: search=yes, ai-input=yes' (add 'ai-train=no' to refuse training only; never set search=no or ai-input=no).\n4. Verify the live output with: curl -s https://${domain}/robots.txt`,
         },
   });
 
@@ -1658,17 +1782,37 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     };
   });
 
-  const totalScore = categories.reduce((sum, c) => sum + c.earned, 0);
+  // 旧算法的总分：7 关直接相加，含实验标准。只留着和 2026-12-25 之前的记录对照。
+  const legacyScore = categories.reduce((sum, c) => sum + c.earned, 0);
   const coreChecks = checks.filter((c) => !c.experimental);
   const experimentalChecks = checks.filter((c) => c.experimental);
-  const coreEarned = coreChecks.reduce((sum, c) => sum + c.score, 0);
+  // 没测出来的项不计分，也不算进分母
+  const countedCore = coreChecks.filter((c) => c.status !== "untested");
+  const coreEarned = countedCore.reduce((sum, c) => sum + c.score, 0);
   const coreMax = coreChecks.reduce((sum, c) => sum + c.maxScore, 0);
-  const coreScore = coreMax > 0 ? Math.round((coreEarned / coreMax) * 100) : 0;
+  const countedMax = countedCore.reduce((sum, c) => sum + c.maxScore, 0);
+  const coreScore = countedMax > 0 ? Math.round((coreEarned / countedMax) * 100) : 0;
   const experimentalEarned = experimentalChecks.reduce((sum, c) => sum + c.score, 0);
   const experimentalMax = experimentalChecks.reduce((sum, c) => sum + c.maxScore, 0);
+
+  // 卡在第 1 关：robots.txt 把 AI 搜索的检索爬虫全挡在门外时，后面各关照常列出，但不计分
+  const stoppedAt: 1 | null = robotsAccess.allSearchDisallowed ? 1 : null;
+  const gateOneEarned = countedCore
+    .filter((c) => c.categoryKey === "crawl_permission")
+    .reduce((sum, c) => sum + c.score, 0);
+  const totalScore = stoppedAt && countedMax > 0 ? Math.round((gateOneEarned / countedMax) * 100) : coreScore;
+  const stopReason = stoppedAt
+    ? {
+        zh: "卡在第 1 关：robots.txt 把 AI 搜索的检索爬虫（OAI-SearchBot、Claude-SearchBot、PerplexityBot）全挡在门外。后面 6 关的检查照常列出，但先不计分：门不开，后面做得再好也读不到。",
+        en: "Stopped at gate 1: robots.txt keeps every AI search crawler out (OAI-SearchBot, Claude-SearchBot, PerplexityBot). The checks of the six later gates are still listed, but not counted: with the door shut, nothing behind it can be read.",
+      }
+    : null;
+
   const { grade, label } = scoreToGrade(totalScore);
   const passedKeys = checks.filter((c) => c.status === "passed").map((c) => c.key);
-  const failedChecks = checks.filter((c) => c.status !== "passed");
+  const untestedChecks = checks.filter((c) => c.status === "untested");
+  const untestedKeys = untestedChecks.map((c) => c.key);
+  const failedChecks = checks.filter((c) => c.status === "failed" || c.status === "partial");
   const failedKeys = failedChecks.map((c) => c.key);
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -1676,6 +1820,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
   // ═══════════════════════════════════════════════════════════════════════
   const checkScoreMap = Object.fromEntries(checks.map((c) => [c.key, c.score]));
   const sumKeys = (keys: string[]) => keys.reduce((s, k) => s + (checkScoreMap[k] || 0), 0);
+  // 没测出来的项不算进这一步的满分
+  const reachMax = 31 - untestedChecks.filter((c) => c.categoryKey === "crawl_permission").reduce((sum, c) => sum + c.maxScore, 0);
 
   const reachEarned = sumKeys([
     "crawl_permission.robots_txt",
@@ -1721,8 +1867,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
       name: { zh: "1. Reach", en: "1. Reach" },
       question: { zh: "AI 能访问吗？", en: "Can AI access it?" },
       earned: reachEarned,
-      max: 31,
-      pct: Math.round((reachEarned / 31) * 100),
+      max: reachMax,
+      pct: Math.round((reachEarned / reachMax) * 100),
     },
     {
       id: "search",
@@ -1762,7 +1908,6 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     locUrls.length <= 2500 &&
     robotsValid &&
     aiAllowed &&
-    assistantsFetch.status === "passed" &&
     cfRobotsAnalysis.safe;
   // L2: 实体与本体（跨源实体对齐一致性）
   const domainStem = domain.split(".")[0].toLowerCase();
@@ -1883,27 +2028,37 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     hasStructuredTable,
   };
 
+  const leadsZh =
+    untestedChecks.length > 0
+      ? `\n\n### 没测出来、需要你自己核对的（不计分）\n` + untestedChecks.map((c) => `- [${c.title.zh}] ${c.detail}\n${c.prompt?.zh || ""}`).join("\n")
+      : "";
+  const leadsEn =
+    untestedChecks.length > 0
+      ? `\n\n### Not tested: only you can check these (not scored)\n` + untestedChecks.map((c) => `- [${c.title.en}]\n${c.prompt?.en || ""}`).join("\n")
+      : "";
   const combinedPromptZh =
     failedChecks.length === 0
-      ? `恭喜！https://${domain} 已通过全部 ${checks.length} 项 AI 可见度与 Agent 就绪度体检（100/100 Grade A）！`
-      : `请帮我修复 https://${domain} 的 AI 搜索可见度与 Agent 就绪度问题（当前得分 ${totalScore}/100，等级 ${grade}）。请按以下 ${failedChecks.length} 项具体处方逐条修改代码：\n\n` +
+      ? `https://${domain} 的 ${checks.length - untestedChecks.length} 项检查都通过了（核心分 ${totalScore}/100，等级 ${grade}）。${leadsZh}`
+      : `请帮我修复 https://${domain} 的 AI 搜索可见度问题（当前核心分 ${totalScore}/100，等级 ${grade}）。${stopReason ? `${stopReason.zh}先修第 1 项。` : ""}请按以下 ${failedChecks.length} 项具体处方逐条修改代码：\n\n` +
         failedChecks
           .map(
             (c, idx) =>
               `### ${idx + 1}. [${c.title.zh}]（当前 ${c.score}/${c.maxScore} 分 · 诊断：${c.detail}）\n${c.prompt?.zh || ""}`
           )
-          .join("\n\n");
+          .join("\n\n") +
+        leadsZh;
 
   const combinedPromptEn =
     failedChecks.length === 0
-      ? `Congratulations! https://${domain} passed all ${checks.length} AI Readiness checks (100/100 Grade A).`
-      : `Please fix the following ${failedChecks.length} AI Readiness & GEO issues on https://${domain} (Current Score: ${totalScore}/100, Grade ${grade}):\n\n` +
+      ? `https://${domain} passed all ${checks.length - untestedChecks.length} checks that could be tested (core score ${totalScore}/100, Grade ${grade}).${leadsEn}`
+      : `Please fix the following ${failedChecks.length} AI search visibility issues on https://${domain} (core score: ${totalScore}/100, Grade ${grade}).${stopReason ? ` ${stopReason.en} Fix item 1 first.` : ""}\n\n` +
         failedChecks
           .map(
             (c, idx) =>
               `### ${idx + 1}. [${c.title.en}] (${c.score}/${c.maxScore} pts — ${c.detail})\n${c.prompt?.en || ""}`
           )
-          .join("\n\n");
+          .join("\n\n") +
+        leadsEn;
 
   // ═══════════════════════════════════════════════════════════════════════
   // L6 前沿生态观察位（0 分 · 不扣总分，提前占位追踪 A2A / x402 / Web Bot Auth）
@@ -2049,6 +2204,11 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     finalUrl: homeRes.finalUrl || baseUrl,
     scannedAt: new Date().toISOString(),
     score: totalScore,
+    scoringVersion: 2,
+    legacyScore,
+    untestedKeys,
+    stoppedAt,
+    stopReason,
     coreScore,
     coreEarned,
     coreMax,
@@ -2080,6 +2240,7 @@ export interface BenchmarkEntry {
   categoryBreakdown: Record<string, number>;
 }
 
+/** 分数按 2026-12-25 的新算法重测过（只算核心检查）；线上有更新的新算法记录时以记录为准 */
 export const BENCHMARK_HALL_OF_FAME: BenchmarkEntry[] = [
   {
     domain: "jasonzhu.ai",
@@ -2122,7 +2283,7 @@ export const BENCHMARK_HALL_OF_FAME: BenchmarkEntry[] = [
   {
     domain: "hostinger.com",
     tag: { zh: "检查项和分值的出处", en: "Where the checks and points come from" },
-    score: 97,
+    score: 96,
     grade: "A",
     highlight: {
       zh: "官方标杆站：5 大关卡满分，完整支持 /llms.txt、Markdown 协商、WebMCP 与 MCP Server Card",
@@ -2141,11 +2302,11 @@ export const BENCHMARK_HALL_OF_FAME: BenchmarkEntry[] = [
   {
     domain: "glama.ai",
     tag: { zh: "海外头部 MCP 目录站", en: "Popular MCP Directory" },
-    score: 82,
-    grade: "B",
+    score: 90,
+    grade: "A",
     highlight: {
-      zh: "前 4 关全部满分，但未暴露 WebMCP 与 MCP Server Card（第 7 关 0/10 分）",
-      en: "Full marks on Levels 1–4, but 0/10 on Level 7 Agent Interaction (no WebMCP or MCP Server Card)",
+      zh: "前 4 关全部满分。没做 WebMCP 和 MCP Server Card（第 7 关 0/10），这两项是实验标准，不计入总分",
+      en: "Full marks on Levels 1–4. No WebMCP or MCP Server Card (0/10 on Level 7); both are experimental and not in the score",
     },
     categoryBreakdown: {
       crawl_permission: 20,
@@ -2160,14 +2321,14 @@ export const BENCHMARK_HALL_OF_FAME: BenchmarkEntry[] = [
   {
     domain: "skills.sh",
     tag: { zh: "Vercel 旗下 Skills 站", en: "Vercel Skills Directory" },
-    score: 58,
-    grade: "C",
+    score: 71,
+    grade: "B",
     highlight: {
-      zh: "补上了基础 Sitemap 与部分 Schema，但仍缺 /llms.txt（0/10 分）与 WebMCP（0/10 分）",
-      en: "Basic crawlability improved, yet still 0/10 on Agent-Native (/llms.txt) and 0/10 on Agent Interaction (WebMCP)",
+      zh: "有基础 Sitemap 和部分 Schema；核心项里结构化数据 7/14、商业信任 6/12。/llms.txt 和 WebMCP 没做（实验标准，不计入总分）",
+      en: "Basic sitemap and some schema; among core checks, 7/14 on structured data and 6/12 on commercial trust. No /llms.txt or WebMCP (experimental, not in the score)",
     },
     categoryBreakdown: {
-      crawl_permission: 17,
+      crawl_permission: 18,
       readability: 15,
       findability: 13,
       structured_meaning: 7,
@@ -2179,14 +2340,14 @@ export const BENCHMARK_HALL_OF_FAME: BenchmarkEntry[] = [
   {
     domain: "smithery.ai",
     tag: { zh: "知名 MCP Registry", en: "MCP Server Registry" },
-    score: 47,
-    grade: "D",
+    score: 58,
+    grade: "C",
     highlight: {
-      zh: "典型反面教材：虽然自己是做 MCP 的，但没写 JSON-LD（0/14 分）、没配 /llms.txt（0/10 分）、没暴露 WebMCP（0/10 分）",
-      en: "Irony alert: an MCP registry with 0/14 on JSON-LD, 0/10 on llms.txt, and 0/10 on WebMCP",
+      zh: "典型反面教材：虽然自己是做 MCP 的，但没写 JSON-LD（0/14 分），商业信任 1/12；/llms.txt 和 WebMCP 也没做（实验标准，不计入总分）",
+      en: "Irony alert: an MCP registry with 0/14 on JSON-LD and 1/12 on commercial trust; no llms.txt or WebMCP either (experimental, not in the score)",
     },
     categoryBreakdown: {
-      crawl_permission: 17,
+      crawl_permission: 18,
       readability: 16,
       findability: 13,
       structured_meaning: 0,
@@ -2207,7 +2368,7 @@ export interface CheckCatalogItem {
 
 export const CHECK_CATALOG: Record<string, CheckCatalogItem> = {
   "crawl_permission.robots_txt": { key: "crawl_permission.robots_txt", level: 1, maxScore: 3, title: { zh: "robots.txt 存在且可解析", en: "robots.txt present and parseable" } },
-  "crawl_permission.ai_crawlers": { key: "crawl_permission.ai_crawlers", level: 1, maxScore: 5, title: { zh: "未封禁主流 AI 搜索爬虫", en: "AI crawlers not blocked" } },
+  "crawl_permission.ai_crawlers": { key: "crawl_permission.ai_crawlers", level: 1, maxScore: 5, title: { zh: "未封禁主流 AI 搜索爬虫", en: "AI search crawlers not blocked" } },
   "crawl_permission.bot_detection": { key: "crawl_permission.bot_detection", level: 1, maxScore: 4, title: { zh: "未被 WAF / 机器人防火墙误杀", en: "Not blocked by bot detection" } },
   "crawl_permission.content_signals": { key: "crawl_permission.content_signals", level: 1, maxScore: 2, title: { zh: "声明 Content-Signal 机器授权信号", en: "Content Signals declared" } },
   "crawl_permission.ai_assistants_fetch": { key: "crawl_permission.ai_assistants_fetch", level: 1, maxScore: 4, title: { zh: "AI 聊天助手实时抓取放行（ChatGPT-User / Claude-User / Perplexity-User）", en: "Live AI Assistants fetch allowed (ChatGPT-User / Claude-User / Perplexity-User)" } },

@@ -84,6 +84,8 @@ export interface ReadinessIndexData {
     llm_cost_usd: number;
     /** 在哪跑的：github = GitHub 的云服务器（2027-01 起），local = 本地电脑（2026-11、12） */
     vantage?: "github" | "local";
+    /** 2 = 体检的新算法（2027-01 那期起）：读不到页面的站不给分、不排名。没有这个字段的是旧算法 */
+    scoring_version?: number;
   };
   summary: {
     avg_score: number;
@@ -465,7 +467,15 @@ export default function ReadinessIndexView({
                         {unreadable.has(row.domain) && (
                           <span
                             className="ml-1.5 inline-block rounded border border-amber-200 bg-amber-50 px-1.5 py-px font-sans text-[10px] font-medium text-amber-800"
-                            title={isZh ? "整站拦截了跑榜的机器，读不到页面，分数只反映「被拦」" : "The site blocked the scanner entirely, so the score only reflects the block"}
+                            title={
+                              data.methodology.scoring_version === 2
+                                ? isZh
+                                  ? "拒绝了跑榜机器的请求，读不到页面，所以不给分、不排名。这说明不了 AI 爬虫进不进得去"
+                                  : "The site refused the scanner's request, so no score or rank is given. That says nothing about AI crawlers"
+                                : isZh
+                                  ? "整站拦截了跑榜的机器，读不到页面，分数只反映「被拦」"
+                                  : "The site blocked the scanner entirely, so the score only reflects the block"
+                            }
                           >
                             {isZh ? "读不到页面" : "Unreadable"}
                           </span>
@@ -532,7 +542,11 @@ export default function ReadinessIndexView({
         </div>
         {unreadableList.length > 0 && (
           <p className="mt-3 text-xs text-gray-500 leading-relaxed">
-            {isZh
+            {data.methodology.scoring_version === 2
+              ? isZh
+                ? `「读不到页面」：这 ${unreadableList.length} 个站拒绝了跑榜机器的请求（返回验证页或 403），拿不到页面内容，所以不给分、不排名。这只说明跑榜的机器进不去，说明不了 AI 爬虫进不进得去：${unreadableList.join("、")}。`
+                : `"Unreadable": these ${unreadableList.length} sites refused the request of the machine that ran the index (a challenge page or 403), so their pages could not be read and they get no score or rank. That only shows our machine could not get in; it says nothing about AI crawlers: ${unreadableList.join(", ")}.`
+              : isZh
               ? `「读不到页面」：这 ${unreadableList.length} 个站整站拦截了跑榜的机器（返回验证页或 403），拿不到页面内容，分数只说明「被拦」，不说明页面本身做得怎么样：${unreadableList.join("、")}。`
               : `"Unreadable": these ${unreadableList.length} sites blocked the machine that ran the index entirely (a challenge page or 403), so their pages could not be read. Their scores only reflect the block, not the pages themselves: ${unreadableList.join(", ")}.`}
             {newlyUnreadable.length > 0 &&

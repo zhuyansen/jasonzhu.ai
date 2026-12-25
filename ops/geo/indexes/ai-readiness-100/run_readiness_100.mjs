@@ -18,6 +18,11 @@
  *   node ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs --latest-json src/data/indexes/ai-readiness-100-latest.json \
  *     --history-json src/data/indexes/ai-readiness-100-history.json --public-csv public/data/ai-visibility/ai-readiness-100.csv
  * 检查项数从体检程序的 CHECK_CATALOG 里数（2026-12 起 28 项 = 24 核心 + 4 实验；11 月那期是 26 = 22 + 4，分数不能直接比）。
+ *
+ * 2027-01 那期起体检程序换了算法（scoringVersion 2，2026-12-25 改）：总分只算 24 项核心检查；没测出来的项不计分；
+ * 训练类爬虫挡不挡不扣分；robots.txt 把 AI 搜索的检索爬虫全挡住时后面各关不计分。所以 2027-01 起的总分和之前两期不能直接比，
+ * 「核心均分」一列口径接近。拒绝跑榜机器请求的站（以前给一个只反映被拒的低分）现在体检直接报「没测出来」：
+ * 这里记成 status "error" + unreadable: true，不给分、不排名，照样列进「读不到页面」，并算进「测到的站」。
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -158,13 +163,16 @@ async function scanOneWithRetry(site, idx, total) {
       }
     }
   }
-  console.error(`[${String(idx + 1).padStart(3)}/${total}] ${site.domain.padEnd(24)} FAILED: ${lastErr}`);
+  // 「没测出来」= 网站回了话，但拒绝了跑榜机器的请求（验证页或 403）。和超时、连不上分开记
+  const unreadable = String(lastErr || "").includes("没测出来");
+  console.error(`[${String(idx + 1).padStart(3)}/${total}] ${site.domain.padEnd(24)} ${unreadable ? "UNREADABLE" : "FAILED"}: ${lastErr}`);
   return {
     name: site.name,
     domain: site.domain,
     category: site.category,
     x: site.x || "",
     status: "error",
+    ...(unreadable ? { unreadable: true } : {}),
     error: lastErr || "Scan failed",
     score: 0,
     core_score: 0,
@@ -228,13 +236,21 @@ export function unreadableDomains(rows) {
   return rows
     .filter(
       (r) =>
-        r.status === "ok" &&
-        r.signals?.bot_detection === "failed" &&
-        r.signals?.no_js === "failed" &&
-        ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k))
+        // 新算法：体检直接报「没测出来」，这里标了 unreadable
+        r.unreadable === true ||
+        // 旧算法（2026-12 及之前）：照样出了一个低分，靠这几个信号认出来
+        (r.status === "ok" &&
+          r.signals?.bot_detection === "failed" &&
+          r.signals?.no_js === "failed" &&
+          ["readability.meta_tags", "readability.headings"].every((k) => (r.failed_keys || []).includes(k)))
     )
     .map((r) => r.domain)
     .sort();
+}
+
+/** 测到的站 = 出了分的 + 回了话但拒绝我们的（读不到页面）。超时、连不上的不算 */
+export function reachedCount(rows) {
+  return rows.filter((r) => r.status === "ok" || r.unreadable === true).length;
 }
 
 /** 在哪跑的：GitHub Actions 上是 github（云服务器 IP），否则 local（2026-11、12 两期是 Jason 的电脑，住宅网络） */
@@ -249,6 +265,8 @@ export function historyEntry(report) {
     checks_total: m.checks_total,
     core_checks: m.core_checks,
     experimental_checks: m.experimental_checks,
+    /** 1 = 7 关 28 项直接相加（2026-12 及之前）；2 = 只算核心检查的新算法 */
+    scoring_version: m.scoring_version ?? 1,
     sites_ok: m.total_sites_ok,
     avg_score: s.avg_score,
     avg_core_score: s.avg_core_score,
@@ -284,8 +302,9 @@ async function main() {
   // 测到的站不到九成（跑的机器网络出问题、被大面积拦）就不发布：以 2 退出、一个文件都不写，线上保留上一期。
   // 和 AI 推荐月榜（leaderboard_build.py）同一个约定，月榜工作流按退出码 2 记成「没发布」并发告警
   const minOk = args.minOk || Math.ceil(sites.length * 0.9);
-  if (okRows.length < minOk) {
-    console.error(`只测到 ${okRows.length}/${sites.length} 个站，至少要 ${minOk} 个才发布；这一期不写文件`);
+  const reached = reachedCount(rows);
+  if (reached < minOk) {
+    console.error(`只测到 ${reached}/${sites.length} 个站（其中 ${okRows.length} 个出了分），至少要 ${minOk} 个才发布；这一期不写文件`);
     process.exit(2);
   }
   // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
@@ -377,6 +396,7 @@ async function main() {
       checks_total: CHECK_TOTAL,
       core_checks: CHECK_TOTAL - CHECK_EXPERIMENTAL,
       experimental_checks: CHECK_EXPERIMENTAL,
+      scoring_version: 2,
       elapsed_sec: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
       llm_cost_usd: 0,
       vantage: VANTAGE,

@@ -173,6 +173,13 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
 - app/llms.txt/route.ts 动态生成 LLM 爬虫导览；/feed/blog.xml、/feed/news.xml 双 RSS。
 - MCP 服务卡片 `/.well-known/mcp/server-card.json` 照实写（2026-12-05 起）：远程 MCP 服务是 `POST /api/mcp`（11-28 上线），卡片不再是 public/ 里的手写 JSON，而是 `src/app/api/well-known-mcp-server-card` 用 `src/lib/mcp-tools.ts` 生成，和 tools/list 同一份工具定义，改工具只改 `mcp-tools.ts`。浏览器端 WebMCP 工具（`WebMcpRegister.tsx`、页脚搜索表单）不属于这个服务，不进卡片（11-30 把 `classify_geo_keyword` 写进卡片，线上 tools/list 没有它）。A2A 名片 `public/.well-known/agent-card.json` 的 skills 和这些工具一一对应（id 是工具名把 `_` 换成 `-`），`public/auth.md`、llms.txt 里的工具名单也一样；改工具后跑 `node --test tests/agent-manifests.test.mjs`，上线后用 tools/list 核对。
 - 急诊室（`src/lib/ai-readiness-scanner.ts` 第 7 关 7.2）给别的网站的修复建议（2026-11-25 起）：有远程 MCP 服务才发卡片。模板按 MCP 的 SEP-2127 写（name + remotes，不列工具；规范在 github.com/modelcontextprotocol/experimental-ext-server-card），评分多认 `remotes`、分值不变；没有远程 MCP 服务的建议不发，空着这 4 分。以前给每个网站一张带 `search_site` 工具的模板，别加回来。
+- **急诊室怎么算分（2026-12-25 起，报告里 `scoringVersion: 2`）**：规则写在 `src/lib/ai-readiness-scanner.ts` 开头，改之前先读。
+  - 总分只算 24 项核心检查，折算成 100；4 项实验标准（llms.txt 两项、WebMCP、MCP Server Card）单列，不进总分、不决定等级。`legacyScore` 是旧算法（7 关直接相加）的数，只留着对照。
+  - 我们是从自己的服务器带着爬虫名去请求的，不是真爬虫：被拒写「拒绝了测试请求」，当线索让站长去日志核对；超时重试一次后写「没测出来」。两种都是 `status: "untested"`，不计分、不进分母，也不算进待修复和门禁的名额。别再写「被拦」。首页拒绝我们普通请求的站直接报「没测出来」、不出分数（以前会拿拒绝页的 HTML 去打分）。
+  - 训练类爬虫（GPTBot、ClaudeBot、CCBot 等）和 Google-Extended、Applebot-Extended 挡不挡是站长的选择，不扣分；第 1.2、1.6 项只看检索类（OAI-SearchBot、Claude-SearchBot、PerplexityBot）和用户触发类（ChatGPT-User、Claude-User、Perplexity-User）。给别人的修复指令不写 `ai-train=yes`。
+  - robots.txt 把三个检索爬虫全挡住时卡在第 1 关（`stoppedAt: 1`）：后面各关照常列出，但不计分。
+  - 爬虫归哪一类看 `src/lib/ai-crawler-catalog.ts`：由 `scripts/gen-ai-crawler-catalog.mjs` 从钉住版本的 `ai-robots-txt/ai.robots.txt` 生成（MIT，文件头带许可），不要手改。核心八个的归属回官方页核过，其余按名单的分类标签，说不清的留「未归类」。OpenSEO 二开仓库里有同一份（`src/shared/ai-crawler-catalog.ts`），换版本时两边一起换。
+  - 新旧分数不能直接比：接口（`/api/ai-readiness`）比较和算均分前先用 `comparableScore` 把旧记录换成当时的核心分；Top 100 月榜（`ops/geo/indexes/ai-readiness-100/`）从 2027-01 那期起是新算法，拒绝跑榜机器的站不给分、不排名，但算进「测到的站」。
 - **急诊室邮箱门禁（2026-12-05 起）**：上线 16 天 358 次体检，页底的「14 天复测」邮箱框收到 0 个邮箱（修复指令在留邮箱之前已经全给了）。现在免费给总分、28 项逐项结果、竞品对比和最该先修的 5 项修法；其余失败项的实测证据、修复指令和合并好的一键修复 Prompt 留邮箱解锁。失败项不超过 5 项的报告不设门禁。规则在 `src/lib/clinic-gate.ts`（不引任何模块，`node --test tests/clinic-gate.test.mjs tests/clinic-lead-email.test.mjs`）。
   - 「最该先修」= 核心检查排在实验标准前面，再按能补回的分数。只按分数排，80 分的独立站免费拿到的会是 WebMCP、MCP Server Card 这些页面上写着「选做」的项。
   - 裁剪在服务端做：`/api/ai-readiness` 的体检（POST）和读缓存报告（GET `?domain=`）对没带有效令牌的请求返回 `lockReport()` 之后的报告，页面只是照着返回的 `gate` 画。不要改成前端隐藏。MCP 的 `scan_ai_readiness` 只回分数和失败项名单，不受影响。

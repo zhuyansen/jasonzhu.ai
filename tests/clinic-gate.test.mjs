@@ -136,7 +136,7 @@ test("lockReport: 锁住的项不带实测证据和修复指令，别的原样�
   }
   assert.ok(!wire.includes("FULL PROMPT") && !wire.includes("完整指令"), "完整的一键修复 Prompt 漏出去了");
   // 免费的那 5 项拼成的 Prompt 还在
-  assert.match(locked.combinedPrompt.en, /following 5 AI Readiness/);
+  assert.match(locked.combinedPrompt.en, /following 5 AI search visibility issues/);
   assert.match(locked.combinedPrompt.en, /FIXPROMPT-1-secret/);
   assert.match(locked.combinedPrompt.zh, /以下 5 项/);
 });
@@ -329,4 +329,36 @@ test("emailSafeReport：外站链接隐去，一键修复 Prompt 用处理过的
   // 全部通过的报告：没有可拼的，一键修复 Prompt 原样保留（是「恭喜」那句）
   const clean = fakeReport([]);
   assert.deepEqual(emailSafeReport(clean, "en").combinedPrompt, clean.combinedPrompt);
+});
+
+test("没测出来的项是线索：不占免费名额、不上锁，也拼进一键修复 Prompt 的末尾", () => {
+  const report = fakeReport([2, 8, 3, 3, 5, 1, 4, 3]);
+  const lead = {
+    key: "cat.u0",
+    categoryKey: "cat",
+    title: { zh: "测不出来的项", en: "Untested check" },
+    whyItMatters: { zh: "原因", en: "why" },
+    status: "untested",
+    score: 0,
+    maxScore: 9,
+    detail: "LEAD-EVIDENCE",
+    prompt: { zh: "线索-去日志核对", en: "LEAD-check-your-logs" },
+  };
+  report.categories[0].checks.push(lead);
+  report.untestedKeys = [lead.key];
+
+  // 9 分是全场最大的缺口，但它不是要修的东西，不能排进该先修的名单
+  assert.ok(!failedByPriority(report).some((c) => c.key === lead.key));
+  const gate = gateFor(report);
+  assert.equal(gate.freeKeys.length, FREE_FIX_COUNT);
+  assert.ok(!gate.freeKeys.includes(lead.key) && !gate.lockedKeys.includes(lead.key));
+
+  const locked = lockReport(report, gate);
+  const shown = locked.categories[0].checks.find((c) => c.key === lead.key);
+  assert.equal(shown.detail, "LEAD-EVIDENCE");
+  assert.equal(shown.prompt.en, "LEAD-check-your-logs");
+  assert.match(locked.combinedPrompt.zh, /没测出来、需要你自己核对的（不计分）[\s\S]*线索-去日志核对/);
+  assert.match(locked.combinedPrompt.en, /Not tested: only you can check these[\s\S]*LEAD-check-your-logs/);
+  // 修复清单里仍然是 5 项
+  assert.match(locked.combinedPrompt.zh, /以下 5 项/);
 });

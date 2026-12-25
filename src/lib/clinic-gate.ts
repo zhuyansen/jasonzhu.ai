@@ -40,14 +40,18 @@ export interface GateInfo {
 
 const gain = (c: CheckResult) => c.maxScore - c.score;
 
+/** 没通过 = 缺失或部分通过。「没测出来」不算：那不是要修的东西，是要站长自己去日志里核对的线索 */
+const notPassed = (c: CheckResult) => c.status === "failed" || c.status === "partial";
+
 /**
  * 没通过的检查项（缺失和部分通过都算），按该先修的顺序：核心检查在前、实验标准在后，
  * 同一类里按能补回的分数从高到低，分数一样的保持报告里的顺序。
+ * 没测出来的项不在里面：它们不占免费的名额，也不上锁，报告里照常给全。
  */
 export function failedByPriority(report: ScanReport): CheckResult[] {
   return report.categories
     .flatMap((cat) => cat.checks)
-    .filter((c) => c.status !== "passed")
+    .filter(notPassed)
     .map((c, i) => ({ c, i }))
     .sort((a, b) => Number(Boolean(a.c.experimental)) - Number(Boolean(b.c.experimental)) || gain(b.c) - gain(a.c) || a.i - b.i)
     .map((x) => x.c);
@@ -72,17 +76,28 @@ export function gateFor(report: ScanReport, freeCount = FREE_FIX_COUNT): GateInf
  */
 export function combinedPromptFor(report: ScanReport, checks: CheckResult[]): { zh: string; en: string } {
   const url = `https://${report.domain}`;
+  const untested = report.categories.flatMap((cat) => cat.checks).filter((c) => c.status === "untested");
+  const leadsZh =
+    untested.length > 0
+      ? `\n\n### 没测出来、需要你自己核对的（不计分）\n` + untested.map((c) => `- [${c.title.zh}] ${c.detail}\n${c.prompt?.zh || ""}`).join("\n")
+      : "";
+  const leadsEn =
+    untested.length > 0
+      ? `\n\n### Not tested: only you can check these (not scored)\n` + untested.map((c) => `- [${c.title.en}]\n${c.prompt?.en || ""}`).join("\n")
+      : "";
   return {
     zh:
-      `请帮我修复 ${url} 的 AI 搜索可见度与 Agent 就绪度问题（当前得分 ${report.score}/100，等级 ${report.grade}）。请按以下 ${checks.length} 项具体处方逐条修改代码：\n\n` +
+      `请帮我修复 ${url} 的 AI 搜索可见度问题（当前核心分 ${report.score}/100，等级 ${report.grade}）。${report.stopReason ? `${report.stopReason.zh}先修第 1 项。` : ""}请按以下 ${checks.length} 项具体处方逐条修改代码：\n\n` +
       checks
         .map((c, idx) => `### ${idx + 1}. [${c.title.zh}]（当前 ${c.score}/${c.maxScore} 分 · 诊断：${c.detail}）\n${c.prompt?.zh || ""}`)
-        .join("\n\n"),
+        .join("\n\n") +
+      leadsZh,
     en:
-      `Please fix the following ${checks.length} AI Readiness & GEO issues on ${url} (Current Score: ${report.score}/100, Grade ${report.grade}):\n\n` +
+      `Please fix the following ${checks.length} AI search visibility issues on ${url} (core score: ${report.score}/100, Grade ${report.grade}).${report.stopReason ? ` ${report.stopReason.en} Fix item 1 first.` : ""}\n\n` +
       checks
         .map((c, idx) => `### ${idx + 1}. [${c.title.en}] (${c.score}/${c.maxScore} pts — ${c.detail})\n${c.prompt?.en || ""}`)
-        .join("\n\n"),
+        .join("\n\n") +
+      leadsEn,
   };
 }
 
@@ -326,6 +341,6 @@ export function emailSafeReport(report: ScanReport, lang: "zh" | "en"): ScanRepo
     })),
   }));
   const safe = { ...report, categories };
-  const failedInReportOrder = categories.flatMap((cat) => cat.checks).filter((c) => c.status !== "passed");
+  const failedInReportOrder = categories.flatMap((cat) => cat.checks).filter(notPassed);
   return failedInReportOrder.length ? { ...safe, combinedPrompt: combinedPromptFor(safe, failedInReportOrder) } : safe;
 }
