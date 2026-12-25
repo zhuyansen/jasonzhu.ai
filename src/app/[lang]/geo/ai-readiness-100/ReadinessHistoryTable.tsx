@@ -55,15 +55,15 @@ export default function ReadinessHistoryTable({ history, lang }: { history: Read
         <p className="text-xs text-gray-500 mt-1 leading-relaxed max-w-3xl">
           {checkCounts.length > 1
             ? isZh
-              ? `几期的检查项数不一样（${issues.map((i) => `${i.issue} ${i.checks_total} 项`).join("，")}），满分的构成变了，总分和核心分不能直接比；看同一项指标（有 llms.txt、封 AI 爬虫的比例）更可靠。`
-              : `The number of checks changed between issues (${issues.map((i) => `${i.issue}: ${i.checks_total}`).join(", ")}), so total and core scores are not directly comparable. Single-signal rates (llms.txt, AI crawlers blocked) are.`
+              ? `几期的检查项数不一样（${issues.map((i) => `${i.issue} ${i.checks_total} 项`).join("，")}），满分的构成变了，总分和核心分不能直接比；看同一项指标（${firstNewScoring ? "有 llms.txt 的比例" : "有 llms.txt、封 AI 爬虫的比例"}）更可靠。`
+              : `The number of checks changed between issues (${issues.map((i) => `${i.issue}: ${i.checks_total}`).join(", ")}), so total and core scores are not directly comparable. Single-signal rates (${firstNewScoring ? "llms.txt" : "llms.txt, AI crawlers blocked"}) are.`
             : isZh
               ? "每期同一套检查、同一批 100 个网站。"
               : "Same checks and the same 100 sites every issue."}
           {firstNewScoring &&
             (isZh
-              ? `${firstNewScoring.issue} 起体检换了算法：总分只算核心检查，没测出来的项不计分，训练类爬虫挡不挡不扣分，读不到页面的站不给分。总分和之前各期不能直接比，「核心均分」一列口径接近。`
-              : ` From ${firstNewScoring.issue} the scan scores differently: core checks only, untested checks left out, no penalty for keeping training crawlers out, and no score for sites that could not be read. Totals are not comparable with earlier issues; the core average is close.`)}
+              ? `${firstNewScoring.issue} 起体检换了算法：总分只算核心检查，没测出来的项不计分，训练类爬虫挡不挡不扣分，读不到页面的站不给分、不进均分。所以这一期起的均分、核心均分、A 级站数和「封 AI 爬虫」的比例（现在只看检索类和用户触发类爬虫）都不能和之前各期直接比。`
+              : ` From ${firstNewScoring.issue} the scan scores differently: core checks only, untested checks left out, no penalty for keeping training crawlers out, and sites that could not be read get no score and are left out of the averages. So the averages, the Grade A count and the "blocks AI bots" rate (now search and user-triggered crawlers only) are not comparable with earlier issues.`)}
           {firstCloud &&
             (isZh
               ? `${firstCloud.issue} 起在 GitHub 的云服务器上跑（之前在本地电脑上）：只拦云服务器 IP 的站会变成读不到，均分会因此低一点。`

@@ -12,6 +12,7 @@ import {
   type ScanReport,
 } from "@/lib/ai-readiness-scanner";
 import { FREE_FIX_COUNT, UNLOCK_HEADER } from "@/lib/clinic-gate";
+import { allPassedLine, issuesForAgent, pillarPercentages, pkGap } from "@/lib/clinic-compare";
 import ClinicUnlockForm, { type GateState, type UnlockResult } from "./ClinicUnlockForm";
 
 const SITE_ORIGIN = "https://jasonzhu.ai";
@@ -50,6 +51,8 @@ interface CompetitorEntry {
   score: number;
   grade: "A" | "B" | "C" | "D" | "F";
   categoryBreakdown: Record<string, number>;
+  /** 没测出来、没计分的检查：三组百分比的分母要扣掉它们 */
+  untestedKeys?: string[];
   isCustom?: boolean;
   report?: ScanReport;
 }
@@ -63,7 +66,8 @@ interface SandboxUpgradeItem {
   experimentalPts?: number;
   title: { zh: string; en: string };
   symptom: { zh: string; en: string };
-  fixCode: string;
+  /** 代码里带说明文字的，中英文各写一份 */
+  fixCode: string | { zh: string; en: string };
 }
 
 const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
@@ -79,7 +83,10 @@ const SANDBOX_UPGRADES: SandboxUpgradeItem[] = [
       zh: "robots.txt 挡了 AI 搜索的检索爬虫（OAI-SearchBot、Claude-SearchBot、PerplexityBot），且没有 Content-Signal（-10 分）。训练类爬虫挡不挡不扣分",
       en: "robots.txt kept out the AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and had no Content-Signal (-10 pts). Training crawlers are not counted",
     },
-    fixCode: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n# ai-train=yes 还是 no 由你决定，不影响得分\nSitemap: https://example.com/sitemap.xml`,
+    fixCode: {
+      zh: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n# ai-train=yes 还是 no 由你决定，不影响得分\nSitemap: https://example.com/sitemap.xml`,
+      en: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n# ai-train=yes or no is your call; it does not change the score\nSitemap: https://example.com/sitemap.xml`,
+    },
   },
   {
     id: "ssr_no_js",
@@ -173,20 +180,8 @@ function extractBreakdown(report: ScanReport): Record<string, number> {
   return Object.fromEntries(report.categories.map((c) => [c.key, c.earned]));
 }
 
-/** reachReadMax：第 1、2 关的满分 38，减去这次没测出来、没计分的项 */
-function pillarPercentages(breakdown: Record<string, number>, reachReadMax = 38) {
-  const reachRead = (breakdown.crawl_permission ?? 0) + (breakdown.readability ?? 0);
-  const searchSchema = (breakdown.findability ?? 0) + (breakdown.structured_meaning ?? 0); // max 30
-  const trustAgent =
-    (breakdown.commercial_legibility ?? 0) +
-    (breakdown.agent_native ?? 0) +
-    (breakdown.agent_interaction ?? 0); // max 32
-  return {
-    reachReadPct: Math.round((reachRead / reachReadMax) * 100),
-    searchSchemaPct: Math.round((searchSchema / 30) * 100),
-    trustAgentPct: Math.round((trustAgent / 32) * 100),
-  };
-}
+/** 一组一项都没测到时没有百分比 */
+const pctText = (value: number | null) => (value === null ? "—" : `${value}%`);
 
 function statusPillClasses(status: CheckResult["status"]) {
   if (status === "passed") {
@@ -556,6 +551,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           score: compReport.score,
           grade: compReport.grade,
           categoryBreakdown: extractBreakdown(compReport),
+          untestedKeys: compReport.untestedKeys ?? [],
           isCustom: true,
           report: compReport,
         };
@@ -667,6 +663,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   score: compRes.report.score,
                   grade: compRes.report.grade,
                   categoryBreakdown: extractBreakdown(compRes.report),
+                  untestedKeys: compRes.report.untestedKeys ?? [],
                   isCustom: true,
                   report: compRes.report,
                 });
@@ -775,10 +772,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     const top3Gain = report.scoringVersion === 2 && countedMax > 0 ? Math.round((top3Raw / countedMax) * 100) : top3Raw;
 
     const breakdown = extractBreakdown(report);
-    const untestedReachReadMax = untestedChecks
-      .filter((c) => c.categoryKey === "crawl_permission" || c.categoryKey === "readability")
-      .reduce((sum, c) => sum + c.maxScore, 0);
-    const pillars = pillarPercentages(breakdown, 38 - untestedReachReadMax);
+    const pillars = pillarPercentages(breakdown, untestedChecks.map((c) => c.key));
 
     // 百分位计算
     const sample =
@@ -803,6 +797,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
           score: b.score,
           grade: b.grade,
           categoryBreakdown: b.categoryBreakdown,
+          untestedKeys: b.untestedKeys ?? [],
           isCustom: false,
         })),
     ].sort((a, b) => {
@@ -864,23 +859,11 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
     const primaryPk = customCompetitors[0];
     if (!primaryPk.report) return null;
 
-    const myPassed = new Set(report.passedKeys);
-    const pkChecks = primaryPk.report.categories.flatMap((c) => c.checks);
-    const pkPassedKeys = new Set(primaryPk.report.passedKeys);
-    const myChecks = report.categories.flatMap((c) => c.checks);
-
-    const trailingChecks = pkChecks.filter(
-      (chk) => chk.status === "passed" && !myPassed.has(chk.key)
-    );
-    const leadingChecks = myChecks.filter(
-      (chk) => chk.status === "passed" && !pkPassedKeys.has(chk.key)
-    );
-
+    // 任何一边没测出来的项不算差距（规则在 clinic-compare.ts）
     return {
       rivalDomain: primaryPk.domain,
       rivalScore: primaryPk.score,
-      trailingChecks,
-      leadingChecks,
+      ...pkGap(report, primaryPk.report),
     };
   }, [customCompetitors, report]);
 
@@ -1033,13 +1016,10 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                     score: res.score,
                     coreScore: res.coreScore ?? res.score,
                     grade: res.grade,
-                    passedChecks: allChecks.filter((c) => c.status === "passed").length,
-                    totalChecks: allChecks.length,
-                    // 没解锁的报告里，锁住的项没有 detail；只回给得出实测结果的那几项
-                    topIssues: allChecks
-                      .filter((c) => c.status !== "passed" && c.detail)
-                      .slice(0, 5)
-                      .map((c) => ({ key: c.key, status: c.status, detail: c.detail })),
+                    stoppedAtGate: res.stoppedAt ?? null,
+                    // 没解锁的报告里，锁住的项没有 detail；topIssues 只回测到了、没通过、有实测证据的项。
+                    // untestedChecks 是我们的测试请求被拒或没回应的项：线索，不是问题。
+                    ...issuesForAgent(allChecks),
                     reportUrl: `https://jasonzhu.ai/${lang}/go-global/ai-readiness?domain=${encodeURIComponent(res.domain)}`,
                   };
                 })
@@ -1290,11 +1270,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   {isZh ? "AI 访问与可读性" : "AI access & readability"}
                 </p>
                 <p
-                  className={`mt-1 text-4xl md:text-5xl font-bold tracking-tight ${scoreColorClass(
-                    reportStats.pillars.reachReadPct
-                  )}`}
+                  className={`mt-1 text-4xl md:text-5xl font-bold tracking-tight ${
+                    reportStats.pillars.reachReadPct === null
+                      ? "text-gray-400"
+                      : scoreColorClass(reportStats.pillars.reachReadPct)
+                  }`}
                 >
-                  {reportStats.pillars.reachReadPct}%
+                  {pctText(reportStats.pillars.reachReadPct)}
                 </p>
                 <p className="mt-1.5 text-xs text-gray-500">
                   {isZh
@@ -1364,9 +1346,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         : report.stoppedAt
                         ? "Fix gate 1 first: once robots.txt lets the AI search crawlers in, the later gates count"
                         : `Fixing your top 3 gaps alone recovers +${reportStats.top3Gain} pts`
-                      : isZh
-                      ? `${reportStats.allChecks.length} 项指标全部通过，无待修复缺口`
-                      : `All ${reportStats.allChecks.length} checks passed with zero missing signals`}
+                      : allPassedLine(lang, reportStats.allChecks.length, reportStats.untestedCount)}
                   </p>
                 </div>
                 {reportStats.failedCount > 0 && (
@@ -1460,20 +1440,20 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       <span className="text-xs font-normal text-gray-500">· {report.grade}</span>
                     </td>
                     <td className="py-4 px-3 text-gray-700">
-                      {reportStats.pillars.reachReadPct}%
+                      {pctText(reportStats.pillars.reachReadPct)}
                     </td>
                     <td className="py-4 px-3 text-gray-700">
-                      {reportStats.pillars.searchSchemaPct}%
+                      {pctText(reportStats.pillars.searchSchemaPct)}
                     </td>
                     <td className="py-4 px-3 text-gray-700">
-                      {reportStats.pillars.trustAgentPct}%
+                      {pctText(reportStats.pillars.trustAgentPct)}
                     </td>
                     <td className="py-4 pl-3 pr-5 text-right text-gray-400">—</td>
                   </tr>
 
                   {/* 自定义 PK 对手 + 标杆行 */}
                   {reportStats.rivalRows.map((rival) => {
-                    const p = pillarPercentages(rival.categoryBreakdown);
+                    const p = pillarPercentages(rival.categoryBreakdown, rival.untestedKeys ?? []);
                     const diff = rival.score - report.score;
                     return (
                       <tr key={rival.domain} className="hover:bg-gray-50/70 transition-colors">
@@ -1498,9 +1478,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                           {rival.score}%{" "}
                           <span className="text-xs font-normal text-gray-400">· {rival.grade}</span>
                         </td>
-                        <td className="py-3.5 px-3 text-gray-600">{p.reachReadPct}%</td>
-                        <td className="py-3.5 px-3 text-gray-600">{p.searchSchemaPct}%</td>
-                        <td className="py-3.5 px-3 text-gray-600">{p.trustAgentPct}%</td>
+                        <td className="py-3.5 px-3 text-gray-600">{pctText(p.reachReadPct)}</td>
+                        <td className="py-3.5 px-3 text-gray-600">{pctText(p.searchSchemaPct)}</td>
+                        <td className="py-3.5 px-3 text-gray-600">{pctText(p.trustAgentPct)}</td>
                         <td className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-2">
                             <span
@@ -1557,6 +1537,13 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                       : `You match or beat ${pkGapSummary.rivalDomain} across every check they pass (leading on ${pkGapSummary.leadingChecks.length} items).`}
                   </p>
                 </div>
+                {pkGapSummary.notCompared.length > 0 && (
+                  <p className="text-xs text-gray-500" data-clinic-pk-untested>
+                    {isZh
+                      ? `另有 ${pkGapSummary.notCompared.length} 项有一边这次没测出来，没有拿来比。`
+                      : `${pkGapSummary.notCompared.length} check(s) could not be tested on one side this time and were left out of the comparison.`}
+                  </p>
+                )}
                 {pkGapSummary.trailingChecks.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-2">
                     {pkGapSummary.trailingChecks.map((chk) => (
@@ -1572,7 +1559,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                         className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs text-gray-800 hover:border-amber-400 cursor-pointer"
                       >
                         {chk.title[lang]}{" "}
-                        <span className="text-amber-700 font-medium">+{chk.maxScore}</span>
+                        <span className="text-amber-700 font-medium">
+                          {chk.experimental ? (isZh ? "实验项" : "experimental") : `+${chk.maxScore}`}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -2349,7 +2338,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {benchmarks.map((b) => {
-                    const p = pillarPercentages(b.categoryBreakdown);
+                    const p = pillarPercentages(b.categoryBreakdown, b.untestedKeys ?? []);
                     return (
                       <tr key={b.domain} className="hover:bg-gray-50/70 transition-colors">
                         <td className="py-3.5 pl-5 pr-3">
@@ -2360,9 +2349,9 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                           <span className={scoreColorClass(b.score)}>{b.score}%</span>{" "}
                           <span className="text-xs font-normal text-gray-400">· {b.grade}</span>
                         </td>
-                        <td className="py-3.5 px-3 text-gray-600">{p.reachReadPct}%</td>
-                        <td className="py-3.5 px-3 text-gray-600">{p.searchSchemaPct}%</td>
-                        <td className="py-3.5 px-3 text-gray-600">{p.trustAgentPct}%</td>
+                        <td className="py-3.5 px-3 text-gray-600">{pctText(p.reachReadPct)}</td>
+                        <td className="py-3.5 px-3 text-gray-600">{pctText(p.searchSchemaPct)}</td>
+                        <td className="py-3.5 px-3 text-gray-600">{pctText(p.trustAgentPct)}</td>
                         <td className="py-3.5 pl-3 pr-5 text-right">
                           <button
                             type="button"
@@ -2668,7 +2657,7 @@ export default function AiReadinessClinic({ lang }: { lang: "zh" | "en" }) {
                   </div>
                   <p className="text-xs text-gray-500 mb-2.5 pl-7">{item.symptom[lang]}</p>
                   <pre className="rounded-lg bg-gray-900 text-gray-100 p-2.5 text-[11px] overflow-x-auto font-mono leading-relaxed">
-                    {item.fixCode}
+                    {typeof item.fixCode === "string" ? item.fixCode : item.fixCode[lang]}
                   </pre>
                 </div>
               );

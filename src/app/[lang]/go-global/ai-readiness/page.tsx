@@ -23,8 +23,8 @@ export async function generateMetadata({
         ? "AI 网站急诊室 & 第 1 课 7 关通关小游戏：Reach → Search → Cite → Describe → Measure 五阶段体检（100 分制）"
         : "AI Website Clinic & Course 1 Game: 100-Point GEO 5-Stage & AI Readiness Checker",
       description: isZh
-        ? "免费公开体检任意网站（或付费隐藏自家网站记录）：按 GEO 五阶段与 7 大关卡 28 项真实 HTTP 指标打出 0-100 分（拆出 24 项核心基础分 vs 4 项实验标准，含 Cloudflare AI Assistants 403 陷阱与 Managed robots.txt 检测），并生成 Cursor / Claude Code 修复处方。"
-        : "Free public diagnosis across 5 GEO stages and 7 levels (28 live HTTP checks): separates 24 core AI search checks (83 pts, including live ChatGPT-User / Claude-User / Perplexity-User fetch & Cloudflare Managed robots.txt trap) from 4 experimental agent standards (17 pts) and generates Cursor / Claude Code fix prompts.",
+        ? "免费公开体检任意网站（或付费隐藏自家网站记录）：7 关 28 项真实 HTTP 检查。总分只算 24 项核心检查、折算成 100，4 项实验标准单列；测不出来的项不计分。读 robots.txt 里对 AI 搜索爬虫的规则和 Cloudflare 托管段，并生成 Cursor / Claude Code 修复处方。"
+        : "Free check of any site: 28 live HTTP checks in 7 levels. The score counts 24 core checks scaled to 100; untested checks are not scored. Fix prompts included.",
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {
@@ -46,8 +46,8 @@ const USE_CASES = [
       en: "Launching a new Next.js, React, or Vercel site that indexes slowly and never shows up in ChatGPT or Perplexity answers.",
     },
     output: {
-      zh: "30 秒查出是否被 Cloudflare WAF 误杀 AI 爬虫、是否因纯 CSR 渲染导致无 JS 正文为空，并直接复制一份 Cursor / Claude Code 修复 Prompt。",
-      en: "In 30 seconds, pinpoint WAF bot blocks, empty no-JS SSR HTML, or missing Organization JSON-LD, and copy a ready-to-run Cursor / Claude Code patch prompt.",
+      zh: "30 秒查出 robots.txt 有没有把 AI 搜索爬虫挡在外面、是否因纯 CSR 渲染导致无 JS 正文为空，并直接复制一份 Cursor / Claude Code 修复 Prompt。防火墙拒绝我们测试请求的，会标成线索让你去日志里核对。",
+      en: "In 30 seconds, see whether robots.txt keeps AI search crawlers out, whether the HTML is empty without JavaScript, or whether Organization JSON-LD is missing, and copy a ready-to-run Cursor / Claude Code patch prompt. A firewall that refuses our test requests is flagged as a lead to check in your logs.",
     },
   },
   {
@@ -104,8 +104,8 @@ const HOW_TO_STEPS = [
 const CLINIC_FAQ = [
   {
     q: {
-      zh: "为什么把 28 项检查拆成「24 项核心基础（83 分）」和「4 项实验标准（17 分）」？",
-      en: "Why are the 28 checks split into 24 Core checks (83 pts) and 4 Experimental standards (17 pts)?",
+      zh: "为什么总分只算 24 项核心检查，4 项实验标准单列？",
+      en: "Why does the score count only the 24 core checks, with the 4 experimental standards shown apart?",
     },
     a: {
       zh: "24 项核心检查查的是被抓到、被读懂的前提：爬虫进得来、不执行 JS 也读得到正文、Sitemap 和状态码干净、JSON-LD 说清你是谁。它们过了不等于会被引用，那还要看内容本身和站外有没有人提到你；但这些没过，后面都谈不上。/llms.txt、WebMCP 和 MCP Server Card 还是早期的实验标准，我们没见到它们影响引用的证据。所以从 2026-12-25 起，总分只算这 24 项（折算成 100），4 项实验标准单列、不计入总分，也不决定等级；之前的旧报告是 28 项直接相加，页面上会标明。",
@@ -134,12 +134,12 @@ const CLINIC_FAQ = [
   },
   {
     q: {
-      zh: "网站接入了 Cloudflare，为什么会在第 1 关触发 WAF 拦截警告？",
-      en: "My site uses Cloudflare — why does Level 1 warn about bot detection?",
+      zh: "网站接入了 Cloudflare，第 1 关为什么写「拒绝了测试请求」或「没测出来」？",
+      en: "My site uses Cloudflare. Why does Level 1 say a test request was refused, or could not be tested?",
     },
     a: {
-      zh: "Cloudflare 的部分安全规则（如 Bot Fight Mode、开启“屏蔽 AI 爬虫”或对非常规 User-Agent 弹出 403 / Just a moment 质询页）会把 ChatGPT-User、PerplexityBot 一起拦下。检查 Cloudflare Security → Bots 与 WAF 自定义规则，放行你要获取流量的搜索型 AI 爬虫即可。",
-      en: "Cloudflare Bot Fight Mode, 'Block AI Bots', or aggressive Managed Challenges return HTTP 403 or 'Just a moment' interstitials to ChatGPT-User and PerplexityBot. Review Cloudflare Security → Bots and allow search/citation crawlers you want traffic from.",
+      zh: "我们是从自己的服务器、带着 ChatGPT-User 这类名字去请求你的首页，不是真的 AI 爬虫。Cloudflare 的 Bot Fight Mode、「屏蔽 AI 爬虫」或质询页会拒绝这种请求（403 或 Just a moment 页面），但它对来自 OpenAI、Anthropic 真实 IP 的请求可能照常放行。所以这一项只写「拒绝了测试请求」，不计分，当成线索：去 Cloudflare 的 Security → Events 或服务器日志里，看真实的 ChatGPT-User、OAI-SearchBot、PerplexityBot 拿到的是不是 200。超时或没有回应的写「没测出来」，同样不计分。",
+      en: "We send the request from our own server with a name such as ChatGPT-User; we are not the real AI crawler. Cloudflare Bot Fight Mode, 'Block AI Bots' or a challenge page will refuse such a request (HTTP 403 or a 'Just a moment' page), yet may still let requests from OpenAI's or Anthropic's real IP addresses through. So the check only says that a test request was refused, is not scored, and is a lead: in Cloudflare Security → Events or your server logs, see whether the real ChatGPT-User, OAI-SearchBot and PerplexityBot get HTTP 200. A timeout or no answer is reported as not tested, also unscored.",
     },
   },
   {
@@ -284,8 +284,8 @@ export default async function AiReadinessPage({
           priceCurrency: "USD",
         },
         description: isZh
-          ? "按 GEO 五阶段与 7 大关卡 28 项真实 HTTP 检测（24 项核心基础 83 分 + 4 项实验标准 17 分，含 Cloudflare AI Assistants 403 陷阱与 Managed robots.txt 注入检测），公开诊断任意网站能否被 Google、ChatGPT、Claude、Perplexity 抓取、检索、引用并准确描述。"
-          : "100-point, 5-stage, 7-level, 28-check live diagnostic clinic separating 24 core AI search signals (83 pts, including live AI Assistants fetch & Cloudflare Managed robots.txt detection) from 4 experimental agent protocols (17 pts).",
+          ? "7 关 28 项真实 HTTP 检查：总分只算 24 项核心检查、折算成 100，4 项实验标准单列，测不出来的项不计分。公开检查任意网站具不具备被 Google、ChatGPT、Claude、Perplexity 抓取和读懂的前提。"
+          : "28 live HTTP checks in 7 levels. The score counts 24 core checks scaled to 100, 4 experimental agent standards are shown apart, and checks that could not be tested are not scored. It checks whether a site meets the preconditions for being crawled and understood by Google, ChatGPT, Claude and Perplexity.",
       },
       {
         "@type": "FAQPage",

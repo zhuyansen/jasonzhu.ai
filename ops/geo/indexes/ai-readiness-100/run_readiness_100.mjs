@@ -253,6 +253,44 @@ export function reachedCount(rows) {
   return rows.filter((r) => r.status === "ok" || r.unreadable === true).length;
 }
 
+/**
+ * 这一期能不能发布。两道线都要过：
+ * - 测到的站（出分的 + 拒绝跑榜机器的）不少于九成：不到说明跑的机器网络有问题；
+ * - 出了分的站不少于七成：再少就是跑榜的机器被大面积挡在外面，剩下几个站排不成榜。
+ * 12 月那期：本地 91 个出分、9 个被拒；GitHub 云服务器上 89 个出分、11 个被拒，都能发。
+ */
+export function publishable(rows, total, minReached = Math.ceil(total * 0.9), minScored = Math.ceil(total * 0.7)) {
+  const scored = rows.filter((r) => r.status === "ok").length;
+  const reached = reachedCount(rows);
+  if (reached < minReached) {
+    return { ok: false, scored, reached, reason: `只测到 ${reached}/${total} 个站（其中 ${scored} 个出了分），至少要测到 ${minReached} 个才发布` };
+  }
+  if (scored < minScored) {
+    return { ok: false, scored, reached, reason: `${total} 个站里只有 ${scored} 个出了分（${reached - scored} 个拒绝了跑榜的机器），至少要 ${minScored} 个出分才发布` };
+  }
+  return { ok: true, scored, reached, reason: "" };
+}
+
+/**
+ * 排名：只给出了分的站排，按总分、核心分、通过项数、域名排。
+ * 没出分的站（拒绝跑榜机器的、超时的）排在后面，rank 是 null：不给名次。
+ * unreadable 从全部行里找，不只在出了分的行里找（新算法下被拒的站本来就没有分）。
+ */
+export function finalizeRows(rows) {
+  const sorted = [...rows].sort((a, b) => {
+    if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
+    return (
+      b.score - a.score ||
+      b.core_score - a.core_score ||
+      b.passed_checks - a.passed_checks ||
+      a.domain.localeCompare(b.domain)
+    );
+  });
+  let next = 0;
+  const ranked = sorted.map((r) => ({ rank: r.status === "ok" ? ++next : null, ...r }));
+  return { ranked, okRows: sorted.filter((r) => r.status === "ok"), unreadable: unreadableDomains(sorted) };
+}
+
 /** 在哪跑的：GitHub Actions 上是 github（云服务器 IP），否则 local（2026-11、12 两期是 Jason 的电脑，住宅网络） */
 export const VANTAGE = process.env.GITHUB_ACTIONS === "true" ? "github" : "local";
 
@@ -298,27 +336,14 @@ async function main() {
   console.error(`Scanning ${sites.length} sites with concurrency=${args.concurrency} (0 LLM cost)...`);
   const rows = await runPool(sites, args.concurrency, scanOneWithRetry);
 
-  const okRows = rows.filter((r) => r.status === "ok");
-  // 测到的站不到九成（跑的机器网络出问题、被大面积拦）就不发布：以 2 退出、一个文件都不写，线上保留上一期。
+  // 测到的站不到九成、或出了分的站不到七成，就不发布：以 2 退出、一个文件都不写，线上保留上一期。
   // 和 AI 推荐月榜（leaderboard_build.py）同一个约定，月榜工作流按退出码 2 记成「没发布」并发告警
-  const minOk = args.minOk || Math.ceil(sites.length * 0.9);
-  const reached = reachedCount(rows);
-  if (reached < minOk) {
-    console.error(`只测到 ${reached}/${sites.length} 个站（其中 ${okRows.length} 个出了分），至少要 ${minOk} 个才发布；这一期不写文件`);
+  const verdict = publishable(rows, sites.length, args.minOk || undefined);
+  if (!verdict.ok) {
+    console.error(`${verdict.reason}；这一期不写文件`);
     process.exit(2);
   }
-  // Sort by total score desc, then core_score desc, then passed_checks desc, then domain asc
-  rows.sort((a, b) => {
-    if (a.status !== b.status) return a.status === "ok" ? -1 : 1;
-    return (
-      b.score - a.score ||
-      b.core_score - a.core_score ||
-      b.passed_checks - a.passed_checks ||
-      a.domain.localeCompare(b.domain)
-    );
-  });
-
-  const ranked = rows.map((r, i) => ({ rank: i + 1, ...r }));
+  const { ranked, okRows, unreadable } = finalizeRows(rows);
   const n = okRows.length || 1;
 
   const avgTotal = Number((okRows.reduce((s, r) => s + r.score, 0) / n).toFixed(1));
@@ -415,7 +440,7 @@ async function main() {
       markdown_neg_passed_pct: pct(signalStats.markdown_neg_passed_count),
       webmcp_passed_pct: pct(signalStats.webmcp_passed_count),
       mcp_card_passed_pct: pct(signalStats.mcp_card_passed_count),
-      unreadable_domains: unreadableDomains(okRows),
+      unreadable_domains: unreadable,
       counts: signalStats,
     },
     categories: categorySummary,
@@ -445,6 +470,13 @@ async function main() {
   ];
   const csvLines = [headers.join(",")];
   for (const r of ranked) {
+    // 没出分的站（拒绝跑榜机器的、超时的）：名次、分数、等级、各项结果都留空，status 写 unreadable 或 error
+    if (r.status !== "ok") {
+      csvLines.push(
+        ["", r.name, r.domain, r.category, r.unreadable ? "unreadable" : "error", ...Array(headers.length - 5).fill("")].map(csvEscape).join(",")
+      );
+      continue;
+    }
     csvLines.push([
       r.rank, r.name, r.domain, r.category, r.status, r.score, r.core_score,
       r.experimental_earned, r.grade, r.passed_checks, r.partial_checks, r.failed_checks,

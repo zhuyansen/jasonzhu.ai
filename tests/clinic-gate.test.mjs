@@ -328,7 +328,8 @@ test("emailSafeReport：外站链接隐去，一键修复 Prompt 用处理过的
   }
   // 全部通过的报告：没有可拼的，一键修复 Prompt 原样保留（是「恭喜」那句）
   const clean = fakeReport([]);
-  assert.deepEqual(emailSafeReport(clean, "en").combinedPrompt, clean.combinedPrompt);
+  // 没有待修项也用处理过的内容重拼（和体检程序同一个写法），不沿用报告里原来那份
+  assert.deepEqual(emailSafeReport(clean, "en").combinedPrompt, combinedPromptFor(clean, []));
 });
 
 test("没测出来的项是线索：不占免费名额、不上锁，也拼进一键修复 Prompt 的末尾", () => {
@@ -361,4 +362,93 @@ test("没测出来的项是线索：不占免费名额、不上锁，也拼进�
   assert.match(locked.combinedPrompt.en, /Not tested: only you can check these[\s\S]*LEAD-check-your-logs/);
   // 修复清单里仍然是 5 项
   assert.match(locked.combinedPrompt.zh, /以下 5 项/);
+});
+
+test("卡在第 1 关时，第 1 关没过的项排最前面：一定在免费给全的几项里，也是一键修复 Prompt 的第 1 条", () => {
+  const report = fakeReport([2, 8, 3, 3, 5, 1, 4, 3]);
+  const robots = {
+    key: "crawl_permission.ai_crawlers",
+    categoryKey: "crawl_permission",
+    title: { zh: "未封禁主流 AI 搜索爬虫", en: "AI search crawlers not blocked" },
+    whyItMatters: { zh: "原因", en: "why" },
+    status: "failed",
+    score: 0,
+    maxScore: 1, // 能补回的分数最少，按分数排会被锁住
+    detail: "ROBOTS-EVIDENCE",
+    prompt: { zh: "改-ROBOTS", en: "FIX-ROBOTS" },
+  };
+  report.categories.unshift({ key: "crawl_permission", level: 1, name: { zh: "第 1 关", en: "Level 1" }, earned: 0, max: 1, checks: [robots] });
+  report.failedKeys.push(robots.key);
+  report.stoppedAt = 1;
+  report.stopReason = { zh: "卡在第 1 关。", en: "Stopped at gate 1." };
+
+  assert.equal(failedByPriority(report)[0].key, robots.key);
+  const gate = gateFor(report);
+  assert.equal(gate.freeKeys[0], robots.key);
+  const locked = lockReport(report, gate);
+  assert.equal(locked.categories[0].checks[0].detail, "ROBOTS-EVIDENCE");
+  assert.match(locked.combinedPrompt.en, /Stopped at gate 1\. Fix item 1 first\.\n\n### 1\. \[AI search crawlers not blocked\]/);
+});
+
+test("新算法的报告：留邮箱能补回的分数只算核心检查，和总分一个口径", () => {
+  // 核心 10 项各 8 分（2 项通过），实验标准 2 项各 10 分
+  const core = Array.from({ length: 10 }, (_, i) => ({
+    key: `cat.c${i}`,
+    categoryKey: "cat",
+    title: { zh: `核心${i}`, en: `Core ${i}` },
+    whyItMatters: { zh: "原因", en: "why" },
+    status: i < 2 ? "passed" : "failed",
+    score: i < 2 ? 8 : 0,
+    maxScore: 8,
+    detail: `E${i}`,
+    prompt: i < 2 ? null : { zh: `修${i}`, en: `F${i}` },
+  }));
+  const experimental = [0, 1].map((i) => ({
+    key: `cat.x${i}`,
+    categoryKey: "cat",
+    title: { zh: `实验${i}`, en: `Experimental ${i}` },
+    whyItMatters: { zh: "原因", en: "why" },
+    status: "failed",
+    score: 0,
+    maxScore: 10,
+    experimental: true,
+    detail: `X${i}`,
+    prompt: { zh: `实验修${i}`, en: `XF${i}` },
+  }));
+  const report = {
+    ...fakeReport([]),
+    scoringVersion: 2,
+    score: 20,
+    categories: [{ key: "cat", level: 2, name: { zh: "关", en: "Level" }, earned: 16, max: 100, checks: [...core, ...experimental] }],
+    failedKeys: [...core.slice(2), ...experimental].map((c) => c.key),
+  };
+  const gate = gateFor(report);
+  // 免费 5 项核心；锁住 3 项核心（24 分，核心满分 80）和 2 项实验标准（不进总分）
+  assert.equal(gate.lockedKeys.length, 5);
+  assert.equal(gate.lockedPoints, 30); // 24 / 80 × 100
+});
+
+test("没有待修项、只有没测出来的项：Prompt 说清通过了几项，再列出要核对的线索", () => {
+  const report = fakeReport([]);
+  report.scoringVersion = 2;
+  report.score = 100;
+  report.grade = "A";
+  report.categories[0].checks.push({
+    key: "cat.u0",
+    categoryKey: "cat",
+    title: { zh: "测不出来的项", en: "Untested check" },
+    whyItMatters: { zh: "原因", en: "why" },
+    status: "untested",
+    score: 0,
+    maxScore: 4,
+    detail: "拒绝了测试请求（见 evil.example.net/login）",
+    prompt: { zh: "线索-去日志核对", en: "LEAD-check-your-logs" },
+  });
+  const prompt = combinedPromptFor(report, []);
+  assert.match(prompt.zh, /2 项检查都通过了[\s\S]*没测出来、需要你自己核对的[\s\S]*线索-去日志核对/);
+  assert.match(prompt.en, /passed all 2 checks that could be tested[\s\S]*LEAD-check-your-logs/);
+  // 进邮件的版本：线索里对方网站写的外站地址照样隐去
+  const safe = emailSafeReport(report, "zh");
+  assert.doesNotMatch(safe.combinedPrompt.zh, /evil\.example\.net/);
+  assert.match(safe.combinedPrompt.zh, /没测出来、需要你自己核对的/);
 });

@@ -24,6 +24,16 @@ import {
   type GateInfo,
 } from "@/lib/clinic-gate";
 import { notifyClinicLead, saveClinicLead, sendClinicReportEmail, type ClinicLead } from "@/lib/clinic-lead";
+import {
+  SCORE_VERSION_COLUMNS,
+  UNTESTED_KEYS_COLUMN,
+  comparableScore,
+  isCurrentScoring,
+  pickSample,
+  previousScoreForDelta,
+  untestedKeysOf,
+  type ScoreRow,
+} from "@/lib/clinic-score-compat";
 import { kvCommand, kvHit } from "@/lib/lead-backup";
 import { overLimit } from "@/lib/lead-magnet-email";
 import { rateLimit } from "@/lib/rate-limit";
@@ -31,6 +41,8 @@ import { fromOwnPage } from "@/lib/request-origin";
 import { getSupabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
+// 一次体检要发二十多个请求，没回应的还要重试一次：给足时间，别在半路被平台掐断
+export const maxDuration = 60;
 
 function hashIp(ip: string): string {
   return createHash("sha256").update(`jasonzhu-ai-clinic:${ip}`).digest("hex").slice(0, 16);
@@ -54,8 +66,15 @@ function gated(report: ScanReport, unlocked: boolean): { report: ScanReport; gat
   return { report: lockReport(report, gate), gate: { ...gate, enabled: true, unlocked: false } };
 }
 
+// 只认新算法存下来的报告：旧的不再发给人（分数不是一个口径，文字里还有「被拦」和 ai-train=yes），找不到就现扫一份
 const isFullReport = (r: unknown): r is ScanReport =>
-  Boolean(r && typeof r === "object" && Array.isArray((r as ScanReport).categories) && (r as ScanReport).categories.length > 0);
+  Boolean(
+    r &&
+      typeof r === "object" &&
+      Array.isArray((r as ScanReport).categories) &&
+      (r as ScanReport).categories.length > 0 &&
+      (r as ScanReport).scoringVersion === 2
+  );
 
 /** 页面传来的 scannedAt（报告里记的扫描时间，ISO 格式）。不像的当没传 */
 const cleanScannedAt = (v: unknown) =>
@@ -184,7 +203,7 @@ async function handleEmailCapture(request: NextRequest, body: Record<string, unk
     picked = await reportForUnlock(domain, cleanScannedAt(body?.scannedAt));
   } catch (e) {
     return NextResponse.json(
-      { error: e instanceof Error ? e.message : t("没取到这份报告，请重新体检后再试", "Could not load this report. Please run the audit again.") },
+      { error: e instanceof Error ? errorForLang(e.message, lang) : t("没取到这份报告，请重新体检后再试", "Could not load this report. Please run the audit again.") },
       { status: 400 }
     );
   }
@@ -268,22 +287,8 @@ async function handleEmailCapture(request: NextRequest, body: Record<string, unk
 }
 
 /**
- * 新旧算法的分数放到一起比之前，先换成同一个口径。
- * 2026-12-25 起的记录（报告里 scoringVersion = 2）直接用 score。
- * 之前的记录存的是 7 关 28 项直接相加的总分：换成当时报告里的核心分（同样只算 24 项核心、折算成 100）。
- * 更早的报告里没有核心分，返回 null，不拿来比。
- */
-const SCORE_VERSION_COLUMNS = "scoring_version:results->scoringVersion, legacy_core:results->coreScore";
-
-function comparableScore(row: { score?: unknown; scoring_version?: unknown; legacy_core?: unknown }): number | null {
-  if (typeof row.score !== "number") return null;
-  if (row.scoring_version === 2) return row.score;
-  return typeof row.legacy_core === "number" ? row.legacy_core : null;
-}
-
-/**
  * 查询该域名上一次的体检分数（用于计算「复诊进步幅度 +X 分」）。
- * 上一次是旧算法、又换算不了的，返回 null：不显示一个只是算法变了造成的涨跌。
+ * 只认新算法的记录：上一次是旧算法时返回 null，不显示一个只是算法变了造成的涨跌（规则在 clinic-score-compat.ts）。
  */
 async function getPreviousDomainScore(domain: string): Promise<number | null> {
   try {
@@ -295,12 +300,18 @@ async function getPreviousDomainScore(domain: string): Promise<number | null> {
       .order("created_at", { ascending: false })
       .limit(1);
     if (!error && Array.isArray(data) && data.length > 0) {
-      return comparableScore(data[0] as { score?: unknown; scoring_version?: unknown; legacy_core?: unknown });
+      return previousScoreForDelta(data[0] as ScoreRow);
     }
   } catch {
     // ignore
   }
   return null;
+}
+
+/** 体检程序的「没测出来」是「中文 ｜ English」一句话写两遍，按页面语言只回一半 */
+function errorForLang(message: string, lang: "zh" | "en"): string {
+  const [zh, en] = message.split(" ｜ ");
+  return lang === "en" && en ? en : zh;
 }
 
 /**
@@ -443,9 +454,7 @@ export async function POST(request: NextRequest) {
     });
   } catch (e) {
     const msg = e instanceof Error ? e.message : "诊断失败，请稍后重试";
-    // 体检程序的「没测出来」是「中文 ｜ English」一句话写两遍，按页面语言只回一半
-    const [zh, en] = msg.split(" ｜ ");
-    return NextResponse.json({ error: lang === "en" && en ? en : zh }, { status: 400 });
+    return NextResponse.json({ error: errorForLang(msg, lang) }, { status: 400 });
   }
 }
 
@@ -484,7 +493,10 @@ export async function GET(request: NextRequest) {
           savedReport &&
           typeof savedReport === "object" &&
           Array.isArray(savedReport.categories) &&
-          savedReport.categories.length > 0
+          savedReport.categories.length > 0 &&
+          // 旧算法存下来的报告不再调出来：里面的分数和新报告不能比，文字里还有「被拦」和 ai-train=yes。
+          // 回 found: false，页面会当场重新体检一次。
+          savedReport.scoringVersion === 2
         ) {
           const out = gated(savedReport, Boolean(await unlockedEmail(request)));
           return NextResponse.json({
@@ -544,7 +556,7 @@ export async function GET(request: NextRequest) {
       })(),
       supabase
         .from("ai_readiness_scans")
-        .select(`domain, score, grade, category_scores, created_at, ${SCORE_VERSION_COLUMNS}`)
+        .select(`domain, score, grade, category_scores, created_at, ${SCORE_VERSION_COLUMNS}, ${UNTESTED_KEYS_COLUMN}`)
         .in("domain", benchmarkDomains)
         .order("created_at", { ascending: false })
         .limit(30),
@@ -562,7 +574,7 @@ export async function GET(request: NextRequest) {
       benchmarks = BENCHMARK_HALL_OF_FAME.map((b) => {
         const live = latestBench.get(b.domain);
         // 只用新算法的记录覆盖榜上的分：旧记录的各关得分是旧规则算的，和榜上的新分对不上
-        if (!live || typeof live.score !== "number" || (live as { scoring_version?: unknown }).scoring_version !== 2) return b;
+        if (!live || !isCurrentScoring(live as ScoreRow)) return b;
         const nextBreakdown = { ...b.categoryBreakdown };
         if (live.category_scores && typeof live.category_scores === "object") {
           for (const [k, v] of Object.entries(live.category_scores as Record<string, { earned?: number } | number>)) {
@@ -575,6 +587,7 @@ export async function GET(request: NextRequest) {
           score: live.score,
           grade: (live.grade as typeof b.grade) || b.grade,
           categoryBreakdown: nextBreakdown,
+          untestedKeys: untestedKeysOf(live as { untested_keys?: unknown }),
         };
       });
     }
@@ -593,30 +606,32 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      // 统一成新算法的口径再列出来、再算均分和百分位；换算不了的旧记录（很早的报告）不进样本
-      const uniqueRows = Array.from(latestByDomain.values())
-        .map((r) => ({ row: r, comparable: comparableScore(r as { score?: unknown; scoring_version?: unknown; legacy_core?: unknown }) }))
+      // 列表：新记录用它的分数，旧记录用当时的核心分垫着（点开会当场重新体检）；换算不了的很早的记录不列
+      const listed = Array.from(latestByDomain.values())
+        .map((r) => ({ row: r, comparable: comparableScore(r as ScoreRow) }))
         .filter((x): x is { row: (typeof data)[number]; comparable: number } => x.comparable !== null);
-      recentScans = uniqueRows.slice(0, 24).map(({ row: r, comparable }) => ({
+      recentScans = listed.slice(0, 24).map(({ row: r, comparable }) => ({
         domain: r.domain,
         score: comparable,
         grade: scoreToGrade(comparable).grade,
-        // 旧记录的涨跌是旧算法下的两次相减，照旧显示
-        score_delta: r.score_delta ?? null,
+        // 旧记录的涨跌是旧算法下两次相减，不再显示
+        score_delta: isCurrentScoring(r as ScoreRow) ? (r.score_delta ?? null) : null,
         failed_count: Array.isArray(r.failed_checks) ? r.failed_checks.length : 0,
         created_at: r.created_at,
       }));
 
-      if (uniqueRows.length > 0) {
-        analyzedDomainsCount = uniqueRows.length;
-        scoresSample = uniqueRows.map((x) => x.comparable);
+      // 均分、A 级占比、百分位、最常见失分项：新算法的记录够 10 条就只用它们（旧记录把被拒的测试请求、被挡的训练爬虫都算成了失分）
+      const sample = pickSample(listed.map((x) => ({ ...(x.row as ScoreRow), ...x })));
+      if (sample.length > 0) {
+        analyzedDomainsCount = sample.length;
+        scoresSample = sample.map((x) => x.comparable);
         const sumScore = scoresSample.reduce((s, n) => s + n, 0);
         avgScore = Math.round(sumScore / analyzedDomainsCount);
         const gradeACount = scoresSample.filter((s) => s >= 85).length;
         gradeARate = Math.round((gradeACount / analyzedDomainsCount) * 100);
       }
 
-      for (const { row: r } of uniqueRows) {
+      for (const { row: r } of sample) {
         if (Array.isArray(r.failed_checks)) {
           for (const fk of r.failed_checks) {
             failCounter[fk] = (failCounter[fk] || 0) + 1;

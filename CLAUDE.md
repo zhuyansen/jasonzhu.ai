@@ -179,7 +179,8 @@ Git：commit 后如远程有新提交（cron 会自动 commit 快讯），先 `g
   - 训练类爬虫（GPTBot、ClaudeBot、CCBot 等）和 Google-Extended、Applebot-Extended 挡不挡是站长的选择，不扣分；第 1.2、1.6 项只看检索类（OAI-SearchBot、Claude-SearchBot、PerplexityBot）和用户触发类（ChatGPT-User、Claude-User、Perplexity-User）。给别人的修复指令不写 `ai-train=yes`。
   - robots.txt 把三个检索爬虫全挡住时卡在第 1 关（`stoppedAt: 1`）：后面各关照常列出，但不计分。
   - 爬虫归哪一类看 `src/lib/ai-crawler-catalog.ts`：由 `scripts/gen-ai-crawler-catalog.mjs` 从钉住版本的 `ai-robots-txt/ai.robots.txt` 生成（MIT，文件头带许可），不要手改。核心八个的归属回官方页核过，其余按名单的分类标签，说不清的留「未归类」。OpenSEO 二开仓库里有同一份（`src/shared/ai-crawler-catalog.ts`），换版本时两边一起换。
-  - 新旧分数不能直接比：接口（`/api/ai-readiness`）比较和算均分前先用 `comparableScore` 把旧记录换成当时的核心分；Top 100 月榜（`ops/geo/indexes/ai-readiness-100/`）从 2027-01 那期起是新算法，拒绝跑榜机器的站不给分、不排名，但算进「测到的站」。
+  - 新旧分数不能直接比（规则在 `src/lib/clinic-score-compat.ts`）：列表和均分用 `comparableScore` 把旧记录换成当时的核心分，新算法的记录攒够 10 条后只用新的；「较上次」的涨跌只在两次都是新算法时才算；库里旧算法存下来的报告不再通过 `?domain=` 给出，会重新体检。Top 100 月榜（`ops/geo/indexes/ai-readiness-100/`）从 2027-01 那期起是新算法，拒绝跑榜机器的站不给分、不排名，但算进「测到的站」；月榜页的标签按那一期的 `scoring_version` 换说法。
+  - 「没测出来」在页面上怎么算（`src/lib/clinic-compare.ts`，`node --test tests/clinic-compare.test.mjs`）：三组百分比的分母扣掉没测出来的项（一组全没测到就显示「—」）；和对手比时任何一边没测出来的项不算差距；页内 Agent 工具的 `topIssues` 只列测到了、没通过的项，没测出来的单列在 `untestedChecks`。新加用到检查结果的地方，别再写 `status !== "passed"`。
 - **急诊室邮箱门禁（2026-12-05 起）**：上线 16 天 358 次体检，页底的「14 天复测」邮箱框收到 0 个邮箱（修复指令在留邮箱之前已经全给了）。现在免费给总分、28 项逐项结果、竞品对比和最该先修的 5 项修法；其余失败项的实测证据、修复指令和合并好的一键修复 Prompt 留邮箱解锁。失败项不超过 5 项的报告不设门禁。规则在 `src/lib/clinic-gate.ts`（不引任何模块，`node --test tests/clinic-gate.test.mjs tests/clinic-lead-email.test.mjs`）。
   - 「最该先修」= 核心检查排在实验标准前面，再按能补回的分数。只按分数排，80 分的独立站免费拿到的会是 WebMCP、MCP Server Card 这些页面上写着「选做」的项。
   - 裁剪在服务端做：`/api/ai-readiness` 的体检（POST）和读缓存报告（GET `?domain=`）对没带有效令牌的请求返回 `lockReport()` 之后的报告，页面只是照着返回的 `gate` 画。不要改成前端隐藏。MCP 的 `scan_ai_readiness` 只回分数和失败项名单，不受影响。

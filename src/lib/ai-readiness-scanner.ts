@@ -2,7 +2,8 @@
  * AI 网站急诊室 & 第 1 课 7 关闯关引擎（100 分制 / 7 大关卡 / 28 项真实 HTTP 检测）
  *
  * 在 7 类 26 项基础评分维度（对齐 Hostinger AI Visibility Checker，总分 100 分）上，
- * 新增 2 项针对 Cloudflare 隐形拦截陷阱的实时探针（AI Assistants 实测抓取 + Cloudflare Managed robots.txt 注入检测），共 28 项（24 核心 + 4 实验）。
+ * 新增 2 项和 Cloudflare 有关的检查（带 AI 助手的名字实测请求 + 读 robots.txt 里 Cloudflare 托管的那一段），共 28 项（24 核心 + 4 实验）。
+ * 实测请求是从我们自己的服务器发的，被拒只算线索、不计分（规则见下面「怎么算分」）。
  * 检测代码和文字是自己写的，和 Hostinger 无关。命令行版：https://github.com/zhuyansen/ai-visibility-checker
  * - 第 1 关：门卫放行 Crawl Permission（20 分 · 6 项）
  * - 第 2 关：素颜可读 Readability（18 分 · 4 项）
@@ -22,6 +23,7 @@
  */
 
 import { AI_CRAWLER_CATALOG, AI_ROBOTS_TOKENS, crawlerClassOf } from "./ai-crawler-catalog.ts";
+import { combinedPromptFor } from "./clinic-gate.ts";
 
 /** untested = 没测出来，不计分（我们的测试请求被拒或没回应，说明不了真实爬虫的情况） */
 export type CheckStatus = "passed" | "partial" | "failed" | "untested";
@@ -145,8 +147,8 @@ export const CATEGORIES: CategoryMeta[] = [
     name: { zh: "第 1 关：门卫放行（Crawl Permission）", en: "Level 1: Crawl Permission" },
     badge: { zh: "门卫关卡 · 20 分", en: "Gatekeeper · 20 pts" },
     symptom: {
-      zh: "如果保安把 GPTBot、ClaudeBot 或 PerplexityBot 拦在门外，或者 Cloudflare 弹了 403 验证码，后面内容写得再好也是 0 分。",
-      en: "If robots.txt or Cloudflare WAF blocks GPTBot, ClaudeBot, or PerplexityBot, AI engines never even enter your site.",
+      zh: "robots.txt 把 AI 搜索的检索爬虫（OAI-SearchBot、Claude-SearchBot、PerplexityBot）挡在门外的话，后面内容写得再好也读不到。训练类爬虫（GPTBot、ClaudeBot）挡不挡是你的选择。",
+      en: "If robots.txt keeps the AI search crawlers out (OAI-SearchBot, Claude-SearchBot, PerplexityBot), nothing behind it can be read. Whether to keep training crawlers out (GPTBot, ClaudeBot) is your call.",
     },
     courseTieIn: {
       zh: "对应《第 1 课：技术底座与抓取渲染》第一步 Crawling（抓取准入）",
@@ -419,6 +421,8 @@ interface RobotsGroup {
   agents: string[];
   allows: string[];
   disallows: string[];
+  /** 这一组里的 Content-Signal 行（冒号后面的部分） */
+  signals: string[];
 }
 
 function parseRobotsGroups(robotsTxt: string): RobotsGroup[] {
@@ -433,11 +437,20 @@ function parseRobotsGroups(robotsTxt: string): RobotsGroup[] {
     const value = line.slice(colon + 1).trim();
     if (key === "user-agent") {
       if (!current || seenRule) {
-        current = { agents: [], allows: [], disallows: [] };
+        current = { agents: [], allows: [], disallows: [], signals: [] };
         groups.push(current);
         seenRule = false;
       }
-      current.agents.push(value.toLowerCase());
+      // 名字后面的版本号不算名字的一部分：PerplexityBot/1.0 就是 PerplexityBot
+      current.agents.push(value.toLowerCase().split(/[\s/]/)[0]);
+    } else if (key === "content-signal") {
+      // 写在所有规则组之前的，对谁都算数
+      if (!current) {
+        current = { agents: ["*"], allows: [], disallows: [], signals: [] };
+        groups.push(current);
+      }
+      current.signals.push(value);
+      seenRule = true;
     } else if (current && (key === "allow" || key === "disallow")) {
       seenRule = true;
       if (value) (key === "allow" ? current.allows : current.disallows).push(value);
@@ -448,28 +461,47 @@ function parseRobotsGroups(robotsTxt: string): RobotsGroup[] {
   return groups;
 }
 
-/** 这个名字能不能抓首页：有自己的规则组就只看它，没有才看 *；最长匹配优先，打平算允许（RFC 9309） */
-function robotsDisallowsRoot(groups: RobotsGroup[], name: string): boolean {
+/** 一条路径规则匹不匹配首页 "/"：* 是通配，结尾的 $ 是「到此为止」（RFC 9309） */
+function ruleMatchesRoot(rule: string): boolean {
+  const anchored = rule.endsWith("$");
+  const body = anchored ? rule.slice(0, -1) : rule;
+  const pattern = body
+    .split("*")
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join(".*");
+  return new RegExp(`^${pattern}${anchored ? "$" : ""}`).test("/");
+}
+
+/**
+ * 这个名字能不能抓首页：有自己的规则组就只看它，没有才看 *；匹配上的规则里最长的说了算，一样长算允许（RFC 9309）。
+ * hasAllowRules：适用的规则组里有没有 Allow。有的话，就算首页被挡，站也没有整个关上。
+ */
+function robotsRootDecision(groups: RobotsGroup[], name: string): { disallowed: boolean; hasAllowRules: boolean } {
   const lower = name.toLowerCase();
   const own = groups.filter((g) => g.agents.includes(lower));
   const applicable = own.length > 0 ? own : groups.filter((g) => g.agents.includes("*"));
   let allow = -1;
   let disallow = -1;
+  let hasAllowRules = false;
   for (const group of applicable) {
-    for (const rule of group.allows) if ("/".startsWith(rule) && rule.length > allow) allow = rule.length;
+    for (const rule of group.allows) {
+      hasAllowRules = true;
+      if (ruleMatchesRoot(rule) && rule.length > allow) allow = rule.length;
+    }
     for (const rule of group.disallows) {
-      const path = rule === "/*" ? "/" : rule;
-      if ("/".startsWith(path) && path.length > disallow) disallow = path.length;
+      if (ruleMatchesRoot(rule) && rule.length > disallow) disallow = rule.length;
     }
   }
-  return disallow > allow;
+  return { disallowed: disallow > allow, hasAllowRules };
 }
+
+const robotsDisallowsRoot = (groups: RobotsGroup[], name: string) => robotsRootDecision(groups, name).disallowed;
 
 export interface RobotsAccessByClass {
   /** 六个检索类 / 用户触发类名字里，robots.txt 没挡的 */
   retrievalAllowed: string[];
   retrievalDisallowed: string[];
-  /** 三个检索爬虫全被挡：AI 搜索没法给这个站建索引 */
+  /** 三个检索爬虫都被整站挡住（首页不让抓，规则里也没有放行任何路径）：AI 搜索没法给这个站建索引 */
   allSearchDisallowed: boolean;
   /** 被挡的训练类爬虫：站长的选择，不扣分 */
   trainingDisallowed: string[];
@@ -507,7 +539,10 @@ export function robotsAccessByClass(robotsTxt: string): RobotsAccessByClass {
   return {
     retrievalAllowed,
     retrievalDisallowed,
-    allSearchDisallowed: SEARCH_CRAWLERS.every((name) => retrievalDisallowed.includes(name)),
+    allSearchDisallowed: SEARCH_CRAWLERS.every((name) => {
+      const decision = robotsRootDecision(groups, name);
+      return decision.disallowed && !decision.hasAllowRules;
+    }),
     trainingDisallowed,
     tokensDisallowed,
     otherDisallowed,
@@ -536,7 +571,9 @@ export interface BotProbeSnapshot {
 
 /** 对方回了话，但拒绝了这次测试请求（403 / 429 / 503 或人机验证页）。说的是我们的请求，不是真实爬虫 */
 export function isAiBotResponseBlocked(res: BotProbeSnapshot): { blocked: boolean; reason: string } {
-  const cfMitigated = res.headers["cf-mitigated"] || "";
+  // 只留开头的字母：这是对方网站回的头，原样带进我们的文字和邮件的话，等于让对方借我们的嘴说话
+  const rawMitigated = res.headers["cf-mitigated"] || "";
+  const cfMitigated = rawMitigated ? rawMitigated.toLowerCase().match(/^[a-z-]{1,20}/)?.[0] || "yes" : "";
   if (cfMitigated) {
     return { blocked: true, reason: `HTTP ${res.status || 403} (cf-mitigated: ${cfMitigated})` };
   }
@@ -686,16 +723,17 @@ export function analyzeCloudflareRobotsInjection(robotsTxt: string): CloudflareR
 
   const hostileSet = new Set<string>();
   const safeSet = new Set<string>();
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.split("#")[0].trim();
-    const m = /^content-signal\s*:\s*(.+)$/i.exec(line);
-    if (!m) continue;
-    const directives = m[1].toLowerCase();
-    for (const token of ["search", "ai-input"] as const) {
-      const dm = new RegExp(`\\b${token}\\s*=\\s*(yes|no)\\b`, "i").exec(directives);
-      if (dm) {
-        if (dm[1].toLowerCase() === "no") hostileSet.add(`${token}=no`);
-        else safeSet.add(`${token}=yes`);
+  // 只看对所有爬虫（*）或对检索类 / 用户触发类爬虫写的 Content-Signal；写给训练类爬虫那一组的不算
+  const retrievalLower = RETRIEVAL_CRAWLERS.map((name) => name.toLowerCase());
+  for (const group of parseRobotsGroups(text)) {
+    if (!group.agents.some((agent) => agent === "*" || retrievalLower.includes(agent))) continue;
+    for (const directives of group.signals) {
+      for (const token of ["search", "ai-input"] as const) {
+        const dm = new RegExp(`\\b${token}\\s*=\\s*(yes|no)\\b`, "i").exec(directives);
+        if (dm) {
+          if (dm[1].toLowerCase() === "no") hostileSet.add(`${token}=no`);
+          else safeSet.add(`${token}=yes`);
+        }
       }
     }
   }
@@ -763,6 +801,12 @@ async function probeFetch(url: string, userAgent: string): Promise<HttpResp> {
   return first.status === 0 ? safeFetch(url, { "User-Agent": userAgent }, 4000, 16_384) : first;
 }
 
+/** 普通请求，没回应就再试一次（robots.txt、sitemap、不存在的网址）。两次都没回应，对应的检查写「没测出来」 */
+async function fetchWithRetry(url: string): Promise<HttpResp> {
+  const first = await safeFetch(url);
+  return first.status === 0 ? safeFetch(url, {}, 5000) : first;
+}
+
 /** 对目标域名执行全部 28 项实时体检并生成通关报告 */
 export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport> {
   const domain = normalizeAndValidateDomain(rawDomain);
@@ -786,8 +830,8 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     oaiSearchBotRes,
   ] = await Promise.all([
     safeFetch(`${baseUrl}/`),
-    safeFetch(`${baseUrl}/robots.txt`),
-    safeFetch(`${baseUrl}${randSlug}`),
+    fetchWithRetry(`${baseUrl}/robots.txt`),
+    fetchWithRetry(`${baseUrl}${randSlug}`),
     safeFetch(`${baseUrl}/llms.txt`),
     safeFetch(`${baseUrl}/.well-known/mcp/server-card.json`),
     safeFetch(`${baseUrl}/`, { Accept: "text/markdown, text/plain;q=0.9" }),
@@ -824,9 +868,9 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
 
   const sitemapMatches = Array.from(robotsText.matchAll(/^\s*Sitemap\s*:\s*(\S+)/gim)).map((m) => m[1].trim());
   const sitemapTarget = sitemapMatches[0] || `${baseUrl}/sitemap.xml`;
-  let sitemapRes = await safeFetch(sitemapTarget);
+  let sitemapRes = await fetchWithRetry(sitemapTarget);
   if (sitemapRes.status !== 200 && sitemapTarget !== `${baseUrl}/sitemap.xml`) {
-    sitemapRes = await safeFetch(`${baseUrl}/sitemap.xml`);
+    sitemapRes = await fetchWithRetry(`${baseUrl}/sitemap.xml`);
   }
   // 如果是 sitemapindex，再拉第一个子 sitemap
   let sitemapXml = sitemapRes.text || "";
@@ -873,10 +917,17 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
   const robotsAccess = robotsAccessByClass(robotsValid ? robotsText : "");
   const retrievalBlocked = robotsAccess.retrievalDisallowed;
   const aiAllowed = retrievalBlocked.length === 0;
-  const crawlerPts = aiAllowed ? 5 : Math.floor((5 * robotsAccess.retrievalAllowed.length) / 6);
+  const allowedCount = robotsAccess.retrievalAllowed.length;
+  const crawlerPts = aiAllowed ? 5 : allowedCount === 0 ? 0 : Math.max(1, Math.floor((5 * allowedCount) / 6));
   const ownerChoice = [...robotsAccess.trainingDisallowed, ...robotsAccess.tokensDisallowed];
   const ownerChoiceNote =
-    ownerChoice.length > 0 ? `；挡了训练类爬虫和开关（${listNames(ownerChoice)}），这是站长的选择，不影响 AI 搜索收录，不扣分` : "";
+    ownerChoice.length > 0
+      ? `；挡了训练类爬虫和开关（${listNames(ownerChoice)}），这是站长的选择，不扣分${
+          robotsAccess.tokensDisallowed.includes("Google-Extended")
+            ? "（Google-Extended 还管 Gemini 等搜索以外的产品能不能采信你的页面，Google 搜索收录不受影响）"
+            : ""
+        }`
+      : "";
   checks.push({
     key: "crawl_permission.ai_crawlers",
     categoryKey: "crawl_permission",
@@ -899,39 +950,31 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
         },
   });
 
-  // 1.3 Not blocked by bot detection (4 pts)
-  const wafBlocked =
-    homeRes.status === 403 ||
-    homeRes.status === 429 ||
-    homeRes.status === 503 ||
-    /cf-mitigated/i.test(Object.keys(homeRes.headers).join(",")) ||
-    /just a moment\.\.\.|attention required! \| cloudflare|enable javascript and cookies to continue/i.test(
-      html.slice(0, 4000)
-    );
+  // 1.3 首页对普通请求返回 200 (4 pts)
+  // 被拒（403 / 429 / 503 / 质询页）的情况在上面已经直接报「没测出来」了，走到这里只剩别的状态码
+  const homeOk = homeRes.status === 200;
   checks.push({
     key: "crawl_permission.bot_detection",
     categoryKey: "crawl_permission",
-    title: { zh: "未被 WAF / 机器人防火墙误杀", en: "Not blocked by bot detection" },
+    title: { zh: "首页对普通请求返回 200", en: "Homepage answers an ordinary request with HTTP 200" },
     whyItMatters: {
-      zh: "Cloudflare「Bot Fight Mode」常把没有浏览器指纹的 AI 抓取请求拦在 403 验证码页门外。",
-      en: "Aggressive WAF challenge pages block headless HTTP fetches from AI search engines.",
+      zh: "我们用普通浏览器的 UA 请求一次首页。返回 200 才读得到页面，后面各项才测得了。首页拒绝这次请求（403、质询页）时，整份体检会直接提示「没测出来」，不会走到这一项。",
+      en: "We request the homepage once as an ordinary browser. Only an HTTP 200 lets us read the page and run the later checks. If the homepage refuses that request (403, a challenge page), the whole scan says 'not tested' instead of reaching this check.",
     },
-    status: !wafBlocked && homeRes.status === 200 ? "passed" : "failed",
-    score: !wafBlocked && homeRes.status === 200 ? 4 : 0,
+    status: homeOk ? "passed" : "failed",
+    score: homeOk ? 4 : 0,
     maxScore: 4,
-    detail:
-      !wafBlocked && homeRes.status === 200
-        ? homeRes.ttfbMs > 2000
-          ? `服务端直连 HTTP 200，无验证码拦截 · ⚠️ TTFB ${homeRes.ttfbMs}ms（>2000ms，AI 爬虫易提前放弃抓取，建议加边缘缓存或精简首屏）`
-          : `服务端直连 HTTP 200，无验证码拦截 · TTFB ${homeRes.ttfbMs}ms`
-        : `触发拦截或非 200 状态（HTTP ${homeRes.status} · TTFB ${homeRes.ttfbMs}ms）`,
-    prompt:
-      !wafBlocked && homeRes.status === 200
-        ? null
-        : {
-            zh: `在 Cloudflare / CDN 安全设置中关闭对公开页面及已知 AI 爬虫（Verified Bots: GPTBot, ClaudeBot, PerplexityBot）的 JS Managed Challenge 拦截。`,
-            en: `Configure your CDN/WAF to allow verified AI crawlers and standard HTTP GET requests on public marketing pages without JS challenges.`,
-          },
+    detail: homeOk
+      ? homeRes.ttfbMs > 2000
+        ? `首页返回 HTTP 200 · ⚠️ TTFB ${homeRes.ttfbMs}ms（超过 2000ms，建议加边缘缓存或精简首屏）`
+        : `首页返回 HTTP 200 · TTFB ${homeRes.ttfbMs}ms`
+      : `首页返回 HTTP ${homeRes.status}，不是 200 · TTFB ${homeRes.ttfbMs}ms`,
+    prompt: homeOk
+      ? null
+      : {
+          zh: `让首页 https://${domain}/ 对普通的浏览器请求返回 HTTP 200（现在是 ${homeRes.status}）：查服务器报错、跳转链和 CDN 配置。`,
+          en: `Make https://${domain}/ answer an ordinary browser request with HTTP 200 (it returns ${homeRes.status} now): check for server errors, redirect chains and CDN settings.`,
+        },
   });
 
   // 1.4 Content Signals declared (2 pts)
@@ -1766,6 +1809,37 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     }
   }
 
+  // 我们的请求重试后仍没有回应（超时、连不上）：靠它的检查改成「没测出来」，不计分，也不当成网站的问题
+  const unanswered: Array<{ res: HttpResp; what: string; keys: string[] }> = [
+    {
+      res: robotsRes,
+      what: "/robots.txt",
+      keys: [
+        "crawl_permission.robots_txt",
+        "crawl_permission.ai_crawlers",
+        "crawl_permission.cf_managed_robots",
+        "findability.sitemap_in_robots",
+        // 首页响应头里已经声明了的话，这一项不靠 robots.txt
+        ...(hasContentSignal ? [] : ["crawl_permission.content_signals"]),
+      ],
+    },
+    { res: notFoundRes, what: "一个不存在的网址", keys: ["findability.real_404"] },
+    { res: sitemapRes, what: "sitemap", keys: ["findability.sitemap_urls", "findability.lastmod"] },
+  ];
+  for (const item of unanswered) {
+    if (item.res.status !== 0) continue;
+    for (const check of checks) {
+      if (!item.keys.includes(check.key)) continue;
+      check.status = "untested";
+      check.score = 0;
+      check.detail = `没测出来：我们请求 ${item.what} 时重试后仍没有回应（超时或连不上）。这说明不了网站有没有问题，这一项不计分。`;
+      check.prompt = {
+        zh: "这次没测出来，过一会儿再测一次。",
+        en: "Not tested this time: our request got no answer. Run the scan again later.",
+      };
+    }
+  }
+
   const categories: CategoryScore[] = CATEGORIES.map((cat) => {
     const catChecks = checks.filter((c) => c.categoryKey === cat.key);
     const earned = catChecks.reduce((sum, c) => sum + c.score, 0);
@@ -2028,38 +2102,6 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     hasStructuredTable,
   };
 
-  const leadsZh =
-    untestedChecks.length > 0
-      ? `\n\n### 没测出来、需要你自己核对的（不计分）\n` + untestedChecks.map((c) => `- [${c.title.zh}] ${c.detail}\n${c.prompt?.zh || ""}`).join("\n")
-      : "";
-  const leadsEn =
-    untestedChecks.length > 0
-      ? `\n\n### Not tested: only you can check these (not scored)\n` + untestedChecks.map((c) => `- [${c.title.en}]\n${c.prompt?.en || ""}`).join("\n")
-      : "";
-  const combinedPromptZh =
-    failedChecks.length === 0
-      ? `https://${domain} 的 ${checks.length - untestedChecks.length} 项检查都通过了（核心分 ${totalScore}/100，等级 ${grade}）。${leadsZh}`
-      : `请帮我修复 https://${domain} 的 AI 搜索可见度问题（当前核心分 ${totalScore}/100，等级 ${grade}）。${stopReason ? `${stopReason.zh}先修第 1 项。` : ""}请按以下 ${failedChecks.length} 项具体处方逐条修改代码：\n\n` +
-        failedChecks
-          .map(
-            (c, idx) =>
-              `### ${idx + 1}. [${c.title.zh}]（当前 ${c.score}/${c.maxScore} 分 · 诊断：${c.detail}）\n${c.prompt?.zh || ""}`
-          )
-          .join("\n\n") +
-        leadsZh;
-
-  const combinedPromptEn =
-    failedChecks.length === 0
-      ? `https://${domain} passed all ${checks.length - untestedChecks.length} checks that could be tested (core score ${totalScore}/100, Grade ${grade}).${leadsEn}`
-      : `Please fix the following ${failedChecks.length} AI search visibility issues on https://${domain} (core score: ${totalScore}/100, Grade ${grade}).${stopReason ? ` ${stopReason.en} Fix item 1 first.` : ""}\n\n` +
-        failedChecks
-          .map(
-            (c, idx) =>
-              `### ${idx + 1}. [${c.title.en}] (${c.score}/${c.maxScore} pts — ${c.detail})\n${c.prompt?.en || ""}`
-          )
-          .join("\n\n") +
-        leadsEn;
-
   // ═══════════════════════════════════════════════════════════════════════
   // L6 前沿生态观察位（0 分 · 不扣总分，提前占位追踪 A2A / x402 / Web Bot Auth）
   // ═══════════════════════════════════════════════════════════════════════
@@ -2199,7 +2241,7 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     },
   ];
 
-  return {
+  const report: ScanReport = {
     domain,
     finalUrl: homeRes.finalUrl || baseUrl,
     scannedAt: new Date().toISOString(),
@@ -2223,11 +2265,11 @@ export async function runAiReadinessScan(rawDomain: string): Promise<ScanReport>
     l6FrontierSignals,
     passedKeys,
     failedKeys,
-    combinedPrompt: {
-      zh: combinedPromptZh,
-      en: combinedPromptEn,
-    },
+    combinedPrompt: { zh: "", en: "" },
   };
+  // 一键修复指令只有一个写法（clinic-gate.ts），门禁裁剪后的版本也用它拼
+  report.combinedPrompt = combinedPromptFor(report, failedChecks);
+  return report;
 }
 
 /** 内置真实标杆榜单（用于名人堂对比 + 一键点选体验） */
@@ -2238,6 +2280,8 @@ export interface BenchmarkEntry {
   grade: "A" | "B" | "C" | "D" | "F";
   highlight: { zh: string; en: string };
   categoryBreakdown: Record<string, number>;
+  /** 这份成绩里没测出来、没计分的检查（线上记录才会有） */
+  untestedKeys?: string[];
 }
 
 /** 分数按 2026-12-25 的新算法重测过（只算核心检查）；线上有更新的新算法记录时以记录为准 */
@@ -2369,7 +2413,7 @@ export interface CheckCatalogItem {
 export const CHECK_CATALOG: Record<string, CheckCatalogItem> = {
   "crawl_permission.robots_txt": { key: "crawl_permission.robots_txt", level: 1, maxScore: 3, title: { zh: "robots.txt 存在且可解析", en: "robots.txt present and parseable" } },
   "crawl_permission.ai_crawlers": { key: "crawl_permission.ai_crawlers", level: 1, maxScore: 5, title: { zh: "未封禁主流 AI 搜索爬虫", en: "AI search crawlers not blocked" } },
-  "crawl_permission.bot_detection": { key: "crawl_permission.bot_detection", level: 1, maxScore: 4, title: { zh: "未被 WAF / 机器人防火墙误杀", en: "Not blocked by bot detection" } },
+  "crawl_permission.bot_detection": { key: "crawl_permission.bot_detection", level: 1, maxScore: 4, title: { zh: "首页对普通请求返回 200", en: "Homepage answers an ordinary request with HTTP 200" } },
   "crawl_permission.content_signals": { key: "crawl_permission.content_signals", level: 1, maxScore: 2, title: { zh: "声明 Content-Signal 机器授权信号", en: "Content Signals declared" } },
   "crawl_permission.ai_assistants_fetch": { key: "crawl_permission.ai_assistants_fetch", level: 1, maxScore: 4, title: { zh: "AI 聊天助手实时抓取放行（ChatGPT-User / Claude-User / Perplexity-User）", en: "Live AI Assistants fetch allowed (ChatGPT-User / Claude-User / Perplexity-User)" } },
   "crawl_permission.cf_managed_robots": { key: "crawl_permission.cf_managed_robots", level: 1, maxScore: 2, title: { zh: "无 Cloudflare 隐藏托管 robots.txt 拦截注入", en: "No hostile Cloudflare Managed robots.txt injection" } },

@@ -1,23 +1,36 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { historyEntry, reachedCount, unreadableDomains } from "../ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs";
+import { finalizeRows, historyEntry, publishable } from "../ops/geo/indexes/ai-readiness-100/run_readiness_100.mjs";
 
-const ok = (domain) => ({ status: "ok", domain, signals: { bot_detection: "passed", no_js: "passed" }, failed_keys: [] });
-const refusedUs = (domain) => ({ status: "error", domain, unreadable: true, signals: {}, failed_keys: [] });
-const timedOut = (domain) => ({ status: "error", domain, signals: {}, failed_keys: [] });
+const ok = (domain, score = 50) => ({ status: "ok", domain, score, core_score: score, passed_checks: 10, signals: { bot_detection: "passed", no_js: "passed" }, failed_keys: [] });
+const refusedUs = (domain) => ({ status: "error", domain, unreadable: true, score: 0, core_score: 0, passed_checks: 0, signals: {}, failed_keys: [] });
+const timedOut = (domain) => ({ status: "error", domain, score: 0, core_score: 0, passed_checks: 0, signals: {}, failed_keys: [] });
 
-test("a site that refused the scanner is listed as unreadable, a timeout is not", () => {
-  assert.deepEqual(unreadableDomains([ok("a.com"), refusedUs("b.com"), timedOut("c.com")]), ["b.com"]);
+test("a site that refused the scanner is listed as unreadable and gets no rank; a timeout is neither", () => {
+  const { ranked, okRows, unreadable } = finalizeRows([refusedUs("b.com"), ok("low.com", 40), timedOut("c.com"), ok("high.com", 90)]);
+  assert.deepEqual(unreadable, ["b.com"]);
+  assert.deepEqual(okRows.map((r) => r.domain), ["high.com", "low.com"]);
+  assert.deepEqual(
+    ranked.map((r) => [r.domain, r.rank]),
+    [
+      ["high.com", 1],
+      ["low.com", 2],
+      ["b.com", null],
+      ["c.com", null],
+    ]
+  );
 });
 
-test("unreadable sites count as reached, so an issue is not dropped because sites refuse the scanner", () => {
-  // 100 sites: 88 scored, 11 refused the scanner, 1 timed out.
-  const rows = [
-    ...Array.from({ length: 88 }, (_, i) => ok(`ok${i}.com`)),
-    ...Array.from({ length: 11 }, (_, i) => refusedUs(`refused${i}.com`)),
-    timedOut("slow.com"),
-  ];
-  assert.equal(reachedCount(rows), 99);
+test("an issue is published when sites refuse the scanner, but not when too few were scored", () => {
+  // December 2026 on GitHub's servers: 89 scored, 11 refused the scanner.
+  const december = [...Array.from({ length: 89 }, (_, i) => ok(`ok${i}.com`)), ...Array.from({ length: 11 }, (_, i) => refusedUs(`r${i}.com`))];
+  assert.equal(publishable(december, 100).ok, true);
+  // The runner itself is shut out almost everywhere: nothing to rank.
+  const shutOut = [...Array.from({ length: 10 }, (_, i) => ok(`ok${i}.com`)), ...Array.from({ length: 90 }, (_, i) => refusedUs(`r${i}.com`))];
+  assert.equal(publishable(shutOut, 100).ok, false);
+  // The network is down: timeouts are not "reached".
+  const down = [...Array.from({ length: 80 }, (_, i) => ok(`ok${i}.com`)), ...Array.from({ length: 20 }, (_, i) => timedOut(`t${i}.com`))];
+  assert.equal(publishable(down, 100).ok, false);
 });
 
 test("each issue records which scoring it used", () => {

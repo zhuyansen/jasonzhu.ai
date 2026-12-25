@@ -32,8 +32,8 @@ export async function generateMetadata({
         ? `Top 100 AI SaaS 与开发工具「AI 可读性」月榜（${data.issue}）— Jason Zhu GEO`
         : `Top 100 AI SaaS & Dev Tools AI Readiness Index (${data.issue}) — Jason Zhu GEO`,
       description: isZh
-        ? `${data.methodology.checks_total} 项真实 HTTP 探测 ${data.methodology.total_sites_ok} 个第三方知名 AI 产品、MoR 收款、开发基建、MCP 目录与 GEO 工具站：平均总分 ${data.summary.avg_score}/100，${data.summary.llms_txt_passed_pct}% 已上线 /llms.txt，${data.summary.ai_crawlers_blocked_pct}% 封禁 AI 爬虫。`
-        : `Live ${data.methodology.checks_total}-check HTTP audit of ${data.methodology.total_sites_ok} third-party AI apps, payment platforms, dev infra, MCP directories, and GEO tools: ${data.summary.avg_score}/100 avg score, ${data.summary.llms_txt_passed_pct}% shipping /llms.txt, ${data.summary.ai_crawlers_blocked_pct}% blocking AI bots.`,
+        ? `${data.methodology.checks_total} 项真实 HTTP 探测 ${data.methodology.total_sites_ok} 个第三方知名 AI 产品、MoR 收款、开发基建、MCP 目录与 GEO 工具站：平均总分 ${data.summary.avg_score}/100，${data.summary.llms_txt_passed_pct}% 已上线 /llms.txt，${data.summary.ai_crawlers_blocked_pct}% ${data.methodology.scoring_version === 2 ? "在 robots.txt 里挡了 AI 搜索爬虫" : "封禁 AI 爬虫"}。`
+        : `Live ${data.methodology.checks_total}-check HTTP audit of ${data.methodology.total_sites_ok} third-party AI apps, payment platforms, dev infra, MCP directories, and GEO tools: ${data.summary.avg_score}/100 avg score, ${data.summary.llms_txt_passed_pct}% shipping /llms.txt, ${data.summary.ai_crawlers_blocked_pct}% ${data.methodology.scoring_version === 2 ? "keeping AI search crawlers out in robots.txt" : "blocking AI bots"}.`,
       alternates: {
         canonical: `${SITE_URL}/${lang}${PATH}`,
         languages: {

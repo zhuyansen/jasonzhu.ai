@@ -238,6 +238,47 @@ test("robotsAccessByClass separates search and user-triggered crawlers from trai
   assert.deepEqual(onePath.retrievalDisallowed, []);
 });
 
+test("robots rules are matched the RFC 9309 way: the longest match wins, * and $ are understood", () => {
+  // The homepage is let in by a longer rule than the one that shuts everything.
+  const homeAllowed = robotsAccessByClass("User-agent: *\nDisallow: /\nAllow: /$\nAllow: /blog/");
+  assert.deepEqual(homeAllowed.retrievalDisallowed, []);
+  assert.equal(homeAllowed.allSearchDisallowed, false);
+  assert.deepEqual(robotsAccessByClass("User-agent: *\nAllow: /*\nDisallow: /").retrievalDisallowed, []);
+  assert.equal(robotsAccessByClass("User-agent: *\nAllow: /\nDisallow: /*").retrievalDisallowed.length, 6);
+  assert.equal(robotsAccessByClass("User-agent: *\nDisallow: *").retrievalDisallowed.length, 6);
+  // A version after the name is not part of the name.
+  assert.deepEqual(robotsAccessByClass("User-agent: PerplexityBot/1.0\nDisallow: /").retrievalDisallowed, ["PerplexityBot"]);
+});
+
+test("a site that shuts the homepage but lets crawlers into some paths is not stopped at gate 1", () => {
+  const partlyOpen = robotsAccessByClass("User-agent: *\nDisallow: /\nAllow: /blog/");
+  assert.equal(partlyOpen.retrievalDisallowed.length, 6);
+  assert.equal(partlyOpen.allSearchDisallowed, false);
+  assert.equal(robotsAccessByClass("User-agent: *\nDisallow: /").allSearchDisallowed, true);
+});
+
+test("a Content-Signal aimed at a training crawler does not fail check 1.6", () => {
+  const res = analyzeCloudflareRobotsInjection(
+    "User-agent: Bytespider\nContent-Signal: search=no, ai-input=no\nDisallow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /"
+  );
+  assert.equal(res.safe, true);
+  assert.deepEqual(res.hostileSignals, []);
+  // Aimed at a search crawler, it does.
+  const aimed = analyzeCloudflareRobotsInjection("User-agent: OAI-SearchBot\nContent-Signal: search=no\nAllow: /");
+  assert.equal(aimed.safe, false);
+});
+
+test("a header value from the scanned site is not copied into our text", () => {
+  const res = evaluateAiAssistantsFetch({
+    chatgptUser: okRes(403, { "cf-mitigated": "challenge; see Evil-Login.NET/claim" }),
+    claudeUser: okRes(200),
+    perplexityUser: okRes(200),
+    oaiSearchBot: okRes(200),
+  });
+  assert.match(res.detail, /cf-mitigated: challenge/);
+  assert.doesNotMatch(res.detail, /Evil|Login|claim/);
+});
+
 test("grade labels describe the checks, not what AI will do", () => {
   assert.equal(scoreToGrade(100).grade, "A");
   assert.doesNotMatch(scoreToGrade(100).label.zh, /Agent 就绪|无障碍|满分毕业/);
@@ -556,4 +597,76 @@ test("a homepage that refuses our request is 没测出来, not a low score", asy
       return true;
     }
   );
+});
+
+test("a robots.txt or 404 probe that never answers is 没测出来, not a failed check", async () => {
+  const report = await scanMockSite({
+    respond: (ua, url) => {
+      if (url.endsWith("/robots.txt") || url.includes("__ai_clinic_404_")) throw new Error("timeout");
+      return null;
+    },
+  });
+  for (const key of [
+    "crawl_permission.robots_txt",
+    "crawl_permission.ai_crawlers",
+    "crawl_permission.content_signals",
+    "crawl_permission.cf_managed_robots",
+    "findability.sitemap_in_robots",
+    "findability.real_404",
+  ]) {
+    assert.equal(checkOf(report, key).status, "untested", key);
+    assert.match(checkOf(report, key).detail, /没测出来/, key);
+  }
+  assert.doesNotMatch(JSON.stringify(report), /HTTP 0\b/);
+  assert.equal(report.stoppedAt, null);
+  assert.equal(report.score, expectedScore(report));
+});
+
+test("a sitemap that never answers leaves the sitemap checks untested", async () => {
+  const report = await scanMockSite({
+    respond: (ua, url) => {
+      if (url.endsWith("/sitemap.xml")) throw new Error("timeout");
+      return null;
+    },
+  });
+  assert.equal(checkOf(report, "findability.sitemap_urls").status, "untested");
+  assert.equal(checkOf(report, "findability.lastmod").status, "untested");
+  assert.equal(report.score, expectedScore(report));
+});
+
+test("a homepage that answers with a server error is a failed check, without talk of a firewall", async () => {
+  const report = await scanMockSite({
+    respond: (ua, url) => (new URL(url).pathname === "/" ? new Response("oops", { status: 500 }) : null),
+  });
+  const check = checkOf(report, "crawl_permission.bot_detection");
+  assert.equal(check.status, "failed");
+  assert.match(check.detail, /HTTP 500/);
+  assert.doesNotMatch(`${check.detail} ${check.prompt.zh} ${check.prompt.en}`, /拦截|WAF|GPTBot|ClaudeBot/);
+});
+
+test("one retrieval crawler let in out of six is a partial pass with a point, not 0 of 5", async () => {
+  const report = await scanMockSite({
+    robots: "User-agent: *\nDisallow: /\nAllow: /blog/\n\nUser-agent: OAI-SearchBot\nAllow: /\nSitemap: https://example.com/sitemap.xml",
+  });
+  const crawlers = checkOf(report, "crawl_permission.ai_crawlers");
+  assert.equal(crawlers.status, "partial");
+  assert.equal(crawlers.score, 1);
+  assert.equal(report.stoppedAt, null);
+});
+
+test("the one-click prompt comes from one place: the scanner's and the gate's are the same text", async () => {
+  const { combinedPromptFor, failedByPriority } = await import("../src/lib/clinic-gate.ts");
+  // With failed checks, a stop and an untested check.
+  const stopped = await scanMockSite({
+    robots: "User-agent: *\nDisallow: /\nSitemap: https://example.com/sitemap.xml",
+    respond: (ua) => {
+      if (ua.includes("Claude-User")) throw new Error("timeout");
+      return null;
+    },
+  });
+  assert.equal(stopped.stoppedAt, 1);
+  const inReportOrder = checksOf(stopped).filter((c) => c.status === "failed" || c.status === "partial");
+  assert.deepEqual(stopped.combinedPrompt, combinedPromptFor(stopped, inReportOrder));
+  assert.match(stopped.combinedPrompt.zh, /没测出来、需要你自己核对的/);
+  assert.ok(failedByPriority(stopped).length > 0);
 });
