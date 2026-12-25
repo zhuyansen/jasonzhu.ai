@@ -66,7 +66,6 @@ jobs:
       # 模型通道体检用（每条只发 8 token 的探测请求）
       FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
       APIMART_API_KEY: ${{ secrets.APIMART_API_KEY }}
-      APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
       JEV_API_KEY: ${{ secrets.JEV_API_KEY }}
       # 数据网关与 X 数据通道查余额（选品周报的 DataForSEO 走 Glasser；提示词库 X 数据走 xdataapi.io）
       GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}

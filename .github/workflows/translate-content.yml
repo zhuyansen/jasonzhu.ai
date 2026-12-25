@@ -1,6 +1,6 @@
 name: Translate content to English
 
-# 手动触发：给缺英文的快讯（或博客）补英文版，用 apimart 的 Claude（本机没有这个 key）。
+# 手动触发：给缺英文的快讯（或博客）补英文版。2026-12-24 起走 Jason 的 Claude Code 订阅（secret CLAUDE_CODE_OAUTH_TOKEN，scripts/lib/claude-cli.mjs）。
 #   gh workflow run translate-content.yml -f mode=news -f all=true
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
       - name: Translate
         env:
-          APIMART_CLAUDE_KEY: ${{ secrets.APIMART_CLAUDE_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: node scripts/translate-content.mjs ${{ inputs.mode }} ${{ inputs.all == 'true' && '--all' || '' }}
       - name: Regenerate
         run: node scripts/generate-news.mjs && node scripts/generate-posts.mjs
