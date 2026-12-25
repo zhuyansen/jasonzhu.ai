@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-24T02:19:42.705Z",
- "statsCheckedAt": "2026-12-24T01:18:16.935Z",
+ "updatedAt": "2026-12-25T02:09:12.964Z",
+ "statsCheckedAt": "2026-12-25T01:20:28.303Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -24775,6 +24775,56 @@
      "width": 1440,
      "height": 1080,
      "durationSec": 13
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135887007943463152",
+   "url": "https://x.com/Inmerson/status/2135887007943463152",
+   "author": {
+    "handle": "Inmerson",
+    "name": "Inmersion"
+   },
+   "postedAt": "2026-12-23T23:55:20.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "de",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "svg",
+   "title": {
+    "zh": "DualSense 游戏手柄矢量插画",
+    "en": "PlayStation DualSense controller SVG illustration"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 制作的 DualSense 手柄 SVG 图形。",
+    "en": "A DualSense SVG created with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 8908,
+    "likes": 128,
+    "replies": 6,
+    "reposts": 0,
+    "bookmarks": 10,
+    "checkedAt": "2026-12-25T01:20:28.303Z"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaQxv_jXUAAcOjT.jpg",
+     "width": 1661,
+     "height": 1140
     }
    ],
    "evidence": {

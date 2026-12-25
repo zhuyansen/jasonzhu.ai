@@ -1,1 +1,79 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2135629985696428212",
+   "url": "https://x.com/voidGPT/status/2135629985696428212",
+   "handle": "voidGPT",
+   "name": "Void ■",
+   "followers": 1819,
+   "verified": true,
+   "createdAt": "2026-12-23T06:54:01.000Z",
+   "lang": "en",
+   "text": "Nano Banana 3 vs. ChatGPT Images 2.6 https://t.co/II5iSQUF6x",
+   "links": [],
+   "views": 20541,
+   "likes": 208,
+   "replies": 7,
+   "reposts": 4,
+   "quotes": 1,
+   "bookmarks": 37,
+   "conversationId": "2135629985696428212",
+   "quoted": null,
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaNHdKEbMAAG6_i.jpg",
+     "width": 2916,
+     "height": 1598
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-25T01:19:50.873Z"
+  },
+  "classified": {
+   "id": "2135629985696428212",
+   "kind": "comparison",
+   "keep": true,
+   "original": "unclear",
+   "category": "comparison",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "title_en": "Atlas browser logo: Nano Banana 3 vs. ChatGPT Images 2.6",
+   "title_zh": "Atlas 浏览器图标：Nano Banana 3 对比 ChatGPT Images 2.6",
+   "confidence": "high",
+   "titleFrom": "image"
+  },
+  "extracted": {
+   "id": "2135629985696428212",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Nano Banana 3"
+   ],
+   "summary_en": "A comparison post between Nano Banana 3 and ChatGPT Images 2.6.",
+   "summary_zh": "一条将 Nano Banana 3 与 ChatGPT Images 2.6 进行对比展示的帖子。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.79)",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.79,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.79)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-25T01:19:50.873Z"
+ }
+]

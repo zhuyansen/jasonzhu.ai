@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-24T01:17:31.000Z",
- "statsCheckedAt": "2026-12-24T01:17:31.000Z",
+ "updatedAt": "2026-12-25T01:17:22.575Z",
+ "statsCheckedAt": "2026-12-25T01:17:22.575Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -63460,6 +63460,58 @@
    }
   },
   {
+   "id": "2135689613390008531",
+   "url": "https://x.com/siogames_/status/2135689613390008531",
+   "author": {
+    "handle": "siogames_",
+    "name": "しおがめず"
+   },
+   "postedAt": "2026-12-23T10:50:57.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "中等与超高推理强度作品对比",
+    "en": "Medium vs extra-high effort work comparison"
+   },
+   "summary": {
+    "zh": "展示使用 Claude Code 分别在 Opus 5.5（中）和 Opus 5.6（超高）下生成的作品对比，作者提供了参考视频、运镜、模型和分镜，并与 Astra 6.3 进行了对比。",
+    "en": "Comparison of works generated with Opus 5.5 (medium effort) and Opus 5.6 (ultra-high effort) using Claude Code, given a reference video, camera work, model, and storyboard."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Code",
+    "Opus 5.6",
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 47323,
+    "likes": 387,
+    "replies": 12,
+    "reposts": 20,
+    "bookmarks": 383,
+    "checkedAt": "2026-12-25T01:17:22.575Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135689490706616321/img/FCyiOjxqr0bpxdsp.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135689490706616321/vid/avc1/720x1280/FRPdmEPxCsshg3R9.mp4?tag=14",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 93
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2120520207886061679",
    "url": "https://x.com/Lummox_eth/status/2120520207886061679",
    "author": {
@@ -80019,6 +80071,58 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135559028319342786",
+   "url": "https://x.com/motion_so/status/2135559028319342786",
+   "author": {
+    "handle": "motion_so",
+    "name": "Motion"
+   },
+   "postedAt": "2026-12-23T02:12:03.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "视频剪辑效果多模型对比",
+    "en": "Video editing harness comparison"
+   },
+   "summary": {
+    "zh": "对比 Opus 5.6、Opus 5.5 与 GPT 6.3 Astra 在 Motion 工具链下对同一段原始视频进行剪辑的效果，作者未公开具体提示词。",
+    "en": "Video editing comparison between Opus 5.6, Opus 5.5, and GPT 6.3 Astra using the Motion harness on the same raw video clip and edit brief."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Opus 5.6",
+    "GPT 6.3 Astra",
+    "Motion"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 33832,
+    "likes": 392,
+    "replies": 25,
+    "reposts": 25,
+    "bookmarks": 375,
+    "checkedAt": "2026-12-25T01:17:22.575Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135457435712425984/img/vvqBctACXUlxeI7U.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135457435712425984/vid/avc1/1280x720/N-9pvlds66xIP32V.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 32
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -126077,6 +126181,59 @@
    }
   },
   {
+   "id": "2135753467842998612",
+   "url": "https://x.com/vinicortezart/status/2135753467842998612",
+   "author": {
+    "handle": "vinicortezart",
+    "name": "/ Vini Cortez"
+   },
+   "postedAt": "2026-12-23T15:04:41.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "UE5体素沙盒游戏原型",
+    "en": "Voxel sandbox game prototype in UE5"
+   },
+   "summary": {
+    "zh": "作者耗时六七周在 Unreal Engine 5 中开发的类《我的世界》早期项目，使用 Opus 5.5、Opus 5.6、Fable 5.2 和 Astra 6.3 制作，并自定义了全局光照、环境光遮蔽和阴影。",
+    "en": "Early-stage custom Minecraft-like game built in Unreal Engine 5 over 6 to 7 weeks with Opus 5.5, Opus 5.6, Fable 5.2, and Astra 6.3, featuring custom GI, AO, and shadows."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Unreal Engine 5",
+    "Opus 5.6",
+    "Fable 5.2",
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15511,
+    "likes": 322,
+    "replies": 21,
+    "reposts": 12,
+    "bookmarks": 108,
+    "checkedAt": "2026-12-25T01:17:22.575Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135752010834026497/img/dv9jjv2_fCocRs79.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135752010834026497/vid/avc1/1280x720/HKuA1NrXQOV9SnJo.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 48
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2107445210011849103",
    "url": "https://x.com/MengTo/status/2107445210011849103",
    "author": {
@@ -145727,6 +145884,57 @@
    }
   },
   {
+   "id": "2135757507280949325",
+   "url": "https://x.com/ridark_eth/status/2135757507280949325",
+   "author": {
+    "handle": "ridark_eth",
+    "name": "Ridark"
+   },
+   "postedAt": "2026-12-23T15:20:44.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "models": [
+    "haiku-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "热气球节场景效果对比",
+    "en": "Balloon festival scene comparison"
+   },
+   "summary": {
+    "zh": "对比 Haiku 5.5、Sonnet 5.6 和 Opus 5.6 生成同一热气球节场景的效果，并记录了各模型的生成耗时、费用及画面差异。",
+    "en": "Comparison of balloon festival scenes generated by Haiku 5.5, Sonnet 5.6, and Opus 5.6, noting generation time, API cost, and visual differences."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sonnet 5.6",
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11230,
+    "likes": 146,
+    "replies": 23,
+    "reposts": 5,
+    "bookmarks": 37,
+    "checkedAt": "2026-12-25T01:17:22.575Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135757324505481216/img/26MY4_cqwYpHAp6Z.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135757324505481216/vid/avc1/720x900/CSqOGWq9WROZqH7M.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 16
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2115473687466201208",
    "url": "https://x.com/0xwhrrari/status/2115473687466201208",
    "author": {
@@ -145915,6 +146123,56 @@
     "width": 1278,
     "height": 720,
     "durationSec": 143
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135849009571148168",
+   "url": "https://x.com/metapreston/status/2135849009571148168",
+   "author": {
+    "handle": "metapreston",
+    "name": "Preston"
+   },
+   "postedAt": "2026-12-23T21:24:20.000Z",
+   "addedAt": "2026-12-25",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "同参考图生成效果对比",
+    "en": "Visual reference generation comparison"
+   },
+   "summary": {
+    "zh": "展示在相同提示词和视觉参考条件下，Opus 5.5 与 Opus 5.6 生成结果的对比。",
+    "en": "Side-by-side comparison of results generated by Opus 5.5 and Opus 5.6 using the same prompt and visual reference."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 11220,
+    "likes": 138,
+    "replies": 10,
+    "reposts": 3,
+    "bookmarks": 84,
+    "checkedAt": "2026-12-25T01:17:22.575Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135848750166028288/img/uKVNEi24ldASmzfI.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135848750166028288/vid/avc1/1280x720/WolACC827pZbLIGt.mp4?tag=29",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 82
    },
    "evidence": {
     "via": "daily",
