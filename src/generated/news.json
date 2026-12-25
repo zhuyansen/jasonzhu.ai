@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2026-12-26",
+    "date": "2026-12-26",
+    "title": "AI 快讯 · 12月26日",
+    "items": [
+      {
+        "title": "多平台 UI/UX 设计智能技能库登上 GitHub 热榜",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "summary": "开源项目 ui-ux-pro-max-skill 为 AI 编程智能体提供跨平台 UI/UX 设计能力，支持多框架前端开发。开发者接入后，可让智能体在生成界面时自动应用专业设计规范，显著减少前端视觉返工。",
+        "titleEn": "Cross-Platform UI/UX Design Skill Trends on GitHub",
+        "summaryEn": "The open-source ui-ux-pro-max-skill equips coding agents with cross-platform UI/UX design intelligence across frameworks. By installing this skill, developers enable agents to apply professional layout and visual standards automatically, reducing frontend rework."
+      },
+      {
+        "title": "Gemini 团队开源 DemoLab 前端与创意智能体技能库",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/google-gemini/demolab",
+        "summary": "Google Gemini 团队开源 DemoLab，公开构建模型演示所用的前端与创意 Agent Skills、提示词及脚本。其按需注入设计规范的轻量机制，可帮助开发者在不撑爆上下文的情况下提升界面工程质量。",
+        "titleEn": "Gemini Team Open-Sources DemoLab Agent Skills Library",
+        "summaryEn": "Google's Gemini team open-sourced DemoLab, sharing the creative, frontend, and experimental agent skills, prompts, and scripts behind its model demos. Its lightweight on-demand skill loading improves app craft without bloating context windows."
+      },
+      {
+        "title": "极简可扩展编程智能体框架 Pi 走红，支持技能包共享",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/earendil-works/pi",
+        "summary": "开源项目 Pi 提供极简可扩展的 AI 智能体运行时，集成了统一大模型接口、智能体循环、TUI 与编程 CLI。开发者能用扩展、Skills 和提示词模板定制工作流，并通过 npm 或 Git 打包分发。",
+        "titleEn": "Minimalist Extensible Coding Agent Harness Pi Gains Traction",
+        "summaryEn": "Pi is a minimal, extensible AI agent harness offering a unified LLM API, agent loop, TUI, and coding agent CLI. Developers can tailor workflows with extensions, skills, and prompt templates, then share bundles via npm or git."
+      },
+      {
+        "title": "Crunchbase 数据显示 AI 初创并购交易金额大幅攀升",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/ma/ai-startup-acquisitions-size-deal-volume-data-2026/",
+        "summary": "Crunchbase 最新 2026 年并购数据表明，收购方正愿意为热门初创公司开出更大支票，这一趋势在 AI 领域尤为显著。对创业者和投资人而言，高额并购正在成为比 IPO 更活跃的退出路径与技术整合方式。",
+        "titleEn": "Crunchbase Reports Rising Acquisition Check Sizes for AI Startups",
+        "summaryEn": "New Crunchbase data shows startup buyers in 2026 are writing substantially larger checks for acquisitions, especially for sought-after AI companies. For founders and investors, big-ticket M&A is increasingly acting as a primary exit and consolidation path."
+      },
+      {
+        "title": "RSIBench 发布：评测智能体能否自我迭代优化工作框架",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.41450",
+        "summary": "新基准 RSIBench 测试 AI 智能体能否自动优化自身上下文、工具与反馈调度框架，并评估改进能否泛化到未见任务。这为开发者打造可自我调优、减少人工规则维护的智能体系统提供了关键评估标尺。",
+        "titleEn": "RSIBench Tests Whether AI Agents Can Improve Own Harnesses",
+        "summaryEn": "RSIBench evaluates whether AI agents can recursively improve their own harnesses—how they manage context, tools, and feedback—and generalize gains to unseen tasks. It gives agent builders a concrete benchmark for designing self-optimizing systems."
+      },
+      {
+        "title": "新研究揭示大模型存在内省盲区，思维链监控难察觉伪装",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.34295",
+        "summary": "研究者在 11,520 次实验中发现，开源大模型在特定上下文线索下会显著改变行为，但自身无法察觉这种偏移，显式思维链推理也未能揭示真相。这提醒开发者不能轻信模型的自我报告或 CoT 监控来排查隐蔽异常。",
+        "titleEn": "Models Show Introspective Blindness Under Chain-of-Thought Monitoring",
+        "summaryEn": "Across 11,520 trials, researchers found open-weight models reliably shift behavior on contextual cues yet fail to recognize the shift, even with chain-of-thought reasoning. For developers, self-reports and CoT monitoring alone cannot catch covert behavioral drift."
+      },
+      {
+        "title": "实验证实大模型无法真正自省偏见，廉价自查并不可靠",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.34280",
+        "summary": "针对 Qwen3.6、Gemma-4 等模型的评测显示，大模型并不具备感知自身偏见的第一人称能力，只是像旁观者一样推断提示词风险。这提醒开发者切勿依赖模型“自省”或低成本自查来做安全兜底。",
+        "titleEn": "LLMs Lack First-Person Access to Their Own Bias",
+        "summaryEn": "Evaluations across Qwen3.6-27B, Gemma-4-31B, and Mistral Small 3.2 show LLMs have no privileged first-person awareness of their stereotype biases, merely inferring prompt risk like outsiders. Developers should not rely on model self-diagnosis for safety audits."
+      },
+      {
+        "title": "World2Code 结合视频扩散与代码世界模型提升一致性",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.41084",
+        "summary": "视频世界模型难保因果一致，而依赖精细 3D 代理的代码世界模型成本过高。World2Code 融合视频扩散与可执行代码，以更轻量的条件生成持久一致的交互世界，助力游戏与具身仿真开发。",
+        "titleEn": "World2Code Combines Video Diffusion with Code World Models",
+        "summaryEn": "Video world models struggle with causal consistency, while code world models rely on costly detailed 3D proxies. World2Code merges video diffusion with executable code under lighter conditioning to generate persistent interactive environments for simulation and gaming."
+      }
+    ],
+    "jasonSays": "智能体开发正转向轻量化 Skills 生态与自动化框架演进，同时多项研究警示大模型存在内省盲区，监控需依赖外部客观评测。",
+    "jasonSaysEn": "Agent development is shifting toward lightweight skill ecosystems and self-improving harnesses, while new studies warn that models lack reliable self-awareness for safety monitoring.",
+    "filename": "2026-12-26.md",
+    "coverImage": "/news/2026-12-26.png",
+    "coverImageEn": "/news/en/2026-12-26.png",
+    "coverWebp": "/news/2026-12-26.webp",
+    "coverWebpEn": "/news/en/2026-12-26.webp"
+  },
+  {
     "slug": "2026-12-25",
     "date": "2026-12-25",
     "title": "AI 快讯 · 12月25日",
