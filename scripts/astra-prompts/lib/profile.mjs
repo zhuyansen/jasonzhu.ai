@@ -81,5 +81,5 @@ export const JEV_PROFILE = {
 };
 
 /** 官方和平台账号：发的是官方演示或平台推广，按收录标准不收 */
-const PLATFORM_HANDLES = new Set(["openai", "openaidevs", "chatgptapp", "openainewsroom", "sama", "gdb", "lmarena_ai", "higgsfield_ai", "fal", "replicate", "openrouterai", "vercel", "github"]);
+const PLATFORM_HANDLES = new Set(["openai", "openaidevs", "chatgptapp", "openainewsroom", "sama", "gdb", "lmarena_ai", "higgsfield_ai", "fal", "replicate", "openrouterai", "vercel", "github", "sumusgame"]);
 export const isPlatformAccount = (handle) => PLATFORM_HANDLES.has(String(handle || "").toLowerCase());

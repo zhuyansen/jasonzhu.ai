@@ -1,8 +1,11 @@
 {
- "_note": "每日收录作品的人工把关（同 Gemini 库）：dropCase 下架 {推文ID: 原因}，dropPrompt 去掉提示词，promptText 换成原帖里的另一段原文，title {ID: [中文, 英文]}，category {ID: 题材}。种子的下架写在 seed-curation.json 的 dropSeed。2026-12-17 上线前：36 个标题只写了「一次生成的作品」「Three.js 3D 场景」这类话、看不出做的是什么的，看过视频封面换成作品本身（33 个改了，3 个看不出保持原样），顺带改了 11 个题材；下架 2 条转帖（剪电视转播、演出录像的不下架：库里已有梅西进球分析、Hendrix 吉他教学这类，标准保持一致，要不要只收作者自己素材的等 Jason 定）。 include：收录规则拦下、但 Jason 点名要收的（12-17「都收」4 条），由 include.mjs 写进 candidates / classified / extracted。",
+ "_note": "每日收录作品的人工把关（同 Gemini 库）：dropCase 下架 {推文ID: 原因}，dropPrompt 去掉提示词，promptText 换成原帖里的另一段原文，title {ID: [中文, 英文]}，category {ID: 题材}。种子的下架写在 seed-curation.json 的 dropSeed。2026-12-17 上线前：36 个标题只写了「一次生成的作品」「Three.js 3D 场景」这类话、看不出做的是什么的，看过视频封面换成作品本身（33 个改了，3 个看不出保持原样），顺带改了 11 个题材；下架 2 条转帖（剪电视转播、演出录像的不下架：库里已有梅西进球分析、Hendrix 吉他教学这类，标准保持一致，要不要只收作者自己素材的等 Jason 定）。 include：收录规则拦下、但 Jason 点名要收的（12-17「都收」4 条），由 include.mjs 写进 candidates / classified / extracted。 12-26：下架 @SumusGame（sumus.ai 自家账号）3 条产品演示，账号加进 PLATFORM_HANDLES。",
  "dropCase": {
   "2131465283864764802": "转帖：发的是 @sharifshameem 的苏特罗浴场复原（同一段视频，原帖 2131470229683548483 已收），正文没说是自己做的",
-  "2131467757418131498": "转帖：发的是 @sharifshameem 的苏特罗浴场复原（同一段视频，原帖 2131470229683548483 已收），正文没说是自己做的"
+  "2131467757418131498": "转帖：发的是 @sharifshameem 的苏特罗浴场复原（同一段视频，原帖 2131470229683548483 已收），正文没说是自己做的",
+  "2135686311734567041": "平台推广：sumus.ai 自家账号 @SumusGame 发的产品演示（「Built with Sumus × GPT-6.3 Astra」，附免费试用链接）。平台账号按收录规则不收；12-25/26 终审对这个账号的 5 条帖子判法不一（3 收 2 否），12-26 统一下架，账号加进 lib/profile.mjs 的 PLATFORM_HANDLES",
+  "2136006273221140883": "平台推广：sumus.ai 自家账号 @SumusGame 的产品发布帖（「Introducing Sumus ✖️ GPT-6.3 Astra」，附注册链接）。平台账号按收录规则不收，12-26 统一下架（见 2135686311734567041）",
+  "2136006529610609144": "平台推广：sumus.ai 自家账号 @SumusGame 的产品发布帖（「Introducing Sumus ✖️ GPT-6.3 Astra」，附注册链接）。平台账号按收录规则不收，12-26 统一下架（见 2135686311734567041）"
  },
  "dropPrompt": {},
  "promptText": {},
