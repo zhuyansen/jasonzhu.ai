@@ -227,7 +227,7 @@ const DELIVERABLE_PILLARS_ZH = [
     eyebrow: "03 · 第一笔海外变现",
     title: "500 粉直通商单，打通收入闭环",
     desc: "不画“年入百万”大饼。X 粉丝到 500 即可对接 GoSail Lab 出海 AI 品牌商单（已落地 15+ 期），先拿到第一笔真实回款。",
-    tags: ["GoSail Lab MCN", "500 粉门槛", "首单变现"],
+    tags: ["GoSail Lab 商单", "500 粉门槛", "首单变现"],
   },
 ];
 
@@ -251,7 +251,7 @@ const DELIVERABLE_PILLARS_EN = [
     eyebrow: "03 · First Dollar Online",
     title: "Unlock paid AI sponsorships from 500 followers",
     desc: "No hype promises. Reach 500 followers on X and access GoSail Lab campaigns (15+ executed) to earn back your membership fast.",
-    tags: ["GoSail Lab MCN", "500+ Followers", "Paid Campaigns"],
+    tags: ["GoSail Lab Campaigns", "500+ Followers", "Paid Campaigns"],
   },
 ];
 

@@ -111,8 +111,8 @@ function buildSiteJsonLd(lang: Locale) {
       : "GoSail Club Community & Enterprise AI Training",
     provider: person,
     description: isZh
-      ? "AI 出海、X 增长变现与 GEO 实战社群（GoSail Club），以及企业 AI 培训、GoSail Lab MCN 商单合作与跨境出海技术咨询。"
-      : "Going-global indie SaaS community (GoSail Club), enterprise AI workflow training (Claude Code & Cursor), MCN partnerships, and cross-border technical consulting.",
+      ? "AI 出海、X 增长变现与 GEO 实战社群（GoSail Club），以及企业 AI 培训、GoSail Lab 出海营销合作与跨境出海技术咨询。"
+      : "Going-global indie SaaS community (GoSail Club), enterprise AI workflow training (Claude Code & Cursor), GoSail Lab marketing partnerships, and cross-border technical consulting.",
     offers: {
       "@type": "Offer",
       name: isZh ? "GoSail Club 年度会员" : "GoSail Club Annual Membership",

@@ -50,8 +50,8 @@ export default async function ContactPage({
       </h1>
       <p className="text-gray-600 mb-8 leading-relaxed">
         {isZh
-          ? "无论是企业 AI 实战内训、独立开发者出海架构咨询、MCN 商业推广还是 GoSail Club 启航会会员答疑，都可以通过以下方式直接联系我（工作日通常 24 小时内回复）。"
-          : "Reach out directly for enterprise AI training, indie founder going-global consulting, MCN partnerships, or GoSail Club membership inquiries."}
+          ? "无论是企业 AI 实战内训、独立开发者出海架构咨询、出海营销合作还是 GoSail Club 启航会会员答疑，都可以通过以下方式直接联系我（工作日通常 24 小时内回复）。"
+          : "Reach out directly for enterprise AI training, indie founder going-global consulting, go-global marketing partnerships, or GoSail Club membership inquiries."}
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">

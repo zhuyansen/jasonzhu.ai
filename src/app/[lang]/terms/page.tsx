@@ -51,8 +51,8 @@ export default async function TermsPage({
           </h2>
           <p className="text-gray-600 leading-relaxed">
             {isZh
-              ? "JasonZhu.AI 是 Jason Zhu 的个人网站，提供 AI 相关的博客文章、工具推荐、行业快讯等内容服务，以及企业 AI 培训、MCN 合作、技术咨询等专业服务。"
-              : "JasonZhu.AI is Jason Zhu's personal website, providing AI-related blog posts, tool recommendations, industry news, as well as professional services including enterprise AI training, MCN collaboration, and technical consulting."}
+              ? "JasonZhu.AI 是 Jason Zhu 的个人网站，提供 AI 相关的博客文章、工具推荐、行业快讯等内容服务，以及企业 AI 培训、出海营销合作、技术咨询等专业服务。"
+              : "JasonZhu.AI is Jason Zhu's personal website, providing AI-related blog posts, tool recommendations, industry news, as well as professional services including enterprise AI training, go-global marketing partnerships, and technical consulting."}
           </p>
         </section>
 
