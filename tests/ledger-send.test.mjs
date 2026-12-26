@@ -52,3 +52,24 @@ test("sendWithLedger records a failure instead of sending when the audience come
   assert.equal(state.batches.length, 0);
   assert.equal(state.ledger.at(-1).status, "failed");
 });
+
+// 2026-12-25 的事故，两条路都要挡住：第一次发，和账本里那批没发出去的补发
+test("sendWithLedger never hands the mail service a malformed address", async () => {
+  const { state, deps } = fakes([row(1), row(2, { email: "ab@c.d" }), row(3)]);
+  const code = await quiet(() => sendWithLedger(job(), deps));
+  assert.equal(code, 0);
+  assert.deepEqual(state.batches.flatMap((b) => b.emails).map((e) => e.to), ["reader1@gmail.com", "reader3@gmail.com"]);
+  assert.equal(state.ledger.at(-1).total, 2);
+});
+
+test("a batch the mail service refused is retried without the malformed address", async () => {
+  const rows = [row(1), row(2, { email: "ab@c.d" }), row(3)];
+  const refused = { status: "failed", attempts: 1, total: 3, sent: 0, pending: [{ key: "test/issue/batch-01", ids: rows.map((r) => r.id) }], error: "batch-01: 422 validation_error Invalid `to` field." };
+  const { state, deps } = fakes(rows);
+  deps.readLedger = async () => refused;
+  const code = await quiet(() => sendWithLedger(job(), deps));
+  assert.equal(code, 0);
+  assert.deepEqual(state.batches.map((b) => [b.key, b.emails.map((e) => e.to)]), [["test/issue/batch-01", ["reader1@gmail.com", "reader3@gmail.com"]]]);
+  const last = state.ledger.at(-1);
+  assert.deepEqual({ status: last.status, sent: last.sent, dropped: last.dropped }, { status: "sent", sent: 2, dropped: 1 });
+});

@@ -84,7 +84,7 @@ def digest_email(yd):
     if st == "sent":
         if e.get("manual_fix"):
             return f"✅ {head}：人工标记为发完（账本里确认发出 {e.get('sent')}/{e.get('total')}）", None
-        drop = f"，{e['dropped']} 人补发前退订或被挤出最新 1000 个、没补发" if e.get("dropped") else ""
+        drop = f"，{e['dropped']} 人补发前退订或地址不合格式、没补发" if e.get("dropped") else ""
         return f"✅ {head}：已发 {e.get('sent')}/{e.get('total')}{drop}", None
     if st == "skipped":
         return f"⏭ {head}：按要求不发（手动跑选了 skip_email）", None
