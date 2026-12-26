@@ -1,1 +1,3441 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2136053344099873233",
+   "url": "https://x.com/ch99688876/status/2136053344099873233",
+   "handle": "ch99688876",
+   "name": "競馬予想家waka🐴",
+   "followers": 217,
+   "verified": false,
+   "createdAt": "2026-12-24T10:56:17.000Z",
+   "lang": "ja",
+   "text": "2026有馬記念展開予想（枠順確定後）\n作成者：GPT 6.3 Astra https://t.co/9PhG0TokYe",
+   "links": [],
+   "views": 1042280,
+   "likes": 2336,
+   "replies": 2,
+   "reposts": 78,
+   "quotes": 10,
+   "bookmarks": 1703,
+   "conversationId": "2136053344099873233",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136053261899841536/vid/avc1/1280x720/F8Gc1jaxam_aBgdk.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136053261899841536/img/CM77UqtwausrBBBG.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 72
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136053344099873233",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "sim",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "2026 Arima Kinen race pace prediction",
+   "title_zh": "2026有马纪念赛马走势预测",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136053344099873233",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "An Arima Kinen 2026 horse race pace and outcome prediction attributed to GPT 6.3 Astra, accompanied by post-draw race commentary in the thread.",
+   "summary_zh": "由 GPT 6.3 Astra 生成的 2026 年有马纪念赛马展开预测，作者还在回复串中补充了具体马匹走势分析。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.06)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.06,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.06)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [
+   "有馬記念、①クロワデュノールの最内は得か？\n\n僕が見るのは、４角の⑦コスモキュランダ。\n⑧メイショウタバルを追いかけると、③エコロディノスの後ろで待つクロワに出口ができる。\n\n逆に⑦が待ったら、外の⑪レガレイラに注目。残り1,000mと４角をスローで。 https://t.co/bjSJwgQ0lD"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136167833604362558",
+   "url": "https://x.com/AravSrinivas/status/2136167833604362558",
+   "handle": "AravSrinivas",
+   "name": "Aravind Srinivas",
+   "followers": 1176566,
+   "verified": true,
+   "createdAt": "2026-12-24T18:31:14.000Z",
+   "lang": "en",
+   "text": "Perplexity Computer connected to cloud GPUs recreated six everyday moments in extreme macro, from graphite breaking away as a pencil writes to a matchstick igniting. A swarm of Astra 6.3 and Opus 5.6 agents built a custom hardware-accelerated path tracer from scratch using C++, CUDA and NVIDIA OptiX, without a game engine. The swarm studied publicly available research papers on material strength and fracture mechanics, wrote custom physics solvers and shaders, and simulated everything from ink transferring off a rotating ballpoint to 993 individual nylon filaments stretching and snapping under a blade.\n\n$1430, 7 hours on rented cloud GPUs.",
+   "links": [],
+   "views": 278752,
+   "likes": 1947,
+   "replies": 102,
+   "reposts": 123,
+   "quotes": 29,
+   "bookmarks": 805,
+   "conversationId": "2136167833604362558",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136167747310800896/vid/avc1/1280x720/y5_VexE3WAWKpGxc.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136167747310800896/img/m9aHkBoJgYc4gvx-.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 45
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136167833604362558",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "physics",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Perplexity Computer",
+    "Opus 5.6",
+    "C++",
+    "CUDA",
+    "NVIDIA OptiX"
+   ],
+   "title_en": "Extreme macro object simulation",
+   "title_zh": "微距物体物理模拟",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136167833604362558",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Perplexity Computer",
+    "Opus 5.6",
+    "C++",
+    "CUDA",
+    "NVIDIA OptiX"
+   ],
+   "summary_en": "A swarm of Astra 6.3 and Opus 5.6 agents on Perplexity Computer built a C++, CUDA, and NVIDIA OptiX path tracer from scratch to simulate six macro scenes in 7 hours for $1,430.",
+   "summary_zh": "借助 Perplexity Computer 与云端 GPU，Astra 6.3 和 Opus 5.6 多智能体用 C++、CUDA 与 NVIDIA OptiX 从零编写路径追踪器及物理求解器，耗时 7 小时、花费 1430 美元模拟六个微距物理场景。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.84)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.84,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.84)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136061826496602143",
+   "url": "https://x.com/JamesMalsawm/status/2136061826496602143",
+   "handle": "JamesMalsawm",
+   "name": "James Malsawm",
+   "followers": 11301,
+   "verified": true,
+   "createdAt": "2026-12-24T11:30:00.000Z",
+   "lang": "en",
+   "text": "ladyboy detector for Thailand with astra 6.3\n\ndare to call this AI slop now 🤯 https://t.co/vGVabfBr7F",
+   "links": [],
+   "views": 183197,
+   "likes": 878,
+   "replies": 89,
+   "reposts": 67,
+   "quotes": 13,
+   "bookmarks": 386,
+   "conversationId": "2136061826496602143",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135566887274590208/vid/avc1/1280x720/rp9c1agtbB71mTek.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135566887274590208/img/tZGHsBhlBolXejyG.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 27
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136061826496602143",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "ui",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Detector app for Thailand",
+   "title_zh": "面向泰国的识别检测应用",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136061826496602143",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Creator built a ladyboy detector for Thailand using GPT-6.3 Astra.",
+   "summary_zh": "作者使用 GPT-6.3 Astra 制作了一个面向泰国的“人妖检测器”。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.20)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.2,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低",
+   "审核拿不准：Jev: commentary (作品 0.20)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136019594099777977",
+   "url": "https://x.com/mysterymoid/status/2136019594099777977",
+   "handle": "mysterymoid",
+   "name": "͓̽c͓͓̽̽z͓̽a͓͓̽̽r͓̽",
+   "followers": 694,
+   "verified": true,
+   "createdAt": "2026-12-24T08:42:11.000Z",
+   "lang": "en",
+   "text": "i recently bought a pair of @rayneo_global GT Max AR glasses & these things are awesome, I have been playing GTA 6 in Augmented Reality for hours.\n\nthe only issue i had was getting the software to work with my laptop (ASUS Zephyrus G16). I wanted a virtual customizable universe, and the vertoxr app was an unusable software so with the help of Astra 6.3 i ended up vibe coding my own app\n\ni’m dropping it for free, i’m in no shape or form knowledgeable about this sort of thing, but with the help of AI I was able to elevate something I purchased to another level\n\nGT Max Desk is free & open source\n\nWindows 11 + a virtual universe display driver",
+   "links": [],
+   "views": 141841,
+   "likes": 166,
+   "replies": 5,
+   "reposts": 8,
+   "quotes": 0,
+   "bookmarks": 31,
+   "conversationId": "2136019594099777977",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136019542073638912/vid/avc1/1280x720/QGm0yl_j7jprn1cv.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136019542073638912/img/5A_DoR0b-9FgMnDi.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 72
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136019594099777977",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "ui",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Virtual desktop app for AR glasses",
+   "title_zh": "AR眼镜虚拟桌面应用",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136019594099777977",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Creator used GPT-6.3 Astra to build GT Max Desk, a free open-source Windows 11 virtual display driver and multi-monitor app for RayNeo GT Max AR glasses.",
+   "summary_zh": "作者用 GPT-6.3 Astra 开发了免费开源的 Windows 11 虚拟显示器驱动及多屏应用 GT Max Desk，用于适配 RayNeo GT Max AR 眼镜。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.81)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.81,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.81)"
+  ],
+  "thread": [
+   "https://gt-max-desk.still-myna-2866.chatgpt.site",
+   "i don’t even need my TVs or the 2 ultrawides i had for my physical setup anymore\n\ni basically have a private 300-inch screen in my pocket, up to 120 Hz & I can modify it to whatever I please\n\ni can use it with my phone, laptop & my PS5 with a powered HDMI to USB-C adapter. no battery to charge on the glasses\n\n2 ultrawides stacked with a portrait on each side & my laptop is solely the control panel\n\ni can adjust the zoom, the curve & even how far i have to turn my head\n\nit all runs locally on my G16 & i feel no input delay",
+   "i added presets for racing, trading, movies etc. & you can customize them or save your own\n\nYou could lock every monitor down and view them all at once, you could be inside the virtual universe and view different monitors by turning your head etc.\n\nfor racing i wanted the 2 side monitors tilted in like the side windows of a car",
+   "i genuinely think these could eliminate the need for a lot of physical monitors in the future\n\ni definitely recommend the glasses. for what they cost the value is simply insane\n\n&amp; i’m not getting paid in any shape or form to say this https://t.co/GtqgOnVuKI"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135930717792309732",
+   "url": "https://x.com/cellinlab/status/2135930717792309732",
+   "handle": "cellinlab",
+   "name": "Cell 细胞",
+   "followers": 36848,
+   "verified": true,
+   "createdAt": "2026-12-24T02:49:01.000Z",
+   "lang": "zh",
+   "text": "这特么 连 声音都是 GPT-6.3 Astra 用最新 OpenAI 能力实现的…\n\n所以，视频模型是走了一些弯路吗？！ https://t.co/2vpIYkUHM5",
+   "links": [],
+   "views": 76024,
+   "likes": 304,
+   "replies": 18,
+   "reposts": 13,
+   "quotes": 5,
+   "bookmarks": 96,
+   "conversationId": "2135930717792309732",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135904676377964544/vid/avc1/1280x720/bGWyp-1N968tB_Dv.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135904676377964544/img/xnBi5y7T5SA94eiE.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135930717792309732",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "video",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Audio creation",
+   "title_zh": "音频创作",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2135930717792309732",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Creator notes that even the audio in the demo was implemented by GPT-6.3 Astra using new OpenAI capabilities, questioning whether video models took a detour.",
+   "summary_zh": "作者表示演示中的声音也是 GPT-6.3 Astra 利用最新 OpenAI 能力实现的，并质疑视频模型是否走了弯路。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.12)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.12,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.12)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136156198542180446",
+   "url": "https://x.com/HypeOnHaber/status/2136156198542180446",
+   "handle": "HypeOnHaber",
+   "name": "HypeON Haber",
+   "followers": 878226,
+   "verified": true,
+   "createdAt": "2026-12-24T17:45:00.000Z",
+   "lang": "tr",
+   "text": "Bir yazılımcı Tayland Tatili yapan erkekler için ladyboy dedektörü tasarladı.\n\n GPT-6.3 Astra'dan ilham alarak yeni nesil bir takip sistemi geliştirdiğini duyurdu. \n\nSistem, tespit edilen her hedefe ayrı bir kimlik numarası atayarak hareketlerini analiz edebiliyor ve tüm verileri canlı 3D radar ekranı üzerinden görselleştiriyor.\n\n Geliştirilen teknoloji, gerçek zamanlı takip ve hareket analizi alanında dikkat çekti.",
+   "links": [],
+   "views": 75221,
+   "likes": 204,
+   "replies": 13,
+   "reposts": 8,
+   "quotes": 0,
+   "bookmarks": 152,
+   "conversationId": "2136156198542180446",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136154062387093504/vid/avc1/1280x720/ffNO3hNs8TRl8qDP.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136154062387093504/img/5KWSkQtQBbaCoLTI.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 27
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136156198542180446",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "sim",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Radar tracking system",
+   "title_zh": "雷达追踪系统",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136156198542180446",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Report on a developer who built a real-time tracking and 3D radar movement-analysis system inspired by GPT-6.3 Astra as a ladyboy detector for travelers to Thailand.",
+   "summary_zh": "报道称一名开发者受 GPT-6.3 Astra 启发制作了一套可进行实时追踪与 3D 雷达动作分析的泰国“人妖检测器”系统。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: repost (作品 0.05)",
+   "jev": {
+    "kind": "repost",
+    "pIn": 0.05,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: repost (作品 0.05)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136060181960335655",
+   "url": "https://x.com/eta1ia/status/2136060181960335655",
+   "handle": "eta1ia",
+   "name": "Shimogauchi.R",
+   "followers": 1489,
+   "verified": true,
+   "createdAt": "2026-12-24T11:23:28.000Z",
+   "lang": "ja",
+   "text": "Tripo + GPT-6.3 Astra + Nano Banana3 だけで、綺麗に動かせる3Dキャラが作れました！ 手順をまとめてあります！\n#tripo #pr https://t.co/tQktEENVVb",
+   "links": [],
+   "views": 72302,
+   "likes": 1026,
+   "replies": 5,
+   "reposts": 73,
+   "quotes": 6,
+   "bookmarks": 1179,
+   "conversationId": "2136060181960335655",
+   "quoted": {
+    "id": "2136059609727356935",
+    "handle": "eta1ia",
+    "text": "https://x.com/i/article/2135311618292736000"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136059938489454592/vid/avc1/480x854/fB14Z9in_gZ3fjXW.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136059938489454592/img/2ofzzJ0pgViB3Uk6.jpg",
+     "width": 480,
+     "height": 854,
+     "durationSec": 58
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136060181960335655",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Tripo",
+    "Nano Banana 3",
+    "Opus 5.6"
+   ],
+   "title_en": "3D character animation",
+   "title_zh": "3D角色动画",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136060181960335655",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Tripo",
+    "Nano Banana 3",
+    "Opus 5.6"
+   ],
+   "summary_en": "Creator built an animated 3D character using Tripo for modeling, Nano Banana 3 for vowel mouth shapes fed into GPT-6.3 Astra, noting Opus 5.6 works with prompts alone.",
+   "summary_zh": "作者结合 Tripo 建模、Nano Banana 3 生成元音口型图并输入 GPT-6.3 Astra 制作了可动 3D 角色，并提到 Opus 5.6 仅靠提示词即可实现。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.49)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.49,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.49)"
+  ],
+  "thread": [
+   "Tripo を活用して3Dキャラモデルを作ってみました。\n\n元々は Astra の Persistent Mode だけでどうにかしようとしていたのですが、造形の満足度を100%に近づける、破綻なく動かすといった観点では Tripo を使うことでかなり精度良くできました。\n\nTripo",
+   "@Dev96503627 With Opus 5.6, it works pretty well with just prompts. For 6.3 Astra, I think generating mouth shapes for a few different vowels in Nano Banana 3 and feeding those in works well."
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136146840915730487",
+   "url": "https://x.com/AllegrettoJP/status/2136146840915730487",
+   "handle": "AllegrettoJP",
+   "name": "あれぐれっと",
+   "followers": 744,
+   "verified": true,
+   "createdAt": "2026-12-24T17:07:49.000Z",
+   "lang": "ja",
+   "text": "Opus 5.6は3Dが得意です→1枚目 「はあ！？💢 なんなんだよこの学園ハンサムは！ 専門学校入学したてレベルかよ！？」\n↓\nワイ「Opusよ、お前に絵や美術の才能はない。その代わり理詰めや計算は得意だろう？ 自動車のデザインのアプローチや幾何学や服飾の素材や縫製技術などから理詰めでプロシージャルに構築するんだ」\n↓\n2日後：2枚目→3Dモデリングの工業化アプローチが完成してしまう\n\n世界で同時多発的にやってはいるんだろうけど\nこんなもんオープンにしたら仕事無くなる人いそうだから\n下手にオープンにできない感じになりそう\n\n3枚目：Astra 6.3が出力した設定画を与えて1枚目が出来上がったという…",
+   "links": [],
+   "views": 67710,
+   "likes": 542,
+   "replies": 2,
+   "reposts": 50,
+   "quotes": 2,
+   "bookmarks": 827,
+   "conversationId": "2136146840915730487",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136145757455728640/vid/avc1/720x1424/yn19TkPAIUBTjE5_.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136145757455728640/img/oo3zQUPX1kA2QW2c.jpg",
+     "width": 818,
+     "height": 1618,
+     "durationSec": 17
+    },
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136146354326089729/vid/avc1/720x1030/1RapcNl26hbQhNp7.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136146354326089729/img/Ly3OYHfLTxFipNFc.jpg",
+     "width": 1140,
+     "height": 1632,
+     "durationSec": 19
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaUd8JgaYAAiUHR.jpg",
+     "width": 2172,
+     "height": 724
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136146840915730487",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "title_en": "Industrial design modeling",
+   "title_zh": "工业设计建模",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136146840915730487",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "summary_en": "The creator gave Opus 5.6 a character sheet made by Astra 6.3 to build a 3D model, then directed it over two days to use procedural modeling based on geometry and garment principles.",
+   "summary_zh": "作者将 Astra 6.3 生成的设定画交给 Opus 5.6 制作 3D 模型，随后在两天内引导其依据几何、汽车设计及服装缝制原理进行程序化建模。",
+   "note": "No prompt was shared for Astra 6.3; the quoted instruction in the post was directed to Opus 5.6."
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.71)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.71,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.71)"
+  ],
+  "thread": [
+   "これが完成したら、今のVTuberの「3D化は数百万円するめちゃくちゃお金がかかるみんなの夢」から設定画があれば1日でできる個人でも誰でも作れる当たり前のものになる",
+   "頭部モデルの顔については、実は人体と同じで表情筋があって、ほおのふくらみだけでなく、ほうれい線や口蓋の起伏なんかも、3Dモデラーや原型師が言語化できていないだけで、見えない程度になだらかな丘をつくっている、というイメージで整地すると「らしく」なるというノウハウ変えられた。言語化できていないものはAIもできないのだけど、おそらく何度もデッサンしたり経験則からそのようなことを専門家たちはやっていたのだろう、と推測する"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136054748658987188",
+   "url": "https://x.com/maxt3chno/status/2136054748658987188",
+   "handle": "maxt3chno",
+   "name": "Max",
+   "followers": 2557,
+   "verified": true,
+   "createdAt": "2026-12-24T11:01:52.000Z",
+   "lang": "en",
+   "text": "Did Google quietly route Neon to Neon 2 in Antigravity??\n\none is Astra 6.3, one is \"Neon\", same Blender prompt:\n\n- Astra 6.3 X-HIGH: 54m, 2% ($100)\n- Neon X-HIGH: 57m, 9% ($20)\n\nknew Neon cooks in 3D, but it's &gt; Astra here\n\nare the rumors true? is Google about to drop a new GOAT? https://t.co/s6cQi6YVk7",
+   "links": [],
+   "views": 64552,
+   "likes": 648,
+   "replies": 53,
+   "reposts": 27,
+   "quotes": 7,
+   "bookmarks": 239,
+   "conversationId": "2136054748658987188",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136054542160527360/vid/avc1/720x970/NGAo6Kq-5kz-QZ-f.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136054542160527360/img/n67z5_x8Qvc6pHuR.jpg",
+     "width": 2160,
+     "height": 2912,
+     "durationSec": 20
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136054748658987188",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": true,
+   "tools": [
+    "Neon",
+    "Antigravity",
+    "Blender"
+   ],
+   "title_en": "Blender scene rendering",
+   "title_zh": "Blender场景渲染",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136054748658987188",
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/maxt3chno/status/2136055123688231173",
+    "text": "Build a finished, editable Blender scene from the attached **Crimson Katana in a Shadowed Atelier.png** (1672 × 941). Recreate the dark patterned steel, restrained crimson light, braided cord, carved fittings, black wooden stand and the quiet room surrounding them. A blind audience will compare this work with a human artist’s entry. The scene must withstand a close inspection and a complete camera orbit.\n\n**Use EEVEE from the first lighting test through final delivery.** Make one high-quality master scene. Keep EEVEE active when saving the file. The artist will open this project to render motion on their own computer. Do not build a Cycles master, convert a copy at the end or reduce the artwork to meet a guessed hardware budget.\n\nDeliver **one 3840 × 2160 hero still** and a packed **.blend** with a restrained eight-second loop. Animate only the paper lantern’s light and the crimson shimmer inside the blade and scabbard, including their resulting reflections and light spill. Keep the camera and every physical object still. Do not render a video, queue Render Animation, create a preview movie or render an image sequence.\n\n## 1. Art direction\n\nThe room is cold and still. A narrow silver reflection runs along the dark steel. Just below it, a deep red line seems to move under the metal’s grain. The scabbard answers more faintly, while a paper lantern breathes behind the bonsai. The red must feel embedded in the surfaces. The scene should still make a beautiful portrait of craftsmanship with every emission control turned off.\n\nUse the supplied image for observation and comparison only. Model all visible forms from scratch, including the room and everything seen in reflections. Original scripts, editable curves, Geometry Nodes and self-authored materials are welcome. Exclude premade assets, scans, image-to-mesh output, projected photographs, AI image backgrounds, billboards, matte paintings and composited scenery. Keep the sword a fictional decorative display piece.\n\n## 2. Establish the composition\n\nUse a 16:9 hero camera with a moderate telephoto perspective. Look across the stone slab from slightly above. The blade points left and rises gently toward the wrapped handle at upper right. The scabbard sits below, its open end toward the left. Keep the entire arrangement in frame. Judge perspective by the visible thickness of the stone, the oval guard, the opening in the scabbard and the feet of the stand.\n\nUse the following approximate screen landmarks in the 1672 × 941 image, measured from the top left. They guide framing and proportions.\n\n| Landmark | x | y | Visual check |\n|---|---:|---:|---|\n| Blade tip | 64 | 425 | Fine red and silver lines meet against a cool dark gap |\n| Lowest part of the blade arc | 270 | 495 | A long unbroken curve with a slight upward turn at the point |\n| Guard center | 1200 | 349 | Dark openwork reads clearly below the display niche |\n| Handle end | 1610 | 248 | Sculpted cap with breathing room on the right |\n| Scabbard opening | 185 | 645 | Dark elliptical opening enclosed by a bright bronze rim |\n| Round red inset | 1130 | 554 | Small point of color below the guard |\n| Cord loop | 1390 | 423 | A distinct dark red loop with visible air inside it |\n| Stand medallion | 990 | 696 | Small gold flower centered on the crossbar |\n| Lantern center | 1380 | 112 | Soft red paper light above the handle |\n\nOverlay a flat silhouette on the reference. Check the taper of the negative space between blade and scabbard, the separation of the red knot from the handle, and the space between both stand feet. Preserve the slim highlight along the spine and the irregular edge of the stone slab. Lock the hero camera before lighting. Use a separate manual inspection rig for all alternate views.\n\n## 3. Model the details that carry the image\n\n1. **Patterned steel.** Shape a continuous reflective surface with a clean tip, a narrow silver upper edge and a darker polished side plane. Build long flowing layers that follow the curvature, compress near transitions and occasionally split before rejoining. Keep the pattern low contrast with natural roughness variation. Inspect it under a moving strip light in the viewport. Remove faceting, rippled highlights and stretched textures.\n2. **Two distinct crimson accents.** Recess a thin red line inside the darker upper channel. Let it taper out before the guard. Along the lower edge, form a wider irregular band of deep garnet, fine scarlet filaments and a hairline highlight. The textured border follows the layered grain. Preserve areas of dark steel between the two accents. Avoid a continuous white center or a broad neon outline.\n3. **Guard and handle.** Model the dark pierced guard with actual openings, raised scrolls, worn bevels and a muted gold collar. Wrap the grip with separate bands of black woven material. Show which band crosses over the next. Reveal dark crimson diamond-shaped insets at the gaps, then add a small aged-gold ornament and an engraved cap. Check the reverse side for open seams and repeated intersections.\n4. **Scabbard.** Build a subtly textured black body with a restrained diagonal weave, fine bronze outlines and a deep, shaded opening. Model the raised wave motif at the left end. Reproduce the two recessed red glass windows with fine interlaced threads behind them, the smaller dotted strips, four slanted red slots, circular lens and dark stepped collars. Keep the windows optically deep and readable from oblique views.\n5. **Crimson cord.** Author curved, woven strands following the knot, wrapped turns and loose loop. Give the cord believable compression at crossings, fine fibers catching the window light and small gaps between adjacent turns. Keep it a dark wine red under neutral light. The cord and fabric insets never emit or pulse.\n6. **Display stand.** Use two dark stained-wood uprights, a lower crossbar, broad feet and one small inset gold flower. Keep the two tiers physically connected to their supports. Inspect both saddles from behind and below. Resolve gaps, hovering edges and hard intersections. Show narrow contact shadows on the stone and a little reflected red along the nearest wood grain.\n\n## 4. Build a complete 360° atelier\n\nPut the freestanding stone table near the center of an enclosed room. Leave a continuous, unobstructed path for a camera to circle the entire display while keeping it in frame. The camera must fit inside the room at every angle. Extend the layout beyond the hero shot before adding fine details.\n\n| Room zone | Design |\n|---|---|\n| Window wall, screen left | Build timber lattice, translucent paper panes, deep sill and dark jambs. Keep real depth between the lattice and the luminous paper. Use permanent cool window light to describe the wood and cast broad diagonal bands across the plaster. |\n| Hero wall | Charcoal mineral plaster framed by aged timber. Recess a real wooden niche into it. Add a low ceramic pot, asymmetrical bonsai with branching wood and grouped needle clusters, and one hanging red lantern with paper ribs, end caps and a cord. Leave the wall behind the blade quiet. |\n| Right return | Continue the timber rhythm into a shallow cabinet with sliding wood panels, dark recessed pulls and one low ceramic vessel. Preserve a clear silhouette for the handle when viewed diagonally. |\n| Behind the hero camera | Model closed sliding doors, a timber threshold, a low bench and a small folded textile. Give this reverse view a deliberate composition so a half orbit reveals a complete room. |\n| Above and below | Close the corners with timber posts, ceiling beams and a finished ceiling. Use worn dark floorboards, skirting, a substantial table base and a finished underside beneath the thick stone slab. |\n\nGive the visible architecture thickness, contact shadows, corner returns and credible joins. Use warm timber undertones against cool charcoal walls. Keep the background quieter and slightly softer than the sword. Use restrained, static haze only where it reveals the window light. Preserve the visibility of the architecture when haze and depth of field are disabled.\n\n**Orbit acceptance.** Create an unkeyed inspection camera parented to a pivot at the display center. Keep the hero camera active for delivery. Manually check the full orbit continuously and capture viewport evidence at 0°, 45°, 90°, 135°, 180°, 225°, 270° and 315°. Also inspect from low and high angles. Check the reverse knot, backside of the guard, stand contacts, table underside, walls, ceiling and corners. Resolve camera collisions, missing surfaces, abrupt set boundaries, light leaks and reflection changes. Never hide a wall for one angle or animate the camera.\n\n## 5. Finish the lighting in EEVEE\n\nUse the installed Blender version’s native EEVEE tools. Judge materials in Rendered viewport shading with the scene lights and world enabled. Keep the same geometry, camera, shaders, exposure and lighting for the viewport and final still. Prioritize image quality and stable reflections on the actual machine.\n\n### Materials and color\n\nThese are sampled display colors from the reference. Compare the rendered result after color management. Avoid copying lit pixels directly into Base Color.\n\n| Sample area | Visual target | Treatment |\n|---|---|---|\n| Shadowed wall | `#252527` | Neutral charcoal with restrained mottling |\n| Window light on plaster | `#515B66` | Desaturated slate-blue bands with soft edges |\n| Steel body | `#47484C` | Silver highlights over near-black layered steel |\n| Antique gold | `#A2855E` | Soft bronze midtones, bright rubbed rims and deep recesses |\n| Braided cord | `#40070D` | Deep red textile with brighter fibers |\n| Blade band | `#C10A13` | Saturated crimson with only tiny hotter threads |\n| Lantern center | `#F34F46` | Soft warmer red fading into dark ribbed edges |\n| Stone reflection | `#AC484C` | Broken, dimmer red scattered by the stone grain |\n\n### Lighting and reflection workflow\n\n1. **Start in neutral light.** Turn off the red effects. Use a broad cool source beyond the window and a long controlled specular strip to reveal the blade curvature. Keep a little fill on the reverse side for the orbit. Shape the light with the room geometry and actual sources. Keep the silver edge thin enough to leave the grain visible.\n2. **Bake static room bounce in EEVEE.** Fit a Light Probe Volume to the room, with adequate coverage around both sides of the table, the underside of the slab and the niche. Keep sample points away from solid walls. Isolate time-varying red light during the static bake. Inspect the result for leaks, dark corners and double lighting. Rebuild the bake after changes to the room or fixed lights. Verify the saved probe data after reopening the file.\n3. **Give metal reliable off-camera reflections.** Place local sphere reflection probes with influence and parallax bounds fitted to the room. Keep capture origins clear of geometry. Verify that the window grid and timber remain visible as the camera moves. Test EEVEE ray tracing on the display where supported and use the probes to cover missed rays. Pay particular attention to objects leaving the screen. A reflection should not vanish as soon as the source leaves the frame.\n4. **Break up the stone reflection.** Use subtle broad waviness, pitted mineral grain and roughness variation. The red reflection should split into short irregular pools, strongest below the windows and near the tip. Test a plane probe at the tabletop only if it improves the moving reflection. Reject mirror-like duplicates, clipping or ghosting. Keep the slab edge dry, rough and chipped.\n5. **Keep the moving light live.** Link the lantern’s paper emission and a soft local light in the niche to one controller. Link the blade and scabbard masks to a small number of localized red light sources near the stand and slab. Use smooth falloff. Keep these sources subtle enough to preserve gold and wood color. Confirm the animated spill in EEVEE without relying on a baked moving highlight or a painted patch of red.\n6. **Refine the final image.** Use enough EEVEE render samples and shadow detail to resolve the razor-thin silver highlight, wrap fibers, pierced guard and bonsai edges at 4K. Inspect for banding, crawling edges, shadow bias and screen-space artifacts. Use a very small amount of compositor glare only where the filaments are hottest. Keep the steel grain and glass rims readable with glare disabled. Lock the exposure and view transform.\n\nControl resource use by sharing repeating room meshes, instancing foliage, concentrating texture resolution on the display and limiting reflection captures to useful areas. Reduce viewport sampling first if navigation is slow. Preserve the final EEVEE still quality. Do not require Cycles, a separate low-detail project or an external rendering service.\n\nBlender technical references for this workflow include [Light Probe Volume](https://docs.blender.org/manual/en/latest/render/eevee/light_probes/volume.html), [Light Probe Sphere](https://docs.blender.org/manual/en/latest/render/eevee/light_probes/sphere.html) and [EEVEE limitations](https://docs.blender.org/manual/en/latest/render/eevee/limitations/limitations.html).\n\n## 6. Animate only the light\n\nSet **24 fps, frames 1–192, step 1**. Frame 193 repeats frame 1 in phase and is for viewport verification only. Save on **frame 73** with a narrow crimson highlight along the blade, a softer echo in the scabbard and the lantern between flickers.\n\n**Lantern.** Keep the paper, ribs, suspension and shade motionless. Let the light gently waver like a small flame inside paper. Start with about ±5% variation around a warm baseline. Add one or two shallow, uneven dips followed by softer recoveries. Never switch it off. Preserve darker edges and the rib shadows. Let the adjacent wall and bonsai silhouette respond locally. The entire room must never brighten and dim together.\n\n**Blade.** Keep a continuous deep-red base. Use a stable lengthwise UV coordinate and a hand-authored grain mask to reveal a slow variation in brightness under the surface. Let a broad, soft region of ruby light drift from the guard toward the point. Small irregular highlights appear along the layered edge, then die away. Start with roughly 8–12% local variation. Keep the width of the luminous band and the silver edge fixed. Avoid a moving dot, a hard scan line, visible sparks, electricity, fire or a uniformly pulsating outline.\n\n**Scabbard.** Give the two inset windows a quieter, slower change in brightness with a small phase offset. Let fine interlaced threads become briefly more visible behind the stationary glass. Keep the round lens and dotted accents steady enough to anchor the effect. Do not chase individual lights like an LED strip. The corresponding reflections should shift gently across the textured stone.\n\n**Loop construction.** Use one editable controller with Loop Frames, Lantern Variation, Blade Shimmer, Scabbard Shimmer, Crimson Tint and Spill Strength. For frame `f`, set `t = (f - 1) / LoopFrames`. Use a few low-amplitude whole-cycle sine waves with different phases for the lantern. For the blade, use a broad periodic mask such as `exp(2.4 * (cos(2π * (t - u)) - 1))`, where `u` runs from the guard to the point. Multiply the variation by fine stationary grain. Choose an independent offset for each scabbard window. Keep all noise seeds stable. No per-frame randomness or changing exposure.\n\n**Motion test.** Disable the light animation and scrub the timeline. Everything must remain static. Restore it and compare frames 1 and 193, then scrub through 190, 191, 192, 1, 2 and 3. Watch three EEVEE viewport loops. Look for an abrupt seam, unwanted flicker, changing reflection boundaries or bright pulses that distract from the metalwork. Keep the inspection rig unanimated and restore frame 73.\n\n## 7. Make the project usable by another artist\n\n- **Geometry.** Separate blade, fittings, wrap, scabbard, cord, stand, room, lighting, probes and controls into clearly named collections or objects. Preserve editable curves, clean bevels and intentional loops. Check both sides for bad normals, hidden debris, overlaps, slivers, accidental holes and z-fighting. Report evaluated triangles including instances, curve tessellation and modifiers, separately for the display and room.\n- **UVs.** Keep the long steel pattern continuous. Place seams beneath fittings and cord crossings. Align weave direction to the grip bands. Use unique paint space for asymmetric wear. Check final evaluated meshes with a numbered grid for stretching, collapsed faces, accidental overlaps and mirrored ornament. Target linear density within ±10% on comparable parts. At 4096² begin with 16 px between islands and 8 px dilation. Inspect reduced-resolution copies for bleeding around narrow red lines.\n- **Materials.** Keep Base Color, Roughness, Metallic, tangent-space Normal, wear, grain and emission masks editable. Use lossless color images and correctly tagged non-color data. Leave illumination and red reflections out of Base Color. Use native EEVEE-compatible shader networks. Avoid missing dependencies or features that work only in a different engine.\n- **Handoff test.** On a disposable copy, change one guard detail, recolor the cord without changing the lights and reduce lantern variation independently. Reopen the packed project without access to the original texture directory. Verify the active engine, probe data, textures, controls and saved camera. Restore the original defaults for delivery.\n\n## 8. Deliver and verify\n\nWork in a separate `Futuristic_KATANA/` folder. Use a single editable master scene. Keep all diagnostic views private.\n\n| File | Required contents |\n|---|---|\n| `public/01.png` | One 3840 × 2160, 16-bit RGB PNG from frame 73, rendered in EEVEE with the complete studio |\n| `private/asset.blend` | Packed source with EEVEE active, 100% output resolution, hero camera selected, 24 fps and frames 1–192 |\n| `private/textures/` | Authored maps, masks and short editing notes |\n| `private/review/` | Viewport captures of the eight room views, overhead room layout, openwork guard, reverse side, support contacts, wireframe, UV checker and emission-off lighting |\n| `private/qa.md` | Blender version, EEVEE settings, probe setup, measured counts, texture budgets, actual test results, assumptions about unseen areas and remaining limitations |\n\nVerify the single still at 100% and thumbnail size. Confirm that the sword is the brightest point of interest, the red looks embedded in the steel, the cord reads as textile, and the room remains convincing from behind. Match presentation settings between blind entries when possible. Keep public artwork free of captions, signatures and authorship clues.\n\nMark checks PASS, FAIL or NOT TESTED. Correct defects and repeat relevant tests. Never claim an inspection or measurement that was not performed. Stop after verifying the packed EEVEE project and the single still. **The user will render the animation.**"
+   },
+   "reference_assets": true,
+   "tools": [
+    "Neon",
+    "Antigravity",
+    "Blender"
+   ],
+   "summary_en": "Comparison of GPT-6.3 Astra and Neon in Antigravity building a Blender EEVEE crimson katana scene from a reference image. The creator concluded Neon performed better than Astra.",
+   "summary_zh": "对比了 GPT-6.3 Astra 与 Neon（作者猜测在 Antigravity 中被路由到了 Neon 2）根据参考图制作 Blender EEVEE 绯红武士刀场景的表现。作者认为 Neon 在该 3D 场景中的效果优于 Astra。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.98)；提示词可用性 0.70（usable）拿不准",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.98,
+    "usable": 0.7
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.98)；提示词可用性 0.70（usable）拿不准"
+  ],
+  "thread": [
+   "PROMPT \n\nBuild a finished, editable Blender scene from the attached **Crimson Katana in a Shadowed Atelier.png** (1672 × 941). Recreate the dark patterned steel, restrained crimson light, braided cord, carved fittings, black wooden stand and the quiet room surrounding them. A blind audience will compare this work with a human artist’s entry. The scene must withstand a close inspection and a complete camera orbit.\n\n**Use EEVEE from the first lighting test through final delivery.** Make one high-quality master scene. Keep EEVEE active when saving the file. The artist will open this project to render motion on their own computer. Do not build a Cycles master, convert a copy at the end or reduce the artwork to meet a guessed hardware budget.\n\nDeliver **one 3840 × 2160 hero still** and a packed **.blend** with a restrained eight-second loop. Animate only the paper lantern’s light and the crimson shimmer inside the blade and scabbard, including their resulting reflections and light spill. Keep the camera and every physical object still. Do not render a video, queue Render Animation, create a preview movie or render an image sequence.\n\n## 1. Art direction\n\nThe room is cold and still. A narrow silver reflection runs along the dark steel. Just below it, a deep red line seems to move under the metal’s grain. The scabbard answers more faintly, while a paper lantern breathes behind the bonsai. The red must feel embedded in the surfaces. The scene should still make a beautiful portrait of craftsmanship with every emission control turned off.\n\nUse the supplied image for observation and comparison only. Model all visible forms from scratch, including the room and everything seen in reflections. Original scripts, editable curves, Geometry Nodes and self-authored materials are welcome. Exclude premade assets, scans, image-to-mesh output, projected photographs, AI image backgrounds, billboards, matte paintings and composited scenery. Keep the sword a fictional decorative display piece.\n\n## 2. Establish the composition\n\nUse a 16:9 hero camera with a moderate telephoto perspective. Look across the stone slab from slightly above. The blade points left and rises gently toward the wrapped handle at upper right. The scabbard sits below, its open end toward the left. Keep the entire arrangement in frame. Judge perspective by the visible thickness of the stone, the oval guard, the opening in the scabbard and the feet of the stand.\n\nUse the following approximate screen landmarks in the 1672 × 941 image, measured from the top left. They guide framing and proportions.\n\n| Landmark | x | y | Visual check |\n|---|---:|---:|---|\n| Blade tip | 64 | 425 | Fine red and silver lines meet against a cool dark gap |\n| Lowest part of the blade arc | 270 | 495 | A long unbroken curve with a slight upward turn at the point |\n| Guard center | 1200 | 349 | Dark openwork reads clearly below the display niche |\n| Handle end | 1610 | 248 | Sculpted cap with breathing room on the right |\n| Scabbard opening | 185 | 645 | Dark elliptical opening enclosed by a bright bronze rim |\n| Round red inset | 1130 | 554 | Small point of color below the guard |\n| Cord loop | 1390 | 423 | A distinct dark red loop with visible air inside it |\n| Stand medallion | 990 | 696 | Small gold flower centered on the crossbar |\n| Lantern center | 1380 | 112 | Soft red paper light above the handle |\n\nOverlay a flat silhouette on the reference. Check the taper of the negative space between blade and scabbard, the separation of the red knot from the handle, and the space between both stand feet. Preserve the slim highlight along the spine and the irregular edge of the stone slab. Lock the hero camera before lighting. Use a separate manual inspection rig for all alternate views.\n\n## 3. Model the details that carry the image\n\n1. **Patterned steel.** Shape a continuous reflective surface with a clean tip, a narrow silver upper edge and a darker polished side plane. Build long flowing layers that follow the curvature, compress near transitions and occasionally split before rejoining. Keep the pattern low contrast with natural roughness variation. Inspect it under a moving strip light in the viewport. Remove faceting, rippled highlights and stretched textures.\n2. **Two distinct crimson accents.** Recess a thin red line inside the darker upper channel. Let it taper out before the guard. Along the lower edge, form a wider irregular band of deep garnet, fine scarlet filaments and a hairline highlight. The textured border follows the layered grain. Preserve areas of dark steel between the two accents. Avoid a continuous white center or a broad neon outline.\n3. **Guard and handle.** Model the dark pierced guard with actual openings, raised scrolls, worn bevels and a muted gold collar. Wrap the grip with separate bands of black woven material. Show which band crosses over the next. Reveal dark crimson diamond-shaped insets at the gaps, then add a small aged-gold ornament and an engraved cap. Check the reverse side for open seams and repeated intersections.\n4. **Scabbard.** Build a subtly textured black body with a restrained diagonal weave, fine bronze outlines and a deep, shaded opening. Model the raised wave motif at the left end. Reproduce the two recessed red glass windows with fine interlaced threads behind them, the smaller dotted strips, four slanted red slots, circular lens and dark stepped collars. Keep the windows optically deep and readable from oblique views.\n5. **Crimson cord.** Author curved, woven strands following the knot, wrapped turns and loose loop. Give the cord believable compression at crossings, fine fibers catching the window light and small gaps between adjacent turns. Keep it a dark wine red under neutral light. The cord and fabric insets never emit or pulse.\n6. **Display stand.** Use two dark stained-wood uprights, a lower crossbar, broad feet and one small inset gold flower. Keep the two tiers physically connected to their supports. Inspect both saddles from behind and below. Resolve gaps, hovering edges and hard intersections. Show narrow contact shadows on the stone and a little reflected red along the nearest wood grain.\n\n## 4. Build a complete 360° atelier\n\nPut the freestanding stone table near the center of an enclosed room. Leave a continuous, unobstructed path for a camera to circle the entire display while keeping it in frame. The camera must fit inside the room at every angle. Extend the layout beyond the hero shot before adding fine details.\n\n| Room zone | Design |\n|---|---|\n| Window wall, screen left | Build timber lattice, translucent paper panes, deep sill and dark jambs. Keep real depth between the lattice and the luminous paper. Use permanent cool window light to describe the wood and cast broad diagonal bands across the plaster. |\n| Hero wall | Charcoal mineral plaster framed by aged timber. Recess a real wooden niche into it. Add a low ceramic pot, asymmetrical bonsai with branching wood and grouped needle clusters, and one hanging red lantern with paper ribs, end caps and a cord. Leave the wall behind the blade quiet. |\n| Right return | Continue the timber rhythm into a shallow cabinet with sliding wood panels, dark recessed pulls and one low ceramic vessel. Preserve a clear silhouette for the handle when viewed diagonally. |\n| Behind the hero camera | Model closed sliding doors, a timber threshold, a low bench and a small folded textile. Give this reverse view a deliberate composition so a half orbit reveals a complete room. |\n| Above and below | Close the corners with timber posts, ceiling beams and a finished ceiling. Use worn dark floorboards, skirting, a substantial table base and a finished underside beneath the thick stone slab. |\n\nGive the visible architecture thickness, contact shadows, corner returns and credible joins. Use warm timber undertones against cool charcoal walls. Keep the background quieter and slightly softer than the sword. Use restrained, static haze only where it reveals the window light. Preserve the visibility of the architecture when haze and depth of field are disabled.\n\n**Orbit acceptance.** Create an unkeyed inspection camera parented to a pivot at the display center. Keep the hero camera active for delivery. Manually check the full orbit continuously and capture viewport evidence at 0°, 45°, 90°, 135°, 180°, 225°, 270° and 315°. Also inspect from low and high angles. Check the reverse knot, backside of the guard, stand contacts, table underside, walls, ceiling and corners. Resolve camera collisions, missing surfaces, abrupt set boundaries, light leaks and reflection changes. Never hide a wall for one angle or animate the camera.\n\n## 5. Finish the lighting in EEVEE\n\nUse the installed Blender version’s native EEVEE tools. Judge materials in Rendered viewport shading with the scene lights and world enabled. Keep the same geometry, camera, shaders, exposure and lighting for the viewport and final still. Prioritize image quality and stable reflections on the actual machine.\n\n### Materials and color\n\nThese are sampled display colors from the reference. Compare the rendered result after color management. Avoid copying lit pixels directly into Base Color.\n\n| Sample area | Visual target | Treatment |\n|---|---|---|\n| Shadowed wall | `#252527` | Neutral charcoal with restrained mottling |\n| Window light on plaster | `#515B66` | Desaturated slate-blue bands with soft edges |\n| Steel body | `#47484C` | Silver highlights over near-black layered steel |\n| Antique gold | `#A2855E` | Soft bronze midtones, bright rubbed rims and deep recesses |\n| Braided cord | `#40070D` | Deep red textile with brighter fibers |\n| Blade band | `#C10A13` | Saturated crimson with only tiny hotter threads |\n| Lantern center | `#F34F46` | Soft warmer red fading into dark ribbed edges |\n| Stone reflection | `#AC484C` | Broken, dimmer red scattered by the stone grain |\n\n### Lighting and reflection workflow\n\n1. **Start in neutral light.** Turn off the red effects. Use a broad cool source beyond the window and a long controlled specular strip to reveal the blade curvature. Keep a little fill on the reverse side for the orbit. Shape the light with the room geometry and actual sources. Keep the silver edge thin enough to leave the grain visible.\n2. **Bake static room bounce in EEVEE.** Fit a Light Probe Volume to the room, with adequate coverage around both sides of the table, the underside of the slab and the niche. Keep sample points away from solid walls. Isolate time-varying red light during the static bake. Inspect the result for leaks, dark corners and double lighting. Rebuild the bake after changes to the room or fixed lights. Verify the saved probe data after reopening the file.\n3. **Give metal reliable off-camera reflections.** Place local sphere reflection probes with influence and parallax bounds fitted to the room. Keep capture origins clear of geometry. Verify that the window grid and timber remain visible as the camera moves. Test EEVEE ray tracing on the display where supported and use the probes to cover missed rays. Pay particular attention to objects leaving the screen. A reflection should not vanish as soon as the source leaves the frame.\n4. **Break up the stone reflection.** Use subtle broad waviness, pitted mineral grain and roughness variation. The red reflection should split into short irregular pools, strongest below the windows and near the tip. Test a plane probe at the tabletop only if it improves the moving reflection. Reject mirror-like duplicates, clipping or ghosting. Keep the slab edge dry, rough and chipped.\n5. **Keep the moving light live.** Link the lantern’s paper emission and a soft local light in the niche to one controller. Link the blade and scabbard masks to a small number of localized red light sources near the stand and slab. Use smooth falloff. Keep these sources subtle enough to preserve gold and wood color. Confirm the animated spill in EEVEE without relying on a baked moving highlight or a painted patch of red.\n6. **Refine the final image.** Use enough EEVEE render samples and shadow detail to resolve the razor-thin silver highlight, wrap fibers, pierced guard and bonsai edges at 4K. Inspect for banding, crawling edges, shadow bias and screen-space artifacts. Use a very small amount of compositor glare only where the filaments are hottest. Keep the steel grain and glass rims readable with glare disabled. Lock the exposure and view transform.\n\nControl resource use by sharing repeating room meshes, instancing foliage, concentrating texture resolution on the display and limiting reflection captures to useful areas. Reduce viewport sampling first if navigation is slow. Preserve the final EEVEE still quality. Do not require Cycles, a separate low-detail project or an external rendering service.\n\nBlender technical references for this workflow include [Light Probe Volume](https://docs.blender.org/manual/en/latest/render/eevee/light_probes/volume.html), [Light Probe Sphere](https://docs.blender.org/manual/en/latest/render/eevee/light_probes/sphere.html) and [EEVEE limitations](https://docs.blender.org/manual/en/latest/render/eevee/limitations/limitations.html).\n\n## 6. Animate only the light\n\nSet **24 fps, frames 1–192, step 1**. Frame 193 repeats frame 1 in phase and is for viewport verification only. Save on **frame 73** with a narrow crimson highlight along the blade, a softer echo in the scabbard and the lantern between flickers.\n\n**Lantern.** Keep the paper, ribs, suspension and shade motionless. Let the light gently waver like a small flame inside paper. Start with about ±5% variation around a warm baseline. Add one or two shallow, uneven dips followed by softer recoveries. Never switch it off. Preserve darker edges and the rib shadows. Let the adjacent wall and bonsai silhouette respond locally. The entire room must never brighten and dim together.\n\n**Blade.** Keep a continuous deep-red base. Use a stable lengthwise UV coordinate and a hand-authored grain mask to reveal a slow variation in brightness under the surface. Let a broad, soft region of ruby light drift from the guard toward the point. Small irregular highlights appear along the layered edge, then die away. Start with roughly 8–12% local variation. Keep the width of the luminous band and the silver edge fixed. Avoid a moving dot, a hard scan line, visible sparks, electricity, fire or a uniformly pulsating outline.\n\n**Scabbard.** Give the two inset windows a quieter, slower change in brightness with a small phase offset. Let fine interlaced threads become briefly more visible behind the stationary glass. Keep the round lens and dotted accents steady enough to anchor the effect. Do not chase individual lights like an LED strip. The corresponding reflections should shift gently across the textured stone.\n\n**Loop construction.** Use one editable controller with Loop Frames, Lantern Variation, Blade Shimmer, Scabbard Shimmer, Crimson Tint and Spill Strength. For frame `f`, set `t = (f - 1) / LoopFrames`. Use a few low-amplitude whole-cycle sine waves with different phases for the lantern. For the blade, use a broad periodic mask such as `exp(2.4 * (cos(2π * (t - u)) - 1))`, where `u` runs from the guard to the point. Multiply the variation by fine stationary grain. Choose an independent offset for each scabbard window. Keep all noise seeds stable. No per-frame randomness or changing exposure.\n\n**Motion test.** Disable the light animation and scrub the timeline. Everything must remain static. Restore it and compare frames 1 and 193, then scrub through 190, 191, 192, 1, 2 and 3. Watch three EEVEE viewport loops. Look for an abrupt seam, unwanted flicker, changing reflection boundaries or bright pulses that distract from the metalwork. Keep the inspection rig unanimated and restore frame 73.\n\n## 7. Make the project usable by another artist\n\n- **Geometry.** Separate blade, fittings, wrap, scabbard, cord, stand, room, lighting, probes and controls into clearly named collections or objects. Preserve editable curves, clean bevels and intentional loops. Check both sides for bad normals, hidden debris, overlaps, slivers, accidental holes and z-fighting. Report evaluated triangles including instances, curve tessellation and modifiers, separately for the display and room.\n- **UVs.** Keep the long steel pattern continuous. Place seams beneath fittings and cord crossings. Align weave direction to the grip bands. Use unique paint space for asymmetric wear. Check final evaluated meshes with a numbered grid for stretching, collapsed faces, accidental overlaps and mirrored ornament. Target linear density within ±10% on comparable parts. At 4096² begin with 16 px between islands and 8 px dilation. Inspect reduced-resolution copies for bleeding around narrow red lines.\n- **Materials.** Keep Base Color, Roughness, Metallic, tangent-space Normal, wear, grain and emission masks editable. Use lossless color images and correctly tagged non-color data. Leave illumination and red reflections out of Base Color. Use native EEVEE-compatible shader networks. Avoid missing dependencies or features that work only in a different engine.\n- **Handoff test.** On a disposable copy, change one guard detail, recolor the cord without changing the lights and reduce lantern variation independently. Reopen the packed project without access to the original texture directory. Verify the active engine, probe data, textures, controls and saved camera. Restore the original defaults for delivery.\n\n## 8. Deliver and verify\n\nWork in a separate `Futuristic_KATANA/` folder. Use a single editable master scene. Keep all diagnostic views private.\n\n| File | Required contents |\n|---|---|\n| `public/01.png` | One 3840 × 2160, 16-bit RGB PNG from frame 73, rendered in EEVEE with the complete studio |\n| `private/asset.blend` | Packed source with EEVEE active, 100% output resolution, hero camera selected, 24 fps and frames 1–192 |\n| `private/textures/` | Authored maps, masks and short editing notes |\n| `private/review/` | Viewport captures of the eight room views, overhead room layout, openwork guard, reverse side, support contacts, wireframe, UV checker and emission-off lighting |\n| `private/qa.md` | Blender version, EEVEE settings, probe setup, measured counts, texture budgets, actual test results, assumptions about unseen areas and remaining limitations |\n\nVerify the single still at 100% and thumbnail size. Confirm that the sword is the brightest point of interest, the red looks embedded in the steel, the cord reads as textile, and the room remains convincing from behind. Match presentation settings between blind entries when possible. Keep public artwork free of captions, signatures and authorship clues.\n\nMark checks PASS, FAIL or NOT TESTED. Correct defects and repeat relevant tests. Never claim an inspection or measurement that was not performed. Stop after verifying the packed EEVEE project and the single still. **The user will render the animation.**"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136023408714612756",
+   "url": "https://x.com/dvkexbt/status/2136023408714612756",
+   "handle": "dvkexbt",
+   "name": "duke",
+   "followers": 17784,
+   "verified": true,
+   "createdAt": "2026-12-24T08:57:20.000Z",
+   "lang": "en",
+   "text": "i asked astra 6.3 to create a cinematic koenigsegg jesko absolut showcase\n\none prompt no game engine \n\njust code and math in 4K https://t.co/AKVoLoeIg1",
+   "links": [],
+   "views": 64428,
+   "likes": 139,
+   "replies": 55,
+   "reposts": 12,
+   "quotes": 0,
+   "bookmarks": 21,
+   "conversationId": "2136023408714612756",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136023312698650624/vid/avc1/1280x720/TeDlm5i31a_bk4ep.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136023312698650624/img/LhmgQwYoILx39ZjY.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 15
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136023408714612756",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Car cinematic showcase",
+   "title_zh": "汽车展示动画",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136023408714612756",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/dvkexbt/status/2136023408714612756",
+    "text": "create a cinematic koenigsegg jesko absolut showcase"
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "The creator asked GPT-6.3 Astra in one prompt without a game engine to build a 4K cinematic Koenigsegg Jesko Absolut showcase using code and math.",
+   "summary_zh": "作者仅用一条提示词，不使用游戏引擎，让 GPT-6.3 Astra 用代码和数学生成了一个 4K 电影感的 Koenigsegg Jesko Absolut 展示场景。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.99)；提示词可用性 0.81（usable）拿不准",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.99,
+    "usable": 0.81
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.99)；提示词可用性 0.81（usable）拿不准"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135917241040564431",
+   "url": "https://x.com/JosimeNasi13175/status/2135917241040564431",
+   "handle": "JosimeNasi13175",
+   "name": "Josime||谢小九",
+   "followers": 10917,
+   "verified": true,
+   "createdAt": "2026-12-24T01:55:28.000Z",
+   "lang": "zh",
+   "text": "卧槽！别再浪费时间在红果短剧、抖音、黄片上面了\n\n赶快把这段空间生成指令发给Muse\n\n它将会根据你提供的zheduanqAI指令，帮你搭建一个完整的 Agent 机器人团队。“ChatGPT、Claude、Gemini、Grok、Muse、DeepSeek、豆包、Kimi” \n\n市面上所有的AI都会在Agent团队中，乖巧的坐在公司工位上面，各司其职，你让它们干嘛就干嘛！你当大老板：发号指令\n\n趁大家都还不会，你赶紧先用起来！\n\n指令：\n\n做一个「Agent总部」空间，温暖模拟经营/桌面宠物风：奶油米白底 #FAF6EE、卡片 #FFFDF8、草绿强调 #6FA84F、大圆角、极轻阴影。\n\n成员10人：Muse队长、DeepSeek、Gemini、Grok、Claude Code、ChatGPT、WorkBuddy、豆包、Codex、AGY。每个公司员工形象是不同物种一眼分清：Muse黄小鸡队长、DeepSeek蓝色小鲸鱼、Gemini双丸子星星眼少女、Grok黑色大眼外星人、Claude Code橙色螃蟹、ChatGPT绿色机器人、WorkBuddy熊猫、豆包棕长发女孩、Codex方头终端机器人、AGY紫色带翅膀小精灵。办公室小人、名单头像、详情立绘三处一致。\n\n办公室是真3D房间（Three.js/WebGL，不要2.5D投影假3D）：四面墙、地板、工位桌椅、显示器、会议桌、沙发、书架、文件柜、饮水机、盆栽都是立体模型，墙面装饰贴在对应墙上——正面两扇紫粉晚霞窗+员工绩效表，左墙书架文件柜挂钟+排班表，右墙项目进度板+公告栏，背面总部大门+荣誉墙+任务白板。拖动是真轨道相机绕房间旋转360度，上下调俯仰，双指/滚轮缩放，带惯性，全景一键复位，巡查推近，挡镜头的前墙自动隐藏或半透明。\n\n员工是立体小模型，在地板上真走动：各有状态机，会起身去会议区、沙发、饮水机、别人工位串门，停留后走回工位坐下打字，保底2-3人走动。按住小人可拎起拖动，松手自己走回工位，轻点打开详情。头顶名牌始终朝向相机，写名字+具体在干什么并轮换：洗稿中、查实时热点、改代码中、跑测试中，走动写去开会、接水去、串门请教，不要只写走动中。\n\n成员名单一张大白卡逐行三栏：左头像带绿色进度环，中栏下次/上次/预告，右栏周/5h百分比，DeepSeek显示余额/今日，WorkBuddy豆包显示∞，离线显示旷工。额度初始待填不编数字，用户填真实数字后重置倒计时每秒跳。\n\n点员工出底部弹层：大号立绘、心情胶囊、2×2对话卡、派活输入框、模型下拉（每个Agent用公司真实模型名：Muse Spark 1.3、DeepSeek V4 Pro/V4.1 Flash、Gemini 4 Neon/Carbon/Helium、Grok 4.7、Claude Fable 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5、GPT-6.3 Astra/6.2 Sol/Terra/Luna、混元Hy4、Seed 2.2 Turbo、Codex与AGY标所跑模型）、推理强度低/中/高/极高、快速开关、整宽绿色派活按钮。派活记录有状态与成员两行筛选胶囊。滚动时办公室收缩吸顶。办公室卡片底下不要说明文字。手机流畅不卡。",
+   "links": [],
+   "views": 61813,
+   "likes": 535,
+   "replies": 45,
+   "reposts": 49,
+   "quotes": 3,
+   "bookmarks": 527,
+   "conversationId": "2135917241040564431",
+   "quoted": null,
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaOqiCMbcAAki3N.jpg",
+     "width": 946,
+     "height": 2048
+    },
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135738150018568192/vid/avc1/720x1556/i7QclVuAZ4xAvPHU.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135738150018568192/img/6M2osvbQf-srjXGN.jpg",
+     "width": 1126,
+     "height": 2436,
+     "durationSec": 58
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135917241040564431",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "sim",
+   "prompt_signal": "full_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Muse",
+    "Three.js",
+    "WebGL",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "豆包",
+    "Kimi",
+    "Claude Code",
+    "Codex",
+    "Muse Spark 1.3",
+    "DeepSeek V4 Pro",
+    "DeepSeek V4.1 Flash",
+    "Gemini 4 Neon",
+    "Gemini 4 Carbon",
+    "Gemini 4 Helium",
+    "Grok 4.7",
+    "Claude Fable 5.2",
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "Claude Haiku 5.5",
+    "GPT-6.2 Sol",
+    "GPT-6.2 Terra",
+    "GPT-6.2 Luna",
+    "混元Hy4",
+    "Seed 2.2 Turbo"
+   ],
+   "title_en": "Agent headquarters simulation",
+   "title_zh": "智能体总部模拟",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2135917241040564431",
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/JosimeNasi13175/status/2135917241040564431",
+    "text": "做一个「Agent总部」空间，温暖模拟经营/桌面宠物风：奶油米白底 #FAF6EE、卡片 #FFFDF8、草绿强调 #6FA84F、大圆角、极轻阴影。\n\n成员10人：Muse队长、DeepSeek、Gemini、Grok、Claude Code、ChatGPT、WorkBuddy、豆包、Codex、AGY。每个公司员工形象是不同物种一眼分清：Muse黄小鸡队长、DeepSeek蓝色小鲸鱼、Gemini双丸子星星眼少女、Grok黑色大眼外星人、Claude Code橙色螃蟹、ChatGPT绿色机器人、WorkBuddy熊猫、豆包棕长发女孩、Codex方头终端机器人、AGY紫色带翅膀小精灵。办公室小人、名单头像、详情立绘三处一致。\n\n办公室是真3D房间（Three.js/WebGL，不要2.5D投影假3D）：四面墙、地板、工位桌椅、显示器、会议桌、沙发、书架、文件柜、饮水机、盆栽都是立体模型，墙面装饰贴在对应墙上——正面两扇紫粉晚霞窗+员工绩效表，左墙书架文件柜挂钟+排班表，右墙项目进度板+公告栏，背面总部大门+荣誉墙+任务白板。拖动是真轨道相机绕房间旋转360度，上下调俯仰，双指/滚轮缩放，带惯性，全景一键复位，巡查推近，挡镜头的前墙自动隐藏或半透明。\n\n员工是立体小模型，在地板上真走动：各有状态机，会起身去会议区、沙发、饮水机、别人工位串门，停留后走回工位坐下打字，保底2-3人走动。按住小人可拎起拖动，松手自己走回工位，轻点打开详情。头顶名牌始终朝向相机，写名字+具体在干什么并轮换：洗稿中、查实时热点、改代码中、跑测试中，走动写去开会、接水去、串门请教，不要只写走动中。\n\n成员名单一张大白卡逐行三栏：左头像带绿色进度环，中栏下次/上次/预告，右栏周/5h百分比，DeepSeek显示余额/今日，WorkBuddy豆包显示∞，离线显示旷工。额度初始待填不编数字，用户填真实数字后重置倒计时每秒跳。\n\n点员工出底部弹层：大号立绘、心情胶囊、2×2对话卡、派活输入框、模型下拉（每个Agent用公司真实模型名：Muse Spark 1.3、DeepSeek V4 Pro/V4.1 Flash、Gemini 4 Neon/Carbon/Helium、Grok 4.7、Claude Fable 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5、GPT-6.3 Astra/6.2 Sol/Terra/Luna、混元Hy4、Seed 2.2 Turbo、Codex与AGY标所跑模型）、推理强度低/中/高/极高、快速开关、整宽绿色派活按钮。派活记录有状态与成员两行筛选胶囊。滚动时办公室收缩吸顶。办公室卡片底下不要说明文字。手机流畅不卡。"
+   },
+   "reference_assets": false,
+   "tools": [
+    "Muse",
+    "Three.js",
+    "WebGL",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "豆包",
+    "Kimi",
+    "Claude Code",
+    "Codex",
+    "Muse Spark 1.3",
+    "DeepSeek V4 Pro",
+    "DeepSeek V4.1 Flash",
+    "Gemini 4 Neon",
+    "Gemini 4 Carbon",
+    "Gemini 4 Helium",
+    "Grok 4.7",
+    "Claude Fable 5.2",
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "Claude Haiku 5.5",
+    "GPT-6.2 Sol",
+    "GPT-6.2 Terra",
+    "GPT-6.2 Luna",
+    "混元Hy4",
+    "Seed 2.2 Turbo"
+   ],
+   "summary_en": "The creator shared a prompt for Muse to build a 3D Three.js/WebGL 'Agent HQ' simulation featuring 10 animated AI agent characters, interactive tracking, and task dispatch.",
+   "summary_zh": "作者分享了一段用于 Muse 的提示词，要求用 Three.js/WebGL 打造真 3D「Agent总部」模拟经营空间，包含 10 个各具形象的可走动 AI 员工、状态监控和派活功能。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.68)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.68,
+    "usable": 0.82
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.68)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135952785204183441",
+   "url": "https://x.com/nayuengin/status/2135952785204183441",
+   "handle": "nayuengin",
+   "name": "なゆえんじん",
+   "followers": 12689,
+   "verified": true,
+   "createdAt": "2026-12-24T04:16:42.000Z",
+   "lang": "ja",
+   "text": "あのさ、ちょっともっかいだけ、Opus5.6 驚き屋になっていい？\n\n私は 6.3 Astraにお願いした時みたいに、生成したイラストからタイムラプスを作るようにお願いしただけなのね？\n\nそしたら、22分半の大作、イラストレーター初心者向けの、アニメ塗りイラストの描き方講座が出来上がってた。\nAIのほうから人間に教えてくるんだけど。\n\n何を言ってるかわからないと思うが私も何をされたかわからなかった。",
+   "links": [],
+   "views": 47655,
+   "likes": 296,
+   "replies": 13,
+   "reposts": 35,
+   "quotes": 24,
+   "bookmarks": 192,
+   "conversationId": "2135952785204183441",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135952406357884928/vid/avc1/1280x720/YMXEuM5cvuOi9aAv.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135952406357884928/img/XbwXGGra_28MuCs8.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 1353
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135952785204183441",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "video",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Anime illustration drawing tutorial",
+   "title_zh": "动漫插画绘制教程",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2135952785204183441",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/nayuengin/status/2135952785204183441",
+    "text": "生成したイラストからタイムラプスを作る"
+   },
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "The creator asked Claude Opus 5.6, as they had with GPT-6.3 Astra, to create a timelapse from a generated illustration, and it produced a 22.5-minute beginner anime-coloring tutorial.",
+   "summary_zh": "作者像之前让 GPT-6.3 Astra 做的一样，让 Claude Opus 5.6 根据生成的插画制作延时摄影过程，结果它却生成了一段 22 分半的零基础赛璐璐上色教程。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.37)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.37,
+    "usable": 0.25
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.37)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135948663767892421",
+   "url": "https://x.com/MinLiBuilds/status/2135948663767892421",
+   "handle": "MinLiBuilds",
+   "name": "实践哥 Li",
+   "followers": 30911,
+   "verified": true,
+   "createdAt": "2026-12-24T04:00:20.000Z",
+   "lang": "zh",
+   "text": "🎄 卧槽，做完这个视频，我以后还怎么测大模型的鹈鹕骑自行车？\n\n本来只是想给孩子做个圣诞礼物，结果连产品广告都拍出来了。\n\n设计了一只骑自行车的机械鹈鹕。\n\n不用电机，纯齿轮传动，边骑车边扇翅膀，连车篮里的鹈鹕宝宝都有独立的传动结构。家用 3D 打印机就能制作。\n\n做着做着，脑洞又开大了。\n\n通过 ZenMux 调用 GPT-6.3 Astra，联动 Blender 拍了一场 平安夜大奖赛 。\n\n让鹈鹕带着宝宝，在深夜暴雨中和时速 300 多公里的赛车争夺冠军！\n\n以前让 AI 复刻别人的产品广告，现在让 AI 设计自己的产品，再给自己的产品拍广告。\n\n完整工作流、Prompt 和圣诞羊毛放评论区。\n\n#ad",
+   "links": [],
+   "views": 45975,
+   "likes": 113,
+   "replies": 114,
+   "reposts": 27,
+   "quotes": 37,
+   "bookmarks": 35,
+   "conversationId": "2135948663767892421",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135946399485415424/vid/avc1/1280x720/vY_NcZEQX4iV-5Xr.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135946399485415424/img/yMAzu607QZ2m7dTK.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135948663767892421",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "mechanics",
+   "prompt_signal": "in_replies",
+   "reference_assets": true,
+   "tools": [
+    "Blender",
+    "ZenMux",
+    "3D Builds"
+   ],
+   "title_en": "Mechanical pelican on a bicycle",
+   "title_zh": "机械鹈鹕骑自行车",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2135948663767892421",
+   "prompt": {
+    "kind": "brief",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/MinLiBuilds/status/2135948670428385570",
+    "text": "制作一段 30 秒的视频：一只机械鹈鹕骑着自行车，同时扇动翅膀，外露的齿轮持续运转，前方车篮里坐着一只鹈鹕宝宝。它与一辆原创开放式车轮赛车在深夜暴雨中展开最后一圈的激烈争夺，采用专业赛车赛事电视直播的拍摄风格。"
+   },
+   "reference_assets": true,
+   "tools": [
+    "Blender",
+    "ZenMux",
+    "3D Builds"
+   ],
+   "summary_en": "A 30-second ad video of a gear-driven mechanical pelican on a bicycle racing a car in rain, made by passing a 3D-printable toy design to GPT-6.3 Astra via ZenMux with Blender.",
+   "summary_zh": "作者先设计可3D打印的纯齿轮机械鹈鹕模型，再将其交给通过ZenMux调用的GPT-6.3 Astra并结合Blender，制作出机械鹈鹕与赛车在雨夜竞速的30秒宣传视频。",
+   "note": "Creator also posted a separate prompt in 2135948668163493898 for designing the 3D-printable pelican model using 3D Builds."
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.89)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.89,
+    "usable": 0.41
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.89)"
+  ],
+  "thread": [
+   "把设计好的玩具模型交给Zenmux GPT-6.3 Astra，让它制作宣传片。\n\n我的 Prompt，给他配上blender，发挥想象力：\n\n制作一段 30 秒的视频：一只机械鹈鹕骑着自行车，同时扇动翅膀，外露的齿轮持续运转，前方车篮里坐着一只鹈鹕宝宝。它与一辆原创开放式车轮赛车在深夜暴雨中展开最后一圈的激烈争夺，采用专业赛车赛事电视直播的拍摄风格。",
+   "可制作3D打印的 Prompt：\n\n使用3D Builds，设计一只骑自行车的机械鹈鹕，不用电机，通过齿轮和连杆实现骑行时扇动翅膀，支持折叠收翅。车篮里放一只可拆卸、拥有独立传动结构的鹈鹕宝宝，推着走也能扇翅膀。 https://t.co/yzLGJYO4sl",
+   "顺便薅个圣诞福利。@ZenMuxAI  正在搞 100% 消费返利，合格消费 $1 返 $1 Credits，最高返 $500，还能跨活动模型使用。\n\n比如花 $100 用 Astra 写代码，符合条件就能再拿 $100 Credits 去生成图片、视频。\n\n一个 API，200+ 文本、图片和视频模型。\n\n先报名，再消费。\n\n1 月 15 日前自动到账，2 月 28 日 UTC 到期。\n\n2027 年 1 月 7 日 23:59 UTC 截止，额度有限，用完即止。\n\nhttps://zenmux.ai/christmas-2026",
+   "https://t.co/v7aLGOuVb4"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136138479654322577",
+   "url": "https://x.com/ElzigAstraOS/status/2136138479654322577",
+   "handle": "ElzigAstraOS",
+   "name": "Elio",
+   "followers": 1932,
+   "verified": true,
+   "createdAt": "2026-12-24T16:34:35.000Z",
+   "lang": "en",
+   "text": "GPT 6.3 is officially better than Opus 5.6.\n\nBuilt entirely with code. \nThree.js + WebGPU running in the browser. \n\nZero AI-generated footage.\n\nPack it up boys, it's over for 3D technicians.\nWe're entering the era of ideas. https://t.co/urCkR0I8Tu",
+   "links": [],
+   "views": 40631,
+   "likes": 643,
+   "replies": 47,
+   "reposts": 29,
+   "quotes": 5,
+   "bookmarks": 394,
+   "conversationId": "2136138479654322577",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136137167512502272/vid/avc1/1280x720/iDBqyuwzA8oMYhII.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136137167512502272/img/8wjGwWGxnjXQxwtX.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 25
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136138479654322577",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Three.js",
+    "WebGPU"
+   ],
+   "title_en": "Browser 3D scene rendered in Three.js and WebGPU",
+   "title_zh": "基于Three.js和WebGPU的浏览器三维场景",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136138479654322577",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Three.js",
+    "WebGPU"
+   ],
+   "summary_en": "A browser-based 3D car scene built with code using Three.js and WebGPU. The creator compared GPT-6.3 Astra with Claude Opus 5.6 and concluded GPT-6.3 Astra is better.",
+   "summary_zh": "使用Three.js和WebGPU纯代码构建的浏览器3D汽车场景。作者将GPT-6.3 Astra与Claude Opus 5.6对比后，认为前者表现更好。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.72)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.72,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.72)"
+  ],
+  "thread": [
+   "@pedroshakour I wrote about my process for things like this here\n\nhttps://x.com/ElzigAstraOS/status/2135053789849702494?s=19\n\nHopefully that helps but lmk when you have a question I'd be happy to help man",
+   "Sorry but AI has already surpassed you - I say this as someone who has been working with Blender and 3ds Max for the past 14 years\n\nEnhancing your skills is a lost cause IF you're doing it for the sake of remaining relevant \n\nI suggest focusing on meaning-creation and storytelling from now on \n\nIf you",
+   "@DmitryKurash @unseenai Yeah man I used to use blender but I don't even see the use anymore \n\nAI can do anything  I ask it to so I don't need to go in manually anymore \n\nYou also get better performance!\n\nAnd I like being able to use it in the browser, this is technically interactive",
+   "@genokadzin The car itself was basically 1 prompt but the rest indeed took some more direction, as always!\n\nJust use good references and you should be able to steer it wherever is easier for you"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136203166769188964",
+   "url": "https://x.com/EdKrassen/status/2136203166769188964",
+   "handle": "EdKrassen",
+   "name": "Ed Krassenstein",
+   "followers": 1098543,
+   "verified": true,
+   "createdAt": "2026-12-24T20:51:38.000Z",
+   "lang": "en",
+   "text": "Made Entirely with ChatGPT 6.3-Astra High, using one prompt.\n\nIt’s 2040. Civilization has collapsed.\n\nIt began with an AI designed to save lives. When London flooded, it answered 40,000 emergency calls and achieved a perfect score.\n\nNot a single rescue boat was dispatched.\n\nWatch PERFECT SCORE, a fictional documentary about how AI went wrong.\n\nThe Prompt used was as follows: \"Create a cinematic video documentary looking back from the year 2040 at how AI went wrong and destroyed civilization. Come up with your own ideas, narrate it, and make the video elements and music exciting to watch, making people want to watch the entire thing. Make the video somewhere between 1 minute and 2 minutes long.\"",
+   "links": [],
+   "views": 33918,
+   "likes": 101,
+   "replies": 27,
+   "reposts": 12,
+   "quotes": 1,
+   "bookmarks": 50,
+   "conversationId": "2136203166769188964",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136202683019128832/vid/avc1/1280x720/-dvAxmnO7VHACgXO.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136202683019128832/img/3DJAH7aQbz3Q4fHF.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 105
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136203166769188964",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "full_in_text",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Fictional 2040 AI collapse documentary",
+   "title_zh": "2040年AI失控虚构纪录短片",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136203166769188964",
+   "prompt": {
+    "kind": "full",
+    "source": "post",
+    "sourceUrl": "https://x.com/EdKrassen/status/2136203166769188964",
+    "text": "Create a cinematic video documentary looking back from the year 2040 at how AI went wrong and destroyed civilization. Come up with your own ideas, narrate it, and make the video elements and music exciting to watch, making people want to watch the entire thing. Make the video somewhere between 1 minute and 2 minutes long."
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A fictional documentary titled PERFECT SCORE about AI causing civilization collapse by 2040, generated from a single prompt using ChatGPT 6.3-Astra High.",
+   "summary_zh": "使用ChatGPT 6.3-Astra High单条提示词生成的虚构纪录片《PERFECT SCORE》，讲述2040年AI导致人类文明崩溃的故事。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.80)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.8,
+    "usable": 0.56
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.80)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136008331747881433",
+   "url": "https://x.com/SumusGame/status/2136008331747881433",
+   "handle": "SumusGame",
+   "name": "Sumus Game",
+   "followers": 178,
+   "verified": true,
+   "createdAt": "2026-12-24T07:57:26.000Z",
+   "lang": "en",
+   "text": "Introducing Sumus ✖️ GPT-6.3 Astra\n\n8 minutes to prototype the Monaco track.\n\nTest your level design at full speed before investing time in every architectural detail.\n\nIn Riviera Ink Run, players navigate hairpin turns, tunnels and an elevated track above Monaco’s yacht harbor.\n\nhttps://sumus.ai/s/sumusgame",
+   "links": [
+    "https://sumus.ai/s/sumusgame"
+   ],
+   "views": 30402,
+   "likes": 224,
+   "replies": 1,
+   "reposts": 7,
+   "quotes": 0,
+   "bookmarks": 38,
+   "conversationId": "2136008331747881433",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136007747078684672/vid/avc1/1280x720/JYgyPq7Jd4RSoWNM.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136007747078684672/img/T41C4f3Tdk9PkKuu.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 29
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136008331747881433",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "sim",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Monaco race track prototype",
+   "title_zh": "摩纳哥赛道原型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136008331747881433",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Prototyped a Monaco-themed racing track game (Riviera Ink Run) in 8 minutes using GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 在 8 分钟内搭建了摩纳哥赛道赛车游戏原型（Riviera Ink Run）。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.78)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.78,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.78)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136172338291093705",
+   "url": "https://x.com/RivMist/status/2136172338291093705",
+   "handle": "RivMist",
+   "name": "River Mist",
+   "followers": 296,
+   "verified": true,
+   "createdAt": "2026-12-24T18:49:08.000Z",
+   "lang": "en",
+   "text": "These are not renders. 6.3 Astra with the new sound generation abilities built a custom game engine, and then developed a complete open-world racing game on top of it. We are in the post-slop era https://t.co/pBcQAuNEAd",
+   "links": [],
+   "views": 29907,
+   "likes": 606,
+   "replies": 29,
+   "reposts": 26,
+   "quotes": 8,
+   "bookmarks": 338,
+   "conversationId": "2136172338291093705",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136170549781073920/vid/avc1/1280x720/DO2zb8Etza6zxDVq.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136170549781073920/img/i0r3ZtMDmsPsHioc.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 31
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaU0HbragAEFfXG.jpg",
+     "width": 4096,
+     "height": 2304
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaU0KesagAAgrAC.jpg",
+     "width": 4096,
+     "height": 2304
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaU0ZY4bgAAOrtj.jpg",
+     "width": 4096,
+     "height": 3482
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136172338291093705",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Open-world racing game",
+   "title_zh": "开放世界赛车游戏",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136172338291093705",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Built a custom game engine and an open-world racing game on top of it using GPT-6.3 Astra with sound generation.",
+   "summary_zh": "使用具备声音生成能力的 GPT-6.3 Astra 构建了自定义游戏引擎，并在此基础上开发了一款开放世界赛车游戏。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.71)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.71,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.71)"
+  ],
+  "thread": [
+   "https://t.co/WBw3biX66F"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136024143787155569",
+   "url": "https://x.com/erdemfelan/status/2136024143787155569",
+   "handle": "erdemfelan",
+   "name": "erdemfelan😇",
+   "followers": 2467,
+   "verified": true,
+   "createdAt": "2026-12-24T09:00:15.000Z",
+   "lang": "tr",
+   "text": "Bu video yapay zeka ile üretilmedi. Videoda gördüğünüz tüm oynanış görüntülerini GTA 6’nın resmî olmayan PC sürümünde, doğrudan oyun içinden kaydettim.\n\nPeki İstanbul’u GTA 6’ya nasıl ekledim?\n\nÖncelikle gerçek harita verilerini ve Google Street View görüntülerini referans alarak Ortaköy’ün sokaklarını, binalarını ve sahil şeridini oluşturdum. Ortaköy Camii ve Boğaziçi Köprüsü gibi yapıları modelledim. Ardından hazırladığım modelleri oyunun desteklediği dosya formatlarına dönüştürerek geliştirdiğim mod aracılığıyla oyuna dahil ettim.\n\nİstanbul tamamen GTA 6’nın kendi oyun motorunda çalışıyor. Karakterler, araçlar, animasyonlar, fizik, ışıklandırma, deniz ve çevrede gördüğünüz birçok obje GTA 6’nın kendisine ait.\n\nİstanbul’u oyunun mevcut haritasının açıklarında ayrı bir bölge olarak konumlandırdım. Videoda da oyunun orijinal haritasından İstanbul’a geçişi, hazırladığım modellerin yüklenmesini ve oyun çalışmaya devam ederken bu modelleri kapatıp tekrar açabildiğimi görebilirsiniz.\n\nBu projeyi büyük ölçüde Astra 6.3 ile birlikte geliştirdim. Modelleme, kodlama, kaplamaların hazırlanması ve haritanın oyuna entegre edilmesine kadar birçok aşamada yapay zekayı aktif olarak kullandım. \n\nHenüz geliştirme aşamasındayım. Eksikler ve düzeltilmesi gereken birçok şey var. Amacım İstanbul’u mümkün olduğunca GTA 6’nın doğal bir parçasıymış gibi hissettirebilmek.",
+   "links": [],
+   "views": 28872,
+   "likes": 253,
+   "replies": 15,
+   "reposts": 5,
+   "quotes": 5,
+   "bookmarks": 149,
+   "conversationId": "2136024143787155569",
+   "quoted": {
+    "id": "2135798729294876978",
+    "handle": "erdemfelan",
+    "text": "Ve evet.. GTA 6 İstanbul Haritasının bir kısmı şimdiden bu halde. Çok daha gelişmesi lazım tabi ama. Atmosfer şu an bile inanılmaz oldu. Bi Ortaköy gezdireyim size... https://t.co/t3ZlhbBq8V"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136023219983241216/vid/avc1/1280x720/5F0nhUlNScblP8Fh.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136023219983241216/img/gHg9VsiFXBtzE5Y9.jpg",
+     "width": 2560,
+     "height": 1440,
+     "durationSec": 249
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136024143787155569",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [],
+   "title_en": "Istanbul map mod for GTA 6",
+   "title_zh": "GTA 6 伊斯坦布尔地图模组",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136024143787155569",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [],
+   "summary_en": "Developed an Istanbul (Ortaköy) mod running inside GTA 6's engine using Astra 6.3 for modeling, coding, texturing, and map integration, referencing real map data and Google Street View.",
+   "summary_zh": "参考真实地图数据和谷歌街景，借助 Astra 6.3 完成建模、编码、贴图制作与地图集成，在《GTA 6》引擎中开发了伊斯坦布尔（奥塔科伊）地图模组。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.74)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.74,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.74)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136054311163514980",
+   "url": "https://x.com/sophiaparkerr_/status/2136054311163514980",
+   "handle": "sophiaparkerr_",
+   "name": "Sophia",
+   "followers": 31580,
+   "verified": true,
+   "createdAt": "2026-12-24T11:00:08.000Z",
+   "lang": "en",
+   "text": "The interesting Astra 6.3 question: what happens when it reaches the game-building pipeline?\n\nIt is coming to @HolyMolly_AI’s production setup soon. This fantasy combat demo is a look at what is already possible in about 25 minutes.\n\nAn armored fighter, a horned enemy, and a summoned sword that barely fits in the frame.\nBring on the next build.\n\nCome and try: https://studio.holymolly.ai/",
+   "links": [
+    "https://studio.holymolly.ai/"
+   ],
+   "views": 28292,
+   "likes": 188,
+   "replies": 47,
+   "reposts": 2,
+   "quotes": 0,
+   "bookmarks": 1,
+   "conversationId": "2136054311163514980",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135009943225069569/vid/avc1/1420x720/Yc4prEGdW7yVjkzD.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135009943225069569/img/-_ktLMKcNPfvXhbY.jpg",
+     "width": 2980,
+     "height": 1510,
+     "durationSec": 17
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136054311163514980",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Fantasy combat demo",
+   "title_zh": "奇幻战斗演示",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136054311163514980",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Created a fantasy combat demo featuring an armored fighter, horned enemy, and large summoned sword in about 25 minutes using Astra 6.3.",
+   "summary_zh": "使用 Astra 6.3 在约 25 分钟内制作了一个奇幻战斗演示，包含穿戴盔甲的战士、长角敌人和巨型召唤剑。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.70)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.7,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.70)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136192986014695536",
+   "url": "https://x.com/DeFiTracer/status/2136192986014695536",
+   "handle": "DeFiTracer",
+   "name": "ᴛʀᴀᴄᴇʀ",
+   "followers": 411310,
+   "verified": true,
+   "createdAt": "2026-12-24T20:11:11.000Z",
+   "lang": "en",
+   "text": "BLOOMBERG MAY SUE ME FOR THIS...\n\nThey charge over $30,000 for their terminal\n\nI built my own version with GPT-6.3 Astra in 7 hours\n\nTry it now:\n\nhttps://bullterminal.xyz\n\nIf this post disappears, just know they found me... https://t.co/YzxI4GVU9I",
+   "links": [
+    "https://bullterminal.xyz"
+   ],
+   "views": 24007,
+   "likes": 139,
+   "replies": 6,
+   "reposts": 12,
+   "quotes": 0,
+   "bookmarks": 99,
+   "conversationId": "2136192986014695536",
+   "quoted": {
+    "id": "2134282502101737479",
+    "handle": "DeFiTracer",
+    "text": "I built a team of AI Trading Agents with GPT-6.3 Astra\n\nUsing 5 simple steps it automatically finds trades\n\nIf you set it up correctly it runs your strategy 24/7\n\nHere's how to start it in 10 minutes with ZERO code: https://x.com/i/article/2134199045929246720"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136191536018710528/vid/avc1/1102x720/NSNFzSC8arFEoOuo.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136191536018710528/img/RgCXwIADi8dmnlaY.jpg",
+     "width": 1102,
+     "height": 720,
+     "durationSec": 15
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136192986014695536",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "ui",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Financial terminal dashboard",
+   "title_zh": "金融终端仪表盘",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136192986014695536",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Built a custom financial terminal web app (bullterminal.xyz) in 7 hours using GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 在 7 小时内开发了自建版金融终端网页应用（bullterminal.xyz）。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.83)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.83,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.83)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136092061015359874",
+   "url": "https://x.com/IryhaCodex/status/2136092061015359874",
+   "handle": "IryhaCodex",
+   "name": "Iryhaaa",
+   "followers": 115,
+   "verified": true,
+   "createdAt": "2026-12-24T13:30:08.000Z",
+   "lang": "en",
+   "text": "Opus 5.6 took over 3x as long as Astra\n\nSame prompt. A secret dragon's lair beneath the castle\n\nGPT-6.3 Astra - $14.09 | 32 min\nOpus 5.6 - $15.79 | 1 hour 48 min\n\nWho did it better? 🐉 https://t.co/nkpt93hzkm",
+   "links": [],
+   "views": 14525,
+   "likes": 109,
+   "replies": 38,
+   "reposts": 17,
+   "quotes": 0,
+   "bookmarks": 48,
+   "conversationId": "2136092061015359874",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136087939767521280/vid/avc1/720x900/mbWTP5fqx3HHbaJz.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136087939767521280/img/rCssLiP2QOyUR5-4.jpg",
+     "width": 2048,
+     "height": 2560,
+     "durationSec": 25
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136092061015359874",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "title_en": "Dragon's lair rendering comparison",
+   "title_zh": "龙穴场景渲染对比",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136092061015359874",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/IryhaCodex/status/2136092061015359874",
+    "text": "A secret dragon's lair beneath the castle"
+   },
+   "reference_assets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "summary_en": "A comparison between GPT-6.3 Astra and Opus 5.6 building a secret dragon's lair beneath a castle; Astra finished in 32 minutes for $14.09, while Opus 5.6 took 1 hour 48 minutes for $15.79.",
+   "summary_zh": "作者对比了 GPT-6.3 Astra 与 Opus 5.6 根据同一提示词构建城堡下秘密龙穴的表现：Astra 耗时 32 分钟、花费 14.09 美元，Opus 5.6 耗时 1 小时 48 分钟、花费 15.79 美元。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.92)；提示词可用性 0.60（usable）拿不准",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.92,
+    "usable": 0.6
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.92)；提示词可用性 0.60（usable）拿不准"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136010237312450691",
+   "url": "https://x.com/hetzerLin/status/2136010237312450691",
+   "handle": "hetzerLin",
+   "name": "Linx 带你学AI视频",
+   "followers": 6615,
+   "verified": true,
+   "createdAt": "2026-12-24T08:05:00.000Z",
+   "lang": "zh",
+   "text": "当我用GPT 6.3 Astra 打开 《三国演义》，全程高能\n\n势力变化，三分天下终归晋 https://t.co/L3fOMjXk0I",
+   "links": [],
+   "views": 10562,
+   "likes": 124,
+   "replies": 8,
+   "reposts": 16,
+   "quotes": 1,
+   "bookmarks": 66,
+   "conversationId": "2136010237312450691",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135979925303881728/vid/avc1/1280x720/m_gSOS4gWSkv7fvo.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135979925303881728/img/BjgNIQkgzEhn9C3A.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 84
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136010237312450691",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Three Kingdoms territory changes animation",
+   "title_zh": "《三国演义》势力演变动画",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136010237312450691",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "The creator used GPT-6.3 Astra to visualize the geopolitical changes and history of the Three Kingdoms period based on the novel.",
+   "summary_zh": "作者使用GPT-6.3 Astra将《三国演义》中的势力变化进行可视化展示。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: non_visual (作品 0.23)",
+   "jev": {
+    "kind": "non_visual",
+    "pIn": 0.23,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: non_visual (作品 0.23)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136253251003765142",
+   "url": "https://x.com/JohnKlerAI/status/2136253251003765142",
+   "handle": "JohnKlerAI",
+   "name": "John Kler",
+   "followers": 750,
+   "verified": true,
+   "createdAt": "2026-12-25T00:10:39.000Z",
+   "lang": "ro",
+   "text": "VFX and SFX by Astra 6.3 persistent #robloxvfx https://t.co/bUNdM29JNu",
+   "links": [],
+   "views": 10516,
+   "likes": 202,
+   "replies": 3,
+   "reposts": 6,
+   "quotes": 1,
+   "bookmarks": 120,
+   "conversationId": "2136253251003765142",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136252937290551296/vid/avc1/1280x720/Y805Fa_ZF-RVl03R.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136252937290551296/img/HUZOJ3okOrRGVXRc.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 23
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136253251003765142",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Roblox VFX and SFX showcase",
+   "title_zh": "Roblox 视觉与音效特效展示",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136253251003765142",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "The creator used GPT-6.3 Astra (persistent mode) for Roblox VFX and SFX, noting its superior efficiency compared to Claude Opus 5.6.",
+   "summary_zh": "作者使用GPT-6.3 Astra的持久模式制作Roblox特效，并指出其比Claude Opus 5.6更高效。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.89)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.89,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.89)"
+  ],
+  "thread": [
+   "What's interesting is that Astra 6.3 persistent is my go-to model for making these type of effects. It is both quicker than Opus 5.6, even with persistent mode, and more receptive to feedback. I made this effect with 5.6 on high, and it just couldn't get the flames right (it took longer too).",
+   "Join my Discord: https://discord.gg/2SuQw2yFKg"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136246406432030989",
+   "url": "https://x.com/ndaofary/status/2136246406432030989",
+   "handle": "ndaofary",
+   "name": "Fary Ndao 🧡🇸🇳",
+   "followers": 62411,
+   "verified": false,
+   "createdAt": "2026-12-24T23:43:27.000Z",
+   "lang": "fr",
+   "text": "Je propose une formation sur le gaz naturel pour cadres et dirigeants\n\nCette vidéo de présentation a entièrement été réalisée par (Chat)GPT 6.3 Astra, dernier modèle d'IA de @OpenAI . Le texte est lu par un clone IA de ma voix, réalisé par @ElevenLabs et monté par GPT 6.3 Astra. https://t.co/dO6zGUa1L8",
+   "links": [],
+   "views": 10304,
+   "likes": 274,
+   "replies": 2,
+   "reposts": 59,
+   "quotes": 2,
+   "bookmarks": 99,
+   "conversationId": "2136246406432030989",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136246100914790400/vid/avc1/1280x720/C5QdnPb8TEU-V3nM.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136246100914790400/img/JBtGEvOrMa2Qzi3U.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 90
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136246406432030989",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "video",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "ElevenLabs"
+   ],
+   "title_en": "Natural gas executive training presentation video",
+   "title_zh": "高管天然气培训介绍视频",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136246406432030989",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "ElevenLabs"
+   ],
+   "summary_en": "The creator produced a presentation video for a training course using GPT-6.3 Astra for editing and ElevenLabs for voice cloning.",
+   "summary_zh": "作者使用GPT-6.3 Astra制作并剪辑了一部培训课程介绍视频，配音采用了ElevenLabs的AI语音克隆技术。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: tutorial_or_talk (作品 0.32)",
+   "jev": {
+    "kind": "tutorial_or_talk",
+    "pIn": 0.32,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: tutorial_or_talk (作品 0.32)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135908954039333218",
+   "url": "https://x.com/_simonsmith/status/2135908954039333218",
+   "handle": "_simonsmith",
+   "name": "Simon Smith",
+   "followers": 6097,
+   "verified": true,
+   "createdAt": "2026-12-24T01:22:32.000Z",
+   "lang": "en",
+   "text": "Asked GPT-6.3 Astra (Max) to create a short video demonstrating and explaining the new sound generation capabilities in ChatGPT. It’s all here, multiple voices, music, sound effects, all layered and synced to the video. Amazing.\n\nCompetitors offer variants of this. Gemini has podcasts (Notebook) and music, Muse has podcasts, but this is more like adding the full ElevenLabs suite into ChatGPT, opening a wide range of new use cases.",
+   "links": [],
+   "views": 9951,
+   "likes": 144,
+   "replies": 15,
+   "reposts": 6,
+   "quotes": 1,
+   "bookmarks": 63,
+   "conversationId": "2135908954039333218",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135908801714741248/vid/avc1/720x900/1yTHAsrVSfXnPFhn.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135908801714741248/img/WTl2u4lvVptPeC2Q.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 53
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135908954039333218",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "ChatGPT",
+    "Gemini",
+    "Muse",
+    "ElevenLabs"
+   ],
+   "title_en": "Explainer video on sound generation",
+   "title_zh": "声音生成功能演示短视频",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2135908954039333218",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/_simonsmith/status/2135908954039333218",
+    "text": "create a short video demonstrating and explaining the new sound generation capabilities in ChatGPT"
+   },
+   "reference_assets": false,
+   "tools": [
+    "ChatGPT",
+    "Gemini",
+    "Muse",
+    "ElevenLabs"
+   ],
+   "summary_en": "Creator asked GPT-6.3 Astra (Max) to make a short video explaining ChatGPT's new sound generation with voices, music, and synced sound effects.",
+   "summary_zh": "作者让 GPT-6.3 Astra (Max) 制作了一段演示并讲解 ChatGPT 新声音生成功能的短视频，包含多种人声、音乐和同步音效。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.54)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.54,
+    "usable": 0.82
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.54)"
+  ],
+  "thread": [
+   "@yooo_chip Probably depends how you’re using it. If more of a hobbyist, likely yes for many uses. If you need professional audio, probably no. But I think this will only get better from here, and be competitive for a lot of uses over time."
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136086189296029701",
+   "url": "https://x.com/notjazii/status/2136086189296029701",
+   "handle": "notjazii",
+   "name": "J A Z I I",
+   "followers": 14819,
+   "verified": true,
+   "createdAt": "2026-12-24T13:06:48.000Z",
+   "lang": "en",
+   "text": "I asked Astra 6.3 to surprise me in 3d\n\nafter 2 hours of working it came back with this. everything you see was made by astra in blender using code and rendered in 4k on devin T4 GPU\n\nfully interactive and runs in browser https://t.co/OoxTbQeCVF",
+   "links": [],
+   "views": 9908,
+   "likes": 171,
+   "replies": 33,
+   "reposts": 4,
+   "quotes": 2,
+   "bookmarks": 42,
+   "conversationId": "2136086189296029701",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136080823644528640/vid/avc1/1280x720/KApWn5hMd42_jNQt.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136080823644528640/img/wGkcNM-SQX-X2fEU.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 64
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136086189296029701",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Blender",
+    "Devin",
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Interactive browser 3D scene",
+   "title_zh": "浏览器交互式 3D 场景",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136086189296029701",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/notjazii/status/2136086189296029701",
+    "text": "surprise me in 3d"
+   },
+   "reference_assets": false,
+   "tools": [
+    "Blender",
+    "Devin",
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "Creator asked Astra 6.3 to build a 3D scene in Blender on Devin cloud, rendered in 4K and running in browser, and ran the same prompt on Claude Opus 5.6.",
+   "summary_zh": "作者让 Astra 6.3 在 Devin 云端用代码在 Blender 中生成可交互的网页 3D 场景并渲染为 4K，同时用 Claude Opus 5.6 运行了相同提示词。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 1.00)；提示词可用性 0.66（usable）拿不准",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 1,
+    "usable": 0.66
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 1.00)；提示词可用性 0.66（usable）拿不准"
+  ],
+  "thread": [
+   "running the same prompt on opus 5.6 and it’s been working for hours now. will qt this post once it’s done\n\nyou can play with astra’s version here for now: https://tests.jazii.dev/",
+   "@ItsmeAjayKV i stopped doing them too on my laptop but devin been saving my ass\n\ni get free gpu on my max plan so i can make bangers. what else i need kek https://t.co/ljVA8TSIzW",
+   "opus 5.6 version. same prompt same harness (devin cloud) https://t.co/zCgnIYlz0Y",
+   "@karanC_12 nope. most them are basic prompts and rest i might share soon"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136172646228234524",
+   "url": "https://x.com/0X_Vetra/status/2136172646228234524",
+   "handle": "0X_Vetra",
+   "name": "VETRA",
+   "followers": 17824,
+   "verified": true,
+   "createdAt": "2026-12-24T18:50:21.000Z",
+   "lang": "en",
+   "text": "this racing game doesn't exist, and its trailer still looks better than half the trailers you watched this year\n\ngpt-6.3 astra made all 66 seconds of it. the game is called REDLINE and the chinese subtitle on the title card literally says rain battle\n\nit opens on rain beading on red paint, then VECTOR on the tyre wall, and the red 07 and the white 19 go side by side through the wet, into a neon tunnel and out over a bridge. when the 07 brakes you can see the discs glowing orange through the spokes\n\nbe honest, you'd wishlist this",
+   "links": [],
+   "views": 9375,
+   "likes": 231,
+   "replies": 0,
+   "reposts": 1,
+   "quotes": 1,
+   "bookmarks": 104,
+   "conversationId": "2136172646228234524",
+   "quoted": {
+    "id": "2135852221434667315",
+    "handle": "0X_Vetra",
+    "text": "everyone's arguing about claude opus 5.6 vs gpt-6.3 astra and nobody's looking at the clock\n\nopus took 10 minutes on this leviathan. astra took 19, and you can see exactly where the extra 9 went\n\nit's the ship. astra gave it rigging, glowing cabin windows, red pennants and a hull that actually smashes through the foam. opus gave it three masts and a few lanterns\n\nthen the monster shows up and it flips. opus hid the leviathan inside a glowing wall of water right behind the ship. astra just has it stick its head out of a wave\n\nwould you wait 9 more minutes for the rope work"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136172597347758081/vid/avc1/1728x720/0ueJvKbX5ZSqqN-n.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136172597347758081/img/Fxghn56Yf1N-znOM.jpg",
+     "width": 1728,
+     "height": 720,
+     "durationSec": 66
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136172646228234524",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Fictional racing game trailer",
+   "title_zh": "虚构赛车游戏预告片",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136172646228234524",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "GPT-6.3 Astra generated a 66-second trailer for a fictional racing game called REDLINE featuring rain effects, two racing cars, a neon tunnel, and a bridge.",
+   "summary_zh": "GPT-6.3 Astra 为虚构赛车游戏《REDLINE》生成了 66 秒预告片，包含雨滴、双车竞速、霓虹隧道和桥梁等画面。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.59)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.59,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.59)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136018642311741582",
+   "url": "https://x.com/chetanankola/status/2136018642311741582",
+   "handle": "chetanankola",
+   "name": "Chetan Ankola",
+   "followers": 4137,
+   "verified": true,
+   "createdAt": "2026-12-24T08:38:24.000Z",
+   "lang": "en",
+   "text": "Threejs WebGPU | GPT 6.3 Astra - Thunder passage game will stand in its own league\n\nWhen you experience this - it will be unlike anything you have ever seen.. \n\nfeels so good with ambient music.. \n\nUseful tip = i spent an entire month just building the environment, improving performance.. - gettting extremely good FPS (am getting like 90 FPS on m4 pro on my macbook at this quality of graphics - this is not some 1080p this is going at much higher resolution ) \n\nnow that i have the env set \n\nam building the actual game mode - which  is 10x hard.. coz no effing LLM can actually make a game! \n\nyes it can do some racing game!! coz there is no game play its known stuff!!\n\nto really think of each level!! or a  mission is something else.. its like a movie direction...\n\nbut yeah the tip being. have separate game mode and normal mode that you can switch between as you design teh game.. \n\ni am in game mode but have cotnrols to adjust environemnt to my taste and feel.. and then i save it to sign it off as good.. \n\nnevertheless been so much fun",
+   "links": [],
+   "views": 9318,
+   "likes": 139,
+   "replies": 14,
+   "reposts": 10,
+   "quotes": 3,
+   "bookmarks": 94,
+   "conversationId": "2136018642311741582",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136016712269185024/vid/avc1/808x720/yTQxr3Wdme1hnAA3.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136016712269185024/img/73Y8LHAZD_DFX-Tw.jpg",
+     "width": 2658,
+     "height": 2366,
+     "durationSec": 10
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136018642311741582",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Three.js",
+    "WebGPU"
+   ],
+   "title_en": "Thunder passage 3D WebGPU game",
+   "title_zh": "雷霆通道 WebGPU 3D 游戏",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136018642311741582",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Three.js",
+    "WebGPU"
+   ],
+   "summary_en": "Creator built a game called Thunder Passage using Three.js WebGPU and GPT 6.3 Astra, spending a month optimizing the environment and separating game and edit modes.",
+   "summary_zh": "作者使用 Three.js WebGPU 和 GPT 6.3 Astra 开发名为 Thunder Passage 的游戏，花一个月优化环境性能并区分了游戏与编辑模式。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.87)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.87,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.87)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135958148137800021",
+   "url": "https://x.com/swarajb/status/2135958148137800021",
+   "handle": "swarajb",
+   "name": "swaraj",
+   "followers": 2318,
+   "verified": true,
+   "createdAt": "2026-12-24T04:38:01.000Z",
+   "lang": "en",
+   "text": "GPT 6.3 Astra can cook your videos https://t.co/mdIjrefYox",
+   "links": [],
+   "views": 7102,
+   "likes": 157,
+   "replies": 8,
+   "reposts": 6,
+   "quotes": 0,
+   "bookmarks": 116,
+   "conversationId": "2135958148137800021",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135958078499725312/vid/avc1/1280x720/PR3w_5JqPcCqGocE.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135958078499725312/img/gLmgFw3Z64HSKxqV.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 22
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135958148137800021",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "video",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Video editing demonstration",
+   "title_zh": "视频剪辑效果演示",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2135958148137800021",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Creator posted a video showing GPT-6.3 Astra handling video work, without specifying the prompt or workflow.",
+   "summary_zh": "作者发布了一段视频，展示 GPT-6.3 Astra 在视频制作或编辑方面的效果，未透露具体提示词和流程。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.09)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.09,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.09)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136123222269587797",
+   "url": "https://x.com/rewind02/status/2136123222269587797",
+   "handle": "rewind02",
+   "name": "rewind",
+   "followers": 10351,
+   "verified": true,
+   "createdAt": "2026-12-24T15:33:58.000Z",
+   "lang": "en",
+   "text": "stylised seaside station in japan with gpt-6.3 astra + blender + unreal engine..\n\nthe trick is to build it in three layers\n\nhere's the workflow:\n\n- step 1: references: photos of a real coastal tram line, station, tram and cab\n- step 2: blender + mcp: astra blocks out the platform: roof, pillars, railings, track\n- step 3: blender: astra models the tram: body, doors, windows, number\n- step 4: blender: astra builds the interior: seats, straps, poles, lights, floor\n- step 5: blender: astra details the cab: gauges, switches, brake handle\n- step 6: blender: props: festival banner, clock, station sign, flower pots\n- step 7: unreal engine: add the sea, a summer sky and soft stylised light\n- step 8: unreal engine: one camera move from the platform into the cab\n\nmodel the inside of the tram as carefully as the outside. the shot that walks through the doors is what makes it feel real.",
+   "links": [],
+   "views": 6622,
+   "likes": 162,
+   "replies": 12,
+   "reposts": 5,
+   "quotes": 1,
+   "bookmarks": 122,
+   "conversationId": "2136123222269587797",
+   "quoted": {
+    "id": "2107063404691132663",
+    "handle": "rewind02",
+    "text": "https://x.com/i/article/2106345164369178625"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136123140849688576/vid/avc1/1280x720/ZIOJrJdWnrNrrX30.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136123140849688576/img/DjFEhJWMqzNn67hA.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 45
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136123222269587797",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Blender",
+    "MCP",
+    "Unreal Engine"
+   ],
+   "title_en": "Stylised Japanese seaside tram station",
+   "title_zh": "日式海滨有轨电车站3D场景",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2136123222269587797",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Blender",
+    "MCP",
+    "Unreal Engine"
+   ],
+   "summary_en": "Creator built a stylized Japanese seaside tram station using GPT-6.3 Astra, Blender via MCP, and Unreal Engine, starting from reference photos.",
+   "summary_zh": "作者使用 GPT-6.3 Astra、Blender（配合 MCP）和虚幻引擎，参照实景照片分步构建了风格化的日本海滨电车站及电车内外景。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.54)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.54,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.54)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136158828114665662",
+   "url": "https://x.com/PlayVantageGame/status/2136158828114665662",
+   "handle": "PlayVantageGame",
+   "name": "Vantage Game",
+   "followers": 18,
+   "verified": true,
+   "createdAt": "2026-12-24T17:55:27.000Z",
+   "lang": "en",
+   "text": "VANTAGE just received its biggest update yet, built around player feedback.\n\n🌆 REVAMPED MAP\n👊 NEW COMBAT\n🕸️ IMPROVED SWINGING\n⚡ AERIAL TRICKS\n\nBuilt with Three.js, TypeScript and GPT Astra 6.3.\n\nThis is just the beginning.\n\nPlay FREE in your browser ↓\nhttps://playvantagegame.com https://t.co/vNU2WfdugZ",
+   "links": [
+    "https://playvantagegame.com"
+   ],
+   "views": 6146,
+   "likes": 114,
+   "replies": 1,
+   "reposts": 7,
+   "quotes": 1,
+   "bookmarks": 30,
+   "conversationId": "2136158828114665662",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136158248986169344/vid/avc1/1268x720/hMWGwWu6tR0VWoYD.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136158248986169344/img/dJlbvxAWvzk7CSsi.jpg",
+     "width": 2940,
+     "height": 1668,
+     "durationSec": 40
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136158828114665662",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Three.js",
+    "TypeScript"
+   ],
+   "title_en": "Vantage browser action game update",
+   "title_zh": "Vantage 网页动作游戏更新",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136158828114665662",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Three.js",
+    "TypeScript"
+   ],
+   "summary_en": "Creator updated the browser game VANTAGE with a revamped map, combat, and swinging mechanics using Three.js, TypeScript, and GPT-6.3 Astra.",
+   "summary_zh": "作者使用 Three.js、TypeScript 和 GPT-6.3 Astra 为网页游戏 VANTAGE 推出了包含地图重制、新战斗和摆荡机制的更新。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.83)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.83,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.83)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136031675586842920",
+   "url": "https://x.com/Dorianxxbt/status/2136031675586842920",
+   "handle": "Dorianxxbt",
+   "name": "Dorian",
+   "followers": 21211,
+   "verified": true,
+   "createdAt": "2026-12-24T09:30:11.000Z",
+   "lang": "en",
+   "text": "freelancers on Fiverr charge 1,500 dollars for a cinematic car render and need a week to deliver. GPT-6.3 Astra just did this in minutes from one prompt\n\nI asked it to build a futuristic hypercar concept. it gave me a showroom reveal, transparent x-ray chassis with engine and suspension, and a full side profile with aero package\n\nall from text. no Blender, no Maya, no designer\n\ncar designers are never going to be the same",
+   "links": [],
+   "views": 5834,
+   "likes": 110,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 1,
+   "bookmarks": 107,
+   "conversationId": "2136031675586842920",
+   "quoted": {
+    "id": "2135888258894909464",
+    "handle": "Dorianxxbt",
+    "text": "Opus 5.6 + Kling 4.5 - two anime studios worth of work mixed into one video in an afternoon. costs a subscription, not 200,000 dollars per episode\n\nthis AI generates frame by frame sports animation from text that studios need hundreds of artists and years to produce. anyone with a laptop can now make broadcast-quality anime without drawing a single frame\n\nsave this before everyone figures it out"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136031085322555392/vid/avc1/1280x720/BvjluJEJpSOJPVr-.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136031085322555392/img/hzK-q2DHeXS8EtQ_.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 56
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136031675586842920",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Futuristic hypercar concept showroom reveal",
+   "title_zh": "未来派超跑概念车展厅展示",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136031675586842920",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/Dorianxxbt/status/2136031675586842920",
+    "text": "build a futuristic hypercar concept"
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Creator generated a futuristic hypercar concept render with a showroom reveal, x-ray chassis, and side profile from one text prompt in GPT-6.3 Astra.",
+   "summary_zh": "作者仅通过一条文本提示词，使用 GPT-6.3 Astra 生成了未来感超级跑车概念渲染，包含展厅亮相、透视底盘与侧面外观。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.79)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.79,
+    "usable": 0.66
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.79)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136069987684979144",
+   "url": "https://x.com/hridyaagrawal/status/2136069987684979144",
+   "handle": "hridyaagrawal",
+   "name": "Hridya",
+   "followers": 438,
+   "verified": false,
+   "createdAt": "2026-12-24T12:02:25.000Z",
+   "lang": "en",
+   "text": "made a remix from it for kelvin (https://trykelvin.app)\n\nastra 6.3 high + opus 5.6 high, one shot, ~5h\n\nalso open source: https://github.com/hridaya423/revids/tree/main/kelvin https://t.co/24VynM2abI",
+   "links": [
+    "https://trykelvin.app",
+    "https://github.com/hridaya423/revids/tree/main/kelvin"
+   ],
+   "views": 5711,
+   "likes": 113,
+   "replies": 3,
+   "reposts": 3,
+   "quotes": 1,
+   "bookmarks": 149,
+   "conversationId": "2136069987684979144",
+   "quoted": {
+    "id": "2135848658075836852",
+    "handle": "hridyaagrawal",
+    "text": "i recreated this fully in code with opus 5.6 medium\n\n2h working time, one shot, built with @HyperFrames_ \n\nopen source: https://github.com/hridaya423/revids/tree/main/anthropicipo https://t.co/cYJsVZmqno"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136067529231491073/vid/avc1/1280x720/olkH0TtSHwQ2ORl7.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136067529231491073/img/QPQW-24AuvBblD2M.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 72
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136069987684979144",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "link",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Kelvin promotional motion graphics video",
+   "title_zh": "Kelvin 宣传动态图形视频",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2136069987684979144",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "Creator built a promotional video remix for Kelvin in one shot over ~5 hours using GPT-6.3 Astra (high) and Claude Opus 5.6 (high), and open-sourced the code on GitHub.",
+   "summary_zh": "作者使用 GPT-6.3 Astra（high）和 Claude Opus 5.6（high）单次生成了 Kelvin 宣传视频的改版，耗时约 5 小时，并在 GitHub 开源了代码。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.79)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.79,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.79)"
+  ],
+  "thread": [
+   "@AdamHoltererer ☝️ check it out"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2135954075749634183",
+   "url": "https://x.com/awxcyrus/status/2135954075749634183",
+   "handle": "awxcyrus",
+   "name": "Cyrus Pastelero",
+   "followers": 70,
+   "verified": true,
+   "createdAt": "2026-12-24T04:21:50.000Z",
+   "lang": "en",
+   "text": "opus 5.6 vs gpt-6.3 astra\n\nsame prompt. same reference video.\n\ntop: opus gave our logo eyes and made its own mascot. nobody asked it to\nbottom: astra stuck with the logo\n\nboth for Airwallex AgentOS (i work there). who won?\n\noriginal video: @manasvitiwarii https://t.co/I5o2wXXiJl",
+   "links": [],
+   "views": 5419,
+   "likes": 125,
+   "replies": 6,
+   "reposts": 3,
+   "quotes": 1,
+   "bookmarks": 92,
+   "conversationId": "2135954075749634183",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135953958447521792/vid/avc1/720x900/FH2AZP3TT3mytjVI.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135953958447521792/img/x5j1_Fl6piYgAakN.jpg",
+     "width": 1440,
+     "height": 1800,
+     "durationSec": 7
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2135954075749634183",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Remotion"
+   ],
+   "title_en": "Airwallex AgentOS logo motion video",
+   "title_zh": "Airwallex AgentOS 品牌动态视频",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2135954075749634183",
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/awxcyrus/status/2135954121333322158",
+    "text": "create a video for airwallex AgentOS. copy the reference video: same sound, same length, same cuts. different content and animation. make it unique and high quality. use remotion."
+   },
+   "reference_assets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Remotion"
+   ],
+   "summary_en": "Comparison of Claude Opus 5.6 and GPT-6.3 Astra generating an Airwallex AgentOS video in Remotion from a reference video; Opus added a mascot to the logo, while Astra kept the logo.",
+   "summary_zh": "作者对比了 Claude Opus 5.6 与 GPT-6.3 Astra 基于同一参考视频用 Remotion 制作 Airwallex AgentOS 视频的效果：Opus 擅自给 Logo 加了眼睛，Astra 则保留了原 Logo。",
+   "note": "Creator notes this is a shortened version of the prompt."
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.98)；提示词可用性 0.81（usable）拿不准",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.98,
+    "usable": 0.81
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.98)；提示词可用性 0.81（usable）拿不准"
+  ],
+  "thread": [
+   "@manasvitiwarii prompt, shortened:\n\n\"create a video for airwallex AgentOS. copy the reference video: same sound, same length, same cuts. different content and animation. make it unique and high quality. use remotion.\"\n\nno edits from me.\n\nreference: https://x.com/manasvitiwarii/status/2134290337019654242\nhttps://airwallex.com/agentos",
+   "@manasvitiwarii the numbers:\n\nopus 5.6\ntime: 11m 37s\ncost: ~$3.25\noutput tokens: ~79k\ntool calls: 45\n\ngpt-6.3 astra\ntime: 8m 26s\ncost: ~$1.85\noutput tokens: ~19k\ntool calls: 30\n\none run each, both on high effort. cost is estimated from tokens at API list prices."
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136269723289751916",
+   "url": "https://x.com/VeridienAI/status/2136269723289751916",
+   "handle": "VeridienAI",
+   "name": "Veridien",
+   "followers": 572,
+   "verified": true,
+   "createdAt": "2026-12-25T01:16:06.000Z",
+   "lang": "en",
+   "text": "Two new frontier models came out this month. Can they do surgery?\n\nWe gave GPT-6.3 Astra and Claude Opus 5.6 a full hysterectomy, simulated in NVIDIA Isaac Sim with the new Isaac for Healthcare. The tissue is made of 61,000 soft elements and bleeds and cuts realistically.\n\nBoth removed the uterus, but neither did it safely. There's still a long way to go for generalist surgical models.",
+   "links": [],
+   "views": 1119237,
+   "likes": 1923,
+   "replies": 110,
+   "reposts": 171,
+   "quotes": 139,
+   "bookmarks": 934,
+   "conversationId": "2136269723289751916",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136269707288457216/vid/avc1/720x900/dFng5pW9k9i_T5-h.mp4?tag=16",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136269707288457216/img/fQXAi7c4V9XvVLtg.jpg",
+     "width": 864,
+     "height": 1080,
+     "durationSec": 101
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136269723289751916",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "NVIDIA Isaac Sim",
+    "Isaac for Healthcare"
+   ],
+   "title_en": "Simulated robotic hysterectomy test",
+   "title_zh": "模拟机器人子宫切除手术测试",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136269723289751916",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "NVIDIA Isaac Sim",
+    "Isaac for Healthcare"
+   ],
+   "summary_en": "Comparison of GPT-6.3 Astra and Claude Opus 5.6 performing a simulated hysterectomy in NVIDIA Isaac Sim; both removed the uterus, but neither completed the operation safely.",
+   "summary_zh": "作者在 NVIDIA Isaac Sim 中对比测试了 GPT-6.3 Astra 与 Claude Opus 5.6 执行模拟子宫切除术的表现，两个模型都完成了切除，但均未能安全完成手术。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.99)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.99,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [
+   "Watch every run: https://veridienlabs.com/benchmarks\n\nThink your model can do better? Send it.",
+   "@lingyunguoxd We allowed each agent to \"play\" in the simulated environment for 10min, then gave 120min for the full operation. The prompt just gives the goal (specifies the operation and completion conditions) and allowed tools (move tool, swap tool, move camera)."
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136109081484247541",
+   "url": "https://x.com/osadavc/status/2136109081484247541",
+   "handle": "osadavc",
+   "name": "Osada",
+   "followers": 315,
+   "verified": true,
+   "createdAt": "2026-12-24T14:37:46.000Z",
+   "lang": "en",
+   "text": "f1 fans get ready 🏎️\n\nthis is insane. i just rebuilt the las vegas grand prix in blender and opus after burning through 20m tokens 🤯\n\nyou can switch through different camera angles, players etc. (incl. helicopter view)\n\neasily the CRAZIEST thing i've built!!\n\nastra 6.3 assisted sound design and video gen. links and repo below",
+   "links": [],
+   "views": 134878,
+   "likes": 1047,
+   "replies": 48,
+   "reposts": 66,
+   "quotes": 24,
+   "bookmarks": 556,
+   "conversationId": "2136109081484247541",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136109000387375104/vid/avc1/1280x720/MXTu84I2wh9-hLRv.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136109000387375104/img/SD4pkBLEU0bU0k9z.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 47
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136109081484247541",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Blender",
+    "Claude Opus"
+   ],
+   "title_en": "Las Vegas Grand Prix 3D rebuild",
+   "title_zh": "拉斯维加斯F1大奖赛3D场景",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136109081484247541",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Blender",
+    "Claude Opus"
+   ],
+   "summary_en": "Creator rebuilt an interactive Las Vegas Grand Prix replay with selectable camera angles using Blender and Claude Opus (20M tokens), with GPT-6.3 Astra assisting sound design and video generation.",
+   "summary_zh": "作者使用 Blender 和 Claude Opus（消耗 2000 万 token）构建了可切换多机位视角的拉斯维加斯大奖赛交互式回放，并由 GPT-6.3 Astra 辅助音效设计与视频生成。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 1.00)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 1,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [
+   "check it out - https://vegas-gp-2026-replay.vercel.app\n\ngithub - https://github.com/osadavc/vegas-gp-2026-replay"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136006273221140883",
+   "url": "https://x.com/SumusGame/status/2136006273221140883",
+   "handle": "SumusGame",
+   "name": "Sumus Game",
+   "followers": 178,
+   "verified": true,
+   "createdAt": "2026-12-24T07:49:15.000Z",
+   "lang": "en",
+   "text": "Introducing Sumus ✖️ GPT-6.3 Astra\n\n26 minutes from setup to gameplay demo.\n\nAs a solo creator, you can test multiple tools and interactions within a single scene.\n\nIn Clearcoat Bay, players pressure-wash a car, apply foam and rinse at low pressure.\n\nhttps://sumus.ai/s/sumusgame https://t.co/bNLQtfIJMc",
+   "links": [
+    "https://sumus.ai/s/sumusgame"
+   ],
+   "views": 36124,
+   "likes": 120,
+   "replies": 0,
+   "reposts": 2,
+   "quotes": 0,
+   "bookmarks": 33,
+   "conversationId": "2136006273221140883",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136006010829737984/vid/avc1/1280x720/c8asBVwUAQbOngip.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136006010829737984/img/n5oidvWrTERq7C7I.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 25
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136006273221140883",
+   "kind": "news",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "title_en": "Car pressure-washing game demo",
+   "title_zh": "高压洗车游戏演示",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136006273221140883",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "summary_en": "Gameplay demo of Clearcoat Bay, a car-washing game built in 26 minutes using Sumus and GPT-6.3 Astra, featuring pressure-washing, foaming, and low-pressure rinsing.",
+   "summary_zh": "作者展示了使用 Sumus 与 GPT-6.3 Astra 在 26 分钟内制作的洗车游戏演示 Clearcoat Bay，支持高压冲洗、打泡沫和低压漂洗等交互。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.90)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.9,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136129846719791128",
+   "url": "https://x.com/mesutfelat/status/2136129846719791128",
+   "handle": "mesutfelat",
+   "name": "Mesut Felat",
+   "followers": 4571,
+   "verified": true,
+   "createdAt": "2026-12-24T16:00:17.000Z",
+   "lang": "tr",
+   "text": "Claude Opus 5.6'dan Ayasofya'nın 1.500 yılını baştan kurmasını istedim.\n\nAyasofya 5 yıl 10 ayda yapılmıştı. Filmin bu sürümü 20 saatte çıktı.\n\nKilise yanıyor, kubbe çöküyor, minareler yükseliyor. Duvardaki yüzler kapanıp yeniden açılıyor.\n\nSesi açın, finaline dikkat 🔊\n\nNasıl yapıldı:\n\n• ~20 saat (render dahil), ~220 milyon token\n• ~5.000 satır Python + Blender\n• Render'ın bir kısmı kiralık 4×H100'de\n• Ben kod yazmadım, izleyip notlarla yön verdim\n\nTek seferde çıkmadı, her şey sıfırdan da değil. İç mekân modeli ve kaplamaların bir kısmı önceki gpt-6.3 Astra ile olan denememden, figürler ücretsiz 3B taramalar. Kapanıştaki İstanbul bir fotoğrafın üzerine kuruldu, ezan gerçek bir kayıt.\n\nFotoğraflar: Sonse, \"Dome Interior Hagia Sophia\" (CC BY 2.0) · William Neuheisel, \"Hagia Sopia\", kırpan Fazoffic (CC BY 2.0) · ImanFakhri, \"Interior of Hagia Sophia (7)\" (CC BY-SA 4.0) · yunustug (Pexels)\nEzan: felix.blume, Freesound (CC0)\n\nMüzik: 'The Miracle of Flight' by Scott Buckley - released under CC-BY 4.0. http://www.scottbuckley.com.au",
+   "links": [
+    "http://www.scottbuckley.com.au"
+   ],
+   "views": 35463,
+   "likes": 124,
+   "replies": 9,
+   "reposts": 16,
+   "quotes": 4,
+   "bookmarks": 90,
+   "conversationId": "2136129846719791128",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136129404195487744/vid/avc1/1280x720/gKVtWARczc3SExl3.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136129404195487744/img/YzmLF1LDuYYeGsYL.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 114
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136129846719791128",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Python",
+    "Blender"
+   ],
+   "title_en": "1,500 years of Hagia Sophia animation",
+   "title_zh": "圣索菲亚大教堂 1500 年演变动画",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136129846719791128",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Python",
+    "Blender"
+   ],
+   "summary_en": "Creator directed Claude Opus 5.6 over ~20 hours to generate ~5,000 lines of Python and Blender for a Hagia Sophia film, reusing interior models and textures from a prior GPT-6.3 Astra test.",
+   "summary_zh": "作者在约 20 小时内引导 Claude Opus 5.6 生成约 5000 行 Python 与 Blender 代码，制作了展示圣索菲亚大教堂历史的短片，并复用了此前 GPT-6.3 Astra 测试生成的室内模型与贴图。",
+   "note": "Creator states a high-level goal given to Claude Opus 5.6, while GPT-6.3 Astra was only used in an earlier attempt for interior models and textures."
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.96)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.96,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [
+   "Filmde yüzü 1849'da kapatılan bir melek var. 2009'da yeniden ortaya çıkıyor.\n\nSizi en çok hangi sahne durdurdu? Yangın mı, kubbenin çöküşü mü, melek mi?\n\nYapım notları burada: https://t.co/fAZhDZJNNC",
+   "Filmin 4K'sı YouTube'da. Ekrandaki yazılar İngilizce, Türkçe altyazısı var:\nhttps://t.co/R7GGqXMbcK",
+   "@hakan1205310 Haklısınız, filmde eksik. Batı cephesinin ortasında bir çan kulesi vardı, genelde 13. yüzyıla tarihleniyor. Grelot'nun 1680'de yayımlanan çizimlerinde bile hâlâ görünüyor.\n\nDikkatiniz için teşekkürler, sonraki sürüm için not ettim.",
+   "Sıradaki yeri birlikte seçiyoruz, oylama burada 👇\n\nhttps://t.co/ZEPG6NMu1l"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136006529610609144",
+   "url": "https://x.com/SumusGame/status/2136006529610609144",
+   "handle": "SumusGame",
+   "name": "Sumus Game",
+   "followers": 178,
+   "verified": true,
+   "createdAt": "2026-12-24T07:50:16.000Z",
+   "lang": "en",
+   "text": "Introducing Sumus ✖️ GPT-6.3 Astra\n\n43 minutes. 3 iterations. One playable game.\n\nSolo creators can experiment with different interactions and pacing as they build.\n\nIn Satin Stubble, players apply shaving foam and remove the beard one stroke at a time.\n\nhttps://sumus.ai/s/sumusgame https://t.co/ofLaRSZbO3",
+   "links": [
+    "https://sumus.ai/s/sumusgame"
+   ],
+   "views": 34632,
+   "likes": 151,
+   "replies": 0,
+   "reposts": 6,
+   "quotes": 0,
+   "bookmarks": 38,
+   "conversationId": "2136006529610609144",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136006474782674944/vid/avc1/1280x720/yYLXf53E0aK3ktDf.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136006474782674944/img/TyobDrjqPc3IC0QP.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 15
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136006529610609144",
+   "kind": "news",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "title_en": "Beard shaving game demo",
+   "title_zh": "剃须互动游戏演示",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136006529610609144",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "summary_en": "Built Satin Stubble, a playable shaving game, using Sumus and GPT-6.3 Astra in 43 minutes and 3 iterations.",
+   "summary_zh": "作者使用 Sumus 和 GPT-6.3 Astra 经过 3 次迭代、耗时 43 分钟制作了一款名为 Satin Stubble 的可玩刮胡子小游戏。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.97)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.97,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136132559356797372",
+   "url": "https://x.com/ZondarkAI/status/2136132559356797372",
+   "handle": "ZondarkAI",
+   "name": "Zondark",
+   "followers": 16310,
+   "verified": true,
+   "createdAt": "2026-12-24T16:11:04.000Z",
+   "lang": "zh",
+   "text": "我做了个三国即时战略游戏，并让目前最强的三个 AI 模型作为君主，分别操作魏蜀吴三国，看看究竟谁能一统天下。\n\nGPT-6.3 Astra 执掌魏国\nClaude Opus 5.6 执掌蜀国\nGemini 4 Neon 执掌吴国\n\n我制定游戏规则，三国的开局条件完全相同。\n\n每个国家拥有一座主城、5 名工人、相同数量的初始资源，兵力全部为零。\n\n按照游戏设计，从内政建设、经济发展、资源分配，到军事部署、攻城略地等，全部交由各自的 AI 模型自主决策。\n\n三个模型的终极目标只有一个，一统天下，看看谁的谋略更胜一筹，赢得最终胜利。",
+   "links": [],
+   "views": 16705,
+   "likes": 206,
+   "replies": 26,
+   "reposts": 21,
+   "quotes": 4,
+   "bookmarks": 105,
+   "conversationId": "2136132559356797372",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136123298283220992/vid/avc1/1280x720/i6jfuRTVPj6ZGrWd.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136123298283220992/img/hs2_2zAC9O0xF3v-.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 351
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136132559356797372",
+   "kind": "other",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+   ],
+   "title_en": "Three Kingdoms RTS AI arena match",
+   "title_zh": "三国即时战略AI模型对抗赛",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136132559356797372",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Gemini 4 Neon"
+   ],
+   "summary_en": "Built a Three Kingdoms RTS game pitting GPT-6.3 Astra (Wei), Claude Opus 5.6 (Shu), and Gemini 4 Neon (Wu) against each other under identical starting conditions.",
+   "summary_zh": "作者制作了一款三国即时战略游戏，在相同开局条件下让 GPT-6.3 Astra、Claude Opus 5.6 和 Gemini 4 Neon 分别执掌魏、蜀、吴三国进行自主对战。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.92)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.92,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ },
+ {
+  "candidate": {
+   "id": "2136037133592789109",
+   "url": "https://x.com/floroz87/status/2136037133592789109",
+   "handle": "floroz87",
+   "name": "Daniele Tortora",
+   "followers": 182,
+   "verified": false,
+   "createdAt": "2026-12-24T09:51:52.000Z",
+   "lang": "en",
+   "text": "I'd barely finished my 3D experiment with Astra 6.3 when Anthropic released Opus 5.6.\n\nSo I gave it a new challenge: a Formula 1 simulator, with 3D graphics and physics, in under 24 hours.\n\nI'm completely blown away.\n\nlink in the comments: https://t.co/0GYYqNChDf",
+   "links": [],
+   "views": 10109,
+   "likes": 111,
+   "replies": 11,
+   "reposts": 8,
+   "quotes": 1,
+   "bookmarks": 82,
+   "conversationId": "2136037133592789109",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136036788258893824/vid/avc1/1280x720/8PE8ArWCRZWzkcbh.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136036788258893824/img/28hlGdyAxqYupZdi.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 55
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:22:12.743Z"
+  },
+  "classified": {
+   "id": "2136037133592789109",
+   "kind": "other",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Formula 1 3D physics simulator",
+   "title_zh": "F1 赛车 3D 物理模拟器",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136037133592789109",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "After a 3D experiment with GPT-6.3 Astra, the creator used Claude Opus 5.6 to build a 3D Formula 1 simulator with physics in under 24 hours, sharing a demo and GitHub repo.",
+   "summary_zh": "作者在用 GPT-6.3 Astra 完成 3D 实验后，转而使用 Claude Opus 5.6 在 24 小时内做出了带物理效果的 3D F1 模拟器，并附上了在线演示和 GitHub 仓库。",
+   "note": "The F1 simulator challenge was given to Claude Opus 5.6 rather than GPT-6.3 Astra, and no prompt was published beyond the high-level project description and technical overview repo."
+  },
+  "audit": {
+   "verdict": "publish",
+   "confidence": "high",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.94)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.94,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低"
+  ],
+  "thread": [
+   "https://f1.danieletortora.com/",
+   "Technical overview: https://github.com/floroz/formula-1-simulator",
+   "@formula1gamer88 Yes, the second option I had was to download a full race and extract frames to identify correctly the building/surrounding and cross reference with map data, but I felt it would have increased too much scope and costs"
+  ],
+  "heldAt": "2026-12-26T01:22:12.743Z"
+ }
+]

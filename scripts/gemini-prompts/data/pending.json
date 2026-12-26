@@ -1,1 +1,83 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2136132559356797372",
+   "url": "https://x.com/ZondarkAI/status/2136132559356797372",
+   "handle": "ZondarkAI",
+   "name": "Zondark",
+   "followers": 16310,
+   "verified": true,
+   "createdAt": "2026-12-24T16:11:04.000Z",
+   "lang": "zh",
+   "text": "我做了个三国即时战略游戏，并让目前最强的三个 AI 模型作为君主，分别操作魏蜀吴三国，看看究竟谁能一统天下。\n\nGPT-6.3 Astra 执掌魏国\nClaude Opus 5.6 执掌蜀国\nGemini 4 Neon 执掌吴国\n\n我制定游戏规则，三国的开局条件完全相同。\n\n每个国家拥有一座主城、5 名工人、相同数量的初始资源，兵力全部为零。\n\n按照游戏设计，从内政建设、经济发展、资源分配，到军事部署、攻城略地等，全部交由各自的 AI 模型自主决策。\n\n三个模型的终极目标只有一个，一统天下，看看谁的谋略更胜一筹，赢得最终胜利。",
+   "links": [],
+   "views": 16704,
+   "likes": 206,
+   "replies": 26,
+   "reposts": 21,
+   "quotes": 4,
+   "bookmarks": 105,
+   "conversationId": "2136132559356797372",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136123298283220992/vid/avc1/1280x720/i6jfuRTVPj6ZGrWd.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136123298283220992/img/hs2_2zAC9O0xF3v-.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 351
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-26T01:19:49.959Z"
+  },
+  "classified": {
+   "id": "2136132559356797372",
+   "kind": "other",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Three Kingdoms RTS played by AI models",
+   "title_zh": "三大模型自主游玩三国即时战略游戏",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2136132559356797372",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "The creator built a Three Kingdoms RTS game pitting GPT-6.3 Astra (Wei), Claude Opus 5.6 (Shu), and Gemini 4 Neon (Wu) against each other from identical starts. No winner is stated.",
+   "summary_zh": "作者制作了一款三国即时战略游戏，让 GPT-6.3 Astra（魏）、Claude Opus 5.6（蜀）与 Gemini 4 Neon（吴）在相同初始条件下自主决策对战，未公布胜负结果。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.87)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.87,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低",
+   "审核拿不准：Jev: own_work (作品 0.87)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-26T01:19:49.959Z"
+ }
+]

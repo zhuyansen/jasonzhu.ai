@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-25T01:17:22.575Z",
- "statsCheckedAt": "2026-12-25T01:17:22.575Z",
+ "updatedAt": "2026-12-26T01:17:36.826Z",
+ "statsCheckedAt": "2026-12-26T01:17:36.826Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -94052,6 +94052,59 @@
     "width": 1280,
     "height": 720,
     "durationSec": 46
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135978737770680704",
+   "url": "https://x.com/z_zabaglione/status/2135978737770680704",
+   "author": {
+    "handle": "z_zabaglione",
+    "name": "ザバイオーネ"
+   },
+   "postedAt": "2026-12-24T05:59:50.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "ja",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "FC 平台 MMC5 扩展芯片射击游戏",
+    "en": "Famicom shoot-em-up game with MMC5 graphics"
+   },
+   "summary": {
+    "zh": "通过简短指令让 Opus 5.6（原帖误写为 5.5）制作的红白机四关射击游戏《苍电的阿斯特蕾亚》，使用 MMC5 扩展芯片及红白机音源。",
+    "en": "A four-stage Famicom shoot-'em-up game titled Soden no Astrea using the MMC5 expansion chip, created with Opus 5.6 (initially misstated as 5.5)."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/z_zabaglione/status/2135978737770680704",
+    "text": "ファミコンと思えないほどのグラフィックスのゲームを作って。"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 26357,
+    "likes": 542,
+    "replies": 13,
+    "reposts": 126,
+    "bookmarks": 167,
+    "checkedAt": "2026-12-26T01:17:36.826Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135978705491275776/img/XuVcdg_F_-3M3uCh.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135978705491275776/vid/avc1/720x720/xwIQ8L9T66aAdp32.mp4?tag=29",
+    "width": 720,
+    "height": 720,
+    "durationSec": 40
    },
    "evidence": {
     "via": "daily",
