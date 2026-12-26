@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-27",
+    "date": "2026-12-27",
+    "title": "AI 快讯 · 12月27日",
+    "items": [
+      {
+        "title": "开源 dsh-Go 让手机运行并遥控 Claude Code",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/ccch1mneyyy/dsh-Go",
+        "summary": "社区开源工具 dsh-Go 支持在手机本地运行 DeepSeek Harness、Claude Code、Codex 等编程智能体，并可远程遥控电脑。它覆盖 Android、iOS、鸿蒙及桌面全平台，方便开发者随时随地用移动端处理开发任务。",
+        "titleEn": "dsh-Go Brings Claude Code and Coding Agents to Mobile Devices",
+        "summaryEn": "dsh-Go is a community client that brings coding agents like DeepSeek Harness, Claude Code, Codex, and Antigravity to mobile devices. Supporting Android, iOS, HarmonyOS, Windows, macOS, and Linux, it lets developers run agents locally on phones or remotely control desktop workflows, extending agentic coding beyond traditional terminals."
+      },
+      {
+        "title": "阿里开源 OpenCodeReview 混合智能审查代码",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/alibaba/open-code-review",
+        "summary": "阿里开源生产级代码审查工具 OpenCodeReview，采用确定性规则流水线与大模型智能体混合架构，可输出精准行级批注。工具内置空指针、并发安全及注入漏洞等多语言规则，并兼容 OpenAI 与 Anthropic 模型。",
+        "titleEn": "Alibaba Open-Sources Hybrid AI Code Review Tool OpenCodeReview",
+        "summaryEn": "Alibaba has open-sourced OpenCodeReview, a battle-tested code review tool combining deterministic pipelines with LLM agents for precise line-level feedback. It ships with built-in multi-language rules covering null pointers, thread safety, XSS, and SQL injection, while supporting both OpenAI and Anthropic models for flexible team deployment."
+      },
+      {
+        "title": "MLflow 聚焦智能体与大模型全链路工程观测",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/mlflow/mlflow",
+        "summary": "开源平台 MLflow 登上 GitHub 热榜，面向智能体与大模型应用提供全链路工程能力。团队可借此完成应用调试、效果评测、在线监控与成本优化，并统一管理模型及数据权限，降低生产级 AI 系统落地门槛。",
+        "titleEn": "MLflow Expands Open-Source Platform for AI Agents and LLMs",
+        "summaryEn": "MLflow is trending on GitHub as an open-source AI engineering platform built for agents, LLMs, and ML models. It equips engineering teams of all sizes to debug, evaluate, monitor, and optimize production AI applications while controlling inference costs and governing access to models and underlying data."
+      },
+      {
+        "title": "AIRBench 评测：AI 审稿人是否偏爱 AI 润色论文",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.41229",
+        "summary": "研究者推出包含 117 篇论文的 AIRBench 基准，检验大模型审稿人是否会在科学内容不变甚至过度润色时偏袒 AI 改写稿。这对构建自动评审、内容打分或投稿辅助系统的开发者至关重要，提示需防范模型风格偏好带来的评估失真。",
+        "titleEn": "AIRBench Tests Whether LLM Reviewers Favor AI-Rewritten Papers",
+        "summaryEn": "Researchers introduced AIRBench, a benchmark of 117 papers testing whether LLM reviewers unfairly favor AI-rewritten manuscripts over human drafts even when science is unchanged. For developers building automated evaluation, grading, or review pipelines, this highlights the risk of stylistic bias skewing LLM-as-a-judge scoring."
+      },
+      {
+        "title": "CondKD 用条件生成范式革新大模型知识蒸馏",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2507.14503",
+        "summary": "传统蒸馏强行对齐师生表征易忽略可预测性差异，CondKD 将其重构为条件生成任务，直接建模教师特征的条件分布。这为开发者提供了更灵活的模型压缩方案，有助于把大模型能力更高质量地迁移到低成本轻量小模型中。",
+        "titleEn": "CondKD Reframes Knowledge Distillation as Conditional Generation",
+        "summaryEn": "Traditional knowledge distillation rigidly matches teacher and student representations, ignoring variations in how predictable teacher features are. CondKD reformulates distillation as conditional generation, modeling the conditional distribution of teacher representations. For developers, this offers a more flexible framework to compress large models into smaller, cheaper production models."
+      },
+      {
+        "title": "PhysBarrier-WM 解决具身控制量化幻觉与卡顿",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.41052",
+        "summary": "针对 GPU 并行机器人控制中的 4-bit 量化奖励幻觉、计算分支卡顿及接触锁死，PhysBarrier-WM 提出无除法三层安全护盾架构。对具身智能开发者而言，该方案能显著提升低精度高速仿真与真实物理操控的安全性。",
+        "titleEn": "PhysBarrier-WM Fixes 4-Bit Quantization Traps in Robot Control",
+        "summaryEn": "GPU-parallel robotic controllers often suffer from 4-bit quantization reward hallucinations, solver stalls, and contact lock-ups. PhysBarrier-WM introduces a three-layer safety-shield architecture with stateless dithering and division-free barrier updates. For embodied AI developers, this enables safer, faster low-precision simulation and contact-rich manipulation."
+      },
+      {
+        "title": "新自适应梯度步长策略打破优化收敛极限",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.38130",
+        "summary": "针对一阶优化收敛速度瓶颈，研究提出确定性自适应步长策略，在光滑凸优化中达到 O(T^{-51/40}) 末次迭代误差，打破此前已知的 Silver 步长最优界。这为底层训练器与优化器研发提供了加速迭代收敛的新理论工具。",
+        "titleEn": "Adaptive Gradient Descent Policy Beats the Silver Convergence Rate",
+        "summaryEn": "Addressing first-order optimization limits, researchers designed a deterministic adaptive stepsize policy achieving an O(T^{-51/40}) last-iterate error on smooth convex problems, surpassing the Silver Stepsize Schedule rate. For ML framework and optimizer developers, this provides a concrete mathematical path toward faster training convergence."
+      }
+    ],
+    "jasonSays": "开源智能体工具正从电脑终端延伸至移动端与代码审查流水线，同时底层模型蒸馏、安全控制与评估基准研究持续推进。",
+    "jasonSaysEn": "Open-source agent tooling is expanding from desktop terminals into mobile clients and code review pipelines, alongside new research in model distillation, safe control, and evaluation bias.",
+    "filename": "2026-12-27.md",
+    "coverImage": "/news/2026-12-27.png",
+    "coverImageEn": "/news/en/2026-12-27.png",
+    "coverWebp": "/news/2026-12-27.webp",
+    "coverWebpEn": "/news/en/2026-12-27.webp"
+  },
+  {
     "slug": "2026-12-26",
     "date": "2026-12-26",
     "title": "AI 快讯 · 12月26日",
