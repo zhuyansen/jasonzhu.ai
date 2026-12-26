@@ -3,7 +3,7 @@
  "model": "GPT-6.3 Astra",
  "released": "2026-12-11T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-26T04:02:14.679Z",
+ "updatedAt": "2026-12-26T04:16:59.554Z",
  "statsCheckedAt": "2026-12-26T01:22:12.743Z",
  "inclusionRule": "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded. A few posts outside these rules were added by hand (OpenAI's launch film, a platform account's shot, a post under the like threshold); they are listed under include in scripts/astra-prompts/data/curation.json.",
  "cases": [
@@ -56403,58 +56403,6 @@
    }
   },
   {
-   "id": "2136006273221140883",
-   "url": "https://x.com/SumusGame/status/2136006273221140883",
-   "author": {
-    "handle": "SumusGame",
-    "name": "Sumus Game"
-   },
-   "postedAt": "2026-12-24T07:49:15.000Z",
-   "addedAt": "2026-12-26",
-   "lang": "en",
-   "kind": "news",
-   "efforts": [],
-   "rivals": [],
-   "category": "game",
-   "title": {
-    "zh": "高压洗车游戏演示",
-    "en": "Car pressure-washing game demo"
-   },
-   "summary": {
-    "zh": "作者展示了使用 Sumus 与 GPT-6.3 Astra 在 26 分钟内制作的洗车游戏演示 Clearcoat Bay，支持高压冲洗、打泡沫和低压漂洗等交互。",
-    "en": "Gameplay demo of Clearcoat Bay, a car-washing game built in 26 minutes using Sumus and GPT-6.3 Astra, featuring pressure-washing, foaming, and low-pressure rinsing."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Sumus"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 36124,
-    "likes": 120,
-    "replies": 0,
-    "reposts": 2,
-    "bookmarks": 33,
-    "checkedAt": "2026-12-26T01:22:12.743Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2136006010829737984/vid/avc1/1280x720/c8asBVwUAQbOngip.mp4",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136006010829737984/img/n5oidvWrTERq7C7I.jpg",
-     "width": 1920,
-     "height": 1080,
-     "durationSec": 25
-    }
-   ],
-   "evidence": {
-    "via": "daily",
-    "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2131663119051350087",
    "url": "https://x.com/MengTo/status/2131663119051350087",
    "author": {
@@ -57816,58 +57764,6 @@
      "width": 1800,
      "height": 1080,
      "durationSec": 20
-    }
-   ],
-   "evidence": {
-    "via": "daily",
-    "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2136006529610609144",
-   "url": "https://x.com/SumusGame/status/2136006529610609144",
-   "author": {
-    "handle": "SumusGame",
-    "name": "Sumus Game"
-   },
-   "postedAt": "2026-12-24T07:50:16.000Z",
-   "addedAt": "2026-12-26",
-   "lang": "en",
-   "kind": "news",
-   "efforts": [],
-   "rivals": [],
-   "category": "game",
-   "title": {
-    "zh": "剃须互动游戏演示",
-    "en": "Beard shaving game demo"
-   },
-   "summary": {
-    "zh": "作者使用 Sumus 和 GPT-6.3 Astra 经过 3 次迭代、耗时 43 分钟制作了一款名为 Satin Stubble 的可玩刮胡子小游戏。",
-    "en": "Built Satin Stubble, a playable shaving game, using Sumus and GPT-6.3 Astra in 43 minutes and 3 iterations."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Sumus"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 34632,
-    "likes": 151,
-    "replies": 0,
-    "reposts": 6,
-    "bookmarks": 38,
-    "checkedAt": "2026-12-26T01:22:12.743Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2136006474782674944/vid/avc1/1280x720/yYLXf53E0aK3ktDf.mp4",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136006474782674944/img/TyobDrjqPc3IC0QP.jpg",
-     "width": 1920,
-     "height": 1080,
-     "durationSec": 15
     }
    ],
    "evidence": {
@@ -63378,58 +63274,6 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 27
-    }
-   ],
-   "evidence": {
-    "via": "daily",
-    "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2135686311734567041",
-   "url": "https://x.com/SumusGame/status/2135686311734567041",
-   "author": {
-    "handle": "SumusGame",
-    "name": "Sumus Game"
-   },
-   "postedAt": "2026-12-23T10:37:50.000Z",
-   "addedAt": "2026-12-25",
-   "lang": "en",
-   "kind": "news",
-   "efforts": [],
-   "rivals": [],
-   "category": "game",
-   "title": {
-    "zh": "3D 曼哈顿荡蛛丝",
-    "en": "Web-swinging through 3D Manhattan"
-   },
-   "summary": {
-    "zh": "Sumus 和 GPT-6.3 Astra 被用于构建 3D 曼哈顿场景中游戏的摆荡物理机制、角色绑定和动态摄像机跟踪功能。",
-    "en": "Sumus and GPT-6.3 Astra were used to build swing physics, character rigging, and dynamic camera tracking for a game set in 3D Manhattan."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Sumus"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 29821,
-    "likes": 169,
-    "replies": 2,
-    "reposts": 1,
-    "bookmarks": 22,
-    "checkedAt": "2026-12-25T01:24:08.644Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2135686127453601792/vid/avc1/852x720/Zrmpd5cOdfmX3Yzu.mp4",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135686127453601792/img/iGawMYB06PeVNEOS.jpg",
-     "width": 1280,
-     "height": 1080,
-     "durationSec": 30
     }
    ],
    "evidence": {

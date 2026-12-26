@@ -25,7 +25,7 @@
    - **起因**：12-18、12-19 两天的定时任务各只判了 80 个。Vercel 按点派发不带参数，工作流 `cap` 输入的默认值 80 盖掉了 Astra 自己的 300。超出的 357 个照样记进 `seen.json`，窗口又往前走了，之后再也没判。现在 `cap` 输入不设默认值，各库用自己的默认（Claude / Images / Gemini 80，Astra 300）。
    - **落后多天时逐天追**：每次运行最多 3 轮、每轮 1 天，不再「落后超过 3 天就只补最近 3 天」，那样会把更早的日子整段跳过、一条都不搜。
    - **超时**：每日定时里 Astra 这一步给 150 分钟，整个任务 210 分钟。
-   - 作者自己写的正文没提 Astra 6.3 的先剔掉（`lib/profile.mjs` 的 `mentionsModel`，先做 NFKC，认得「𝗚𝗣𝗧-𝟲.𝟯 𝗔𝘀𝘁𝗿𝗮」这种花体字；「GPT-6.3」后面跟 Sol / Terra / mini / nano 的不算）；没有视频的剔掉；种子里已经有的跳过；官方 / 平台账号（OpenAI、ChatGPT、sama…）在 `PLATFORM_HANDLES` 里剔掉。
+   - 作者自己写的正文没提 Astra 6.3 的先剔掉（`lib/profile.mjs` 的 `mentionsModel`，先做 NFKC，认得「𝗚𝗣𝗧-𝟲.𝟯 𝗔𝘀𝘁𝗿𝗮」这种花体字；「GPT-6.3」后面跟 Sol / Terra / mini / nano 的不算）；没有视频的剔掉；种子里已经有的跳过；官方 / 平台账号（OpenAI、ChatGPT、sama…）在 `PLATFORM_HANDLES` 里剔掉。2026-12-26 加了 SumusGame：sumus.ai 自家账号发的产品演示，终审对它的 5 条帖子判法不一（3 收 2 否），按「平台账号不收」统一。
    - 分类（`prompts/classify.md`）按题材分，同题对比照收；只收 Astra 6.3 写代码做的和它剪的，Sora / Veo / Seedance 直接出的片、识字测试、只做了一小部分的不收。
    - 抓作者回复 → 定位提示词 → 代码逐字对账 → Jev 审核（`JEV_PROFILE`）→ 拿不准的交 Opus 终审，终审不可用留在 `data/pending.json`，下次先补。
 3. 推理档位（`efforts`）和对比对象（`rivals`）由 `lib/profile.mjs` 从作者正文里认。新加档位或对比对象时三处一起改：`lib/profile.mjs`、`../generate-astra-prompts.mjs`、`src/lib/astra-prompts-shared.ts`（`build-repo.mjs` 里也有一份名字，没加不会出错）。
@@ -58,7 +58,7 @@ node scripts/astra-prompts/assemble.mjs --write && node scripts/generate-astra-p
 ## 下架与更正
 
 - 种子：`data/seed-curation.json` 的 `dropSeed` 加 ID 和原因。
-- 每日收录的：`data/curation.json`（`dropCase` / `dropPrompt` / `title` / `category`，同 Gemini 库；2026-12-17 上线前建。当时改了 32 个空泛标题和 10 个题材，下架 2 条转帖。剪电视转播、演出录像的作品没有下架：库里已经有梅西进球分析、Hendrix 吉他教学这类，审核时判法不一，先都留着；要不要只收作者自己素材的，等 Jason 定）。
+- 每日收录的：`data/curation.json`（`dropCase` / `dropPrompt` / `title` / `category`，同 Gemini 库；2026-12-17 上线前建。当时改了 32 个空泛标题和 10 个题材，下架 2 条转帖。剪电视转播、演出录像的作品没有下架：库里已经有梅西进球分析、Hendrix 吉他教学这类，审核时判法不一，先都留着；要不要只收作者自己素材的，等 Jason 定）。2026-12-26 下架 @SumusGame 的 3 条平台推广（见上面 `PLATFORM_HANDLES`）。
 - 破例收录（收录规则拦下、但 Jason 点名要收的）：写进 `data/curation.json` 的 `include`（`{ID: {category, title: [中文, 英文], summary: [中文, 英文], prompt?, reason}}`），跑 `node scripts/astra-prompts/include.mjs`（要 `XDATAAPI_IO_KEY`）。它按 ID 取帖子，写进 candidates / classified / extracted（`via: "manual"`），每日收录就不会再把它们筛掉。`prompt` 只能填帖子正文里的原文，脚本会逐字核对。2026-12-17 收了 4 条，Jason「都收」：
   - OpenAI 官方发布片；
   - Higgsfield 的镜头；
