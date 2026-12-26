@@ -36815,6 +36815,54 @@
    }
   },
   {
+   "id": "2136227803574214807",
+   "url": "https://x.com/aixeltf/status/2136227803574214807",
+   "author": {
+    "handle": "aixeltf",
+    "name": "Aixel"
+   },
+   "postedAt": "2026-12-24T22:29:32.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "不同版本动漫生成效果对比",
+    "en": "Anime generation comparison across versions"
+   },
+   "summary": {
+    "zh": "对比展示使用 Opus 5.5 和 Opus 5.6 生成的动漫风格视频，内容为一名疲惫男子在公交车上睡着的场景。",
+    "en": "Comparison of anime-style videos generated with Opus 5.5 and Opus 5.6, depicting a tired man falling asleep on a bus."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 89284,
+    "likes": 144,
+    "replies": 11,
+    "reposts": 4,
+    "bookmarks": 85,
+    "checkedAt": "2026-12-26T01:17:36.826Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2136227431467962368/img/s2TUD9-nfohy19Cs.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2136227431467962368/vid/avc1/720x810/354V6gLKWEDy0hO6.mp4?tag=29",
+    "width": 720,
+    "height": 810,
+    "durationSec": 45
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2127031529847095450",
    "url": "https://x.com/thegreatest_sv/status/2127031529847095450",
    "author": {
@@ -81404,6 +81452,62 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136158514049687742",
+   "url": "https://x.com/kryneeex/status/2136158514049687742",
+   "author": {
+    "handle": "kryneeex",
+    "name": "Krynex"
+   },
+   "postedAt": "2026-12-24T17:54:12.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "comparison",
+   "category": "comparison",
+   "title": {
+    "zh": "Blender 3D 角色建模效果对比",
+    "en": "Blender 3D character modeling comparison"
+   },
+   "summary": {
+    "zh": "对比展示 Opus 5.5 和 Opus 5.6 使用相同参考图和提示词，通过 Python 在 Blender 中建模同一 3D 角色的效果。",
+    "en": "Comparison of a 3D character modeled in Blender with Python by Opus 5.5 and Opus 5.6 using the same reference image and prompt."
+   },
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/kryneeex/status/2136158547545075896",
+    "text": "Build this character in Blender through the Blender connector. Start from an empty scene. Model everything yourself with Python: no downloaded models, no add-ons, no image-to-3D tools, and do not project the reference image onto the mesh.\n\nGOAL\nMatch the reference as closely as you can: proportions, face, hair, clothes, shoes, accessories, colors. It must look good from every side.\n\nPROCESS\n1. Block in the body with simple grey shapes\n2. Refine into smooth, connected forms\n3. Add face, hair, clothes and accessories\n4. Add materials and colors\n5. Compare with the reference and fix the biggest differences, at least 3 rounds\n\nRECORDING\n- Create a new folder \"battle_<date_time>\" in my home folder\n- Use one fixed camera: full body, front three-quarter view, dark grey background, 1080x1080\n- After every visible change save a numbered PNG in \"steps\" (0001.png, 0002.png...), at least 60 in total, grey until the color stage\n- Write a short caption for each step into steps.txt\n- At the end render a 360 degree turntable, 120 frames, into \"turntable\"\n- Save the .blend file in the same folder\n\nDo not stop to ask questions. Finish everything in one go."
+   },
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 32764,
+    "likes": 203,
+    "replies": 8,
+    "reposts": 20,
+    "bookmarks": 231,
+    "checkedAt": "2026-12-26T01:17:36.826Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2136158447263473664/img/XddG-r2wwio-X-OW.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2136158447263473664/vid/avc1/720x900/ORw3xwM85cwhodoz.mp4?tag=29",
+    "width": 720,
+    "height": 900,
+    "durationSec": 27
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
