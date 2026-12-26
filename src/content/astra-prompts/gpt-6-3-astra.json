@@ -3,7 +3,7 @@
  "model": "GPT-6.3 Astra",
  "released": "2026-12-11T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-26T01:57:59.331Z",
+ "updatedAt": "2026-12-26T04:02:14.679Z",
  "statsCheckedAt": "2026-12-26T01:22:12.743Z",
  "inclusionRule": "Original post by the creator, a video or GIF attached, >= 5000 views on that post, and the creator's own text says GPT-6.3 Astra built it in code or edited the video; same-prompt comparisons against other models included. Seeded on 2026-12-16 from the Claude 5.5 and Gemini 4 libraries. Later posts that embed another account's upload are excluded. A few posts outside these rules were added by hand (OpenAI's launch film, a platform account's shot, a post under the like threshold); they are listed under include in scripts/astra-prompts/data/curation.json.",
  "cases": [
@@ -2986,6 +2986,56 @@
      "width": 2560,
      "height": 1440,
      "durationSec": 59
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136053344099873233",
+   "url": "https://x.com/ch99688876/status/2136053344099873233",
+   "author": {
+    "handle": "ch99688876",
+    "name": "競馬予想家waka🐴"
+   },
+   "postedAt": "2026-12-24T10:56:17.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "ja",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "sim",
+   "title": {
+    "zh": "2026 有马纪念赛马走势预测",
+    "en": "2026 Arima Kinen race pace prediction"
+   },
+   "summary": {
+    "zh": "由 GPT 6.3 Astra 生成的 2026 年有马纪念赛马展开预测，作者还在回复串中补充了具体马匹走势分析。",
+    "en": "An Arima Kinen 2026 horse race pace and outcome prediction attributed to GPT 6.3 Astra, accompanied by post-draw race commentary in the thread."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 1042280,
+    "likes": 2336,
+    "replies": 2,
+    "reposts": 78,
+    "bookmarks": 1703,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136053261899841536/vid/avc1/1280x720/F8Gc1jaxam_aBgdk.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136053261899841536/img/CM77UqtwausrBBBG.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 72
     }
    ],
    "evidence": {
@@ -21112,6 +21162,56 @@
    }
   },
   {
+   "id": "2136019594099777977",
+   "url": "https://x.com/mysterymoid/status/2136019594099777977",
+   "author": {
+    "handle": "mysterymoid",
+    "name": "͓̽c͓͓̽̽z͓̽a͓͓̽̽r͓̽"
+   },
+   "postedAt": "2026-12-24T08:42:11.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "AR 眼镜虚拟桌面应用",
+    "en": "Virtual desktop app for AR glasses"
+   },
+   "summary": {
+    "zh": "作者用 GPT-6.3 Astra 开发了免费开源的 Windows 11 虚拟显示器驱动及多屏应用 GT Max Desk，用于适配 RayNeo GT Max AR 眼镜。",
+    "en": "Creator used GPT-6.3 Astra to build GT Max Desk, a free open-source Windows 11 virtual display driver and multi-monitor app for RayNeo GT Max AR glasses."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 141841,
+    "likes": 166,
+    "replies": 5,
+    "reposts": 8,
+    "bookmarks": 31,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136019542073638912/vid/avc1/1280x720/QGm0yl_j7jprn1cv.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136019542073638912/img/5A_DoR0b-9FgMnDi.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 72
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132653415058833750",
    "url": "https://x.com/VAN_YNWA/status/2132653415058833750",
    "author": {
@@ -37768,6 +37868,64 @@
    }
   },
   {
+   "id": "2136054748658987188",
+   "url": "https://x.com/maxt3chno/status/2136054748658987188",
+   "author": {
+    "handle": "maxt3chno",
+    "name": "Max"
+   },
+   "postedAt": "2026-12-24T11:01:52.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "comparison",
+   "efforts": [
+    "xhigh"
+   ],
+   "rivals": [
+    "gemini"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "幽暗工坊中的绯红武士刀 Blender 场景",
+    "en": "Crimson katana Blender atelier scene"
+   },
+   "summary": {
+    "zh": "对比了 GPT-6.3 Astra 与 Neon（作者猜测在 Antigravity 中被路由到了 Neon 2）根据参考图制作 Blender EEVEE 绯红武士刀场景的表现。作者认为 Neon 在该 3D 场景中的效果优于 Astra。",
+    "en": "Comparison of GPT-6.3 Astra and Neon in Antigravity building a Blender EEVEE crimson katana scene from a reference image. The creator concluded Neon performed better than Astra."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Neon",
+    "Antigravity",
+    "Blender"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 64552,
+    "likes": 648,
+    "replies": 53,
+    "reposts": 27,
+    "bookmarks": 239,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136054542160527360/vid/avc1/720x970/NGAo6Kq-5kz-QZ-f.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136054542160527360/img/n67z5_x8Qvc6pHuR.jpg",
+     "width": 2160,
+     "height": 2912,
+     "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131506479937343527",
    "url": "https://x.com/devpedrolive/status/2131506479937343527",
    "author": {
@@ -37816,6 +37974,61 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 244
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136023408714612756",
+   "url": "https://x.com/dvkexbt/status/2136023408714612756",
+   "author": {
+    "handle": "dvkexbt",
+    "name": "duke"
+   },
+   "postedAt": "2026-12-24T08:57:20.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "柯尼塞格 Jesko Absolut 电影级展示",
+    "en": "Koenigsegg Jesko Absolut cinematic showcase"
+   },
+   "summary": {
+    "zh": "作者仅用一条提示词，不使用游戏引擎，让 GPT-6.3 Astra 用代码和数学生成了一个 4K 电影感的 Koenigsegg Jesko Absolut 展示场景。",
+    "en": "The creator asked GPT-6.3 Astra in one prompt without a game engine to build a 4K cinematic Koenigsegg Jesko Absolut showcase using code and math."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/dvkexbt/status/2136023408714612756",
+    "text": "create a cinematic koenigsegg jesko absolut showcase"
+   },
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 64428,
+    "likes": 139,
+    "replies": 55,
+    "reposts": 12,
+    "bookmarks": 21,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136023312698650624/vid/avc1/1280x720/TeDlm5i31a_bk4ep.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136023312698650624/img/LhmgQwYoILx39ZjY.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -48445,6 +48658,60 @@
    }
   },
   {
+   "id": "2135948663767892421",
+   "url": "https://x.com/MinLiBuilds/status/2135948663767892421",
+   "author": {
+    "handle": "MinLiBuilds",
+    "name": "实践哥 Li"
+   },
+   "postedAt": "2026-12-24T04:00:20.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "zh",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "机械鹈鹕骑自行车",
+    "en": "Mechanical pelican on a bicycle"
+   },
+   "summary": {
+    "zh": "作者先设计可 3D 打印的纯齿轮机械鹈鹕模型，再将其交给通过 ZenMux 调用的 GPT-6.3 Astra 并结合 Blender，制作出机械鹈鹕与赛车在雨夜竞速的 30 秒宣传视频。",
+    "en": "A 30-second ad video of a gear-driven mechanical pelican on a bicycle racing a car in rain, made by passing a 3D-printable toy design to GPT-6.3 Astra via ZenMux with Blender."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "ZenMux",
+    "3D Builds"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 45975,
+    "likes": 113,
+    "replies": 114,
+    "reposts": 27,
+    "bookmarks": 35,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135946399485415424/vid/avc1/1280x720/vY_NcZEQX4iV-5Xr.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135946399485415424/img/yMAzu607QZ2m7dTK.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132144071414100461",
    "url": "https://x.com/TechByKillian/status/2132144071414100461",
    "author": {
@@ -52325,6 +52592,62 @@
    }
   },
   {
+   "id": "2136138479654322577",
+   "url": "https://x.com/ElzigAstraOS/status/2136138479654322577",
+   "author": {
+    "handle": "ElzigAstraOS",
+    "name": "Elio"
+   },
+   "postedAt": "2026-12-24T16:34:35.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "浏览器三维汽车场景",
+    "en": "Browser 3D car scene"
+   },
+   "summary": {
+    "zh": "使用 Three.js 和 WebGPU 纯代码构建的浏览器 3D 汽车场景。作者将 GPT-6.3 Astra 与 Claude Opus 5.6 对比后，认为前者表现更好。",
+    "en": "A browser-based 3D car scene built with code using Three.js and WebGPU. The creator compared GPT-6.3 Astra with Claude Opus 5.6 and concluded GPT-6.3 Astra is better."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Three.js",
+    "WebGPU"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 40631,
+    "likes": 643,
+    "replies": 47,
+    "reposts": 29,
+    "bookmarks": 394,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136137167512502272/vid/avc1/1280x720/iDBqyuwzA8oMYhII.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136137167512502272/img/8wjGwWGxnjXQxwtX.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2133969191002611734",
    "url": "https://x.com/gaborpribek/status/2133969191002611734",
    "author": {
@@ -56080,6 +56403,58 @@
    }
   },
   {
+   "id": "2136006273221140883",
+   "url": "https://x.com/SumusGame/status/2136006273221140883",
+   "author": {
+    "handle": "SumusGame",
+    "name": "Sumus Game"
+   },
+   "postedAt": "2026-12-24T07:49:15.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "news",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "高压洗车游戏演示",
+    "en": "Car pressure-washing game demo"
+   },
+   "summary": {
+    "zh": "作者展示了使用 Sumus 与 GPT-6.3 Astra 在 26 分钟内制作的洗车游戏演示 Clearcoat Bay，支持高压冲洗、打泡沫和低压漂洗等交互。",
+    "en": "Gameplay demo of Clearcoat Bay, a car-washing game built in 26 minutes using Sumus and GPT-6.3 Astra, featuring pressure-washing, foaming, and low-pressure rinsing."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 36124,
+    "likes": 120,
+    "replies": 0,
+    "reposts": 2,
+    "bookmarks": 33,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136006010829737984/vid/avc1/1280x720/c8asBVwUAQbOngip.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136006010829737984/img/n5oidvWrTERq7C7I.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131663119051350087",
    "url": "https://x.com/MengTo/status/2131663119051350087",
    "author": {
@@ -57441,6 +57816,58 @@
      "width": 1800,
      "height": 1080,
      "durationSec": 20
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136006529610609144",
+   "url": "https://x.com/SumusGame/status/2136006529610609144",
+   "author": {
+    "handle": "SumusGame",
+    "name": "Sumus Game"
+   },
+   "postedAt": "2026-12-24T07:50:16.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "news",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "剃须互动游戏演示",
+    "en": "Beard shaving game demo"
+   },
+   "summary": {
+    "zh": "作者使用 Sumus 和 GPT-6.3 Astra 经过 3 次迭代、耗时 43 分钟制作了一款名为 Satin Stubble 的可玩刮胡子小游戏。",
+    "en": "Built Satin Stubble, a playable shaving game, using Sumus and GPT-6.3 Astra in 43 minutes and 3 iterations."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Sumus"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 34632,
+    "likes": 151,
+    "replies": 0,
+    "reposts": 6,
+    "bookmarks": 38,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136006474782674944/vid/avc1/1280x720/yYLXf53E0aK3ktDf.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136006474782674944/img/TyobDrjqPc3IC0QP.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -62548,6 +62975,74 @@
      "width": 3840,
      "height": 2160,
      "durationSec": 40
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136172338291093705",
+   "url": "https://x.com/RivMist/status/2136172338291093705",
+   "author": {
+    "handle": "RivMist",
+    "name": "River Mist"
+   },
+   "postedAt": "2026-12-24T18:49:08.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "开放世界赛车游戏",
+    "en": "Open-world racing game"
+   },
+   "summary": {
+    "zh": "使用具备声音生成能力的 GPT-6.3 Astra 构建了自定义游戏引擎，并在此基础上开发了一款开放世界赛车游戏。",
+    "en": "Built a custom game engine and an open-world racing game on top of it using GPT-6.3 Astra with sound generation."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 29907,
+    "likes": 606,
+    "replies": 29,
+    "reposts": 26,
+    "bookmarks": 338,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136170549781073920/vid/avc1/1280x720/DO2zb8Etza6zxDVq.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136170549781073920/img/i0r3ZtMDmsPsHioc.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 31
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaU0HbragAEFfXG.jpg",
+     "width": 4096,
+     "height": 2304
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaU0KesagAAgrAC.jpg",
+     "width": 4096,
+     "height": 2304
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HaU0ZY4bgAAOrtj.jpg",
+     "width": 4096,
+     "height": 3482
     }
    ],
    "evidence": {
@@ -71582,6 +72077,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 101
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136192986014695536",
+   "url": "https://x.com/DeFiTracer/status/2136192986014695536",
+   "author": {
+    "handle": "DeFiTracer",
+    "name": "ᴛʀᴀᴄᴇʀ"
+   },
+   "postedAt": "2026-12-24T20:11:11.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "ui",
+   "title": {
+    "zh": "金融终端仪表盘",
+    "en": "Financial terminal dashboard"
+   },
+   "summary": {
+    "zh": "使用 GPT-6.3 Astra 在 7 小时内开发了自建版金融终端网页应用（bullterminal.xyz）。",
+    "en": "Built a custom financial terminal web app (bullterminal.xyz) in 7 hours using GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 24007,
+    "likes": 139,
+    "replies": 6,
+    "reposts": 12,
+    "bookmarks": 99,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136191536018710528/vid/avc1/1102x720/NSNFzSC8arFEoOuo.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136191536018710528/img/RgCXwIADi8dmnlaY.jpg",
+     "width": 1102,
+     "height": 720,
+     "durationSec": 15
     }
    ],
    "evidence": {
@@ -94793,6 +95338,65 @@
    }
   },
   {
+   "id": "2136092061015359874",
+   "url": "https://x.com/IryhaCodex/status/2136092061015359874",
+   "author": {
+    "handle": "IryhaCodex",
+    "name": "Iryhaaa"
+   },
+   "postedAt": "2026-12-24T13:30:08.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "comparison",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "城堡地下的秘密龙穴",
+    "en": "Secret dragon's lair beneath a castle"
+   },
+   "summary": {
+    "zh": "作者对比了 GPT-6.3 Astra 与 Opus 5.6 根据同一提示词构建城堡下秘密龙穴的表现：Astra 耗时 32 分钟、花费 14.09 美元，Opus 5.6 耗时 1 小时 48 分钟、花费 15.79 美元。",
+    "en": "A comparison between GPT-6.3 Astra and Opus 5.6 building a secret dragon's lair beneath a castle; Astra finished in 32 minutes for $14.09, while Opus 5.6 took 1 hour 48 minutes for $15.79."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/IryhaCodex/status/2136092061015359874",
+    "text": "A secret dragon's lair beneath the castle"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14525,
+    "likes": 109,
+    "replies": 38,
+    "reposts": 17,
+    "bookmarks": 48,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136087939767521280/vid/avc1/720x900/mbWTP5fqx3HHbaJz.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136087939767521280/img/rCssLiP2QOyUR5-4.jpg",
+     "width": 2048,
+     "height": 2560,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131744766681653569",
    "url": "https://x.com/teddyaisi/status/2131744766681653569",
    "author": {
@@ -109379,6 +109983,56 @@
    }
   },
   {
+   "id": "2136010237312450691",
+   "url": "https://x.com/hetzerLin/status/2136010237312450691",
+   "author": {
+    "handle": "hetzerLin",
+    "name": "Linx 带你学AI视频"
+   },
+   "postedAt": "2026-12-24T08:05:00.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "zh",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "三国势力变迁动画",
+    "en": "Three Kingdoms territorial changes animation"
+   },
+   "summary": {
+    "zh": "作者使用 GPT-6.3 Astra 将《三国演义》中的势力变化进行可视化展示。",
+    "en": "The creator used GPT-6.3 Astra to visualize the geopolitical changes and history of the Three Kingdoms period based on the novel."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 10562,
+    "likes": 124,
+    "replies": 8,
+    "reposts": 16,
+    "bookmarks": 66,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135979925303881728/vid/avc1/1280x720/m_gSOS4gWSkv7fvo.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135979925303881728/img/BjgNIQkgzEhn9C3A.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 84
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131512002866717117",
    "url": "https://x.com/adilinthewild/status/2131512002866717117",
    "author": {
@@ -109420,6 +110074,58 @@
      "url": "https://video.twimg.com/amplify_video/2131511164702191616/vid/avc1/960x720/l3nevlG7vCuPwkOP.mp4",
      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131511164702191616/img/GdLYOWZfnXcC78os.jpg",
      "width": 1440,
+     "height": 1080,
+     "durationSec": 23
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136253251003765142",
+   "url": "https://x.com/JohnKlerAI/status/2136253251003765142",
+   "author": {
+    "handle": "JohnKlerAI",
+    "name": "John Kler"
+   },
+   "postedAt": "2026-12-25T00:10:39.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "ro",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "Roblox 火焰特效与音效",
+    "en": "Roblox flame VFX with sound effects"
+   },
+   "summary": {
+    "zh": "作者使用 GPT-6.3 Astra 的持久模式制作 Roblox 特效，并指出其比 Claude Opus 5.6 更高效。",
+    "en": "The creator used GPT-6.3 Astra (persistent mode) for Roblox VFX and SFX, noting its superior efficiency compared to Claude Opus 5.6."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10516,
+    "likes": 202,
+    "replies": 3,
+    "reposts": 6,
+    "bookmarks": 120,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136252937290551296/vid/avc1/1280x720/Y805Fa_ZF-RVl03R.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136252937290551296/img/HUZOJ3okOrRGVXRc.jpg",
+     "width": 1920,
      "height": 1080,
      "durationSec": 23
     }
@@ -110307,6 +111013,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136246406432030989",
+   "url": "https://x.com/ndaofary/status/2136246406432030989",
+   "author": {
+    "handle": "ndaofary",
+    "name": "Fary Ndao 🧡🇸🇳"
+   },
+   "postedAt": "2026-12-24T23:43:27.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "fr",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "video",
+   "title": {
+    "zh": "高管天然气培训介绍视频",
+    "en": "Natural gas executive training presentation video"
+   },
+   "summary": {
+    "zh": "作者使用 GPT-6.3 Astra 制作并剪辑了一部培训课程介绍视频，配音采用了 ElevenLabs 的 AI 语音克隆技术。",
+    "en": "The creator produced a presentation video for a training course using GPT-6.3 Astra for editing and ElevenLabs for voice cloning."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "ElevenLabs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10304,
+    "likes": 274,
+    "replies": 2,
+    "reposts": 59,
+    "bookmarks": 99,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136246100914790400/vid/avc1/1280x720/C5QdnPb8TEU-V3nM.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136246100914790400/img/JBtGEvOrMa2Qzi3U.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 90
     }
    ],
    "evidence": {
@@ -111830,6 +112588,70 @@
    }
   },
   {
+   "id": "2135908954039333218",
+   "url": "https://x.com/_simonsmith/status/2135908954039333218",
+   "author": {
+    "handle": "_simonsmith",
+    "name": "Simon Smith"
+   },
+   "postedAt": "2026-12-24T01:22:32.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [
+    "max"
+   ],
+   "rivals": [
+    "gemini"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "声音生成功能演示短视频",
+    "en": "Explainer video on sound generation"
+   },
+   "summary": {
+    "zh": "作者让 GPT-6.3 Astra (Max) 制作了一段演示并讲解 ChatGPT 新声音生成功能的短视频，包含多种人声、音乐和同步音效。",
+    "en": "Creator asked GPT-6.3 Astra (Max) to make a short video explaining ChatGPT's new sound generation with voices, music, and synced sound effects."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/_simonsmith/status/2135908954039333218",
+    "text": "create a short video demonstrating and explaining the new sound generation capabilities in ChatGPT"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "ChatGPT",
+    "Gemini",
+    "Muse",
+    "ElevenLabs"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9951,
+    "likes": 144,
+    "replies": 15,
+    "reposts": 6,
+    "bookmarks": 63,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135908801714741248/vid/avc1/720x900/1yTHAsrVSfXnPFhn.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135908801714741248/img/WTl2u4lvVptPeC2Q.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 53
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2134262710900772937",
    "url": "https://x.com/ThreeDeDaniel/status/2134262710900772937",
    "author": {
@@ -112136,6 +112958,65 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 216
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136086189296029701",
+   "url": "https://x.com/notjazii/status/2136086189296029701",
+   "author": {
+    "handle": "notjazii",
+    "name": "J A Z I I"
+   },
+   "postedAt": "2026-12-24T13:06:48.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "自由发挥的交互式 3D 场景",
+    "en": "Open-ended interactive 3D scene"
+   },
+   "summary": {
+    "zh": "作者让 Astra 6.3 在 Devin 云端用代码在 Blender 中生成可交互的网页 3D 场景并渲染为 4K，同时用 Claude Opus 5.6 运行了相同提示词。",
+    "en": "Creator asked Astra 6.3 to build a 3D scene in Blender on Devin cloud, rendered in 4K and running in browser, and ran the same prompt on Claude Opus 5.6."
+   },
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/notjazii/status/2136086189296029701",
+    "text": "surprise me in 3d"
+   },
+   "referenceAssets": false,
+   "tools": [
+    "Blender",
+    "Devin",
+    "Claude Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9908,
+    "likes": 171,
+    "replies": 33,
+    "reposts": 4,
+    "bookmarks": 42,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136080823644528640/vid/avc1/1280x720/KApWn5hMd42_jNQt.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136080823644528640/img/wGkcNM-SQX-X2fEU.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 64
     }
    ],
    "evidence": {
@@ -114195,6 +115076,56 @@
    }
   },
   {
+   "id": "2136172646228234524",
+   "url": "https://x.com/0X_Vetra/status/2136172646228234524",
+   "author": {
+    "handle": "0X_Vetra",
+    "name": "VETRA"
+   },
+   "postedAt": "2026-12-24T18:50:21.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "REDLINE 雨战赛车游戏预告片",
+    "en": "REDLINE rainy racing game trailer"
+   },
+   "summary": {
+    "zh": "GPT-6.3 Astra 为虚构赛车游戏《REDLINE》生成了 66 秒预告片，包含雨滴、双车竞速、霓虹隧道和桥梁等画面。",
+    "en": "GPT-6.3 Astra generated a 66-second trailer for a fictional racing game called REDLINE featuring rain effects, two racing cars, a neon tunnel, and a bridge."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 9375,
+    "likes": 231,
+    "replies": 0,
+    "reposts": 1,
+    "bookmarks": 104,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136172597347758081/vid/avc1/1728x720/0ueJvKbX5ZSqqN-n.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136172597347758081/img/Fxghn56Yf1N-znOM.jpg",
+     "width": 1728,
+     "height": 720,
+     "durationSec": 66
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2132259573218123982",
    "url": "https://x.com/HauntedAI/status/2132259573218123982",
    "author": {
@@ -114398,6 +115329,59 @@
      "width": 3840,
      "height": 2160,
      "durationSec": 95
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136018642311741582",
+   "url": "https://x.com/chetanankola/status/2136018642311741582",
+   "author": {
+    "handle": "chetanankola",
+    "name": "Chetan Ankola"
+   },
+   "postedAt": "2026-12-24T08:38:24.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "雷霆通道 WebGPU 3D 游戏",
+    "en": "Thunder passage 3D WebGPU game"
+   },
+   "summary": {
+    "zh": "作者使用 Three.js WebGPU 和 GPT 6.3 Astra 开发名为 Thunder Passage 的游戏，花一个月优化环境性能并区分了游戏与编辑模式。",
+    "en": "Creator built a game called Thunder Passage using Three.js WebGPU and GPT 6.3 Astra, spending a month optimizing the environment and separating game and edit modes."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "WebGPU"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 9318,
+    "likes": 139,
+    "replies": 14,
+    "reposts": 10,
+    "bookmarks": 94,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136016712269185024/vid/avc1/808x720/yTQxr3Wdme1hnAA3.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136016712269185024/img/73Y8LHAZD_DFX-Tw.jpg",
+     "width": 2658,
+     "height": 2366,
+     "durationSec": 10
     }
    ],
    "evidence": {
@@ -123714,6 +124698,56 @@
    }
   },
   {
+   "id": "2135958148137800021",
+   "url": "https://x.com/swarajb/status/2135958148137800021",
+   "author": {
+    "handle": "swarajb",
+    "name": "swaraj"
+   },
+   "postedAt": "2026-12-24T04:38:01.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "video",
+   "title": {
+    "zh": "视频剪辑效果演示",
+    "en": "Video editing demonstration"
+   },
+   "summary": {
+    "zh": "作者发布了一段视频，展示 GPT-6.3 Astra 在视频制作或编辑方面的效果，未透露具体提示词和流程。",
+    "en": "Creator posted a video showing GPT-6.3 Astra handling video work, without specifying the prompt or workflow."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 7102,
+    "likes": 157,
+    "replies": 8,
+    "reposts": 6,
+    "bookmarks": 116,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135958078499725312/vid/avc1/1280x720/PR3w_5JqPcCqGocE.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135958078499725312/img/gLmgFw3Z64HSKxqV.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 22
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2131476360766075333",
    "url": "https://x.com/leodev/status/2131476360766075333",
    "author": {
@@ -124879,6 +125913,60 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136123222269587797",
+   "url": "https://x.com/rewind02/status/2136123222269587797",
+   "author": {
+    "handle": "rewind02",
+    "name": "rewind"
+   },
+   "postedAt": "2026-12-24T15:33:58.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "日式海滨有轨电车站 3D 场景",
+    "en": "Stylised Japanese seaside tram station"
+   },
+   "summary": {
+    "zh": "作者使用 GPT-6.3 Astra、Blender（配合 MCP）和虚幻引擎，参照实景照片分步构建了风格化的日本海滨电车站及电车内外景。",
+    "en": "Creator built a stylized Japanese seaside tram station using GPT-6.3 Astra, Blender via MCP, and Unreal Engine, starting from reference photos."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender",
+    "MCP",
+    "Unreal Engine"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6622,
+    "likes": 162,
+    "replies": 12,
+    "reposts": 5,
+    "bookmarks": 122,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136123140849688576/vid/avc1/1280x720/ZIOJrJdWnrNrrX30.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136123140849688576/img/DjFEhJWMqzNn67hA.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 45
     }
    ],
    "evidence": {
@@ -126594,6 +127682,59 @@
    }
   },
   {
+   "id": "2136158828114665662",
+   "url": "https://x.com/PlayVantageGame/status/2136158828114665662",
+   "author": {
+    "handle": "PlayVantageGame",
+    "name": "Vantage Game"
+   },
+   "postedAt": "2026-12-24T17:55:27.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "Vantage 城市摆荡动作网页游戏更新",
+    "en": "Vantage web-swinging city action game update"
+   },
+   "summary": {
+    "zh": "作者使用 Three.js、TypeScript 和 GPT-6.3 Astra 为网页游戏 VANTAGE 推出了包含地图重制、新战斗和摆荡机制的更新。",
+    "en": "Creator updated the browser game VANTAGE with a revamped map, combat, and swinging mechanics using Three.js, TypeScript, and GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Three.js",
+    "TypeScript"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 6146,
+    "likes": 114,
+    "replies": 1,
+    "reposts": 7,
+    "bookmarks": 30,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136158248986169344/vid/avc1/1268x720/hMWGwWu6tR0VWoYD.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136158248986169344/img/dJlbvxAWvzk7CSsi.jpg",
+     "width": 2940,
+     "height": 1668,
+     "durationSec": 40
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2135411950565929253",
    "url": "https://x.com/CamilaQuirinoMH/status/2135411950565929253",
    "author": {
@@ -127436,6 +128577,56 @@
    }
   },
   {
+   "id": "2136031675586842920",
+   "url": "https://x.com/Dorianxxbt/status/2136031675586842920",
+   "author": {
+    "handle": "Dorianxxbt",
+    "name": "Dorian"
+   },
+   "postedAt": "2026-12-24T09:30:11.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "未来派超跑概念车展厅展示",
+    "en": "Futuristic hypercar concept showroom reveal"
+   },
+   "summary": {
+    "zh": "作者仅通过一条文本提示词，使用 GPT-6.3 Astra 生成了未来感超级跑车概念渲染，包含展厅亮相、透视底盘与侧面外观。",
+    "en": "Creator generated a futuristic hypercar concept render with a showroom reveal, x-ray chassis, and side profile from one text prompt in GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 5834,
+    "likes": 110,
+    "replies": 0,
+    "reposts": 0,
+    "bookmarks": 107,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136031085322555392/vid/avc1/1280x720/BvjluJEJpSOJPVr-.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136031085322555392/img/hzK-q2DHeXS8EtQ_.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 56
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2134662060160278899",
    "url": "https://x.com/argofowl/status/2134662060160278899",
    "author": {
@@ -127999,6 +129190,62 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 193
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136069987684979144",
+   "url": "https://x.com/hridyaagrawal/status/2136069987684979144",
+   "author": {
+    "handle": "hridyaagrawal",
+    "name": "Hridya"
+   },
+   "postedAt": "2026-12-24T12:02:25.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "work",
+   "efforts": [
+    "high"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "Kelvin 宣传动态图形视频",
+    "en": "Kelvin promotional motion graphics video"
+   },
+   "summary": {
+    "zh": "作者使用 GPT-6.3 Astra（high）和 Claude Opus 5.6（high）单次生成了 Kelvin 宣传视频的改版，耗时约 5 小时，并在 GitHub 开源了代码。",
+    "en": "Creator built a promotional video remix for Kelvin in one shot over ~5 hours using GPT-6.3 Astra (high) and Claude Opus 5.6 (high), and open-sourced the code on GitHub."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5711,
+    "likes": 113,
+    "replies": 3,
+    "reposts": 3,
+    "bookmarks": 149,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136067529231491073/vid/avc1/1280x720/olkH0TtSHwQ2ORl7.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136067529231491073/img/QPQW-24AuvBblD2M.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 72
     }
    ],
    "evidence": {
@@ -128802,6 +130049,61 @@
      "width": 2560,
      "height": 1440,
      "durationSec": 65
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2135954075749634183",
+   "url": "https://x.com/awxcyrus/status/2135954075749634183",
+   "author": {
+    "handle": "awxcyrus",
+    "name": "Cyrus Pastelero"
+   },
+   "postedAt": "2026-12-24T04:21:50.000Z",
+   "addedAt": "2026-12-26",
+   "lang": "en",
+   "kind": "comparison",
+   "efforts": [],
+   "rivals": [
+    "claude"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "Airwallex AgentOS 品牌动态视频",
+    "en": "Airwallex AgentOS logo motion video"
+   },
+   "summary": {
+    "zh": "作者对比了 Claude Opus 5.6 与 GPT-6.3 Astra 基于同一参考视频用 Remotion 制作 Airwallex AgentOS 视频的效果：Opus 擅自给 Logo 加了眼睛，Astra 则保留了原 Logo。",
+    "en": "Comparison of Claude Opus 5.6 and GPT-6.3 Astra generating an Airwallex AgentOS video in Remotion from a reference video; Opus added a mascot to the logo, while Astra kept the logo."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Claude Opus 5.6",
+    "Remotion"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 5419,
+    "likes": 125,
+    "replies": 6,
+    "reposts": 3,
+    "bookmarks": 92,
+    "checkedAt": "2026-12-26T01:22:12.743Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2135953958447521792/vid/avc1/720x900/FH2AZP3TT3mytjVI.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2135953958447521792/img/x5j1_Fl6piYgAakN.jpg",
+     "width": 1440,
+     "height": 1800,
+     "durationSec": 7
     }
    ],
    "evidence": {
