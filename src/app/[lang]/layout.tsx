@@ -62,7 +62,7 @@ function buildSiteJsonLd(lang: Locale) {
       url: EDUCATION.website,
       sameAs: [...EDUCATION.sameAs],
     },
-    // 2026-12-16 Jason 定：写明任职机构，两条都只是引用（见 src/lib/profiles.ts 的 EMPLOYERS）
+    // 2026-12-16 Jason 定：写明任职机构，每条都只是引用（见 src/lib/profiles.ts 的 EMPLOYERS；12-26 加了第三条 GoSail Lab）
     worksFor: EMPLOYERS.map((e) => ({ "@type": "Organization", "@id": e.id, name: e.name, url: e.url })),
     // 2026-12-16 Jason 定：写明出生日期（见 src/lib/profiles.ts 的 BIRTH_DATE）
     birthDate: BIRTH_DATE,

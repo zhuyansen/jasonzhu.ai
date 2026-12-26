@@ -86,10 +86,14 @@ export const EDUCATION = {
  * 「个人站不写公司」（11-21）不变：这里只是指过去，不在本站定义公司，公司的其他属性只写在 gosailglobal.com 上。
  * 每条写成字面量：scripts/check-entities.mjs 按字面量读这份名单（第 8 条）。
  * Person 每页都输出（冻结页也有），所以和冻结修复一起在 2027-01-02 上线。
+ * 2026-12-26 加第三条 GoSail Lab（Jason 定：gosaillab.com 接进实体图谱，本人标记指回 GoSail Lab）。
+ * gosaillab.com 的机构节点已经用 founder 指向本站的 #person（12-26 上线），这里是反方向的那条边；
+ * name、url 和 gosaillab.com 线上的机构节点一致（12-26 核对：url 不带末尾斜杠）。
  */
 export const EMPLOYERS = [
   { id: "https://agentskillshub.top/#organization", name: "Agent Skills Hub", url: "https://agentskillshub.top/" },
   { id: "https://gosailglobal.com/#organization", name: "GoSailGlobal LLC", url: "https://gosailglobal.com/" },
+  { id: "https://www.gosaillab.com/#organization", name: "GoSail Lab", url: "https://www.gosaillab.com" },
 ] as const;
 
 /**

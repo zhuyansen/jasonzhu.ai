@@ -334,13 +334,13 @@ export default async function AboutPage({
             <p className="mt-4 text-sm text-gray-500 leading-relaxed">
               {lang === "zh" ? (
                 <>
-                  分工：Agent Skills Hub 由 GoSailGlobal LLC 运营；GoSail Lab 是 Jason 的 MCN 服务。Jason 也是英国公司 BRICKAI LIMITED 的董事（2025 年 5 月起，见
+                  分工：Agent Skills Hub 和 GoSail Lab 都由 GoSailGlobal LLC 运营。Jason 也是英国公司 BRICKAI LIMITED 的董事（2025 年 5 月起，见
                   <a href={COMPANIES_HOUSE_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">英国公司登记</a>）。Jason 的 ORCID：
                   <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">{ORCID_ID}</a>。
                 </>
               ) : (
                 <>
-                  Who runs what: Agent Skills Hub is operated by GoSailGlobal LLC; GoSail Lab is Jason&apos;s MCN service. Jason is also a director of BRICKAI LIMITED, a UK company (since May 2025; see the{" "}
+                  Who runs what: Agent Skills Hub and GoSail Lab are both operated by GoSailGlobal LLC. Jason is also a director of BRICKAI LIMITED, a UK company (since May 2025; see the{" "}
                   <a href={COMPANIES_HOUSE_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">Companies House record</a>). Jason&apos;s ORCID iD:{" "}
                   <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">{ORCID_ID}</a>.
                 </>
