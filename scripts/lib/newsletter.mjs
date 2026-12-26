@@ -24,6 +24,11 @@ export const TEST_ADDRESS = /@(([^@]+\.)?example\.(com|net|org)|[^@]+\.(test|exa
 // 2026-10-27 到 11-06 这批人（83 个）每天都收到了中文快讯，11-06 起剔除。
 export const ENGLISH_LIST = /^prompts-en/;
 
+// 收件地址的基本形状（2026-12-26 起）。Resend 遇到不合格式的地址，会把含它的整批 50 封一起拒掉（422 Invalid `to` field）：
+// 12-25 改成读全表后，名单里带进来一个 4 月的坏地址（6 个字符，域名后缀不足两个字母），当晚第 13 批 50 人没收到快讯。
+// 规则照常见校验库的写法，比 RFC 严：宁可少发一个写法古怪的地址，也不让它连累同批的 49 个人。
+export const SENDABLE_ADDRESS = /^(?!\.)(?!.*\.\.)[A-Za-z0-9_'+\-.]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
+
 /** 页脚退订链接的占位符：邮件 HTML 先整封生成一次，发出前每封换成收件人自己的链接 */
 export const UNSUBSCRIBE_PLACEHOLDER = "%%UNSUBSCRIBE_URL%%";
 
@@ -63,15 +68,16 @@ export async function fetchSubscribers() {
   });
 }
 
-/** 从读到的订阅者里挑收件人：跳过已退订、测试地址、英文库订阅者、4 月底灌水那批 */
+/** 从读到的订阅者里挑收件人：跳过已退订、测试地址、英文库订阅者、4 月底灌水那批、地址不合格式的 */
 export function pickRecipients(rows) {
-  const skipped = { unsubscribed: 0, test: 0, english: 0, flood: 0 };
+  const skipped = { unsubscribed: 0, test: 0, english: 0, flood: 0, invalid: 0 };
   const recipients = [];
   for (const row of rows) {
     if (row.unsubscribed_at) skipped.unsubscribed++;
     else if (TEST_ADDRESS.test(row.email || "")) skipped.test++;
     else if (ENGLISH_LIST.test(row.source || "")) skipped.english++;
     else if (isFlood(row)) skipped.flood++;
+    else if (!SENDABLE_ADDRESS.test(row.email || "")) skipped.invalid++;
     else recipients.push(row);
   }
   return { recipients, skipped };
@@ -79,15 +85,16 @@ export function pickRecipients(rows) {
 
 /**
  * 英文提示词邮件（scripts/send-prompts-email.mjs）的收件人：只要英文库订阅者（来源 prompts-en 开头），
- * 跳过已退订和测试地址。别的来源一律不发：他们订的是中文快讯。
+ * 跳过已退订、测试地址和地址不合格式的。别的来源一律不发：他们订的是中文快讯。
  */
 export function pickEnglishRecipients(rows) {
-  const skipped = { unsubscribed: 0, test: 0, other: 0 };
+  const skipped = { unsubscribed: 0, test: 0, invalid: 0, other: 0 };
   const recipients = [];
   for (const row of rows) {
     if (!ENGLISH_LIST.test(row.source || "")) skipped.other++;
     else if (row.unsubscribed_at) skipped.unsubscribed++;
     else if (TEST_ADDRESS.test(row.email || "")) skipped.test++;
+    else if (!SENDABLE_ADDRESS.test(row.email || "")) skipped.invalid++;
     else recipients.push(row);
   }
   return { recipients, skipped };
