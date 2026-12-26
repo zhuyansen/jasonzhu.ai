@@ -28,9 +28,17 @@ AWESOME_REPOS = ("zhuyansen/awesome-opus-5.5-video", "zhuyansen/awesome-chatgpt-
 # GitHub 自己的 schedule 只当备用（常晚几个小时）。看每个任务最近一个该触发的点：点后第一次运行是不是手动触发（workflow_dispatch）、
 # 晚了几分钟。没有运行、或是 GitHub 定时补跑的 = Vercel 没按点触发成。原因看接口记在 KV cron:dispatch:<job> 的结果：
 # token 没有 Actions 权限、过期，会记下 GitHub 的报错；CRON_SECRET 不对时接口直接拒绝，不留记录。
-CRON_SLOTS = (("快讯", "news-1", "daily-news.yml", 5, 30), ("日报", "report", "analytics-daily.yml", 8, 20),
-              ("提示词库", "prompts", "opus-prompts-daily.yml", 9, 17))
-CRON_SINCE = datetime(2026, 11, 9, tzinfo=CST)   # 这之前的点还是 GitHub 定时，不查
+CRON_SINCE = datetime(2026, 11, 9, tzinfo=CST)    # 每日任务从这天起改走 Vercel Cron
+WEEKLY_CRON_SINCE = datetime(2026, 12, 15, tzinfo=CST)  # 每周一任务从 2026-12-14 部署后下一个周一起查
+# (label, job, wf, hour_cst, min_cst, weekday_or_None, since)
+CRON_SLOTS = (
+    ("快讯", "news-1", "daily-news.yml", 5, 30, None, CRON_SINCE),
+    ("日报", "report", "analytics-daily.yml", 8, 20, None, CRON_SINCE),
+    ("提示词库", "prompts", "opus-prompts-daily.yml", 9, 17, None, CRON_SINCE),
+    ("卖家周报", "seller-weekly", "seller-weekly.yml", 9, 0, 0, WEEKLY_CRON_SINCE),
+    ("提示词核验", "prompts-refresh", "opus-prompts-refresh.yml", 11, 0, 0, WEEKLY_CRON_SINCE),
+    ("GEO面板", "geo-panel", "geo-panel.yml", 11, 37, 0, WEEKLY_CRON_SINCE),
+)
 CRON_LATE_MIN = 20
 
 
@@ -370,9 +378,11 @@ def cron_triggers():
     repo = os.environ.get("GITHUB_REPOSITORY", "zhuyansen/jasonzhu.ai")
     now = datetime.now(CST)
     slots, expires = [], []
-    for label, job, wf, h, m in CRON_SLOTS:
+    for label, job, wf, h, m, weekday, slot_since in CRON_SLOTS:
         slot = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        if slot > now - timedelta(minutes=5):      # 今天这个点还没到（日报查自己时也是这样）：看昨天的
+        if slot > now - timedelta(minutes=5):      # 今天这个点还没到（日报查自己时也是这样）：看前一天
+            slot -= timedelta(days=1)
+        while weekday is not None and slot.weekday() != weekday:
             slot -= timedelta(days=1)
         try:
             raw = kv_get(f"cron:dispatch:{job}")
@@ -381,7 +391,7 @@ def cron_triggers():
             rec = None
         if rec and rec.get("tokenExpires"):
             expires.append(str(rec["tokenExpires"])[:10])
-        if slot < CRON_SINCE:
+        if slot < slot_since:
             continue
         slot_utc = slot.astimezone(timezone.utc)
         since = (slot_utc - timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")

@@ -46,7 +46,7 @@ name: GEO 引用面板（每周）
 
 on:
   schedule:
-    - cron: "37 3 * * 1"   # 北京周一 11:37；GitHub 定时常晚几小时，这个任务晚了没关系
+    - cron: "37 3 * * 1"   # 03:37 UTC = 北京周一 11:37（由 Vercel Cron 按点触发；GitHub 定时留作备用）
   workflow_dispatch:
     inputs:
       sets:
@@ -73,9 +73,13 @@ on:
       resume_run:
         description: "续跑：填上次没跑完的那次运行编号（Actions 网址 runs/ 后面那串数字）。日期、题库、引擎照那次的，已经付过钱的回答不再花钱。留空 = 从头跑"
         default: ""
+      cron_trigger:
+        description: "Vercel Cron 按点触发标记（填 1 时按周一定时口径处理月度项与防重）"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: geo-panel
@@ -89,7 +93,29 @@ env:
   DISAMBIG_USD: "0.5"                # 消歧题封顶，一次约 $0.17；改成 "0" 就停
 
 jobs:
+  guard:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SINCE=$(date -u -d "$(TZ=Asia/Shanghai date +%F) 00:00 +0800" +%Y-%m-%dT%H:%M:%SZ)
+          N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow geo-panel.yml --status success --created ">=$SINCE" --json databaseId --jq length)
+          if [ "${N:-0}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今天已经成功跑过 GEO 引用面板（北京 0 点后成功 $N 次），这次 GitHub 定时跳过"
+          else
+            echo "今天还没跑过，照常跑"
+          fi
+
   panel:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360   # GitHub 托管机器单个 job 的上限。12-08 的月度全量跑了 225 分钟，240 快不够用（Jason 12-11 定）
     steps:
@@ -231,10 +257,11 @@ jobs:
           IN_LIMIT: ${{ inputs.limit }}
           IN_PUBLISH: ${{ inputs.publish }}
           IN_ZH_USD: ${{ inputs.zh_usd }}
+          IN_CRON: ${{ inputs.cron_trigger }}
         run: |
           USD="${IN_ZH_USD:-3}"
           if [ "$ZH_MONTHLY" != "1" ] || [ "$USD" = "0" ]; then echo "中文检查没开（ZH_MONTHLY=$ZH_MONTHLY，zh_usd=$USD）"; exit 0; fi
-          if [ "$(TZ=Asia/Shanghai date +%-d)" -gt 7 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "不是每月第一个周一，不跑"; exit 0; fi
+          if [ "$(TZ=Asia/Shanghai date +%-d)" -gt 7 ] && { [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$IN_CRON" = "1" ]; }; then echo "不是每月第一个周一，不跑"; exit 0; fi
           python ops/geo/zh_check.py --selftest
           ARGS=(--max-usd "$USD" --date "$DAY" --public "ops/geo/panel/zh-$DAY.json" --appendix "$RUNNER_TEMP/zh.md"
                 --archive "$RUNNER_TEMP/zh-full.json")
@@ -249,8 +276,9 @@ jobs:
         env:
           GSC_TOKEN_JSON: ${{ secrets.GSC_TOKEN_JSON }}
           IN_PUBLISH: ${{ inputs.publish }}
+          IN_CRON: ${{ inputs.cron_trigger }}
         run: |
-          if [ "$(TZ=Asia/Shanghai date +%-d)" -gt 7 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "不是每月第一个周一，不跑"; exit 0; fi
+          if [ "$(TZ=Asia/Shanghai date +%-d)" -gt 7 ] && { [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$IN_CRON" = "1" ]; }; then echo "不是每月第一个周一，不跑"; exit 0; fi
           python ops/geo/brand_split.py --selftest
           ARGS=(--prev --appendix "$RUNNER_TEMP/brand.md")
           [ "$IN_PUBLISH" != "0" ] && ARGS+=(--public auto)
