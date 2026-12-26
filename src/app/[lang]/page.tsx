@@ -230,7 +230,7 @@ export default async function HomePage({
               <Link href="/zh/handbook" className="text-[var(--primary)] hover:underline">
                 14 天 X 平台写作与变现闭环手册
               </Link>
-              、GoSail Lab MCN 商单方法论）、
+              、GoSail Lab 面向出海品牌的营销合作伙伴）、
               <Link href="/zh/geo" className="font-semibold text-gray-900 hover:text-[var(--primary)] hover:underline">
                 Jason Zhu GEO 与 AI 可见度
               </Link>
