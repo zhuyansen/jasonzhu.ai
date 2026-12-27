@@ -20,6 +20,13 @@ import { sendBatch } from "./resend-batch.mjs";
 
 const BATCH_SIZE = 50; // Resend 一次最多 100 封
 
+// Resend 回了 4xx（409 除外）= 这批被整批拒掉，一封都没发出去。补发时给它换个新编号（batch-13 → batch-13-r2，数字是第几次发）：
+// 补发前往往名单变了（剔掉了坏地址），同一个编号配上不同的内容，Resend 可能回 409 invalid_idempotent_request，
+// 下面 sendBatch 会把它当成「早就发过」，这批人就收不到了（2026-12-27 手动换编号补发过一次）。
+// 没收到回应、5xx、409 时不换：那批可能已经发出去了，换编号会重复发。
+const refusedOutright = (status) => status >= 400 && status < 500 && status !== 409;
+const nextKey = (key, attempt) => `${key.replace(/-r\d+$/, "")}-r${attempt}`;
+
 /** 还没开始发就失败了（比如读不到订阅者）：记进账本（保留上次没发完的批次），交给下一档 */
 async function recordFailure(job, prev, message, io) {
   const { id, run } = job;
@@ -154,7 +161,7 @@ export async function sendWithLedger(job, deps = {}) {
       console.log(`  ✅ ${label}: sent ${batch.rows.length} emails${result.replayed ? " (Resend: this batch had already gone out)" : ""}`);
     } else {
       error = `${label}: ${result.error}`;
-      stillPending.push({ key: batch.key, ids });
+      stillPending.push({ key: refusedOutright(result.status) ? nextKey(batch.key, record.attempts) : batch.key, ids });
       console.error(`❌ ${error}`);
       if (result.stop) {
         stop = true;

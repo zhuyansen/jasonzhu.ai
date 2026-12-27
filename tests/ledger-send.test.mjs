@@ -73,3 +73,33 @@ test("a batch the mail service refused is retried without the malformed address"
   const last = state.ledger.at(-1);
   assert.deepEqual({ status: last.status, sent: last.sent, dropped: last.dropped }, { status: "sent", sent: 2, dropped: 1 });
 });
+
+// 2026-12-27：被 Resend 整批拒掉的批次一封都没发出去。补发时人数变了（坏地址被剔掉），
+// 如果还用原来的编号，Resend 可能回 409 invalid_idempotent_request，代码会当成「已经发过」，这批人照样收不到。
+const refused = { ok: false, status: 422, error: "422 validation_error Invalid `to` field.", stop: false };
+
+test("a batch the mail service refused waits for its retry under a new key", async () => {
+  const { state, deps } = fakes([row(1), row(2)]);
+  deps.sendBatch = async () => refused;
+  const code = await quiet(() => sendWithLedger(job(), deps));
+  assert.equal(code, 1);
+  const last = state.ledger.at(-1);
+  assert.equal(last.status, "failed");
+  assert.deepEqual(last.pending, [{ key: "test/issue/batch-01-r1", ids: [row(1).id, row(2).id] }]);
+});
+
+test("a batch that got no answer keeps its key, because it may have gone out", async () => {
+  const { state, deps } = fakes([row(1), row(2)]);
+  deps.sendBatch = async () => ({ ok: false, error: "no response: The operation was aborted due to timeout", stop: true });
+  await quiet(() => sendWithLedger(job(), deps));
+  assert.equal(state.ledger.at(-1).pending[0].key, "test/issue/batch-01");
+});
+
+test("a batch refused again gets the next key, not a longer one", async () => {
+  const rows = [row(1), row(2)];
+  const { state, deps } = fakes(rows);
+  deps.readLedger = async () => ({ status: "failed", attempts: 1, total: 2, sent: 0, pending: [{ key: "test/issue/batch-01-r1", ids: rows.map((r) => r.id) }] });
+  deps.sendBatch = async () => refused;
+  await quiet(() => sendWithLedger(job(), deps));
+  assert.equal(state.ledger.at(-1).pending[0].key, "test/issue/batch-01-r2");
+});
