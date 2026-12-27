@@ -49,9 +49,10 @@ export const PERSON_PROFILES: { label: string; url: string }[] = [
   // 编号 /g/11_1x5y0my 取自面板本身，Google 知识图谱的公开搜索接口查不到它；接口里那几个只有名字的「Jason Zhu」编号
   // 都没确认是本人，不要换成它们。Wikidata 本人条目 Q142447949 正被提删，删了的话由这条顶替原计划加的 Wikidata 链接。
   { label: "Google Knowledge Panel", url: "https://www.google.com/search?kgmid=/g/11_1x5y0my" },
-  // 2026-12-12 加（Jason 定，12-05、12-12 两次确认是本人）：Google 知识图谱里「Yansen Zhu」那个只有名字的节点，
-  // 12-02 起公开接口一直查得到。它还没和上面的面板合成一个，这条告诉机器两个说的是同一个人。
-  { label: "Google Knowledge Graph (Yansen Zhu)", url: "https://www.google.com/search?kgmid=/g/11zc017g7t" },
+  // 2026-12-12 加（Jason 定，12-05、12-12 两次确认是本人）：Google 知识图谱里「Yansen Zhu」那个只有名字的节点。
+  // 它还没和上面的面板合成一个，这条告诉机器两个说的是同一个人。原来的编号 2026-12-26 起查不到了，同一条记录
+  // 换成了现在这个编号；Jason 2026-12-27 确认它是本人，这里跟着换。
+  { label: "Google Knowledge Graph (Yansen Zhu)", url: "https://www.google.com/search?kgmid=/g/11p2zrkt7v" },
   // 2026-12-23 加（Jason 定，对应 Dennis 审计 p.3）：Wikidata 条目 12-16 被删后，「祝彦森」节点 /g/11_0_5h0zj
   // 仍存活且挂着 GoSailGlobal、JasonZhu.AI 与中文名，随 2027-01-02 冻结修复一并写进 sameAs，配合三合一合并请求。
   { label: "Google Knowledge Graph (祝彦森)", url: "https://www.google.com/search?kgmid=/g/11_0_5h0zj" },
