@@ -84,7 +84,7 @@ export async function sendWithLedger(job, deps = {}) {
   let sent;
   let dropped = prev?.dropped || 0;
   if (prev?.pending?.length) {
-    // 补发：只发上次没发出去的批次，名单和 key 都用上次固定下来的。中间退订的不补
+    // 补发：只发上次没发出去的批次，名单和 key 都用上次固定下来的。中间退订的、地址不合格式的（pick 已经剔掉）不补
     const eligible = new Map(recipients.map((r) => [r.id, r]));
     batches = prev.pending.map(({ key, ids }) => {
       const rows = ids.map((id) => eligible.get(id)).filter(Boolean);
@@ -177,7 +177,7 @@ export async function sendWithLedger(job, deps = {}) {
     return 1;
   }
 
-  const droppedNote = dropped ? `, ${dropped} unsubscribed before their retry` : "";
+  const droppedNote = dropped ? `, ${dropped} left off the retry (unsubscribed, or a malformed address)` : "";
   if (done) {
     console.log(`\n✅ Email push complete: ${sent}/${total} sent${droppedNote}`);
     return 0;

@@ -16,7 +16,7 @@
  *   status    sending 发送中 | sent 发完了 | failed 没发完（等下一档补发）| skipped 这期按要求不发（手动跑选了 skip_email）
  *   total     这期要发的人数（第一次发时固定）；sent 已确认发出的人数
  *   pending   还没发出的批次 [{ key, ids: [订阅者 id] }]（只存 id，不存邮箱）
- *   dropped   补发前退订、或被新订阅挤出最新 1000 个的人数（不补发给他们）
+ *   dropped   补发前离开名单的人数：退订了，或地址不合格式被剔掉（不补发给他们）
  *   attempts / run / startedAt / finishedAt / error
  *
  * 命令行（工作流和人工排查用；只用 fetch、不依赖 npm 包，runner 自带的 node 就能跑）：
@@ -119,7 +119,7 @@ export function describe(record, date) {
   if (!record) {
     return `${date} 没有发信记录：发信那一步没跑到，或在记账前就退出了（比如缺 RESEND_API_KEY / UNSUBSCRIBE_SECRET / KV 配置），看运行日志`;
   }
-  const dropped = record.dropped ? `；${record.dropped} 人在补发前退订或被挤出最新 1000 个，没补发` : "";
+  const dropped = record.dropped ? `；${record.dropped} 人在补发前退订或地址不合格式，没补发` : "";
   switch (record.status) {
     case "sent":
       if (record.manualFix) return `人工标记为发完（${record.manualFix}；账本里确认发出 ${record.sent}/${record.total}，${record.run}）`;

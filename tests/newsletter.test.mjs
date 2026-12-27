@@ -81,3 +81,50 @@ test("pickEnglishRecipients skips English subscribers who unsubscribed or used a
   assert.deepEqual(recipients, [en]);
   assert.deepEqual({ unsubscribed: skipped.unsubscribed, test: skipped.test }, { unsubscribed: 1, test: 1 });
 });
+
+// 2026-12-25 的事故：读全表后名单里带进来一个 4 月的坏地址（域名后缀只有一个字符），
+// Resend 把含它的整批 50 封都拒了（422 Invalid `to` field），同批 49 个正常订阅者没收到当晚的快讯。
+const REFUSED = [
+  "ab@c.d", // 事故里那种：域名后缀不足两个字母
+  "reader@gmail.c0m",
+  "nodot@localhost",
+  "two@@gmail.com",
+  "has space@gmail.com",
+  "trailing.@gmail.com",
+  "double..dot@gmail.com",
+  ".leading@gmail.com",
+  "reader@-gmail.com",
+  "中文@gmail.com",
+  "",
+  null,
+];
+
+test("pickRecipients leaves out addresses the mail service refuses, and counts them", () => {
+  const real = row();
+  const { recipients, skipped } = pickRecipients([real, ...REFUSED.map((email) => row({ email }))]);
+  assert.deepEqual(recipients, [real]);
+  assert.equal(skipped.invalid, REFUSED.length);
+});
+
+test("pickRecipients keeps ordinary addresses that only look unusual", () => {
+  const rows = [
+    "first.last@gmail.com",
+    "name+news@outlook.com",
+    "user_name@mail.sub-domain.co.uk",
+    "o'brien@naver.com",
+    "MiXed.Case@Proton.ME",
+    "12345@qq.com",
+    "x@163.com",
+    "name@company.technology",
+  ].map((email) => row({ email }));
+  const { recipients, skipped } = pickRecipients(rows);
+  assert.deepEqual(recipients, rows);
+  assert.equal(skipped.invalid, 0);
+});
+
+test("pickEnglishRecipients leaves out a malformed address too", () => {
+  const en = row({ source: "prompts-en" });
+  const { recipients, skipped } = pickEnglishRecipients([en, row({ source: "prompts-en", email: "ab@c.d" })]);
+  assert.deepEqual(recipients, [en]);
+  assert.equal(skipped.invalid, 1);
+});
