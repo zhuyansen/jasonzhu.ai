@@ -2,8 +2,8 @@
  "library": "claude-animation",
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-26T01:17:36.826Z",
- "statsCheckedAt": "2026-12-26T01:17:36.826Z",
+ "updatedAt": "2026-12-28T01:17:29.296Z",
+ "statsCheckedAt": "2026-12-28T01:17:29.296Z",
  "inclusionRule": "Selected from the Claude 5.5 library (original post by the creator, video attached, >= 5000 views, creator says a Claude 5.5 model made it): works whose output is an animation — motion graphics, animated explainers, cartoon and character stories, 3D animation, web/UI motion, code and math animation. Interactive apps, playable games, static images and live-action clips from video-generation models are left out. Rule in scripts/animation-prompts/assemble.mjs, manual overrides in data/curation.json.",
  "cases": [
   {
@@ -20031,6 +20031,65 @@
      "width": 720,
      "height": 720,
      "durationSec": 47
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "selectedBy": "strong",
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136891949655130618",
+   "url": "https://x.com/melfoy_work/status/2136891949655130618",
+   "author": {
+    "handle": "melfoy_work",
+    "name": "Melfoy"
+   },
+   "postedAt": "2026-12-26T18:28:36.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "category": "explainer",
+   "sourceCategory": "education",
+   "title": {
+    "zh": "动态脊柱解剖仿真可视化",
+    "en": "Living spine anatomy simulation"
+   },
+   "summary": {
+    "zh": "作者利用 Claude Opus 5.5 结合 BlenderMCP、nnU-Net、MONAI、TotalSegmentator、3D Slicer、OpenSim 和 SimVascular 等开源工具，制作了一个脊柱 3D 动画医学模拟。",
+    "en": "The creator built a 3D animated medical simulation of a spine using Claude Opus 5.5 and various open-source medical tools and repositories."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "BlenderMCP",
+    "nnU-Net",
+    "MONAI",
+    "TotalSegmentator",
+    "3D Slicer",
+    "OpenSim",
+    "SimVascular"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 61481,
+    "likes": 822,
+    "replies": 28,
+    "reposts": 186,
+    "bookmarks": 560,
+    "checkedAt": "2026-12-28T01:17:29.296Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136891798588932096/vid/avc1/720x900/EAWHo2WiCla8d5t7.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136891798588932096/img/fxYBhrqAmyl52sdg.jpg",
+     "width": 720,
+     "height": 900,
+     "durationSec": 25
     }
    ],
    "evidence": {

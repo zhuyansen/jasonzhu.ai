@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-26T01:17:36.826Z",
- "statsCheckedAt": "2026-12-26T01:17:36.826Z",
+ "updatedAt": "2026-12-28T01:17:29.296Z",
+ "statsCheckedAt": "2026-12-28T01:17:29.296Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -4611,6 +4611,60 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136965585435034068",
+   "url": "https://x.com/MoneyFolder5/status/2136965585435034068",
+   "author": {
+    "handle": "MoneyFolder5",
+    "name": "moneyfolder: round 5"
+   },
+   "postedAt": "2026-12-26T23:21:13.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "24小时制作原创3D游戏",
+    "en": "Original 3D game made in 24 hours"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 配合 Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js 开发了一款原创游戏。",
+    "en": "The creator built an original game using Claude Opus 5.5, Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 611178,
+    "likes": 9682,
+    "replies": 153,
+    "reposts": 945,
+    "bookmarks": 737,
+    "checkedAt": "2026-12-28T01:17:29.296Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2136965536634302464/img/GRUxwHKolmYOAAjq.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2136965536634302464/vid/avc1/1280x720/j-YclufMgpi4z3Uw.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 51
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -48670,6 +48724,60 @@
    }
   },
   {
+   "id": "2136839564840829145",
+   "url": "https://x.com/KnightHeart19/status/2136839564840829145",
+   "author": {
+    "handle": "KnightHeart19",
+    "name": "Crunchy"
+   },
+   "postedAt": "2026-12-26T15:00:27.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "24小时制作原创3D游戏",
+    "en": "Original 3D game made in 24 hours"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 配合 Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js 开发了一款原创游戏。",
+    "en": "The creator built an original game using Claude Opus 5.5, Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 66090,
+    "likes": 1422,
+    "replies": 26,
+    "reposts": 175,
+    "bookmarks": 211,
+    "checkedAt": "2026-12-28T01:17:29.296Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2136839511296352256/img/MIwYNZenJGzNJvON.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2136839511296352256/vid/avc1/1280x720/pIcq5wa7b2aFlMjj.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 75
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2124109788883853698",
    "url": "https://x.com/thebuggeddev/status/2124109788883853698",
    "author": {
@@ -51809,6 +51917,62 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136891949655130618",
+   "url": "https://x.com/melfoy_work/status/2136891949655130618",
+   "author": {
+    "handle": "melfoy_work",
+    "name": "Melfoy"
+   },
+   "postedAt": "2026-12-26T18:28:36.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "education",
+   "title": {
+    "zh": "动态脊柱解剖仿真可视化",
+    "en": "Living spine anatomy simulation"
+   },
+   "summary": {
+    "zh": "作者利用 Claude Opus 5.5 结合 BlenderMCP、nnU-Net、MONAI、TotalSegmentator、3D Slicer、OpenSim 和 SimVascular 等开源工具，制作了一个脊柱 3D 动画医学模拟。",
+    "en": "The creator built a 3D animated medical simulation of a spine using Claude Opus 5.5 and various open-source medical tools and repositories."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "BlenderMCP",
+    "nnU-Net",
+    "MONAI",
+    "TotalSegmentator",
+    "3D Slicer",
+    "OpenSim",
+    "SimVascular"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 61481,
+    "likes": 822,
+    "replies": 28,
+    "reposts": 186,
+    "bookmarks": 560,
+    "checkedAt": "2026-12-28T01:17:29.296Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2136891798588932096/img/fxYBhrqAmyl52sdg.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2136891798588932096/vid/avc1/720x900/EAWHo2WiCla8d5t7.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 25
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -78501,6 +78665,60 @@
     "width": 1280,
     "height": 720,
     "durationSec": 44
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136989649369211017",
+   "url": "https://x.com/sm7d1/status/2136989649369211017",
+   "author": {
+    "handle": "sm7d1",
+    "name": "cnc chaoraya37🇬🇭™🥷🏿 🍠 🍑"
+   },
+   "postedAt": "2026-12-27T00:56:50.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "game",
+   "title": {
+    "zh": "24小时制作原创3D游戏",
+    "en": "Original 3D game made in 24 hours"
+   },
+   "summary": {
+    "zh": "作者使用 Claude Opus 5.5 配合 Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js 开发了一款原创游戏。",
+    "en": "The creator built an original game using Claude Opus 5.5, Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 35061,
+    "likes": 712,
+    "replies": 36,
+    "reposts": 131,
+    "bookmarks": 89,
+    "checkedAt": "2026-12-28T01:17:29.296Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2084426538246602752/img/nIjoRGefbA0UxyGp.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2084426538246602752/vid/avc1/956x720/hB4MCx3oiSA0PkLT.mp4?tag=14",
+    "width": 956,
+    "height": 720,
+    "durationSec": 216
    },
    "evidence": {
     "via": "daily",
