@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       week_end:
-        description: "这期覆盖到哪天（周日，YYYY-MM-DD）；留空 = 北京时间昨天"
+        description: "这期覆盖到哪天（周日，YYYY-MM-DD）；留空 = 最近一个过完的周日（北京时间）"
         default: ""
       skip_data:
         description: "填 1：跳过全部数据步骤（只重写稿）；填 update：只跳过外链/首页拉取，仍跑 Jev 分类与本周汇总"
@@ -49,13 +49,23 @@ jobs:
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F)
           WEEK_END="${{ inputs.week_end }}"
-          [ -z "$WEEK_END" ] && WEEK_END=$(TZ=Asia/Shanghai date -d yesterday +%F)
+          # 留空取最近一个过完的周日（北京时间）。以前取「昨天」，只有周一跑才对：GitHub 定时常晚几小时（12-14 晚了 14 小时），
+          # 过了北京午夜（16:00 UTC）就到了周二，「昨天」成了周一
+          [ -z "$WEEK_END" ] && WEEK_END=$(date -d "$TODAY $(date -d "$TODAY" +%u) days ago" +%F)
           echo "today=$TODAY" >> "$GITHUB_OUTPUT"
           echo "week_end=$WEEK_END" >> "$GITHUB_OUTPUT"
-          if ls ops/seller-weekly/newsletter/$TODAY-issue-*.md >/dev/null 2>&1 && [ "${{ inputs.publish }}" != "0" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "今天（$TODAY）的周报已经写过了，跳过"
-          fi
+          # 防重复按周认：WEEK_END 之后那一周（周一到周日）已经有一期就跳过。以前只认今天的文件：周一手动跑出一期，
+          # 定时拖到北京周二才来，就会再写一期（2026-12-28 第 12 期就是定时没来、手动跑的）
+          NEXT_END=$(date -d "$WEEK_END 7 days" +%F)
+          for f in ops/seller-weekly/newsletter/*-issue-[0-9][0-9].md; do
+            [ -e "$f" ] || continue
+            D=$(basename "$f" | cut -c1-10)
+            if [[ "$D" > "$WEEK_END" && ! "$D" > "$NEXT_END" ]] && [ "${{ inputs.publish }}" != "0" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "这一周的周报已经写过了（$(basename "$f")），跳过"
+              break
+            fi
+          done
           echo "TODAY=$TODAY WEEK_END=$WEEK_END"
 
       - name: 取 new-term-radar 和 Jev 客户端
