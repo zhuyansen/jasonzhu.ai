@@ -85,7 +85,7 @@ export default async function JasonZhuGeoHubPage({
           : "Jason Zhu GEO — 实证 AI 推荐月榜与可读性研究中心",
         description: isEn
           ? "Independent monthly AI search recommendation indices, Top 50 AI CEOs Entity Index, Top 100 AI Readiness audits, free GEO clinics, and live AI crawler logs by Jason Zhu."
-          : "由 Jason Zhu（祝彦森）独立维护的实证 GEO 中心，收录四张月度 AI 实体/推荐/可读性榜单、免费实体与网站诊断工具与真实 AI 爬虫日志。",
+          : "由 Jason Zhu（祝彦森）独立维护的实证 GEO 中心，收录三张月度 AI 推荐/可读性榜单、一张不定期更新的 AI CEO 实体榜、免费实体与网站诊断工具与真实 AI 爬虫日志。",
         url: `${SITE_URL}/${lang}${PAGE_PATH}`,
         author: { "@type": "Person", "@id": PERSON_ID, name: AUTHOR_NAME },
         hasPart: [
@@ -202,11 +202,11 @@ export default async function JasonZhuGeoHubPage({
         </div>
       </header>
 
-      {/* Section 1: The 4 Monthly Empirical Indices */}
+      {/* Section 1: 3 monthly indices (GEO 月榜 workflow, month end) + the Top 50 CEOs index (no generator, updated occasionally) */}
       <section className="space-y-5 mb-12">
         <div className="flex items-baseline justify-between border-b border-gray-200 pb-2.5">
           <h2 className="text-lg font-bold text-gray-900">
-            {isEn ? "Monthly Empirical Indices (4 Live Boards)" : "四大月度实证榜单（持续更新）"}
+            {isEn ? "Empirical Indices: 3 Monthly + 1 Updated Occasionally" : "实证榜单：三张月度榜 + 一张不定期更新"}
           </h2>
           <span className="text-xs font-mono text-gray-500">Issue {ceos50.issue}</span>
         </div>
@@ -221,7 +221,7 @@ export default async function JasonZhuGeoHubPage({
                 : `${ceos50.summary.total_products} 款产品 · ${ceos50.summary.unique_ceos} 位独立 CEO · 均分 ${ceos50.summary.avg_score_50_products}/100`}
             </span>
             <span className="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-700 text-white">
-              {isEn ? "Index #4 · NEW + Free Tool" : "月榜 #4 · 最新 + 免费实体体检"}
+              {isEn ? "Index #4 · Updated occasionally + Free Tool" : "榜单 #4 · 不定期更新 + 免费实体体检"}
             </span>
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
@@ -229,8 +229,13 @@ export default async function JasonZhuGeoHubPage({
               {ceos50.title[lang]}
             </Link>
           </h3>
-          <p className="text-sm text-gray-600 leading-relaxed mb-4">
+          <p className="text-sm text-gray-600 leading-relaxed mb-2">
             {ceos50.subtitle[lang]}
+          </p>
+          <p className="text-xs text-gray-500 mb-4">
+            {isEn
+              ? `Published ${ceos50.date}${ceos50.modified ? `, corrected ${ceos50.modified}` : ""}. Updated occasionally, not re-run every month like the other three.`
+              : `更新时间：${ceos50.date} 发布${ceos50.modified ? `，${ceos50.modified} 更正` : ""}。这张榜不定期更新，不像另外三张每月重跑。`}
           </p>
           <div className="flex flex-wrap gap-2 mb-4">
             {ceos50Top3.map((c) => (

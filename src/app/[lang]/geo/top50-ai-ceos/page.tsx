@@ -142,14 +142,19 @@ export default async function Top50AiCeosGeoPage({
       <header className="mb-8 space-y-3">
         <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
           {isZh
-            ? `Jason Zhu GEO · 月榜 #4（${data.issue}）+ 在线免费实体体检工具`
-            : `Jason Zhu GEO · Index #4 (${data.issue}) + Free Live Entity Checker`}
+            ? `Jason Zhu GEO · 榜单 #4（${data.issue}，不定期更新）+ 在线免费实体体检工具`
+            : `Jason Zhu GEO · Index #4 (${data.issue}, updated occasionally) + Free Live Entity Checker`}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">
           {data.title[lang]}
         </h1>
         <p className="text-base text-gray-600 leading-relaxed max-w-3xl">
           {data.subtitle[lang]}
+        </p>
+        <p className="text-sm text-gray-500 max-w-3xl">
+          {isZh
+            ? `更新时间：${data.date} 发布${data.modified ? `，${data.modified} 更正` : ""}。这张榜不定期更新，不像另外三张榜每月重跑；下次更新会写在这里。`
+            : `Updated: published ${data.date}${data.modified ? `, corrected ${data.modified}` : ""}. This index is updated occasionally, not re-run every month like the other three; the next update will be noted here.`}
         </p>
       </header>
 
@@ -189,7 +194,7 @@ export default async function Top50AiCeosGeoPage({
       {/* Sibling GEO Indices */}
       <section className="mt-12 pt-6 border-t border-gray-200">
         <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">
-          {isZh ? "Jason Zhu GEO 其他月度实证榜单" : "More Jason Zhu GEO Monthly Indices"}
+          {isZh ? "Jason Zhu GEO 月度实证榜单" : "Jason Zhu GEO Monthly Indices"}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Link
