@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-28T02:41:50.098Z",
- "statsCheckedAt": "2026-12-25T01:20:28.303Z",
+ "updatedAt": "2026-12-28T04:03:23.939Z",
+ "statsCheckedAt": "2026-12-28T01:20:10.654Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -22266,6 +22266,60 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 16
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136866264677253570",
+   "url": "https://x.com/itsprakhar_/status/2136866264677253570",
+   "author": {
+    "handle": "itsprakhar_",
+    "name": "Prakhar Aggarwal"
+   },
+   "postedAt": "2026-12-26T16:46:33.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "耗时 1 小时 40 分迭代生成的 3D 场景",
+    "en": "3D scene from 1h 40m iteration"
+   },
+   "summary": {
+    "zh": "作者在 Antigravity 中使用开启 XHigh 思考模式的 Gemini 4 Neon（gemini-4-neon-s），经过 1 小时 40 分钟的迭代制作了一个 3D 作品。",
+    "en": "A 3D work created over 1 hour and 40 minutes of iteration using Antigravity with Gemini 4 Neon (gemini-4-neon-s) set to XHigh thinking."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 12786,
+    "likes": 170,
+    "replies": 6,
+    "reposts": 4,
+    "bookmarks": 46,
+    "checkedAt": "2026-12-28T01:20:10.654Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136856682059771904/vid/avc1/1280x720/eRwoK1M8Url2dgAz.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136856682059771904/img/Q01DQ3Spy4SYqNkU.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 25
     }
    ],
    "evidence": {

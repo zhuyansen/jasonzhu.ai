@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-26T01:19:10.031Z",
- "statsCheckedAt": "2026-12-26T01:19:10.031Z",
+ "updatedAt": "2026-12-28T01:19:14.942Z",
+ "statsCheckedAt": "2026-12-28T01:19:14.942Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -10720,6 +10720,56 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 84
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2136826430722134336",
+   "url": "https://x.com/its_theoux/status/2136826430722134336",
+   "author": {
+    "handle": "its_theoux",
+    "name": "Theo"
+   },
+   "postedAt": "2026-12-26T14:08:16.000Z",
+   "addedAt": "2026-12-28",
+   "lang": "en",
+   "kind": "work",
+   "category": "gif",
+   "title": {
+    "zh": "Ostrelle 复古 GT 跑车网站交互界面动画",
+    "en": "Ostrelle GT vintage car website UI animation"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.6 和 GPT Image 2.6 制作的电商老爷车配置器页头设计，作者在回复中分享了提示词链接。",
+    "en": "An ecommerce vintage car configurator header design made with Opus 5.6 and GPT Image 2.6, with a link to the prompt shared in a reply."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 10384,
+    "likes": 253,
+    "replies": 6,
+    "reposts": 14,
+    "bookmarks": 168,
+    "checkedAt": "2026-12-28T01:19:14.942Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2136826374229008385/vid/avc1/1104x720/NBnkdOCaEaqY9wCe.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2136826374229008385/img/1IpjsxCFrz4wGF83.jpg",
+     "width": 1658,
+     "height": 1080,
+     "durationSec": 13
     }
    ],
    "evidence": {
