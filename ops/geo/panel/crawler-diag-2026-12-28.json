@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-28",
+ "until": "2026-12-28",
+ "panel_spans_known": true,
+ "windows": {
+  "7": {
+   "all": 5265,
+   "removed": {
+    "home_fixed": 337,
+    "llms_test": 0,
+    "panel": 15
+   },
+   "not_page": 240,
+   "entity": 119,
+   "content": 4554,
+   "entity_bots": {
+    "ChatGPT-User": 42,
+    "Claude-User": 39,
+    "ExaUser": 26,
+    "Perplexity-User": 11,
+    "Amzn-User": 1
+   },
+   "content_bots": {
+    "ChatGPT-User": 2307,
+    "ExaUser": 1129,
+    "Claude-User": 1106,
+    "Perplexity-User": 9,
+    "MistralAI-User": 3
+   },
+   "entity_pages": {
+    "/": 66,
+    "/about": 43,
+    "/research": 6,
+    "/contact": 4
+   },
+   "content_pages": {
+    "/prompts/gpt-6-3-astra": 251,
+    "/go-global/open-account": 151,
+    "/go-global/ads-affiliate": 137,
+    "/prompts/claude-opus-5-5": 124,
+    "/blog/chuhai-weekly-11": 112,
+    "/go-global/payments": 99,
+    "/prompts/claude-opus-5-5/2117273092284112963": 78,
+    "/blog/us-llc-developer-accounts": 77
+   }
+  },
+  "30": {
+   "all": 13189,
+   "removed": {
+    "home_fixed": 1141,
+    "llms_test": 0,
+    "panel": 142
+   },
+   "not_page": 665,
+   "entity": 331,
+   "content": 10910,
+   "entity_bots": {
+    "Claude-User": 125,
+    "ChatGPT-User": 111,
+    "ExaUser": 60,
+    "Perplexity-User": 28,
+    "Meta-ExternalFetcher": 3,
+    "MistralAI-User": 3,
+    "Amzn-User": 1
+   },
+   "content_bots": {
+    "ChatGPT-User": 4832,
+    "ExaUser": 3206,
+    "Claude-User": 2835,
+    "MistralAI-User": 21,
+    "Perplexity-User": 15,
+    "Amzn-User": 1
+   },
+   "entity_pages": {
+    "/": 215,
+    "/about": 82,
+    "/research": 20,
+    "/contact": 14
+   },
+   "content_pages": {
+    "/prompts/claude-opus-5-5": 553,
+    "/go-global/open-account": 476,
+    "/go-global/ads-affiliate": 421,
+    "/prompts/gpt-6-3-astra": 296,
+    "/go-global/payments": 264,
+    "/blog/nvidia-dli-free-courses": 228,
+    "/blog/us-llc-developer-accounts": 191,
+    "/prompts/claude-opus-5-5/motion-graphics": 167
+   }
+  }
+ }
+}
