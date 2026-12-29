@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-28T04:03:23.939Z",
- "statsCheckedAt": "2026-12-28T01:20:10.654Z",
+ "updatedAt": "2026-12-29T01:56:47.177Z",
+ "statsCheckedAt": "2026-12-29T01:20:01.505Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -217,12 +217,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 634894,
-    "likes": 3924,
-    "replies": 205,
+    "views": 635073,
+    "likes": 3920,
+    "replies": 202,
     "reposts": 227,
     "bookmarks": 1186,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -385,12 +385,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 433295,
-    "likes": 361,
+    "views": 433312,
+    "likes": 362,
     "replies": 121,
     "reposts": 8,
     "bookmarks": 383,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -506,6 +506,58 @@
      "width": 1920,
      "height": 1080,
      "durationSec": 36
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137054072922345874",
+   "url": "https://x.com/will_echols/status/2137054072922345874",
+   "author": {
+    "handle": "will_echols",
+    "name": "Will Echols"
+   },
+   "postedAt": "2026-12-27T05:12:50.000Z",
+   "addedAt": "2026-12-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "用神经网络实现的自动通关超级马里奥",
+    "en": "Self-playing Super Mario Bros via neural network"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 制作了一个 381 字节的神经网络，通过任意代码执行漏洞让《超级马里奥兄弟》实现自动游玩。",
+    "en": "Built a 381-byte neural network that plays Super Mario Bros using an arbitrary code execution bug on the NES, made with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 392552,
+    "likes": 1049,
+    "replies": 22,
+    "reposts": 90,
+    "bookmarks": 225,
+    "checkedAt": "2026-12-29T01:20:01.505Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137053554225344512/vid/avc1/1280x720/foo1nvRsYiJy49AG.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137053554225344512/img/yOKpJahObq5WauJc.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 63
     }
    ],
    "evidence": {
@@ -844,12 +896,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 244162,
-    "likes": 1381,
+    "views": 244207,
+    "likes": 1377,
     "replies": 77,
     "reposts": 52,
-    "bookmarks": 498,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 494,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -903,12 +955,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 230464,
+    "views": 230467,
     "likes": 236,
     "replies": 74,
     "reposts": 10,
-    "bookmarks": 162,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 161,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -1010,12 +1062,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 217867,
-    "likes": 1220,
+    "views": 217937,
+    "likes": 1217,
     "replies": 80,
     "reposts": 89,
-    "bookmarks": 327,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 326,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -1060,12 +1112,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 209880,
-    "likes": 973,
+    "views": 209920,
+    "likes": 970,
     "replies": 76,
     "reposts": 34,
     "bookmarks": 152,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -1183,12 +1235,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 201530,
-    "likes": 1999,
+    "views": 201688,
+    "likes": 1998,
     "replies": 68,
     "reposts": 95,
-    "bookmarks": 386,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 387,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -1244,12 +1296,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 196975,
-    "likes": 2130,
+    "views": 197025,
+    "likes": 2125,
     "replies": 149,
     "reposts": 108,
-    "bookmarks": 628,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 626,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -1430,12 +1482,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 161246,
-    "likes": 1568,
+    "views": 161308,
+    "likes": 1569,
     "replies": 85,
     "reposts": 109,
-    "bookmarks": 578,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 579,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -1663,12 +1715,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 148506,
+    "views": 148543,
     "likes": 343,
-    "replies": 60,
+    "replies": 59,
     "reposts": 10,
     "bookmarks": 182,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2085,12 +2137,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 130797,
+    "views": 130821,
     "likes": 710,
-    "replies": 54,
+    "replies": 53,
     "reposts": 63,
     "bookmarks": 155,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2143,12 +2195,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 129770,
-    "likes": 1396,
+    "views": 129804,
+    "likes": 1391,
     "replies": 121,
-    "reposts": 42,
-    "bookmarks": 391,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "reposts": 41,
+    "bookmarks": 387,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2385,12 +2437,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 122805,
+    "views": 122817,
     "likes": 1225,
     "replies": 45,
     "reposts": 38,
     "bookmarks": 164,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2554,12 +2606,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 120934,
-    "likes": 138,
+    "views": 120972,
+    "likes": 137,
     "replies": 45,
     "reposts": 8,
     "bookmarks": 105,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2665,12 +2717,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 117508,
-    "likes": 234,
+    "views": 117521,
+    "likes": 233,
     "replies": 36,
     "reposts": 14,
     "bookmarks": 177,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2728,12 +2780,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 115633,
-    "likes": 644,
+    "views": 115640,
+    "likes": 643,
     "replies": 87,
     "reposts": 34,
     "bookmarks": 91,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -2846,12 +2898,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 113763,
+    "views": 113785,
     "likes": 566,
     "replies": 28,
     "reposts": 25,
     "bookmarks": 151,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3027,12 +3079,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 109696,
-    "likes": 996,
+    "views": 109753,
+    "likes": 997,
     "replies": 74,
     "reposts": 47,
-    "bookmarks": 319,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 318,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3139,12 +3191,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 105823,
+    "views": 105833,
     "likes": 494,
     "replies": 40,
     "reposts": 9,
-    "bookmarks": 168,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 167,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3368,12 +3420,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 99006,
-    "likes": 182,
+    "views": 99016,
+    "likes": 180,
     "replies": 49,
-    "reposts": 5,
+    "reposts": 6,
     "bookmarks": 88,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3425,12 +3477,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 97396,
-    "likes": 867,
+    "views": 97417,
+    "likes": 868,
     "replies": 20,
     "reposts": 5,
     "bookmarks": 187,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3440,6 +3492,68 @@
      "width": 1280,
      "height": 720,
      "durationSec": 87
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2110234900616126769",
+   "url": "https://x.com/ann_nnng/status/2110234900616126769",
+   "author": {
+    "handle": "ann_nnng",
+    "name": "Ann Nguyen"
+   },
+   "postedAt": "2026-10-14T05:03:01.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "muse"
+   ],
+   "category": "physics",
+   "title": {
+    "zh": "鸡尾酒晃动效果模型对比",
+    "en": "Margarita sloshing effect model comparison"
+   },
+   "summary": {
+    "zh": "作者用Gemini 4 Argon、Muse Wonder、Claude Opus 5.5和GPT 6 Astra分别测试了基于Three.js和WebGL实现的玛格丽特酒晃动液体效果，并分享了完整对话链接。",
+    "en": "A test of a margarita sloshing liquid effect built with Three.js/WebGL across Gemini 4 Argon, Muse Wonder, Claude Opus 5.5, and GPT 6 Astra, with the full conversation shared via a link."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon",
+    "Muse Wonder",
+    "GPT 6 Astra",
+    "Three.js"
+   ],
+   "resources": [
+    "https://cloud.typingmind.com/share/778ad886-772a-4e2d-955d-97ba32fcdc48"
+   ],
+   "stats": {
+    "views": 96654,
+    "likes": 1055,
+    "replies": 59,
+    "reposts": 58,
+    "bookmarks": 364,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110232579509227520/vid/avc1/720x900/6imkHZjTcEv-klTw.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110232579509227520/img/w2c0R7ECo4TZYO6-.jpg",
+     "width": 720,
+     "height": 900,
+     "durationSec": 19
     }
    ],
    "evidence": {
@@ -3506,68 +3620,6 @@
    }
   },
   {
-   "id": "2110234900616126769",
-   "url": "https://x.com/ann_nnng/status/2110234900616126769",
-   "author": {
-    "handle": "ann_nnng",
-    "name": "Ann Nguyen"
-   },
-   "postedAt": "2026-10-14T05:03:01.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt",
-    "muse"
-   ],
-   "category": "physics",
-   "title": {
-    "zh": "鸡尾酒晃动效果模型对比",
-    "en": "Margarita sloshing effect model comparison"
-   },
-   "summary": {
-    "zh": "作者用Gemini 4 Argon、Muse Wonder、Claude Opus 5.5和GPT 6 Astra分别测试了基于Three.js和WebGL实现的玛格丽特酒晃动液体效果，并分享了完整对话链接。",
-    "en": "A test of a margarita sloshing liquid effect built with Three.js/WebGL across Gemini 4 Argon, Muse Wonder, Claude Opus 5.5, and GPT 6 Astra, with the full conversation shared via a link."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Argon",
-    "Muse Wonder",
-    "GPT 6 Astra",
-    "Three.js"
-   ],
-   "resources": [
-    "https://cloud.typingmind.com/share/778ad886-772a-4e2d-955d-97ba32fcdc48"
-   ],
-   "stats": {
-    "views": 96448,
-    "likes": 1056,
-    "replies": 59,
-    "reposts": 58,
-    "bookmarks": 365,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110232579509227520/vid/avc1/720x900/6imkHZjTcEv-klTw.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110232579509227520/img/w2c0R7ECo4TZYO6-.jpg",
-     "width": 720,
-     "height": 900,
-     "durationSec": 19
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2113727486580449755",
    "url": "https://x.com/Bhavani_00007/status/2113727486580449755",
    "author": {
@@ -3608,12 +3660,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 96170,
-    "likes": 1085,
+    "views": 96206,
+    "likes": 1082,
     "replies": 80,
     "reposts": 69,
     "bookmarks": 230,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3668,12 +3720,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 95212,
-    "likes": 964,
-    "replies": 62,
+    "views": 95241,
+    "likes": 965,
+    "replies": 61,
     "reposts": 41,
     "bookmarks": 226,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -3778,12 +3830,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 93680,
-    "likes": 1093,
+    "views": 93742,
+    "likes": 1088,
     "replies": 105,
-    "reposts": 65,
-    "bookmarks": 314,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "reposts": 64,
+    "bookmarks": 313,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4009,12 +4061,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 88361,
-    "likes": 336,
+    "views": 88369,
+    "likes": 337,
     "replies": 25,
     "reposts": 27,
     "bookmarks": 88,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4070,12 +4122,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 87989,
+    "views": 87998,
     "likes": 276,
     "replies": 42,
     "reposts": 10,
     "bookmarks": 49,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4300,12 +4352,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 85274,
-    "likes": 198,
+    "views": 85279,
+    "likes": 199,
     "replies": 15,
     "reposts": 12,
-    "bookmarks": 97,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 96,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4410,12 +4462,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 81391,
-    "likes": 295,
+    "views": 81398,
+    "likes": 293,
     "replies": 66,
     "reposts": 11,
-    "bookmarks": 116,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 115,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4465,12 +4517,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 80854,
-    "likes": 1252,
-    "replies": 71,
+    "views": 81296,
+    "likes": 1250,
+    "replies": 70,
     "reposts": 26,
     "bookmarks": 79,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4579,12 +4631,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 77942,
-    "likes": 495,
+    "views": 77948,
+    "likes": 494,
     "replies": 66,
     "reposts": 22,
     "bookmarks": 94,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -4686,12 +4738,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 77096,
-    "likes": 428,
+    "views": 77102,
+    "likes": 426,
     "replies": 39,
     "reposts": 22,
-    "bookmarks": 119,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 120,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -5144,12 +5196,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 68540,
-    "likes": 633,
+    "views": 68544,
+    "likes": 632,
     "replies": 51,
     "reposts": 28,
-    "bookmarks": 180,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 179,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -5199,12 +5251,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 67542,
-    "likes": 329,
+    "views": 67543,
+    "likes": 328,
     "replies": 29,
     "reposts": 6,
     "bookmarks": 95,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -5307,12 +5359,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 65582,
-    "likes": 317,
+    "views": 65602,
+    "likes": 316,
     "replies": 12,
     "reposts": 11,
     "bookmarks": 107,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -5421,12 +5473,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 64563,
-    "likes": 1129,
+    "views": 64666,
+    "likes": 1130,
     "replies": 70,
     "reposts": 23,
-    "bookmarks": 137,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 138,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -5561,6 +5613,61 @@
    }
   },
   {
+   "id": "2121623349386477877",
+   "url": "https://x.com/xKaka1456/status/2121623349386477877",
+   "author": {
+    "handle": "xKaka1456",
+    "name": "卡卡"
+   },
+   "postedAt": "2026-11-14T15:16:39.000Z",
+   "addedAt": "2026-11-16",
+   "lang": "ja",
+   "models": [
+    "krypton"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "模型输出并排对比",
+    "en": "Side-by-side model output comparison"
+   },
+   "summary": {
+    "zh": "这条帖子比较了 Opus 5.5 和 Gemini 4 Krypton，分别给出 0 分和 100 分。",
+    "en": "The post compares Opus 5.5 with Gemini 4 Krypton, assigning them scores of 0 and 100."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Krypton"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 64071,
+    "likes": 540,
+    "replies": 55,
+    "reposts": 16,
+    "bookmarks": 93,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2121620876638703616/vid/avc1/720x972/5AzihQHMXIdBvmfL.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121620876638703616/img/lpTt70njVWQ-QB6K.jpg",
+     "width": 720,
+     "height": 972,
+     "durationSec": 12
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123205954649100424",
    "url": "https://x.com/jan_volad/status/2123205954649100424",
    "author": {
@@ -5621,61 +5728,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2121623349386477877",
-   "url": "https://x.com/xKaka1456/status/2121623349386477877",
-   "author": {
-    "handle": "xKaka1456",
-    "name": "卡卡"
-   },
-   "postedAt": "2026-11-14T15:16:39.000Z",
-   "addedAt": "2026-11-16",
-   "lang": "ja",
-   "models": [
-    "krypton"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "模型输出并排对比",
-    "en": "Side-by-side model output comparison"
-   },
-   "summary": {
-    "zh": "这条帖子比较了 Opus 5.5 和 Gemini 4 Krypton，分别给出 0 分和 100 分。",
-    "en": "The post compares Opus 5.5 with Gemini 4 Krypton, assigning them scores of 0 and 100."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Krypton"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 63798,
-    "likes": 541,
-    "replies": 55,
-    "reposts": 16,
-    "bookmarks": 94,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2121620876638703616/vid/avc1/720x972/5AzihQHMXIdBvmfL.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2121620876638703616/img/lpTt70njVWQ-QB6K.jpg",
-     "width": 720,
-     "height": 972,
-     "durationSec": 12
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -5772,12 +5824,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 63385,
-    "likes": 572,
+    "views": 63441,
+    "likes": 571,
     "replies": 54,
     "reposts": 27,
-    "bookmarks": 172,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 171,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -5951,12 +6003,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 62124,
+    "views": 62132,
     "likes": 298,
     "replies": 25,
     "reposts": 2,
-    "bookmarks": 129,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 128,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -6460,12 +6512,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 56900,
-    "likes": 97,
+    "views": 56905,
+    "likes": 98,
     "replies": 6,
     "reposts": 2,
     "bookmarks": 15,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -6745,12 +6797,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 54747,
+    "views": 54774,
     "likes": 159,
     "replies": 32,
     "reposts": 8,
     "bookmarks": 26,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -6878,12 +6930,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 54099,
+    "views": 54104,
     "likes": 285,
     "replies": 25,
     "reposts": 13,
     "bookmarks": 108,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -7168,12 +7220,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 52431,
-    "likes": 175,
+    "views": 52485,
+    "likes": 174,
     "replies": 26,
     "reposts": 8,
     "bookmarks": 63,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -7336,12 +7388,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 52104,
+    "views": 52125,
     "likes": 314,
     "replies": 30,
     "reposts": 16,
     "bookmarks": 45,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -7393,12 +7445,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 51832,
-    "likes": 378,
-    "replies": 48,
+    "views": 51881,
+    "likes": 380,
+    "replies": 47,
     "reposts": 22,
-    "bookmarks": 100,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 99,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -7613,12 +7665,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 51138,
-    "likes": 339,
-    "replies": 37,
+    "views": 51152,
+    "likes": 340,
+    "replies": 36,
     "reposts": 24,
     "bookmarks": 109,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -8006,12 +8058,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 47618,
-    "likes": 205,
+    "views": 47625,
+    "likes": 204,
     "replies": 19,
     "reposts": 10,
-    "bookmarks": 53,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 52,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -8061,12 +8113,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 47118,
-    "likes": 195,
+    "views": 47125,
+    "likes": 194,
     "replies": 44,
     "reposts": 6,
-    "bookmarks": 88,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 87,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -8288,12 +8340,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 46706,
-    "likes": 278,
+    "views": 46743,
+    "likes": 279,
     "replies": 42,
     "reposts": 18,
     "bookmarks": 87,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -8557,12 +8609,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 46168,
-    "likes": 227,
+    "views": 46172,
+    "likes": 228,
     "replies": 35,
     "reposts": 8,
     "bookmarks": 30,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -9366,12 +9418,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 42729,
-    "likes": 307,
+    "views": 42738,
+    "likes": 308,
     "replies": 22,
     "reposts": 14,
     "bookmarks": 64,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -9421,12 +9473,12 @@
     "https://pokeable.app/jar/firefly"
    ],
    "stats": {
-    "views": 42496,
+    "views": 42505,
     "likes": 124,
     "replies": 29,
     "reposts": 3,
     "bookmarks": 55,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -9707,12 +9759,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 39693,
+    "views": 39706,
     "likes": 180,
     "replies": 20,
     "reposts": 6,
     "bookmarks": 93,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -10114,12 +10166,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 38791,
-    "likes": 372,
-    "replies": 51,
+    "views": 38810,
+    "likes": 371,
+    "replies": 49,
     "reposts": 25,
-    "bookmarks": 131,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 129,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -10234,12 +10286,12 @@
     "https://pokeable.app/jelly/cube"
    ],
    "stats": {
-    "views": 38425,
+    "views": 38438,
     "likes": 129,
     "replies": 23,
     "reposts": 7,
-    "bookmarks": 46,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 45,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -10401,12 +10453,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 38019,
-    "likes": 221,
+    "views": 38042,
+    "likes": 220,
     "replies": 15,
     "reposts": 14,
     "bookmarks": 48,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -10454,12 +10506,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 37983,
+    "views": 37985,
     "likes": 139,
     "replies": 13,
     "reposts": 7,
     "bookmarks": 15,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -10569,12 +10621,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 37653,
+    "views": 37656,
     "likes": 160,
     "replies": 12,
     "reposts": 8,
     "bookmarks": 90,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -11154,6 +11206,62 @@
    }
   },
   {
+   "id": "2110505799042929035",
+   "url": "https://x.com/higgsfield_ai/status/2110505799042929035",
+   "author": {
+    "handle": "higgsfield_ai",
+    "name": "Higgsfield AI 🧩"
+   },
+   "postedAt": "2026-10-14T22:59:28.000Z",
+   "addedAt": "2026-10-16",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "水下3D世界构建模型对比",
+    "en": "Underwater 3D world comparison test"
+   },
+   "summary": {
+    "zh": "在Higgsfield平台上一次性生成的第三人称水下探索3D世界，用于对比Gemini 4 Argon和Claude Opus 5.5的表现。",
+    "en": "A third-person underwater exploration 3D world generated in one shot on Higgsfield, comparing Gemini 4 Argon and Claude Opus 5.5."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 35098,
+    "likes": 385,
+    "replies": 36,
+    "reposts": 22,
+    "bookmarks": 121,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110501463197974528/vid/avc1/720x1080/p_dzATDYR6IjhwNI.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110501463197974528/img/IWApoMaNubi-8jZH.jpg",
+     "width": 720,
+     "height": 1080,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123816445180088544",
    "url": "https://x.com/AIMind_Ai/status/2123816445180088544",
    "author": {
@@ -11263,62 +11371,6 @@
    }
   },
   {
-   "id": "2110505799042929035",
-   "url": "https://x.com/higgsfield_ai/status/2110505799042929035",
-   "author": {
-    "handle": "higgsfield_ai",
-    "name": "Higgsfield AI 🧩"
-   },
-   "postedAt": "2026-10-14T22:59:28.000Z",
-   "addedAt": "2026-10-16",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "game",
-   "title": {
-    "zh": "水下3D世界构建模型对比",
-    "en": "Underwater 3D world comparison test"
-   },
-   "summary": {
-    "zh": "在Higgsfield平台上一次性生成的第三人称水下探索3D世界，用于对比Gemini 4 Argon和Claude Opus 5.5的表现。",
-    "en": "A third-person underwater exploration 3D world generated in one shot on Higgsfield, comparing Gemini 4 Argon and Claude Opus 5.5."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Higgsfield",
-    "Gemini 4 Argon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 35059,
-    "likes": 386,
-    "replies": 36,
-    "reposts": 23,
-    "bookmarks": 121,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110501463197974528/vid/avc1/720x1080/p_dzATDYR6IjhwNI.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110501463197974528/img/IWApoMaNubi-8jZH.jpg",
-     "width": 720,
-     "height": 1080,
-     "durationSec": 30
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2129114951222731127",
    "url": "https://x.com/TimJayas/status/2129114951222731127",
    "author": {
@@ -11405,12 +11457,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 33579,
+    "views": 33602,
     "likes": 171,
     "replies": 29,
     "reposts": 0,
     "bookmarks": 77,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -11619,12 +11671,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 32762,
-    "likes": 232,
+    "views": 32769,
+    "likes": 233,
     "replies": 12,
     "reposts": 6,
     "bookmarks": 40,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -11676,12 +11728,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 32500,
+    "views": 32509,
     "likes": 343,
     "replies": 41,
     "reposts": 18,
-    "bookmarks": 101,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 100,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -11903,12 +11955,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 31749,
-    "likes": 453,
+    "views": 31764,
+    "likes": 451,
     "replies": 26,
     "reposts": 19,
-    "bookmarks": 185,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 182,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -12193,12 +12245,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 30882,
+    "views": 30892,
     "likes": 409,
     "replies": 39,
     "reposts": 15,
     "bookmarks": 60,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -12246,12 +12298,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 30813,
+    "views": 30816,
     "likes": 284,
     "replies": 14,
     "reposts": 16,
     "bookmarks": 37,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -12356,12 +12408,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 30724,
-    "likes": 206,
+    "views": 30754,
+    "likes": 204,
     "replies": 14,
     "reposts": 12,
     "bookmarks": 42,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -12578,12 +12630,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 30030,
-    "likes": 719,
+    "views": 30060,
+    "likes": 718,
     "replies": 11,
-    "reposts": 83,
-    "bookmarks": 531,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "reposts": 82,
+    "bookmarks": 530,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -12593,6 +12645,67 @@
      "width": 720,
      "height": 810,
      "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2110345498028810390",
+   "url": "https://x.com/ann_nnng/status/2110345498028810390",
+   "author": {
+    "handle": "ann_nnng",
+    "name": "Ann Nguyen"
+   },
+   "postedAt": "2026-10-14T12:22:29.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "muse"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "多模型卡带3D效果测试",
+    "en": "Multi-model cassette tape 3D effect test"
+   },
+   "summary": {
+    "zh": "创作者让Gemini 4 Argon、Muse Wonder、Claude Opus 5.5和GPT 6 Astra进一步发展一个磁带3D效果，并分享了包含完整对话和提示词的链接。",
+    "en": "Creator asked Gemini 4 Argon, Muse Wonder, Claude Opus 5.5 and GPT 6 Astra to extend a 3D cassette tape effect and shared a link to the full conversation containing the prompts."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Gemini 4 Argon",
+    "Muse Wonder",
+    "GPT 6 Astra"
+   ],
+   "resources": [
+    "https://cloud.typingmind.com/share/22068d58-aae2-474e-9b13-caf53804ee81"
+   ],
+   "stats": {
+    "views": 29825,
+    "likes": 926,
+    "replies": 26,
+    "reposts": 66,
+    "bookmarks": 420,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110345396547645440/vid/avc1/720x900/LyxE1jQ-UdvViBb2.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110345396547645440/img/ISOqAMtVQuw2Hr1s.jpg",
+     "width": 720,
+     "height": 900,
+     "durationSec": 20
     }
    ],
    "evidence": {
@@ -12715,67 +12828,6 @@
    }
   },
   {
-   "id": "2110345498028810390",
-   "url": "https://x.com/ann_nnng/status/2110345498028810390",
-   "author": {
-    "handle": "ann_nnng",
-    "name": "Ann Nguyen"
-   },
-   "postedAt": "2026-10-14T12:22:29.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt",
-    "muse"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "多模型卡带3D效果测试",
-    "en": "Multi-model cassette tape 3D effect test"
-   },
-   "summary": {
-    "zh": "创作者让Gemini 4 Argon、Muse Wonder、Claude Opus 5.5和GPT 6 Astra进一步发展一个磁带3D效果，并分享了包含完整对话和提示词的链接。",
-    "en": "Creator asked Gemini 4 Argon, Muse Wonder, Claude Opus 5.5 and GPT 6 Astra to extend a 3D cassette tape effect and shared a link to the full conversation containing the prompts."
-   },
-   "prompt": null,
-   "referenceAssets": true,
-   "tools": [
-    "Gemini 4 Argon",
-    "Muse Wonder",
-    "GPT 6 Astra"
-   ],
-   "resources": [
-    "https://cloud.typingmind.com/share/22068d58-aae2-474e-9b13-caf53804ee81"
-   ],
-   "stats": {
-    "views": 29732,
-    "likes": 925,
-    "replies": 26,
-    "reposts": 66,
-    "bookmarks": 424,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110345396547645440/vid/avc1/720x900/LyxE1jQ-UdvViBb2.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110345396547645440/img/ISOqAMtVQuw2Hr1s.jpg",
-     "width": 720,
-     "height": 900,
-     "durationSec": 20
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2124083607635718386",
    "url": "https://x.com/WrongNebula/status/2124083607635718386",
    "author": {
@@ -12858,12 +12910,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 29364,
-    "likes": 234,
+    "views": 29429,
+    "likes": 233,
     "replies": 49,
     "reposts": 36,
-    "bookmarks": 44,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 45,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -12914,12 +12966,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 29300,
-    "likes": 316,
+    "views": 29309,
+    "likes": 315,
     "replies": 53,
     "reposts": 18,
     "bookmarks": 35,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -13024,12 +13076,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 28683,
+    "views": 28690,
     "likes": 143,
     "replies": 27,
     "reposts": 3,
     "bookmarks": 53,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -13082,12 +13134,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 28315,
+    "views": 28324,
     "likes": 401,
     "replies": 27,
     "reposts": 14,
-    "bookmarks": 65,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 64,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -13264,6 +13316,66 @@
    }
   },
   {
+   "id": "2111932183946449162",
+   "url": "https://x.com/gtanczyk/status/2111932183946449162",
+   "author": {
+    "handle": "gtanczyk",
+    "name": "Grzegorz Tańczyk"
+   },
+   "postedAt": "2026-10-18T21:27:25.000Z",
+   "addedAt": "2026-10-20",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "grok",
+    "muse"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "多模型赛博朋克角色对比",
+    "en": "Multi-model cyberpunk character comparison"
+   },
+   "summary": {
+    "zh": "一项对比实验，使用Opus 5.5、GPT-6.1 Sol、Gemini 4 Argon、Grok 4.7和Muse Wonder等多个模型生成赛博朋克游戏角色，作者在回复中分享了实验成本细节。",
+    "en": "A comparison of cyberpunk game characters generated by multiple models including Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon, Grok 4.7 and Muse Wonder, with cost details for the experiment shared in replies."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Claude Code",
+    "OpenRouter",
+    "Gemini API"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 27571,
+    "likes": 226,
+    "replies": 23,
+    "reposts": 4,
+    "bookmarks": 137,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2111930547479904257/vid/avc1/1280x720/9OcxVbkwdrh96uP5.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111930547479904257/img/wsxjnQcZi2jTf_xN.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 24
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123276863481254210",
    "url": "https://x.com/DeryaTR_/status/2123276863481254210",
    "author": {
@@ -13373,66 +13485,6 @@
    }
   },
   {
-   "id": "2111932183946449162",
-   "url": "https://x.com/gtanczyk/status/2111932183946449162",
-   "author": {
-    "handle": "gtanczyk",
-    "name": "Grzegorz Tańczyk"
-   },
-   "postedAt": "2026-10-18T21:27:25.000Z",
-   "addedAt": "2026-10-20",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt",
-    "grok",
-    "muse"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "多模型赛博朋克角色对比",
-    "en": "Multi-model cyberpunk character comparison"
-   },
-   "summary": {
-    "zh": "一项对比实验，使用Opus 5.5、GPT-6.1 Sol、Gemini 4 Argon、Grok 4.7和Muse Wonder等多个模型生成赛博朋克游戏角色，作者在回复中分享了实验成本细节。",
-    "en": "A comparison of cyberpunk game characters generated by multiple models including Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon, Grok 4.7 and Muse Wonder, with cost details for the experiment shared in replies."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Claude Code",
-    "OpenRouter",
-    "Gemini API"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 27561,
-    "likes": 226,
-    "replies": 23,
-    "reposts": 4,
-    "bookmarks": 137,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2111930547479904257/vid/avc1/1280x720/9OcxVbkwdrh96uP5.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2111930547479904257/img/wsxjnQcZi2jTf_xN.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 24
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2110471008285282669",
    "url": "https://x.com/higgsfield_ai/status/2110471008285282669",
    "author": {
@@ -13465,12 +13517,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 27465,
+    "views": 27496,
     "likes": 218,
     "replies": 23,
     "reposts": 12,
     "bookmarks": 52,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -13623,12 +13675,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 27164,
-    "likes": 146,
+    "views": 27170,
+    "likes": 147,
     "replies": 17,
     "reposts": 5,
     "bookmarks": 43,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -13687,12 +13739,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 27115,
-    "likes": 119,
+    "views": 27121,
+    "likes": 118,
     "replies": 13,
     "reposts": 10,
     "bookmarks": 22,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -13831,6 +13883,62 @@
    }
   },
   {
+   "id": "2110449758439723292",
+   "url": "https://x.com/higgsfield_ai/status/2110449758439723292",
+   "author": {
+    "handle": "higgsfield_ai",
+    "name": "Higgsfield AI 🧩"
+   },
+   "postedAt": "2026-10-14T19:16:47.000Z",
+   "addedAt": "2026-10-16",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "动漫格斗游戏开发对比测试",
+    "en": "Anime combat game dev comparison"
+   },
+   "summary": {
+    "zh": "一个用于对比Gemini 4 Argon与Claude Opus 5.5效果的3D动漫格斗游戏演示，在Higgsfield平台上构建。",
+    "en": "A playable 3D anime combat game comparing outputs from Gemini 4 Argon and Claude Opus 5.5, built on the Higgsfield platform."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26637,
+    "likes": 207,
+    "replies": 37,
+    "reposts": 18,
+    "bookmarks": 55,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110441207944171520/vid/avc1/720x856/ma4oD0w_H8MoGfQa.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110441207944171520/img/2hFZa9n2lKoEYUSy.jpg",
+     "width": 720,
+     "height": 856,
+     "durationSec": 30
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2125671539463078081",
    "url": "https://x.com/lyraxana/status/2125671539463078081",
    "author": {
@@ -13879,62 +13987,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2110449758439723292",
-   "url": "https://x.com/higgsfield_ai/status/2110449758439723292",
-   "author": {
-    "handle": "higgsfield_ai",
-    "name": "Higgsfield AI 🧩"
-   },
-   "postedAt": "2026-10-14T19:16:47.000Z",
-   "addedAt": "2026-10-16",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "game",
-   "title": {
-    "zh": "动漫格斗游戏开发对比测试",
-    "en": "Anime combat game dev comparison"
-   },
-   "summary": {
-    "zh": "一个用于对比Gemini 4 Argon与Claude Opus 5.5效果的3D动漫格斗游戏演示，在Higgsfield平台上构建。",
-    "en": "A playable 3D anime combat game comparing outputs from Gemini 4 Argon and Claude Opus 5.5, built on the Higgsfield platform."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Higgsfield",
-    "Gemini 4 Argon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 26593,
-    "likes": 207,
-    "replies": 37,
-    "reposts": 18,
-    "bookmarks": 56,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110441207944171520/vid/avc1/720x856/ma4oD0w_H8MoGfQa.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110441207944171520/img/2hFZa9n2lKoEYUSy.jpg",
-     "width": 720,
-     "height": 856,
-     "durationSec": 30
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -14029,12 +14081,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 26420,
+    "views": 26448,
     "likes": 151,
     "replies": 39,
     "reposts": 49,
-    "bookmarks": 64,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 63,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -14146,12 +14198,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 26379,
-    "likes": 111,
+    "views": 26383,
+    "likes": 112,
     "replies": 37,
     "reposts": 2,
     "bookmarks": 44,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -14265,12 +14317,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 26229,
-    "likes": 431,
+    "views": 26263,
+    "likes": 429,
     "replies": 27,
     "reposts": 18,
-    "bookmarks": 74,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 73,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -14491,12 +14543,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 25305,
+    "views": 25316,
     "likes": 216,
     "replies": 19,
     "reposts": 5,
     "bookmarks": 68,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -14896,12 +14948,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 24834,
+    "views": 24843,
     "likes": 114,
     "replies": 24,
     "reposts": 3,
     "bookmarks": 22,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -15413,12 +15465,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 23544,
+    "views": 23548,
     "likes": 157,
     "replies": 29,
     "reposts": 10,
     "bookmarks": 44,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -15477,12 +15529,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 23308,
+    "views": 23311,
     "likes": 104,
     "replies": 31,
     "reposts": 8,
     "bookmarks": 48,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -15594,12 +15646,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 23125,
+    "views": 23130,
     "likes": 246,
     "replies": 26,
     "reposts": 7,
     "bookmarks": 79,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -16035,6 +16087,60 @@
    }
   },
   {
+   "id": "2110305558100128164",
+   "url": "https://x.com/masahirochaen/status/2110305558100128164",
+   "author": {
+    "handle": "masahirochaen",
+    "name": "チャエン | デジライズ CEO《重要AIニュースを毎日最速で発信⚡️》"
+   },
+   "postedAt": "2026-10-14T09:43:47.000Z",
+   "addedAt": "2026-10-15",
+   "lang": "ja",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Gemini与GPT、Claude模型对比评测",
+    "en": "Gemini vs GPT vs Claude model comparison"
+   },
+   "summary": {
+    "zh": "一段评测视频对比了Gemini 4 Argon、GPT-6 Astra和Claude Opus 5.5在3D涉谷建模、合同审查和邮件修改等任务上的表现，并比较了速度和成本。",
+    "en": "A review video compares Gemini 4 Argon, GPT-6 Astra and Claude Opus 5.5 on tasks like 3D Shibuya modeling, contract review and email editing, including benchmark results, speed and cost."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 22381,
+    "likes": 103,
+    "replies": 7,
+    "reposts": 4,
+    "bookmarks": 45,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110302479145668609/vid/avc1/1280x720/-M2pJ8hQ-9NZEgO8.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110302479145668609/img/ee4KvRwx85Xm_Wn0.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 706
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122264764319666388",
    "url": "https://x.com/chetaslua/status/2122264764319666388",
    "author": {
@@ -16083,60 +16189,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2110305558100128164",
-   "url": "https://x.com/masahirochaen/status/2110305558100128164",
-   "author": {
-    "handle": "masahirochaen",
-    "name": "チャエン | デジライズ CEO《重要AIニュースを毎日最速で発信⚡️》"
-   },
-   "postedAt": "2026-10-14T09:43:47.000Z",
-   "addedAt": "2026-10-15",
-   "lang": "ja",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "Gemini与GPT、Claude模型对比评测",
-    "en": "Gemini vs GPT vs Claude model comparison"
-   },
-   "summary": {
-    "zh": "一段评测视频对比了Gemini 4 Argon、GPT-6 Astra和Claude Opus 5.5在3D涉谷建模、合同审查和邮件修改等任务上的表现，并比较了速度和成本。",
-    "en": "A review video compares Gemini 4 Argon, GPT-6 Astra and Claude Opus 5.5 on tasks like 3D Shibuya modeling, contract review and email editing, including benchmark results, speed and cost."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 22375,
-    "likes": 104,
-    "replies": 7,
-    "reposts": 4,
-    "bookmarks": 45,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110302479145668609/vid/avc1/1280x720/-M2pJ8hQ-9NZEgO8.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110302479145668609/img/ee4KvRwx85Xm_Wn0.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 706
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -16346,12 +16398,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 21540,
-    "likes": 455,
+    "views": 21562,
+    "likes": 456,
     "replies": 4,
     "reposts": 60,
-    "bookmarks": 349,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 348,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -16972,12 +17024,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 20110,
-    "likes": 152,
+    "views": 20134,
+    "likes": 151,
     "replies": 8,
-    "reposts": 15,
+    "reposts": 14,
     "bookmarks": 29,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -17027,12 +17079,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 20044,
-    "likes": 316,
+    "views": 20077,
+    "likes": 315,
     "replies": 30,
-    "reposts": 29,
+    "reposts": 28,
     "bookmarks": 90,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -17137,12 +17189,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 19953,
+    "views": 19991,
     "likes": 184,
     "replies": 17,
     "reposts": 26,
     "bookmarks": 39,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -17366,12 +17418,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 19594,
+    "views": 19604,
     "likes": 127,
     "replies": 26,
-    "reposts": 7,
+    "reposts": 8,
     "bookmarks": 77,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -17599,12 +17651,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 19237,
-    "likes": 194,
+    "views": 19263,
+    "likes": 193,
     "replies": 14,
     "reposts": 17,
     "bookmarks": 61,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -18137,6 +18189,62 @@
    }
   },
   {
+   "id": "2112995029337936362",
+   "url": "https://x.com/EnvolDev/status/2112995029337936362",
+   "author": {
+    "handle": "EnvolDev",
+    "name": "Tony"
+   },
+   "postedAt": "2026-10-21T19:50:47.000Z",
+   "addedAt": "2026-10-23",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude",
+    "gpt",
+    "deepseek",
+    "minimax"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "四个模型生成灯塔场景对比",
+    "en": "Lighthouse scene built by four models"
+   },
+   "summary": {
+    "zh": "用同一提示词、XHigh 推理强度，对比 Gemini 4 Argon、Claude Sonnet 5.5、Claude Opus 5.5 和 GPT-6 Astra 生成的灯塔场景，并列出各自的费用和耗时。",
+    "en": "A lighthouse scene benchmark comparing Gemini 4 Argon, Claude Sonnet 5.5, Claude Opus 5.5 and GPT-6 Astra on the same prompt at XHigh effort, with cost and time for each."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 18452,
+    "likes": 160,
+    "replies": 29,
+    "reposts": 8,
+    "bookmarks": 33,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2112994531318939648/vid/avc1/810x720/yclCAiaTzOEikecM.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2112994531318939648/img/BrpQWjDFm8G8Ku1l.jpg",
+     "width": 810,
+     "height": 720,
+     "durationSec": 25
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2123854659513454740",
    "url": "https://x.com/DDdxx666/status/2123854659513454740",
    "author": {
@@ -18185,62 +18293,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2112995029337936362",
-   "url": "https://x.com/EnvolDev/status/2112995029337936362",
-   "author": {
-    "handle": "EnvolDev",
-    "name": "Tony"
-   },
-   "postedAt": "2026-10-21T19:50:47.000Z",
-   "addedAt": "2026-10-23",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude",
-    "gpt",
-    "deepseek",
-    "minimax"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "四个模型生成灯塔场景对比",
-    "en": "Lighthouse scene built by four models"
-   },
-   "summary": {
-    "zh": "用同一提示词、XHigh 推理强度，对比 Gemini 4 Argon、Claude Sonnet 5.5、Claude Opus 5.5 和 GPT-6 Astra 生成的灯塔场景，并列出各自的费用和耗时。",
-    "en": "A lighthouse scene benchmark comparing Gemini 4 Argon, Claude Sonnet 5.5, Claude Opus 5.5 and GPT-6 Astra on the same prompt at XHigh effort, with cost and time for each."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 18442,
-    "likes": 160,
-    "replies": 29,
-    "reposts": 8,
-    "bookmarks": 33,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2112994531318939648/vid/avc1/810x720/yclCAiaTzOEikecM.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2112994531318939648/img/BrpQWjDFm8G8Ku1l.jpg",
-     "width": 810,
-     "height": 720,
-     "durationSec": 25
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -18461,12 +18513,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 18255,
+    "views": 18265,
     "likes": 154,
     "replies": 13,
     "reposts": 9,
     "bookmarks": 38,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -18690,12 +18742,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17947,
-    "likes": 96,
+    "views": 17953,
+    "likes": 95,
     "replies": 32,
     "reposts": 4,
     "bookmarks": 29,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -18911,12 +18963,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17847,
-    "likes": 105,
+    "views": 17848,
+    "likes": 104,
     "replies": 39,
     "reposts": 1,
     "bookmarks": 52,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -19092,12 +19144,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17588,
+    "views": 17616,
     "likes": 216,
     "replies": 21,
     "reposts": 22,
     "bookmarks": 42,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -19154,12 +19206,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 17551,
-    "likes": 183,
+    "views": 17553,
+    "likes": 182,
     "replies": 43,
     "reposts": 13,
-    "bookmarks": 35,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 34,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -19946,12 +19998,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 16261,
-    "likes": 121,
+    "views": 16274,
+    "likes": 120,
     "replies": 37,
     "reposts": 5,
     "bookmarks": 26,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -20135,12 +20187,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 16102,
+    "views": 16103,
     "likes": 130,
     "replies": 19,
     "reposts": 6,
     "bookmarks": 43,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -20213,6 +20265,62 @@
    }
   },
   {
+   "id": "2110526612500623718",
+   "url": "https://x.com/higgsfield_ai/status/2110526612500623718",
+   "author": {
+    "handle": "higgsfield_ai",
+    "name": "Higgsfield AI 🧩"
+   },
+   "postedAt": "2026-10-15T00:22:10.000Z",
+   "addedAt": "2026-10-16",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "全息材质渲染效果对比",
+    "en": "Holographic material rendering comparison"
+   },
+   "summary": {
+    "zh": "一个全息材质渲染的交互式产品可视化演示，用于对比Gemini 4 Argon与Claude Opus 5.5，在Higgsfield上制作。",
+    "en": "An interactive holographic material rendering product visualization comparing Gemini 4 Argon and Claude Opus 5.5, built on Higgsfield."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Higgsfield",
+    "Gemini 4 Argon"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 15777,
+    "likes": 111,
+    "replies": 14,
+    "reposts": 14,
+    "bookmarks": 24,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110523523743813632/vid/avc1/1152x720/t-hky3U-8kVP06W_.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110523523743813632/img/tAZUWyFzl3apHJXa.jpg",
+     "width": 1152,
+     "height": 720,
+     "durationSec": 14
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2135498363810267403",
    "url": "https://x.com/Ali_F_Dev/status/2135498363810267403",
    "author": {
@@ -20263,62 +20371,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2110526612500623718",
-   "url": "https://x.com/higgsfield_ai/status/2110526612500623718",
-   "author": {
-    "handle": "higgsfield_ai",
-    "name": "Higgsfield AI 🧩"
-   },
-   "postedAt": "2026-10-15T00:22:10.000Z",
-   "addedAt": "2026-10-16",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "全息材质渲染效果对比",
-    "en": "Holographic material rendering comparison"
-   },
-   "summary": {
-    "zh": "一个全息材质渲染的交互式产品可视化演示，用于对比Gemini 4 Argon与Claude Opus 5.5，在Higgsfield上制作。",
-    "en": "An interactive holographic material rendering product visualization comparing Gemini 4 Argon and Claude Opus 5.5, built on Higgsfield."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Higgsfield",
-    "Gemini 4 Argon"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 15748,
-    "likes": 111,
-    "replies": 14,
-    "reposts": 14,
-    "bookmarks": 24,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110523523743813632/vid/avc1/1152x720/t-hky3U-8kVP06W_.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110523523743813632/img/tAZUWyFzl3apHJXa.jpg",
-     "width": 1152,
-     "height": 720,
-     "durationSec": 14
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -20423,12 +20475,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 15552,
+    "views": 15559,
     "likes": 128,
     "replies": 22,
     "reposts": 6,
     "bookmarks": 15,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -20485,12 +20537,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 15442,
-    "likes": 319,
+    "views": 15461,
+    "likes": 317,
     "replies": 24,
     "reposts": 28,
     "bookmarks": 129,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -20630,6 +20682,62 @@
    }
   },
   {
+   "id": "2118809236046246316",
+   "url": "https://x.com/deweytn/status/2118809236046246316",
+   "author": {
+    "handle": "deweytn",
+    "name": "Claudia Galeán (💫,💫)"
+   },
+   "postedAt": "2026-11-06T20:54:22.000Z",
+   "addedAt": "2026-11-08",
+   "lang": "en",
+   "models": [
+    "hydrogen"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "motion",
+   "title": {
+    "zh": "动效模型对比",
+    "en": "Motion graphics model comparison"
+   },
+   "summary": {
+    "zh": "帖子比较了 Gemini 4 Hydrogen 和 Gemini 3.8 Flash 生成的动态图形，并附带一次 Opus 5.5 的运行结果，同时报告了生成耗时。",
+    "en": "The post compares motion-graphics outputs from Gemini 4 Hydrogen and Gemini 3.8 Flash, with an Opus 5.5 run as a bonus. It reports their generation times."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Hydrogen",
+    "Gemini 3.8 Flash"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14920,
+    "likes": 166,
+    "replies": 5,
+    "reposts": 4,
+    "bookmarks": 58,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2118808656166682624/vid/avc1/1280x720/F7XCgyE1llQK7O-1.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2118808656166682624/img/ufROIdABFBKkgA2d.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 43
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2130185383938003066",
    "url": "https://x.com/techartist_/status/2130185383938003066",
    "author": {
@@ -20684,62 +20792,6 @@
    }
   },
   {
-   "id": "2118809236046246316",
-   "url": "https://x.com/deweytn/status/2118809236046246316",
-   "author": {
-    "handle": "deweytn",
-    "name": "Claudia Galeán (💫,💫)"
-   },
-   "postedAt": "2026-11-06T20:54:22.000Z",
-   "addedAt": "2026-11-08",
-   "lang": "en",
-   "models": [
-    "hydrogen"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "motion",
-   "title": {
-    "zh": "动效模型对比",
-    "en": "Motion graphics model comparison"
-   },
-   "summary": {
-    "zh": "帖子比较了 Gemini 4 Hydrogen 和 Gemini 3.8 Flash 生成的动态图形，并附带一次 Opus 5.5 的运行结果，同时报告了生成耗时。",
-    "en": "The post compares motion-graphics outputs from Gemini 4 Hydrogen and Gemini 3.8 Flash, with an Opus 5.5 run as a bonus. It reports their generation times."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Hydrogen",
-    "Gemini 3.8 Flash"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 14913,
-    "likes": 166,
-    "replies": 5,
-    "reposts": 4,
-    "bookmarks": 58,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2118808656166682624/vid/avc1/1280x720/F7XCgyE1llQK7O-1.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2118808656166682624/img/ufROIdABFBKkgA2d.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 43
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
    "id": "2112514831362175151",
    "url": "https://x.com/kinderlayer/status/2112514831362175151",
    "author": {
@@ -20769,12 +20821,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 14884,
-    "likes": 102,
+    "views": 14890,
+    "likes": 103,
     "replies": 27,
     "reposts": 3,
     "bookmarks": 39,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -21003,12 +21055,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14632,
+    "views": 14635,
     "likes": 151,
     "replies": 8,
     "reposts": 9,
     "bookmarks": 26,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -21163,12 +21215,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14459,
+    "views": 14462,
     "likes": 176,
     "replies": 13,
     "reposts": 4,
-    "bookmarks": 26,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 27,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -21331,12 +21383,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14335,
-    "likes": 130,
+    "views": 14340,
+    "likes": 129,
     "replies": 27,
     "reposts": 4,
     "bookmarks": 46,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -21446,12 +21498,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 14135,
+    "views": 14137,
     "likes": 114,
     "replies": 14,
     "reposts": 3,
-    "bookmarks": 33,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 32,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -21558,12 +21610,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 14061,
+    "views": 14070,
     "likes": 123,
     "replies": 11,
     "reposts": 10,
     "bookmarks": 40,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -21674,12 +21726,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 13852,
+    "views": 13857,
     "likes": 118,
     "replies": 14,
     "reposts": 7,
     "bookmarks": 45,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -22329,6 +22381,59 @@
    }
   },
   {
+   "id": "2116813166009106935",
+   "url": "https://x.com/Haleeeemahh/status/2116813166009106935",
+   "author": {
+    "handle": "Haleeeemahh",
+    "name": "Haleemah"
+   },
+   "postedAt": "2026-11-01T08:42:41.000Z",
+   "addedAt": "2026-11-03",
+   "lang": "en",
+   "models": [
+    "carbon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Opus 与 Gemini 效果对比",
+    "en": "Opus and Gemini benchmark comparison"
+   },
+   "summary": {
+    "zh": "作者用同一条未公开的提示词，对比了 Claude Opus 5.5 和 Gemini 4 Carbon 的一次生成结果。",
+    "en": "The post compares one-shot outputs from Claude Opus 5.5 and Gemini 4 Carbon using the same undisclosed prompt."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 12605,
+    "likes": 134,
+    "replies": 32,
+    "reposts": 3,
+    "bookmarks": 16,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2116812685681532928/vid/avc1/720x1280/-XSEpU6dwboAbNPr.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2116812685681532928/img/VhAP8kk5SIiNux-Z.jpg",
+     "width": 720,
+     "height": 1280,
+     "durationSec": 26
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2122766829550764271",
    "url": "https://x.com/SidraMiconi/status/2122766829550764271",
    "author": {
@@ -22377,59 +22482,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2116813166009106935",
-   "url": "https://x.com/Haleeeemahh/status/2116813166009106935",
-   "author": {
-    "handle": "Haleeeemahh",
-    "name": "Haleemah"
-   },
-   "postedAt": "2026-11-01T08:42:41.000Z",
-   "addedAt": "2026-11-03",
-   "lang": "en",
-   "models": [
-    "carbon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "Opus 与 Gemini 效果对比",
-    "en": "Opus and Gemini benchmark comparison"
-   },
-   "summary": {
-    "zh": "作者用同一条未公开的提示词，对比了 Claude Opus 5.5 和 Gemini 4 Carbon 的一次生成结果。",
-    "en": "The post compares one-shot outputs from Claude Opus 5.5 and Gemini 4 Carbon using the same undisclosed prompt."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [],
-   "resources": [],
-   "stats": {
-    "views": 12600,
-    "likes": 135,
-    "replies": 32,
-    "reposts": 3,
-    "bookmarks": 16,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2116812685681532928/vid/avc1/720x1280/-XSEpU6dwboAbNPr.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2116812685681532928/img/VhAP8kk5SIiNux-Z.jpg",
-     "width": 720,
-     "height": 1280,
-     "durationSec": 26
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -22522,12 +22574,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 12380,
+    "views": 12387,
     "likes": 125,
     "replies": 8,
     "reposts": 3,
     "bookmarks": 43,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -22578,12 +22630,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 12186,
+    "views": 12187,
     "likes": 93,
     "replies": 15,
     "reposts": 2,
     "bookmarks": 8,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -22748,12 +22800,12 @@
    "tools": [],
    "resources": [],
    "stats": {
-    "views": 11903,
+    "views": 11904,
     "likes": 105,
     "replies": 4,
     "reposts": 0,
     "bookmarks": 26,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -22808,12 +22860,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 11747,
-    "likes": 113,
+    "views": 11749,
+    "likes": 112,
     "replies": 9,
     "reposts": 10,
     "bookmarks": 40,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -22867,12 +22919,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 11675,
+    "views": 11679,
     "likes": 140,
     "replies": 14,
     "reposts": 6,
     "bookmarks": 40,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23036,12 +23088,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 11223,
-    "likes": 101,
+    "views": 11230,
+    "likes": 102,
     "replies": 41,
     "reposts": 4,
     "bookmarks": 61,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23148,12 +23200,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10960,
+    "views": 10967,
     "likes": 102,
     "replies": 14,
     "reposts": 4,
     "bookmarks": 11,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23423,12 +23475,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10437,
+    "views": 10445,
     "likes": 119,
     "replies": 18,
     "reposts": 9,
     "bookmarks": 46,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23480,12 +23532,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10320,
+    "views": 10327,
     "likes": 105,
     "replies": 7,
     "reposts": 6,
     "bookmarks": 33,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23536,12 +23588,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 10218,
+    "views": 10219,
     "likes": 110,
     "replies": 22,
     "reposts": 7,
     "bookmarks": 41,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23717,12 +23769,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9915,
+    "views": 9918,
     "likes": 126,
     "replies": 26,
     "reposts": 4,
     "bookmarks": 18,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -23777,12 +23829,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9870,
+    "views": 9873,
     "likes": 113,
     "replies": 23,
     "reposts": 11,
     "bookmarks": 53,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -24290,12 +24342,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9454,
+    "views": 9455,
     "likes": 127,
     "replies": 37,
     "reposts": 2,
     "bookmarks": 18,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -24591,12 +24643,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9163,
+    "views": 9179,
     "likes": 135,
     "replies": 30,
     "reposts": 11,
-    "bookmarks": 42,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "bookmarks": 41,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -24652,12 +24704,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9117,
+    "views": 9133,
     "likes": 125,
     "replies": 30,
     "reposts": 10,
     "bookmarks": 39,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -24709,12 +24761,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 9054,
-    "likes": 136,
+    "views": 9055,
+    "likes": 135,
     "replies": 19,
     "reposts": 7,
     "bookmarks": 38,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -24943,6 +24995,115 @@
    }
   },
   {
+   "id": "2137269852905820443",
+   "url": "https://x.com/Ali_F_Dev/status/2137269852905820443",
+   "author": {
+    "handle": "Ali_F_Dev",
+    "name": "Ali F"
+   },
+   "postedAt": "2026-12-27T19:30:16.000Z",
+   "addedAt": "2026-12-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "支持多点部位破坏的太空空战游戏",
+    "en": "Space dogfight game with multi-point ship destruction"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 为《星球大战：前线 II》重制项目的太空地图添加了多点战舰破坏效果。",
+    "en": "Added multi-point ship destruction to space maps in a Battlefront II remaster project using Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 8765,
+    "likes": 212,
+    "replies": 8,
+    "reposts": 14,
+    "bookmarks": 52,
+    "checkedAt": "2026-12-29T01:20:01.505Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137269239258181633/vid/avc1/1280x720/6Y858FgfC84CGwEa.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137269239258181633/img/IAbiIDIdc5KPOUxb.jpg",
+     "width": 3838,
+     "height": 2158,
+     "durationSec": 9
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2110525248257089589",
+   "url": "https://x.com/xikhar/status/2110525248257089589",
+   "author": {
+    "handle": "xikhar",
+    "name": "Shikhar"
+   },
+   "postedAt": "2026-10-15T00:16:45.000Z",
+   "addedAt": "2026-10-16",
+   "lang": "en",
+   "models": [
+    "argon"
+   ],
+   "rivals": [
+    "claude"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Gemini与Opus的3D渲染对比",
+    "en": "3D render comparison Gemini vs Opus"
+   },
+   "summary": {
+    "zh": "创作者用同一个提示词分别在Gemini 4 Argon和Claude Opus 5.5上生成3D渲染图进行对比，认为Opus 5.5在设计审美上更出色。",
+    "en": "A 3D render comparison between Gemini 4 Argon and Claude Opus 5.5 using the same prompt, with the creator noting Opus 5.5 shows better taste in design."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Gemini 4 Argon",
+    "Astra",
+    "Codex"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8750,
+    "likes": 178,
+    "replies": 19,
+    "reposts": 3,
+    "bookmarks": 42,
+    "checkedAt": "2026-12-28T10:56:13.205Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2110525186193883136/vid/avc1/1280x720/V0p7QnfnTfR3qWm9.mp4?tag=29",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110525186193883136/img/Axl_xVDcX38awL9n.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 10
+    }
+   ],
+   "evidence": {
+    "via": "seed-from-claude-library",
+    "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2130342123832791311",
    "url": "https://x.com/YunYouJun/status/2130342123832791311",
    "author": {
@@ -25001,63 +25162,6 @@
    "evidence": {
     "via": "daily",
     "seed": false,
-    "modelAttribution": "creator-stated, not independently reproduced"
-   }
-  },
-  {
-   "id": "2110525248257089589",
-   "url": "https://x.com/xikhar/status/2110525248257089589",
-   "author": {
-    "handle": "xikhar",
-    "name": "Shikhar"
-   },
-   "postedAt": "2026-10-15T00:16:45.000Z",
-   "addedAt": "2026-10-16",
-   "lang": "en",
-   "models": [
-    "argon"
-   ],
-   "rivals": [
-    "claude"
-   ],
-   "category": "scene3d",
-   "title": {
-    "zh": "Gemini与Opus的3D渲染对比",
-    "en": "3D render comparison Gemini vs Opus"
-   },
-   "summary": {
-    "zh": "创作者用同一个提示词分别在Gemini 4 Argon和Claude Opus 5.5上生成3D渲染图进行对比，认为Opus 5.5在设计审美上更出色。",
-    "en": "A 3D render comparison between Gemini 4 Argon and Claude Opus 5.5 using the same prompt, with the creator noting Opus 5.5 shows better taste in design."
-   },
-   "prompt": null,
-   "referenceAssets": false,
-   "tools": [
-    "Gemini 4 Argon",
-    "Astra",
-    "Codex"
-   ],
-   "resources": [],
-   "stats": {
-    "views": 8740,
-    "likes": 178,
-    "replies": 19,
-    "reposts": 3,
-    "bookmarks": 43,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
-   },
-   "media": [
-    {
-     "type": "video",
-     "url": "https://video.twimg.com/amplify_video/2110525186193883136/vid/avc1/1280x720/V0p7QnfnTfR3qWm9.mp4?tag=29",
-     "poster": "https://pbs.twimg.com/amplify_video_thumb/2110525186193883136/img/Axl_xVDcX38awL9n.jpg",
-     "width": 1280,
-     "height": 720,
-     "durationSec": 10
-    }
-   ],
-   "evidence": {
-    "via": "seed-from-claude-library",
-    "seed": true,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -25224,12 +25328,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 8524,
+    "views": 8541,
     "likes": 136,
     "replies": 23,
     "reposts": 18,
     "bookmarks": 43,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -25566,12 +25670,12 @@
     "https://cloud.typingmind.com/share/42cd4cc3-9e8c-40d0-9718-ae0ade5c1ae5"
    ],
    "stats": {
-    "views": 7982,
+    "views": 7988,
     "likes": 109,
     "replies": 7,
     "reposts": 7,
     "bookmarks": 26,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -25783,12 +25887,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 7320,
+    "views": 7333,
     "likes": 108,
     "replies": 19,
     "reposts": 3,
     "bookmarks": 19,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -25838,12 +25942,12 @@
    ],
    "resources": [],
    "stats": {
-    "views": 7184,
+    "views": 7190,
     "likes": 131,
     "replies": 9,
     "reposts": 9,
     "bookmarks": 25,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -26422,7 +26526,7 @@
     "replies": 18,
     "reposts": 6,
     "bookmarks": 9,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {
@@ -26531,7 +26635,7 @@
     "replies": 40,
     "reposts": 3,
     "bookmarks": 13,
-    "checkedAt": "2026-12-21T10:10:40.914Z"
+    "checkedAt": "2026-12-28T10:56:13.205Z"
    },
    "media": [
     {

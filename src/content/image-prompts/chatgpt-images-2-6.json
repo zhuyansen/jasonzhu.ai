@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-28T01:19:14.942Z",
- "statsCheckedAt": "2026-12-28T01:19:14.942Z",
+ "updatedAt": "2026-12-29T01:18:46.257Z",
+ "statsCheckedAt": "2026-12-29T01:18:46.257Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -5141,6 +5141,57 @@
      "url": "https://pbs.twimg.com/media/HWpkNjDaEAA7Q95.jpg",
      "width": 4096,
      "height": 2289
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137228353966866753",
+   "url": "https://x.com/SFYakuzaWars/status/2137228353966866753",
+   "author": {
+    "handle": "SFYakuzaWars",
+    "name": "Street Fighter: Yakuza Wars"
+   },
+   "postedAt": "2026-12-27T16:45:22.000Z",
+   "addedAt": "2026-12-29",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "3D 动画风嘉米与七川美华厨房对决",
+    "en": "3D animated Cammy vs Rainbow Mika kitchen fight"
+   },
+   "summary": {
+    "zh": "一段 Cammy 与 Rainbow Mika 破墙对战的动画片段，创作者结合角色设定图，在 Dreamina 上使用 GPT Image 2.6 和 Seedance 2.6 生成。",
+    "en": "An animated fight scene between Cammy and Rainbow Mika involving smashing walls, created using character sheets with GPT Image 2.6 and Seedance 2.6 on Dreamina."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance 2.6",
+    "Dreamina"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 26178,
+    "likes": 464,
+    "replies": 3,
+    "reposts": 34,
+    "bookmarks": 339,
+    "checkedAt": "2026-12-29T01:18:46.257Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137227546026455040/vid/avc1/1280x720/-X1AjnIZR3558Umc.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137227546026455040/img/SVkHwqfMmCzIoJMU.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 30
     }
    ],
    "evidence": {

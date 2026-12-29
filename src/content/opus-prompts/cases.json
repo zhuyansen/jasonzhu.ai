@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-28T10:56:13.205Z",
- "statsCheckedAt": "2026-12-28T10:56:13.205Z",
+ "updatedAt": "2026-12-29T01:17:27.791Z",
+ "statsCheckedAt": "2026-12-29T01:17:27.791Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -128389,6 +128389,60 @@
     "width": 1136,
     "height": 720,
     "durationSec": 18
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137253245093613873",
+   "url": "https://x.com/epppyyy/status/2137253245093613873",
+   "author": {
+    "handle": "epppyyy",
+    "name": "eppy"
+   },
+   "postedAt": "2026-12-27T18:24:16.000Z",
+   "addedAt": "2026-12-29",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "AI 制作原创短片",
+    "en": "AI-generated original short film"
+   },
+   "summary": {
+    "zh": "作者耗时两小时制作了一部原创影片，使用了 Opus 5.5、Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js。",
+    "en": "An original movie made in two hours using Opus 5.5 alongside Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14959,
+    "likes": 461,
+    "replies": 21,
+    "reposts": 51,
+    "bookmarks": 69,
+    "checkedAt": "2026-12-29T01:17:27.791Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2137253168916627456/img/40aMAzzwuaxjmQxO.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137253168916627456/vid/avc1/1280x536/4NV85SmPLXG58yMd.mp4",
+    "width": 1280,
+    "height": 536,
+    "durationSec": 114
    },
    "evidence": {
     "via": "daily",

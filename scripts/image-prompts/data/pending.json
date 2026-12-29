@@ -1,1 +1,83 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2137008731388874814",
+   "url": "https://x.com/pabloprompt/status/2137008731388874814",
+   "handle": "pabloprompt",
+   "name": "Pablo Prompt",
+   "followers": 21228,
+   "verified": true,
+   "createdAt": "2026-12-27T02:12:39.000Z",
+   "lang": "en",
+   "text": "1️⃣ Creas el storyboard con GPT Image 2.6\n2️⃣ Animas con Kling 4.5 Preview\n\nPrompt:\n\n45 seconds. The starting image is a chronological 4x4 storyboard. Immediately at 0.0s cut to the first scene in full screen. The grid disappears completely and never returns. Follow all sixteen panels chronologically, left to right, row by row. Fully animate every action.  Authentic 1990s Japanese shonen anime. Traditional hand-drawn cel animation, expressive ink outlines, angular anatomy, hard cel shading, painted backgrounds, vintage film grain. Preserve exact reference designs throughout.  0-6s: Moonlit mountain forest. A colossal brown ape destroys trees. The elderly man desperately shouts in Japanese: “悟空！やめるんじゃ！わしじゃ！じいちゃんじゃぞ！” The ape suddenly stops and slowly turns its head, glowing red eyes narrowing.  6-12s: The ape roars and charges towards him, shaking the earth. The old man falls backwards. A gigantic foot rises above him. Extreme close-up as he closes his eyes. Sudden silence.  12-19s: Explosive shockwave. The red-furred adult warrior appears instantly, stopping the gigantic foot with one raised hand. Ground fractures, dust erupts. Heroic low-angle reveal. His hair blows violently. He looks back, smiles gently: “もう大丈夫だ、じいちゃん。今度は間に合ったぞ。”  19-30s: Explosive top-tier sakuga. The warrior pushes the foot away, dodges a devastating punch, sprints along the ape's forearm, evades its other hand and flips over its head. He grabs its enormous brown tail and pulls sharply. Extreme foreshortening, smear frames, dynamic tracking, monochrome impact frames, flying debris. Fluid coherent choreography.  30-35s: Brilliant white flash. The ape transforms into a sleeping little black-haired boy. The warrior catches him midair and lands gently on his knees. Dust settles.  35-40s: The elderly man approaches. Close-up of the warrior cradling the child, tears flowing down his cheeks. His voice breaks: “ごめんよ、じいちゃん…何もかも…”  40-45s: The old man gently cups his cheek, smiling warmly: “どうして謝るんじゃ、悟空？わしを助けてくれたじゃないか。” The warrior closes his eyes, crying silently against his hand.  Japanese lip synchronization. Epic original orchestral score transitioning into delicate melancholic piano and strings. Powerful cinematic sound effects. No text, subtitles or split screens.",
+   "links": [],
+   "views": 19849,
+   "likes": 328,
+   "replies": 9,
+   "reposts": 38,
+   "quotes": 0,
+   "bookmarks": 421,
+   "conversationId": "2137008731388874814",
+   "quoted": {
+    "id": "2136826287255691384",
+    "handle": "pabloprompt",
+    "text": "Goku ssj4 salva a su abuelo de sí mismo 🥲 https://t.co/XmS0CXZbw2"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/HagtEphWEAACrlf.jpg",
+     "width": 1920,
+     "height": 1072
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-29T01:18:46.257Z"
+  },
+  "classified": {
+   "id": "2137008731388874814",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "illustration",
+   "prompt_signal": "full_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Kling 4.5 Preview"
+   ],
+   "title_en": "90s anime 4x4 storyboard of Goku saving Grandpa Gohan",
+   "title_zh": "90 年代日漫风悟空救爷爷 16 格分镜图",
+   "confidence": "medium",
+   "titleFrom": "image"
+  },
+  "extracted": {
+   "id": "2137008731388874814",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Kling 4.5 Preview"
+   ],
+   "summary_en": "An anime animation of Goku SSJ4 saving his grandfather, made by creating a 4x4 storyboard with GPT Image 2.6 and animating it with Kling 4.5 Preview.",
+   "summary_zh": "一段超四悟空救下爷爷的日式动画，创作者先用GPT Image 2.6生成4x4分镜图，再通过Kling 4.5 Preview将其动画化。",
+   "note": "The posted prompt is the image-to-video instruction for Kling 4.5 Preview, not the GPT Image 2.6 storyboard prompt."
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: tutorial_or_talk (作品 0.45)",
+   "jev": {
+    "kind": "tutorial_or_talk",
+    "pIn": 0.45,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: tutorial_or_talk (作品 0.45)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-29T01:18:46.257Z"
+ }
+]
