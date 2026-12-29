@@ -3,7 +3,7 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-29T01:56:47.177Z",
+ "updatedAt": "2026-12-29T04:02:34.281Z",
  "statsCheckedAt": "2026-12-29T01:20:01.505Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
@@ -1082,6 +1082,58 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137311387705622532",
+   "url": "https://x.com/will_echols/status/2137311387705622532",
+   "author": {
+    "handle": "will_echols",
+    "name": "Will Echols"
+   },
+   "postedAt": "2026-12-27T22:15:18.000Z",
+   "addedAt": "2026-12-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "game",
+   "title": {
+    "zh": "在超级马里奥中运行的量化 Transformer",
+    "en": "Quantized Transformer running inside Super Mario Bros"
+   },
+   "summary": {
+    "zh": "使用 Gemini 4 Neon 制作了一个运行在《超级马里奥兄弟》中的量化 GPT 风格 Transformer，权重不足 300 字节，通过任意代码执行实现。",
+    "en": "Built a quantized GPT-style Transformer under 300 bytes running inside Super Mario Bros via arbitrary code execution, made with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 210143,
+    "likes": 844,
+    "replies": 16,
+    "reposts": 49,
+    "bookmarks": 301,
+    "checkedAt": "2026-12-29T01:20:01.505Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137311028564107265/vid/avc1/1280x720/DLvw5k6Il5t_PICk.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137311028564107265/img/_6WT9ALdM1LOT2mN.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 47
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
@@ -21403,6 +21455,60 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137054520119308705",
+   "url": "https://x.com/HarshithLucky3/status/2137054520119308705",
+   "author": {
+    "handle": "HarshithLucky3",
+    "name": "Harshith"
+   },
+   "postedAt": "2026-12-27T05:14:36.000Z",
+   "addedAt": "2026-12-29",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "苹果 2026 年度回顾风格动态图形短片",
+    "en": "Apple 2026 recap style motion graphics film"
+   },
+   "summary": {
+    "zh": "在 Antigravity 中使用自定义动态图形技能配合 Gemini 4 Neon，制作了一段苹果 2026 年度回顾风格的影片。",
+    "en": "Created an Apple 2026 recap style motion graphics film using Gemini 4 Neon and a custom motion graphics skill in Antigravity."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 14323,
+    "likes": 360,
+    "replies": 54,
+    "reposts": 5,
+    "bookmarks": 216,
+    "checkedAt": "2026-12-29T01:20:01.505Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137050462910291969/vid/avc1/1280x720/AelUD5MWYkVtp9YG.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137050462910291969/img/O17tze1hhDZkxeuF.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 60
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
