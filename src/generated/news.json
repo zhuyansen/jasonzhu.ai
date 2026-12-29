@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-30",
+    "date": "2026-12-30",
+    "title": "AI 快讯 · 12月30日",
+    "items": [
+      {
+        "title": "开发者掀起 #DeClaude 抵制潮，Anthropic 估值却破 2 万亿",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-declaude/",
+        "summary": "开发者社区对 Anthropic 的不满情绪降至冰点，知名博主 Gergely Orosz 公开卸载 Claude Desktop，Hacker News 首页前四条中有三条围绕 Anthropic 展开。但与此同时，Anthropic 市场估值却逆势突破 2 万亿美元，展现出资本市场与开发者口碑的剧烈分化。",
+        "titleEn": "Developer Sentiment Hits Low With #DeClaude as Anthropic Tops $2T",
+        "summaryEn": "Developer sentiment toward Anthropic hit a new low as Gergely Orosz uninstalled Claude Desktop and three of the top four Hacker News stories focused on the company. Despite the backlash, Anthropic's valuation surpassed $2 trillion, highlighting a sharp divide between capital markets and developer trust."
+      },
+      {
+        "title": "开源微信客户端 Agent WeChat 支持 CLI 与智能体接入",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/thisnick/agent-wechat",
+        "summary": "开源项目 Agent WeChat 基于官方微信 Linux 实现构建，支持桌面端、命令行（CLI）、HTTP API 以及 OpenClaw AI 智能体直接调用，无需运行官方客户端。这为开发者将微信消息流无缝接入自动化工作流和本地 AI Agent 提供了极高自由度。",
+        "titleEn": "Open-Source Agent WeChat Enables CLI, API, and AI Agent Control",
+        "summaryEn": "Agent WeChat is an open-source WeChat client built on the official Linux implementation, supporting desktop, CLI, HTTP API, and OpenClaw AI agents without running the official app. It allows developers to easily integrate WeChat messaging into automated workflows and local AI agents."
+      },
+      {
+        "title": "谷歌盘点 2026 年 60 项重大 AI 发布，含 Gemini 4 与 Omni",
+        "source": "Google AI Blog",
+        "category": "AI 工具动态",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+        "summary": "谷歌官方发布 2026 年 AI 年度回顾时间线，系统梳理了全年 60 项核心发布，涵盖新一代旗舰模型 Gemini 4、全模态模型 Gemini Omni 以及 Pixel 11 等硬件生态更新，方便开发者一站式回顾谷歌全栈 AI 能力的演进脉络。",
+        "titleEn": "Google Recaps 60 Biggest AI Announcements of 2026",
+        "summaryEn": "Google published a month-by-month timeline of its 60 biggest AI launches in 2026, including Gemini 4, Gemini Omni, and Pixel 11. The recap offers developers a clear overview of how Google's full-stack AI ecosystem evolved throughout the year."
+      },
+      {
+        "title": "开源红队自主黑客智能体 Decepticon 发布 v2.2.2",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "summary": "BitterSecurity 开源的自主红队渗透测试智能体 Decepticon 发布 v2.2.2，提供终端 CLI 与基于 LangGraph 的 Docker Compose 部署栈。该工具可自主执行安全探测与攻防演练，为安全工程师和 AI 应用开发者提供了低门槛的自动化安全测试方案。",
+        "titleEn": "Autonomous Red Team Hacking Agent Decepticon Releases v2.2.2",
+        "summaryEn": "BitterSecurity released v2.2.2 of Decepticon, an open-source autonomous red team hacking agent featuring a terminal CLI and a LangGraph-based Docker Compose stack. It enables security engineers and developers to run automated penetration testing with minimal setup."
+      },
+      {
+        "title": "实测中美十大模型：国产开源模型生产环境可信度评估",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.45073",
+        "summary": "针对“国产开源模型存在数据外泄、后门或代码质量较弱”的争议，研究者在 28,557 个注入虚假凭证的封闭沙盒会话中，对比测试了 DeepSeek V4.1 Flash、GLM-5.3、Kimi K3、MiniMax M3、Qwen3.8 27B 与五款美国模型。该研究为企业技术选型提供了客观的安全性与可靠性实证依据。",
+        "titleEn": "Controlled Benchmark Tests Trustworthiness of Chinese Open-Weight LLMs",
+        "summaryEn": "Addressing concerns over data leakage and backdoors in Chinese open-weight models, researchers tested DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, and Qwen3.8 27B against five US models across 28,557 sealed sandbox sessions with fake credentials, offering empirical data for production adoption."
+      },
+      {
+        "title": "LiveOPD 揭示异步在线蒸馏稳定性关键，助力长上下文智能体",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.42984",
+        "summary": "异步在线策略蒸馏能消除学生模型等待教师反馈的算力瓶颈，但陈旧采样易导致训练崩溃。研究团队通过 60 组数学任务与 64k 上下文多轮智能体实验发现，决定稳定性的核心在于优势基线而非 KV 缓存。这为开发者低成本训练长上下文智能体提供了更稳健的蒸馏方案。",
+        "titleEn": "LiveOPD Solves Stability Issues in Asynchronous On-Policy Distillation",
+        "summaryEn": "Asynchronous on-policy distillation removes straggler waits but suffers from instability due to stale rollouts. Across 60 math runs and 64k-context multi-turn agents, LiveOPD shows that the advantage baseline—not the KV cache—governs stability, enabling more reliable training for long-context agents."
+      },
+      {
+        "title": "HOIDirector 同步生成手物交互视频与动作，缓解具身智能数据荒",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.42892",
+        "summary": "视频扩散模型虽能生成逼真画面，但缺乏与像素严格对齐的显式动作数据。HOIDirector 实现了手物交互（HOI）视频与三维动作的统一协同生成，不仅能直接赋能动画引擎，更为灵巧手操作与具身智能模型提供了高质量的结构化合成训练数据。",
+        "titleEn": "HOIDirector Co-Generates Hand-Object Interaction Videos and Motion",
+        "summaryEn": "HOIDirector unifies the co-generation of realistic videos and explicit 3D motion for hand-object interactions. By ensuring tight alignment between visual pixels and physical actions, it powers animation engines and helps solve data scarcity in embodied AI and dexterous manipulation."
+      }
+    ],
+    "jasonSays": "Anthropic 估值突破 2 万亿美元却遭遇开发者 #DeClaude 抵制潮，折射出资本热捧与一线开发体验之间的割裂；同时开源智能体工具与模型安全实测正成为开发者关注焦点。",
+    "jasonSaysEn": "Anthropic's $2 trillion valuation contrasts sharply with growing developer backlash under #DeClaude, while open-source agent tooling and empirical model security benchmarks take center stage.",
+    "filename": "2026-12-30.md",
+    "coverImage": "/news/2026-12-30.png",
+    "coverImageEn": "/news/en/2026-12-30.png",
+    "coverWebp": "/news/2026-12-30.webp",
+    "coverWebpEn": "/news/en/2026-12-30.webp"
+  },
+  {
     "slug": "2026-12-29",
     "date": "2026-12-29",
     "title": "AI 快讯 · 12月29日",
