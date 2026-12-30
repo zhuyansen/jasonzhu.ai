@@ -3,7 +3,7 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-30T01:47:46.506Z",
+ "updatedAt": "2026-12-30T04:02:29.391Z",
  "statsCheckedAt": "2026-12-30T01:19:49.333Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
@@ -22143,6 +22143,58 @@
    }
   },
   {
+   "id": "2137635904038592862",
+   "url": "https://x.com/0xWast3/status/2137635904038592862",
+   "author": {
+    "handle": "0xWast3",
+    "name": "wast3"
+   },
+   "postedAt": "2026-12-28T19:44:49.000Z",
+   "addedAt": "2026-12-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "交互式 3D 核糖体与分子实验室",
+    "en": "Interactive 3D ribosome and molecular lab"
+   },
+   "summary": {
+    "zh": "作者使用 Gemini 4 Neon 开发了网页端 3D 核糖体与分子机器实验室 Subunit。",
+    "en": "Subunit is a browser-based 3D ribosome and molecular machine lab built with Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 13434,
+    "likes": 185,
+    "replies": 15,
+    "reposts": 21,
+    "bookmarks": 170,
+    "checkedAt": "2026-12-30T01:19:49.333Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137635154982051840/vid/avc1/720x896/n17KNFAfxdox3uji.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137635154982051840/img/1Pb93LdzCz4DdepT.jpg",
+     "width": 2160,
+     "height": 2692,
+     "durationSec": 22
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2127839456808071490",
    "url": "https://x.com/LOOKMOM/status/2127839456808071490",
    "author": {
@@ -25912,6 +25964,61 @@
    "evidence": {
     "via": "seed-from-claude-library",
     "seed": true,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137409828213666112",
+   "url": "https://x.com/PhilipLloyd07/status/2137409828213666112",
+   "author": {
+    "handle": "PhilipLloyd07",
+    "name": "Philip"
+   },
+   "postedAt": "2026-12-28T04:46:28.000Z",
+   "addedAt": "2026-12-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "motion",
+   "title": {
+    "zh": "纯 Python 代码制作的广告动画",
+    "en": "Commercial animation coded in pure Python"
+   },
+   "summary": {
+    "zh": "Antigravity 中的 Gemini 4 Neon-S 模型用纯 Python 编写了一支 Gemini 广告。",
+    "en": "Gemini 4 Neon-S in Antigravity coded a Gemini commercial in pure Python."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Antigravity",
+    "Python"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 7716,
+    "likes": 108,
+    "replies": 2,
+    "reposts": 6,
+    "bookmarks": 41,
+    "checkedAt": "2026-12-30T01:19:49.333Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137409500084846592/vid/avc1/1280x720/92HGQYf2JATNjV8Q.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137409500084846592/img/AsP0CNNTJ5-iVRQa.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 28
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
   },
