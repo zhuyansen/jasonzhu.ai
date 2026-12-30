@@ -1,1 +1,165 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2137635904038592862",
+   "url": "https://x.com/0xWast3/status/2137635904038592862",
+   "handle": "0xWast3",
+   "name": "wast3",
+   "followers": 8811,
+   "verified": true,
+   "createdAt": "2026-12-28T19:44:49.000Z",
+   "lang": "en",
+   "text": "Gemini 4 Neon just helped build a live 3D ribosome lab in your browser\n\nhttp://cellbuilder.xyz\n\nI built Subunit with Gemini 4 Neon so anyone can open living molecular machines in 3D, slice inside them, zoom down to single atoms and assemble custom ribosomes without lab software.\n\nHere is what you can explore and build inside Subunit:\n\n> MODELS - open 6 live 3D builds: 4 ribosome and cell views, a signaling machine and a packed DNA strand\n> SLICE - spin every structure in real time, cut through its depth and pull each section apart by hand\n> ZOOM - switch on the microscope view to dive from the full cell machine straight down to single atoms\n> SWAP - grab a half, carrier RNA or protein from one model and snap it into another to make your own\n\nThat fits right into Gemini 4 Neon's December run. Google's model topped 10 of 12 medical suites across 11,359 tasks at a 67% average, scored 70.5% on science coding and refused 0% of science prompts.\n\nIt also ranked #1 on coding agents and wrote 10,200 lines of live 3D browser code from scratch, turning biology from flat textbook pages into living machines anyone can open, dissect and rebuild.\n\nLiving biology makes way more sense when you can take it apart.\n\nSpin up your own custom ribosome in Subunit and drop a screenshot of what you built below.",
+   "links": [
+    "http://cellbuilder.xyz",
+    "https://cellbuilder.xyz"
+   ],
+   "views": 13434,
+   "likes": 185,
+   "replies": 15,
+   "reposts": 21,
+   "quotes": 1,
+   "bookmarks": 170,
+   "conversationId": "2137635904038592862",
+   "quoted": {
+    "id": "2124805452471108057",
+    "handle": "0xWast3",
+    "text": "https://x.com/i/article/2124712454374719488"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137635154982051840/vid/avc1/720x896/n17KNFAfxdox3uji.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137635154982051840/img/1Pb93LdzCz4DdepT.jpg",
+     "width": 2160,
+     "height": 2692,
+     "durationSec": 22
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-30T01:19:49.333Z"
+  },
+  "classified": {
+   "id": "2137635904038592862",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "sim",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Interactive 3D ribosome and molecular lab",
+   "title_zh": "交互式3D核糖体与分子实验室",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2137635904038592862",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Subunit is a browser-based 3D ribosome and molecular machine lab built with Gemini 4 Neon.",
+   "summary_zh": "作者使用 Gemini 4 Neon 开发了网页端 3D 核糖体与分子机器实验室 Subunit。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.88)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.88,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.88)"
+  ],
+  "thread": [],
+  "heldAt": "2026-12-30T01:19:49.333Z"
+ },
+ {
+  "candidate": {
+   "id": "2137409828213666112",
+   "url": "https://x.com/PhilipLloyd07/status/2137409828213666112",
+   "handle": "PhilipLloyd07",
+   "name": "Philip",
+   "followers": 508,
+   "verified": true,
+   "createdAt": "2026-12-28T04:46:28.000Z",
+   "lang": "en",
+   "text": "🚨 Antigravity's hidden NEON-S model just coded a full Gemini commercial in pure Python.\n\nHow to check if you got routed to it:\n• Select Gemini 4 Neon in Antigravity\n• Set thinking to XHigh\n• Check logs for gemini-4-neon-s\n\nZero video models, zero Premiere. Anyone else getting it?",
+   "links": [],
+   "views": 7716,
+   "likes": 108,
+   "replies": 2,
+   "reposts": 6,
+   "quotes": 0,
+   "bookmarks": 41,
+   "conversationId": "2137409828213666112",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137409500084846592/vid/avc1/1280x720/92HGQYf2JATNjV8Q.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137409500084846592/img/AsP0CNNTJ5-iVRQa.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 28
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-30T01:19:49.333Z"
+  },
+  "classified": {
+   "id": "2137409828213666112",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Antigravity",
+    "Python"
+   ],
+   "title_en": "Gemini commercial coded in pure Python",
+   "title_zh": "纯Python代码生成的Gemini广告短片",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2137409828213666112",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Antigravity",
+    "Python"
+   ],
+   "summary_en": "Gemini 4 Neon-S in Antigravity coded a Gemini commercial in pure Python.",
+   "summary_zh": "Antigravity 中的 Gemini 4 Neon-S 模型用纯 Python 编写了一支 Gemini 广告。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.07)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.07,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.07)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [
+   "@Dav338876 pretty sure they're routing me to the new one lol https://t.co/Txgm7we2UI"
+  ],
+  "heldAt": "2026-12-30T01:19:49.333Z"
+ }
+]

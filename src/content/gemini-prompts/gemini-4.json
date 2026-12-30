@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2026-12-29T04:02:34.281Z",
- "statsCheckedAt": "2026-12-29T01:20:01.505Z",
+ "updatedAt": "2026-12-30T01:47:46.506Z",
+ "statsCheckedAt": "2026-12-30T01:19:49.333Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -13042,6 +13042,65 @@
    }
   },
   {
+   "id": "2137510623651172603",
+   "url": "https://x.com/eandualem/status/2137510623651172603",
+   "author": {
+    "handle": "eandualem",
+    "name": "Elias | Agent Interface"
+   },
+   "postedAt": "2026-12-28T11:27:00.000Z",
+   "addedAt": "2026-12-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "claude",
+    "gpt"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "亚的斯亚贝巴 3D 驾驶游戏",
+    "en": "3D driving game set in Addis Ababa"
+   },
+   "summary": {
+    "zh": "作者使用 Agent Interface 结合 Claude Opus 5.6、GPT-6.3 Astra 和 Gemini 4 Neon 开发了一款以亚的斯亚贝巴为背景的 3D 驾驶游戏 Addis Drive。",
+    "en": "Addis Drive, a 3D driving game set in Addis Ababa, was built using Agent Interface with Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Agent Interface",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 29081,
+    "likes": 368,
+    "replies": 38,
+    "reposts": 33,
+    "bookmarks": 181,
+    "checkedAt": "2026-12-30T01:19:49.333Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137498645905768448/vid/avc1/1280x720/Nyg8_VG7TuTXyUcg.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137498645905768448/img/B-jv29FZt24AIJ-N.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 37
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
    "id": "2126259162061631516",
    "url": "https://x.com/shenfanlaogou/status/2126259162061631516",
    "author": {
@@ -25092,6 +25151,63 @@
      "url": "https://pbs.twimg.com/media/HaQxv_jXUAAcOjT.jpg",
      "width": 1661,
      "height": 1140
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137673745024045311",
+   "url": "https://x.com/evi77ain/status/2137673745024045311",
+   "author": {
+    "handle": "evi77ain",
+    "name": "Eidzoku"
+   },
+   "postedAt": "2026-12-28T22:15:11.000Z",
+   "addedAt": "2026-12-30",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "scene3d",
+   "title": {
+    "zh": "Blender 重建猩红腐败前的盖利德",
+    "en": "Caelid before Scarlet Rot in Blender"
+   },
+   "summary": {
+    "zh": "作者在 Blender Cycles 中导入《艾尔登法环》的真实地图与角色绑定，并让 Gemini 4 Neon 和 GPT-6.3 Astra 编写几何节点，重建了猩红腐败前的盖利德场景。",
+    "en": "A pre-Scarlet Rot Caelid scene from Elden Ring was rebuilt in Blender Cycles using Geometry Nodes written by Gemini 4 Neon and GPT-6.3 Astra."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Blender Cycles",
+    "GPT-6.3 Astra"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 8872,
+    "likes": 119,
+    "replies": 9,
+    "reposts": 8,
+    "bookmarks": 47,
+    "checkedAt": "2026-12-30T01:19:49.333Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2137673503847452672/vid/avc1/1280x536/lZo2Bz6wrxO0Ogfs.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2137673503847452672/img/P9tMCoYWPEXz_rpg.jpg",
+     "width": 1280,
+     "height": 536,
+     "durationSec": 45
     }
    ],
    "evidence": {

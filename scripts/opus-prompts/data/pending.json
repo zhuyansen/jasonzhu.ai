@@ -1,1 +1,314 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2137700694245388434",
+   "url": "https://x.com/rahulb_co/status/2137700694245388434",
+   "handle": "rahulb_co",
+   "name": "Rahul Bhardwaj",
+   "followers": 2659,
+   "verified": true,
+   "createdAt": "2026-12-29T00:02:16.000Z",
+   "lang": "en",
+   "text": "I built a Super App over Christmas, saving me +$400/year.\n\nIt covers workouts, screentime, and sleep tracking.\n\nPlus it's Roman themed 🏛️\n\nMade entirely with Opus 5.5 + Seedance. https://t.co/irVEaAig1m",
+   "links": [],
+   "views": 90509,
+   "likes": 380,
+   "replies": 43,
+   "reposts": 20,
+   "quotes": 6,
+   "bookmarks": 634,
+   "conversationId": "2137700694245388434",
+   "quoted": null,
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2137662105616855040/img/8TlNPLCos4bmAIGe.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137662105616855040/vid/avc1/1280x720/AsRaZoHOEBwdnYFl.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 33,
+    "aspect": [
+     3840,
+     2160
+    ]
+   },
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-30T01:17:24.778Z"
+  },
+  "classified": {
+   "id": "2137700694245388434",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "product",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Seedance"
+   ],
+   "title_en": "Roman-themed personal tracking super app",
+   "title_zh": "古罗马风格个人追踪超级应用",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2137700694245388434",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Seedance"
+   ],
+   "summary_en": "A Roman-themed iOS app for workouts, screentime, and sleep tracking built with Opus 5.5 and Seedance through iterative prompting.",
+   "summary_zh": "使用 Opus 5.5 和 Seedance 通过多轮迭代打造的罗马主题 iOS 应用，集成了锻炼、屏幕时间和睡眠追踪功能。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: non_visual (作品 0.26)",
+   "jev": {
+    "kind": "non_visual",
+    "pIn": 0.26,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: non_visual (作品 0.26)"
+  ],
+  "heldAt": "2026-12-30T01:17:24.778Z"
+ },
+ {
+  "candidate": {
+   "id": "2137676421413654920",
+   "url": "https://x.com/AkoolInc/status/2137676421413654920",
+   "handle": "AkoolInc",
+   "name": "Akool Inc",
+   "followers": 12592,
+   "verified": false,
+   "createdAt": "2026-12-28T22:25:49.000Z",
+   "lang": "en",
+   "text": "This video was created automatically by Claude Opus 5.5 using Akool MCP.\n\nDescribe your creative vision, let Claude orchestrate the workflow, and generate videos through Akool.\n\nAI agents are becoming creative production teams.\n\nWhat would you create next? https://t.co/lgVsLN9HhR",
+   "links": [],
+   "views": 59639,
+   "likes": 571,
+   "replies": 11,
+   "reposts": 30,
+   "quotes": 0,
+   "bookmarks": 26,
+   "conversationId": "2137676421413654920",
+   "quoted": null,
+   "video": {
+    "poster": "https://pbs.twimg.com/media/HaqNYEqXsAA6kIV.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137676374760427521/vid/avc1/1280x720/98a7f2NhIkxw07Gl.mp4?tag=16",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 56,
+    "aspect": [
+     1920,
+     1080
+    ]
+   },
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-30T01:17:24.778Z"
+  },
+  "classified": {
+   "id": "2137676421413654920",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "production",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Akool MCP"
+   ],
+   "title_en": "Automated video generated via Akool MCP",
+   "title_zh": "Akool MCP 自动生成视频",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2137676421413654920",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Akool MCP"
+   ],
+   "summary_en": "A video generated automatically by Claude Opus 5.5 orchestrating the workflow through Akool MCP.",
+   "summary_zh": "由 Claude Opus 5.5 通过 Akool MCP 自动编排工作流生成的视频。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.48)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.48,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.48)"
+  ],
+  "heldAt": "2026-12-30T01:17:24.778Z"
+ },
+ {
+  "candidate": {
+   "id": "2137580937458090493",
+   "url": "https://x.com/Rovex404/status/2137580937458090493",
+   "handle": "Rovex404",
+   "name": "Rovex",
+   "followers": 30901,
+   "verified": true,
+   "createdAt": "2026-12-28T16:06:24.000Z",
+   "lang": "en",
+   "text": "I honestly don't know if I should be impressed or a little insulted by what Opus 5.6 just did.\n\ni wanted to see how much of an architect's job i could hand over to AI today.\n\nall i gave Opus was a pen sketch of a 2-storey house built around a courtyard with a pool.\n\nit found 2 mistakes in my sketch before building a single wall.\n\nwhat Opus built:\n\n> traced my sketch into a CAD plan, 43 rooms, every door swing\n> moved a staircase i had drawn 20'-10\" apart on the 2 floors\n> pulled the floor 2 overhang i had drawn 8'-3\" out over the courtyard back inside\n> laid out a 6-sheet drawing set\n> raised every wall straight out of the blueprint in Blender\n> flew 4,638 parts into place and dropped the second floor on top\n> turned white clay into a sunlit house in one wave\n\nthe funniest part is that Opus 5.5 had both floors up before i got out of the shower\n\nevery step is in the article below 👇",
+   "links": [],
+   "views": 51666,
+   "likes": 430,
+   "replies": 12,
+   "reposts": 37,
+   "quotes": 3,
+   "bookmarks": 832,
+   "conversationId": "2137580937458090493",
+   "quoted": {
+    "id": "2125210356238762233",
+    "handle": "Nyxera0x",
+    "text": "https://x.com/i/article/2125205333098303488"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2137580714207932416/img/bqnQufqfPL6k3YoB.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137580714207932416/vid/avc1/1280x720/ljmpUE6iDCfC8qBO.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 29,
+    "aspect": [
+     1920,
+     1080
+    ]
+   },
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-30T01:17:24.778Z"
+  },
+  "classified": {
+   "id": "2137580937458090493",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "art3d",
+   "prompt_signal": "link",
+   "reference_assets": true,
+   "tools": [
+    "Blender"
+   ],
+   "title_en": "Two-storey house 3D model from pen sketch",
+   "title_zh": "手绘草图生成双层住宅3D模型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2137580937458090493",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Blender"
+   ],
+   "summary_en": "A 3D architectural model and 6-sheet drawing set of a two-storey courtyard house generated from a pen sketch using Opus and Blender.",
+   "summary_zh": "根据手绘草图，使用 Opus 和 Blender 生成的双层庭院住宅 3D 建筑模型及 6 张建筑图纸。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.88)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.88,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.88)"
+  ],
+  "heldAt": "2026-12-30T01:17:24.778Z"
+ },
+ {
+  "candidate": {
+   "id": "2137503602776109337",
+   "url": "https://x.com/itsdeclan/status/2137503602776109337",
+   "handle": "itsdeclan",
+   "name": "Declan",
+   "followers": 16678,
+   "verified": true,
+   "createdAt": "2026-12-28T10:59:06.000Z",
+   "lang": "en",
+   "text": "3 AI agents engineered every system in this house in about 4.5 hours\n\n6 sheets of drawings and a 3D model, all on Claude Opus 5.6. That time includes the fixes. It also burned tens of millions of tokens.\n\nA year ago I would have called this fake.\n\nWhat changed is how the model sees. On checking construction drawings, Opus 5.6 finds 36% of the known errors. Opus 5.5 found 19%.\n\nAlmost double, and it still misses most of them.\n\nMy own tests look the same. It understands how a building fits together much better than before, and it still gets things wrong. So I run separate agents that do nothing but check the work, round after round.\n\nAn architect or an engineer still has to review it all and sign it. That part isn't going away.\n\nBut the hours it saves are already real. You can call it slop, or you can spend that time learning to use it.\n\nThe house is a concept. The video is a visualization built from the agents' data.",
+   "links": [],
+   "views": 27274,
+   "likes": 126,
+   "replies": 24,
+   "reposts": 2,
+   "quotes": 0,
+   "bookmarks": 30,
+   "conversationId": "2137503602776109337",
+   "quoted": null,
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2137503554508128256/img/JKT_WG3oBREde48p.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137503554508128256/vid/avc1/1280x720/6PwAbmjDgaTR8k41.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 23,
+    "aspect": [
+     1920,
+     1080
+    ]
+   },
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2026-12-30T01:17:24.778Z"
+  },
+  "classified": {
+   "id": "2137503602776109337",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "art3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "3D house engineering visualization by AI agents",
+   "title_zh": "AI智能体设计的住宅工程3D可视化",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2137503602776109337",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A concept house with 6 sheets of drawings and a 3D visualization engineered by three Claude Opus 5.6 agents.",
+   "summary_zh": "由三个 Claude Opus 5.6 智能体在约 4.5 小时内完成系统工程设计的概念住宅，包含 6 张图纸和 3D 可视化模型。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.69)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.69,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.69)"
+  ],
+  "heldAt": "2026-12-30T01:17:24.778Z"
+ }
+]

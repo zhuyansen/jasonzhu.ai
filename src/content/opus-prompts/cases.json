@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-29T01:17:27.791Z",
- "statsCheckedAt": "2026-12-29T01:17:27.791Z",
+ "updatedAt": "2026-12-30T01:17:24.778Z",
+ "statsCheckedAt": "2026-12-30T01:17:24.778Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -5162,6 +5162,54 @@
    },
    "evidence": {
     "via": "search",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137389200316268967",
+   "url": "https://x.com/sohailathon/status/2137389200316268967",
+   "author": {
+    "handle": "sohailathon",
+    "name": "sohail"
+   },
+   "postedAt": "2026-12-28T03:24:30.000Z",
+   "addedAt": "2026-12-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "160片金属砖互动机械墙",
+    "en": "Interactive 160-tile motorized metal wall"
+   },
+   "summary": {
+    "zh": "使用 Opus 5.5 辅助 CAD 设计与电机调优制作而成的交互式机械装置，包含 160 块金属片、160 个步进电机和一个摄像头。",
+    "en": "An interactive kinetic sculpture of 160 metal tiles, 160 stepper motors, and a camera built with Opus 5.5 for CAD and motor tuning."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [],
+   "resources": [],
+   "stats": {
+    "views": 568520,
+    "likes": 6257,
+    "replies": 361,
+    "reposts": 198,
+    "bookmarks": 3778,
+    "checkedAt": "2026-12-30T01:17:24.778Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2137388958313259008/img/EB1dkgRKLY2JM9Hp.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137388958313259008/vid/avc1/720x1280/OTBXTkmW3l1rAM71.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 34
+   },
+   "evidence": {
+    "via": "daily",
     "seed": false,
     "modelAttribution": "creator-stated, not independently reproduced"
    }
@@ -124704,6 +124752,60 @@
     "width": 1280,
     "height": 720,
     "durationSec": 29
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137410313087541465",
+   "url": "https://x.com/ulqion/status/2137410313087541465",
+   "author": {
+    "handle": "ulqion",
+    "name": "ulqi"
+   },
+   "postedAt": "2026-12-28T04:48:24.000Z",
+   "addedAt": "2026-12-30",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "stories",
+   "title": {
+    "zh": "AI制作3D动漫打斗场景",
+    "en": "AI-generated 3D anime fight scene"
+   },
+   "summary": {
+    "zh": "在 24 小时内使用 Opus 5.5、Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js 制作的动漫打斗场景。",
+    "en": "An anime fight scene created in 24 hours using Opus 5.5, Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 16006,
+    "likes": 335,
+    "replies": 18,
+    "reposts": 32,
+    "bookmarks": 51,
+    "checkedAt": "2026-12-30T01:17:24.778Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2137410126474547200/img/babAHhO-DefE5ome.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2137410126474547200/vid/avc1/1280x720/hKljALlnfrc3gW1o.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationSec": 85
    },
    "evidence": {
     "via": "daily",
