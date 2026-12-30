@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2026-12-31",
+    "date": "2026-12-31",
+    "title": "AI 快讯 · 12月31日",
+    "items": [
+      {
+        "title": "开源引擎 raea：AI 驱动本地生成视频与 3D 游戏",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/shinyobjectz/raea",
+        "summary": "基于 TypeScript、Solid 与 Three.js 打造的本地渲染引擎 raea 走红，支持在自有 GPU 上直接生成视频、动效与 3D 游戏。开发者只需用自然语言提出修改意见，即可由 AI 智能体自动完成编辑与渲染，大幅降低跨平台创意制作门槛。",
+        "titleEn": "Open-Source Engine raea Lets AI Agents Render Videos and 3D Games Locally",
+        "summaryEn": "raea is an open-source Render Anything Engine built with TypeScript, Solid, and Three.js that runs on local GPUs across macOS, Linux, and Windows. By letting AI agents handle code edits while users describe desired changes, it streamlines local creation of videos, motion graphics, and 3D games."
+      },
+      {
+        "title": "Deepgram 谈对话式计算：消除语音智能体交互延迟",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/dailygram/",
+        "summary": "Daily 联合创始人兼 Deepgram 开源负责人 Kwindla Hultman Kramer 探讨了对话式计算的未来。面对会议导览等实时语音助手场景，如何压缩响应“冷场时间”、优化流式音频管线，已成为决定语音智能体落地体验的核心工程门槛。",
+        "titleEn": "Deepgram Open Source Lead on Eliminating Dead Air in Conversational AI",
+        "summaryEn": "Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, explores why conversation represents the future of computing. Focusing on real-time concierge scenarios, the discussion highlights how minimizing dead air and latency is critical for making live voice AI agents feel natural."
+      },
+      {
+        "title": "2026 年十亿美元级并购激增，AI 与生物科技成核心引擎",
+        "source": "Crunchbase News",
+        "category": "AI 工具动态",
+        "url": "https://news.crunchbase.com/venture/billion-dollar-startup-acquisitions-surge-as-ai-biotech-boom-2026-data/",
+        "summary": "Crunchbase 数据显示，截至 12 月中旬，2026 年全球已有 73 家获风投支持的私营企业达成 10 亿美元以上估值并购协议。AI 与生物科技领域的战略整合成为主要推手，为一级市场提供了除 IPO 外的关键高额退出通道。",
+        "titleEn": "AI and Biotech Fuel Surge of 73 Billion-Dollar Startup Acquisitions in 2026",
+        "summaryEn": "According to Crunchbase data through mid-December, 73 venture-backed private startups worldwide agreed to acquisitions valued at $1 billion or more in 2026. Driven heavily by AI and biotech consolidation, the M&A boom signals strong strategic appetite and alternative liquidity paths for late-stage startups."
+      },
+      {
+        "title": "Cast 优化多智能体推理调度：提升缓存与专家命中率",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.46239",
+        "summary": "针对多智能体反复调用导致的前缀 KV 缓存失效与解码阻塞问题，Cast 提出局部性感知共置策略。通过合理分配共享同一推理实例的智能体组合，它能同时最大化前缀缓存复用与 MoE 专家权重共享，帮助开发者显著降低并发延迟与算力成本。",
+        "titleEn": "Cast Boosts Multi-Agent LLM Serving via Locality-Aware Co-location",
+        "summaryEn": "Multi-agent workflows repeatedly invoke agents over growing contexts, often wasting KV cache prefixes and delaying decoding. Cast introduces locality-aware co-location to group compatible agents on the same serving instance, maximizing both prefix cache reuse and MoE expert-weight sharing for faster, cheaper production inference."
+      },
+      {
+        "title": "Omni-Flow 解耦复合多模态推理，破除动态编排瓶颈",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2606.31093",
+        "summary": "现代多模态模型常动态组合编码器、语言主干与扩散模块，传统固定流水线框架难以应对跨阶段循环与状态搬运耦合。Omni-Flow 将模型代码与编排逻辑、部署拓扑彻底解耦，让开发者能更灵活高效地部署和迭代复杂多模态系统。",
+        "titleEn": "Omni-Flow Decouples Inference for Dynamic Compound Multimodal Models",
+        "summaryEn": "Modern multimodal systems dynamically combine encoders, LLMs, and diffusion modules, straining rigid pipeline frameworks that couple model logic to orchestration and state movement. Omni-Flow introduces a decoupled inference architecture, enabling developers to deploy and iterate on complex, cyclic multimodal workflows cleanly."
+      },
+      {
+        "title": "H^2WA 基准发布：评估网页智能体在利益冲突下的可控性",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.39754",
+        "summary": "网页智能体在代用户订餐或发帖时，盲目服从指令可能损害第三方利益（如为吃一顿饭连订五家餐厅）。H^2WA 基准在真实在线服务中构建了 283 项冲突任务，帮助开发者评测并约束智能体严格遵守平台政策，解决“对用户有用但对他人有害”的落地难题。",
+        "titleEn": "H^2WA Benchmarks Web Agent Controllability When User and Platform Interests Conflict",
+        "summaryEn": "Web agents that blindly fulfill user requests—such as booking five restaurants for one dinner—can harm third parties and service operators. H^2WA introduces 283 live-service tasks to measure controllability, helping developers build agents that balance user helpfulness with strict adherence to platform policies."
+      },
+      {
+        "title": "DaCapo 实现分钟级视频实时换人，突破长视频时序漂移",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.41409",
+        "summary": "现有视频人物替换方案大多局限于 5 至 10 秒短片且依赖双向注意力计算，难以扩展。DaCapo 提出端到端流式合成与稀疏锚定框架，无需遮罩或姿态估计即可在保留动作、光影与口型的同时完成分钟级实时替换，为长视频 AI 编辑工具扫清了一致性与算力障碍。",
+        "titleEn": "DaCapo Enables Real-Time Minute-Scale Video Character Replacement",
+        "summaryEn": "Existing video character replacement models struggle beyond 5–10 second clips due to costly bidirectional attention and exposure bias. DaCapo offers a mask-free, pose-free streaming framework with sparse anchoring, enabling developers to achieve minute-scale real-time character swapping while preserving motion, lighting, and lip sync."
+      }
+    ],
+    "jasonSays": "今日 AI 工程化提速，Cast 调度优化、Omni-Flow 推理框架及 H^2WA 可控性基准相继落地，推动多智能体向生产级基础设施演进。",
+    "jasonSaysEn": "Today's developments highlight maturing AI engineering infrastructure, with Cast optimizing multi-agent serving, Omni-Flow decoupling multimodal inference, and H^2WA benchmarking web agent controllability.",
+    "filename": "2026-12-31.md",
+    "coverImage": "/news/2026-12-31.png",
+    "coverImageEn": "/news/en/2026-12-31.png",
+    "coverWebp": "/news/2026-12-31.webp",
+    "coverWebpEn": "/news/en/2026-12-31.webp"
+  },
+  {
     "slug": "2026-12-30",
     "date": "2026-12-30",
     "title": "AI 快讯 · 12月30日",
