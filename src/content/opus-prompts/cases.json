@@ -1,8 +1,8 @@
 {
  "model": "Claude 5.5 (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.5)",
  "threshold": 5000,
- "updatedAt": "2026-12-30T01:17:24.778Z",
- "statsCheckedAt": "2026-12-30T01:17:24.778Z",
+ "updatedAt": "2026-12-31T01:17:22.733Z",
+ "statsCheckedAt": "2026-12-31T01:17:22.733Z",
  "inclusionRule": "Original post by the creator, native video attached, >= 5000 views on that post, creator states it was made with Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.5 (Fable 5.5 is in limited preview, not yet announced). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -48156,6 +48156,60 @@
     "width": 542,
     "height": 706,
     "durationSec": 17
+   },
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2137780736296190385",
+   "url": "https://x.com/imnotamark/status/2137780736296190385",
+   "author": {
+    "handle": "imnotamark",
+    "name": "00000🇵🇸🇸🇩🇨🇩"
+   },
+   "postedAt": "2026-12-29T05:20:20.000Z",
+   "addedAt": "2026-12-31",
+   "lang": "en",
+   "models": [
+    "opus-5.5"
+   ],
+   "kind": "work",
+   "category": "art3d",
+   "title": {
+    "zh": "AI制作的3D摔跤比赛动画",
+    "en": "3D wrestling match animation"
+   },
+   "summary": {
+    "zh": "作者称在24小时内使用 Opus 5.5、Flux 3 Max、GPT Image、Tripo、Blender 和 Three.js 制作了一场摔跤比赛。",
+    "en": "A wrestling match created in 24 hours using Opus 5.5, Flux 3 Max, GPT Image, Tripo, Blender, and Three.js."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Flux 3 Max",
+    "GPT Image",
+    "Tripo",
+    "Blender",
+    "Three.js"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 67524,
+    "likes": 289,
+    "replies": 14,
+    "reposts": 16,
+    "bookmarks": 83,
+    "checkedAt": "2026-12-31T01:17:22.733Z"
+   },
+   "video": {
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2135366754687766528/img/8F-oMQTYW6a14BHP.jpg",
+    "mp4": "https://video.twimg.com/amplify_video/2135366754687766528/vid/avc1/720x900/CzFQX1n-92XSDBqH.mp4",
+    "width": 720,
+    "height": 900,
+    "durationSec": 255
    },
    "evidence": {
     "via": "daily",

@@ -3,8 +3,8 @@
  "model": "ChatGPT Images 2.6",
  "released": "2026-11-04T23:35:14Z",
  "threshold": 5000,
- "updatedAt": "2026-12-29T01:18:46.257Z",
- "statsCheckedAt": "2026-12-29T01:18:46.257Z",
+ "updatedAt": "2026-12-31T01:18:48.903Z",
+ "statsCheckedAt": "2026-12-31T01:18:48.903Z",
  "inclusionRule": "Original post by the creator, images / GIF / video attached, >= 5000 views on that post, creator states it was made with ChatGPT Images 2.6 (GPT-Image-2.6). Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -231,6 +231,59 @@
      "url": "https://pbs.twimg.com/media/HZC0OYuaEAAyEFV.jpg",
      "width": 1086,
      "height": 1448
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2138038177134776327",
+   "url": "https://x.com/SFYakuzaWars/status/2138038177134776327",
+   "author": {
+    "handle": "SFYakuzaWars",
+    "name": "Street Fighter: Yakuza Wars"
+   },
+   "postedAt": "2026-12-29T22:23:18.000Z",
+   "addedAt": "2026-12-31",
+   "lang": "en",
+   "kind": "work",
+   "category": "illustration",
+   "title": {
+    "zh": "油画风 3D 格斗动画：嘉米对战七川美华",
+    "en": "Cammy vs. Rainbow Mika, stylized 3D fight animation"
+   },
+   "summary": {
+    "zh": "嘉米对战彩虹美华的第 8 集格斗动画，采用预知躲避结局。作者使用角色设定图，通过 Dreamina 上的 GPT Image 2.6 与 Seedance 2.6 生成画面，搭配 Suno 制作的配乐，并用 GPT-6.3 Astra 完成音效和剪辑。",
+    "en": "A Cammy vs. Rainbow Mika fight animation (Part 8) with a premonition ending, made with character sheets, GPT Image 2.6, Seedance 2.6 on Dreamina, Suno music, and GPT-6.3 Astra for SFX and editing."
+   },
+   "prompt": null,
+   "referenceAssets": true,
+   "tools": [
+    "Seedance 2.6",
+    "Dreamina",
+    "GPT-6.3 Astra",
+    "Suno"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 206988,
+    "likes": 2648,
+    "replies": 13,
+    "reposts": 133,
+    "bookmarks": 1774,
+    "checkedAt": "2026-12-31T01:18:48.903Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138036421071966208/vid/avc1/1280x720/jHO8AE0axLmC3K8S.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138036421071966208/img/0XyW1Xl76PXJq045.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 67
     }
    ],
    "evidence": {
