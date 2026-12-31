@@ -1,5 +1,91 @@
 [
   {
+    "slug": "2027-01-01",
+    "date": "2027-01-01",
+    "title": "AI 快讯 · 1月1日",
+    "items": [
+      {
+        "title": "Matt Pocock 开源工程化 Agent Skills 集合",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/mattpocock/skills",
+        "summary": "知名开发者 Matt Pocock 开源日常自用的 .agents/skills 技能库。不同于接管全流程的重型框架，这批轻量级 Skill 聚焦真实工程开发，让开发者保留控制权并降低复杂调试难度。",
+        "titleEn": "Matt Pocock Open-Sources Production Engineering Agent Skills",
+        "summaryEn": "Developer Matt Pocock open-sourced his daily .agents/skills collection for real engineering workflows. Unlike heavy frameworks that take over the entire process, these lightweight skills keep developers in control and simplify debugging."
+      },
+      {
+        "title": "Impeccable 为编程智能体注入设计审查技能",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/pbakaus/impeccable",
+        "summary": "开发者只需运行 npx impeccable install 即可免账号为编程工具安装 UI 审查技能。它通过精细化打磨、设计评审与审计指令，帮助编码智能体在上线前自动清除粗制滥造的“AI 味”界面。",
+        "titleEn": "Impeccable Brings Design Critique Skills to Coding Agents",
+        "summaryEn": "Run npx impeccable install without an account to equip coding tools with design-vocabulary skills. Using polish, critique, and audit workflows, it helps coding agents catch and eliminate generic AI slop before shipping."
+      },
+      {
+        "title": "Agent Sprite Forge 用技能直出 2D 游戏素材",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/0x0funky/agent-sprite-forge",
+        "summary": "这款开源技能包适配 Claude Code、Codex 与 Grok 等客户端，无需额外 API Key 即可将自然语言转化为 2D 角色动作、地图乃至可玩网页游戏，大幅降低了独立开发者的原型验证门槛。",
+        "titleEn": "Agent Sprite Forge Turns Agent Requests into 2D Game Assets",
+        "summaryEn": "Supporting Claude Code, Codex, Grok, and Antigravity without extra API keys, this skill pack turns prompts into 2D sprites, animations, maps, and playable browser games, lowering prototyping costs for indie devs."
+      },
+      {
+        "title": "Cursor 发布官方插件规范与首批开发者插件",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/cursor/plugins",
+        "summary": "Cursor 开源官方插件仓库及 plugin.json 清单规范，支持以独立目录封装面向主流开发工具、框架与 SaaS 产品的扩展，并上线技能图谱、练习规划等首批内置工具，标志其生态走向标准化。",
+        "titleEn": "Cursor Releases Official Plugin Spec and Developer Integrations",
+        "summaryEn": "Cursor open-sourced its official plugin specification using standalone .cursor-plugin/plugin.json manifests alongside initial integrations for developer tools, frameworks, and SaaS products, marking a push toward standardized ecosystem extensibility."
+      },
+      {
+        "title": "阿里发布 Qwen Image 3.5 与语音模型 Audio 4",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-the-1-tts-model-qwen-audio-4-but-no-lo/",
+        "summary": "阿里推出图像模型 Qwen Image 3.5（榜单排名第三）及语音合成模型 Qwen Audio 4（排名第一），但在性能登顶的同时转向闭源发布。核心多模态能力闭源或将影响依赖其本地部署的开发者路线。",
+        "titleEn": "Alibaba Ships Qwen Image 3.5 and Audio 4, Shifts Away From Open",
+        "summaryEn": "Alibaba released Qwen Image 3.5, ranking #3 in image generation, and Qwen Audio 4, ranking #1 in TTS, while shifting away from open weights. This closed-source pivot impacts developers relying on local Qwen deployments."
+      },
+      {
+        "title": "面壁开源无分词器多语种语音模型 VoxCPM2",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/OpenBMB/VoxCPM",
+        "summary": "OpenBMB 推出 VoxCPM2 语音合成系统，采用无分词器架构直接生成连续语音表征，支持多语言生成、创意音色设计与高保真声音克隆，为语音应用开发者提供了新的开源基座选择。",
+        "titleEn": "OpenBMB Open-Sources Tokenizer-Free TTS Model VoxCPM2",
+        "summaryEn": "OpenBMB released VoxCPM2, a tokenizer-free text-to-speech system generating continuous speech representations directly. Supporting multilingual synthesis, voice design, and realistic cloning, it offers a strong open-source alternative for voice app builders."
+      },
+      {
+        "title": "研究揭示开发者常盲选编程智能体的推荐选项",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.49042",
+        "summary": "论文分析了 SWE-chat 等平台超 2.1 万次智能体反问记录，发现开发者在面对多选确认菜单时极易直接采纳智能体排在首位的“推荐项”。提示开发者在设计 Agent 交互时需警惕诱导确认偏差。",
+        "titleEn": "Study Shows Developers Blindly Pick Coding Agents' First Option",
+        "summaryEn": "Analyzing 21,289 clarifying questions across 3,000+ users on SWE-chat and Agent Arena, researchers found coding agent users overwhelmingly pick the agent's first listed option. This warns agent builders against confirmation bias in multi-choice UX."
+      },
+      {
+        "title": "DuplexKV 优化全双工语音模型显存缓存淘汰",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.29415",
+        "summary": "全双工语音对话模型即使在静默期也会持续累积 KV 缓存导致显存随时间膨胀。该研究基于 MiniCPM-o 4.5 等模型提出了基于内容与说话人属性的淘汰策略，帮助实时语音应用降低长对话内存瓶颈。",
+        "titleEn": "DuplexKV Optimizes KV Cache Eviction in Full-Duplex Speech Models",
+        "summaryEn": "Full-duplex speech models grow their KV cache continuously over session time, even during silence. Studying MiniCPM-o 4.5 and Raon-SpeechChat, DuplexKV introduces content- and speaker-aware eviction rules to curb memory bottlenecks in real-time voice apps."
+      }
+    ],
+    "jasonSays": "Cursor 开放插件规范与实战型 Agent Skills 涌现推动工程化落地，而阿里旗舰图像语音模型转向闭源也影响开发者选型。",
+    "jasonSaysEn": "Cursor's new plugin spec and open-source engineering Agent Skills signal maturing workflows, while Alibaba's closed-source shift for top Qwen models reshapes local deployment choices.",
+    "filename": "2027-01-01.md",
+    "coverImage": "/news/2027-01-01.png",
+    "coverImageEn": "/news/en/2027-01-01.png",
+    "coverWebp": "/news/2027-01-01.webp",
+    "coverWebpEn": "/news/en/2027-01-01.webp"
+  },
+  {
     "slug": "2026-12-31",
     "date": "2026-12-31",
     "title": "AI 快讯 · 12月31日",
