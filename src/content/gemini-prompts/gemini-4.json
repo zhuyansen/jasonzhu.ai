@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2027-01-01T01:44:53.302Z",
- "statsCheckedAt": "2026-12-30T01:19:49.333Z",
+ "updatedAt": "2027-01-01T04:03:16.394Z",
+ "statsCheckedAt": "2026-12-31T01:19:37.322Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -16864,6 +16864,60 @@
      "width": 3840,
      "height": 1928,
      "durationSec": 8
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2138008315003359406",
+   "url": "https://x.com/0xWast3/status/2138008315003359406",
+   "author": {
+    "handle": "0xWast3",
+    "name": "wast3"
+   },
+   "postedAt": "2026-12-29T20:24:39.000Z",
+   "addedAt": "2027-01-01",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [],
+   "category": "scene3d",
+   "title": {
+    "zh": "交互式 3D 核糖体拼装器",
+    "en": "Interactive 3D ribosome builder"
+   },
+   "summary": {
+    "zh": "创作者使用 Gemini 4 Neon 构建了一个名为 Subunit 的 3D 核糖体组装工具，允许用户从不同的生物组件中拼装定制的核糖体。",
+    "en": "The creator built Subunit, a 3D tool using Gemini 4 Neon that allows users to assemble custom ribosomes by combining various biological components."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Spline Arena"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 20869,
+    "likes": 325,
+    "replies": 13,
+    "reposts": 62,
+    "bookmarks": 209,
+    "checkedAt": "2026-12-31T01:19:37.322Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138007366960373760/vid/avc1/720x900/oMRTJ3OZTYP3uVuP.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138007366960373760/img/kFj1UO2TKQZonL3H.jpg",
+     "width": 2160,
+     "height": 2700,
+     "durationSec": 23
     }
    ],
    "evidence": {
