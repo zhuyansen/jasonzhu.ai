@@ -1,5 +1,82 @@
 [
   {
+    "slug": "2027-01-02",
+    "date": "2027-01-02",
+    "title": "AI 快讯 · 1月2日",
+    "items": [
+      {
+        "title": "MinerU 适配智能体技能，复杂文档直出大模型格式",
+        "source": "GitHub Trending",
+        "category": "Skills 生态",
+        "url": "https://github.com/opendatalab/MinerU",
+        "summary": "开源工具 MinerU 提供智能体技能规范，可将 PDF、Office 及扫描件高精度转为 Markdown 与 JSON。对开发者而言，它能直接嵌入 Agent 工作流并保留公式表格，显著降低长文档解析与知识库构建成本。",
+        "titleEn": "MinerU Adds Agent Skill for LLM-Ready Document Parsing",
+        "summaryEn": "Open-source parser MinerU now ships with an agent skill specification to convert PDFs, Office files, and scans into LLM-ready Markdown and JSON. Developers can plug it directly into agentic workflows while preserving tables, formulas, and source citations."
+      },
+      {
+        "title": "Grok 5 登顶知识工作与科研榜，综合排名升至第三",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-grok-5/",
+        "summary": "Grok 5 击败 Neon 升至综合第三，拿下知识工作、AI 研究与 FrontierRSI 榜首，助 SpaceXSI 重回前沿。但评测也留有悬念：若剔除 Claude 拒答的四项任务，其第一名是否稳固仍存争议。",
+        "titleEn": "Grok 5 Beats Neon, Tops Knowledge Work and AI Research",
+        "summaryEn": "Grok 5 surpassed Neon to claim #3 overall and #1 in knowledge work, AI research, and FrontierRSI, putting SpaceXSI back on the frontier. Analysts note an open question on whether its lead holds if four tasks refused by Claude are excluded."
+      },
+      {
+        "title": "阿里 Qwen 图像与语音新模型冲进前三，却放弃开源",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+        "summary": "Latent Space 盘点显示，阿里 Qwen Image 3.5 与 Audio 4 分别拿下图像榜第三和语音合成榜第一，性能跻身顶尖行列。但值得关注的是两款模型均不再开源，开发者在本地私有化部署上面临新的路线调整。",
+        "titleEn": "Alibaba Qwen Image 3.5 and Audio 4 Rank Top Three, Go Closed",
+        "summaryEn": "Latent Space highlights that Alibaba's newly shipped Qwen Image 3.5 and Audio 4 reached #3 in image generation and #1 in TTS benchmarks. Crucially, the models are no longer open-weight, signaling a strategic shift for teams relying on self-hosted Qwen releases."
+      },
+      {
+        "title": "开源 AI 渗透测试工具 Shannon 支持代码分支直扫",
+        "source": "GitHub Trending",
+        "category": "AI 工具动态",
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "summary": "Shannon 是面向 Web 与 API 的自主 AI 渗透测试工具，能分析源码并执行真实漏洞利用。新版支持 Git 工作树直扫、扫描限流及 OpenAI 权限预检，助力开发团队在上线前拦截安全漏洞。",
+        "titleEn": "AI Pentester Shannon Adds Git Worktree Scanning and Limits",
+        "summaryEn": "Shannon is an autonomous AI pentester that analyzes Web and API source code and executes real exploits to prove vulnerabilities pre-production. Recent updates add direct Git worktree scanning, run limits for slower endpoints, and upfront OpenAI cyber access checks."
+      },
+      {
+        "title": "医疗 AI 智能体深入一线：账单结算与保险攻防战打响",
+        "source": "Latent Space",
+        "category": "AI 工具动态",
+        "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+        "summary": "Commure 在 Latent Space 分享了医疗 AI 智能体实战：风投 General Catalyst 豪掷 5.15 亿美元收购医院系统作试验田，智能体正接管医疗账单结算，迫使保险公司也部署同类智能体展开博弈。",
+        "titleEn": "How AI Agents Are Reshaping Healthcare Billing and Insurer Battles",
+        "summaryEn": "Commure's Dhruv Parthasarathy detailed how AI agents are taking over complex healthcare billing workflows, backed by General Catalyst's $515M hospital system acquisition as a live test bed, prompting insurance providers to deploy counter-agents of their own."
+      },
+      {
+        "title": "RII 免训练抑制旧记忆干扰，让模型准确输出最新事实",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.48018",
+        "summary": "面对上下文中多次变更的事实，大模型常因前摄干扰错报旧值。该论文提出免训练的检索诱导抑制（RII）注意力机制，无需微调或标注即可屏蔽冲突记忆，能直接帮助多轮对话与状态管理应用的开发者显著降低事实错误率。",
+        "titleEn": "Training-Free Attention Fix Stops LLMs From Repeating Outdated Facts",
+        "summaryEn": "When facts update across long contexts, LLMs often output stale values due to proactive interference, which prompting rarely fixes. This paper introduces Retrieval-Induced Inhibition (RII), a training-free attention adjustment that suppresses competing memories, helping developers build more reliable stateful agents."
+      },
+      {
+        "title": "MetaEnv 提出智能体原生优化，重塑软件交互环境",
+        "source": "HuggingFace Papers",
+        "category": "AI 论文",
+        "url": "https://huggingface.co/papers/2612.39189",
+        "summary": "现有研究多让智能体硬性适应人类界面，MetaEnv 则提出“智能体世界优化”新范式，主张反向改造软件环境以匹配智能体能力。这对工程开发者极具启发：构建契合 AI 约束的原生环境，往往比单纯打磨提示词更高效。",
+        "titleEn": "MetaEnv Proposes Adapting Software Environments to Fit AI Agents",
+        "summaryEn": "Rather than forcing AI agents to struggle with human-centric interfaces, MetaEnv introduces Agentic World Optimization to adapt existing environments to agent constraints. For developers, it underscores that designing agent-native tooling and environments can yield larger gains than tuning agents alone."
+      }
+    ],
+    "jasonSays": "前沿模型竞争与闭源分化并行，开源安全测试、医疗结算智能体及免训练防遗忘等工程实践正加速 AI 落地。",
+    "jasonSaysEn": "While frontier model rankings and closed-source shifts continue, practical engineering around autonomous security testing, healthcare billing agents, and training-free memory fixes is accelerating real-world AI adoption.",
+    "filename": "2027-01-02.md",
+    "coverImage": "/news/2027-01-02.png",
+    "coverImageEn": "/news/en/2027-01-02.png",
+    "coverWebp": "/news/2027-01-02.webp",
+    "coverWebpEn": "/news/en/2027-01-02.webp"
+  },
+  {
     "slug": "2027-01-01",
     "date": "2027-01-01",
     "title": "AI 快讯 · 1月1日",
