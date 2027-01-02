@@ -27,6 +27,10 @@ on:
         description: "开头多写一段话（可选，英文纯文本）"
         required: false
         default: ""
+      exclude:
+        description: "这一期不放的作品：编号或详情页网址，逗号分隔（可选）；后面的顺延"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -60,6 +64,7 @@ jobs:
           ISSUE: ${{ inputs.issue }}
           DAYS: ${{ inputs.days }}
           NOTE: ${{ inputs.note }}
+          EXCLUDE: ${{ inputs.exclude }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

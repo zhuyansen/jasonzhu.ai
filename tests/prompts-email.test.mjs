@@ -40,6 +40,48 @@ test("selectIssue takes the most-viewed works with a prompt that were added insi
   assert.equal(section.items[0].views, 900);
 });
 
+test("selectIssue leaves out excluded works and the next most-viewed one moves up", () => {
+  const cases = [1, 2, 3, 4, 5, 6].map((n) => work({ id: String(n), stats: { views: 1000 - n }, addedAt: "2026-12-20" }));
+  const libraries = [lib1(cases), lib1([work({ id: "77" })], { key: "astra", path: "gpt-6-3-astra", take: 3 })];
+  const [claude, astra] = lib.selectIssue({ libraries, today: "2026-12-24", exclude: ["3"] });
+  assert.deepEqual(claude.items.map((i) => i.id), ["1", "2", "4", "5", "6"]);
+  assert.deepEqual(claude.excluded, [{ id: "3", title: "Spider-Verse style swinging game" }]);
+  assert.deepEqual(astra.excluded, []);
+  // 编号是数字也认；不在候选里的编号不影响结果，也不算进 excluded
+  const [again] = lib.selectIssue({ libraries, today: "2026-12-24", exclude: [3, "999"] });
+  assert.deepEqual(again.items.map((i) => i.id), ["1", "2", "4", "5", "6"]);
+  assert.deepEqual(again.excluded.map((x) => x.id), ["3"]);
+  // 不传 exclude 和以前一样
+  assert.deepEqual(lib.selectIssue({ libraries, today: "2026-12-24" })[0].items.map((i) => i.id), ["1", "2", "3", "4", "5"]);
+  assert.deepEqual(lib.selectIssue({ libraries, today: "2026-12-24" })[0].excluded, []);
+});
+
+test("selectIssue can leave a library short of an issue when too many works are excluded", () => {
+  const cases = [1, 2, 3].map((n) => work({ id: String(n) }));
+  const sections = lib.selectIssue({ libraries: [lib1(cases)], today: "2026-12-24", exclude: ["2"] });
+  assert.equal(sections[0].items.length, 2);
+  assert.equal(lib.enoughToSend(sections), false);
+});
+
+test("parseExclude reads ids and links that end in an id, and reports what it can't read", () => {
+  assert.deepEqual(lib.parseExclude(""), { ids: [], bad: [] });
+  assert.deepEqual(lib.parseExclude(undefined), { ids: [], bad: [] });
+  assert.deepEqual(lib.parseExclude("2135978737770680704"), { ids: ["2135978737770680704"], bad: [] });
+  assert.deepEqual(
+    lib.parseExclude(
+      "https://jasonzhu.ai/en/prompts/claude-opus-5-5/2135978737770680704, https://x.com/someone/status/2131870709098107222?s=20\n2135100519911719021，https://jasonzhu.ai/zh/prompts/gpt-6-3-astra/2137298149421310306/",
+    ),
+    { ids: ["2135978737770680704", "2131870709098107222", "2135100519911719021", "2137298149421310306"], bad: [] },
+  );
+  // 同一个编号写两遍只算一个
+  assert.deepEqual(lib.parseExclude("2135978737770680704 2135978737770680704").ids, ["2135978737770680704"]);
+  // 认不出来的留在 bad 里，调用方据此报错：库名、太短的数字、没有编号的网址、夹了别的字符的
+  assert.deepEqual(lib.parseExclude("claude-opus-5-5, 12345, https://jasonzhu.ai/en/prompts, 2135978737770680704x"), {
+    ids: [],
+    bad: ["claude-opus-5-5", "12345", "https://jasonzhu.ai/en/prompts", "2135978737770680704x"],
+  });
+});
+
 test("selectIssue reads the poster from either library's media shape and reports library totals", () => {
   const cases = [
     work({ id: "1", video: undefined, media: [{ type: "video", poster: "https://pbs.twimg.com/b.jpg" }] }),

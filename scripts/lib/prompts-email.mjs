@@ -24,17 +24,22 @@ export function formatViews(n) {
 /**
  * 每个库挑出这一期的作品。libraries: [{ key, path, name, take, cases }]，cases 是库的源数据（src/content/…json 的 cases）。
  * 入选条件：有提示词（才有详情页）、有英文标题、addedAt 在 today 往前 days 天之内（含两端）；按浏览量取前 take 个。
+ * exclude：这一期不放的作品编号（2027-01-02 起）。它们不占名额，后面的顺延；每个库返回的 excluded 是这次真被拿掉的候选。
  * isNew：这个库的第一个作品入库不到 30 天，邮件里当「新库」介绍。
  */
-export function selectIssue({ libraries, today, days = 14 }) {
+export function selectIssue({ libraries, today, days = 14, exclude = [] }) {
   const end = day(today);
   const start = end - days * DAY;
+  const skip = new Set([...exclude].map(String));
   return libraries.map((lib) => {
     const withPrompt = lib.cases.filter((c) => c.prompt);
     const firstAdded = lib.cases.reduce((min, c) => (c.addedAt && day(c.addedAt) < min ? day(c.addedAt) : min), Infinity);
-    const items = withPrompt
+    const candidates = withPrompt
       .filter((c) => c.title?.en && c.addedAt && day(c.addedAt) >= start && day(c.addedAt) <= end)
-      .sort((a, b) => (b.stats?.views || 0) - (a.stats?.views || 0))
+      .sort((a, b) => (b.stats?.views || 0) - (a.stats?.views || 0));
+    const excluded = candidates.filter((c) => skip.has(String(c.id))).map((c) => ({ id: String(c.id), title: c.title.en }));
+    const items = candidates
+      .filter((c) => !skip.has(String(c.id)))
       .slice(0, lib.take)
       .map((c) => ({
         id: String(c.id),
@@ -45,8 +50,23 @@ export function selectIssue({ libraries, today, days = 14 }) {
         poster: c.video?.poster || (c.media || []).find((m) => m.poster)?.poster || "",
         url: `${SITE}/en/prompts/${lib.path}/${c.id}`,
       }));
-    return { key: lib.key, path: lib.path, name: lib.name, items, works: lib.cases.length, withPrompt: withPrompt.length, isNew: end - firstAdded <= 30 * DAY };
+    return { key: lib.key, path: lib.path, name: lib.name, items, excluded, works: lib.cases.length, withPrompt: withPrompt.length, isNew: end - firstAdded <= 30 * DAY };
   });
+}
+
+/**
+ * EXCLUDE 的输入 → 作品编号。逗号或空白分隔；每一段是编号，或者以编号结尾的网址（站内详情页、X 原帖都行）。
+ * bad 是认不出编号的片段：调用方要报错停住，不能当成没填照发。
+ */
+export function parseExclude(text) {
+  const ids = [];
+  const bad = [];
+  for (const part of String(text ?? "").split(/[\s,，、]+/).filter(Boolean)) {
+    const m = part.match(/^(?:https?:\/\/\S*\/)?(\d{6,25})(?:[/?#]\S*)?$/);
+    if (m) ids.push(m[1]);
+    else bad.push(part);
+  }
+  return { ids: [...new Set(ids)], bad };
 }
 
 /** 第一个库至少 3 个新提示词才值得发一封 */
