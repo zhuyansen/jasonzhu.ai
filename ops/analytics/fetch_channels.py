@@ -22,6 +22,9 @@ MIN_USD = 1.0   # 主通道一天约 0.1 美元，低于 1 美元时还够用一
 # 周面板一次约 $5.5（12-01 那次 657 个回答 $5.47），不到 $1 才报就晚了。低于这个数还够跑大约两次周面板
 DATAFORSEO_MIN_USD = 12.0
 DATAFORSEO_BALANCE = "https://api.dataforseo.com/v3/appendix/user_data"
+# Glasser 另算：整个工作区一天约 $1（出海选品周报、GEO 周面板的 Bing 查询，别的项目也在用这个工作区）。
+# 以前用 MIN_USD（$1），等它报的时候周报已经跑不了；低于 $10 还够用一周多，留出去 Glasser 后台充值的时间（2027-01-02 起）
+GLASSER_MIN_USD = 10.0
 MIN_XDATA_CREDITS = 5000   # xdataapi.io 主通道：1 credit/条，低于 5,000 条时提前告警
 
 
@@ -191,7 +194,8 @@ def main():
     add_balance("DataForSEO 直连", "GEO 周面板、AI 推荐月榜、实体检查器高级版", "DATAFORSEO_B64", dataforseo_balance, DATAFORSEO_MIN_USD)
     # Glasser 负责 DataForSEO 网关；X 数据不依赖是否配置 Glasser。
     if secret("GLASSER_API_KEY"):
-        add_balance("Glasser · DataForSEO 网关", "出海选品周报（seller-weekly）", "GLASSER_API_KEY", glasser_balance)
+        add_balance("Glasser · DataForSEO 网关", "出海选品周报（seller-weekly）、GEO 周面板的 Bing 查询", "GLASSER_API_KEY",
+                    glasser_balance, GLASSER_MIN_USD)
     add_xdata_balance()
     if not checks:
         return save("channels", {"ok": False, "skipped": True, "reason": "没配任何模型通道的 key"})

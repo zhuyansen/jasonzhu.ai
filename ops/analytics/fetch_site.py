@@ -22,7 +22,10 @@ WORKFLOWS = {"daily-news.yml": "快讯采集", "opus-prompts-daily.yml": "提示
              "seller-weekly.yml": "卖家周报", "referral-monthly.yml": "引荐月报",
              "indexnow.yml": "IndexNow 推送", "ai-visibility-monthly.yml": "GEO 月榜"}
 AWESOME = "zhuyansen/awesome-opus-5.5-video"
-AWESOME_REPOS = ("zhuyansen/awesome-opus-5.5-video", "zhuyansen/awesome-chatgpt-images-2.6", "zhuyansen/awesome-gemini-4-prompts")
+AWESOME_REPOS = ("zhuyansen/awesome-opus-5.5-video", "zhuyansen/awesome-chatgpt-images-2.6", "zhuyansen/awesome-gemini-4-prompts",
+                 "zhuyansen/awesome-astra6-3-videos")
+# 日报列 star 的仓库（和上次日报比涨了多少）。Astra 合集 2027-01-02 加：12-28/29 越南 Facebook 那波流量就是从它起来的
+STAR_REPOS = ("zhuyansen/awesome-opus-5.5-video", "zhuyansen/awesome-astra6-3-videos")
 
 # 定时触发（2026-11-09 起）：Vercel Cron 按点调 /api/cron/<job>（src/app/api/cron/[job]/route.ts），它再手动触发工作流；
 # GitHub 自己的 schedule 只当备用（常晚几个小时）。看每个任务最近一个该触发的点：点后第一次运行是不是手动触发（workflow_dispatch）、
@@ -407,8 +410,25 @@ def awesome():
             repos.append({"repo": rname.split("/")[-1], "conclusion": rlast and rlast["conclusion"], "at": rlast and rlast["created_at"]})
         except Exception as e:  # noqa: BLE001
             repos.append({"repo": rname.split("/")[-1], "error": str(e)[:120]})
+    # star 数和上次日报比：快照放在 state/（和提示词库作品数一样）；哪个仓库这次没查到，快照里留它上次的数
+    snap = os.path.join(STATE, "awesome_stars.json")
+    prev = json.load(open(snap)) if os.path.exists(snap) else {}
+    now = dict(prev)
+    starred = []
+    for rname in STAR_REPOS:
+        name = rname.split("/")[-1]
+        try:
+            info = repo if rname == AWESOME else gh(f"repos/{rname}")
+            stars = info["stargazers_count"]
+            starred.append({"repo": name, "stars": stars, "forks": info["forks_count"],
+                            "delta": stars - prev[name] if name in prev else None})
+            now[name] = stars
+        except Exception as e:  # noqa: BLE001
+            starred.append({"repo": name, "error": str(e)[:120]})
+    os.makedirs(STATE, exist_ok=True)
+    json.dump(now, open(snap, "w"))
     return {"stars": repo["stargazers_count"], "forks": repo["forks_count"], "pushed_at": repo["pushed_at"],
-            "sync": last and {"conclusion": last["conclusion"], "at": last["created_at"]}, "repos": repos}
+            "sync": last and {"conclusion": last["conclusion"], "at": last["created_at"]}, "repos": repos, "starred": starred}
 
 
 def sitemap():
