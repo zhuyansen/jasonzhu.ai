@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/Link";
 import CopyPrompt from "../claude-opus-5-5/CopyPrompt";
 import CaseMedia from "../chatgpt-images-2-6/CaseMedia";
@@ -59,9 +59,21 @@ export default function AstraLibraryClient({ lang, initial, total, withPrompt, c
   const pill = (active: boolean) =>
     `px-2.5 py-1 rounded-lg text-xs border transition-colors ${active ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"}`;
   const reset = () => setShown(PAGE);
+  // 卡片上的题材、推理档位标签也能筛（2027-01-02 起）：Clarity 这页 18% 的会话有死点击，
+  // 这几个小圆角标签和顶部的筛选按钮长得一样，以前点了没反应。再点一次已选中的标签 = 看全部。
+  // 筛完筛选栏在屏幕上方看不见时滚回去，让人看到选中了什么（吸顶导航 64px，外层 scroll-mt-20 留位置）
+  const top = useRef<HTMLDivElement>(null);
+  const filterFromCard = (apply: () => void) => {
+    apply();
+    reset();
+    const el = top.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+  };
 
   return (
-    <div>
+    <div ref={top} className="scroll-mt-20">
       {/* 题材 */}
       <div className="flex flex-wrap gap-2 mb-3">
         <button className={chip(category === "all")} onClick={() => { setCategory("all"); reset(); }}>
@@ -137,7 +149,14 @@ export default function AstraLibraryClient({ lang, initial, total, withPrompt, c
                 </div>
                 <div className="p-4 flex flex-col gap-2 flex-1">
                   <div className="flex items-center gap-2 text-xs text-gray-400">
-                    <span className="px-2 py-0.5 rounded-full bg-gray-50 text-gray-600">{astraCategoryLabel(c.category, lang)}</span>
+                    <button
+                      type="button"
+                      onClick={() => filterFromCard(() => setCategory(category === c.category ? "all" : c.category))}
+                      title={category === c.category ? (isZh ? "看全部题材" : "Show all categories") : (isZh ? `只看「${astraCategoryLabel(c.category, lang)}」` : `Show only ${astraCategoryLabel(c.category, lang)}`)}
+                      className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${category === c.category ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-200 hover:text-gray-900"}`}
+                    >
+                      {astraCategoryLabel(c.category, lang)}
+                    </button>
                     <span>{formatCount(c.stats.views, lang)} {isZh ? "播放" : "views"}</span>
                     <span>♥ {formatCount(c.stats.likes, lang)}</span>
                     <span className="ml-auto shrink-0" title={isZh ? `发帖 ${c.postedAt.slice(0, 10)} · ${c.addedAt || ""} 收录` : `Posted ${c.postedAt.slice(0, 10)} · added ${c.addedAt || ""}`}>
@@ -145,7 +164,18 @@ export default function AstraLibraryClient({ lang, initial, total, withPrompt, c
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    {(c.efforts.length ? c.efforts : [undefined]).map((m) => <span key={m || "astra"} className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">{astraModelLabel(m)}</span>)}
+                    {/* 没写推理档位的只有模型名，没东西可筛，照旧是标签 */}
+                    {c.efforts.length ? c.efforts.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => filterFromCard(() => setEffort(effort === m ? "all" : m))}
+                        title={effort === m ? (isZh ? "看全部档位" : "Show all effort levels") : (isZh ? `只看推理档位 ${m}` : `Show only ${m} effort`)}
+                        className={`px-2 py-0.5 rounded-full font-medium transition-colors cursor-pointer ${effort === m ? "bg-blue-600 text-white" : "bg-blue-50 text-blue-700 hover:bg-blue-100"}`}
+                      >
+                        {astraModelLabel(m)}
+                      </button>
+                    )) : <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium">{astraModelLabel()}</span>}
                     {c.rivals.length > 0 && <span className="text-gray-400">vs {c.rivals.map((r) => RIVAL_LABEL[r]).join(" · ")}</span>}
                   </div>
                   {c.prompt ? (
@@ -158,7 +188,10 @@ export default function AstraLibraryClient({ lang, initial, total, withPrompt, c
                   </a>
                   {c.prompt ? (
                     <>
-                      <p className="text-sm text-gray-600 line-clamp-3 whitespace-pre-line break-words">{c.prompt.excerpt}</p>
+                      {/* 提示词摘要也进详情页：和标题、「Full prompt」同一个地址 */}
+                      <Link href={href} className="group/excerpt block">
+                        <p className="text-sm text-gray-600 line-clamp-3 whitespace-pre-line break-words group-hover/excerpt:text-gray-900">{c.prompt.excerpt}</p>
+                      </Link>
                       <div className="flex flex-wrap gap-1.5 text-[11px]">
                         {c.group && <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">{isZh ? `同款提示词 · ${c.group.size} 个作品` : `Same prompt · ${c.group.size} works`}</span>}
                         {c.referenceAssets && <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">{isZh ? "需自备素材" : "Needs your own assets"}</span>}
