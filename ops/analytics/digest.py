@@ -197,7 +197,12 @@ if site.get("ok"):
                 alerts.append(f"GitHub 合集 {r['repo']} 状态没查到：{r['error']}")
             elif r.get("conclusion") not in ("success", "skipped", None):
                 alerts.append(f"GitHub 合集 {r['repo']} 同步最近一次 {r.get('conclusion')}")
-        health.append(f"⭐ awesome-opus-5.5-video {aw['stars']:,} stars · {aw['forks']} forks")
+        for r in aw.get("starred") or [{"repo": "awesome-opus-5.5-video", "stars": aw["stars"], "forks": aw["forks"]}]:
+            if r.get("error"):
+                alerts.append(f"GitHub 合集 {r['repo']} 的 star 没查到：{r['error']}")
+                continue
+            d = f"，star 较上次日报 {r['delta']:+d}" if r.get("delta") is not None else ""
+            health.append(f"⭐ {r['repo']} {r['stars']:,} stars · {r['forks']} forks{d}")
     sm = site.get("sitemap")
     if sm:
         if not sm["ok"]:
