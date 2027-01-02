@@ -3,8 +3,8 @@
  "model": "Gemini 4",
  "released": "2026-10-14T00:00:00Z",
  "threshold": 5000,
- "updatedAt": "2027-01-01T04:03:16.394Z",
- "statsCheckedAt": "2026-12-31T01:19:37.322Z",
+ "updatedAt": "2027-01-02T01:42:32.794Z",
+ "statsCheckedAt": "2027-01-02T01:18:10.321Z",
  "inclusionRule": "Original post by the creator, media attached, >= 5000 views on that post, and the creator's own text says Gemini 4 (Argon, Carbon, Hydrogen, Krypton, Pro...) built it in code; same-prompt comparisons against other models included. Seeded on 2026-11-16 from the Claude 5.5 library. Later posts that embed another account's upload are excluded.",
  "cases": [
   {
@@ -15411,6 +15411,63 @@
      "width": 1620,
      "height": 1080,
      "durationSec": 35
+    }
+   ],
+   "evidence": {
+    "via": "daily",
+    "seed": false,
+    "modelAttribution": "creator-stated, not independently reproduced"
+   }
+  },
+  {
+   "id": "2138777562868228319",
+   "url": "https://x.com/JasonTurco/status/2138777562868228319",
+   "author": {
+    "handle": "JasonTurco",
+    "name": "Jason Turco"
+   },
+   "postedAt": "2026-12-31T23:21:22.000Z",
+   "addedAt": "2027-01-02",
+   "lang": "en",
+   "kind": "work",
+   "models": [
+    "gemini-4"
+   ],
+   "rivals": [
+    "gpt"
+   ],
+   "category": "game",
+   "title": {
+    "zh": "宝可梦黑 Unity 版战斗系统更新",
+    "en": "Pokemon Black Unity battle system update"
+   },
+   "summary": {
+    "zh": "展示了基于 Unity 的《宝可梦黑》更新战斗系统，包含 120 FPS 竞技场、光束对撞和冲击帧，由 Gemini 4 Neon 编排 Astra 6.3 构建。",
+    "en": "Showcased an updated Pokemon Black Unity battle system with 120 FPS arenas, beam clashes, and impact frames, built in Astra 6.3 orchestrated by Gemini 4 Neon."
+   },
+   "prompt": null,
+   "referenceAssets": false,
+   "tools": [
+    "Unity",
+    "Astra 6.3"
+   ],
+   "resources": [],
+   "stats": {
+    "views": 23672,
+    "likes": 560,
+    "replies": 20,
+    "reposts": 37,
+    "bookmarks": 168,
+    "checkedAt": "2027-01-02T01:18:10.321Z"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138777406542434304/vid/avc1/1280x720/utKN-X3kUM9jCKNx.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138777406542434304/img/R5TDv2CQbdB-BFot.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 69
     }
    ],
    "evidence": {

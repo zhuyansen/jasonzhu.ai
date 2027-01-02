@@ -1,1 +1,283 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2138579055360225730",
+   "url": "https://x.com/0xmurasame/status/2138579055360225730",
+   "handle": "0xmurasame",
+   "name": "Murasame",
+   "followers": 539,
+   "verified": true,
+   "createdAt": "2026-12-31T10:12:34.000Z",
+   "lang": "en",
+   "text": "This is f*cking insane. Grok 5 vs Claude Opus 5.6 vs GPT-6.3 Astra vs Gemini 4 Neon:\n\nSame prompt. Same live 3D sci-fi first-person shooter arena with glowing energy pulses and hovering target drones built from scratch in under an hour.\n\nGrok 5: $1 and 2 minutes.\nGemini 4 Neon: $54 and 33 minutes.\n\nGrok 5 → Claude Opus 5.6 → GPT-6.3 Astra → Gemini 4 Neon\n\nGrok 5 built mirror-slick neon cyber corridors, bright cyan plasma trails, holographic drone bursts and dynamic volumetric sparks. Gemini 4 Neon charged $54 for a plastic Lego toy bot sitting on a blue mat 😭\n\nIn this comparison, Grok 5 was 54x cheaper and 16x faster\n\nImagine paying $54 and waiting 33 minutes for a plastic Lego toy bot sitting on a blue mat 💀",
+   "links": [],
+   "views": 88918,
+   "likes": 491,
+   "replies": 37,
+   "reposts": 29,
+   "quotes": 8,
+   "bookmarks": 160,
+   "conversationId": "2138579055360225730",
+   "quoted": {
+    "id": "2135324556688511312",
+    "handle": "m4lkxx",
+    "text": "Opus 5.6 is the best model for 3D motion, but 99% of people still prompt it like 5.5\n\nget 100% out of it with the right studio: Claude 3D Builds, Blender 5.2, Three.js, HyperFrames, Unreal 5.9\n\nI broke down the 7-level setup + 7 agents below ↓ https://x.com/i/article/2135302107720826880"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138548020887117824/vid/avc1/720x720/xJwlZMEAB4kkOA1G.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138548020887117824/img/yjAav0zxxeB2HYvW.jpg",
+     "width": 1080,
+     "height": 1080,
+     "durationSec": 14
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:18:10.321Z"
+  },
+  "classified": {
+   "id": "2138579055360225730",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Grok 5",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra"
+   ],
+   "title_en": "3D sci-fi FPS arena with target drones",
+   "title_zh": "3D 科幻第一人称射击竞技场与无人机",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138579055360225730",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Grok 5",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra"
+   ],
+   "summary_en": "Compared Grok 5, Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Neon on a 3D sci-fi FPS arena. Grok 5 was fastest and cheapest ($1, 2 min), while Gemini 4 Neon took 33 min ($54).",
+   "summary_zh": "对比了 Grok 5、Claude Opus 5.6、GPT-6.3 Astra 和 Gemini 4 Neon 生成 3D 科幻第一人称射击场的效果。Grok 5 速度最快、成本最低（1 美元，2 分钟），而 Gemini 4 Neon 耗时 33 分钟、花费 54 美元。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.72)",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.72,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.72)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:18:10.321Z"
+ },
+ {
+  "candidate": {
+   "id": "2138750715749421178",
+   "url": "https://x.com/leploutos/status/2138750715749421178",
+   "handle": "leploutos",
+   "name": "Le PLOUTOS",
+   "followers": 9398,
+   "verified": true,
+   "createdAt": "2026-12-31T21:34:41.000Z",
+   "lang": "fr",
+   "text": "J'ai eu accès à Grok 5\n\nJe l'ai confronté à Claude Opus 5.6, GPT-6.3 Astra et Gemini 4 Neon sur 8 tâches très visuelles en one-shot (zéro asset externe) : 4 scènes 3D ray-tracées en Python dans Blender 5.3 Cycles, un shader GLSL pur, une console UI, un SVG technique et une infographie.\n\nGrok 5 est ultra-puissant et ultra-rapide. Il joue d'emblée au niveau de Claude Opus 5.6 en 3D comme en code visuel, tout en étant régulièrement le plus rapide du lot (et de loin sur l'UI, le SVG et l'infographie)\n\nhttps://x.com/spacexsi/status/2138737888007487986?s=46",
+   "links": [
+    "https://x.com/spacexsi/status/2138737888007487986?s=46"
+   ],
+   "views": 61397,
+   "likes": 283,
+   "replies": 29,
+   "reposts": 13,
+   "quotes": 5,
+   "bookmarks": 60,
+   "conversationId": "2138750715749421178",
+   "quoted": {
+    "id": "2138737888007487986",
+    "handle": "SpaceXSI",
+    "text": "Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis.\n\nThis brings SpaceX into the top three Super Intelligence companies. https://t.co/bLqXJYMtf9"
+   },
+   "media": [
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/Haz93lhWoAA6A-C.jpg",
+     "width": 1200,
+     "height": 970
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/Haz93l4XYAAZ67q.jpg",
+     "width": 1200,
+     "height": 873
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/Haz93lyXEAAMgF1.jpg",
+     "width": 1200,
+     "height": 970
+    },
+    {
+     "type": "photo",
+     "url": "https://pbs.twimg.com/media/Haz93lyWAAALoeJ.jpg",
+     "width": 1134,
+     "height": 1200
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:18:10.321Z"
+  },
+  "classified": {
+   "id": "2138750715749421178",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "Grok 5",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra",
+    "Blender 5.3",
+    "WebGL2"
+   ],
+   "title_en": "3D scenes, GLSL shader, UI and SVG suite",
+   "title_zh": "3D 场景、GLSL 着色器、UI 与 SVG 综合测试",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138750715749421178",
+   "prompt": {
+    "kind": "brief",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/leploutos/status/2138790708064497809",
+    "text": "atterrissage d'un Starship dans un canyon martien au coucher du soleil."
+   },
+   "reference_assets": false,
+   "tools": [
+    "Grok 5",
+    "Claude Opus 5.6",
+    "GPT-6.3 Astra",
+    "Blender 5.3",
+    "WebGL2"
+   ],
+   "summary_en": "Compared Grok 5, Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Neon on 8 one-shot visual tasks including Blender 5.3 scenes and a GLSL shader. Grok 5 matched Opus 5.6 and was often fastest.",
+   "summary_zh": "在 8 项单次生成视觉任务（含 Blender 5.3 场景与纯 GLSL 着色器）中对比了 Grok 5、Claude Opus 5.6、GPT-6.3 Astra 和 Gemini 4 Neon。Grok 5 表现与 Opus 5.6 相当且通常最快。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.77)",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.77,
+    "usable": 0.68
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.77)"
+  ],
+  "thread": [
+   "@ajs6888 Défi relevé : 100 % GLSL pur (WebGL2, raymarching SDF, zéro mesh, zéro Three.js, zéro retouche) en one-shot sur les 4 modèles.\n\nScène demandée : atterrissage d'un Starship dans un canyon martien au coucher du soleil.\n\nLes 4 ont compilé du premier coup https://t.co/zmN83usKx3"
+  ],
+  "heldAt": "2027-01-02T01:18:10.321Z"
+ },
+ {
+  "candidate": {
+   "id": "2138691993899553082",
+   "url": "https://x.com/arena/status/2138691993899553082",
+   "handle": "arena",
+   "name": "Arena.ai",
+   "followers": 253210,
+   "verified": true,
+   "createdAt": "2026-12-31T17:41:20.000Z",
+   "lang": "en",
+   "text": "The three most recent releases from @OpenAI, @AnthropicAI and @GoogleDeepMind each just recreated Sydney Harbour’s New Year’s Eve fireworks. \n\nWe gave GPT-6.3 Astra, Gemini 4 Helium and Claude Opus 5.6 the same coding prompt, all on xHigh reasoning. Note Helium is a smaller model, see how it stacks up. \n\nWatch to pick your favorite. Then see which model built each show, and how much it cost.",
+   "links": [],
+   "views": 39041,
+   "likes": 413,
+   "replies": 53,
+   "reposts": 16,
+   "quotes": 13,
+   "bookmarks": 57,
+   "conversationId": "2138691993899553082",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138691410287337472/vid/avc1/1280x720/lFlrftAefzWR4LR9.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138691410287337472/img/JfD-c8dQceVjSpGO.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 59
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:18:10.321Z"
+  },
+  "classified": {
+   "id": "2138691993899553082",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Sydney Harbour New Year's Eve fireworks",
+   "title_zh": "悉尼海港跨年烟花秀",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138691993899553082",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "GPT-6.3 Astra",
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "Compared GPT-6.3 Astra, Gemini 4 Helium, and Claude Opus 5.6 on recreating Sydney Harbour's New Year's Eve fireworks using the same coding prompt on xHigh reasoning.",
+   "summary_zh": "使用相同的编程提示词并在 xHigh 推理模式下，对比了 GPT-6.3 Astra、Gemini 4 Helium 和 Claude Opus 5.6 重现悉尼港跨年烟花的效果。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.87)",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.87,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.87)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:18:10.321Z"
+ }
+]

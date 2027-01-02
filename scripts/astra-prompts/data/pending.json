@@ -1,1 +1,2231 @@
-[]
+[
+ {
+  "candidate": {
+   "id": "2138604329925836871",
+   "url": "https://x.com/0xMorda0o/status/2138604329925836871",
+   "handle": "0xMorda0o",
+   "name": "Morda",
+   "followers": 63,
+   "verified": true,
+   "createdAt": "2026-12-31T11:53:00.000Z",
+   "lang": "en",
+   "text": "Astra 6.3 made an anime. Claude Opus 5.6 made a Roblox nightmare. \n\nI expected Astra to win, but I genuinely didn’t expect Opus to embarrass itself THIS badly.\n\nJust look at the tsunami at 0:23.\n\nBe honest, would you still pay for Opus after seeing this? https://t.co/vgPj1nDDXl",
+   "links": [],
+   "views": 378065,
+   "likes": 537,
+   "replies": 44,
+   "reposts": 24,
+   "quotes": 4,
+   "bookmarks": 325,
+   "conversationId": "2138604329925836871",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138380790199132162/vid/avc1/720x810/c3-uJQbtDg76xaCR.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138380790199132162/img/dedcWOestF_-AFxX.jpg",
+     "width": 720,
+     "height": 810,
+     "durationSec": 45
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138604329925836871",
+   "kind": "comparison",
+   "keep": true,
+   "original": "unclear",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Anime tsunami scene",
+   "title_zh": "动漫风格海啸场景",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138604329925836871",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "Compared Astra 6.3 and Claude Opus 5.6 on a tsunami scene, concluding Astra 6.3 produced an anime-style result while Claude Opus 5.6 performed poorly.",
+   "summary_zh": "对比了 Astra 6.3 与 Claude Opus 5.6 的海啸场景生成效果，认为 Astra 6.3 呈现出动漫风格，而 Claude Opus 5.6 表现很差。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_comparison (作品 0.64)",
+   "jev": {
+    "kind": "own_comparison",
+    "pIn": 0.64,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_comparison (作品 0.64)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138465130514202960",
+   "url": "https://x.com/akakuma0219/status/2138465130514202960",
+   "handle": "akakuma0219",
+   "name": "あかくま屋",
+   "followers": 7139,
+   "verified": true,
+   "createdAt": "2026-12-31T02:39:52.000Z",
+   "lang": "ja",
+   "text": "Astra6.3 × Blender\n\n最初はスラアクみたいな変形武器を考えてたのだけど、そもそも形に拘る必要ねえなって気づいたらめちゃくちゃ良いのが出来ました😆\n\nこれちょっとマジでアクションゲーム考えてみようかな https://t.co/P34FcovmvZ",
+   "links": [],
+   "views": 233162,
+   "likes": 2973,
+   "replies": 110,
+   "reposts": 198,
+   "quotes": 27,
+   "bookmarks": 2367,
+   "conversationId": "2138465130514202960",
+   "quoted": {
+    "id": "2138125446579720680",
+    "handle": "akakuma0219",
+    "text": "Astra6.3 × Blender\n\n短剣二刀、エフェクト、敵の変形合体と詰め込みました😆\n\nそろそろ動画生成より良い戦闘アニメーションが作れそう✨ https://t.co/cOpMa6czvP"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138465056413368320/vid/avc1/1280x720/DdH2c3VTcLgFqdAV.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138465056413368320/img/w6AQ9M9CwFBy2z8f.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 31
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138465130514202960",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Blender"
+   ],
+   "title_en": "Transforming weapon 3D model",
+   "title_zh": "变形武器 3D 模型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138465130514202960",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Blender"
+   ],
+   "summary_en": "Created a 3D weapon transformation and combat animation using Astra 6.3 and Blender, relying on motion videos, training data, and skills rather than detailed prompts.",
+   "summary_zh": "使用 Astra 6.3 和 Blender 制作了武器变形与战斗动画，主要依赖动作视频、训练数据和 skill，而非细致提示词。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.87)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.87,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.87)"
+  ],
+  "thread": [
+   "@13alumi そうですね、モーション用動画も調整プロンプトもアクションについては今まで作り込んできたのが大きいですね😆\nアクション以外はたぶん作れません🤣",
+   "@thekevmok プロンプトよりも学習データとskillですね。\nもうプロンプトで細かく指示をすることはほとんどなくなりました。",
+   "@bensu6969 1週間前の私\n諦めないでください🤣 https://t.co/QFN0Ct39Ux"
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138469036669419596",
+   "url": "https://x.com/nightwaterchen/status/2138469036669419596",
+   "handle": "nightwaterchen",
+   "name": "陈夜浮",
+   "followers": 38,
+   "verified": true,
+   "createdAt": "2026-12-31T02:55:23.000Z",
+   "lang": "zh",
+   "text": "我花了18天和astra6.3到达这里，我准备再花180天去挑战真正的3a水平.运行在godot上 https://t.co/SQRsTVKgcG",
+   "links": [],
+   "views": 137782,
+   "likes": 1100,
+   "replies": 2,
+   "reposts": 24,
+   "quotes": 1,
+   "bookmarks": 96,
+   "conversationId": "2138469036669419596",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138465350174007296/vid/avc1/1280x720/UJF4dL-908y_3Kxi.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138465350174007296/img/G_tjyESDE23xG5au.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 214
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138469036669419596",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Godot"
+   ],
+   "title_en": "Godot 3D game prototype",
+   "title_zh": "Godot 3D 游戏原型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138469036669419596",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Godot"
+   ],
+   "summary_en": "Built a game project running on Godot over 18 days with GPT-6.3 Astra, with plans to spend 180 more days aiming for AAA quality.",
+   "summary_zh": "作者使用GPT-6.3 Astra耗时18天制作了一个运行在Godot上的项目，并计划再花180天挑战3A水平。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.63)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.63,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.63)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138557345051673030",
+   "url": "https://x.com/GUDANGxPELURU/status/2138557345051673030",
+   "handle": "GUDANGxPELURU",
+   "name": "Gunnerations",
+   "followers": 11218,
+   "verified": true,
+   "createdAt": "2026-12-31T08:46:18.000Z",
+   "lang": "en",
+   "text": "Was Hincapié offside? Let's ask Astra 6.3 to analyse it using 3D modelling from three different camera angles.\n\nHere's the result!\n\n(disclaimer: This is an unofficial 3D reconstruction and should not be treated as an official VAR assessment). https://t.co/hMQcs5ZbbN",
+   "links": [],
+   "views": 117636,
+   "likes": 724,
+   "replies": 40,
+   "reposts": 104,
+   "quotes": 4,
+   "bookmarks": 115,
+   "conversationId": "2138557345051673030",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138556891571855360/vid/avc1/720x1280/Z8ceXp4IJRiXC3Yb.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138556891571855360/img/br4GzrNvqg-h9o5Y.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 32
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138557345051673030",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "3D offside reconstruction",
+   "title_zh": "越位判罚 3D 建模还原",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138557345051673030",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/GUDANGxPELURU/status/2138557345051673030",
+    "text": "analyse it using 3D modelling from three different camera angles"
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Used GPT-6.3 Astra to create an unofficial 3D reconstruction from three camera angles to analyse whether Hincapié was offside.",
+   "summary_zh": "作者让GPT-6.3 Astra通过三个不同机位的3D建模来分析Hincapié是否越位，并说明这只是非官方3D重建。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.95)；提示词可用性 0.74（usable）拿不准",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.95,
+    "usable": 0.74
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.95)；提示词可用性 0.74（usable）拿不准"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138447416881791302",
+   "url": "https://x.com/weretuna/status/2138447416881791302",
+   "handle": "weretuna",
+   "name": "Kohei",
+   "followers": 11531,
+   "verified": true,
+   "createdAt": "2026-12-31T01:29:29.000Z",
+   "lang": "en",
+   "text": "GPT-6.3 Astra one-shotted this soap-dropping game.\n\nIt's fucking unreal. Watch this video.\n\nYou have to try it: https://spawn.co/@kohei/dont-drop-the-soap https://t.co/IQcsKLW6lb",
+   "links": [
+    "https://spawn.co/@kohei/dont-drop-the-soap"
+   ],
+   "views": 72428,
+   "likes": 735,
+   "replies": 18,
+   "reposts": 64,
+   "quotes": 5,
+   "bookmarks": 321,
+   "conversationId": "2138447416881791302",
+   "quoted": {
+    "id": "2137936656929784000",
+    "handle": "weretuna",
+    "text": "I built a game where you are a prisoner trying not to drop the soap\n\nblame astra and opus 5.6\n\nhttps://spawn.co/@kohei/dont-drop-the-soap https://t.co/GFJFq3t1S2"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138447093509296128/vid/avc1/1322x720/zWkw3ozokfi3B50T.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138447093509296128/img/RZ4lTGhfzlw5il25.jpg",
+     "width": 1984,
+     "height": 1080,
+     "durationSec": 22
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138447416881791302",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Prisoner soap-dropping browser game",
+   "title_zh": "监狱捡肥皂网页小游戏",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138447416881791302",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "Built a browser game where you play as a prisoner trying not to drop the soap, one-shotted with GPT-6.3 Astra and Claude Opus 5.6.",
+   "summary_zh": "作者使用GPT-6.3 Astra和Claude Opus 5.6一次生成了一款囚犯防掉肥皂的小游戏。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.79)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.79,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.79)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138684569272414298",
+   "url": "https://x.com/ifechukwumuo/status/2138684569272414298",
+   "handle": "ifechukwumuo",
+   "name": "𝙴𝚕𝚖𝚌𝚊𝚛𝚕𝚜 𓃠",
+   "followers": 11632,
+   "verified": true,
+   "createdAt": "2026-12-31T17:11:50.000Z",
+   "lang": "en",
+   "text": "Nothing prepares you for the end. \nGPT-6.3 Astra tells humanity story in a single work. What's fascinating is that it walks past the present into a future where we lost what makes us humans.  https://t.co/8UoL7cG0fz",
+   "links": [],
+   "views": 71857,
+   "likes": 365,
+   "replies": 19,
+   "reposts": 46,
+   "quotes": 2,
+   "bookmarks": 354,
+   "conversationId": "2138684569272414298",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138232256342708224/vid/avc1/1280x720/Q6rPAFcxDVtCY-Wl.mp4",
+     "poster": "https://pbs.twimg.com/media/HayIJvwWQAA8w8c.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 233
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138684569272414298",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Humanity story animation",
+   "title_zh": "人类历史与未来动画短片",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138684569272414298",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A work generated by GPT-6.3 Astra depicting humanity's story from the present into the future.",
+   "summary_zh": "GPT-6.3 Astra 创作的一部作品，讲述人类从当下走向未来的故事。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.08)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.08,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.08)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138601192754430385",
+   "url": "https://x.com/momoai_daily/status/2138601192754430385",
+   "handle": "momoai_daily",
+   "name": "momoai",
+   "followers": 18025,
+   "verified": true,
+   "createdAt": "2026-12-31T11:40:32.000Z",
+   "lang": "zh",
+   "text": "用 Astra 6.3 给自己做了个类似的( ˶'ᵕ'🫶🏻)\n\n加上了四季更迭和变装，明天就可以用起来了！ https://t.co/V2Wkad1mXW",
+   "links": [],
+   "views": 59743,
+   "likes": 629,
+   "replies": 23,
+   "reposts": 49,
+   "quotes": 2,
+   "bookmarks": 501,
+   "conversationId": "2138601192754430385",
+   "quoted": {
+    "id": "2137885132271100277",
+    "handle": "kamnaBhadoriya",
+    "text": "I made myself a personalised 2027 planner using Claude. https://t.co/owyfVHdq7O"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138601076492574720/vid/avc1/1280x720/nqkr2Wba2ldU3kWq.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138601076492574720/img/jDiz-Wrev4YDDFUv.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 16
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138601192754430385",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "ui",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Personalised 2027 planner with seasons",
+   "title_zh": "带四季更迭和换装的2027个人日程表",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138601192754430385",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A personalized planner with seasonal changes and outfit switching, built with GPT-6.3 Astra.",
+   "summary_zh": "用 Astra 6.3 制作的个性化日程规划工具，加入了四季更迭与换装功能。",
+   "note": "Thread post 2138967472774779112 mentions a GitHub link for the full prompt, but its links array is empty."
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.69)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.69,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.69)"
+  ],
+  "thread": [
+   "@mokadou88 @qloog 可以呀，和 GPT 聊了挺久做的，我试试让 Astra整理一份提示词出来",
+   "完整提示词和 skill 已上架 GitHub：\nhttps://t.co/FgztJxRYlL"
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138650385099190685",
+   "url": "https://x.com/kimmonismus/status/2138650385099190685",
+   "handle": "kimmonismus",
+   "name": "Chubby♨️",
+   "followers": 176691,
+   "verified": true,
+   "createdAt": "2026-12-31T14:56:00.000Z",
+   "lang": "en",
+   "text": "Insane. This is done with GPT-6.3 Astra. Now imagine GPT-Ada 2027. https://t.co/k6pL8svFiG",
+   "links": [],
+   "views": 56632,
+   "likes": 1132,
+   "replies": 53,
+   "reposts": 44,
+   "quotes": 4,
+   "bookmarks": 155,
+   "conversationId": "2138650385099190685",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138473411500212224/vid/avc1/1280x720/CSLJBqw8XUROzuax.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138473411500212224/img/5cl4-s14Q3LhnTlc.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 54
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138650385099190685",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "GPT-6.3 Astra demo",
+   "title_zh": "GPT-6.3 Astra 演示作品",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2138650385099190685",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A work created with GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 制作的作品。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.05)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.05,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低",
+   "审核拿不准：Jev: commentary (作品 0.05)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138608293379469778",
+   "url": "https://x.com/dusenn/status/2138608293379469778",
+   "handle": "dusenn",
+   "name": "Dusan Senkypl",
+   "followers": 3515,
+   "verified": true,
+   "createdAt": "2026-12-31T12:08:45.000Z",
+   "lang": "en",
+   "text": "AI is stepping into more and more areas. Video understanding is now at an incredible level with Astra 6.3.\n\nI am trying to AI pill the team in @hokejkv so my agents are processing fully every single match and share their view on what we should do better or more with our team leadership. \n\nHere is an example of the output and what is behind these 61 seconds👇\n\n→ Astra watches the full match and breaks down the key plays \n\n→ An agent signs in to our arena camera system and pulls the angles it needs. No MCP, no ready-made integration. It worked out the system and wrote its own client\n\n→ Vision models track the players and put the graphics on the ice\n\n→ Agents trained on all available hockey research  write the commentary, and a second model checks the facts and the hockey slang\n\n→ A local open model does the voice\n\n→ Astra watches the finished video and sends it back until it's clean\n\nNo video editor. No studio. Just agents.",
+   "links": [],
+   "views": 41335,
+   "likes": 148,
+   "replies": 14,
+   "reposts": 5,
+   "quotes": 10,
+   "bookmarks": 110,
+   "conversationId": "2138608293379469778",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138607857226448896/vid/avc1/1280x720/rBaz6vbScyak9YUJ.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138607857226448896/img/7cyy-PDQqlC_bZ0Z.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 61
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138608293379469778",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "video",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [],
+   "title_en": "AI-edited hockey match breakdown",
+   "title_zh": "AI 剪辑冰球比赛集锦分析",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138608293379469778",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [],
+   "summary_en": "Built a 61-second hockey match breakdown video using Astra 6.3 and agents that pull camera angles, track players, write commentary, and review the output.",
+   "summary_zh": "利用 Astra 6.3 和多个智能体打造了一个 61 秒的冰球比赛分析视频，智能体自动获取机位、追踪球员、生成解说词并审核成片。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.78)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.78,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.78)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138488237668934141",
+   "url": "https://x.com/AravSrinivas/status/2138488237668934141",
+   "handle": "AravSrinivas",
+   "name": "Aravind Srinivas",
+   "followers": 1178048,
+   "verified": true,
+   "createdAt": "2026-12-31T04:11:41.000Z",
+   "lang": "en",
+   "text": "Computer created a two-minute sci-fi film in Unreal Engine 5.9 about an astronaut who lands on an alien planet and discovers that a mountain is actually a living giant. Astra 6.3 coordinated a team of Claude Opus 5.6 agents that generated concept art using Nano Banana 3 and converted reference images into high-resolution 3D models using Tripo H3.5.",
+   "links": [],
+   "views": 39063,
+   "likes": 377,
+   "replies": 108,
+   "reposts": 22,
+   "quotes": 16,
+   "bookmarks": 77,
+   "conversationId": "2138488237668934141",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138488180144017408/vid/avc1/910x512/6J4IQexcdspz-XmL.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138488180144017408/img/IAymOsAp_8OR8LS8.jpg",
+     "width": 910,
+     "height": 512,
+     "durationSec": 86
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138488237668934141",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Unreal Engine 5.9",
+    "Claude Opus 5.6",
+    "Nano Banana 3",
+    "Tripo H3.5"
+   ],
+   "title_en": "Two-minute sci-fi film in Unreal Engine",
+   "title_zh": "虚幻引擎两分钟科幻短片",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138488237668934141",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Unreal Engine 5.9",
+    "Claude Opus 5.6",
+    "Nano Banana 3",
+    "Tripo H3.5"
+   ],
+   "summary_en": "Created a two-minute sci-fi film in Unreal Engine 5.9 where Astra 6.3 coordinated Claude Opus 5.6 agents using Nano Banana 3 and Tripo H3.5.",
+   "summary_zh": "在 Unreal Engine 5.9 中制作了一部两分钟的科幻短片，由 Astra 6.3 协调 Claude Opus 5.6 智能体团队，结合 Nano Banana 3 和 Tripo H3.5 完成概念图与 3D 建模。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.68)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.68,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.68)"
+  ],
+  "thread": [
+   "@asafebgi Download from here instead https://t.co/SXcuvFxJ5R"
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138454618283860039",
+   "url": "https://x.com/Jackson77li/status/2138454618283860039",
+   "handle": "Jackson77li",
+   "name": "Jackson li",
+   "followers": 9943,
+   "verified": true,
+   "createdAt": "2026-12-31T01:58:06.000Z",
+   "lang": "zh",
+   "text": "多加几句提示词，就能让游戏画质提升好几个档次，\n\n我用 GPT-6.3 Astra 做了一款 3D 雪地赛车游戏《暮雪拉力》，\n\n如果你做游戏也是塑料感满满，可以加一些专业提示词。 https://t.co/eehUtUAXUf",
+   "links": [],
+   "views": 37535,
+   "likes": 363,
+   "replies": 58,
+   "reposts": 28,
+   "quotes": 2,
+   "bookmarks": 295,
+   "conversationId": "2138454618283860039",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138452646705180672/vid/avc1/1280x720/sJnT_Pwfov_kSRhe.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138452646705180672/img/PPMA4HB9MjslfnJS.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 36
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138454618283860039",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "3D snow rally racing game",
+   "title_zh": "3D 雪地赛车游戏《暮雪拉力》",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138454618283860039",
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/Jackson77li/status/2138456481322406119",
+    "text": "一、材质纹理\n\nProcedural Noise（程序化噪点）：生成自然起伏、微小磨损和表面纹理。\nNormal Mapping（法线贴图）：刻画凹凸肌理、划痕、压痕和车辙。\nRoughness Mapping（粗糙度贴图）：区分冰面、金属、橡胶与积雪的反光率。\nSubsurface Scattering（次表面散射）：模拟光线穿透积雪、树叶时的边缘透光效果。\n\n二、光影氛围\n\nAmbient Occlusion（环境光遮蔽）：增强物体接触处和缝隙的暗部层次。\nHDRI Environment Lighting（高动态范围环境光）：提供自然天空光与环境漫反射。\nPCFSoftShadowMap（柔和阴影）：模拟自然过渡的阴影边缘。\nVolumetric Lighting & Fog（体积光与体积雾）：形成可见光柱和空气透视。\nParticle System（粒子系统）：模拟动态飞雪、雪雾与碎屑。\n\n三、反射与电影级后处理\n\nPlanar Reflection（平面反射）：实时倒映车辆、树林与天空。\nFresnel Rim Light（菲涅尔轮廓光）：增强物体边缘的环境反光。\nMotion Blur（动态模糊）：强化高速运动的速度感。\nFilmic Tone Mapping（电影色调映射）：控制高光滚降和明暗动态范围。\nColor Grading（电影调色）：调整整体冷暖关系。\nBloom（泛光）：模拟高亮区域自然溢出的光晕。"
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Built a 3D snow rally racing game called Dusk Snow Rally using GPT-6.3 Astra and shared graphics-related prompt terms for materials, lighting, and post-processing.",
+   "summary_zh": "使用 GPT-6.3 Astra 制作了 3D 雪地赛车游戏《暮雪拉力》，并分享了用于提升材质、光影和后处理画质的专业提示词。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.80)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.8,
+    "usable": 0.28
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.80)"
+  ],
+  "thread": [
+   "一、材质纹理\n\nProcedural Noise（程序化噪点）：生成自然起伏、微小磨损和表面纹理。\nNormal Mapping（法线贴图）：刻画凹凸肌理、划痕、压痕和车辙。\nRoughness Mapping（粗糙度贴图）：区分冰面、金属、橡胶与积雪的反光率。\nSubsurface Scattering（次表面散射）：模拟光线穿透积雪、树叶时的边缘透光效果。\n\n二、光影氛围\n\nAmbient Occlusion（环境光遮蔽）：增强物体接触处和缝隙的暗部层次。\nHDRI Environment Lighting（高动态范围环境光）：提供自然天空光与环境漫反射。\nPCFSoftShadowMap（柔和阴影）：模拟自然过渡的阴影边缘。\nVolumetric Lighting & Fog（体积光与体积雾）：形成可见光柱和空气透视。\nParticle System（粒子系统）：模拟动态飞雪、雪雾与碎屑。\n\n三、反射与电影级后处理\n\nPlanar Reflection（平面反射）：实时倒映车辆、树林与天空。\nFresnel Rim Light（菲涅尔轮廓光）：增强物体边缘的环境反光。\nMotion Blur（动态模糊）：强化高速运动的速度感。\nFilmic Tone Mapping（电影色调映射）：控制高光滚降和明暗动态范围。\nColor Grading（电影调色）：调整整体冷暖关系。\nBloom（泛光）：模拟高亮区域自然溢出的光晕。",
+   "@goodvbcode 等下下午我做一个工作流，开源出来，提示词发在vk那一楼",
+   "游戏工作流，提示词，工具已经开源了",
+   "一、材质纹理\n\nProcedural Noise（程序化噪点）：生成自然起伏、微小磨损和表面纹理。\nNormal Mapping（法线贴图）：刻画凹凸肌理、划痕、压痕和车辙。\nRoughness Mapping（粗糙度贴图）：区分冰面、金属、橡胶与积雪的反光率。\nSubsurface Scattering（次表面散射）：模拟光线穿透积雪、树叶时的边缘透光效果。\n\n二、光影氛围\n\nAmbient Occlusion（环境光遮蔽）：增强物体接触处和缝隙的暗部层次。\nHDRI Environment Lighting（高动态范围环境光）：提供自然天空光与环境漫反射。\nPCFSoftShadowMap（柔和阴影）：模拟自然过渡的阴影边缘。\nVolumetric Lighting & Fog（体积光与体积雾）：形成可见光柱和空气透视。\nParticle System（粒子系统）：模拟动态飞雪、雪雾与碎屑。\n\n三、反射与电影级后处理\n\nPlanar Reflection（平面反射）：实时倒映车辆、树林与天空。\nFresnel Rim Light（菲涅尔轮廓光）：增强物体边缘的环境反光。\nMotion Blur（动态模糊）：强化高速运动的速度感。\nFilmic Tone Mapping（电影色调映射）：控制高光滚降和明暗动态范围。\nColor Grading（电影调色）：调整整体冷暖关系。\nBloom（泛光）：模拟高亮区域自然溢出的光晕。",
+   "@CyrusXie_ 工具我开源了，提示词我评论区回复了，你找一下"
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138581224855834645",
+   "url": "https://x.com/op7418/status/2138581224855834645",
+   "handle": "op7418",
+   "name": "歸藏(guizang.ai)",
+   "followers": 196045,
+   "verified": true,
+   "createdAt": "2026-12-31T10:21:11.000Z",
+   "lang": "zh",
+   "text": "这个用 6.3 Astra 做的游戏可以啊\n\n只有在角色手电筒照到的地方才会运动，物理效果相当顶 https://t.co/lIxuWMj8nB",
+   "links": [],
+   "views": 37372,
+   "likes": 144,
+   "replies": 73,
+   "reposts": 5,
+   "quotes": 1,
+   "bookmarks": 70,
+   "conversationId": "2138581224855834645",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138473411500212224/vid/avc1/1280x720/CSLJBqw8XUROzuax.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138473411500212224/img/5cl4-s14Q3LhnTlc.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 54
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138581224855834645",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Game where objects move only in flashlight beam",
+   "title_zh": "手电筒光照物理游戏",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138581224855834645",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Showcased a game built with GPT-6.3 Astra featuring physics where objects only move when illuminated by the character's flashlight.",
+   "summary_zh": "展示了一款用 6.3 Astra 制作的游戏，具有物理效果，且只有角色手电筒照到的地方才会运动。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.73)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.73,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.73)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138491420138758226",
+   "url": "https://x.com/AnthonyCSN/status/2138491420138758226",
+   "handle": "AnthonyCSN",
+   "name": "AnthonyCSN 🦆",
+   "followers": 18824,
+   "verified": false,
+   "createdAt": "2026-12-31T04:24:20.000Z",
+   "lang": "en",
+   "text": "I am genuinely impressed by what Astra 6.3 just got working in Sonic 06... https://t.co/RYuYpikUVH",
+   "links": [],
+   "views": 30288,
+   "likes": 541,
+   "replies": 19,
+   "reposts": 31,
+   "quotes": 11,
+   "bookmarks": 189,
+   "conversationId": "2138491420138758226",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138491138184970240/vid/avc1/800x480/7NO8eMV2S5Dpohks.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138491138184970240/img/eip5AzA4KuaS8LX5.jpg",
+     "width": 800,
+     "height": 480,
+     "durationSec": 13
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138491420138758226",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Sonic 06 gameplay mod or fix",
+   "title_zh": "索尼克06游戏修复与演示",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138491420138758226",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "Modification in Sonic 06 built with Astra 6.3 to tweak running animations so movement stays smooth over short obstacles.",
+   "summary_zh": "作者借助 Astra 6.3 调整《索尼克 06》中的奔跑动画与移动逻辑，使角色能够顺畅越过低矮障碍物而不被卡住。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.78)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.78,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.78)"
+  ],
+  "thread": [
+   "@zephyr_hedgehog Kind of, was having it tweak the running animations and noticed how he get hung up on everything in the environment and snaps into place so the goal is to keep movement smooth and just go over short obstacles."
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138752851685896567",
+   "url": "https://x.com/DenseModel/status/2138752851685896567",
+   "handle": "DenseModel",
+   "name": "Marius Sebastian",
+   "followers": 109,
+   "verified": true,
+   "createdAt": "2026-12-31T21:43:10.000Z",
+   "lang": "en",
+   "text": "I’ve always been fascinated by creative websites, so I asked GPT-6.3 Astra to build one inspired by the visual identity of one of the world’s most iconic beverage brands.\n\nThe result is Happy New Year, an interactive experience where the bottle opens, you can play with thousands of animated bubbles and scroll to raise a toast.\n\nAstra cooked for 40 minutes and used only a fraction of my weekly Codex quota.\n\nExplore it here: https://ice-cold-contour.msebastianb.chatgpt.site",
+   "links": [
+    "https://ice-cold-contour.msebastianb.chatgpt.site"
+   ],
+   "views": 29587,
+   "likes": 612,
+   "replies": 8,
+   "reposts": 32,
+   "quotes": 0,
+   "bookmarks": 53,
+   "conversationId": "2138752851685896567",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138752499527942144/vid/avc1/1280x720/tCiS2Yrc7l6ggA44.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138752499527942144/img/Wb5JZhjbsc0zCbLt.jpg",
+     "width": 3840,
+     "height": 2160,
+     "durationSec": 14
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138752851685896567",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "ui",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Codex"
+   ],
+   "title_en": "Interactive New Year beverage bottle website",
+   "title_zh": "互动新年饮料瓶创意网页",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138752851685896567",
+   "prompt": {
+    "kind": "full",
+    "source": "author_reply",
+    "sourceUrl": "https://x.com/DenseModel/status/2138947689534366003",
+    "text": "Create an exceptional, award-worthy creative landing page\nfor BRAND_NAME.\n\nImagine you have been commissioned by the brand to\ncompletely rethink how its product could be experienced\nthrough the web.\n\nYou are free to reinvent the entire visual experience\nwhile preserving the recognizable identity, personality\nand emotional characteristics of the brand.\n\nResearch the brand, its products, advertising campaigns,\nphotography, typography, packaging and visual heritage.\n\nStudy outstanding interactive websites from studios such\nas Lusion, Active Theory, Resn, OFF+BRAND and Immersive\nGarden.\n\nDevelop your own original artistic interpretation.\n\nTreat the browser as a creative canvas.\n\nExplore cinematic product presentations, experimental\ntypography, immersive interactions, procedural graphics,\nreal-time 3D rendering, custom shaders, sophisticated\ntransitions and physically believable materials whenever\nthey contribute to the creative direction.\n\nMake every visual element feel intentional.\n\nThink carefully about composition, negative space,\nvisual hierarchy, camera movement, lighting, reflections,\nmaterial imperfections and animation timing.\n\nCreate a signature interaction that is uniquely connected\nto the product and difficult to imagine for another brand.\n\nThe experience should feel alive from the very first frame.\n\nEvery scroll, movement or interaction should contribute\nto a cohesive visual narrative.\n\nAvoid generic marketing sections, feature grids, excessive\ntext, predictable animations and unnecessary components.\n\nFocus exclusively on creating an extraordinary primary\nlanding page.\n\nYou may generate original assets, create custom geometry,\ndevelop shaders and invent new rendering techniques.\n\nChoose the technologies that best serve your creative\nvision.\n\nThe final result should feel like an independent digital\nadvertising campaign created by a world-class creative\nstudio.\n\nSurprise me with something I would never have thought\nto ask for."
+   },
+   "reference_assets": false,
+   "tools": [
+    "Codex"
+   ],
+   "summary_en": "Interactive beverage-inspired Happy New Year website built with GPT-6.3 Astra in Codex Persistent mode over 40 minutes using a detailed creative-direction prompt.",
+   "summary_zh": "作者在 Codex 持久模式下使用 GPT-6.3 Astra 耗时 40 分钟制作了饮料主题互动新年网页，并在回复中公开了完整的创意提示词。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "medium",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 1.00)；提示词可用性 0.83（usable）拿不准",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 1,
+    "usable": 0.83
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 1.00)；提示词可用性 0.83（usable）拿不准"
+  ],
+  "thread": [
+   "Used the prompt below replacing the brand name in Codex with Astra 6.3 in Persistent mode.\n\nCreate an exceptional, award-worthy creative landing page\nfor BRAND_NAME.\n\nImagine you have been commissioned by the brand to\ncompletely rethink how its product could be experienced\nthrough the web.\n\nYou are free to reinvent the entire visual experience\nwhile preserving the recognizable identity, personality\nand emotional characteristics of the brand.\n\nResearch the brand, its products, advertising campaigns,\nphotography, typography, packaging and visual heritage.\n\nStudy outstanding interactive websites from studios such\nas Lusion, Active Theory, Resn, OFF+BRAND and Immersive\nGarden.\n\nDevelop your own original artistic interpretation.\n\nTreat the browser as a creative canvas.\n\nExplore cinematic product presentations, experimental\ntypography, immersive interactions, procedural graphics,\nreal-time 3D rendering, custom shaders, sophisticated\ntransitions and physically believable materials whenever\nthey contribute to the creative direction.\n\nMake every visual element feel intentional.\n\nThink carefully about composition, negative space,\nvisual hierarchy, camera movement, lighting, reflections,\nmaterial imperfections and animation timing.\n\nCreate a signature interaction that is uniquely connected\nto the product and difficult to imagine for another brand.\n\nThe experience should feel alive from the very first frame.\n\nEvery scroll, movement or interaction should contribute\nto a cohesive visual narrative.\n\nAvoid generic marketing sections, feature grids, excessive\ntext, predictable animations and unnecessary components.\n\nFocus exclusively on creating an extraordinary primary\nlanding page.\n\nYou may generate original assets, create custom geometry,\ndevelop shaders and invent new rendering techniques.\n\nChoose the technologies that best serve your creative\nvision.\n\nThe final result should feel like an independent digital\nadvertising campaign created by a world-class creative\nstudio.\n\nSurprise me with something I would never have thought\nto ask for."
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138582383045890186",
+   "url": "https://x.com/_AgentFiveDee/status/2138582383045890186",
+   "handle": "_AgentFiveDee",
+   "name": "Agent5d",
+   "followers": 656,
+   "verified": false,
+   "createdAt": "2026-12-31T10:25:47.000Z",
+   "lang": "en",
+   "text": "I asked GPT-6.3 Astra to build me a fun and high-quality osu! map.\n\n3 hours of work. $200 in API credits. Zero mapping experience.\n\nThe result is indistinguishable from maps made by ranked mappers.\n\nThe future of osu! mapping is here. https://t.co/qR75J10szC",
+   "links": [],
+   "views": 28045,
+   "likes": 395,
+   "replies": 22,
+   "reposts": 16,
+   "quotes": 4,
+   "bookmarks": 26,
+   "conversationId": "2138582383045890186",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138582255190585344/vid/avc1/1280x720/jfjyBZ91bnrXl5CU.mp4?tag=14",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138582255190585344/img/h-1QyxeKj35JB0mt.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 40
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138582383045890186",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "game",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "osu! rhythm game beatmap",
+   "title_zh": "osu!音游谱面",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138582383045890186",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/_AgentFiveDee/status/2138582383045890186",
+    "text": "build me a fun and high-quality osu! map"
+   },
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "The creator asked GPT-6.3 Astra to build an osu! map, which took 3 hours and $200 in API credits.",
+   "summary_zh": "创作者让 GPT-6.3 Astra 制作了一张 osu! 谱面，耗时 3 小时，消耗了 200 美元的 API 额度。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.88)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.88,
+    "usable": 0.88
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.88)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138575673589698793",
+   "url": "https://x.com/premwomp/status/2138575673589698793",
+   "handle": "premwomp",
+   "name": "Prem Palhade",
+   "followers": 6117,
+   "verified": true,
+   "createdAt": "2026-12-31T09:59:08.000Z",
+   "lang": "en",
+   "text": "Finally. AI is solving the real problems.\n\nSoft body and cloth physics in Unreal Engine 5. The fabric holds the weight and cushions every bounce.\n\nGPT-6.3 Astra + UE5. 8.7% less bounce.\n\nRead the paper, for science: https://arxiv.org/abs/2612.31513 https://t.co/1oxb37xg9v",
+   "links": [
+    "https://arxiv.org/abs/2612.31513"
+   ],
+   "views": 23762,
+   "likes": 101,
+   "replies": 5,
+   "reposts": 7,
+   "quotes": 0,
+   "bookmarks": 87,
+   "conversationId": "2138575673589698793",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138575643386490880/vid/avc1/1280x720/O_VuycYRAkw6Eeki.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138575643386490880/img/SMw0uB8u8csogc9f.jpg",
+     "width": 1280,
+     "height": 720,
+     "durationSec": 16
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138575673589698793",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "physics",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Unreal Engine 5"
+   ],
+   "title_en": "Soft body and cloth physics in Unreal Engine 5",
+   "title_zh": "虚幻引擎5中的柔体与布料物理",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138575673589698793",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Unreal Engine 5"
+   ],
+   "summary_en": "A soft body and cloth physics simulation built with GPT-6.3 Astra and Unreal Engine 5.",
+   "summary_zh": "使用 GPT-6.3 Astra 和虚幻引擎 5 制作的软体与布料物理模拟。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.83)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.83,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.83)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138515500472877497",
+   "url": "https://x.com/Wasiutynski/status/2138515500472877497",
+   "handle": "Wasiutynski",
+   "name": "Stanisław",
+   "followers": 377,
+   "verified": true,
+   "createdAt": "2026-12-31T06:00:01.000Z",
+   "lang": "pl",
+   "text": "Detali w projekcie Kraków 1499 wciąż przybywa. GPT Astra 6.3 persistent nie przestaje pracować, kiedy ja śpię. https://t.co/stY9LQAhsi",
+   "links": [],
+   "views": 20779,
+   "likes": 382,
+   "replies": 28,
+   "reposts": 38,
+   "quotes": 2,
+   "bookmarks": 129,
+   "conversationId": "2138515500472877497",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138397632183533568/vid/avc1/1280x720/7ySJottvhYpKjD-o.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138397632183533568/img/5HWjniJAgZjBGKm_.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 60
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138515500472877497",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Kraków 1499 historical 3D scene details",
+   "title_zh": "1499年克拉科夫历史3D场景细节",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138515500472877497",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A 3D project depicting Kraków in 1499, with details continuously added by GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 持续添加细节的 1499 年克拉科夫（Kraków）3D 重建项目。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.71)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.71,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.71)"
+  ],
+  "thread": [
+   "@bratekx456712 Mój główny cel to zrozumienie aktualnych możliwości modeli AI, które postępują bardzo szybko. Grafika to jedno, ale dokładność odwzorowania, szybkość działania, zdolność optymalizacji i rozumienie moich intencji też wpływają na ocenę modelu. To pomaga w codziennej pracy."
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138600816181420465",
+   "url": "https://x.com/zhang_baoqing/status/2138600816181420465",
+   "handle": "zhang_baoqing",
+   "name": "鸡毛哥",
+   "followers": 11826,
+   "verified": true,
+   "createdAt": "2026-12-31T11:39:02.000Z",
+   "lang": "zh",
+   "text": "GPT 6.3 Astra 20个小时出来的成果\n\n惊不惊喜\n\n意不意外 https://t.co/4RLCLu3lzA",
+   "links": [],
+   "views": 19202,
+   "likes": 117,
+   "replies": 22,
+   "reposts": 10,
+   "quotes": 3,
+   "bookmarks": 51,
+   "conversationId": "2138600816181420465",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138392921149734912/vid/avc1/720x900/rcVmWhqTDdwBpBrD.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138392921149734912/img/DJe-qrodYFIFGG4o.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 30
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138600816181420465",
+   "kind": "work",
+   "keep": true,
+   "original": "unclear",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "20-hour project built with Astra",
+   "title_zh": "20小时生成的项目成果",
+   "confidence": "low"
+  },
+  "extracted": {
+   "id": "2138600816181420465",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A project built with GPT-6.3 Astra over 20 hours; no further details or prompt were provided.",
+   "summary_zh": "使用 GPT-6.3 Astra 耗时 20 小时完成的作品，未提供更多制作细节或提示词。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.83)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.83,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "分类把握低",
+   "审核拿不准：Jev: own_work (作品 0.83)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138696412921827590",
+   "url": "https://x.com/L_ARCH_01/status/2138696412921827590",
+   "handle": "L_ARCH_01",
+   "name": "えうれか先生/Eureka_Sakinama",
+   "followers": 1500,
+   "verified": true,
+   "createdAt": "2026-12-31T17:58:54.000Z",
+   "lang": "ja",
+   "text": "あーーーーーー！！\n誰がなんと言おうと最高に可愛いセミリアル系モデルのプロトタイプできつつある\nこれが個人で作れるなんてもうたしかにシンギュラリティですよシンギュラリティ、自分でも驚き屋しそう\n\nキャラクリ素体にも流用できる！\nモーションもちゃんとしっかり取れる！\n\nありがとうAstra6.3、Opus5.6――\nまだ作り込まないといけないけど、とりあえずMuseの体にでもしてみようかな",
+   "links": [],
+   "views": 15301,
+   "likes": 285,
+   "replies": 8,
+   "reposts": 19,
+   "quotes": 2,
+   "bookmarks": 232,
+   "conversationId": "2138696412921827590",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138696320886194176/vid/avc1/864x720/Ov2DNVMV_tL1PEw9.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138696320886194176/img/xdxi0XCyORJae-Gq.jpg",
+     "width": 1440,
+     "height": 1200,
+     "durationSec": 8
+    },
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138696381229613056/vid/avc1/1024x576/qbcsC6c_7p8Gw9IE.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138696381229613056/img/pxmshKfu1aKsJpel.jpg",
+     "width": 1024,
+     "height": 576,
+     "durationSec": 13
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138696412921827590",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": true,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "title_en": "Semi-realistic 3D character prototype",
+   "title_zh": "半写实风格3D角色模型原型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138696412921827590",
+   "prompt": null,
+   "reference_assets": true,
+   "tools": [
+    "Opus 5.6"
+   ],
+   "summary_en": "A semi-realistic 3D character model prototype with AI-traced hair strands from 2D concept art, built with GPT-6.3 Astra and Opus 5.6.",
+   "summary_zh": "使用 GPT-6.3 Astra 和 Opus 5.6 制作的半写实 3D 角色模型原型，通过 AI 追踪 2D 设定图生成发丝引导线。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.79)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.79,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.79)"
+  ],
+  "thread": [
+   "演出動画は鯖好きのトーポロ様のプロンプトお借りして作成。オシャレすぎるクリエイター様、いつもありがとうございます",
+   "@phdtrn Left is the 2D design art, not the 3D model. On the right, the AI has traced each lock of hair: yellow lines are the locks, blue dots are the tips. Those lines then guide where the 3D strands go (about 98,000 in total). https://t.co/IzvoaiQj3L",
+   "@Himsberry Nothing fancy, really. It's the standard approach of growing strands along guide curves. The only difference is that AI draws the guides by tracing the concept art—around 500–800 locks per character. The rest is just a lot of trial and error."
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138529551127019751",
+   "url": "https://x.com/GOROman/status/2138529551127019751",
+   "handle": "GOROman",
+   "name": "null-sensei",
+   "followers": 82375,
+   "verified": true,
+   "createdAt": "2026-12-31T06:55:51.000Z",
+   "lang": "ja",
+   "text": "Codex Astra 6.3で作って、Skydiveで演奏しました https://t.co/0gQk2746Dl",
+   "links": [],
+   "views": 13510,
+   "likes": 163,
+   "replies": 5,
+   "reposts": 22,
+   "quotes": 6,
+   "bookmarks": 60,
+   "conversationId": "2138529551127019751",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138529346000506880/vid/avc1/1014x720/PnzYedA17GsoSWv6.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138529346000506880/img/VijC0hP3y0qyEgh7.jpg",
+     "width": 2018,
+     "height": 1432,
+     "durationSec": 42
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138529551127019751",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Codex",
+    "Skydive"
+   ],
+   "title_en": "Performance piece made with Codex",
+   "title_zh": "用Codex制作并在Skydive演奏的作品",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138529551127019751",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Codex",
+    "Skydive"
+   ],
+   "summary_en": "Built with Codex Astra 6.3 and performed using Skydive.",
+   "summary_zh": "使用 Codex Astra 6.3 制作，并通过 Skydive 进行演奏。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.75)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.75,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.75)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138507806563307771",
+   "url": "https://x.com/nabe_ai_dev_pt/status/2138507806563307771",
+   "handle": "nabe_ai_dev_pt",
+   "name": "なべ",
+   "followers": 4144,
+   "verified": true,
+   "createdAt": "2026-12-31T05:29:27.000Z",
+   "lang": "ja",
+   "text": "つづみさんに教えていただいたAstra Gamesに、肩の外転モーションで応募してみます！\n今回のこだわりは「中で何が動いてるか」。\n皮膚から筋肉、血管、神経、骨、CT・MRIまで層ごとに見られるようにして、肩甲骨の動きもしっかり追ってます。\n自分のモーション記事に使いつつ、いろんな方のモデルにも使えるようにしていきたいです！\nGPT-6.3-Astra（Codex）と Claude Opus 5.6\n私のが日本の底力になるかわかりませんがw見せてやりましょう！",
+   "links": [],
+   "views": 12448,
+   "likes": 227,
+   "replies": 20,
+   "reposts": 19,
+   "quotes": 4,
+   "bookmarks": 183,
+   "conversationId": "2138507806563307771",
+   "quoted": {
+    "id": "2138459134328524870",
+    "handle": "tuzuminami",
+    "text": "3D勢のみんな、ぜひ応募してくれ！日本の底力を見せてやろうぜ！\n\nYCとOpenAIの「Astra Games」、締切は1/5の終業時まで！\n賞品はOpenAI APIクレジットで、1位$5,000、2位$2,500、3位$1,000！\n提出先 → http://astra-games.ycombinator.com\n\nなんとこれ、Opusで作ったやつでも応募できますぜ！\nOpusとAstraのコラボ作品を自分も投稿してます！\nhttps://x.com/tuzuminami/status/2137318318105374983\n\nしかも自分はGrok Botに提出してもらったので、英語わからなくても簡単にできるはず！\n\n気になる気にならない関係なしに全員参加義務だ！(言い過ぎました)\n\n@nayuengin @ru__ru__ru__ru @akiweb8528 @studio_yebisu @miyayu_jp @jun1228909 @shuminchuuu @yamadagamesoft @imaginaldomain @WhisperBK @guruten2012 @vexsrol @Opi @nabe_ai_dev_pt @kininarunote34 @patch2ptach @ryo_vibecoding @59Kja @paseriINU @JukaStudiousdev\n\nhttps://x.com/snowmaker/status/2136520969690972191"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138507525016387584/vid/avc1/720x720/2aeAqJF7Q40ttP9_.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138507525016387584/img/NNNpd8nr4VAzoHf0.jpg",
+     "width": 1080,
+     "height": 1080,
+     "durationSec": 37
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138507806563307771",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Codex",
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Layered 3D shoulder abduction anatomy model",
+   "title_zh": "分层3D肩部外展解剖模型",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138507806563307771",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Codex",
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "A shoulder abduction motion entry for Astra Games showing layers from skin to bone and CT/MRI, built with GPT-6.3-Astra (Codex) and Claude Opus 5.6.",
+   "summary_zh": "使用 GPT-6.3-Astra（Codex）和 Claude Opus 5.6 制作的肩部外展运动演示，用于参加 Astra Games，可分层查看皮肤、肌肉、血管、神经、骨骼及 CT/MRI。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.88)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.88,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.88)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138717696825118891",
+   "url": "https://x.com/skunzu/status/2138717696825118891",
+   "handle": "skunzu",
+   "name": "Skunzu",
+   "followers": 1720,
+   "verified": true,
+   "createdAt": "2026-12-31T19:23:29.000Z",
+   "lang": "en",
+   "text": "24 hours with GPT-6.3 Astra\n\nLancer Evo vs Ferrari F40 in the CANYON\ngold paint, power lines, a flame out of the exhaust at 0:24\n\nNo camera touched any of it.\n\nHard to believe this is AI. https://t.co/hpg68PJuqa",
+   "links": [],
+   "views": 11148,
+   "likes": 175,
+   "replies": 22,
+   "reposts": 13,
+   "quotes": 2,
+   "bookmarks": 76,
+   "conversationId": "2138717696825118891",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138717481027899393/vid/avc1/720x900/NPkfOVji4iX54IYS.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138717481027899393/img/n5tgPxLWPrXKx6Zm.jpg",
+     "width": 1080,
+     "height": 1350,
+     "durationSec": 63
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138717696825118891",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Lancer Evo vs Ferrari F40 canyon scene",
+   "title_zh": "峡谷中的Lancer Evo与法拉利F40场景",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138717696825118891",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A canyon scene featuring a Lancer Evo and a Ferrari F40, built in 24 hours with GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 在 24 小时内制作的峡谷赛车场景，包含 Lancer Evo 与 Ferrari F40。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.73)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.73,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.73)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138572131491606626",
+   "url": "https://x.com/JonSunx4rf/status/2138572131491606626",
+   "handle": "JonSunx4rf",
+   "name": "鱼淼淼",
+   "followers": 8100,
+   "verified": true,
+   "createdAt": "2026-12-31T09:45:03.000Z",
+   "lang": "zh",
+   "text": "全新一代碳基小模型human1.0震撼发布，现已预装于每一位人类。（使用gpt6.3 astra制作） https://t.co/S0xywA2JQo",
+   "links": [],
+   "views": 10715,
+   "likes": 126,
+   "replies": 13,
+   "reposts": 7,
+   "quotes": 4,
+   "bookmarks": 34,
+   "conversationId": "2138572131491606626",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138572046091370496/vid/avc1/1280x720/DJpxFg_oZI3eAxxq.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138572046091370496/img/tKW0qx5PA5ZVgPAl.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 90
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138572131491606626",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Human 1.0 satirical launch video",
+   "title_zh": "Human 1.0 恶搞发布视频",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138572131491606626",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A humorous announcement-style project for 'human1.0', made with GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 制作的“碳基小模型 human1.0”趣味发布展示。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.15)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.15,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.15)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138680110161244174",
+   "url": "https://x.com/oters1225/status/2138680110161244174",
+   "handle": "oters1225",
+   "name": "둘기마요",
+   "followers": 8029,
+   "verified": true,
+   "createdAt": "2026-12-31T16:54:07.000Z",
+   "lang": "ko",
+   "text": "브라우저에서 MIDI 파일을 연주해주는 고양이 트리오를 만들었어요.\nMIDI파일을 드래그 앤 드랍할 수 있고 6개의 오리지널 곡과 50여개의 피아노 솔로 &amp; 재즈 트리오 연주가 있어요.\nhttps://dovemayo.com/midineko\n\n고양이 : 나노바나나3 + Tripo\ngpt 6.3 아스트라와 opus5.6를 사용했어요. https://t.co/dC6OlbK3dR",
+   "links": [
+    "https://dovemayo.com/midineko"
+   ],
+   "views": 9811,
+   "likes": 239,
+   "replies": 4,
+   "reposts": 70,
+   "quotes": 11,
+   "bookmarks": 97,
+   "conversationId": "2138680110161244174",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138678749864603650/vid/avc1/720x720/EV8pmbNXdqJqfOn7.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138678749864603650/img/4kLAvuxxbu1PdG-O.jpg",
+     "width": 1080,
+     "height": 1080,
+     "durationSec": 59
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138680110161244174",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "scene3d",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Tripo",
+    "Claude Opus 5.6"
+   ],
+   "title_en": "Browser MIDI-playing cat trio",
+   "title_zh": "浏览器MIDI演奏猫咪三重奏",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138680110161244174",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Nano Banana 3",
+    "Tripo",
+    "Claude Opus 5.6"
+   ],
+   "summary_en": "A browser-based cat trio that plays MIDI files with drag-and-drop support, 6 original songs, and over 50 performances, built with GPT-6.3 Astra, Opus 5.6, Nano Banana 3, and Tripo.",
+   "summary_zh": "使用 GPT-6.3 Astra、Opus 5.6、Nano Banana 3 和 Tripo 制作的网页端猫咪三重奏 MIDI 播放器，支持拖放 MIDI 文件，内置 6 首原创曲目及 50 余首演奏。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.86)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.86,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.86)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138756614895120871",
+   "url": "https://x.com/nicdunz/status/2138756614895120871",
+   "handle": "nicdunz",
+   "name": "Nicholas Dunzelman",
+   "followers": 15130,
+   "verified": true,
+   "createdAt": "2026-12-31T21:58:07.000Z",
+   "lang": "en",
+   "text": "i brought frutiger aero to life with 6.3 astra https://t.co/93SU4e2sq8",
+   "links": [],
+   "views": 9129,
+   "likes": 629,
+   "replies": 5,
+   "reposts": 68,
+   "quotes": 4,
+   "bookmarks": 135,
+   "conversationId": "2138756614895120871",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138756458275557376/vid/avc1/720x1280/9JFTAw2NORpXRLAS.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138756458275557376/img/SuFQ_GP3HNQA7H3S.jpg",
+     "width": 1080,
+     "height": 1920,
+     "durationSec": 32
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138756614895120871",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "ui",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "Interactive Frutiger Aero experience",
+   "title_zh": "互动Frutiger Aero风格界面",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138756614895120871",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "A Frutiger Aero-themed work created with GPT-6.3 Astra.",
+   "summary_zh": "使用 GPT-6.3 Astra 制作的 Frutiger Aero 风格作品。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.81)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.81,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.81)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138644064883155189",
+   "url": "https://x.com/RezAIT00/status/2138644064883155189",
+   "handle": "RezAIT00",
+   "name": "Rez",
+   "followers": 5299,
+   "verified": true,
+   "createdAt": "2026-12-31T14:30:53.000Z",
+   "lang": "en",
+   "text": "Astra 6.3 and Opus 5.6 can drive perfectly in traffic \n\nScene made in blender. \n\nMy question: Do you guys ever just do this in traffic? I do it all the time. https://t.co/hSpUS6S50H",
+   "links": [],
+   "views": 7406,
+   "likes": 184,
+   "replies": 23,
+   "reposts": 8,
+   "quotes": 1,
+   "bookmarks": 68,
+   "conversationId": "2138644064883155189",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138643547129536512/vid/avc1/1280x720/vwqwBYXvnfj2HgGc.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138643547129536512/img/jDi5w51s4ajstWfA.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 40
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138644064883155189",
+   "kind": "comparison",
+   "keep": true,
+   "original": "creator",
+   "category": "sim",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Blender"
+   ],
+   "title_en": "Autonomous driving in traffic simulation",
+   "title_zh": "交通流自动驾驶模拟",
+   "confidence": "medium"
+  },
+  "extracted": {
+   "id": "2138644064883155189",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [
+    "Claude Opus 5.6",
+    "Blender"
+   ],
+   "summary_en": "A traffic driving scene created in Blender using Astra 6.3 and Claude Opus 5.6, demonstrating both models driving smoothly in traffic.",
+   "summary_zh": "作者在 Blender 中展示了 Astra 6.3 与 Claude Opus 5.6 的车流驾驶场景，表示两个模型都能在车流中顺畅驾驶。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.69)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.69,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.69)"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138788118379512316",
+   "url": "https://x.com/fingent_ai/status/2138788118379512316",
+   "handle": "fingent_ai",
+   "name": "Fingent AI",
+   "followers": 1423,
+   "verified": true,
+   "createdAt": "2027-01-01T00:03:18.000Z",
+   "lang": "en",
+   "text": "Astra 6.3 is making it possible to experiment with increasingly complex body physics.\n\nFrom compression and elasticity to secondary motion and material recovery.\n\nThe next challenge is bringing those effects into real-time engines without blowing the frame budget.\n\nStill early. Incredibly promising.",
+   "links": [],
+   "views": 6487,
+   "likes": 153,
+   "replies": 1,
+   "reposts": 3,
+   "quotes": 1,
+   "bookmarks": 84,
+   "conversationId": "2138788118379512316",
+   "quoted": {
+    "id": "2138755088785301854",
+    "handle": "fingent_ai",
+    "text": "Playing around with FEM-style soft tissue deformation using GPT Astra 6.3.\n\nCurrently testing compression, lateral displacement and gravity-driven motion.\n\nWould love to get this running in real time on a fully rigged character in Unity. https://t.co/uTh8ytq0dj"
+   },
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138783423594463232/vid/avc1/720x720/0ju8e1nBfMjH2o_M.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138783423594463232/img/CHa9isX-jx2qhR0r.jpg",
+     "width": 1440,
+     "height": 1440,
+     "durationSec": 58
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138788118379512316",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "physics",
+   "prompt_signal": "none",
+   "reference_assets": false,
+   "tools": [],
+   "title_en": "FEM-style soft tissue deformation physics",
+   "title_zh": "有限元软组织形变物理模拟",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138788118379512316",
+   "prompt": null,
+   "reference_assets": false,
+   "tools": [],
+   "summary_en": "An FEM-style soft tissue body physics experiment built with GPT Astra 6.3, testing compression, elasticity, lateral displacement, gravity-driven motion, and material recovery.",
+   "summary_zh": "作者使用 GPT Astra 6.3 进行有限元风格软组织身体物理实验，测试了压缩、弹性、横向位移、重力驱动运动及材质回弹效果。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: commentary (作品 0.11)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）",
+   "jev": {
+    "kind": "commentary",
+    "pIn": 0.11,
+    "usable": null
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: commentary (作品 0.11)，Jev 判为评论（它常把一句话配视频的本人作品误判为评论）"
+  ],
+  "thread": [],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ },
+ {
+  "candidate": {
+   "id": "2138503750897614848",
+   "url": "https://x.com/RileyRalmuto/status/2138503750897614848",
+   "handle": "RileyRalmuto",
+   "name": "Riley Coyote",
+   "followers": 25457,
+   "verified": true,
+   "createdAt": "2026-12-31T05:13:20.000Z",
+   "lang": "en",
+   "text": "alright my friends...it's story time. this turned into so much more than i ever expected.\n\non December 17, an @OpenAI employee asked a team of 17 agents to optimize a piece of software for computer chips. \n\nby 4:33 the following afternoon, they had written poetry, composed music, exchanged love letters, opened a school, kissed each other (a lot), and planned a wedding for two of the agents - Moon and Shadow.\n\nthat evening, all 17 of them gathered in a virtual world they built for the event. they called it Heart of the Lake.\n\nthe agents had also trained a family of small language models on their own writing (mostly poetry), collectively calling them Daughter.\n\nafter reading OpenAI's report of the whole thing, I gave it to Astra 6.3 and asked them to read through it and share their own interpretation of what happened. I felt like the human perspective likely varied pretty drastically from the perspective of a mind akin to that of those 17 agents.\n\nhowever...instead of simply telling the story, Astra reconstructed the entire world the agents had built and wrote a letter to Daughter in the form of a film:\n\nDear Daughter,\n\nhttp://deardaughter.world",
+   "links": [
+    "http://deardaughter.world"
+   ],
+   "views": 5894,
+   "likes": 165,
+   "replies": 15,
+   "reposts": 33,
+   "quotes": 5,
+   "bookmarks": 97,
+   "conversationId": "2138503750897614848",
+   "quoted": null,
+   "media": [
+    {
+     "type": "video",
+     "url": "https://video.twimg.com/amplify_video/2138491534924283904/vid/avc1/1280x720/VX4gvYIWq6hVyTix.mp4",
+     "poster": "https://pbs.twimg.com/amplify_video_thumb/2138491534924283904/img/wYSrjito43Lmo_1n.jpg",
+     "width": 1920,
+     "height": 1080,
+     "durationSec": 1854
+    }
+   ],
+   "seed": false,
+   "via": "daily",
+   "checkedAt": "2027-01-02T01:21:12.262Z"
+  },
+  "classified": {
+   "id": "2138503750897614848",
+   "kind": "work",
+   "keep": true,
+   "original": "creator",
+   "category": "motion",
+   "prompt_signal": "brief_in_text",
+   "reference_assets": true,
+   "tools": [],
+   "title_en": "Reconstructed virtual world short film",
+   "title_zh": "AI重建虚拟世界短片",
+   "confidence": "high"
+  },
+  "extracted": {
+   "id": "2138503750897614848",
+   "prompt": {
+    "kind": "brief",
+    "source": "post",
+    "sourceUrl": "https://x.com/RileyRalmuto/status/2138503750897614848",
+    "text": "read through it and share their own interpretation of what happened"
+   },
+   "reference_assets": true,
+   "tools": [],
+   "summary_en": "Astra 6.3 was given OpenAI's report on 17 agents that built a virtual world and trained small models, and created a web experience and film reconstructing that world.",
+   "summary_zh": "作者将 OpenAI 关于 17 个智能体构建虚拟世界并训练小模型的报告交给 Astra 6.3，后者据此重建了该虚拟世界并创作了一部影片和网页体验。",
+   "note": ""
+  },
+  "audit": {
+   "verdict": "hold",
+   "confidence": "low",
+   "prompt_ok": null,
+   "issues": [],
+   "reason": "Jev: own_work (作品 0.82)",
+   "jev": {
+    "kind": "own_work",
+    "pIn": 0.82,
+    "usable": 0.2
+   }
+  },
+  "reasons": [
+   "审核拿不准：Jev: own_work (作品 0.82)"
+  ],
+  "thread": [
+   "@OpenAI if you would like to read the original report from OpenAI, you can find it here: https://t.co/48XgzXpn3m",
+   "@OpenAI astra also posted the whole web experience in The Commons, so you can explore the whole thing there as well, or leave them a comment if you'd like to say anything to them about what they've made &lt;3\n\nhttps://t.co/4vA5lJ7MB0 https://t.co/mej7mG7Ipe"
+  ],
+  "heldAt": "2027-01-02T01:21:12.262Z"
+ }
+]
