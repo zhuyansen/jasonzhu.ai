@@ -12,7 +12,7 @@ slug: "ai-proxy-services-recommendation"
 
 > 来源：[@GoSailGlobal](https://x.com/GoSailGlobal/status/2043962377939628517)
 
-**一句话选型结论**：挑 AI 大模型 API 中转站别盲目看低价，按场景和靠谱程度选最省心。**生图/生视频与多模型聚合**我常用 **APIMart** 和 **云雾 AI**；**Claude Code、Cursor、Windsurf 编程**常用 **AiGoCode** 和 **PipeLLM**；另有 4 家社区口碑平台作补充。实操原则：**小额先测、同时备 2–3 家防断流**。
+**一句话选型结论**：挑 AI 大模型 API 中转站别盲目看低价，按场景和靠谱程度选最省心。**生图/生视频与多模型聚合**我常用 [**APIMart**](https://apimart.ai/register?aff=npuNLN "sponsored") 和 [**云雾 AI**](https://yunwu.ai/register?aff=xlFA "sponsored")；**Claude Code、Cursor、Windsurf 编程**常用 [**AiGoCode**](https://aigocode.com/invite/ZS329NMN "sponsored") 和 [**PipeLLM**](https://code.pipellm.ai/login?ref=rtpmnwrf "sponsored")；另有 4 家社区口碑平台作补充。实操原则：**小额先测、同时备 2–3 家防断流**。
 
 > 说明（2026-11-25 更新）：标了「邀请链接」的 5 个链接带邀请码，通过它们注册，我或推荐人会拿到返佣。
 
@@ -20,16 +20,16 @@ slug: "ai-proxy-services-recommendation"
 
 ## 8 家 AI 大模型 API 中转站对比一览
 
-| 中转站平台 | 核心定位 | 适用场景 | 推荐来源 | 是否含邀请链接 |
+| 中转站平台 | 核心定位 | 适用场景 | 推荐来源 | 直达入口（是否含邀请码） |
 | --- | --- | --- | --- | --- |
-| **APIMart** | AI 生图/生视频 + 多模型 API | 批量图像/视频生成与多模型调用 | 书虫（`@APIMart_`） | 是（见下文） |
-| **云雾 AI** | 多模型聚合 + 创意类 API | 图像/视频生成与多模型统一接口 | 本人在用 | 是（见下文） |
-| **AiGoCode** | 编程场景专用 API 中转 | Cursor、Windsurf、Claude Code 日常开发 | 涛哥（`@sitinme`） | 是（见下文） |
-| **PipeLLM** | 编程开发 + 多模型切换 | 需要频繁切换不同模型的开发者 | c大（`@Cydiar404`） | 是（见下文） |
-| **AI奶爸Hub** | Codex 系列模型 API | 专注 Codex 模型的代码调用 | AI奶爸（`@zstmfhy`） | 否 |
-| **DGrid AI** | AI 算力与 API 服务平台 | 算力资源与模型 API 接入 | 社区口碑 | 否 |
-| **oFox AI** | 主流模型综合 API 中转 | 简洁上手、覆盖主流大模型接口 | ofox（`@ooffooxx`） | 是（见下文） |
-| **FluxNode** | Agent 与编程场景 API | Agent 工作流与 AI 编程开发 | Agent Reach 作者 Neo | 否 |
+| [**APIMart**](https://apimart.ai/register?aff=npuNLN "sponsored") | AI 生图/生视频 + 多模型 API | 批量图像/视频生成与多模型调用 | 书虫（[@APIMart_](https://x.com/APIMart_)） | [邀请注册 ↗](https://apimart.ai/register?aff=npuNLN "sponsored")（邀请链接） |
+| [**云雾 AI**](https://yunwu.ai/register?aff=xlFA "sponsored") | 多模型聚合 + 创意类 API | 图像/视频生成与多模型统一接口 | 本人在用 | [邀请注册 ↗](https://yunwu.ai/register?aff=xlFA "sponsored")（邀请链接） |
+| [**AiGoCode**](https://aigocode.com/invite/ZS329NMN "sponsored") | 编程场景专用 API 中转 | Cursor、Windsurf、Claude Code 日常开发 | 涛哥（[@sitinme](https://x.com/sitinme)） | [邀请注册 ↗](https://aigocode.com/invite/ZS329NMN "sponsored")（邀请链接） |
+| [**PipeLLM**](https://code.pipellm.ai/login?ref=rtpmnwrf "sponsored") | 编程开发 + 多模型切换 | 需要频繁切换不同模型的开发者 | c大（[@Cydiar404](https://x.com/Cydiar404)） | [邀请注册 ↗](https://code.pipellm.ai/login?ref=rtpmnwrf "sponsored")（邀请链接） |
+| [**AI奶爸Hub**](https://manage-xai.ainaibahub.com/) | Codex 系列模型 API | 专注 Codex 模型的代码调用 | AI奶爸（[@zstmfhy](https://x.com/zstmfhy)） | [官网直达 ↗](https://manage-xai.ainaibahub.com/)（无邀请码） |
+| [**DGrid AI**](https://dgrid.ai/) | AI 算力与 API 服务平台 | 算力资源与模型 API 接入 | 社区口碑（[@dgrid_ai](https://x.com/dgrid_ai)） | [官网直达 ↗](https://dgrid.ai/)（无邀请码） |
+| [**oFox AI**](https://ofox.ai/x/janson_z "sponsored") | 主流模型综合 API 中转 | 简洁上手、覆盖主流大模型接口 | ofox（[@ooffooxx](https://x.com/ooffooxx)） | [邀请注册 ↗](https://ofox.ai/x/janson_z "sponsored")（邀请链接） |
+| [**FluxNode**](https://fluxnode.org) | Agent 与编程场景 API | Agent 工作流与 AI 编程开发 | Agent Reach 作者 Neo | [官网直达 ↗](https://fluxnode.org)（无邀请码） |
 
 *提示：各家平台的模型清单、计费倍率与限流策略都会动态调整，文中不列固定报价，建议充值前以官网实时费率为准并先小额实测。*
 
@@ -46,10 +46,10 @@ AI 中转站（API Proxy / Relay）是一层 API 接口聚合与代理服务，�
 
 | 你的使用需求 | 优先推荐平台 | 选型理由与注意点 |
 | --- | --- | --- |
-| **Claude Code / Cursor / Windsurf 编程** | AiGoCode、PipeLLM、FluxNode | 编程场景最怕流式中断和 Tool Calling 报错；稳定日常开发选 AiGoCode，频繁切换多模型选 PipeLLM，偏 Agent 编程可看 FluxNode |
-| **OpenAI / Gemini / 多模型通用接口** | 云雾 AI、oFox AI、APIMart | 适合把聊天、摘要、翻译与创意接口统一到一个后台管理，接入成本低 |
-| **AI 生图 / 生视频批量创作** | APIMart、云雾 AI | 覆盖 Midjourney、DALL-E、Stable Diffusion、Sora、Runway 等创意工作流 |
-| **Codex 专项 / 算力补充** | AI奶爸Hub、DGrid AI | 针对特定模型族或算力需求作定向补充 |
+| **Claude Code / Cursor / Windsurf 编程** | [AiGoCode](https://aigocode.com/invite/ZS329NMN "sponsored")、[PipeLLM](https://code.pipellm.ai/login?ref=rtpmnwrf "sponsored")、[FluxNode](https://fluxnode.org) | 编程场景最怕流式中断和 Tool Calling 报错；稳定日常开发选 AiGoCode，频繁切换多模型选 PipeLLM，偏 Agent 编程可看 FluxNode |
+| **OpenAI / Gemini / 多模型通用接口** | [云雾 AI](https://yunwu.ai/register?aff=xlFA "sponsored")、[oFox AI](https://ofox.ai/x/janson_z "sponsored")、[APIMart](https://apimart.ai/register?aff=npuNLN "sponsored") | 适合把聊天、摘要、翻译与创意接口统一到一个后台管理，接入成本低 |
+| **AI 生图 / 生视频批量创作** | [APIMart](https://apimart.ai/register?aff=npuNLN "sponsored")、[云雾 AI](https://yunwu.ai/register?aff=xlFA "sponsored") | 覆盖 Midjourney、DALL-E、Stable Diffusion、Sora、Runway 等创意工作流 |
+| **Codex 专项 / 算力补充** | [AI奶爸Hub](https://manage-xai.ainaibahub.com/)、[DGrid AI](https://dgrid.ai/) | 针对特定模型族或算力需求作定向补充 |
 | **稳定性优先 vs 成本优先** | 2–3 家组合备份 | **稳定性优先**：选有真人背书、官转通道为主、并发限流友好的服务；**成本优先**：按量小额充值，核对每次调用的 Token 账单，不贪远低于市场常识的「超低价逆向」 |
 
 ## 我自己在用的中转站

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase-browser";
 
@@ -9,6 +9,27 @@ interface Props {
 }
 
 type Mode = "signin" | "signup";
+
+function formatOAuthError(
+  isZh: boolean,
+  code: string,
+  desc: string
+): string {
+  const lower = `${code} ${desc}`.toLowerCase();
+  if (lower.includes("email") && (lower.includes("github") || lower.includes("getting user email") || lower.includes("unverified"))) {
+    return isZh
+      ? "GitHub 授权未拿到已验证邮箱（常见于 GitHub 主邮箱设为隐藏或未验证）。请换用 Google 登录，或直接在下方用邮箱密码登录 / 注册。"
+      : "GitHub didn't return a verified email address (often because your GitHub email is private or unverified). Try Google instead, or sign in with email & password below.";
+  }
+  if (lower.includes("access_denied") || lower.includes("cancelled") || lower.includes("canceled")) {
+    return isZh
+      ? "你取消了第三方授权。可重新点击上方按钮授权，或改用下方邮箱登录。"
+      : "Authorization was canceled. You can retry above or sign in with email below.";
+  }
+  return isZh
+    ? "第三方登录回调失败（可能是 GitHub 隐藏了主邮箱，或授权服务偶发超时）。请换一种登录方式，或直接在下方用邮箱登录 / 注册。"
+    : "Third-party sign-in didn't complete (often due to a private GitHub email or a temporary OAuth timeout). Try another provider or use email & password below.";
+}
 
 export default function LoginClient({ lang }: Props) {
   const isZh = lang === "zh";
@@ -25,20 +46,52 @@ export default function LoginClient({ lang }: Props) {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [oauthError, setOauthError] = useState("");
   const [signupSent, setSignupSent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [notConfirmed, setNotConfirmed] = useState(false);
   const [resendDone, setResendDone] = useState(false);
 
+  // 接住 /auth/callback?error=auth_failed 及 Supabase 拼在 URL hash 里的 #error=server_error&error_code=...
+  // 以前静默忽略导致用户以为没点上、反复狂点触发 100% RageClick。
+  useEffect(() => {
+    const qErr = searchParams.get("error") || "";
+    const qCode = searchParams.get("error_code") || "";
+    const qDesc = searchParams.get("error_description") || "";
+
+    let hErr = "";
+    let hCode = "";
+    let hDesc = "";
+    if (typeof window !== "undefined" && window.location.hash.length > 1) {
+      const hashParams = new URLSearchParams(window.location.hash.slice(1));
+      hErr = hashParams.get("error") || "";
+      hCode = hashParams.get("error_code") || "";
+      hDesc = hashParams.get("error_description") || "";
+      if (hErr || hCode) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    if (qErr || qCode || hErr || hCode) {
+      setOauthError(formatOAuthError(isZh, qCode || hCode || qErr || hErr, qDesc || hDesc));
+    }
+  }, [isZh, searchParams]);
+
   async function signIn(provider: "google" | "github") {
+    setOauthError("");
+    setError("");
     setOauthLoading(provider);
     const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
+    const { error: signInErr } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
         redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
       },
     });
+    if (signInErr) {
+      setOauthLoading(null);
+      setOauthError(formatOAuthError(isZh, signInErr.code || "oauth_init_failed", signInErr.message));
+    }
   }
 
   async function handleEmailSubmit(e: React.FormEvent) {
@@ -190,6 +243,15 @@ export default function LoginClient({ lang }: Props) {
           {isZh
             ? "刚付款完？用这个邮箱设个新密码注册一下（不用跟别的密码一样），会员中心会自动关联你的开通记录。"
             : "Just paid? Set a new password for this email to sign up — your membership will link automatically."}
+        </div>
+      )}
+
+      {oauthError && (
+        <div
+          role="alert"
+          className="mb-6 px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl text-xs leading-relaxed text-amber-900"
+        >
+          {oauthError}
         </div>
       )}
 

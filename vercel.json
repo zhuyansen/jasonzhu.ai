@@ -5,6 +5,9 @@
     { "path": "/api/cron/news-2", "schedule": "30 22 * * *" },
     { "path": "/api/cron/news-3", "schedule": "15 23 * * *" },
     { "path": "/api/cron/report", "schedule": "20 0 * * *" },
-    { "path": "/api/cron/prompts", "schedule": "17 1 * * *" }
+    { "path": "/api/cron/seller-weekly", "schedule": "0 1 * * 1" },
+    { "path": "/api/cron/prompts", "schedule": "17 1 * * *" },
+    { "path": "/api/cron/prompts-refresh", "schedule": "0 3 * * 1" },
+    { "path": "/api/cron/geo-panel", "schedule": "37 3 * * 1" }
   ]
 }

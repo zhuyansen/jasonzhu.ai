@@ -5,11 +5,12 @@ name: Opus 提示词库数据核验
 # 配套：zhuyansen/awesome-opus-5.5-video 每天自己来拉 cases.json 重新生成 README。
 on:
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "0 3 * * 1"   # 03:00 UTC = 北京周一 11:00（由 Vercel Cron 按点触发；GitHub 定时留作备用）
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read
 
 # 和每日收录共用一个组：两边都改 data/candidates.json，串行跑避免互相覆盖
 concurrency:
@@ -17,7 +18,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SINCE=$(date -u -d "$(TZ=Asia/Shanghai date +%F) 00:00 +0800" +%Y-%m-%dT%H:%M:%SZ)
+          N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow opus-prompts-refresh.yml --status success --created ">=$SINCE" --json databaseId --jq length)
+          if [ "${N:-0}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今天已经核验过提示词库（北京 0 点后成功 $N 次），这次 GitHub 定时跳过"
+          else
+            echo "今天还没核验过，照常跑"
+          fi
+
   refresh:
+    needs: guard
+    if: ${{ !cancelled() && needs.guard.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

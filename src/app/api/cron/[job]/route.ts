@@ -19,13 +19,16 @@ export const dynamic = "force-dynamic";
 
 const REPO = "zhuyansen/jasonzhu.ai";
 
-// 快讯三档带 cron_tier：工作流按定时档处理（今天已发布就跳过，第 3 档检查并告警），不当成手动重跑
+// 快讯三档带 cron_tier、GEO 面板带 cron_trigger：工作流按定时档处理（当天已跑就跳过；面板只在每月第一个周一跑月度项），不当成手动试跑
 const JOBS: Record<string, { workflow: string; inputs?: Record<string, string> }> = {
   "news-1": { workflow: "daily-news.yml", inputs: { cron_tier: "1" } },
   "news-2": { workflow: "daily-news.yml", inputs: { cron_tier: "2" } },
   "news-3": { workflow: "daily-news.yml", inputs: { cron_tier: "3" } },
   report: { workflow: "analytics-daily.yml" },
+  "seller-weekly": { workflow: "seller-weekly.yml" },
   prompts: { workflow: "opus-prompts-daily.yml" },
+  "prompts-refresh": { workflow: "opus-prompts-refresh.yml" },
+  "geo-panel": { workflow: "geo-panel.yml", inputs: { cron_trigger: "1" } },
 };
 
 function authorized(req: Request, secret: string) {

@@ -12,7 +12,7 @@ name: 出海选品周报（每周一）
 #         邮件群发、公众号、付费社群仍要 Jason 另外点头（weekly-email.yml 等）。
 on:
   schedule:
-    - cron: "7 1 * * 1"   # 北京周一 09:07；GitHub 定时常晚几小时
+    - cron: "0 1 * * 1"   # 01:00 UTC = 北京周一 09:00（由 Vercel Cron 按点触发；GitHub 定时留作备用，当天已写过自动跳过）
   workflow_dispatch:
     inputs:
       week_end:

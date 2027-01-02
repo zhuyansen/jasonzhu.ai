@@ -15,19 +15,21 @@ excerpt: "没有 SSN、没去美国，11 天走完怀俄明 LLC、Mercury 开户
 
 写这篇的时候，苹果和 Google 还在审核，Mercury 账户还没入金。有结果了我再更新。
 
+> **快速跳读**：[一、注册怀俄明 LLC](#一注册美国公司怀俄明-llc) · [申请 EIN](#第三步申请-ein联邦税号) · [申请 D-U-N-S](#第五步申请邓白氏编码d-u-n-s) · [二、开 Mercury 银行](#二开-mercury-银行账户) · [三、Google Play 组织号](#三google-play-组织开发者账号) · [四、苹果组织开发者](#四苹果组织开发者账号) · [总花费清单](#总花费)
+
 ## 时间线
 
 ![11 天时间线](/blog/us-llc-developer-accounts/section-timeline.png)
 
 | 日期 | 进展 |
 |---|---|
-| 10/20 | 在 Northwest 下单注册怀俄明 LLC |
-| 10/21 | 州政府批准；签运营协议；申请 EIN；买域名，上线官网和公司邮箱；申请 D-U-N-S |
+| 10/20 | 在 [Northwest](https://www.northwestregisteredagent.com/) 下单[注册怀俄明 LLC](#第一步找注册代理下单) |
+| 10/21 | 州政府批准；[签运营协议](#第二步运营协议和初始决议)；[申请 EIN](#第三步申请-ein联邦税号)；[买域名，上线官网和公司邮箱](#第四步域名官网和公司邮箱)；[申请 D-U-N-S](#第五步申请邓白氏编码d-u-n-s) |
 | 10/23 | 邓白氏要补材料，第二天回复 |
 | 10/28 | 拿到 D-U-N-S 和 EIN 确认信 |
-| 10/29 | 提交 Mercury 开户；注册公司专用的 Apple 账号 |
-| 10/30 | Mercury 获批；在 iPhone 上提交苹果组织申请，当晚补交材料 |
-| 10/31 | 注册 Google Play 组织开发者账号，提交验证 |
+| 10/29 | 提交 [Mercury 开户](#二开-mercury-银行账户)；[注册公司专用的 Apple 账号](#第一步注册公司专用-apple-账号) |
+| 10/30 | Mercury 获批；在 iPhone 上[提交苹果组织申请，当晚补交材料](#四苹果组织开发者账号) |
+| 10/31 | [注册 Google Play 组织开发者账号，提交验证](#三google-play-组织开发者账号) |
 
 ---
 
@@ -50,7 +52,7 @@ excerpt: "没有 SSN、没去美国，11 天走完怀俄明 LLC、Mercury 开户
 
 ### 第一步：找注册代理下单
 
-美国公司必须有一个注册代理（Registered Agent），在州里有实体地址，替公司接收政府和法院的信件。我用的是 Northwest Registered Agent：
+美国公司必须有一个注册代理（Registered Agent），在州里有实体地址，替公司接收政府和法院的信件。我用的是 [Northwest Registered Agent](https://www.northwestregisteredagent.com/)：
 
 - 服务费 $39，州政府费用 $103，一共 $142，含第一年的注册代理服务
 - 第二年起代理费 $125/年，自动续费
@@ -82,8 +84,8 @@ EIN 相当于公司的税号，开银行账户、上架收款都要用。没有 
 | 方式 | 费用 | 说明 |
 |---|---|---|
 | 打 IRS 国际电话 267-941-1099 | 免费（只付国际话费） | 美东时间周一到周五 6:00 到 23:00 接听，要能用英文对答，电话里当场给号 |
-| 传真 SS-4 表 | 免费 | 境外传真到 304-707-9471，表上要留能收传真的号码，IRS 把 EIN 传真回来 |
-| 找代办 | $50 到 $200 | 我用的 EasyFiling，$99，从提交到收到 147C 确认信用了 7 天 |
+| 传真 [SS-4 表](https://www.irs.gov/forms-pubs/about-form-ss-4) | 免费 | 境外传真到 304-707-9471，表上要留能收传真的号码，IRS 把 EIN 传真回来 |
+| 找代办 | $50 到 $200 | 我用的 [EasyFiling](https://easyfiling.us/)，$99，从提交到收到 147C 确认信用了 7 天 |
 
 ![EasyFiling 的 EIN 代办页面](/blog/us-llc-developer-accounts/01_easyfiling_services.jpg)
 
@@ -108,9 +110,9 @@ EIN 下来后，保存 IRS 的确认信（CP 575 或 147C）。Mercury、Google 
 
 后面开户和开发者审核都会看官网，邮箱也最好是公司域名的。
 
-- 域名：我在 Cloudflare 买的 .com，一年 $11 左右。Cloudflare 按成本价卖，没有首年便宜、续费涨价那一套。
+- 域名：我在 [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) 买的 .com，一年 $11 左右。Cloudflare 按成本价卖，没有首年便宜、续费涨价那一套。
 - 邮箱：Cloudflare 的 Email Routing 免费，可以把 hello@你的域名 转发到自己的 Gmail。后来注册 Google Play 时又加了一个 dev@，几分钟就加好。
-- 官网：一个静态页面就够。写清楚公司法定名称、注册地址、联系邮箱，再放一个隐私政策页。苹果对官网的要求是能打开、域名属于公司，不能是空壳页面。我放在 Cloudflare Workers 上，免费。
+- 官网：一个静态页面就够。写清楚公司法定名称、注册地址、联系邮箱，再放一个隐私政策页。苹果对官网的要求是能打开、域名属于公司，不能是空壳页面。我放在 [Cloudflare Workers](https://workers.cloudflare.com/) 上，免费。
 
 ![Cloudflare 电子邮件路由，新建转发规则](/blog/us-llc-developer-accounts/01_cloudflare_email_route.jpg)
 
@@ -120,7 +122,7 @@ EIN 下来后，保存 IRS 的确认信（CP 575 或 147C）。Mercury、Google 
 
 D-U-N-S 是邓白氏（Dun & Bradstreet）给企业的九位编号，免费。苹果和 Google 的组织开发者账号都要它，用来核实公司真实存在。
 
-最省事的入口是苹果的查询工具 developer.apple.com/enroll/duns-lookup，用任意 Apple 账号登录就能用：
+最省事的入口是苹果的查询工具 [developer.apple.com/enroll/duns-lookup](https://developer.apple.com/enroll/duns-lookup/)，用任意 Apple 账号登录就能用：
 
 1. 填公司法定名称、地址、电话，查一下。
 2. 查不到就点「submit your information」，把公司信息提交给邓白氏。
@@ -141,7 +143,7 @@ D-U-N-S 是邓白氏（Dun & Bradstreet）给企业的九位编号，免费。�
 - 怀俄明年报：每年在公司成立的那个月交，最低 $60。
 - 注册代理续费：$125/年。
 - 域名续费。
-- BOI（受益所有人）报告：2025 年起，FinCEN 规定美国本土成立的公司不用报。这条规则变过好几次，到时候去 FinCEN 官网再确认一遍。
+- BOI（受益所有人）报告：2025 年起，FinCEN 规定美国本土成立的公司不用报。这条规则变过好几次，到时候去 [FinCEN 官网](https://www.fincen.gov/boi)再确认一遍。
 
 ### 这一部分踩过的坑
 
@@ -154,7 +156,7 @@ D-U-N-S 是邓白氏（Dun & Bradstreet）给企业的九位编号，免费。�
 
 ## 二、开 Mercury 银行账户
 
-公司有了 EIN，下一步是开公司银行账户。我选的是 Mercury，一家美国线上银行，支持非美国居民的创始人远程开户，基础账户没有月费。10 月 29 日下午提交，第二天就收到了批准邮件。
+公司有了 EIN，下一步是开公司银行账户。我选的是 [Mercury](https://mercury.com/)，一家美国线上银行，支持非美国居民的创始人远程开户，基础账户没有月费。10 月 29 日下午提交，第二天就收到了批准邮件。
 
 ### 开户前准备
 
@@ -258,7 +260,7 @@ D-U-N-S 是邓白氏（Dun & Bradstreet）给企业的九位编号，免费。�
 
 ### 第一步：用公司邮箱注册 Google 账号
 
-在 accounts.google.com 创建账号，有三个地方要注意。
+在 [accounts.google.com](https://accounts.google.com/) 创建账号，有三个地方要注意。
 
 第一，选「供个人使用」。选「工作或企业」会跳到 Google Workspace 的注册页，那是收费的企业邮箱服务，还会接管你域名的邮件设置。
 
@@ -284,7 +286,7 @@ D-U-N-S 是邓白氏（Dun & Bradstreet）给企业的九位编号，免费。�
 
 ### 第二步：注册表每一页怎么填
 
-打开 play.google.com/console/signup：
+打开 [play.google.com/console/signup](https://play.google.com/console/signup)：
 
 | 页面 | 怎么填 |
 |---|---|
@@ -360,7 +362,7 @@ $25 我用个人信用卡付的，在公司账上记作股东垫付。
 
 Play Console 要你证明官网是你的：
 
-1. 用同一个公司 Google 账号打开 Search Console，添加「网域」类型的资源，填你的域名。
+1. 用同一个公司 Google 账号打开 [Search Console](https://search.google.com/search-console)，添加「网域」类型的资源，填你的域名。
 2. 它会给一条 TXT 记录。如果域名在 Cloudflare，它会推荐「授权 Google 访问你的 Cloudflare 账号」一键验证。我改选了「任何 DNS 提供商」，自己去 Cloudflare 加了这条 TXT 记录，少授一份权限。
 3. 回 Search Console 点「验证」，通过。
 4. 回 Play Console 的「账号详情」，在单位网站旁边点「发送验证请求」。Search Console 的所有者就是你自己，所以马上显示「网站已通过验证」。
@@ -407,7 +409,7 @@ Play Console 要你证明官网是你的：
 
 ### 第一步：注册公司专用 Apple 账号
 
-在 account.apple.com 网页上注册新账号，别用私人的 Apple ID。
+在 [account.apple.com](https://account.apple.com/) 网页上注册新账号，别用私人的 Apple ID。
 
 - 姓名填护照上的拼音，比如 San Zhang。苹果要求名和姓都是法定姓名。
 - 邮箱用公司域名邮箱。
@@ -427,7 +429,7 @@ Play Console 要你证明官网是你的：
 
 ### 第二步：确认苹果能查到你的 D-U-N-S
 
-拿到编号后，先去 developer.apple.com/enroll/duns-lookup 查一下，我是两天后才查到的。能查到你的公司，苹果就会把编号发到你填的邮箱，说明可以申请了。查询表单最后有个图片验证码，要自己输。
+拿到编号后，先去 [developer.apple.com/enroll/duns-lookup](https://developer.apple.com/enroll/duns-lookup/) 查一下，我是两天后才查到的。能查到你的公司，苹果就会把编号发到你填的邮箱，说明可以申请了。查询表单最后有个图片验证码，要自己输。
 
 ![D-U-N-S 查询成功](/blog/us-llc-developer-accounts/04_duns_lookup_found.jpg)
 
@@ -443,7 +445,7 @@ Play Console 要你证明官网是你的：
 
 所以：
 
-1. 在 iPhone 上安装 Apple Developer App。
+1. 在 iPhone 上安装 [Apple Developer App](https://apps.apple.com/app/apple-developer/id640199958)。
 2. 点 Account，用公司 Apple 账号登录。这里只是登录这个 App，手机系统里的 Apple ID 不用换。
 3. 点 Enroll Now。
 
@@ -490,7 +492,7 @@ Play Console 要你证明官网是你的：
 2. 你和公司关系的证明（原文是 employment verification）。一人公司没有劳动合同，我交的是运营协议（写明我是唯一成员、持股 100%）、注册代理出具的初始决议（把公司交给我），还有 IRS 的 EIN 确认信（收件人写着我是唯一成员）。
 3. 一份公司文件。我交的是州政府备案的成立文件（Articles of Organization）。
 
-上传地址在邮件里，是 developer.apple.com/contact/file-upload/。规则如下：
+上传地址在邮件里，是 [developer.apple.com/contact/file-upload/](https://developer.apple.com/contact/file-upload/)。规则如下：
 
 - 格式限 JPG、PNG、TIFF、PDF，单个文件不超过 5MB。
 - 一次选一个文件，要传多个就点「Add another file」。
@@ -524,12 +526,12 @@ Play Console 要你证明官网是你的：
 
 | 项目 | 金额 | 备注 |
 |---|---|---|
-| Northwest：服务费 + 州费 + 首年注册代理 | $142 | 次年起代理费 $125/年 |
-| EIN 代办 | $99 | 自己打 IRS 电话可以省掉 |
-| 域名 | 约 $11/年 | Cloudflare |
-| Google Play 注册费 | $25 | 一次性 |
-| 苹果开发者年费 | $99/年 | App 里显示 $98.99，审核通过后付 |
-| D-U-N-S、Mercury 开户、邮箱转发、官网托管 | 免费 | |
+| [Northwest](https://www.northwestregisteredagent.com/)：服务费 + 州费 + 首年注册代理 | $142 | 次年起代理费 $125/年 |
+| [EIN 代办（EasyFiling）](https://easyfiling.us/) | $99 | 自己打 IRS 电话可以省掉 |
+| 域名 | 约 $11/年 | [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) |
+| [Google Play 注册费](https://play.google.com/console/signup) | $25 | 一次性 |
+| [苹果开发者年费](https://developer.apple.com/programs/) | $99/年 | App 里显示 $98.99，审核通过后付 |
+| [D-U-N-S](https://developer.apple.com/enroll/duns-lookup/)、[Mercury 开户](https://mercury.com/)、邮箱转发、官网托管 | 免费 | |
 
 到现在实际付了大约 $277，苹果的年费还没付。从第二年起，每年固定要交的是注册代理 $125、州年报最低 $60、域名约 $11、苹果年费 $99，加起来约 $295。Form 5472 每年也要报，找会计代报要另外花钱。
 
@@ -537,6 +539,8 @@ Play Console 要你证明官网是你的：
 
 ---
 
-## 本站相关文章
+## 本站相关文章与工具
 
 - [168 美元跑通海外收款：美国 LLC + Mercury + Stripe 实测要点（整理自玄同）](/zh/blog/us-llc-mercury-stripe-168-usd)
+- [独立开发者收款平台怎么选：8 家对比，加 20 万卖家的真实选择（2026）](/zh/blog/choose-payment-platform-2026)
+- [海外收款平台交互选择器：按大陆个人 / 香港 / 美国 LLC / 英国主体秒配费率与合规清单 →](/zh/go-global/payments)

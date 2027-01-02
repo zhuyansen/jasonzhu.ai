@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
+import TrackedLink from "@/components/TrackedLink";
 import { getDictionary, type Locale } from "@/lib/dictionaries";
 import { findWork, PERSON_REF, workNode } from "@/lib/profiles";
 import { GEO_SKILLS } from "@/lib/geo-skills";
@@ -290,21 +291,30 @@ export default async function ToolsPage({
         <p className="text-gray-500 max-w-3xl leading-relaxed">{dict.tools.desc}</p>
         <nav aria-label={isZh ? "页面快速跳转" : "Jump to section"} className="flex flex-wrap gap-2 mt-4 text-xs font-medium">
           <a href="#live-tools" className="px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
-            {isZh ? "站内即用工具 (4)" : "Live Web Tools (4)"}
-          </a>
-          <a href="#open-source-tools" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
-            {isZh ? "开源 CLI / MCP (4)" : "Open-Source CLI / MCP (4)"}
+            {isZh ? `站内即用工具 (${LIVE_WEB_TOOLS.length})` : `Live Web Tools (${LIVE_WEB_TOOLS.length})`}
           </a>
           <a href="#curated-tools" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
-            {isZh ? `第三方精选目录 (${dict.tools.items.length})` : `Curated Directory (${dict.tools.items.length})`}
+            {isZh ? `AI 与出海工具目录 (${dict.tools.items.length})` : `AI Tools Directory (${dict.tools.items.length})`}
+          </a>
+          <a href="#open-source-tools" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+            {isZh ? `开源 CLI / MCP (${SELF_BUILT_TOOLS.length})` : `Open-Source CLI / MCP (${SELF_BUILT_TOOLS.length})`}
+          </a>
+          <a href="#geo-skills" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+            {isZh ? `GEO Skills (${GEO_SKILLS.length})` : `GEO Skills (${GEO_SKILLS.length})`}
           </a>
           <a href="#faq" className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
             FAQ
           </a>
+          <Link
+            href={`/${lang}/prompts`}
+            className="px-3 py-1.5 rounded-full border border-blue-200 bg-white text-blue-700 hover:bg-blue-50 transition-colors"
+          >
+            {isZh ? "AI 提示词库 (3,300+) →" : "Prompt Library (3,300+) →"}
+          </Link>
         </nav>
       </header>
 
-      {/* 首屏置顶：浏览器打开即用的 4 个站内交互工具 */}
+      {/* 首屏置顶：浏览器打开即用的 5 个站内交互工具（桌面端一行 5 列，不再出现 4+1 孤行） */}
       <section id="live-tools" className="mb-12 scroll-mt-20">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h2 className="text-xl font-bold text-gray-900">
@@ -314,21 +324,21 @@ export default async function ToolsPage({
             {isZh ? "无需安装，点开即用" : "No signup or CLI install required"}
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
           {LIVE_WEB_TOOLS.map((item) => (
             <Link
               key={item.id}
               href={`/${lang}${item.href}`}
-              className="group rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-50/40 p-5 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition-all"
+              className="group rounded-2xl border border-blue-100 bg-gradient-to-br from-white to-blue-50/40 p-4 flex flex-col justify-between hover:border-blue-400 hover:shadow-md transition-all"
             >
               <div>
-                <span className="inline-block rounded-full bg-blue-100/80 text-blue-800 px-2.5 py-0.5 text-[11px] font-semibold mb-2.5">
+                <span className="inline-block rounded-full bg-blue-100/80 text-blue-800 px-2.5 py-0.5 text-[11px] font-semibold mb-2">
                   {item.badge[lang]}
                 </span>
-                <h3 className="text-base font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-1.5">
+                <h3 className="text-sm font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-1.5">
                   {item.name[lang]}
                 </h3>
-                <p className="text-xs text-gray-600 leading-relaxed mb-4">
+                <p className="text-xs text-gray-600 leading-relaxed mb-3.5">
                   {item.summary[lang]}
                 </p>
               </div>
@@ -338,6 +348,24 @@ export default async function ToolsPage({
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* 精选第三方出海与 AI 工具库（紧跟首屏即用工具，匹配顶部导航「AI Tools」点击预期，降低 Quickback） */}
+      <section id="curated-tools" className="mb-14 scroll-mt-20">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          {isZh ? "实战精选第三方 AI 与出海效率工具" : "Curated Third-Party AI & Indie Hacker Tools"}
+        </h2>
+        <p className="text-sm text-gray-500 mb-6">
+          {isZh
+            ? "按分类筛选我们在出海研发、内容增长与 AI 工程中长期实测好用的工具。"
+            : "Filter by category across tools we actively use for shipping global products, SEO/GEO, and AI workflows."}
+        </p>
+
+        <ToolsClient
+          tools={dict.tools.items}
+          categories={dict.tools.categories}
+          lang={lang}
+        />
       </section>
 
       {/* 自研开源出海工具矩阵（4 个核心开源 / 在线工具） */}
@@ -358,14 +386,14 @@ export default async function ToolsPage({
                 : "Covering the full indie go-global loop: live GEO site diagnostics, payment onboarding pre-checks, backlink/citation auditing, and new-term discovery."}
             </p>
           </div>
-          <a
+          <TrackedLink
             href="https://github.com/zhuyansen"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-medium text-blue-600 hover:underline"
           >
             {isZh ? "全部 GitHub 仓库 →" : "All GitHub repos →"}
-          </a>
+          </TrackedLink>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -385,14 +413,14 @@ export default async function ToolsPage({
                         {tool.name[lang]}
                       </Link>
                     ) : (
-                      <a
+                      <TrackedLink
                         href={tool.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-blue-600 transition-colors"
                       >
                         {tool.name[lang]}
-                      </a>
+                      </TrackedLink>
                     )}
                   </h3>
                   <span className="rounded-full bg-blue-50 border border-blue-200/70 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
@@ -417,14 +445,14 @@ export default async function ToolsPage({
                     {tool.liveLabel[lang]}
                   </Link>
                 )}
-                <a
+                <TrackedLink
                   href={tool.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-700 hover:text-gray-900 hover:underline"
                 >
                   GitHub ↗
-                </a>
+                </TrackedLink>
                 {tool.pypiUrl && (
                   <a
                     href={tool.pypiUrl}
@@ -466,24 +494,6 @@ export default async function ToolsPage({
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* 精选第三方出海与 AI 工具库 */}
-      <section id="curated-tools" className="mb-14 scroll-mt-20">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
-          {isZh ? "实战精选第三方 AI 与出海效率工具" : "Curated Third-Party AI & Indie Hacker Tools"}
-        </h2>
-        <p className="text-sm text-gray-500 mb-6">
-          {isZh
-            ? "按分类筛选我们在出海研发、内容增长与 AI 工程中长期实测好用的工具。"
-            : "Filter by category across tools we actively use for shipping global products, SEO/GEO, and AI workflows."}
-        </p>
-
-        <ToolsClient
-          tools={dict.tools.items}
-          categories={dict.tools.categories}
-          lang={lang}
-        />
       </section>
 
       {/* 常见问题 FAQ（与 FAQPage JSON-LD 一致） */}
