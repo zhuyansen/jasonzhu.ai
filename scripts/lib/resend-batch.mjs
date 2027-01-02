@@ -8,7 +8,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * 发一批（≤50 封）。同一批不管当场重试几次、隔几档补发，都用同一个 Idempotency-Key：Resend 24 小时内见过这个 key 只回放结果、不再发。
- * 返回 { ok: true } 或 { ok: false, error, stop }；stop = 这次别再发后面的批次了（密钥 / 额度问题，或 Resend 一直 5xx、超时）。
+ * 返回 { ok: true } 或 { ok: false, error, stop, status }；stop = 这次别再发后面的批次了（密钥 / 额度问题，或 Resend 一直 5xx、超时）；
+ * status = Resend 的 HTTP 状态码，没收到回应时是 0。
  */
 export async function sendBatch(emails, key, label, resendKey) {
   for (let attempt = 1; ; attempt++) {
@@ -53,10 +54,10 @@ export async function sendBatch(emails, key, label, resendKey) {
     if (!retryable) {
       // 401 / 403（密钥、域名）、额度用完、key 格式不对：后面每批都会一样，这次停下。422 之类只是这一批的问题，接着发下一批
       const stop = status === 401 || status === 403 || quota || name === "invalid_idempotency_key";
-      return { ok: false, error, stop };
+      return { ok: false, error, stop, status };
     }
     // 一直 5xx / 超时：Resend 多半挂了，剩下的批次交给下一档
-    if (attempt > RETRY_DELAYS.length) return { ok: false, error, stop: true };
+    if (attempt > RETRY_DELAYS.length) return { ok: false, error, stop: true, status };
     const wait = Math.min(Math.max(retryAfter, RETRY_DELAYS[attempt - 1]), 60);
     console.warn(`  ⚠️  ${label}: ${error} — retrying in ${wait}s with the same Idempotency-Key`);
     await sleep(wait * 1000);

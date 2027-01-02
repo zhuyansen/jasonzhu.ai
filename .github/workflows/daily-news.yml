@@ -22,7 +22,7 @@ on:
         required: false
         default: ""
       cron_tier:
-        description: "Vercel 定时触发专用（1 / 2 / 3 = 第几档）：按定时档处理，今天已发布就跳过，第 3 档检查并告警。手动跑留空"
+        description: "Vercel 定时触发用（1 / 2 / 3 = 第几档）：今天已发布就不采集、不重画封面，只补发没发完的邮件；第 3 档还会检查并告警。手动补发邮件填 2，留空的手动跑会重画当天封面"
         required: false
         default: ""
 
