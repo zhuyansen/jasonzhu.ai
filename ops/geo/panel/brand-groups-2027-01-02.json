@@ -1,0 +1,159 @@
+{
+ "date": "2027-01-02",
+ "end": "2026-12-30",
+ "search_type": "web",
+ "groups": {
+  "product": "(?i)agent\\s*-?\\s*skills?\\s*-?\\s*hub|agentskillshub",
+  "company": "(?i)gosail\\s*-?\\s*global|brickai|\\bbrick ai\\b"
+ },
+ "sites": {
+  "sc-domain:jasonzhu.ai": {
+   "product": {
+    "7": {
+     "impressions": 1,
+     "clicks": 0,
+     "queries": 1,
+     "position": 38.0,
+     "us_impressions": 1,
+     "us_position": 38.0,
+     "pages": [
+      {
+       "path": "/en/blog/agent-skill-security-audit-200",
+       "impressions": 1,
+       "clicks": 0
+      }
+     ]
+    },
+    "28": {
+     "impressions": 1,
+     "clicks": 0,
+     "queries": 1,
+     "position": 38.0,
+     "us_impressions": 1,
+     "us_position": 38.0,
+     "pages": [
+      {
+       "path": "/en/blog/agent-skill-security-audit-200",
+       "impressions": 1,
+       "clicks": 0
+      }
+     ]
+    }
+   },
+   "company": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   }
+  },
+  "sc-domain:agentskillshub.top": {
+   "product": {
+    "7": {
+     "impressions": 24,
+     "clicks": 3,
+     "queries": 4,
+     "position": 8.2,
+     "us_impressions": 7,
+     "us_position": 13.0,
+     "pages": [
+      {
+       "path": "/",
+       "impressions": 25,
+       "clicks": 3
+      },
+      {
+       "path": "/about/",
+       "impressions": 1,
+       "clicks": 0
+      },
+      {
+       "path": "/ai-info/",
+       "impressions": 1,
+       "clicks": 0
+      },
+      {
+       "path": "/audit/AnalyseDeCircuit/oxideterm/",
+       "impressions": 1,
+       "clicks": 0
+      },
+      {
+       "path": "/audit/NahumLitvin/prismantis/",
+       "impressions": 1,
+       "clicks": 0
+      }
+     ]
+    },
+    "28": {
+     "impressions": 120,
+     "clicks": 22,
+     "queries": 8,
+     "position": 5.3,
+     "us_impressions": 49,
+     "us_position": 6.4,
+     "pages": [
+      {
+       "path": "/",
+       "impressions": 126,
+       "clicks": 22
+      },
+      {
+       "path": "/stats/",
+       "impressions": 29,
+       "clicks": 0
+      },
+      {
+       "path": "/about/",
+       "impressions": 27,
+       "clicks": 0
+      },
+      {
+       "path": "/author/iflytek/",
+       "impressions": 23,
+       "clicks": 0
+      },
+      {
+       "path": "/terms/",
+       "impressions": 23,
+       "clicks": 0
+      }
+     ]
+    }
+   },
+   "company": {
+    "7": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    },
+    "28": {
+     "impressions": 0,
+     "clicks": 0,
+     "queries": 0,
+     "position": null,
+     "us_impressions": 0,
+     "us_position": null,
+     "pages": []
+    }
+   }
+  }
+ }
+}
