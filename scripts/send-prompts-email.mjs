@@ -18,6 +18,8 @@
  *   ISSUE                     - 期号 = 截止日期 YYYY-MM-DD（默认今天，UTC），也是链接里的 utm_campaign
  *   DAYS                      - 往前看几天入库的作品（默认 14）
  *   NOTE                      - 可选，开头多写一段话（纯文本）。第一期用它说明为什么会收到
+ *   EXCLUDE                   - 可选，这一期不放的作品：编号或详情页网址，逗号分隔，后面的顺延（2027-01-02 起）。
+ *                               认不出来、或者哪个库都没有这个编号，就报错不发：敲错了不能当成没填
  *   RESEND_API_KEY / UNSUBSCRIBE_SECRET / ALERT_EMAIL / NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_KEY /
  *   KV_REST_API_URL / KV_REST_API_TOKEN - 同 send-weekly-email.mjs
  *   RESEND_FROM_EMAIL         - 发件人（默认 JasonZhu.AI <news@jasonzhu.ai>，和欢迎信一样）
@@ -30,7 +32,7 @@ import path from "path";
 import { acquireLock, releaseLock } from "./lib/digest-email-ledger.mjs";
 import { sendWithLedger } from "./lib/ledger-send.mjs";
 import { PREVIEW_RECIPIENT, personalize, pickEnglishRecipients, requireUnsubscribeSecret } from "./lib/newsletter.mjs";
-import { enoughToSend, formatViews, issueSubject, renderIssue, selectIssue } from "./lib/prompts-email.mjs";
+import { enoughToSend, formatViews, issueSubject, parseExclude, renderIssue, selectIssue } from "./lib/prompts-email.mjs";
 import { sendBatch } from "./lib/resend-batch.mjs";
 
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "JasonZhu.AI <news@jasonzhu.ai>";
@@ -39,6 +41,7 @@ const MODE = process.env.MODE || "test";
 const ISSUE = process.env.ISSUE || new Date().toISOString().slice(0, 10);
 const DAYS = Number(process.env.DAYS || 14);
 const NOTE = (process.env.NOTE || "").trim();
+const EXCLUDE = parseExclude(process.env.EXCLUDE);
 // 第一个库决定这一期发不发；顺序就是邮件里的顺序
 const LIBRARIES = [
   { key: "claude", path: "claude-opus-5-5", name: "Claude 5.5", take: 5, file: "src/content/opus-prompts/cases.json" },
@@ -53,11 +56,15 @@ function fail(message) {
 function loadSections() {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(ISSUE)) fail(`ISSUE "${ISSUE}" is not a date (YYYY-MM-DD)`);
   if (!(DAYS >= 1 && DAYS <= 60)) fail(`DAYS "${process.env.DAYS}" should be between 1 and 60`);
+  if (EXCLUDE.bad.length) fail(`EXCLUDE: these aren't a work id or a link ending in one, not sending: ${EXCLUDE.bad.join(", ")}`);
   const libraries = LIBRARIES.map((lib) => {
     const data = JSON.parse(fs.readFileSync(path.join(process.cwd(), lib.file), "utf-8"));
     return { ...lib, cases: Array.isArray(data) ? data : data.cases };
   });
-  return selectIssue({ libraries, today: ISSUE, days: DAYS });
+  const known = new Set(libraries.flatMap((lib) => lib.cases.map((c) => String(c.id))));
+  const unknown = EXCLUDE.ids.filter((id) => !known.has(id));
+  if (unknown.length) fail(`EXCLUDE: no work with id ${unknown.join(", ")} in any library (typo?), not sending`);
+  return selectIssue({ libraries, today: ISSUE, days: DAYS, exclude: EXCLUDE.ids });
 }
 
 /** 发出去之前每个作品的链接都要能打开：数据里有、线上还没部署的详情页会是 404 */
@@ -149,6 +156,11 @@ async function main() {
   for (const s of sections) {
     console.log(`   ${s.name}: ${s.items.length} picked (library has ${s.works} works, ${s.withPrompt} with a prompt${s.isNew ? ", new library" : ""})`);
     for (const item of s.items) console.log(`     ${formatViews(item.views).padStart(5)}  ${item.id}  ${item.title}`);
+    for (const x of s.excluded) console.log(`     left out (EXCLUDE)  ${x.id}  ${x.title}`);
+  }
+  const leftOut = new Set(sections.flatMap((s) => s.excluded.map((x) => x.id)));
+  for (const id of EXCLUDE.ids.filter((x) => !leftOut.has(x))) {
+    console.log(`⚠️  EXCLUDE ${id} isn't a candidate for this issue (no prompt, no English title, or added outside the window): it changes nothing`);
   }
   const html = renderIssue({ sections, issue: ISSUE, days: DAYS, note: NOTE });
 
